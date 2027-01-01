@@ -8,58 +8,11 @@
 #include "cISTETerrain.h"
 #include "cSC4ResponseCurve.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 // changeFlags_006E63C0: 1 = translated, 2 = scaled
 
 // Visits the cells of a rectangle in random order.
-class cRandomCellIterator_006E63C0
-{
-public:
-	void Reset(bool reshuffle);   // 0x0049D1C0
-
-	// Body of 0x0049CB10, compiles to the bytes of the binary; used as in 006EE110 and 006F6A70.
-	// The body is visible here: with a declaration only, cl keeps the tract coordinates in memory (tested: 0.526).
-	bool GetNext(int32_t *x, int32_t *z)
-	{
-		if (mState == 2)
-			return false;
-		if (!mbUseStep)
-		{
-			int32_t size = mCells.size();
-			if (mIndex < size)
-			{
-				uint16_t cell = mCells[mIndex++];
-				*x = (uint8_t)(cell >> 8);
-				*z = (uint8_t)cell;
-				if (mIndex == size)
-					mState = 2;
-				return true;
-			}
-		}
-		else if (++mIndex <= mCellCount)
-		{
-			mCurrent = (mStep + mCurrent) % mCellCount;
-			*x = mCurrent % mRect.Width() + mRect.left;
-			*z = mCurrent / mRect.Width() + mRect.top;
-			if (mIndex == mCellCount)
-				mState = 2;
-			return true;
-		}
-		mState = 2;
-		return false;
-	}
-
-private:
-	uint8_t mState;                 // 2 = finished
-	bool mbUseStep;                 // too many cells for the list
-	bool mbRectChanged;
-	SC4Rect<int32_t> mRect;         // +0x04
-	int32_t mCellCount;             // +0x14
-	std::vector<uint16_t> mCells;   // +0x18
-	int32_t mIndex;                 // +0x24
-	int32_t mCurrent;               // +0x28
-	int32_t mStep;                  // +0x2C
-};
 
 extern cRZRandomSuper gRandom_006E63C0;   // 0x00B49BD0
 
@@ -101,7 +54,7 @@ private:
 	cISC4ShortGrid_006E63C0 *mWaterMap;                           // +0x54
 	cISC4ShortGrid_006E63C0 *mGarbageMap;                         // +0x58
 	uint8_t pad_0x5C[0x78 - 0x5c];
-	cRandomCellIterator_006E63C0 mTractIterator;                  // +0x78
+	RandomIterator mTractIterator;                  // +0x78
 	std::vector<cISC4VisualEffect *> mWaterEffects;      // +0xA8, one per tract of 8 x 8 cells
 	std::vector<cISC4VisualEffect *> mAirEffects;        // +0xB4
 	std::vector<cISC4VisualEffect *> mRadiationEffects;  // +0xC0

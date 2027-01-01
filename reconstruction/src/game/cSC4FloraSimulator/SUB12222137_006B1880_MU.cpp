@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cRZRandom.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 template <class T> class SC4Alloc_006B1880
 {
@@ -41,26 +42,6 @@ public:
 };
 
 
-// Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
-class cRandomCellIterator_006B1880
-{
-public:
-	cRandomCellIterator_006B1880()
-		: mState_006B1880(1), mbUseStep_006B1880(true), mbRectChanged_006B1880(true), mRect(0, 0, 0, 0), mCellCount_006B1880(0), mIndex_006B1880(0), mCurrent_006B1880(0), mStep_006B1880(1)
-	{
-	}
-
-private:
-	uint8_t mState_006B1880;                 // 2 = finished
-	bool mbUseStep_006B1880;                 // too many cells for the list
-	bool mbRectChanged_006B1880;
-	SC4Rect<int32_t> mRect;                // +0x04
-	int mCellCount_006B1880;                 // +0x14
-	std::vector<uint16_t> mCells;   // +0x18
-	int mIndex_006B1880;                     // +0x24
-	int mCurrent_006B1880;                   // +0x28
-	int mStep_006B1880;                      // +0x2C
-};
 
 class cSC4FloraSimulator_006B1880 : public cISC4FloraSimulator_006B1880, public cIGZMessageTarget2_006B1880, public cIGZSerializable_006B1880
 {
@@ -82,7 +63,7 @@ private:
 	float field_0x30_006B1880, field_0x34_006B1880;
 	int field_0x38_006B1880, field_0x3c_006B1880, field_0x40_006B1880, field_0x44_006B1880, field_0x48_006B1880, field_0x4c_006B1880;
 	bool field_0x50_006B1880;
-	cRandomCellIterator_006B1880 mCellIterator_006B1880;  // +0x54
+	RandomIterator mCellIterator_006B1880;  // +0x54
 	int field_0x84;
 	cRZRandom mRandom_006B1880;             // +0x88
 	float field_0xa0_006B1880;

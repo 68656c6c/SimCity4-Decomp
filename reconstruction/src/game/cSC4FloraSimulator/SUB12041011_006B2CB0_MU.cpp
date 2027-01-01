@@ -8,11 +8,11 @@
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "RandomIterator.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccList_006B2CB0;
 struct CellPoint_006B2CB0 { int x, z; };
 struct cISC4Switch_006B2CB0 { virtual void s0_006B2CB0(); virtual void s1(); virtual void s2(); virtual void s3_006B2CB0(); virtual void s4_006B2CB0(); virtual bool IsOn(); };
-struct CellIterator_006B2CB0 { bool Next(int *x, int *z); void Advance(int n); };
 struct PlantRecord_006B2CB0 { char unknown_0x00[0x16c]; unsigned char flags; };
 extern std::vector<unsigned> g_plantIDs_006B2CB0;
 extern std::map<unsigned, PlantRecord_006B2CB0 *> g_plants_006B2CB0;
@@ -31,8 +31,8 @@ struct Flora_006B2CB0 {
     unsigned removeCount;
     unsigned seedCount;
     char unknown_0x50[4];
-    CellIterator_006B2CB0 cells;
-    char pad_0x55[0x88 - 0x55];
+    RandomIterator cells;
+    int unknown_0x84;
     cRZRandom rng;
     void RemovePlant_006B2CB0(cIGZUnknown *p);
     void SeedPlant_006B2CB0(unsigned id, float x, float z);
@@ -48,7 +48,7 @@ void Flora_006B2CB0::Update()
     while (n)
     {
         CellPoint_006B2CB0 lo;
-        if (cells.Next(&lo.x, &lo.z))
+        if (cells.GetNext(&lo.x, &lo.z))
         {
             lo.x *= 2;
             lo.z *= 2;
@@ -77,7 +77,7 @@ void Flora_006B2CB0::Update()
             n--;
         }
         else
-            cells.Advance(1);
+            cells.Reset(true);
     }
     if (seeding && sw && sw->IsOn())
     {

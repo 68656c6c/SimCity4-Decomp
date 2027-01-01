@@ -5,39 +5,10 @@
 #include <stdlib.h>
 #include "cISC4LotManager.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 
 // Visits the cells of a rectangle in random order (as in 0x0075E820 and 0x00729900).
-class cRandomCellIterator_00707FB0
-{
-public:
-	cRandomCellIterator_00707FB0()
-		: state(1), useStep_00707FB0(true), isRectChanged_00707FB0(true), rect(0, 0, 0, 0), cellCount_00707FB0(0), index(0), current(0), step(1)
-	{
-	}
-	void SetArea(const SC4Rect<int32_t> &area)   // the body of 0x0049C820
-	{
-		rect = area;
-		if (rect.right < rect.left)
-			rect.right = rect.left;
-		if (rect.bottom < rect.top)
-			rect.bottom = rect.top;
-		isRectChanged_00707FB0 = true;
-	}
-	void Reset(bool restart);         // 0x0049D1C0
-	bool GetNextCell(int &x, int &z);   // 0x0049CB10
-
-private:
-	uint8_t state;                 // 2 = finished
-	bool useStep_00707FB0;
-	bool isRectChanged_00707FB0;
-	SC4Rect<int32_t> rect;                // +0x04
-	int cellCount_00707FB0;                 // +0x14
-	std::vector<uint16_t> cells;   // +0x18
-	int index;                     // +0x24
-	int current;                   // +0x28
-	int step;                      // +0x2C
-};
 
 class cSimGrid_00707FB0
 {
@@ -68,10 +39,10 @@ private:
 	std::set<cISC4Lot *> lots;      // +0xcc
 };
 
-// The original has a function-local `static cRandomCellIterator_00707FB0 iterator;`. It is spelled out here (guard,
+// The original has a function-local `static RandomIterator iterator;`. It is spelled out here (guard,
 // constructor, atexit) because the build binds the compiler's name _$E2 for the exit function elsewhere.
 extern unsigned int DAT_00b4b0c8_00707FB0;             // guard, bit 0
-extern cRandomCellIterator_00707FB0 DAT_00b4b098_00707FB0;
+extern RandomIterator DAT_00b4b098_00707FB0;
 void __cdecl Dtor_00A7D290_00707FB0();                 // frees the cell list
 
 // Collects the lots on the tiles of one simulation grid cell.
@@ -81,15 +52,15 @@ void cLotCollector_00707FB0::CollectLots()
 	if (!(DAT_00b4b0c8_00707FB0 & 1))
 	{
 		DAT_00b4b0c8_00707FB0 |= 1;
-		new (&DAT_00b4b098_00707FB0) cRandomCellIterator_00707FB0;
+		new (&DAT_00b4b098_00707FB0) RandomIterator;
 		atexit(Dtor_00A7D290_00707FB0);
 	}
-	cRandomCellIterator_00707FB0 &iterator = DAT_00b4b098_00707FB0;
+	RandomIterator &iterator = DAT_00b4b098_00707FB0;
 	int shift = gridOwner->GetGrid()->GetCellShift();
 	iterator.SetArea(SC4Rect<int32_t>(cellX << shift, cellZ << shift, ((cellX + 1) << shift) - 1, ((cellZ + 1) << shift) - 1));
 	iterator.Reset(true);
 	int x, z;
-	while (iterator.GetNextCell(x, z))
+	while (iterator.GetNext(&x, &z))
 	{
 		cISC4Lot *lot = lotManager->GetLot(x, z, false);
 		if (lot)

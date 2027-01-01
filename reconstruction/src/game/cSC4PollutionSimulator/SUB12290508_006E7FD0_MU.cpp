@@ -11,6 +11,7 @@
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 class cISCPropertyHolder;
 class cISCProperty;
@@ -46,25 +47,6 @@ public:
 	virtual uint32_t GetHeight();   // +0x34
 };
 
-// Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
-class cRandomCellIterator_006E7FD0
-{
-public:
-	bool IsFinished() const { return mState == 2; }
-	void Restart(bool reshuffle);  // 0x0049D1C0
-	bool GetNext(int *x, int *z);  // 0x0049CB10
-
-private:
-	unsigned char mState;           // 2 = finished
-	bool mbUseStep;
-	bool mbRectChanged;
-	SC4Rect<int32_t> mRect;         // +0x04
-	int mCellCount;                 // +0x14
-	unsigned short *mCells[3];      // +0x18
-	int mIndex;                     // +0x24
-	int mCurrent;                   // +0x28
-	int mStep;                      // +0x2C
-};
 
 // air, water and garbage factors of one zone type
 struct PollutionFactors_006E7FD0
@@ -162,7 +144,7 @@ private:
 	int field_0x1B0;                          // +0x1B0
 	char pad_0x1B4[0x20];
 	uint32_t mCellsPerDay;                    // +0x1D4
-	cRandomCellIterator_006E7FD0 mCellIterator;        // +0x1D8
+	RandomIterator mCellIterator;        // +0x1D8
 	char pad_0x208[0x24];
 	int mGarbageSupply;                       // +0x22C
 	int mGarbageCapacity;                     // +0x230
@@ -468,7 +450,7 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 
 		if (mCellIterator.IsFinished())
 		{
-			mCellIterator.Restart(true);
+			mCellIterator.Reset(true);
 			EndOfCycle();
 		}
 		int nextX, nextZ;

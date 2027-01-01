@@ -2,6 +2,7 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
+#include "RandomIterator.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -45,25 +46,6 @@ struct cISC4SimGrid_006E7130 {
     virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual int GetTractCountX();
     virtual int GetTractCountZ();
-};
-struct cRect_006E7130 { long l, t, r, b;
-    cRect_006E7130(long a, long b_, long c, long d) : l(a), t(b_), r(c), b(d) {} };
-struct RandomIterator_006E7130 {
-    bool mbStarted, mbShuffle, mbDirty, m3;
-    cRect_006E7130 rc;
-    void Reset(bool b);
-    bool GetNext(long* x, long* z);
-    __forceinline void SetRect(const cRect_006E7130& x)
-    {
-        rc = x;
-        if (rc.r < rc.l) rc.r = rc.l;
-        if (rc.b < rc.t) rc.b = rc.t;
-        mbDirty = true;
-    }
-    __forceinline void SetShuffle(bool b)
-    {
-        if (mbShuffle != b) { mbShuffle = b; mbDirty = true; }
-    }
 };
 struct IAudio_006E7130 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -169,8 +151,7 @@ struct cSC4PollutionSimulator_006E7130 {
     long m60, m64;
     char pad_0x68[0x74 - 0x68];
     std::list<long> m74;
-    RandomIterator_006E7130 m78;
-    char pad_0x8c[0xa8 - 0x8c];
+    RandomIterator m78;
     std::vector<long> ma8, mb4, mc0, mcc;
     AutoRef_006E7130<IAuraTable_006E7130> md8;
     char pad_0xdc[0xfc - 0xdc];
@@ -187,8 +168,7 @@ struct cSC4PollutionSimulator_006E7130 {
     long m1b0, m1b4, m1b8, m1bc;
     char pad_0x1c0[0x1d4 - 0x1c0];
     long m1d4;
-    RandomIterator_006E7130 m1d8;
-    char pad_0x1ec[0x208 - 0x1ec];
+    RandomIterator m1d8;
     bool m208, m209, m20a, m20b;
     char pad_0x20c[0x22c - 0x20c];
     long m22c, m230;
@@ -259,10 +239,10 @@ bool cSC4PollutionSimulator_006E7130::Init()
         m120 = 0;
         mfc = m74.size();
         m1d4 = (m40[0]->GetTractCountZ() * m40[0]->GetTractCountX()) / (gB49b90_006E7130 >> 1);
-        m1d8.SetShuffle(false);
-        m1d8.SetRect(cRect_006E7130(0, 0, m40[0]->GetTractCountX() - 1, m40[0]->GetTractCountZ() - 1));
+        m1d8.SetUseStep(false);
+        m1d8.SetArea(SC4Rect<int32_t>(0, 0, m40[0]->GetTractCountX() - 1, m40[0]->GetTractCountZ() - 1));
         m1d8.Reset(true);
-        long x, z;
+        int32_t x, z;
         m1d8.GetNext(&x, &z);
         m60 = x * 2;
         m64 = z * 2;
@@ -304,8 +284,8 @@ bool cSC4PollutionSimulator_006E7130::Init()
             mc0[j] = 0;
             mcc[j] = 0;
         }
-        m78.SetShuffle(true);
-        m78.SetRect(cRect_006E7130(0, 0, w - 1, h - 1));
+        m78.SetUseStep(true);
+        m78.SetArea(SC4Rect<int32_t>(0, 0, w - 1, h - 1));
         if (!md8)
         {
             md8 = gTables_006E7130->Create(0x6a42a8f5, 0x4a357eaf);

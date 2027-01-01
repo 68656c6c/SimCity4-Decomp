@@ -1,6 +1,7 @@
 #include "gzcom.h"
 #include "SC4Rect.h"
 #include <vector>
+#include "RandomIterator.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -26,36 +27,6 @@ struct G49_0049D390 {
 };
 struct cISC4App_0049D390 { V16 V16 V16 V16 V4 V1 virtual void s69(void *, int); };
 struct F49_0049D390 { void FUN_005ea080(); };
-class cRandomCellIterator_0049D390
-{
-public:
-	void SetArea(const SC4Rect<int32_t> &area)
-	{
-		rect = area;
-		if (rect.right < rect.left)
-			rect.right = rect.left;
-		if (rect.bottom < rect.top)
-			rect.bottom = rect.top;
-		isRectChanged = true;
-	}
-	void SetUseStep(bool useStep_)
-	{
-		if (useStep != useStep_)
-		{
-			useStep = useStep_;
-			isRectChanged = true;
-		}
-	}
-	void Reset(bool restart);   // 0x0049D1C0
-private:
-	unsigned char state;
-	bool useStep;
-	bool isRectChanged;
-	SC4Rect<int32_t> rect;
-	int cellCount;
-	std::vector<unsigned short> cells;
-	int index, current, step;
-};
 // 0x0c bytes, two vtables: 0x00A8F694 and 0x00A8F67C
 class cViewControlBase_0049D390
 {
@@ -81,7 +52,7 @@ extern char PTR_FUN_00a8f694_0049D390;
 extern char PTR_FUN_00a8f67c_0049D390;
 struct C49_0049D390 {
     void *vt; bool inited; char pad5[0x23]; char m28[4]; G49_0049D390 *m2c; G49_0049D390 *m30; G49_0049D390 *m34; G49_0049D390 *m38;
-    int m3c, m40, m44; cRandomCellIterator_0049D390 cellIterator; int m78; char pad7c[4];
+    int m3c, m40, m44; RandomIterator cellIterator; int m78; char pad7c[4];
     SC4Rect<int32_t> m80; char pad90[0xc]; int m9c, ma0; bool ma4;
     void Init_005FB1D0_0049D390();
     char FUN_005fb130_0049D390();

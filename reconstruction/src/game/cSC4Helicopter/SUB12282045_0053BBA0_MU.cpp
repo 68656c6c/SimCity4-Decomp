@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4CrimeSimulator.h"
 #include "cISC4TrafficSimulator.h"
+#include "RandomIterator.h"
 #pragma intrinsic(sqrt, fabs)
 #include "cS3DVector3.h"
 #include "SC4Rect.h"
@@ -34,55 +35,6 @@ typedef std::list<cS3DVector3> TargetList_0053BBA0;
 extern TargetList_0053BBA0 gTargets_0053BBA0;                        // 0x00B2289C, the places that a helicopter already flies to
 
 // Visits the cells of a rectangle in random order.
-class cRandomCellIterator_0053BBA0
-{
-public:
-	cRandomCellIterator_0053BBA0();                                // 0x0049CF50
-	void SetArea(int left, int top, int right, int bottom);   // 0x0049C860
-	void Reset(bool reshuffle);                           // 0x0049D1C0
-
-	// 0x0049CB10; the body is visible, so cl knows that x and z do not escape
-	bool GetNext(int *x, int *z)
-	{
-		if (mState == 2)
-			return false;
-		if (!mbUseStep)
-		{
-			int size = mCells.size();
-			if (mIndex < size)
-			{
-				uint16_t cell = mCells[mIndex++];
-				*x = (uint8_t)(cell >> 8);
-				*z = (uint8_t)cell;
-				if (mIndex == size)
-					mState = 2;
-				return true;
-			}
-		}
-		else if (++mIndex <= mCellCount)
-		{
-			mCurrent = (mStep + mCurrent) % mCellCount;
-			*x = mCurrent % mRect.Width() + mRect.left;
-			*z = mCurrent / mRect.Width() + mRect.top;
-			if (mIndex == mCellCount)
-				mState = 2;
-			return true;
-		}
-		mState = 2;
-		return false;
-	}
-
-private:
-	uint8_t mState;                 // 2 = finished
-	bool mbUseStep;                 // too many cells for the list
-	bool mbRectChanged;
-	SC4Rect<int32_t> mRect;                // +0x04
-	int mCellCount;             // +0x14
-	std::vector<uint16_t> mCells;   // +0x18
-	int mIndex;                 // +0x24
-	int mCurrent;               // +0x28
-	int mStep;                  // +0x2C
-};
 
 // the grid class of matched 0x006FD260 (GetCellSize at +0x38)
 struct cCongestionMap_0053BBA0
@@ -255,7 +207,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 	{
 		ClearTarget();
 		cCongestionMap_0053BBA0 *map = reinterpret_cast<cCongestionMap_0053BBA0 *>(gTrafficSimulator_0053BBA0->GetCongestionMap());
-		cRandomCellIterator_0053BBA0 cells;
+		RandomIterator cells;
 		cells.SetArea(0, 0, (int)map->GetCellSizeX(), (int)map->GetCellSizeZ());
 		cells.Reset(true);
 		int x, z;
