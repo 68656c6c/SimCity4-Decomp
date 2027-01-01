@@ -1,0 +1,1 @@
+00938D8E	68656c6c	Claude Opus 5.6 No gain (0.000, two jump targets left). About 2,500 more texts, compared with jump targets: numbers held in local variables (the lever of 00910E18), one by one, in pairs and grouped, and a random search over statements, conditions, ?: and if/else. Neither jump turns.
