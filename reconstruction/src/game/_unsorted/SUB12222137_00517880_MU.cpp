@@ -5,27 +5,8 @@
 #include "gzcom.h"
 #include "cIGZMessageServer2.h"
 #include "cISC4AutomataController.h"
+#include "cRZMessage2Standard.h"
 
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                         // 0x009134D6
-	static void *operator new(unsigned int size);  // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_00517880() const;
-	virtual void SetType(uint32_t type);           // +0x14
-	virtual bool OpEq_00517880(const cIGZMessage2 &other) const;
-	virtual bool OpLess_00517880(const cIGZMessage2 &other) const;
-	virtual bool GetHasData1_00517880() const;
-	virtual uint32_t GetData1_00517880() const;
-	virtual void *GetVoid1_00517880() const;
-	virtual void SetData1_00517880(uint32_t data);
-	virtual void SetVoid1(void *data);             // +0x30
-	char pad_0x04[0x2c - 4];
-};
 extern cIGZMessageServer2 *gMessageServer_00517880;   // 0x00B43CCC
 
 class cSC4ControllerGrid_00517880
@@ -63,7 +44,7 @@ bool cSC4AutomataControllerManager_00517880::RemoveController(cISC4AutomataContr
 				members.erase(found);
 
 				cIGZMessageServer2 *server = gMessageServer_00517880;
-				cIGZMessage2 *message = new cIGZMessage2;
+				cRZMessage2Standard *message = new cRZMessage2Standard;
 				message->AddRef();
 				message->SetType(0xea298d50);
 				message->SetVoid1(controller);

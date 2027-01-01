@@ -18,6 +18,7 @@
 #include "cGZWin.h"
 #include "cISC4Simulator.h"
 #include "cISC4City.h"
+#include "cRZMessage2Standard.h"
 
 class cSC4ViewInputControlLabelTool_007F1C10 : public cISC4ViewInputControl
 {
@@ -297,18 +298,6 @@ public:
 	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10();
 	virtual void ToggleSignsAndLabels();                         // +0x24
 	virtual bool AreSignsAndLabelsVisible();                         // +0x28
-};
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	static void *operator new(size_t size);
-	cIGZMessage2();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007F1C10(); virtual uint32_t GetType_007F1C10();
-	virtual void SetType(uint32_t type);      // +0x14
-	char pad_0x04[0x28];
 };
 
 class cIGZGraphicsWindowManager_007F1C10 : public cIGZUnknown
@@ -693,7 +682,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		cIGZMessageServer2 *messageServer = DAT_00b43ccc_007F1C10;
 		if (messageServer)
 		{
-			cIGZMessage2 *message = new cIGZMessage2;
+			cRZMessage2Standard *message = new cRZMessage2Standard;
 			message->AddRef();
 			message->SetType(0x277a9364);
 			messageServer->MessagePost(message, 0);

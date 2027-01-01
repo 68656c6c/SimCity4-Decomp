@@ -5,10 +5,7 @@
 #include "cISC4App.h"
 #include "cISC4City.h"
 #include "cIGZWinMessageTarget.h"
-
-class cIGZMessage2;
-class cGZMessage;
-template <class T> class cRZAutoRefCount;
+#include "cRZMessage2Standard.h"
 
 // pauses the game while a dialog is up
 class cSC4AutoGamePause_004546B0
@@ -22,21 +19,6 @@ public:
 uint32_t ShowMessageDialog_004546B0(uint32_t textID, uint32_t captionID);   // 0x0078E2F0, returns the id of the button pressed
 bool RZIsKeyDownNow_004546B0(uint32_t key);                                 // 0x00891AE4
 
-#undef SLOT4
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                         // 0x009134D6
-	static void *operator new(unsigned int size);  // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_004546B0() const;
-	virtual void SetType(uint32_t type);           // +0x14
-	char pad_0x04[0x2c - 4];
-};
 extern cIGZMessageServer2 *gMessageServer_004546B0;   // 0x00B43CCC
 
 class cSC4App_004546B0 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App
@@ -81,7 +63,7 @@ bool cSC4App_004546B0::RequestQuit(bool showDialog, bool saveFirst)
 	}
 
 	cIGZMessageServer2 *server = gMessageServer_004546B0;
-	cIGZMessage2 *message = new cIGZMessage2;
+	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)
 		message->AddRef();
 	message->SetType(0x29a89b05);
