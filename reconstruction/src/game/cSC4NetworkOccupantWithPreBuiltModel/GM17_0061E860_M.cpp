@@ -1,18 +1,17 @@
-struct G17RP { char unknown_0x00[0x1fc]; char val; };
-struct G17RS { char unknown_0x00[0x18]; G17RP *p; };
-extern G17RS *DAT_00b43cc4;
-struct G17Bs { void F0061a850(int a, int b); };
-struct G17Mo { void F0061e340(bool b); };
-struct G17Tl { void Draw(int a, int b); };
+#include "cSC4NetworkOccupant.h"
+
+struct tDrawPreferenceValues { char pad_0x00[0x1fc]; int32_t shadowDetail; };                    // the names of the two types are ours
+struct tDrawPreferences { char pad_0x00[0x18]; tDrawPreferenceValues *values; };
+extern tDrawPreferences *DAT_00b43cc4;
+
 #pragma code_seg(".text$0061E860")
-void G17Tl::Draw(int a, int b)
+int32_t cSC4NetworkOccupantWithPreBuiltModel::Draw(SC4DrawContext *context, bool highlighted)
 {
-    char c = DAT_00b43cc4->p->val;
-    char *t = (char *)this;
-    if (c != t[-0x13]) {
-        ((G17Mo *)(t - 0x1d4))->F0061e340(true);
-        t[-0x13] = c;
-    }
-    ((G17Bs *)(t - 0x58))->F0061a850(a, b);
+	int8_t shadowDetail = (int8_t)DAT_00b43cc4->values->shadowDetail;
+	if (shadowDetail != lastShadowDetail) {
+		UpdateShadow(true);
+		lastShadowDetail = shadowDetail;
+	}
+	return cSC4NetworkOccupant::Draw(context, highlighted);
 }
 #pragma code_seg()

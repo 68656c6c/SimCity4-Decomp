@@ -10,12 +10,14 @@
 #include <vector>
 #include "cIGZSerializable.h"
 #include "cISC4NetworkOccupant.h"
+#include "cRZAutoRefCount.h"
 #include "cS3DModelInstanceBasic.h"
 #include "cS3DTransform.h"
 #include "cS3DVector3.h"
 #include "cSC4Occupant.h"
 
 class cISC4LightingManager;
+class cISCResExemplar;
 class cS3DTextureBinding;
 struct cSC4PackedRenderState;
 class SC4DrawContext;
@@ -229,6 +231,117 @@ struct cSC4NetworkOccupant::CheckLayout
 	typedef char Size[sizeof(cSC4NetworkOccupant) == 0x180 ? 1 : -1];
 	typedef char TriangleSize[sizeof(tTriangle) == 0x4c ? 1 : -1];
 	typedef char EdgeStoreSize[sizeof(cSC4EdgeConnectionStore) == 0x10 ? 1 : -1];
+};
+
+// cSC4NetworkOccupantWithPreBuiltModel (0x1d8 bytes): a piece with a model of its own, and a second one for a support.
+// SC4000/SC4Networks/source/SC4NetworkOccupantWithPreBuiltModel.cpp in the Mac builds. Class tables 0x00AA7038
+// (82 slots, one of its own), 0x00AA6FB0, 0x00AA6F94, 0x00AA6F30, 0x00AA6F18, 0x00AA6F14 and 0x00AA6EC8. The ground of the cell is two planes, one on each side
+// of the diagonal. A plane is a slope along x, a slope along z and the height at the middle of the cell, above GetPosition().
+class cSC4NetworkOccupantWithPreBuiltModel : public cSC4NetworkOccupant
+{
+public:
+	cSC4NetworkOccupantWithPreBuiltModel();   // 0x0061E1A0
+
+	static void *operator new(size_t size);   // 0x0061D200
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x0061D060
+	virtual uint32_t AddRef();    // 0x0065A860
+	virtual uint32_t Release();   // 0x0065A870
+
+	virtual bool Shutdown();                                                             // 0x0061D0D0
+	virtual bool IsManagedGlobally() const;                                              // 0x00648F00
+	virtual bool HasViewDependentModel();                                                // 0x00648F00
+	virtual void GetModelInstances(int32_t zoom, int32_t rotation, cIS3DModelInstance **models, int32_t capacity, int32_t *count); // 0x0061E8A0
+	virtual cISC4PathInfo *GetPathInfo();                                                // 0x0061D380
+	virtual float GetAltitude(float x, float z) const;                                   // 0x0061D790
+	virtual cS3DVector3 GetNormal(float x, float z) const;                               // 0x0061D840
+	virtual void SetTranslucency(bool translucent, uint8_t alpha);                       // 0x0061D540
+	virtual void SetLit(bool lit);                                                       // 0x0061F4A0
+	virtual void TransformNode(cS3DVector3 &vector);                                     // 0x0061D660
+	virtual bool IsSupportPylonPresent() const;                                          // 0x0061D040
+
+	virtual bool Init();                                                // 0x0061DB00
+	virtual uint8_t SetVisibility(bool visible, bool sendMessage);      // 0x0061F430; this one and the next leave no result in the program
+	virtual cISC4Occupant *SetAllFlags(uint32_t flags);                 // 0x0061F460
+	virtual bool Write(cIGZOStream &stream);                            // 0x0061D8E0
+	virtual bool Read(cIGZIStream &stream);                             // 0x0061D9B0
+	virtual uint32_t GetGZCLSID();                                      // 0x00604E50
+
+	virtual int32_t Draw(SC4DrawContext *context, bool highlighted);    // 0x0061E860
+
+	virtual ~cSC4NetworkOccupantWithPreBuiltModel();   // 0x00604CA0
+
+	virtual void UpdateLighting(cISC4LightingManager *lightingManager);              // 0x0061F480
+	virtual void ComputeBoundingBox(cS3DVector3 *minCorner, cS3DVector3 *maxCorner); // 0x0061DB50
+
+	virtual void OnModelCreated(cIS3DModelInstance *model);   // slot 81, 0x00648F10, our name: GetModelInstances() calls it with a new main model, not with the one of the support
+
+	void AddModel(cISCResExemplar *exemplar, const float *offset, uint8_t rotationAndFlip);   // 0x0061D120
+	void AddSupportModel(uint32_t modelID, float angle, cS3DVector3 offset);                  // 0x0061D340
+	void RecomputeShearTransform();                                                           // 0x0061D230
+	void UpdateShadow(bool force);                                                            // 0x0061E340
+
+	float modelOffset[3];                // +0x178, AddModel(); no cS3DVector3: the constructor does not fill it
+	cS3DVector3 firstPlane;              // +0x184, RecomputeShearTransform()
+	cS3DVector3 secondPlane;             // +0x190
+	uint32_t supportModelID;             // +0x19c, AddSupportModel()
+	float supportAngle;                  // +0x1a0
+	cS3DVector3 supportOffset;           // +0x1a4
+	uint32_t shadowTexture;              // +0x1b0, UpdateShadow() takes it instead of PieceId() when it is not 0
+	uint8_t shadowRotationAndFlip;       // +0x1b4
+	int32_t shadowID;                    // +0x1b8, UpdateShadow(): the shadow on the ground, -1 for none, -2 when there is nothing to draw
+	int32_t waterShadowID;               // +0x1bc, the same for the shadow on water
+	int8_t lastZoom;                     // +0x1c0, GetModelInstances()
+	int8_t lastShadowDetail;             // +0x1c1, Draw()
+	cRZAutoRefCount<cIS3DModelInstance> model;          // +0x1c4, GetModelInstances()
+	cRZAutoRefCount<cIS3DModelInstance> supportModel;   // +0x1c8
+
+private:
+	struct CheckLayout;
+};
+
+struct cSC4NetworkOccupantWithPreBuiltModel::CheckLayout
+{
+	typedef char AtModelOffset[offsetof(cSC4NetworkOccupantWithPreBuiltModel, modelOffset) == 0x178 ? 1 : -1];
+	typedef char AtShadowTexture[offsetof(cSC4NetworkOccupantWithPreBuiltModel, shadowTexture) == 0x1b0 ? 1 : -1];
+	typedef char AtModel[offsetof(cSC4NetworkOccupantWithPreBuiltModel, model) == 0x1c4 ? 1 : -1];
+	typedef char Size[sizeof(cSC4NetworkOccupantWithPreBuiltModel) == 0x1d8 ? 1 : -1];
+};
+
+// cSC4NetworkTunnelOccupant (0x1e0 bytes): the entrance of a tunnel. Class tables 0x00AA9308, 0x00AA9280, 0x00AA9264, 0x00AA9200, 0x00AA91E8, 0x00AA91E4 and
+// 0x00AA9198. SC4000/SC4Networks/source/SC4NetworkTunnelOccupant.cpp in the Mac builds.
+class cSC4NetworkTunnelOccupant : public cSC4NetworkOccupantWithPreBuiltModel
+{
+public:
+	cSC4NetworkTunnelOccupant();   // 0x006476F0
+
+	static void *operator new(size_t size);   // 0x00647230
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x00647170
+	virtual uint32_t AddRef();    // 0x006471A0
+	virtual uint32_t Release();   // 0x006471B0
+
+	virtual bool Shutdown();                    // 0x006474F0
+	virtual bool Init();                        // 0x006471C0
+	virtual bool Write(cIGZOStream &stream);    // 0x00647580
+	virtual bool Read(cIGZIStream &stream);     // 0x00647610
+	virtual uint32_t GetGZCLSID();              // 0x006472D0
+
+	virtual ~cSC4NetworkTunnelOccupant();   // 0x00647260
+
+	void SetOtherEndOccupant(cISC4NetworkOccupant *occupant);   // 0x00647530
+	cISC4NetworkOccupant *GetOtherEndOccupant();                // 0x00647570
+
+	cRZAutoRefCount<cISC4NetworkOccupant> otherEnd;   // +0x1d0
+
+private:
+	struct CheckLayout;
+};
+
+struct cSC4NetworkTunnelOccupant::CheckLayout
+{
+	typedef char AtOtherEnd[offsetof(cSC4NetworkTunnelOccupant, otherEnd) == 0x1d0 ? 1 : -1];
+	typedef char Size[sizeof(cSC4NetworkTunnelOccupant) == 0x1e0 ? 1 : -1];
 };
 
 #endif
