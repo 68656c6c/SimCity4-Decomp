@@ -60,16 +60,16 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	int Create(lua_State *L, unsigned flags, int cls);
 	bool Kill(lua_State *killer, int id);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -103,8 +103,18 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 	return &m->mgr;
 }
 
+namespace nsGZLua5ThreadLib
+{
+cLuaThreads *get_thread_registry(lua_State *L);
+int thread_id_param(lua_State *L);
+int Valid(lua_State *L);
+int wrap_internal(lua_State *L);
+int Create(lua_State *L);
+int Wrap(lua_State *L);
+}
+
 #pragma code_seg(".text$008BC430")
-int ThreadArg(lua_State *L)
+int nsGZLua5ThreadLib::thread_id_param(lua_State *L)
 {
 	int id = -1;
 	if (lua_gettop(L) > 0)
@@ -135,13 +145,13 @@ int LuaThreadSelf(lua_State *L)
 }
 
 #pragma code_seg(".text$008BC500")
-cLuaThreads *GetLuaThreads(lua_State *L)
+cLuaThreads *nsGZLua5ThreadLib::get_thread_registry(lua_State *L)
 {
 	return LuaThreadsOf(L);
 }
 
 #pragma code_seg(".text$008BC540")
-int cLuaThreads::Status(int id)
+int cLuaThreads::GetThreadStatus(int id)
 {
 	std::hash_map<int, sLuaThread>::iterator it = map.find(id);
 	if (it != map.end())
@@ -183,7 +193,7 @@ int cLuaThreads::GetClass(int id)
 }
 
 #pragma code_seg(".text$008BC700")
-lua_State *cLuaThreads::GetState(int id)
+lua_State *cLuaThreads::GetThreadContext(int id)
 {
 	std::hash_map<int, sLuaThread>::iterator it = map.find(id);
 	if (it != map.end())
@@ -192,10 +202,10 @@ lua_State *cLuaThreads::GetState(int id)
 }
 
 #pragma code_seg(".text$008BC740")
-int LuaThreadValid(lua_State *L)
+int nsGZLua5ThreadLib::Valid(lua_State *L)
 {
 	cFPUGuard guard;
-	int id = ThreadArg(L);
+	int id = nsGZLua5ThreadLib::thread_id_param(L);
 	cLuaThreads *m = LuaThreadsOf(L);
 	bool ok = id != -1 && m && m->IsValid(id);
 	lua_pushboolean(L, ok != 0);
@@ -207,7 +217,7 @@ int LuaThreadClass(lua_State *L)
 {
 	cFPUGuard guard;
 	cLuaThreads *m = LuaThreadsOf(L);
-	lua_pushnumber(L, (double)m->GetClass(ThreadArg(L)));
+	lua_pushnumber(L, (double)m->GetClass(nsGZLua5ThreadLib::thread_id_param(L)));
 	return 1;
 }
 
@@ -215,12 +225,12 @@ int LuaThreadClass(lua_State *L)
 int LuaThreadStatus(lua_State *L)
 {
 	cFPUGuard guard;
-	int id = ThreadArg(L);
+	int id = nsGZLua5ThreadLib::thread_id_param(L);
 	cLuaThreads *m = LuaThreadsOf(L);
 	const char *s = "invalid";
 	if (m)
 	{
-		switch (m->Status(id))
+		switch (m->GetThreadStatus(id))
 		{
 		case 0:
 			s = "dead";
@@ -242,7 +252,7 @@ int LuaThreadParent(lua_State *L)
 {
 	cFPUGuard guard;
 	cLuaThreads *m = LuaThreadsOf(L);
-	lua_pushnumber(L, (double)m->GetParentId(ThreadArg(L)));
+	lua_pushnumber(L, (double)m->GetParentId(nsGZLua5ThreadLib::thread_id_param(L)));
 	return 1;
 }
 
@@ -276,7 +286,7 @@ bool cLuaThreads::Init(cIGZLua5 *h, lua_State *L)
 }
 
 #pragma code_seg(".text$008BD040")
-int cLuaThreads::Resume(lua_State *L, int id, int nargs)
+int cLuaThreads::ResumeThread(lua_State *L, int id, int nargs)
 {
 	std::hash_map<int, sLuaThread>::iterator it = map.find(id);
 	if (it != map.end())
@@ -301,7 +311,7 @@ int cLuaThreads::Resume(lua_State *L, int id, int nargs)
 			t.flags &= ~0x10000000;
 		int resultCount = lua_gettop(co);
 		lua_xmove(co, L, resultCount);
-		if (canKill && Status(id) == 0)
+		if (canKill && GetThreadStatus(id) == 0)
 			Kill(co, id);
 		return r;
 	}
@@ -324,18 +334,18 @@ bool cLuaThreads::Shutdown()
 }
 
 #pragma code_seg(".text$008BD240")
-int LuaThreadWrapBody(lua_State *L)
+int nsGZLua5ThreadLib::wrap_internal(lua_State *L)
 {
 	lua_pushnumber(L, (double)(int)lua_tonumber(L, -10002));
 	lua_insert(L, 1);
 	cLuaThreads *m = LuaThreadsOf(L);
 	if (m)
-		m->Resume(L, (int)lua_tonumber(L, 1), lua_gettop(L) - 1);
+		m->ResumeThread(L, (int)lua_tonumber(L, 1), lua_gettop(L) - 1);
 	return lua_gettop(L) - 1;
 }
 
 #pragma code_seg(".text$008BD2C0")
-int LuaThreadCreate(lua_State *L)
+int nsGZLua5ThreadLib::Create(lua_State *L)
 {
 	cFPUGuard guard;
 	int id = -1;
@@ -381,11 +391,11 @@ int LuaThreadCreate(lua_State *L)
 }
 
 #pragma code_seg(".text$008BD460")
-int LuaThreadWrap(lua_State *L)
+int nsGZLua5ThreadLib::Wrap(lua_State *L)
 {
 	cFPUGuard guard;
-	LuaThreadCreate(L);
-	lua_pushcclosure(L, LuaThreadWrapBody, 1);
+	Create(L);
+	lua_pushcclosure(L, wrap_internal, 1);
 	return 1;
 }
 #pragma code_seg()

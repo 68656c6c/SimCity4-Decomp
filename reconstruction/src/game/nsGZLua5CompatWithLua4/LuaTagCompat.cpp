@@ -60,8 +60,10 @@ int TagNewTag(lua_State *L)
 	return 1;
 }
 
+namespace nsGZLua5CompatWithLua4
+{
 #pragma code_seg(".text$008BE990")
-int TagTag(lua_State *L)
+int Tag(lua_State *L)
 {
 	cFPUGuard guard;
 	lua_settop(L, 1);
@@ -74,7 +76,7 @@ int TagTag(lua_State *L)
 }
 
 #pragma code_seg(".text$008BEA30")
-int TagGlobals(lua_State *L)
+int Globals(lua_State *L)
 {
 	cFPUGuard guard;
 	lua_pushvalue(L, -10001);
@@ -82,7 +84,7 @@ int TagGlobals(lua_State *L)
 }
 
 #pragma code_seg(".text$008BEA80")
-static void TagGetTable(lua_State *L)
+static void PushTagMetaTableMap(lua_State *L)
 {
 	cFPUGuard guard;
 	lua_pushnumber(L, 1262289877.0);
@@ -98,7 +100,7 @@ static void TagGetTable(lua_State *L)
 }
 
 #pragma code_seg(".text$008BEB10")
-static const char *TagEventName(const char *name)
+static const char *Lua4EventToMetaMehod(const char *name)
 {
 	if (name)
 	{
@@ -135,7 +137,7 @@ static const char *TagEventName(const char *name)
 }
 
 #pragma code_seg(".text$008BEC80")
-int TagGetTagMethod(lua_State *L0)
+int GetTagMethod(lua_State *L0)
 {
 	lua_State *L = L0;
 	cFPUGuard guard;
@@ -144,11 +146,11 @@ int TagGetTagMethod(lua_State *L0)
 	{
 		const char *event = lua_tostring(L, -1);
 		int tag = (int)lua_tonumber(L, -2);
-		TagGetTable(L);
+		PushTagMetaTableMap(L);
 		lua_pushnumber(L, (double)tag);
 		lua_rawget(L, -2);
 		const char *mm;
-		if (lua_type(L, -1) == 5 && (mm = TagEventName(event)) != 0)
+		if (lua_type(L, -1) == 5 && (mm = Lua4EventToMetaMehod(event)) != 0)
 		{
 			lua_pushstring(L, mm);
 			lua_rawget(L, -2);
@@ -160,10 +162,10 @@ int TagGetTagMethod(lua_State *L0)
 }
 
 #pragma code_seg(".text$008BED40")
-static void TagGetMeta(lua_State *L, int tag)
+static void PushTagMetaTable(lua_State *L, int tag)
 {
 	cFPUGuard guard;
-	TagGetTable(L);
+	PushTagMetaTableMap(L);
 	int top = lua_gettop(L);
 	double key = tag;
 	lua_pushnumber(L, key);
@@ -183,34 +185,34 @@ static void TagGetMeta(lua_State *L, int tag)
 }
 
 #pragma code_seg(".text$008BEE20")
-int TagSetTag(lua_State *L)
+int SetTag(lua_State *L)
 {
 	cFPUGuard guard;
 	lua_settop(L, 2);
 	int tag = (int)lua_tonumber(L, -1);
 	lua_settop(L, -2);
-	TagGetMeta(L, tag);
+	PushTagMetaTable(L, tag);
 	lua_setmetatable(L, -2);
 	return 1;
 }
 
 #pragma code_seg(".text$008BEE90")
-void TagCallSetTag(lua_State *L, int tag)
+void lua_SetTag(lua_State *L, int tag)
 {
 	cFPUGuard guard;
-	lua_pushcclosure(L, TagSetTag, 0);
+	lua_pushcclosure(L, SetTag, 0);
 	lua_pushvalue(L, -2);
 	lua_pushnumber(L, (double)tag);
 	lua_pcall(L, 2, 0, 0);
 }
 
 #pragma code_seg(".text$008BEF00")
-int TagSetTagMethod(lua_State *L)
+int SetTagMethod(lua_State *L)
 {
 	cFPUGuard guard;
 	lua_settop(L, 3);
-	TagGetMeta(L, (int)lua_tonumber(L, -3));
-	const char *mm = TagEventName(lua_tostring(L, -3));
+	PushTagMetaTable(L, (int)lua_tonumber(L, -3));
+	const char *mm = Lua4EventToMetaMehod(lua_tostring(L, -3));
 	if (mm)
 	{
 		lua_pushstring(L, mm);
@@ -228,6 +230,8 @@ int TagSetTagMethod(lua_State *L)
 	return 1;
 }
 
+}   // namespace nsGZLua5CompatWithLua4
+
 class cLuaProvider   // (name inferred) hands out the Lua wrapper through slot 3
 {
 public:
@@ -237,18 +241,21 @@ public:
 	virtual cIGZLua5Thread *GetLua();
 };
 
-int TagGetTagMethod(lua_State *L);       // 0x008BEC80 (near miss, in f21_luatag_nm.cpp)
-int TagCopyTagMethods(lua_State *L);     // 0x008BEFE0 (near miss)
+namespace nsGZLua5CompatWithLua4
+{
+
+int GetTagMethod(lua_State *L);          // 0x008BEC80 (near miss, in f21_luatag_nm.cpp)
+int CopyTagMethods(lua_State *L);        // 0x008BEFE0 (near miss)
 #pragma code_seg(".text$008BEFE0")
-int TagCopyTagMethods(lua_State *L0)
+int CopyTagMethods(lua_State *L0)
 {
 	cFPUGuard guard;
 	lua_State *L = L0;
 	lua_settop(L, 2);
 	int to = (int)lua_tonumber(L, -2);
-	TagGetMeta(L, (int)lua_tonumber(L, -1));
+	PushTagMetaTable(L, (int)lua_tonumber(L, -1));
 	int top1 = lua_gettop(L);
-	TagGetMeta(L, to);
+	PushTagMetaTable(L, to);
 	int top2 = lua_gettop(L);
 	if (lua_type(L, -1) == 5 && lua_type(L, -1) == 5)
 	{
@@ -270,7 +277,7 @@ int TagCopyTagMethods(lua_State *L0)
 }
 
 #pragma code_seg(".text$008BF160")
-bool TagInstall(cLuaProvider *provider)
+bool OpenLib(cLuaProvider *provider)
 {
 	cFPUGuard guard;
 	cIGZLua5Thread *lua = provider->GetLua();
@@ -278,17 +285,18 @@ bool TagInstall(cLuaProvider *provider)
 		lua->AddRef();
 	if (!lua->DoString(gTagScript))
 	{
-		lua->Register(TagTag, "tag");
-		lua->Register(TagSetTag, "settag");
-		lua->Register(TagSetTagMethod, "settagmethod");
-		lua->Register(TagGetTagMethod, "gettagmethod");
+		lua->Register(Tag, "tag");
+		lua->Register(SetTag, "settag");
+		lua->Register(SetTagMethod, "settagmethod");
+		lua->Register(GetTagMethod, "gettagmethod");
 		lua->Register(TagNewTag, "newtag");
-		lua->Register(TagCopyTagMethods, "copytagmethods");
-		lua->Register(TagGlobals, "globals");
+		lua->Register(CopyTagMethods, "copytagmethods");
+		lua->Register(Globals, "globals");
 		lua->Release();
 		return true;
 	}
 	lua->Release();
 	return false;
 }
+}   // namespace nsGZLua5CompatWithLua4
 #pragma code_seg()

@@ -33,16 +33,16 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
 	int Create(lua_State *L, unsigned flags, int cls);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -78,9 +78,9 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 
 int LuaThreadResume(lua_State *L);   // 0x008BD170
 int LuaThreadKill(lua_State *L);     // 0x008BD4B0
-int LuaThreadCreate(lua_State *L);   // 0x008BD2C0
-int LuaThreadWrap(lua_State *L);     // 0x008BD460
-int LuaThreadValid(lua_State *L);    // 0x008BC740
+namespace nsGZLua5ThreadLib { int Create(lua_State *L); }   // 0x008BD2C0
+namespace nsGZLua5ThreadLib { int Wrap(lua_State *L); }   // 0x008BD460
+namespace nsGZLua5ThreadLib { int Valid(lua_State *L); }   // 0x008BC740
 int LuaThreadSelf(lua_State *L);     // 0x008BC490
 int LuaThreadStatus(lua_State *L);   // 0x008BC850
 int LuaThreadClass(lua_State *L);    // 0x008BC7D0
@@ -101,16 +101,16 @@ bool OpenCoroutineLib(cLuaHolderD3 *h)
 		s->PushCClosure(LuaThreadResume, 0);
 		s->RawSet(-3);
 		s->PushString("create");
-		s->PushCClosure(LuaThreadCreate, 0);
+		s->PushCClosure(nsGZLua5ThreadLib::Create, 0);
 		s->RawSet(-3);
 		s->PushString("wrap");
-		s->PushCClosure(LuaThreadWrap, 0);
+		s->PushCClosure(nsGZLua5ThreadLib::Wrap, 0);
 		s->RawSet(-3);
 		s->PushString("destroy");
 		s->PushCClosure(LuaThreadKill, 0);
 		s->RawSet(-3);
 		s->PushString("valid");
-		s->PushCClosure(LuaThreadValid, 0);
+		s->PushCClosure(nsGZLua5ThreadLib::Valid, 0);
 		s->RawSet(-3);
 		s->PushString("id");
 		s->PushCClosure(LuaThreadSelf, 0);

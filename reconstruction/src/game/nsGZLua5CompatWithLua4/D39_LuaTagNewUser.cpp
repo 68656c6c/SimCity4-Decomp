@@ -1,4 +1,4 @@
-// d39: lua tag-method helpers 0x8BEFE0 TagCopyTagMethods, 0x8BF100 TagNewUserTag (names inferred)
+// d39: lua tag-method helpers 0x8BF100 TagNewUserTag (names inferred)
 #include <stddef.h>
 #include <string.h>
 #include "gzcom.h"
@@ -15,7 +15,7 @@ void *lua_newuserdata(lua_State *L, size_t sz);
 
 // ---- SC4's Lua 4 style "tag" compatibility functions (names from the
 // registered Lua names). Each C function runs under the FPU precision guard.
-void TagCallSetTag(lua_State *L, int tag);   // 0x008BEE90
+namespace nsGZLua5CompatWithLua4 { void lua_SetTag(lua_State *L, int tag); }   // 0x008BEE90
 
 #pragma code_seg(".text$008BF100")
 void TagNewUserTag(lua_State *L, int value, int tag)
@@ -25,7 +25,7 @@ void TagNewUserTag(lua_State *L, int value, int tag)
 		tag = 0;
 	lua_newuserdata(L, 4);
 	*(int *)lua_touserdata(L, -1) = value;
-	TagCallSetTag(L, tag);
+	nsGZLua5CompatWithLua4::lua_SetTag(L, tag);
 }
 
 #pragma code_seg()

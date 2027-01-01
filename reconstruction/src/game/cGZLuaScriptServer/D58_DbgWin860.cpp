@@ -239,7 +239,7 @@ struct cDbgWinX : cDbgWinD3
 	bool Fn8B0A90(cRZString *a, cRZString *b);
 	void Fn8B2540(sInfoX *s);
 	bool Init();
-	bool Base8AED10();   // 0x008AED10 (thiscall in the original)
+	bool ScriptArgSetup();   // 0x008AED10 (thiscall in the original)
 	std::set<sInfoX *> sets;
 };
 
@@ -342,7 +342,7 @@ bool cDbgWinX::Init()
 		if (fw)
 			((cFw24 *)fw)->m(self + 4);
 	}
-	return Base8AED10();
+	return ScriptArgSetup();
 }
 #undef p34
 #undef p38

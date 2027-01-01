@@ -154,15 +154,15 @@ public:
 	virtual void Unref(int ref);   // slot 85
 	virtual void SetGlobal(const char *name);   // slot 86
 	virtual void GetGlobal(const char *name);   // slot 87
-	virtual int V88(int a);   // slot 88
-	virtual void V89(int a, const char *b);   // slot 89
-	virtual void V90(int a, const char *b);   // slot 90
-	virtual int V91();   // slot 91
-	virtual void V92(int a);   // slot 92
-	virtual int V93(int a, int b);   // slot 93
-	virtual int V94(int a);   // slot 94
-	virtual void V95(int a, int b);   // slot 95
-	virtual int V96(int a);   // slot 96
+	virtual int Tag(int a);   // slot 88
+	virtual void GetTagMethod(int a, const char *b);   // slot 89
+	virtual void SetTagMethod(int a, const char *b);   // slot 90
+	virtual int NewTag();   // slot 91
+	virtual void SetTag(int a);   // slot 92
+	virtual int CopyTagMethods(int a, int b);   // slot 93
+	virtual int CloneTag(int a);   // slot 94
+	virtual void PushUserTag(int a, int b);   // slot 95
+	virtual int ToUserTag(int a);   // slot 96
 	int tag;              // +4
 	lua_State *L;         // +8
 	cLuaHost *host;       // +0xC (reference counted)
@@ -175,7 +175,7 @@ typedef int (*LuaAuxFn)(cSCLua *self, int a, const char *b);
 class cLuaAux : public cIGZUnknown
 {
 public:
-	virtual cSCLua *AsSCLua() = 0;   // slot 3
+	virtual cSCLua *AsIGZLua5Thread() = 0;   // slot 3
 	virtual bool Open(int n) = 0;   // slot 4
 	virtual bool Close() = 0;   // slot 5
 	virtual int CreateThread(cSCLua **out, uint32_t flags, int n) = 0;   // slot 6
@@ -199,7 +199,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cSCLua *AsSCLua();
+	virtual cSCLua *AsIGZLua5Thread();
 	virtual bool Open(int n);   // 0x008B8890
 	virtual bool Close();   // 0x008B89B0
 	virtual int CreateThread(cSCLua **out, uint32_t flags, int n);   // 0x008B8A00
@@ -231,7 +231,7 @@ public:
 	virtual bool IsNumber(int idx) = 0;   // slot 14
 	virtual bool IsString(int idx) = 0;   // slot 15
 	virtual bool IsCFunction(int idx) = 0;   // slot 16
-	virtual int V88(int a) = 0;   // slot 17
+	virtual int Tag(int a) = 0;   // slot 17
 	virtual bool IsBoolean(int idx) = 0;   // slot 18
 	virtual bool Equal(int a, int b) = 0;   // slot 19
 	virtual bool LessThan(int a, int b) = 0;   // slot 20
@@ -242,28 +242,28 @@ public:
 	virtual size_t Strlen(int idx) = 0;   // slot 25
 	virtual lua_CFunction ToCFunction(int idx) = 0;   // slot 26
 	virtual void *ToUserData(int idx) = 0;   // slot 27
-	virtual int V96(int a) = 0;   // slot 28
+	virtual int ToUserTag(int a) = 0;   // slot 28
 	virtual bool ToBoolean(int idx) = 0;   // slot 29
 	virtual void PushNil() = 0;   // slot 30
 	virtual void PushNumber(double n) = 0;   // slot 31
 	virtual void PushLString(const char *s, size_t len) = 0;   // slot 32
 	virtual void PushString(const char *s) = 0;   // slot 33
 	virtual void PushCClosure(lua_CFunction fn, int n) = 0;   // slot 34
-	virtual void V95(int a, int b) = 0;   // slot 35
+	virtual void PushUserTag(int a, int b) = 0;   // slot 35
 	virtual void PushBoolean(bool b) = 0;   // slot 36
 	virtual void GetGlobal(const char *name) = 0;   // slot 37
 	virtual void GetTable(int idx) = 0;   // slot 38
 	virtual void RawGet(int idx) = 0;   // slot 39
 	virtual void RawGetI(int idx, int n) = 0;   // slot 40
 	virtual void GetGlobals() = 0;   // slot 41
-	virtual void V89(int a, const char *b) = 0;   // slot 42
+	virtual void GetTagMethod(int a, const char *b) = 0;   // slot 42
 	virtual void GetRef(int ref) = 0;   // slot 43
 	virtual void NewTable() = 0;   // slot 44
 	virtual void SetGlobal(const char *name) = 0;   // slot 45
 	virtual void SetTable(int idx) = 0;   // slot 46
 	virtual void RawSet(int idx) = 0;   // slot 47
 	virtual void RawSetI(int idx, int n) = 0;   // slot 48
-	virtual void V90(int a, const char *b) = 0;   // slot 49
+	virtual void SetTagMethod(int a, const char *b) = 0;   // slot 49
 	virtual int vfn_0xC8(int a) = 0;   // slot 50
 	virtual int vfn_0xCC(int a, int b) = 0;   // slot 51
 	virtual void RawCall(int nargs, int nresults) = 0;   // slot 52
@@ -273,9 +273,9 @@ public:
 	virtual int GetGCCount() = 0;   // slot 56
 	virtual int GetGCThreshold() = 0;   // slot 57
 	virtual void SetGCThreshold(int n) = 0;   // slot 58
-	virtual int V91() = 0;   // slot 59
-	virtual int V93(int a, int b) = 0;   // slot 60
-	virtual void V92(int a) = 0;   // slot 61
+	virtual int NewTag() = 0;   // slot 59
+	virtual int CopyTagMethods(int a, int b) = 0;   // slot 60
+	virtual void SetTag(int a) = 0;   // slot 61
 	virtual void Unref(int ref) = 0;   // slot 62
 	virtual int Next(int idx) = 0;   // slot 63
 	virtual int GetN(int idx) = 0;   // slot 64
@@ -284,7 +284,7 @@ public:
 	virtual void *PushNewUserData(size_t sz) = 0;   // slot 67
 	virtual void Register(lua_CFunction fn, const char *name) = 0;   // slot 68
 	virtual void V69(int a, int b) = 0;   // slot 69
-	virtual int V94(int a) = 0;   // slot 70
+	virtual int CloneTag(int a) = 0;   // slot 70
 	virtual bool IsFunction(int idx) = 0;   // slot 71
 	virtual bool IsTable(int idx) = 0;   // slot 72
 	virtual bool IsUserData(int idx) = 0;   // slot 73
@@ -309,7 +309,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x008806C0
 	virtual uint32_t AddRef();   // 0x00424B60
 	virtual uint32_t Release();   // 0x00424B70
-	virtual cSCLua *AsSCLua();
+	virtual cSCLua *AsIGZLua5Thread();
 	virtual cLuaAux *AsIGZLua5();
 	virtual bool Open(int n);
 	virtual bool Close();
@@ -325,7 +325,7 @@ public:
 	virtual bool IsBoolean(int idx);
 	virtual bool IsString(int idx);
 	virtual bool IsCFunction(int idx);
-	virtual int V88(int a);
+	virtual int Tag(int a);
 	virtual bool Equal(int a, int b);
 	virtual bool LessThan(int a, int b);
 	virtual int ToUint32(int idx);
@@ -335,28 +335,28 @@ public:
 	virtual size_t Strlen(int idx);
 	virtual lua_CFunction ToCFunction(int idx);
 	virtual void *ToUserData(int idx);
-	virtual int V96(int a);
+	virtual int ToUserTag(int a);
 	virtual bool ToBoolean(int idx);
 	virtual void PushNil();
 	virtual void PushNumber(double n);
 	virtual void PushLString(const char *s, size_t len);
 	virtual void PushString(const char *s);
 	virtual void PushCClosure(lua_CFunction fn, int n);
-	virtual void V95(int a, int b);
+	virtual void PushUserTag(int a, int b);
 	virtual void PushBoolean(bool b);
 	virtual void GetGlobal(const char *name);
 	virtual void GetTable(int idx);
 	virtual void RawGet(int idx);
 	virtual void RawGetI(int idx, int n);
 	virtual void GetGlobals();
-	virtual void V89(int a, const char *b);
+	virtual void GetTagMethod(int a, const char *b);
 	virtual void GetRef(int ref);
 	virtual void NewTable();
 	virtual void SetGlobal(const char *name);
 	virtual void SetTable(int idx);
 	virtual void RawSet(int idx);
 	virtual void RawSetI(int idx, int n);
-	virtual void V90(int a, const char *b);
+	virtual void SetTagMethod(int a, const char *b);
 	virtual void RawCall(int nargs, int nresults);
 	virtual int DoFile(const char *name);
 	virtual int DoString(const char *str);
@@ -364,9 +364,9 @@ public:
 	virtual int GetGCCount();
 	virtual int GetGCThreshold();
 	virtual void SetGCThreshold(int n);
-	virtual int V91();
-	virtual int V93(int a, int b);
-	virtual void V92(int a);
+	virtual int NewTag();
+	virtual int CopyTagMethods(int a, int b);
+	virtual void SetTag(int a);
 	virtual void Unref(int ref);
 	virtual int Next(int idx);
 	virtual void Error(const char *msg);
@@ -374,7 +374,7 @@ public:
 	virtual void *PushNewUserData(size_t sz);
 	virtual void Register(lua_CFunction fn, const char *name);
 	virtual void V69(int a, int b);
-	virtual int V94(int a);
+	virtual int CloneTag(int a);
 	virtual bool IsFunction(int idx);
 	virtual bool IsTable(int idx);
 	virtual bool IsUserData(int idx);
@@ -427,7 +427,7 @@ bool cSC4LuaHost::Close()
 }
 
 #pragma code_seg(".text$00880A40")
-cSCLua *cSC4LuaHost::AsSCLua()
+cSCLua *cSC4LuaHost::AsIGZLua5Thread()
 {
 	return this;
 }

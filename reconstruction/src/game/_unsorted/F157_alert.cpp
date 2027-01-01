@@ -30,15 +30,15 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;

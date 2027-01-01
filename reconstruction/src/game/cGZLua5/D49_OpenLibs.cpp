@@ -36,15 +36,15 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -95,7 +95,7 @@ struct cLuaHostImpl : public cIGZLua5
 	cLuaHostImpl *Self() { char *m = (char *)this - 0x1c; return m ? this : 0; }
 };
 void RegisterThreadFns8BD6A0(cLuaHostImpl *p);
-void RegisterTag8BF160(cLuaHostImpl *p);
+namespace nsGZLua5CompatWithLua4 { void OpenLib(cLuaHostImpl *p); }   // 0x008BF160
 #pragma code_seg(".text$008B8890")
 bool cLuaHostImpl::OpenLibs(unsigned flags)
 {
@@ -121,7 +121,7 @@ bool cLuaHostImpl::OpenLibs(unsigned flags)
 				if (flags & 0x20)
 					luaopen_table(STATE);
 				if (flags & 0x40)
-					{ cLuaHostImpl *h2; if (m) h2 = this; else h2 = 0; RegisterTag8BF160(h2); }
+					{ cLuaHostImpl *h2; if (m) h2 = this; else h2 = 0; nsGZLua5CompatWithLua4::OpenLib(h2); }
 				{ cLuaHostImpl *h3; if (m) h3 = this; else h3 = 0; RegisterThreadFns8BD6A0(h3); }
 				lua_settop(STATE, 0);
 				return true;

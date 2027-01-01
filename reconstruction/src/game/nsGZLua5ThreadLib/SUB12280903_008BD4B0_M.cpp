@@ -42,16 +42,16 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
 	int Create(lua_State *L, unsigned flags, int cls);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -85,7 +85,7 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 	return &m->mgr;
 }
 
-int ThreadArg(lua_State *L);   // 0x008BC430
+namespace nsGZLua5ThreadLib { int thread_id_param(lua_State *L); }   // 0x008BC430
 int LuaThreadKill(lua_State *L);     // 0x008BD4B0
 
 #pragma code_seg(".text$008BD4B0")
@@ -96,7 +96,7 @@ int LuaThreadKill(lua_State *L)
 	int selfId = LuaHostOf(L)->GetID();
 	lua_gettop(L);
 	int nret = 1;
-	int id = ThreadArg(L);
+	int id = nsGZLua5ThreadLib::thread_id_param(L);
 	bool killed = false;
 	if (id > 0 && m && m->IsValid(id))
 	{

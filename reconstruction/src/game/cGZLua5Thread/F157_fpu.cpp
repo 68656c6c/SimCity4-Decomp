@@ -33,15 +33,15 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -74,7 +74,7 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 	cLuaMain *m = static_cast<cLuaMain *>(*pp);
 	return &m->mgr;
 }
-cLuaThreads *GetLuaThreads(lua_State *L);   // 0x008BC500
+namespace nsGZLua5ThreadLib { cLuaThreads *get_thread_registry(lua_State *L); }   // 0x008BC500
 
 struct cLuaSecX
 {
@@ -93,7 +93,7 @@ bool cLuaSecX::Destroy()
 	if (L)
 	{
 		bool r;
-		cLuaThreads *m = GetLuaThreads(L);
+		cLuaThreads *m = nsGZLua5ThreadLib::get_thread_registry(L);
 		if (m && m->Kill(L, tag))
 			r = true;
 		else
@@ -108,9 +108,9 @@ int cLuaSecX::Status()
 	cFPUGuard guard;
 	if (L && tag != -1)
 	{
-		cLuaThreads *m = GetLuaThreads(L);
+		cLuaThreads *m = nsGZLua5ThreadLib::get_thread_registry(L);
 		if (m)
-			return m->Status(tag);
+			return m->GetThreadStatus(tag);
 	}
 	return -1;
 }

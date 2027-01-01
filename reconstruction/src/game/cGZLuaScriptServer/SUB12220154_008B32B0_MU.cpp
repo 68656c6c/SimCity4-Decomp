@@ -48,7 +48,7 @@ struct sLuaScript_008B32B0
 };
 
 typedef void (*tLuaHook)(sLuaThread_008B32B0 *thread, void *record);
-void LuaHook_008B32B0(sLuaThread_008B32B0 *thread, void *record);                               // 0x008AE850
+void LuaYieldHook_008B32B0(sLuaThread_008B32B0 *thread, void *record);                          // 0x008AE850
 int InstallThreadHook_008B32B0(sLuaThread_008B32B0 *thread, tLuaHook hook, int mask, int count);       // 0x008B9770
 bool RZFileExists_008B32B0(const cIGZString &path);                                    // 0x00919E96
 bool RZPathStem_008B32B0(const cIGZString &path, cIGZString &out, bool withExtension); // 0x0091A93D
@@ -57,7 +57,7 @@ class cGZLuaScriptServer_008B32B0
 {
 public:
 	int RunScriptString(const cIGZString &text, const cIGZString &name, const cIGZString &title);
-	void PostMessage(uint32_t data1, uint32_t type, uint32_t data2);   // 0x008AEBC0
+	void PostScriptChangeMessage(uint32_t data1, uint32_t type, uint32_t data2);   // 0x008AEBC0
 	void InitScript_008B32B0(sLuaScript_008B32B0 *script);                              // 0x008B2540
 
 	uint8_t pad_0x0[0x2c];
@@ -106,7 +106,7 @@ int cGZLuaScriptServer_008B32B0::RunScriptString(const cIGZString &text, const c
 				else
 					record->script = 0;
 				sLuaThread_008B32B0 *thread = record->script->GetThread();
-				InstallThreadHook_008B32B0(thread, LuaHook_008B32B0, 4, 0);
+				InstallThreadHook_008B32B0(thread, LuaYieldHook_008B32B0, 4, 0);
 			}
 		}
 		else
@@ -115,7 +115,7 @@ int cGZLuaScriptServer_008B32B0::RunScriptString(const cIGZString &text, const c
 			record->script = 0;
 		else
 		{
-			PostMessage(id, 0x6ba990d8, 0);
+			PostScriptChangeMessage(id, 0x6ba990d8, 0);
 			record = 0;   // now owned by the script map
 		}
 	}
