@@ -194,7 +194,7 @@ bool cSC4Advisor::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$0040D4B0")
-uint32_t GetAdvisorInterfaceID()   // (inferred name) cISC4Advisor-related class id 0xCA09F543
+uint32_t GZCOM_cSC4AdvisorBaseCLSID()   // cISC4Advisor-related class id 0xCA09F543
 {
 	return 0xCA09F543;
 }
@@ -268,7 +268,7 @@ void cSC4AdvisorBase::post_self_update(uint32_t a, uint32_t b)
 
 #pragma code_seg(".text$0040DA10")
 // (parameter order: DoMessage loads target between the pushes of type and post)
-static void SendNotification(bool post, cIGZUnknown *target, uint32_t type, uint32_t data)
+static void sNotify(bool post, cIGZUnknown *target, uint32_t type, uint32_t data)
 {
 	cRZAutoRefCount<cIGZUnknown> self;
 	if (target && !target->QueryInterface(1, self.AsPPVoid()))
@@ -293,10 +293,10 @@ void cSC4Advisor::on_advice_activation(cAdviceInfo &info)
 	info.timeOutDay = info.advice->GetTimeOutInDays() + mDay;
 	info.advice->SetFlags(2, true);
 	info.advice->SetFlags(8, false);
-	SendNotification(true, info.advice, 0x8A09FA64, 0);
+	sNotify(true, info.advice, 0x8A09FA64, 0);
 	int32_t cmd = info.advice->GetCommandID();
 	if (cmd)
-		SendNotification(true, static_cast<cRZUnknown *>(this), 0x8A09FA6C, cmd);
+		sNotify(true, static_cast<cRZUnknown *>(this), 0x8A09FA6C, cmd);
 }
 
 #pragma code_seg(".text$0040DF90")
@@ -309,7 +309,7 @@ void cSC4Advisor::on_advice_deactivation(cAdviceInfo &info)
 		info.nextDay = info.advice->GetFrequencyInDays() + mDay;
 	info.timeOutDay = 0;
 	info.advice->SetEventSubject(0);
-	SendNotification(false, info.advice, 0x8A09FA65, 0);
+	sNotify(false, info.advice, 0x8A09FA65, 0);
 }
 
 #pragma code_seg(".text$0040D990")
@@ -399,7 +399,7 @@ bool cSC4Advisor::Shutdown()
 	mDay = 0;
 	mMonth = 0;
 	mCurrentAdvices.clear();
-	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+	sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
 	uint32_t lastEvent = 0;
 	cISC4AdvisorSystem *system = gAdvisorSys;
 	while (!mEventAdvices.empty())
@@ -446,7 +446,7 @@ void cSC4Advisor::simulate_day()
 	std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.begin();
 	if (it != mCurrentAdvices.end())
 	{
-		// a do loop: with while or for cl also expands the second SendNotification, which the original calls
+		// a do loop: with while or for cl also expands the second sNotify, which the original calls
 		do
 		{
 			std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator cur = it++;
@@ -461,7 +461,7 @@ void cSC4Advisor::simulate_day()
 			else if (entry->advice->CheckFlags(0x10))
 			{
 				entry->advice->UpdateText();
-				SendNotification(false, entry->advice, 0x8A09FA66, 0);
+				sNotify(false, entry->advice, 0x8A09FA66, 0);
 			}
 		} while (it != mCurrentAdvices.end());
 	}
@@ -525,7 +525,7 @@ bool cSC4Advisor::Init(int32_t advisorRow)
 				}
 			}
 			mAdviceType = reader.GetInt("advice_type");
-			SendNotification(true, static_cast<cRZUnknown *>(this), 0x8A09FA68, 0);
+			sNotify(true, static_cast<cRZUnknown *>(this), 0x8A09FA68, 0);
 		}
 		else
 			return false;
@@ -557,7 +557,7 @@ bool cSC4Advisor::Init(int32_t advisorRow)
 		mCurrentAdvices.begin()->first->SetFlags(2, false);
 		mCurrentAdvices.erase(mCurrentAdvices.begin());
 	}
-	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+	sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
 
 	std::vector<cAdviceInfo *> removed;
 	std::vector<cAdviceInfo>::iterator it = mAdvices.begin();
@@ -691,7 +691,7 @@ bool PostMessageWithData(uint32_t type, uint32_t data1, uint32_t data2, uint32_t
 
 bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 {
-	// The first three vector loops are do loops: with for loops cl also expands ~cRZString (0x00414250) and SendNotification
+	// The first three vector loops are do loops: with for loops cl also expands ~cRZString (0x00414250) and sNotify
 	// outside the loops, where the original calls them.
 	switch (msg->GetType())
 	{
@@ -800,14 +800,14 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	{
 		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> pending(mCurrentAdvices);
 		mCurrentAdvices.clear();
-		SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+		sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
 		mCurrentAdvices = pending;
 		for (std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.begin(); it != mCurrentAdvices.end(); ++it)
 		{
 			cISC4Advice *advice = it->first;
 			advice->SetFlags(2, false);
 			advice->SetFlags(2, true);
-			SendNotification(false, advice, 0x8A09FA64, 0);
+			sNotify(false, advice, 0x8A09FA64, 0);
 		}
 		break;
 	}

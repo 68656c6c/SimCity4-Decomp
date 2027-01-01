@@ -28,8 +28,8 @@ void __fastcall FUN_00656150(int *arg1);
 void  FUN_00657730();
 void __fastcall CreateNetworkOccupant_00657740(int *arg1, int _edx, unsigned int arg2, unsigned int *arg3, unsigned int arg4, unsigned int arg5);
 double __fastcall GetNetworkVertexHt_00657790(int arg1, int _edx, float arg2);
-unsigned int  FUN_006577d0();
-unsigned int  FUN_006577e0();
+unsigned int  GZCOM_cSC4PipeCustomViewCLSID();
+unsigned int  GZCOM_cSC4SubwayCustomViewCLSID();
 void __fastcall InsertNetworkSpecificConstraintsForCell_00657860(int arg1, int _edx, unsigned int arg2);
 unsigned int __fastcall FUN_00657af0(int arg1);
 void __fastcall ClearCellPreviews_00657BE0(int arg1);
@@ -46,7 +46,7 @@ void __fastcall GetBoundingBox_00659B00(int *arg1, int _edx, float *arg2);
 void __fastcall FUN_00659dd0(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_00659e00(int arg1, int _edx, float *arg2);
 void __fastcall FUN_0065a3f0(int *arg1);
-void __fastcall FUN_0065a6c0(int arg1, int _edx, unsigned int *arg2);
+void __fastcall GetVertexHeights(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_0065a6f0(int arg1, int _edx, unsigned char *arg2, unsigned char *arg3, unsigned char *arg4);
 void __fastcall GetPosition_0065A720(int arg1, int _edx, float *arg2);
 int FUN_006269c0(...);
@@ -234,13 +234,13 @@ bool cSC4UndergroundNetworkTool_00657770::Init()
 }
 
 #pragma code_seg(".text$006577D0")
-unsigned int  FUN_006577d0()
+unsigned int  GZCOM_cSC4PipeCustomViewCLSID()
 {
   return 0x6a19bdd8;
 }
 
 #pragma code_seg(".text$006577E0")
-unsigned int  FUN_006577e0()
+unsigned int  GZCOM_cSC4SubwayCustomViewCLSID()
 {
   return 0x4a19bde3;
 }
@@ -266,7 +266,7 @@ void __fastcall FUN_00659dd0(int arg1, int _edx, unsigned int *arg2)
 }
 
 #pragma code_seg(".text$0065A6C0")
-void __fastcall FUN_0065a6c0(int arg1, int _edx, unsigned int *arg2)
+void __fastcall GetVertexHeights(int arg1, int _edx, unsigned int *arg2)
 {
   *arg2 = *(unsigned int *)(arg1 + 0xa0);
   arg2[1] = *(unsigned int *)(arg1 + 0xb8);

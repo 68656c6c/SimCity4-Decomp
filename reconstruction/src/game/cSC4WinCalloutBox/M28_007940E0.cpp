@@ -24,17 +24,17 @@ unsigned int __fastcall GZOnMouseDownL_00794760(int *arg1, int _edx, int arg2, i
 /* WARNING: Removing unreachable block (ram,0x00794a75) */ unsigned int __fastcall FUN_00794a20(int arg1);
 unsigned int __fastcall Init_00794AA0(int *arg1);
 void __fastcall FUN_00795100(int arg1, int _edx, unsigned int arg2, char arg3);
-unsigned int  FUN_00797bb0();
+unsigned int  GZCOM_cSC4WinAuraBarCLSID();
 void __fastcall FUN_00797c20(int arg1, int _edx, double arg2);
 unsigned int __fastcall FUN_00797cc0(int *arg1);
 void __fastcall FUN_00797e10(int arg1, int _edx, int *arg2);
 int  FUN_00797f20();
 void __fastcall FUN_00797f80(int arg1, int _edx, unsigned int arg2);
-int __fastcall FUN_00797fd0(int arg1);
+int __fastcall GetTitle(int arg1);
 void __fastcall FUN_00797fe0(int arg1, int _edx, unsigned int arg2);
 int __fastcall FUN_00798030(int arg1);
-int __fastcall FUN_00798050(int arg1);
-int __fastcall FUN_00798060(int arg1);
+int __fastcall GetAvoidanceRect(int arg1);
+int __fastcall GetConstraintRect(int arg1);
 unsigned int __fastcall FUN_00798070(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00798090(int *arg1, int _edx, int *arg2, int *arg3);
 unsigned int __fastcall FUN_00798220(int arg1);
@@ -106,13 +106,13 @@ unsigned int __fastcall FUN_007940e0(unsigned int arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$00797BB0")
-unsigned int  FUN_00797bb0()
+unsigned int  GZCOM_cSC4WinAuraBarCLSID()
 {
   return 0xaa5d16a9;
 }
 
 #pragma code_seg(".text$00797FD0")
-int __fastcall FUN_00797fd0(int arg1)
+int __fastcall GetTitle(int arg1)
 {
   return arg1 + 0xf4;
 }
@@ -139,13 +139,13 @@ void *cSC4GrowthDeveloper_00798040::GetGrowthList()
 }
 
 #pragma code_seg(".text$00798050")
-int __fastcall FUN_00798050(int arg1)
+int __fastcall GetAvoidanceRect(int arg1)
 {
   return arg1 + 0x11c;
 }
 
 #pragma code_seg(".text$00798060")
-int __fastcall FUN_00798060(int arg1)
+int __fastcall GetConstraintRect(int arg1)
 {
   return arg1 + 0xdc;
 }

@@ -119,10 +119,10 @@ struct M : MV
 	bool Fn426CE0();
 	void Fn426DF0(uint32_t id);
 	bool Fn426480();
-	bool Fn426BA0();
-	void Fn426000();
+	bool MoveOut();
+	void RemoveHomeSound();
 	bool Fn426580(int a, int b);
-	void Fn426FA0();
+	void LeaveCity();
 	void Fn426570(char c);
 	int Fn426950();
 	void Fn426EA0();
@@ -218,9 +218,9 @@ struct OStrmW : cIGZUnknown
 
 struct MQ : M
 {
-	void Fn42C050();
+	void QuitJob();
 	void Fn42CA30();
-	void Fn42CA60();
+	void Spawn();
 	void Fn42CAD0();
 	void Fn42AA40();
 	void StartGhostEffect();
@@ -266,7 +266,7 @@ void SQ::DoBuildingChanged(void *occ)
 }
 
 #pragma code_seg(".text$0042C050")
-void MQ::Fn42C050()
+void MQ::QuitJob()
 {
 	if (F(int, 0xc0))
 	{
@@ -292,14 +292,14 @@ void MQ::Fn42CA30()
 {
 	if (F(int, 0xc0))
 	{
-		Fn42C050();
+		QuitJob();
 		F(bool, 0x158) = true;
 		F(int, 0x150) = F(Rec3c *, 0x20c)->m3c;
 	}
 }
 
 #pragma code_seg(".text$0042CA60")
-void MQ::Fn42CA60()
+void MQ::Spawn()
 {
 	if (F(int, 0xc0))
 	{
@@ -307,7 +307,7 @@ void MQ::Fn42CA60()
 		F(bool, 0x158) = false;
 		F(cRZAutoRefCount<cIGZUnknown>, 0x178) = 0;
 		F(bool, 0x128) = gGX2->s2a(F(int, 0x10c));
-		Fn42C050();
+		QuitJob();
 		StartGhostEffect();
 		Fn424FE0();
 	}
@@ -322,7 +322,7 @@ void MQ::Fn42CAD0()
 		if (v < 3)
 		{
 			F(int, 0x10c) = v + 1;
-			Fn42C050();
+			QuitJob();
 			((SB *)((char *)this + 0xb8))->v05();
 		}
 	}

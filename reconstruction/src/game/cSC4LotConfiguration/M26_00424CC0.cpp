@@ -57,14 +57,14 @@ uint32_t __fastcall d26G_0043FD10(char *p)
 
 
 #pragma code_seg(".text$0043FD20")
-uint32_t __fastcall d26G_0043FD20(char *p)
+uint32_t __fastcall GetWhichFunction(char *p)
 {
     return *(uint32_t *)(p + 0xa0);
 }
 
 
 #pragma code_seg(".text$0043FD30")
-char *__fastcall d26L_0043FD30(char *p)
+char *__fastcall GetTryAgainMsg(char *p)
 {
     return p + 0x2c;
 }
@@ -575,7 +575,7 @@ uint32_t d26C_004DC1A0()
 
 
 #pragma code_seg(".text$004DC2E0")
-uint32_t __fastcall d26G_004DC2E0(char *p)
+uint32_t __fastcall GetUndevelopedTileCount(char *p)
 {
     return *(uint32_t *)(p + 0x10c);
 }
@@ -715,7 +715,7 @@ float __fastcall d26F_004FACE0(char *p)
 
 
 #pragma code_seg(".text$004FACF0")
-float __fastcall d26F_004FACF0(char *p)
+float __fastcall GetActualSpeed(char *p)
 {
     return *(float *)(p + 0x94);
 }
@@ -844,7 +844,7 @@ char *__fastcall d26L_00504FF0(char *p)
 
 
 #pragma code_seg(".text$00505000")
-char *__fastcall d26L_00505000(char *p)
+char *__fastcall GetPrevOrient(char *p)
 {
     return p + 0x270;
 }
@@ -865,7 +865,7 @@ uint32_t __fastcall d26G_00505020(char *p)
 
 
 #pragma code_seg(".text$00505050")
-char *__fastcall d26L_00505050(char *p)
+char *__fastcall GetDispatchDestination(char *p)
 {
     return p + 0x2b8;
 }
@@ -1174,7 +1174,7 @@ uint32_t GetGZCLSID_0053C830()
 
 
 #pragma code_seg(".text$0053C860")
-uint32_t __fastcall d26G_0053C860(char *p)
+uint32_t __fastcall GetDispatchState(char *p)
 {
     return *(uint32_t *)(p + 0x274);
 }
@@ -1230,7 +1230,7 @@ uint32_t d26C_00545630()
 
 
 #pragma code_seg(".text$00546020")
-char *__fastcall d26L_00546020(char *p)
+char *__fastcall GetPathPos(char *p)
 {
     return p + 0x40;
 }
@@ -1251,7 +1251,7 @@ uint32_t GetGZCLSID_005468C0()
 
 
 #pragma code_seg(".text$005468D0")
-unsigned char __fastcall d26G_005468D0(char *p)
+unsigned char __fastcall GetAnimCount(char *p)
 {
     return *(unsigned char *)(p + 0x270);
 }
@@ -1346,7 +1346,7 @@ uint32_t d26C_00575610()
 
 
 #pragma code_seg(".text$00575620")
-uint32_t d26C_00575620()
+uint32_t GZCOM_cSC4DisasterInstanceEarthquakeCLSID()
 {
     return 0xaa086d86;
 }
@@ -1388,7 +1388,7 @@ uint32_t d26C_005790B0()
 
 
 #pragma code_seg(".text$00579180")
-uint32_t d26C_00579180()
+uint32_t GZCOM_cSC4DisasterInstanceFireCLSID()
 {
     return 0x69c1718f;
 }
@@ -1416,7 +1416,7 @@ uint32_t GetID_0057C020()
 
 
 #pragma code_seg(".text$0057C030")
-uint32_t d26C_0057C030()
+uint32_t GZCOM_cSC4DisasterInstancePipeBurstCLSID()
 {
     return 0xa133012;
 }
@@ -1458,7 +1458,7 @@ uint32_t GetID_0057EAF0()
 
 
 #pragma code_seg(".text$0057F2F0")
-uint32_t d26C_0057F2F0()
+uint32_t GZCOM_cSC4DisasterManagerVolcanoCLSID()
 {
     return 0xa9b5ab9f;
 }
@@ -1472,7 +1472,7 @@ uint32_t d26C_0057F300()
 
 
 #pragma code_seg(".text$0057F350")
-uint32_t d26C_0057F350()
+uint32_t GZCOM_cSC4DisasterInstanceVolcanoCLSID()
 {
     return 0x29b5ab89;
 }
@@ -1500,7 +1500,7 @@ uint32_t d26C_005818D0()
 
 
 #pragma code_seg(".text$00581940")
-unsigned char __fastcall d26G_00581940(char *p)
+unsigned char __fastcall IsStarted(char *p)
 {
     return *(unsigned char *)(p + 0x20);
 }

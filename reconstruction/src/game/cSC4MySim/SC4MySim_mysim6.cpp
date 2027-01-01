@@ -116,10 +116,10 @@ struct M : MV
 	bool Fn426CE0();
 	void Fn426DF0(uint32_t id);
 	bool Fn426480();
-	bool Fn426BA0();
-	void Fn426000();
+	bool MoveOut();
+	void RemoveHomeSound();
 	bool Fn426580(int a, int b);
-	void Fn426FA0();
+	void LeaveCity();
 	void Fn426570(char c);
 	int Fn426950();
 	void Fn426EA0();
@@ -318,7 +318,7 @@ void MP::Die()
 			((SimMgr2 *)gSimMgr)->s2f()->s0a(&name, 0, &F(float, 0xd0));
 		}
 		StartGhostEffect();
-		Fn426FA0();
+		LeaveCity();
 	}
 }
 

@@ -20,11 +20,11 @@ struct SKT_Sock_0081FED0 {
 	bool GetSendBufferOption(char* out);
 	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
-	bool F_008213C0(int a);
-	bool F_00821370(int a);
-	bool F_00821130(const void* buf, int* len, int flags);
-	bool F_00821230(const void* buf, int* len, int flags);
-	bool F_008210A0(char* buf, int* len);
+	bool StartListen(int a);
+	bool ShutDownSocket(int a);
+	bool Write(const void* buf, int* len, int flags);
+	bool WriteOOB(const void* buf, int* len, int flags);
+	bool Peek(char* buf, int* len);
 };
 int __cdecl SKT_Conv_0081FED0(int e);
 #pragma code_seg(".text$008207F0")
@@ -153,7 +153,7 @@ bool SKT_Sock_0081FED0::F_008204A0(int how)
 	return true;
 }
 #pragma code_seg(".text$008213C0")
-bool SKT_Sock_0081FED0::F_008213C0(int a)
+bool SKT_Sock_0081FED0::StartListen(int a)
 {
 	if (SKT_listen_00823F66(sock, a)) {
 		int e = SKT_WSAGetLastError_00823EFA();
@@ -165,7 +165,7 @@ bool SKT_Sock_0081FED0::F_008213C0(int a)
 	return true;
 }
 #pragma code_seg(".text$00821370")
-bool SKT_Sock_0081FED0::F_00821370(int a)
+bool SKT_Sock_0081FED0::ShutDownSocket(int a)
 {
 	st = 4;
 	if (sock != 0xffffffff && SKT_shutdown_00823F30(sock, a)) {
@@ -177,7 +177,7 @@ bool SKT_Sock_0081FED0::F_00821370(int a)
 	return true;
 }
 #pragma code_seg(".text$00821130")
-bool SKT_Sock_0081FED0::F_00821130(const void* buf, int* len, int flags)
+bool SKT_Sock_0081FED0::Write(const void* buf, int* len, int flags)
 {
 	int n = *len;
 	if (n) {
@@ -196,7 +196,7 @@ bool SKT_Sock_0081FED0::F_00821130(const void* buf, int* len, int flags)
 	return true;
 }
 #pragma code_seg(".text$00821230")
-bool SKT_Sock_0081FED0::F_00821230(const void* buf, int* len, int flags)
+bool SKT_Sock_0081FED0::WriteOOB(const void* buf, int* len, int flags)
 {
 	int n = *len;
 	if (n) {
@@ -252,11 +252,11 @@ struct G211_Sock_00821010 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; int sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00821010(char* buf, int* len);
+	bool Read(char* buf, int* len);
 };
 
 #pragma code_seg(".text$00821010")
-bool G211_Sock_00821010::F_00821010(char* buf, int* len)
+bool G211_Sock_00821010::Read(char* buf, int* len)
 {
 	if (*len > 0) {
 		int r = SKT_recv_00823F5A(sock, buf, *len, 0);
@@ -402,11 +402,11 @@ struct G226_Sock2 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00821500(unsigned* out, void* addr, bool* got);
+	bool Accept(unsigned* out, void* addr, bool* got);
 };
 
 #pragma code_seg(".text$00821500")
-bool G226_Sock2::F_00821500(unsigned* out, void* addr, bool* got)
+bool G226_Sock2::Accept(unsigned* out, void* addr, bool* got)
 {
 	int len = 16;
 	unsigned r = SKT_accept_00823F72(sock, addr, &len);
@@ -447,11 +447,11 @@ struct SKT_Sock_00821450 {
 	bool GetSendBufferOption(char* out);
 	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
-	bool F_008213C0(int a);
-	bool F_00821370(int a);
-	bool F_00821130(const void* buf, int* len, int flags);
-	bool F_00821230(const void* buf, int* len, int flags);
-	bool F_008210A0(char* buf, int* len);
+	bool StartListen(int a);
+	bool ShutDownSocket(int a);
+	bool Write(const void* buf, int* len, int flags);
+	bool WriteOOB(const void* buf, int* len, int flags);
+	bool Peek(char* buf, int* len);
 	bool Connect(bool* out, const char* name);
 };
 int __stdcall SKT_connect_00823F6C(unsigned s, const void* name, int len);
@@ -713,14 +713,14 @@ struct SKT_Sock_008210A0 {
 	bool GetSendBufferOption(char* out);
 	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
-	bool F_008213C0(int a);
-	bool F_00821370(int a);
-	bool F_00821130(const void* buf, int* len, int flags);
-	bool F_00821230(const void* buf, int* len, int flags);
-	bool F_008210A0(char* buf, int* len);
+	bool StartListen(int a);
+	bool ShutDownSocket(int a);
+	bool Write(const void* buf, int* len, int flags);
+	bool WriteOOB(const void* buf, int* len, int flags);
+	bool Peek(char* buf, int* len);
 };
 #pragma code_seg(".text$008210A0")
-bool SKT_Sock_008210A0::F_008210A0(char* buf, int* len)
+bool SKT_Sock_008210A0::Peek(char* buf, int* len)
 {
 	if (*len) {
 		int r = SKT_recv_00823F5A(sock, buf, *len, 2);
@@ -772,10 +772,10 @@ struct SKT_Sock_008211A0 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_008211A0(char* buf, int* len);
+	bool ReadOOB(char* buf, int* len);
 };
 #pragma code_seg(".text$008211A0")
-bool SKT_Sock_008211A0::F_008211A0(char* buf, int* len)
+bool SKT_Sock_008211A0::ReadOOB(char* buf, int* len)
 {
 	if (*len) {
 		int r = SKT_recv_008211A0(sock, buf, *len, 1);
@@ -1180,10 +1180,10 @@ struct SKT_Sock_00821400 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char pad_0x4[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native; char pad_0x4c[0x5c - 0x4c]; int st;
-	bool Close();
+	bool StopListen();
 };
 #pragma code_seg(".text$00821400")
-bool SKT_Sock_00821400::Close()
+bool SKT_Sock_00821400::StopListen()
 {
 	if (sock != (unsigned)-1) {
 		int r = SKT_closesocket_00823F12_00821400(sock);
@@ -1224,7 +1224,7 @@ public:
 class cSocketConnection
 {
 public:
-	bool OnSocketEvent(cISocketEvent *event);
+	bool DoMessage(cISocketEvent *event);
 
 private:
 	char pad_0x00[0x44];
@@ -1235,7 +1235,7 @@ private:
 };
 
 #pragma code_seg(".text$00821570")
-bool cSocketConnection::OnSocketEvent(cISocketEvent *event)
+bool cSocketConnection::DoMessage(cISocketEvent *event)
 {
 	int kind = event->GetEvent();
 	if (kind == 0x10)   // FD_CONNECT

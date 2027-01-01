@@ -212,7 +212,7 @@ static const char kBinaryExemplarTag[8] = { 'E', 'Q', 'Z', 'B', '1', '#', '#', '
 // shortens a printed number: drops the zeros behind the point (up to an exponent), then the point; a number without
 // any other digit becomes "0". Returns the new length.
 #pragma code_seg(".text$0067C2B0")
-static __declspec(noinline) int TrimTrailingZeros(char *text, int length)
+static __declspec(noinline) int RemoveUnnecessaryFloatingPointDigits(char *text, int length)
 {
 	if (length != 0)
 	{
@@ -254,7 +254,7 @@ static __declspec(noinline) int TrimTrailingZeros(char *text, int length)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0067C590")
-static bool WriteKeyText(cIGZPersistDBSerialRecord &record, const cRZString &name, const cGZPersistResourceKey &key)
+static bool WriteEntry(cIGZPersistDBSerialRecord &record, const cRZString &name, const cGZPersistResourceKey &key)
 {
 	char buffer[512];
 	uint32_t type = key.type, instance = key.instance, group = key.group;
@@ -263,7 +263,7 @@ static bool WriteKeyText(cIGZPersistDBSerialRecord &record, const cRZString &nam
 	return true;
 }
 #pragma code_seg(".text$0067C5E0")
-static bool WriteUint32Text(cIGZPersistDBSerialRecord &record, const cRZString &name, uint32_t value)
+static bool WriteEntry(cIGZPersistDBSerialRecord &record, const cRZString &name, uint32_t value)
 {
 	char buffer[512];
 	int length = sprintf(buffer, "%s=0x%08x\r\n", name.c_str(), value);
@@ -271,7 +271,7 @@ static bool WriteUint32Text(cIGZPersistDBSerialRecord &record, const cRZString &
 	return true;
 }
 #pragma code_seg(".text$0067CDD0")
-static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &record, uint32_t id, const cRZString &name, cIGZVariant *value)
+static __declspec(noinline) bool WriteEntry(cIGZPersistDBSerialRecord &record, uint32_t id, const cRZString &name, cIGZVariant *value)
 {
 	char buffer[2048];
 	char text[128];
@@ -323,7 +323,7 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 	}
 		break;
 	case 10:
-		TrimTrailingZeros(text, sprintf(text, "%f", *value->AsFloat32()));
+		RemoveUnnecessaryFloatingPointDigits(text, sprintf(text, "%f", *value->AsFloat32()));
 		length = sprintf(buffer, "Float32:%d:{%s", count, text);
 		record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		break;
@@ -474,11 +474,11 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
+				RemoveUnnecessaryFloatingPointDigits(text, sprintf(text, "%f", value->RefFloat32()[i]));
 				length = sprintf(buffer, "%s,", text);
 				record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 			}
-			TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
+			RemoveUnnecessaryFloatingPointDigits(text, sprintf(text, "%f", value->RefFloat32()[i]));
 			length = sprintf(buffer, "%s", text);
 			record.SetFieldUint8(reinterpret_cast<unsigned char *>(buffer), length);
 		}
@@ -555,11 +555,11 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 				cISCResExemplarCohort *parent = exemplar.GetCohort();
 				if (parent)
 					parent->GetKey(parentKey);
-				ok = WriteKeyText(record, cRZString("ParentCohort"), parentKey);
+				ok = WriteEntry(record, cRZString("ParentCohort"), parentKey);
 				if (ok)
 				{
 					uint32_t count = exemplar.properties.size();
-					ok = WriteUint32Text(record, cRZString("PropCount"), count);
+					ok = WriteEntry(record, cRZString("PropCount"), count);
 					if (ok)
 					{
 						std::vector<sPropertyEntry>::iterator it = exemplar.properties.begin();
@@ -570,7 +570,7 @@ bool cSCResExemplarFactory::SerialWrite(cIGZPersistResource &resource, cIGZPersi
 							cRZString name;
 							if (!GetPropertyReadableName(property->GetPropertyID(), &name))
 								name = "unknown";
-							ok = WritePropertyText(record, property->GetPropertyID(), name, property->GetPropertyValue());
+							ok = WriteEntry(record, property->GetPropertyID(), name, property->GetPropertyValue());
 						}
 					}
 				}
@@ -663,10 +663,10 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 				cISCResExemplarCohort *parent = cohort.GetParent();
 				if (parent)
 					parent->GetKey(parentKey);
-				ok = WriteKeyText(record, cRZString("ParentCohort"), parentKey);
+				ok = WriteEntry(record, cRZString("ParentCohort"), parentKey);
 			}
 			uint32_t count = cohort.properties.size();
-			WriteUint32Text(record, cRZString("PropCount"), count);
+			WriteEntry(record, cRZString("PropCount"), count);
 			std::vector<sPropertyEntry>::iterator it = cohort.properties.begin();
 			std::vector<sPropertyEntry>::iterator end = cohort.properties.end();
 			while (ok && it != end)
@@ -675,7 +675,7 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 				cRZString name;
 				if (!GetPropertyReadableName(property->GetPropertyID(), &name))
 					name = cRZString("unknown");
-				WritePropertyText(record, property->GetPropertyID(), name, property->GetPropertyValue());
+				WriteEntry(record, property->GetPropertyID(), name, property->GetPropertyValue());
 				++it;
 			}
 		}

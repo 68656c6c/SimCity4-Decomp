@@ -116,10 +116,10 @@ struct M : MV
 	bool Fn426CE0();
 	void Fn426DF0(uint32_t id);
 	bool Fn426480();
-	bool Fn426BA0();
-	void Fn426000();
+	bool MoveOut();
+	void RemoveHomeSound();
 	bool Fn426580(int a, int b);
-	void Fn426FA0();
+	void LeaveCity();
 	void Fn426570(char c);
 	int Fn426950();
 	void Fn426EA0();
@@ -237,7 +237,7 @@ struct MB : M
 	void simulate_balloons(bool all);
 	int Fn424B80(int a);
 	void Fn42AA40();
-	void Fn42C050();
+	void QuitJob();
 };
 
 struct SC : S

@@ -116,7 +116,7 @@ struct M : MV_0042C940
 	bool Fn426CE0_0042C940();
 	void Fn426DF0_0042C940(uint32_t id);
 	bool Fn426480_0042C940();
-	bool Fn426BA0();
+	bool MoveOut();
 	void Fn426000_0042C940();
 	bool Fn426580_0042C940(int a, int b);
 	void Fn426FA0_0042C940();
@@ -204,7 +204,7 @@ struct MB_0042C940 : M
 	void simulate_balloons_0042C940(bool all);
 	int Fn424B80_0042C940(int a);
 	void Fn42AA40();
-	void Fn42C050();
+	void QuitJob();
 };
 
 struct SC_0042C940 : S
@@ -233,7 +233,7 @@ void SC_0042C940::DoBuildingRemoved(void *occ, int reason)
                     F_0042C940(int, 0xa4) = reason;
                     m->Fn42AA40();
                     ((AdvI_0042C940 *)((char *)this - 0xb0))->PushEvent(0xAA4D2D64, 0);
-                    m->Fn426BA0();
+                    m->MoveOut();
                 }
                 return;
             }
@@ -253,7 +253,7 @@ void SC_0042C940::DoBuildingRemoved(void *occ, int reason)
             {
                 ((AdvI_0042C940 *)((char *)this - 0xb0))->PushEvent(0xCA48F879, 0);
             }
-            ((MB_0042C940 *)((char *)this - 0xb8))->Fn42C050();
+            ((MB_0042C940 *)((char *)this - 0xb8))->QuitJob();
         }
     }
 }
