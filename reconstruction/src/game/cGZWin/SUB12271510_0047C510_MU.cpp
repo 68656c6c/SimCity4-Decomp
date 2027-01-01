@@ -1,100 +1,68 @@
-// cSC4WinLotConfigurationEditor_0047C510::Shutdown
 #include <vector>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
+#include "cIGZBuffer.h"
+#include "cIGZFont.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistDBSegmentDirectoryFiles.h"
+#include "cIGZWinBMP.h"
+#include "cIGZWinText.h"
+#include "cISC4LotConfigurationManager.h"
+#include "cISC4NetworkTool.h"
+#include "cSC4WinLotConfigurationEditor.h"
 
-class cISC4DialogPanel_0047C510 : public cIGZUnknown
+class cSC4WinLotConfigurationChooser : public cIGZUnknown   // TODO(layout): the window with the list of lots; only its reference count is used here
 {
 public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;   // +0x10
-};
-
-class cSC4WinLotConfigurationEditor_0047C510;
-class cSC4LotConfigurationEditorOwner_0047C510 : public cIGZUnknown
-{
-public:
-	void OnEditorClosed(cSC4WinLotConfigurationEditor_0047C510 *editor);   // 0x0047C4B0
-};
-
-class cGZWinGen_0047C510
-{
-public:
-	bool GetInitFlag_0047C510();     // 0x0099BC31
-	bool Shutdown();        // 0x0099A804
-	virtual void vfn_0x00_0047C510();
-	char pad_0x004[0x130 - 4];
-};
-
-class cSC4WinLotConfigurationEditor_0047C510 : public cGZWinGen_0047C510
-{
-public:
-	bool Shutdown();
-	cIGZUnknown *field_0x130;
-	cRZAutoRefCount<cIGZUnknown> field_0x134;
-	cRZAutoRefCount<cIGZUnknown> field_0x138;
-	cRZAutoRefCount<cIGZUnknown> field_0x13c;
-	char pad_0x140[0x15c - 0x140];
-	cRZAutoRefCount<cSC4LotConfigurationEditorOwner_0047C510> owner;   // +0x15C
-	cRZAutoRefCount<cIGZUnknown> field_0x160;
-	char pad_0x164[0x188 - 0x164];
-	cIGZUnknown *field_0x188;
-	cIGZUnknown *field_0x18c;
-	int field_0x190;
-	cISC4DialogPanel_0047C510 *panel0;       // +0x194
-	cISC4DialogPanel_0047C510 *panel1;       // +0x198
-	char pad_0x19c[0x1d0 - 0x19c];
-	std::vector<cIGZUnknown *> items;   // +0x1D0
+	void DoLotConfigurationEditorClosed(cSC4WinLotConfigurationEditor *editor);   // 0x0047C4B0
 };
 
 #pragma code_seg(".text$0047C510")
-bool cSC4WinLotConfigurationEditor_0047C510::Shutdown()
+bool cSC4WinLotConfigurationEditor::Shutdown()
 {
-	if (GetInitFlag_0047C510())
+	if (IsInitialized())
 	{
-		if (owner)
-			owner->OnEditorClosed(this);
-		if (field_0x130)
+		if (cSC4WinLotConfigurationChooser *owner = chooser)
+			owner->DoLotConfigurationEditorClosed(this);
+		if (font)
 		{
-			field_0x130->Release();
-			field_0x130 = 0;
+			font->Release();
+			font = 0;
 		}
 		field_0x134 = 0;
-		field_0x138 = 0;
-		field_0x13c = 0;
-		owner = 0;
-		field_0x160 = 0;
-		if (field_0x188)
+		lotImage = 0;
+		statusText = 0;
+		chooser = 0;
+		lotConfigurationManager = 0;
+		if (identity.segment)
 		{
-			field_0x188->Release();
-			field_0x188 = 0;
+			identity.segment->Release();
+			identity.segment = 0;
 		}
-		if (field_0x18c)
+		if (identity.directory)
 		{
-			field_0x18c->Release();
-			field_0x18c = 0;
+			identity.directory->Release();
+			identity.directory = 0;
 		}
-		if (panel0)
+		if (streetTool)
 		{
-			panel0->Shutdown();
-			panel0->Release();
-			panel0 = 0;
+			streetTool->Shutdown();
+			streetTool->Release();
+			streetTool = 0;
 		}
-		if (panel1)
+		if (roadTool)
 		{
-			panel1->Shutdown();
-			panel1->Release();
-			panel1 = 0;
+			roadTool->Shutdown();
+			roadTool->Release();
+			roadTool = 0;
 		}
-		if (!items.empty())
+		if (!baseTextureBuffers.empty())
 		{
-			for (std::vector<cIGZUnknown *>::iterator it = items.begin(), end = items.end(); it != end; ++it)
+			for (std::vector<cIGZBuffer *>::iterator it = baseTextureBuffers.begin(), end = baseTextureBuffers.end(); it != end; ++it)
 			{
 				if (*it)
 					(*it)->Release();
 			}
 		}
 	}
-	return cGZWinGen_0047C510::Shutdown();
+	return cGZWinGen::Shutdown();
 }
 #pragma code_seg()

@@ -1,96 +1,84 @@
-typedef unsigned int uint; typedef unsigned char byte;
-void __fastcall FUN_0047b480(int arg1, int _edx, int arg2, char arg3);
+#include "cSC4LotConfiguration.h"
+#include "cSC4WinLotConfigurationEditor.h"
 
 #pragma code_seg(".text$0047B480")
-void __fastcall FUN_0047b480(int arg1, int _edx, int arg2, char arg3)
+void cSC4WinLotConfigurationEditor::MoveObjectToWithinLotBounds(cSC4LotConfigurationObject *object, bool wholeObject)
 {
-    float f2;
-    float f3;
-    float r[4];
-    int g = *(int *)(arg1 + 400);
-    f3 = (float)(int)((uint)*(byte *)(g + 0x20) << 4);
-    r[3] = (float)(int)((uint)*(byte *)(g + 0x21) << 4);
-#define f1 r[3]
-    if (arg3 != '\0')
+    float distance;
+    float limitX;            // first the width of the lot, then how far the object reaches over it
+    SC4Rect<float> lotArea;   // only bottom is used: first the depth of the lot, then how far the object reaches over it
+    cSC4LotConfiguration *lot = lotConfiguration;
+    limitX = (float)(lot->width << 4);
+    lotArea.bottom = (float)(lot->depth << 4);
+    if (wholeObject)
     {
-        if (*(float *)(arg2 + 0x18) < 0.05f)
+        if (object->minimumX < 0.05f)
         {
-            f2 = 0.05f - *(float *)(arg2 + 0x18);
-            *(float *)(arg2 + 4) = f2 + *(float *)(arg2 + 4);
-            *(float *)(arg2 + 0x18) = f2 + *(float *)(arg2 + 0x18);
-            *(float *)(arg2 + 0x10) = f2 + *(float *)(arg2 + 0x10);
+            distance = 0.05f - object->minimumX;
+            object->x = distance + object->x;
+            object->minimumX = distance + object->minimumX;
+            object->maximumX = distance + object->maximumX;
         }
-        if (*(float *)(arg2 + 0x1c) < 0.05f)
+        if (object->minimumZ < 0.05f)
         {
-            f2 = 0.05f - *(float *)(arg2 + 0x1c);
-            *(float *)(arg2 + 0xc) = f2 + *(float *)(arg2 + 0xc);
-            *(float *)(arg2 + 0x1c) = f2 + *(float *)(arg2 + 0x1c);
-            *(float *)(arg2 + 0x14) = f2 + *(float *)(arg2 + 0x14);
+            distance = 0.05f - object->minimumZ;
+            object->z = distance + object->z;
+            object->minimumZ = distance + object->minimumZ;
+            object->maximumZ = distance + object->maximumZ;
         }
-        f3 = f3 - 0.05f;
-        if (f3 < *(float *)(arg2 + 0x10))
+        limitX = limitX - 0.05f;
+        if (limitX < object->maximumX)
         {
-            f3 = *(float *)(arg2 + 0x10) - f3;
-            *(float *)(arg2 + 4) = *(float *)(arg2 + 4) - f3;
-            *(float *)(arg2 + 0x18) = *(float *)(arg2 + 0x18) - f3;
-            *(float *)(arg2 + 0x10) = *(float *)(arg2 + 0x10) - f3;
+            limitX = object->maximumX - limitX;
+            object->x = object->x - limitX;
+            object->minimumX = object->minimumX - limitX;
+            object->maximumX = object->maximumX - limitX;
         }
-        f1 = f1 - 0.05f;
-        if (!(f1 < *(float *)(arg2 + 0x14)))
+        lotArea.bottom = lotArea.bottom - 0.05f;
+        if (!(lotArea.bottom < object->maximumZ))
         {
             goto LAB_0047b61c;
         }
-        f1 = *(float *)(arg2 + 0x14) - f1;
+        lotArea.bottom = object->maximumZ - lotArea.bottom;
     }
     else
     {
-        if (*(float *)(arg2 + 4) < 0.05f)
+        if (object->x < 0.05f)
         {
-            f2 = 0.05f - *(float *)(arg2 + 4);
-            *(float *)(arg2 + 4) = f2 + *(float *)(arg2 + 4);
-            *(float *)(arg2 + 0x18) = f2 + *(float *)(arg2 + 0x18);
-            *(float *)(arg2 + 0x10) = f2 + *(float *)(arg2 + 0x10);
+            distance = 0.05f - object->x;
+            object->x = distance + object->x;
+            object->minimumX = distance + object->minimumX;
+            object->maximumX = distance + object->maximumX;
         }
-        if (*(float *)(arg2 + 0xc) < 0.05f)
+        if (object->z < 0.05f)
         {
-            f2 = 0.05f - *(float *)(arg2 + 0xc);
-            *(float *)(arg2 + 0xc) = f2 + *(float *)(arg2 + 0xc);
-            *(float *)(arg2 + 0x1c) = f2 + *(float *)(arg2 + 0x1c);
-            *(float *)(arg2 + 0x14) = f2 + *(float *)(arg2 + 0x14);
+            distance = 0.05f - object->z;
+            object->z = distance + object->z;
+            object->minimumZ = distance + object->minimumZ;
+            object->maximumZ = distance + object->maximumZ;
         }
-        f3 = f3 - 0.05f;
-        if (f3 < *(float *)(arg2 + 4))
+        limitX = limitX - 0.05f;
+        if (limitX < object->x)
         {
-            f3 = *(float *)(arg2 + 4) - f3;
-            *(float *)(arg2 + 4) = *(float *)(arg2 + 4) - f3;
-            *(float *)(arg2 + 0x18) = *(float *)(arg2 + 0x18) - f3;
-            *(float *)(arg2 + 0x10) = *(float *)(arg2 + 0x10) - f3;
+            limitX = object->x - limitX;
+            object->x = object->x - limitX;
+            object->minimumX = object->minimumX - limitX;
+            object->maximumX = object->maximumX - limitX;
         }
-        f1 = f1 - 0.05f;
-        if (!(f1 < *(float *)(arg2 + 0xc)))
+        lotArea.bottom = lotArea.bottom - 0.05f;
+        if (!(lotArea.bottom < object->z))
         {
             goto LAB_0047b61c;
         }
-        f1 = *(float *)(arg2 + 0xc) - f1;
+        lotArea.bottom = object->z - lotArea.bottom;
     }
-    *(float *)(arg2 + 0xc) = *(float *)(arg2 + 0xc) - f1;
-    *(float *)(arg2 + 0x1c) = *(float *)(arg2 + 0x1c) - f1;
-    *(float *)(arg2 + 0x14) = *(float *)(arg2 + 0x14) - f1;
+    object->z = object->z - lotArea.bottom;
+    object->minimumZ = object->minimumZ - lotArea.bottom;
+    object->maximumZ = object->maximumZ - lotArea.bottom;
     LAB_0047b61c:
-    if (*(float *)(arg2 + 4) < 0.0f)
+    if (object->x < 0.0f)
     {
-        *(unsigned int *)(arg2 + 4) = 0;
+        object->x = 0.0f;
     }
-    return;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-

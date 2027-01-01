@@ -1,11 +1,9 @@
-void __fastcall FUN_00480590(int arg1, int _edx, unsigned char arg2);
-int FUN_0047f0b0(...);
+#include "cSC4WinLotConfigurationEditor.h"
 
 #pragma code_seg(".text$00480590")
-void __fastcall FUN_00480590(int arg1, int _edx, unsigned char arg2)
+void cSC4WinLotConfigurationEditor::SetDataHasChanged(bool changed)
 {
-  *(unsigned char *)(arg1 + 300) = arg2;
-  FUN_0047f0b0();
-  return;
+	dataHasChanged = changed;
+	SetTitle();
 }
 #pragma code_seg()

@@ -1,18 +1,16 @@
-struct G74N_In_0047B050_0047B050 { int a; const char *val; };
-struct G74N_Ent_0047B050_0047B050 { int a, b, c; G74N_In_0047B050_0047B050 *in; };
-unsigned RZAtoUint32HexA_47B_0047B050(const char *s);
+#include "cGZWinGrid.h"
+#include "cSC4WinLotConfigurationEditor.h"
+
+uint32_t RZAtoUint32HexA(const char *text);   // 0x0090FCEF
+
 #pragma code_seg(".text$0047B050")
-int G74N_Sort_0047B050_0047B050(G74N_Ent_0047B050_0047B050 *a, G74N_Ent_0047B050_0047B050 *b)
+int32_t cSC4WinLotConfigurationEditor::LotTextureSort(const cIGZWinGrid::CellData *lhs, const cIGZWinGrid::CellData *rhs)
 {
-    const char *sa = a->in->val;
-    unsigned ka = RZAtoUint32HexA_47B_0047B050(sa);
-    const char *sb = b->in->val;
-    unsigned kb = RZAtoUint32HexA_47B_0047B050(sb);
-    int d = (int)((ka & 0xf000) - (kb & 0xf000));
-    if (d)
-    {
-        return d;
-    }
-    return kb < ka ? 1 : -1;
+	uint32_t left = RZAtoUint32HexA(static_cast<cRZString *>(lhs->value)->c_str());
+	uint32_t right = RZAtoUint32HexA(static_cast<cRZString *>(rhs->value)->c_str());
+	int32_t difference = (left & 0xf000) - (right & 0xf000);
+	if (difference)
+		return difference;
+	return right < left ? 1 : -1;
 }
 #pragma code_seg()
