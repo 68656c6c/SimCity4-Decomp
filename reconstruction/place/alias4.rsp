@@ -1126,7 +1126,6 @@
 "/alternatename:??0cRZCmdLine_008B2540@@QAE@PBD@Z=??0cRZCmdLine@@QAE@PBD@Z"
 "/alternatename:??0cRZCommandLine_005FBA20@@QAE@PBD@Z=??0cRZCmdLine@@QAE@PBD@Z"
 "/alternatename:??0cRZCookieManager_008F9BED@@QAE@XZ=??0cB@@QAE@XZ"
-"/alternatename:??0cRZCriticalSection_00813D70@@QAE@XZ=??0cRZCriticalSection@@QAE@XZ"
 "/alternatename:??0cRZDate475_00476280@@QAE@ABVcIGZDate_00476280@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"
 "/alternatename:??0cRZDate475_00476520@@QAE@ABUcIGZDate_00476520@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"
 "/alternatename:??0cRZDate_00476160@@QAE@ABVcIGZDate@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"
@@ -1157,3 +1156,4 @@
 "/alternatename:??0cRZIniFile@@QAE@ABVcRZString_00451260@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"
+"/alternatename:??0cRZIniFile_0043BC40@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"

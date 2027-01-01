@@ -3704,3 +3704,58 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	00980F3A	cGZPropertyFile::SetName	cGZPropertyFile::SetTokenString	cSLTokenRecord::SetTokenString	archive pair	likely	0.927	4.cf51.3
 2027-01-01	00981052	cGZPropertyFile_00981052::OpenAs	cGZPropertyFile_00981052::InitRead	cSLTokenRecord::InitRead	archive pair	likely	0.927	4.cf51.3
 2027-01-01	009810CD	cGZPropertyFile::Open	cGZPropertyFile::InitRead	cSLTokenRecord::InitRead	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094B0C7	cClassFA3562FB::SetRef5C	cClassFA3562FB::SetResourceFactory	cGZUIScriptService::SetResourceFactory	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094B0F3	cClassFA3562FB::SetRef58	cClassFA3562FB::SetLegacyWinProc	cGZUIScriptService::SetLegacyWinProc	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094B19D	cClassFA3562FB::Attach	cClassFA3562FB::ScriptBegin	cGZUIScriptService::ScriptBegin	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094B1F4	cClassFA3562FB::Detach	cClassFA3562FB::EndExecuteTag	cGZUIScriptService::EndExecuteTag	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094B210	cClassFA3562FB_0094B210::Get	cClassFA3562FB_0094B210::CreateWindowFromScript	cGZUIScriptService::CreateWindowFromScript	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094B364	cClassFA3562FB::Bind	cClassFA3562FB::BeginExecuteTag	cGZUIScriptService::BeginExecuteTag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094B55D	cClassFA3562FB::Detach2	cClassFA3562FB::ScriptEnd	cGZUIScriptService::ScriptEnd	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094B676	cClassFA3562FB::Init	cClassFA3562FB::SetLegacyParent	cGZUIScriptService::SetLegacyParent	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094BA22	cClassFA3562FB::M5	cClassFA3562FB::ExecuteScriptString	cGZUIScriptService::ExecuteScriptString	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094BA51	cClassFA3562FB::M6	cClassFA3562FB::ExecuteScriptFile	cGZUIScriptService::ExecuteScriptFile	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094BA80	cClassFA3562FB::M7	cClassFA3562FB::ExecuteScriptResource	cGZUIScriptService::ExecuteScriptResource	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094BAAF	cClassFA3562FB::GetDom	cClassFA3562FB::GetScriptInterpreter	cGZUIScriptService::GetScriptInterpreter	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094BABC	cClassFA3562FB::Event	cClassFA3562FB::ScriptTag	cGZUIScriptService::ScriptTag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00993645	Tiny::AddRef993645	Tiny::AddRef	cGZWinIMEProxy::AddRef	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00993664	Tiny::Set993664	Tiny::SetCompositionWinEnabled	cGZWinIMEProxy::SetCompositionWinEnabled	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00993673	Tiny::Get993673	Tiny::GetCandidateListWinEnabled	cGZWinIMEProxy::GetCandidateListWinEnabled	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00993677	Tiny::Set993677	Tiny::SetCandidateListWinEnabled	cGZWinIMEProxy::SetCandidateListWinEnabled	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00993B0C	Tiny::Release993B0C	Tiny::Release	cGZWinIMEProxy::Release	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0099530B	IconObj::f99530B	IconObj::SetupDefaultFonts	cGZWinIMEProxy::SetupDefaultFonts	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009953C3	IconObj::f9953C3	IconObj::StartComposition	cGZWinIMEProxy::StartComposition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009954A6	IconObj::f9954A6	IconObj::StartCandidateList	cGZWinIMEProxy::StartCandidateList	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00996D48	Tiny::Set996D48	Tiny::SetDoubleClickTimeMilliseconds	cGZWinCtrlMgr::SetDoubleClickTimeMilliseconds	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0099B7BD	cGZWin::InvalidateParentChain	cGZWin::InvalidateAllParents	cGZWin::InvalidateAllParents	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099B94A	cGZWin::LockChildren	cGZWin::lock_child_list_read	cGZWin::lock_child_list_read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099B9AC	cb99B9AC	add_delayedplot_windows	cGZWin::add_delayedplot_windows	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099BA3E	Obj::f99BA3E	Obj::fill_private_buffer_with_transparent_color	cGZWin::fill_private_buffer_with_transparent_color	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099BA92	cGZWin::SetSurfaceEffect	cGZWin::set_private_buffer_transparency	cGZWin::set_private_buffer_transparency	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099C026	cGZWin::FadeStep	cGZWin::fade_advance	cGZWin::fade_advance	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099C20D	Obj::fn99C20D	Obj::fade_in_progress	cGZWin::fade_in_progress	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099C9DF	cGZWin::FocusWindow	cGZWin::SetFocusTo	cGZWin::SetFocusTo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099CAAD	cGZWin::Fade	cGZWin::set_fade_state	cGZWin::set_fade_state	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099D3D2	cGZWin::UnlockChildren	cGZWin::unlock_child_list_read	cGZWin::unlock_child_list_read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099D645	cGZWin::UpdateChildVisibility	cGZWin::child_private_buffers	cGZWin::child_private_buffers	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFCFE	nsGZWinUtils_SetWindowVisible	nsGZWinUtils::SetWindowVisible	nsGZWinUtils::SetWindowVisible	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFD4F	nsGZWinUtils_GetWindowVisible	nsGZWinUtils::GetWindowVisible	nsGZWinUtils::GetWindowVisible	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFD73	nsGZWinUtils_SetWindowEnabled	nsGZWinUtils::SetWindowEnabled	nsGZWinUtils::SetWindowEnabled	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFD9D	nsGZWinUtils_SetWindowCaption	nsGZWinUtils::SetWindowCaption	nsGZWinUtils::SetWindowCaption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFE1C	nsGZWinUtils_SetWindowNotificationTargetRecursive	nsGZWinUtils::SetWindowNotificationTargetRecursive	nsGZWinUtils::SetWindowNotificationTargetRecursive	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFE69	nsGZWinUtils_SetButtonToggleState	nsGZWinUtils::SetButtonToggleState	nsGZWinUtils::SetButtonToggleState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFEBC	nsGZWinUtils_GetButtonToggleState	nsGZWinUtils::GetButtonToggleState	nsGZWinUtils::GetButtonToggleState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFF08	nsGZWinUtils_ExcludeButtonByRange	nsGZWinUtils::ExcludeButtonByRange	nsGZWinUtils::ExcludeButtonByRange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFF38	nsGZWinUtils_SetSpinnerValue	nsGZWinUtils::SetEditText	nsGZWinUtils::SetEditText	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009AFF88	nsGZWinUtils_SetEditText	nsGZWinUtils::SetSpinnerValue	nsGZWinUtils::SetSpinnerValue	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C23FD	cGZWinPanel::SetBackBMP	cGZWinPanel::SetBackground	cGZWinGenDlg::SetBackground	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C2422	cGZWinPanel::AddEdit	cGZWinPanel::AddListBox	cGZWinGenDlg::AddListBox	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C251E	cGZWinPanel::AddButton	cGZWinPanel::AddBtn	cGZWinGenDlg::AddBtn	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2594	cGZWinPanel::AddWindow59B	cGZWinPanel::AddCombo	cGZWinGenDlg::AddCombo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C2732	cGZWinPanel::AddScrollbar	cGZWinPanel::Scrollbar	cGZWinGenDlg::Scrollbar	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2815	cGZWinPanel::AddLabel	cGZWinPanel::AddText	cGZWinGenDlg::AddText	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C2900	cGZWinPanel_009C2900::AddCaptioned	cGZWinPanel_009C2900::AddTextEdit	cGZWinGenDlg::AddTextEdit	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C29C0	cGZWinPanel::AddButtonStyle4	cGZWinPanel::AddCheck	cGZWinGenDlg::AddCheck	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2A2D	cGZWinPanel::AddOptGrp	cGZWinPanel::AddOptionGroup	cGZWinGenDlg::AddOptionGroup	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2A97	cGZWinPanel::AddA	cGZWinPanel::AddLineGraph	cGZWinGenDlg::AddLineGraph	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2AE3	cGZWinPanel::AddB	cGZWinPanel::AddBarGraph	cGZWinGenDlg::AddBarGraph	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C2B2F	cGZWinPanel::AddC	cGZWinPanel::AddScatterGraph	cGZWinGenDlg::AddScatterGraph	archive pair	likely	0.927	4.cf51.3

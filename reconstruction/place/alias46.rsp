@@ -1,3 +1,4 @@
+"/alternatename:?c_str@LS_00670940@@QAEPBDXZ=?ToChar@cRZString@@UBEPBDXZ"
 "/alternatename:?calc_size_mode@cGZWinGen_0099A361@@QAEHHH@Z=?calc_size_mode@cGZWinGen_00999C15@@QAEHHH@Z"
 "/alternatename:?calc_text_pos@cGZWinText@@QAEXXZ=?CalcTextPos@cGZWinText_009C1E6D@@QAEXXZ"
 "/alternatename:?calc_user_area@Obj@@QAEXHHPAX@Z=?calc_user_area@Obj@@QAE_NHHPAH@Z"
@@ -476,4 +477,3 @@
 "/alternatename:?do_grouping@?$moneypunct@G$00@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ=?do_grouping@?$moneypunct@D$00@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ"
 "/alternatename:?do_grouping@?$moneypunct@G$0A@@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ=?do_grouping@?$moneypunct@D$00@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ"
 "/alternatename:?do_grouping@?$numpunct@D@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ=?do_grouping@?$numpunct@G@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ"
-"/alternatename:?do_grouping@?$numpunct@D@_STL@@UBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ=?do_grouping@?$numpunct@G@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ"
