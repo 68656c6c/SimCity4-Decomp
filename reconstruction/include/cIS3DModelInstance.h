@@ -1,6 +1,7 @@
 #ifndef SC4_CIS3DMODELINSTANCE_H
 #define SC4_CIS3DMODELINSTANCE_H
 // cIS3DModelInstance (IID 0x26A68449): 19 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
+// Draw (slot 12) returns a number, 2 when the model needs another pass: 0x007C7370 and 0x007C7830 compare all of eax with 2.
 #include "gzcom.h"
 
 class cIGZUnknown;
@@ -8,8 +9,16 @@ class cIS3DResModel;
 class cS3DBoundingBox;
 struct cS3DTransform;
 class cSC4PickContext;
-class SC4DrawAttributes;
 class SC4DrawContext;
+
+// What GetDrawAttributes returns: 20 bytes. 0x007C9320 reads the second byte; its name is ours.
+class SC4DrawAttributes
+{
+public:
+	char field_0x00;
+	char transparent;
+	char pad_0x02[18];
+};
 
 class cIS3DModelInstance : public cIGZUnknown
 {
@@ -23,7 +32,7 @@ public:
 	virtual void GetTransform(cS3DTransform &) = 0;
 	virtual void SetTransform(const cS3DTransform &) = 0;   // slot 10
 	virtual bool Pick(cSC4PickContext *) = 0;
-	virtual bool Draw(SC4DrawContext *, bool) = 0;
+	virtual int32_t Draw(SC4DrawContext *, bool) = 0;
 	virtual int16_t GetProperties() = 0;
 	virtual void SetProperties(int16_t) = 0;
 	virtual SC4DrawAttributes GetDrawAttributes() const = 0;

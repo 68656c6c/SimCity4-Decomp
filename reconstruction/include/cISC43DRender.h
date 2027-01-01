@@ -1,9 +1,10 @@
 #ifndef SC4_CISC43DRENDER_H
 #define SC4_CISC43DRENDER_H
 // cISC43DRender: 75 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 5, 11, 12, 13, 17, 24, 25, 26, 45, 46 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 5, 11, 12, 13, 17, 24, 25, 26, 42, 43, 44, 45, 46, 47, 48, 49, 52, 73, 74 is not the one of gzcom-dll: the program returns something else, or nothing.
 // Open: the function in slots 51, 55, 57, 58 may return nothing; the result here is the one of gzcom-dll.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
+// 0x007CACD0 returns the number that 0x007C8630 (slot 44) takes to stop the shake.
 #include "gzcom.h"
 
 class cIGZBuffer;
@@ -64,17 +65,17 @@ public:
 	virtual bool RotateLeft() = 0;
 	virtual bool RotateRight() = 0;   // slot 40
 	virtual bool SetZoomAndRotation(int32_t nZoom, int32_t nRotation) = 0;
-	virtual bool StartScreenShake(float fIntensityX, float fIntensityZ) = 0;   // slot 43
-	virtual bool StartScreenShake(const cSC4ShakeDescription &, const cS3DVector2 *) = 0;   // slot 42
-	virtual bool StopScreenShake(uint32_t nFadeTime) = 0;
+	virtual int32_t StartScreenShake(float fIntensity, float fDuration) = 0;   // slot 43
+	virtual int32_t StartScreenShake(const cSC4ShakeDescription &, const cS3DVector2 *) = 0;   // slot 42
+	virtual void StopScreenShake(uint32_t shakeID) = 0;
 	virtual void GetShakeOffsets(float &fX, float &fZ) = 0;
 	virtual void SetViewportClearColor(const float *) = 0;
-	virtual bool ClearViewport(bool) = 0;
-	virtual bool ClearViewportWithSolidColor(const float *, bool, bool) = 0;
-	virtual bool DrawViewportRectangle(const cRZRect &, const float *, bool, bool) = 0;
+	virtual void ClearViewport(bool) = 0;
+	virtual void ClearViewportWithSolidColor(const float *, bool, bool) = 0;
+	virtual void DrawViewportRectangle(const cRZRect &, const float *, bool, bool) = 0;
 	virtual bool DrawTexturedViewportRectangle(const cRZRect &, uint32_t, float, bool, bool) = 0;   // slot 50
 	virtual bool EnableBackgroundPicture(bool bEnable) = 0;
-	virtual uint32_t GetBackgroundPicture(bool *bEnabled) = 0;
+	virtual cIGZBuffer *GetBackgroundPicture(bool *inWorld) = 0;   // gzcom-dll calls the argument bEnabled; 0x007C25F0 stores the last argument of SetBackgroundPicture in it
 	virtual bool SetBackgroundPicture(cIGZBuffer *, bool) = 0;   // slot 54
 	virtual bool SetBackgroundPicture(uint32_t, int32_t, int32_t, bool) = 0;   // slot 53
 	virtual bool EnableTransparentBackground(bool) = 0;
@@ -95,8 +96,8 @@ public:
 	virtual bool SetViewFogEnabled(bool bEnabled) = 0;   // slot 70
 	virtual bool GetLightingEnabled() = 0;
 	virtual bool SetLightingEnabled(bool bEnabled) = 0;
-	virtual bool GetStatsString1(cIGZString &sDataOut) = 0;
-	virtual bool GetStatsString2(cIGZString &sDataOut) = 0;
+	virtual void GetStatsString1(cIGZString &sDataOut) = 0;
+	virtual void GetStatsString2(cIGZString &sDataOut) = 0;
 };
 
 #endif
