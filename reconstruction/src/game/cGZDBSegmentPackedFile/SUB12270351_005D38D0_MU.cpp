@@ -1,5 +1,6 @@
 #include <map>
 #include <algorithm>
+#include "cGZPersistResourceKey.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +8,6 @@
 #define V16 V4 V4 V4 V4
 #define V32 V16 V16
 
-struct cGZPersistResourceKey {
-    unsigned type, group, instance;
-    cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
-};
 struct RawStream_005D38D0 {
     V32 V16 V4 virtual unsigned GetAvailable(); V1 virtual unsigned Tell(); virtual void Seek(unsigned pos);
 };
@@ -71,11 +68,8 @@ struct StreamRef_005D38D0 {
 };
 static const unsigned kMaxRecord = 250000;
 
-class cIGZUnknown {
+class cRefCounted_005D38D0 : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(unsigned id, void **out);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
     int refCount;
 };
 class cIGZDBSegment_005D38D0 {
@@ -91,7 +85,7 @@ public:
     virtual void vfn_0x20_005D38D0();
     virtual void vfn_0x24_005D38D0();
 };
-class cGZDBSegmentPackedFile : public cIGZUnknown, public cIGZDBSegment_005D38D0 {
+class cGZDBSegmentPackedFile : public cRefCounted_005D38D0, public cIGZDBSegment_005D38D0 {
 public:
     char pad_0x0c[0x1c - 0x0c];
     std::map<unsigned, Entry_005D38D0> entries;

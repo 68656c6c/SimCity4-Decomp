@@ -1,14 +1,9 @@
 #include <math.h>
 #include <vector>
 #include "gzcom.h"
+#include "cGZPersistResourceKey.h"
 
 struct cS3DVector3 { float x, y, z; };
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : instance(0) {}
-};
 
 struct cS3DTextureBinding;
 class cIS3DTextureBindingFactory
@@ -219,9 +214,7 @@ bool cSC4UndergroundOccupant::Init(sUndergroundPlacement *placement, int newNetw
 		field_0x249 = false;
 		field_0x24a = false;
 		geometryInfo = GetCustomGeometryInfo();
-		cGZPersistResourceKey key;
-		key.type = 0x7ab50e44;
-		key.group = 0x891b0e1a;
+		cGZPersistResourceKey key(0x7ab50e44, 0x891b0e1a, 0);
 		key.instance = geometryInfo->baseTexture;
 		cTextureBindingFactoryPtr textureFactory;
 		cIGZServiceFramework *framework = RZGetFramework();

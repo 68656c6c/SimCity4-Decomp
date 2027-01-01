@@ -6,10 +6,8 @@
 #include "cISC4PropOccupant.h"
 #include "cISC4FloraOccupant.h"
 #include "cIGZPersistResourceManager.h"
+#include "cGZPersistResourceKey.h"
 #pragma intrinsic(sin, cos)
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
 #define SLOT(n) virtual void vfn_##n();
 
 // default fill value of an unset vector component
@@ -87,11 +85,6 @@ struct cS3DTransform_00491230
 	}
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
 class cISC43DPlaceableObject_00491230
 {
 public:
