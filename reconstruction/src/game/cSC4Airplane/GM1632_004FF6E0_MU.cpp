@@ -1,94 +1,74 @@
-struct Keys876_004FF6E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool IsDown(unsigned); };
-struct Lgt876_004FF6E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void f0c(int); virtual void f10(int); };
-struct Fct876_004FF6E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void Create(unsigned id, Lgt876_004FF6E0** out); };
-struct Ent876_004FF6E0 { int id; int pad[4]; };
-extern Ent876_004FF6E0 DAT_00b21b0c_004FF6E0[6];
-extern Fct876_004FF6E0* g_b43d1c_004FF6E0;
-__forceinline void Reset876_004FF6E0(Lgt876_004FF6E0** pp) { Lgt876_004FF6E0* t = *pp; if (t) { *pp = 0; t->Release(); } }
-__forceinline Lgt876_004FF6E0** Clear876_004FF6E0(Lgt876_004FF6E0** pp) { Lgt876_004FF6E0* t = *pp; if (t) { *pp = 0; t->Release(); } return pp; }
-struct Air876_004FF6E0 {
-    void* vt; Keys876_004FF6E0 k; char pad_0x8[0x214 - 8]; Lgt876_004FF6E0* lt; char pad_0x218[0x224 - 0x218]; int n; bool on; char pad_u1[3]; float spd; int cnt;
-    char Base5056a0_004FF6E0(int cmd, bool d);
-    char HandlePlayerDriveCommand(int cmd, bool d);
-};
+#include "cISC4EffectsManager.h"
+#include "cSC4Airplane.h"
+
+struct Ent876_004FF6E0 { const char *name; int pad[4]; };
+extern Ent876_004FF6E0 DAT_00b21b0c_004FF6E0[6];   // the colours of the sky writing
+extern cISC4EffectsManager *g_b43d1c_004FF6E0;
+
+__forceinline void Reset876_004FF6E0(cISC4VisualEffect **pp) { cISC4VisualEffect *t = *pp; if (t) { *pp = 0; t->Release(); } }
+__forceinline cISC4VisualEffect **Clear876_004FF6E0(cISC4VisualEffect **pp) { cISC4VisualEffect *t = *pp; if (t) { *pp = 0; t->Release(); } return pp; }
+
+// Command 7 drops water or switches the sky writing on and off, command 9 takes the next colour of the sky writing.
 #pragma code_seg(".text$004FF6E0")
-char Air876_004FF6E0::HandlePlayerDriveCommand(int cmd, bool d)
+bool cSC4Airplane::HandlePlayerDriveCommand(int32_t command, bool pressed)
 {
-    char r = Base5056a0_004FF6E0(cmd, d);
-    if (d)
-    {
-        switch (cmd)
-        {
-            case 7:
-            {
-                char res;
-                if (k.IsDown(0x4311))
-                {
-                    on = !on;
-                    res = 1;
-                }
-                else
-                {
-                    res = r;
-                }
-                if (k.IsDown(0x4303))
-                {
-                    if (!on)
-                    {
-                        if (cnt > 0)
-                        {
-                            cnt--;
-                        }
-                        on = true;
-                        spd = 2.0f;
-                    }
-                    return 1;
-                }
-                return res;
-            }
-            case 9:
-            if (k.IsDown(0x4311))
-            {
-                if (lt)
-                {
-                    lt->f10(0);
-                    Reset876_004FF6E0(&lt);
-                }
-                if (++n > 5)
-                {
-                    n = 0;
-                }
-                Fct876_004FF6E0* c_21 = g_b43d1c_004FF6E0;
-                c_21->Create(DAT_00b21b0c_004FF6E0[n].id, Clear876_004FF6E0(&lt));
-                if (lt && on)
-                {
-                    lt->f0c(0);
-                }
-                return 1;
-            }
-            break;
-            default:
-                return r;
-        }
-    }
-    return r;
+	bool handled = cSC4Aircraft::HandlePlayerDriveCommand(command, pressed);
+	if (pressed)
+	{
+		switch (command)
+		{
+		case 7:
+		{
+			bool result;
+			if (IsOccupantGroup(0x4311))
+			{
+				isDropping = !isDropping;
+				result = true;
+			}
+			else
+			{
+				result = handled;
+			}
+			if (IsOccupantGroup(0x4303))
+			{
+				if (!isDropping)
+				{
+					if (dropsLeft > 0)
+					{
+						dropsLeft--;
+					}
+					isDropping = true;
+					dropTime = 2.0f;
+				}
+				return true;
+			}
+			return result;
+		}
+		case 9:
+			if (IsOccupantGroup(0x4311))
+			{
+				if (dropEffect)
+				{
+					dropEffect->Stop(0);
+					Reset876_004FF6E0(dropEffect.AsPPObj());
+				}
+				if (++skyWritingEffect > 5)
+				{
+					skyWritingEffect = 0;
+				}
+				cISC4EffectsManager *effects = g_b43d1c_004FF6E0;
+				effects->CreateVisualEffect(DAT_00b21b0c_004FF6E0[skyWritingEffect].name, Clear876_004FF6E0(dropEffect.AsPPObj()));
+				if (dropEffect && isDropping)
+				{
+					dropEffect->Start(0);
+				}
+				return true;
+			}
+			break;
+		default:
+			return handled;
+		}
+	}
+	return handled;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-

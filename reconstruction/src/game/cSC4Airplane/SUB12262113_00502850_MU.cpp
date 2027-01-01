@@ -1,8 +1,7 @@
-// cSC4Airplane_00502850: taxis to the start of the runway, turns onto it and accelerates. Returns true once the airplane flies.
+// Taxis to the start of the runway, turns onto it and accelerates. Returns true once the airplane flies.
 #include <math.h>
-#include "cS3DVector3.h"
+#include "cSC4Airplane.h"
 #pragma intrinsic(sqrt)
-typedef int int32_t;
 
 extern const float g_one_b098f4_00502850;   // 1.0f, not folded by the original compiler
 extern float DAT_00b21b00_00502850;         // coordinate of a point that was not set yet
@@ -16,90 +15,65 @@ __forceinline void Normalize(cS3DVector3 &vector)
 	vector.z *= scale;
 }
 
-
-float PointDistanceToRay_00502850(const cS3DVector3 &point, const cS3DVector3 &origin, const cS3DVector3 &direction_00502850);   // 0x005D71F0
-
-class cSC4Airplane_00502850
-{
-public:
-	void PickRunwayDirection_00502850(const cS3DVector3 &from, cS3DVector3 &start, cS3DVector3 &direction_00502850, bool landing);   // 0x00502520
-	bool AI_Stop_00502850(float dt);                                                    // 0x004FDCF0
-	void AI_Taxi_00502850(const cS3DVector3 &target, float dt);                         // 0x00500980
-	bool AI_TurnToVector_00502850(const cS3DVector3 &direction_00502850, float dt);              // 0x005004A0
-	int32_t AI_ApproachAltitude_00502850(float altitude, bool flapsDown, float dt);     // 0x004FD8A0
-	bool AI_TakeOff(float dt);
-
-	char pad_0x000[0x40];
-	cS3DVector3 mPosition;          // +0x40
-	char pad_0x04c[0x1a0];
-	int32_t mFlightState;           // +0x1ec
-	char pad_0x1f0[0xb8];
-	int32_t mTakeOffPhase;          // +0x2a8
-	int32_t mLandingPhase;          // +0x2ac
-	cS3DVector3 mTakeOffStart;      // +0x2b0
-	cS3DVector3 mRunwayStart;       // +0x2bc
-	cS3DVector3 mRunwayEnd;         // +0x2c8
-	char pad_0x2d4[0x28];
-	int32_t mTurnState;             // +0x2fc
-};
+float PointDistanceToRay_00502850(const cS3DVector3 &point, const cS3DVector3 &origin, const cS3DVector3 &runwayDirection);   // 0x005D71F0
 
 #pragma code_seg(".text$00502850")
-bool cSC4Airplane_00502850::AI_TakeOff(float dt)
+bool cSC4Airplane::AI_TakeOff(float elapsed)
 {
-	switch (mTakeOffPhase)
+	switch (takeOffPhase)
 	{
 		case 0:
 		{
-			mLandingPhase = 0;
-			mTurnState = 0;
+			landingPhase = 0;
+			turnPhase = 0;
 			cS3DVector3 start(DAT_00b21b00_00502850, DAT_00b21b00_00502850, DAT_00b21b00_00502850);
-			cS3DVector3 direction_00502850(DAT_00b21b00_00502850, DAT_00b21b00_00502850, DAT_00b21b00_00502850);
-			PickRunwayDirection_00502850(mPosition, start, direction_00502850, false);
-			mTakeOffStart = mPosition;
-			mRunwayStart = start;
-			cS3DVector3 end(direction_00502850 * 200.0f);
+			cS3DVector3 runwayDirection(DAT_00b21b00_00502850, DAT_00b21b00_00502850, DAT_00b21b00_00502850);
+			PickRunwayDirection(position, start, runwayDirection, false);
+			startPoint = position;
+			approach[0] = start;
+			cS3DVector3 end(runwayDirection * 200.0f);
 			end += start;
-			mRunwayEnd = end;
-			mTakeOffPhase = 1;
+			approach[1] = end;
+			takeOffPhase = 1;
 			break;
 		}
 		case 1:
-			if ((mRunwayStart - mPosition).Length() < 3.0f)
+			if ((approach[0] - position).Length() < 3.0f)
 			{
-				if (AI_Stop_00502850(dt))
-					mTakeOffPhase = 2;
+				if (AI_Stop(elapsed))
+					takeOffPhase = 2;
 			}
 			else
 			{
-				cS3DVector3 direction_00502850(mRunwayEnd - mRunwayStart);
-				Normalize(direction_00502850);
-				if (PointDistanceToRay_00502850(mPosition, mRunwayStart, direction_00502850) > 10.0f)
+				cS3DVector3 runwayDirection(approach[1] - approach[0]);
+				Normalize(runwayDirection);
+				if (PointDistanceToRay_00502850(position, approach[0], runwayDirection) > 10.0f)
 				{
 					// too far beside the runway axis: go straight towards it
-					cS3DVector3 target((mRunwayStart - mPosition).Cross(direction_00502850));
-					target = direction_00502850.Cross(target);
-					target += mPosition;
-					AI_Taxi_00502850(target, dt);
+					cS3DVector3 target((approach[0] - position).Cross(runwayDirection));
+					target = runwayDirection.Cross(target);
+					target += position;
+					AI_Taxi(target, elapsed);
 				}
 				else
-					AI_Taxi_00502850(mRunwayStart, dt);
+					AI_Taxi(approach[0], elapsed);
 			}
 			break;
 		case 2:
 		{
-			cS3DVector3 direction_00502850(mRunwayEnd - mRunwayStart);
-			if (AI_TurnToVector_00502850(direction_00502850, dt))
-				mTakeOffPhase = 3;
+			cS3DVector3 runwayDirection(approach[1] - approach[0]);
+			if (AI_TurnToVector(runwayDirection, elapsed))
+				takeOffPhase = 3;
 			break;
 		}
 		case 3:
 		{
-			cS3DVector3 direction_00502850(mRunwayEnd - mRunwayStart);
-			AI_TurnToVector_00502850(direction_00502850, dt);
-			AI_ApproachAltitude_00502850(mPosition.y + 100.0f, false, dt);
+			cS3DVector3 runwayDirection(approach[1] - approach[0]);
+			AI_TurnToVector(runwayDirection, elapsed);
+			AI_ApproachAltitude(position.y + 100.0f, false, elapsed);
 			break;
 		}
 	}
-	return mFlightState == 3;
+	return airplaneState == kStateFlying;
 }
 #pragma code_seg()

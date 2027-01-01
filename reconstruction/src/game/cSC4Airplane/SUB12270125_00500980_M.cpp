@@ -1,6 +1,6 @@
 #include <math.h>
 #pragma intrinsic(sqrt, acos)
-#include "cS3DVector3.h"
+#include "cSC4Airplane.h"
 
 extern const float DAT_00b098f4;                      // 1.0f
 extern const float DAT_00b09930;                      // the heading tolerance
@@ -13,40 +13,25 @@ inline void Normalize(cS3DVector3 &v)
 }
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 inline void Approach(float &value, float target, float limit) { value += Clamp(target - value, -limit, limit); }
-struct cSC4Airplane
-{
-	char pad_0x000[0x40];
-	cS3DVector3 position;                             // +0x40
-	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3 forward;                              // +0x58
-	char pad_0x064[0x1f0 - 0x64];
-	float pitchRate, yawRate, rollRate, throttle, lift, altitudeRate;   // +0x1f0
-	char pad_0x208[0x234 - 0x208];
-	cS3DVector3 velocity;                             // +0x234
-	char pad_0x240[0x300 - 0x240];
-	float throttleAcceleration, minimumThrottle, maxYawAcceleration, climbAcceleration, diveAcceleration;   // +0x300
-	float climbLift, diveLift, diveThrottle, maxDivePitch, maxAltitudeRate, maxRollAcceleration, stallAcceleration;   // +0x314
-	void AI_Taxi(const cS3DVector3 &point, float dt);
-};
 #pragma code_seg(".text$00500980")
-void cSC4Airplane::AI_Taxi(const cS3DVector3 &point, float dt)
+void cSC4Airplane::AI_Taxi(const cS3DVector3 &goal, float elapsed)
 {
-	cS3DVector3 target = point - position;
+	cS3DVector3 target = goal - position;
 	float distance = target.Length();
 	target[1] = 0.0f;
 	Normalize(target);
 	float speed = velocity.Length();
-	cS3DVector3 heading(forward.x, 0.0f, forward.z);
+	cS3DVector3 heading(direction.x, 0.0f, direction.z);
 	Normalize(heading);
 	cS3DVector3 turn = target.Cross(heading);
 	float angle = acosf(Clamp(heading.Dot(target), -1.0f, 1.0f));
-	Approach(rollRate, Clamp(turn.y, -0.2f, 0.2f), dt * maxRollAcceleration);
+	Approach(controls.yaw, Clamp(turn.y, -0.2f, 0.2f), elapsed * yawRate);
 	float cruise = distance * 0.02f - speed * 0.1f;
 	float wanted = angle > DAT_00b09930 + DAT_00b09930 ? Clamp(speed * -0.002f, -0.1f, 0.0f) : Clamp(cruise, -0.2f, 0.03f);
-	Approach(throttle, wanted, dt * throttleAcceleration);
-	Approach(yawRate, 0.0f, dt * maxYawAcceleration);
-	Approach(pitchRate, 0.0f, dt * climbAcceleration);
-	Approach(lift, 0.0f, dt * climbLift);
-	Approach(altitudeRate, 0.0f, dt * stallAcceleration);
+	Approach(controls.throttle, wanted, elapsed * throttleRate);
+	Approach(controls.roll, 0.0f, elapsed * rollRate);
+	Approach(controls.pitch, 0.0f, elapsed * pitchUpRate);
+	Approach(controls.flaps, 0.0f, elapsed * flapRate);
+	Approach(controls.trim, 0.0f, elapsed * trimRate);
 }
 #pragma code_seg()

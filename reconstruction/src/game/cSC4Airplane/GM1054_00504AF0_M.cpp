@@ -1,52 +1,27 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#pragma intrinsic(sqrt)
-struct Ctl {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40();
-    virtual void Update(float x, float z, void *a, void *b); };
-extern Ctl *DAT_00b43d0c;
-struct cSC4Airplane {
-    V16 V16 V16 V4 V4 virtual char *GetState();
-    V16 V16 V4 V4 V1 V1 V1 virtual void Set100(int a, int b);
-    V1 V1 V1 virtual void F104();
-    V1 V1 virtual void F107();
-    char unknown_0x04[0x3c]; cS3DVector3 pos; char pad_0x4c[0x94 - 0x4c]; float speed;
-    char BaseTick(float dt);
-    void UpdatePhysics(float s);
-    char DoPlayerDriveTick(float dt);
-};
+#include "cISC4OccupantManager.h"
+#include "cSC4Airplane.h"
+
+extern cISC4OccupantManager *DAT_00b43d0c;
+
 #pragma code_seg(".text$00504AF0")
-char cSC4Airplane::DoPlayerDriveTick(float dt)
+bool cSC4Airplane::DoPlayerDriveTick(float elapsed)
 {
-    char r = BaseTick(dt);
-    float s = dt * 0.001f;
-    if (s > 0.2f) s = 0.2f;
-    cS3DVector3 old;
-    *(int *)&old.x = *(int *)&pos.x;
-    *(int *)&old.y = *(int *)&pos.y;
-    *(int *)&old.z = *(int *)&pos.z;
-    UpdatePhysics(s);
-    F107();
-    F104();
-    Set100(1, 1);
-    float dx = pos.x - old.x;
-    float dy = pos.y - old.y;
-    float dz = pos.z - old.z;
-    speed = (float)sqrt(dz * dz + dy * dy + dx * dx) / dt;
-    char *d = GetState();
-    if (d) DAT_00b43d0c->Update(pos.x, pos.z, d + 0x26c, d + 0x270);
-    return r;
+	bool result = cSC4Automaton::DoPlayerDriveTick(elapsed);
+	float seconds = elapsed * 0.001f;
+	if (seconds > 0.2f)
+		seconds = 0.2f;
+	cS3DVector3 oldPosition(position);
+	UpdatePhysics(seconds);
+	UpdateLighting();
+	UpdateEffects();
+	FinishMove(true, true);
+	float dx = position.x - oldPosition.x;
+	float dy = position.y - oldPosition.y;
+	float dz = position.z - oldPosition.z;
+	actualSpeed = (float)sqrt(dz * dz + dy * dy + dx * dx) / elapsed;
+	tAutomataStatePlayerDrive *drive = static_cast<tAutomataStatePlayerDrive *>(GetState());
+	if (drive)
+		DAT_00b43d0c->PositionToOccupantManagerCell(position.x, position.z, drive->cellX, drive->cellZ);
+	return result;
 }
 #pragma code_seg()
-
-
-
-

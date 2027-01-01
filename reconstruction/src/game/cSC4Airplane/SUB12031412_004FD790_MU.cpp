@@ -1,48 +1,39 @@
-// NM 004FD790 EvaluateClearance: orig 268 B, ours 268 B; clean (no volatile) rewrite, sbs 28 (best draft prmb uses a volatile pos read, sbs 21). Remaining: original keeps pos in ebp, spills this, and puts i in pos's home slot; ours keeps this in ebp. dw/self/order/ilocal/twice variants no help
-#include "cS3DVector3.h"
-struct ETerrain_004FD790 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual char IsWater(float x, float z); };
+#include "cISC4EffectsManager.h"
+#include "cISTETerrain.h"
+#include "cSC4Airplane.h"
+
 struct EWater_004FD790 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual float Height(int a, float x, float z); };
-struct EProv_004FD790 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual EWater_004FD790 *Get(); };
-extern EProv_004FD790 *DAT_00b43d1c_004FD790;
-extern ETerrain_004FD790 *DAT_00b43cf4_004FD790;
-struct cSC4Airplane_004FD790 {
-    float GetAltitude(cS3DVector3 *p);
-    float EvaluateClearance(cS3DVector3 *pos, cS3DVector3 *dir);
-};
+extern cISC4EffectsManager *DAT_00b43d1c_004FD790;
+extern cISTETerrain *DAT_00b43cf4_004FD790;
+
+// The steepest slope to what stands within 20 steps of 16 ahead.
 #pragma code_seg(".text$004FD790")
-float cSC4Airplane_004FD790::EvaluateClearance(cS3DVector3 *pos, cS3DVector3 *dir)
+float cSC4Airplane::EvaluateClearance(const cS3DVector3 &start, const cS3DVector3 &heading) const
 {
-    ETerrain_004FD790 *ter = DAT_00b43cf4_004FD790;
-    EWater_004FD790 *w = DAT_00b43d1c_004FD790->Get();
-    float best = 0.0f;
-    cS3DVector3 cur;
-    cur.x = pos->x;
-    cur.y = pos->y;
-    cur.z = pos->z;
-    for (int i = 1; i <= 20; i++) {
-        cS3DVector3 st = *dir * 16.0f;
-        cur.x = cur.x + st.x;
-        cur.y = cur.y + st.y;
-        cur.z = cur.z + st.z;
-        char wet = ter->IsWater(cur.x, cur.z);
-        float h = this->GetAltitude(&cur);
-        if (wet)
-            h = w->Height(1, cur.x, cur.z);
-        float d = h - pos->y;
-        float c = d / ((float)i * 16.0f);
-        if (c > best)
-            best = c;
-    }
-    return best;
+	cISTETerrain *terrain = DAT_00b43cf4_004FD790;
+	EWater_004FD790 *maps = reinterpret_cast<EWater_004FD790 *>(DAT_00b43d1c_004FD790->GetEffectMaps());
+	float steepest = 0.0f;
+	cS3DVector3 point;
+	point.x = start.x;
+	point.y = start.y;
+	point.z = start.z;
+	for (int i = 1; i <= 20; i++)
+	{
+		cS3DVector3 step = heading * 16.0f;
+		point.x = point.x + step.x;
+		point.y = point.y + step.y;
+		point.z = point.z + step.z;
+		bool inBounds = terrain->LocationIsInBounds(point.x, point.z);
+		float height = GetAltitude(point);
+		if (inBounds)
+			height = maps->Height(1, point.x, point.z);
+		float difference = height - start.y;
+		float slope = difference / ((float)i * 16.0f);
+		if (slope > steepest)
+			steepest = slope;
+	}
+	return steepest;
 }
