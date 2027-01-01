@@ -4,15 +4,14 @@
 #include <vector>
 #include <set>
 #include <hash_map>
-#include "cRZAutoRefCount.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4OccupantFilter.h"
 #include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
-#include "gzcom.h"
 #include "cISC4Occupant.h"
 #include "cSC4NetworkRoutines.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cSC4NetworkTool.h"
 
 void *AllocObject_00609A00(uint32_t size);   // 0x5E55E0
 void FreeObject_00609A00(void *p);           // 0x5E5620
@@ -29,26 +28,7 @@ extern cISC4OccupantManager *gOccupantManager_00609A00;    // 0xB43D0C
 extern const uint32_t kNetworkBits_00609A00[13];           // 0xAA74F8
 extern const uint8_t kRotationMasks_00609A00[];            // 0xAA752C
 
-// One network cell of the tool's preview.
-struct sNetworkCell_00609A00
-{
-	char pad_0x00[8];
-	uint32_t networks;           // +0x08
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x0c
-	char pad_0x10[8];
-	uint32_t edges[14];          // +0x18, indexed by network type
-	uint8_t crossings;           // +0x50
-	char pad_0x51;
-	bool isIntersection;         // +0x52
-	bool isLocked;               // +0x53
-};
-struct cSC4NetworkTool_00609A00
-{
-	char pad_0x000[0x364];
-	cISC4OccupantFilter *networkFilter;   // +0x364
-	cISC4OccupantFilter *GetNetworkFilter() const { return networkFilter; }
-	sNetworkCell_00609A00 *GetCell(uint32_t packedCell);   // 0x633220
-};
+inline cISC4OccupantFilter *GetNetworkFilter(const cSC4NetworkTool *tool) { return tool->networkFilter; }
 inline uint32_t PackCell_00609A00(int x, int z) { return (z << 16) + x; }
 struct sEdgePattern_00609A00 { uint32_t value, mask; };
 struct sRulePiece_00609A00
@@ -60,7 +40,6 @@ struct sRulePiece_00609A00
 	bool isIgnored;              // +0x16
 };
 struct sRulePlacement_00609A00 { int x, z; uint8_t pieceKey; };
-
 
 struct cIntRule_00609A00
 {
@@ -74,10 +53,10 @@ struct cIntRule_00609A00
 	std::hash_map<uint8_t, sRulePiece_00609A00> pieces;   // +0x64
 	char pad_0x78[0x70];
 	uint8_t rotation;                        // +0xe8
-	int Test(int x, int z, cSC4NetworkTool_00609A00 *tool);
+	int Test(int x, int z, cSC4NetworkTool *tool);
 };
 #pragma code_seg(".text$00609A00")
-int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
+int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool *tool)
 {
 	uint8_t rotationMask = kRotationMasks_00609A00[rotation];
 	cISTETerrain *terrain = gTerrain_00609A00;
@@ -88,7 +67,7 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 			continue;
 		int cellZ = placement->z + z;
 		int cellX = placement->x + x;
-		sNetworkCell_00609A00 *cell = tool->GetCell(PackCell_00609A00(cellX, cellZ));
+		cSC4NetworkCellInfo *cell = tool->GetCellInfo(PackCell_00609A00(cellX, cellZ));
 		if (!cell)
 			return 2;
 		if (piece.isIntersection)
@@ -106,7 +85,7 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 						return 1;
 				}
 			}
-			if (cell->isLocked && !cell->isIntersection)
+			if (cell->isImmovable && !cell->isIntersection)
 				return 1;
 		}
 		uint32_t matched = 0;
@@ -119,19 +98,19 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 				if (network == 10)
 					streetEdges = piece.edges[i].value;
 				uint32_t networkBit = kNetworkBits_00609A00[network];
-				if (!(cell->networks & networkBit))
+				if (!(cell->networkFlags & networkBit))
 					return 1;
 				matched |= networkBit;
-				if ((cell->edges[network] ^ piece.edges[i].value) & piece.edges[i].mask)
+				if ((cell->edges[network].edges ^ piece.edges[i].value) & piece.edges[i].mask)
 					return 2;
 			}
 		}
-		if (!piece.allowOtherNetworks && (cell->networks & ~matched & 0x1fff))
+		if (!piece.allowOtherNetworks && (cell->networkFlags & ~matched & 0x1fff))
 			return 1;
 		if ((matched & 0x400) && !piece.isIntersection)
 		{
 			uint8_t required = (((streetEdges & 0x3030303) + 0x3030303) & 0x4040404) * 0xc30c30 >> 24;
-			if ((cell->crossings ^ rotationMask) & required)
+			if ((cell->oneWayDirections ^ rotationMask) & required)
 				return 2;
 		}
 	}
@@ -159,7 +138,7 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 	SC4CellRegion<int32_t> *region = 0;
 	int64_t cost = 0;
 	std::set<cRZAutoRefCount<cISC4Occupant> > blockers;
-	bool computed = cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells(cells, region, cost, blockers, tool->GetNetworkFilter());
+	bool computed = cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells(cells, region, cost, blockers, GetNetworkFilter(tool));
 	delete region;
 	return computed ? 0 : 1;
 }

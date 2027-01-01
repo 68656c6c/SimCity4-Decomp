@@ -1,32 +1,12 @@
-#include <hash_map>
-#include <hash_set>
-#include <vector>
 #include "cISC4NetworkOccupant.h"
-struct sPlacedPiece_00635290
-{
-	unsigned long id;
-	uint8_t orientation;                   // bits 0-1 rotation, bit 7 mirrored
-	unsigned long cell;                    // z << 16 | x
-};
+#include "cSC4NetworkTool.h"
 struct sRequiredNeighbor_00635290
 {
 	uint32_t id;
 	uint8_t orientation;
 	uint8_t packedOffset;
 };
-struct sNetworkCell_00635290
-{
-	char pad_0x00[0xc];
-	cISC4NetworkOccupant *occupant;        // +0x0c
-	char pad_0x10[0xa8];
-	int pieceIndex;                        // +0xb8, index into the placed pieces, negative if none
-};
-struct cSC4NetworkWorldCache_00635290
-{
-	char pad_0x00[0x68];
-	sNetworkCell_00635290 *GetCell(unsigned long cell);                       // 0x647A20
-};
-typedef std::hash_multimap<unsigned long, std::vector<sRequiredNeighbor_00635290> > RequiredNeighborMap_00635290;
+typedef std::hash_multimap<uint32_t, std::vector<sRequiredNeighbor_00635290> > RequiredNeighborMap_00635290;
 extern RequiredNeighborMap_00635290 gRequiredNeighbors_00635290;                           // 0xB466DC
 void UnpackOffset_00635290(uint8_t packedOffset, signed char *x, signed char *z);  // 0x620D80
 // Orientation of one piece as seen from another one.
@@ -36,30 +16,21 @@ inline int GetRelativeOrientation_00635290(int orientation, int reference)
 		return (orientation + reference) & 0x83;
 	return (orientation - reference + 8) & 0x83;
 }
-struct cSC4NetworkTool_00635290
-{
-	char pad_0x00[0x1c];
-	cSC4NetworkWorldCache_00635290 worldCache;      // +0x1c
-	std::hash_set<unsigned long> rejectedCells;  // +0x84
-	char pad_0x98[0x1a8];
-	uint32_t cellCountX, cellCountZ;       // +0x240
-	bool RemoveUnsupportedPieces(std::vector<sPlacedPiece_00635290> &pieces);
-};
 #pragma code_seg(".text$00635290")
-bool cSC4NetworkTool_00635290::RemoveUnsupportedPieces(std::vector<sPlacedPiece_00635290> &pieces)
+bool cSC4NetworkTool::VerifyTileSubsets(std::vector<tSolvedCell> &cells)
 {
 	if (gRequiredNeighbors_00635290.empty())
 		return true;
 	bool removedAny = false;
-	std::vector<sPlacedPiece_00635290>::iterator piece = pieces.begin();
-	while (piece != pieces.end())
+	std::vector<tSolvedCell>::iterator piece = cells.begin();
+	while (piece != cells.end())
 	{
-		std::pair<RequiredNeighborMap_00635290::iterator, RequiredNeighborMap_00635290::iterator> range = gRequiredNeighbors_00635290.equal_range(piece->id);
+		std::pair<RequiredNeighborMap_00635290::iterator, RequiredNeighborMap_00635290::iterator> range = gRequiredNeighbors_00635290.equal_range(piece->pieceId);
 		if (range.first != range.second)
 		{
-			uint32_t pieceX = piece->cell & 0xffff;
-			uint32_t pieceZ = piece->cell >> 16;
-			uint8_t orientation = piece->orientation;
+			uint32_t pieceX = piece->cellKey & 0xffff;
+			uint32_t pieceZ = piece->cellKey >> 16;
+			uint8_t orientation = piece->rotation;
 			bool supported = false;
 			for (; range.first != range.second; ++range.first)
 			{
@@ -90,7 +61,7 @@ bool cSC4NetworkTool_00635290::RemoveUnsupportedPieces(std::vector<sPlacedPiece_
 						present = false;
 						break;
 					}
-					sNetworkCell_00635290 *cell = worldCache.GetCell((z << 16) + x);
+					cSC4NetworkCellInfo *cell = worldCache.GetCell((z << 16) + x);
 					if (!cell)
 					{
 						present = false;
@@ -98,10 +69,10 @@ bool cSC4NetworkTool_00635290::RemoveUnsupportedPieces(std::vector<sPlacedPiece_
 					}
 					uint32_t foundId = 0;
 					int foundOrientation = 0;
-					if (cell->pieceIndex >= 0)
+					if (cell->solvedIndex >= 0)
 					{
-						foundId = pieces[cell->pieceIndex].id;
-						foundOrientation = pieces[cell->pieceIndex].orientation;
+						foundId = cells[cell->solvedIndex].pieceId;
+						foundOrientation = cells[cell->solvedIndex].rotation;
 					}
 					else if (cell->occupant)
 					{
@@ -123,14 +94,14 @@ bool cSC4NetworkTool_00635290::RemoveUnsupportedPieces(std::vector<sPlacedPiece_
 			}
 			if (!supported)
 			{
-				rejectedCells.insert(piece->cell);
-				for (std::vector<sPlacedPiece_00635290>::iterator end = pieces.end(), later = piece + 1; later != end; ++later)
+				rejectedCells.insert(piece->cellKey);
+				for (std::vector<tSolvedCell>::iterator end = cells.end(), later = piece + 1; later != end; ++later)
 				{
-					sNetworkCell_00635290 *cell = worldCache.GetCell(later->cell);
+					cSC4NetworkCellInfo *cell = worldCache.GetCell(later->cellKey);
 					if (cell)
-						--cell->pieceIndex;
+						--cell->solvedIndex;
 				}
-				pieces.erase(piece);
+				cells.erase(piece);
 				removedAny = true;
 			}
 			else

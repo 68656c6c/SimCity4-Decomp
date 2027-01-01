@@ -1,27 +1,4 @@
-#include <map>
-#include "tSolvedCell.h"
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-typedef int int32_t;
-
-struct tPiece
-{
-	uint32_t id;
-	uint8_t rotation;                     // bits 0-1 quarter turns, bit 7 mirrored
-};
-struct tOverrideRule
-{
-	tPiece from[2];                       // the piece of the cell (its id is the key) and the piece of the neighbour
-	tPiece to[2];                         // to[0].id 0: the pair is not allowed
-};
-typedef std::multimap<uint32_t, tOverrideRule> tOverrideRules;
-typedef std::pair<tOverrideRules::iterator, tOverrideRules::iterator> tRuleRange;
-
-class cSC4NetworkTool
-{
-	enum { kNoRule, kReplaced, kBlocked };
-	int32_t ApplyRules(const tRuleRange &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t edge);
-};
+#include "cSC4NetworkTool.h"
 
 inline bool IsMirrored(uint8_t rotation)
 {
@@ -38,17 +15,17 @@ inline uint8_t TurnRotation(const uint8_t &rotation, uint8_t turns)
 }
 
 #pragma code_seg(".text$006337E0")
-// Applies the first override rule in the range that fits the two neighbouring pieces, seen from this edge.
-int32_t cSC4NetworkTool::ApplyRules(const tRuleRange &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t edge)
+// Applies the first rule in the range that fits the two neighbouring pieces, seen from this side.
+int32_t cSC4NetworkTool::PatchTilePair(const tConflictRuleRange &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t side)
 {
 	uint8_t cellRotation = cell.rotation;
 	uint8_t neighborRotation = neighbor.rotation;
-	uint8_t turns = static_cast<uint8_t>(edge + 2);
+	uint8_t turns = static_cast<uint8_t>(side + 2);
 	cellRotation = TurnRotation(cellRotation, 8 - turns);
 	neighborRotation = TurnRotation(neighborRotation, 8 - turns);
-	for (tOverrideRules::iterator it = rules.first; it != rules.second; ++it)
+	for (tConflictRules::iterator it = rules.first; it != rules.second; ++it)
 	{
-		const tOverrideRule &rule = it->second;
+		const cSC4NetworkTileConflictRule &rule = it->second;
 		if (neighbor.pieceId == rule.from[1].id)
 		{
 			bool mirrored = false;
