@@ -100,6 +100,7 @@ struct GimexInfo
 	char name3[0x44];        // +0xBC
 };
 
+// Describes the dummy "Null" codec; the real codecs have GIF_about, BMP_about and so on.
 #pragma code_seg(".text$0090CDEA")
 GimexInfo *NULL_about()
 {
