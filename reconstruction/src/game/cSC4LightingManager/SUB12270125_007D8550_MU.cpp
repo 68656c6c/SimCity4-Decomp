@@ -2,6 +2,7 @@
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
 #include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
 
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DVector3 &other) { return cS3DVector3(v.x * other.x, v.y * other.y, v.z * other.z); }
 // codegen-only: __forceinline here and on GetNetworkOccupant_007D8550; as plain inline each stays a call in this function (tested)
@@ -26,12 +27,6 @@ public:
 private:
 	T *object;
 };
-struct cISC4NetworkOccupant_007D8550 : cIGZUnknown
-{
-	static const uint32_t kIID = 0xa821ef94;
-	virtual void vfn_0x0c_007D8550(); virtual void vfn_0x10_007D8550(); virtual void vfn_0x14_007D8550(); virtual void vfn_0x18_007D8550(); virtual void vfn_0x1c_007D8550();
-	virtual bool HasNetworkFlag(uint32_t flags);                   // +0x20
-};
 struct cISC4Model_007D8550
 {
 	virtual void vfn_0x00_007D8550(); virtual void vfn_0x04_007D8550(); virtual void vfn_0x08_007D8550();
@@ -39,10 +34,10 @@ struct cISC4Model_007D8550
 	virtual void vfn_0x10_007D8550(); virtual void vfn_0x14_007D8550(); virtual void vfn_0x18_007D8550(); virtual void vfn_0x1c_007D8550();
 	virtual void GetBoundingBox(cS3DBoundingBox_007D8550 *box);                // +0x20
 };
-__forceinline cRZAutoRefCount<cISC4NetworkOccupant_007D8550> GetNetworkOccupant_007D8550(cIGZUnknown *owner)
+__forceinline cRZAutoRefCount<cISC4NetworkOccupant> GetNetworkOccupant_007D8550(cIGZUnknown *owner)
 {
-	cRZAutoRefCount<cISC4NetworkOccupant_007D8550> occupant;
-	owner->QueryInterface(cISC4NetworkOccupant_007D8550::kIID, occupant.AsPPVoidFresh());
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
+	owner->QueryInterface(0xa821ef94, occupant.AsPPVoidFresh());
 	return occupant;
 }
 extern float gDefaultShade_007D8550;           // 0x00B0DC60
@@ -82,7 +77,7 @@ bool cSC4LightingManager_007D8550::GetModelLight(cISC4Model_007D8550 *model, cS3
 		if (owner->QueryInterface(0x26bb767e, occupant.AsPPVoidFresh()))
 		{
 			uint32_t type = occupant->GetType();
-			cRZAutoRefCount<cISC4NetworkOccupant_007D8550> network_007D8550(GetNetworkOccupant_007D8550(model->GetOwner()));
+			cRZAutoRefCount<cISC4NetworkOccupant> network_007D8550(GetNetworkOccupant_007D8550(model->GetOwner()));
 			if (network_007D8550 && network_007D8550->HasNetworkFlag(0x40000))
 			{
 				normal = cS3DVector3(0.0f, 1.0f, 0.0f);

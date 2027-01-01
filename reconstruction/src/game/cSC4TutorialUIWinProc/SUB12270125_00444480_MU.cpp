@@ -11,6 +11,7 @@
 #include "cISC4ResidentialSimulator.h"
 #include "SC4CellRegion.h"
 #include "cISC4PowerPoleOccupant.h"
+#include "cISC4NetworkOccupant.h"
 
 // 0x00441B20, written after its asm, not byte-verified in this file. Visible here because the binary loads the next field of the task_00444480's rectangle before it stores the
 // previous one, so the local copy does not count as escaped when its address is passed to this function
@@ -59,24 +60,6 @@ public:
 };
 class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard_00444480 *message) = 0; };
 
-class cISC4NetworkOccupant_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480();
-	virtual bool HasNetworkFlag(uint32_t flags);   // +0x20
-	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480(); virtual void vfn_0x34_00444480(); virtual void vfn_0x38_00444480();
-	virtual void vfn_0x3C_00444480(); virtual void vfn_0x40(); virtual void vfn_0x44_00444480(); virtual void vfn_0x48_00444480(); virtual void vfn_0x4C_00444480(); virtual void vfn_0x50_00444480();
-	virtual void vfn_0x54_00444480();
-	virtual bool IsOfType(int network);   // +0x58
-	virtual void vfn_0x5C_00444480(); virtual void vfn_0x60_00444480(); virtual void vfn_0x64_00444480(); virtual void vfn_0x68_00444480(); virtual void vfn_0x6C_00444480(); virtual void vfn_0x70_00444480();
-	virtual void vfn_0x74_00444480(); virtual void vfn_0x78_00444480(); virtual void vfn_0x7C_00444480(); virtual void vfn_0x80_00444480(); virtual void vfn_0x84_00444480(); virtual void vfn_0x88_00444480();
-	virtual void vfn_0x8C_00444480(); virtual void vfn_0x90_00444480(); virtual void vfn_0x94_00444480(); virtual void vfn_0x98_00444480(); virtual void vfn_0x9C_00444480(); virtual void vfn_0xA0_00444480();
-	virtual void vfn_0xA4_00444480(); virtual void vfn_0xA8_00444480(); virtual void vfn_0xAC_00444480(); virtual void vfn_0xB0_00444480(); virtual void vfn_0xB4_00444480(); virtual void vfn_0xB8_00444480();
-	virtual bool ConnectsToNeighbor(int edge, int network);   // +0xBC
-	virtual void vfn_0xC0_00444480(); virtual void vfn_0xC4_00444480(); virtual void vfn_0xC8_00444480(); virtual void vfn_0xCC_00444480(); virtual void vfn_0xD0_00444480(); virtual void vfn_0xD4_00444480();
-	virtual void vfn_0xD8_00444480(); virtual void vfn_0xDC_00444480(); virtual void vfn_0xE0_00444480(); virtual void vfn_0xE4_00444480(); virtual void vfn_0xE8_00444480();
-	virtual void GetOccupiedCell(int *x, int *z);   // +0xEC
-};
 class cISC4PowerLineOccupant_00444480 : public cIGZUnknown
 {
 public:
@@ -324,15 +307,15 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 			if (task_00444480->GetTaskType() == 2)
 			{
 				cISC4Occupant_00444480 *occupant = message->GetVoid1();
-				cISC4NetworkOccupant_00444480 *network = 0;
+				cISC4NetworkOccupant *network = 0;
 				if (occupant->QueryInterface(0xA821EF94, reinterpret_cast<void **>(&network)) && !network->HasNetworkFlag(0x80000000))
 				{
 					int networkType = task_00444480->GetCount();
 					if (network->IsOfType(networkType) && !network->HasNetworkFlag(0x200000))
 					{
-						int x = 0;
-						int z = 0;
-						network->GetOccupiedCell(&x, &z);
+						uint32_t x = 0;
+						uint32_t z = 0;
+						network->GetOccupiedCell(x, z);
 						bool isRight = false;
 						if (task_00444480->mFlag_0xF0)
 						{

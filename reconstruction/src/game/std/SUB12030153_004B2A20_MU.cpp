@@ -1,5 +1,6 @@
 #include <vector>
 #include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -36,12 +37,6 @@ struct OList_004B2A20 {
     void Free() { Clear(); Node_004B2A20* h = head; GetA_004B2A20()->Del(h); }
 };
 struct RectI_004B2A20 { int l, t, r, b; };
-struct Ptr_004B2A20 {
-    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
-        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-        virtual void vfn_0x1c();
-    virtual bool F8(unsigned); virtual bool F9(int);
-};
 template <class T> struct ARef_004B2A20 {
     T* p;
     ARef_004B2A20() : p(0) {}
@@ -50,7 +45,7 @@ template <class T> struct ARef_004B2A20 {
     operator T*() const { return p; }
     T** AsPP() { return &p; }
 };
-struct Item_004B2A20 { virtual bool QI(unsigned, Ptr_004B2A20**);
+struct Item_004B2A20 { virtual bool QI(unsigned, cISC4NetworkOccupant**);
     virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void vfn_0x24(); virtual void vfn_0x28();
@@ -58,10 +53,10 @@ struct Item_004B2A20 { virtual bool QI(unsigned, Ptr_004B2A20**);
 struct Mgr_004B2A20 { V16 V16 V4 virtual bool Query(OList_004B2A20*, cS3DVector3*, cS3DVector3*, int, int); V4 V4 V1 V1 V1 virtual void Done(OList_004B2A20*); };
 struct Cls_004B2A20 {
     char pad_u1[0xa48]; Mgr_004B2A20* a48; int a4c;
-    bool FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r, int m, int m2, int a5);
+    bool FUN_004b2a20(std::vector<cISC4NetworkOccupant*>* v, RectI_004B2A20* r, int m, int m2, int a5);
 };
 #pragma code_seg(".text$004B2A20")
-bool Cls_004B2A20::FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r, int m, int m2, int a5)
+bool Cls_004B2A20::FUN_004b2a20(std::vector<cISC4NetworkOccupant*>* v, RectI_004B2A20* r, int m, int m2, int a5)
 {
     OList_004B2A20 l;
     cS3DVector3 mn, mx;
@@ -77,7 +72,7 @@ bool Cls_004B2A20::FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r
         for (Node_004B2A20* it = l.head->next; it != l.head; it = it->next)
         {
             Item_004B2A20* item = it->item;
-            ARef_004B2A20<Ptr_004B2A20> o;
+            ARef_004B2A20<cISC4NetworkOccupant> o;
             if (item->QI(0xa821ef94, o.AsPP()))
             {
                 if (m2 > 0)
@@ -87,7 +82,7 @@ bool Cls_004B2A20::FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r
                     if (rc.r > r->l - m2 && rc.b > r->t - m2 && rc.l < r->r + m2 && rc.t < r->b + m2)
                         continue;
                 }
-                if (!o->F9(a5) || !o->F8(0x10000000))
+                if (!o->HasAnyNetworkFlag(a5) || !o->HasNetworkFlag(0x10000000))
                     continue;
                 o->AddRef();
                 v->push_back(o);

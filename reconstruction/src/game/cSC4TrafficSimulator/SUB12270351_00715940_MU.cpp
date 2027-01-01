@@ -1,4 +1,4 @@
-// Marks the lanes on which the stations of cell (x, z) connect to the paths of one layer, in the cell's nibble mask.
+// For the paths of cell (x, z) from `entryEdge` to `exitEdge`: stores in the cell's nibble mask the entry edges of the neighbouring piece's paths that lead into them.
 #include <list>
 #include <vector>
 #include <stddef.h>
@@ -6,45 +6,9 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
-struct tPathPoint_00715940                              // 12 bytes
-{
-	int field_0x00, field_0x04, field_0x08;
-	tPathPoint_00715940() {}
-	tPathPoint_00715940(const tPathPoint_00715940 &other) : field_0x00(other.field_0x00), field_0x04(other.field_0x04), field_0x08(other.field_0x08) {}
-};
-struct tPathLane_00715940 { uint8_t field_0x00, lane, field_0x02, field_0x03; };
-class cPathInfo_00715940
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940(); virtual void vfn_0x0c_00715940(); virtual void vfn_0x10_00715940(); virtual void vfn_0x14_00715940();
-	virtual void vfn_0x18_00715940();
-	virtual std::vector<tPathLane_00715940> GetLanes(int kind, const tPathPoint_00715940 *point, int mask, int edge, float tolerance);   // +0x1c
-};
-class cPathSource_00715940                               // passed in by the caller
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940();
-	virtual tPathPoint_00715940 **GetPath(uint32_t id, int flags);                          // +0x0c
-	virtual void vfn_0x10_00715940(); virtual void vfn_0x14_00715940(); virtual void vfn_0x18_00715940(); virtual void vfn_0x1c_00715940(); virtual void vfn_0x20_00715940(); virtual void vfn_0x24_00715940();
-	virtual void vfn_0x28_00715940(); virtual void vfn_0x2c_00715940(); virtual void vfn_0x30_00715940(); virtual void vfn_0x34_00715940();
-	virtual uint32_t GetPathIDs(int kind, int edge, std::vector<uint32_t> *ids);   // +0x38
-};
-class cISC4LotOccupant_00715940                          // iid 0xa821ef94
-{
-public:
-	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940();
-	virtual uint32_t Release();                // +0x08
-	virtual void vfn_0x0c_00715940(); virtual void vfn_0x10_00715940(); virtual void vfn_0x14_00715940(); virtual void vfn_0x18_00715940(); virtual void vfn_0x1c_00715940(); virtual void vfn_0x20_00715940();
-	virtual bool HasType(int type);            // +0x24
-	virtual void vfn_0x28_00715940(); virtual void vfn_0x2c_00715940(); virtual void vfn_0x30_00715940(); virtual void vfn_0x34_00715940(); virtual void vfn_0x38_00715940(); virtual void vfn_0x3c_00715940();
-	virtual void vfn_0x40_00715940(); virtual void vfn_0x44_00715940(); virtual void vfn_0x48_00715940(); virtual void vfn_0x4c_00715940(); virtual void vfn_0x50_00715940(); virtual void vfn_0x54_00715940();
-	virtual void vfn_0x58_00715940(); virtual void vfn_0x5c_00715940(); virtual void vfn_0x60_00715940(); virtual void vfn_0x64_00715940(); virtual void vfn_0x68_00715940(); virtual void vfn_0x6c_00715940();
-	virtual void vfn_0x70_00715940(); virtual void vfn_0x74_00715940(); virtual void vfn_0x78_00715940(); virtual void vfn_0x7c_00715940(); virtual void vfn_0x80_00715940(); virtual void vfn_0x84_00715940();
-	virtual void vfn_0x88_00715940(); virtual void vfn_0x8c_00715940(); virtual void vfn_0x90_00715940(); virtual void vfn_0x94_00715940(); virtual void vfn_0x98_00715940(); virtual void vfn_0x9c_00715940();
-	virtual void vfn_0xa0_00715940(); virtual void vfn_0xa4_00715940(); virtual void vfn_0xa8_00715940(); virtual void vfn_0xac_00715940(); virtual void vfn_0xb0_00715940(); virtual void vfn_0xb4_00715940();
-	virtual void vfn_0xb8_00715940(); virtual void vfn_0xbc_00715940(); virtual void vfn_0xc0_00715940();
-	virtual cPathInfo_00715940 *GetPathInfo();          // +0xc4
-};
+#include "cS3DVector3.h"
+#include "cISC4PathInfo.h"
+#include "cISC4NetworkOccupant.h"
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00715940;
 extern cISC4OccupantManager *gOccupantManager_00715940;  // 0xB43D0C
 extern int gEdgeStepX_00715940[];                        // 0xAB325C
@@ -54,41 +18,44 @@ struct tCellLinks_00715940                               // 0x2e bytes, see 0x00
 {
 	uint16_t paths[9];
 	uint16_t transfers[9];
-	uint16_t stationLanes[4];                   // +0x24, for each edge four lanes per layer
+	uint16_t stationLanes[4];                   // +0x24, for each entry edge four bits per exit edge: the entry edges of the neighbouring piece's paths that lead into that path
 	uint8_t flags;
 	uint8_t pad_0x2d;
 };
 class cSC4TrafficSimulator_00715940
 {
 public:
-	void MarkStationLanes(int x, int z, cPathSource_00715940 *source, int edge, int layer);
+	void MarkStationLanes(int x, int z, cISC4PathInfo *source, int entryEdge, int exitEdge);
 
 	char pad_0x00[0x58];
 	tCellLinks_00715940 *mCellLinks;                     // +0x58
 };
 
+// the edge where a path starts: second byte of its key, see cISC4PathInfo.h; name ours
+inline uint8_t GetEntryEdge_00715940(const uint32_t &pathKey) { return reinterpret_cast<const uint8_t *>(&pathKey)[1]; }
+
 #pragma code_seg(".text$00715940")
-void cSC4TrafficSimulator_00715940::MarkStationLanes(int x, int z, cPathSource_00715940 *source, int edge, int layer)
+void cSC4TrafficSimulator_00715940::MarkStationLanes(int x, int z, cISC4PathInfo *source, int entryEdge, int exitEdge)
 {
 	std::vector<uint32_t> ids;
-	uint32_t idCount = source->GetPathIDs(1, edge, &ids);
-	std::vector<tPathPoint_00715940> points;
+	uint32_t idCount = source->GetPathsFromEntryEdge(1, entryEdge, ids);
+	std::vector<cS3DVector3> points;
 	points.reserve(idCount);
 	for (uint32_t i = 0; i < idCount; i++)
 	{
-		if ((uint8_t)ids[i] == layer)
+		if ((uint8_t)ids[i] == exitEdge)
 		{
-			tPathPoint_00715940 **path = source->GetPath(ids[i], 0);
+			const cISC4PathInfo::tPathPoints *path = source->GetPath(ids[i], 0);
 			if (path)
-				points.push_back(**path);
+				points.push_back(path->front());
 		}
 	}
 	if (!points.empty())
 	{
 		int pointCount = points.size();
 		int cell[2];
-		cell[0] = gEdgeStepX_00715940[edge] + x;
-		cell[1] = gEdgeStepZ_00715940[edge] + z;
+		cell[0] = gEdgeStepX_00715940[entryEdge] + x;
+		cell[1] = gEdgeStepZ_00715940[entryEdge] + z;
 		OccupantList_00715940 occupants;
 		gOccupantManager_00715940->GetOccupantsByStandardCityCells(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), reinterpret_cast<const SC4Point<int32_t> *>(cell), reinterpret_cast<SC4Point<int32_t> *>(cell), 0xc772bf98, -1);
 		OccupantList_00715940::iterator it = occupants.begin();
@@ -96,28 +63,28 @@ void cSC4TrafficSimulator_00715940::MarkStationLanes(int x, int z, cPathSource_0
 		for (; it != end; ++it)
 		{
 			cISC4Occupant *occupant = *it;
-			cISC4LotOccupant_00715940 *lot;
-			if (occupant->QueryInterface(0xa821ef94, (void **)&lot))
+			cISC4NetworkOccupant *networkOccupant;
+			if (occupant->QueryInterface(0xa821ef94, (void **)&networkOccupant))
 			{
-				if (lot->HasType(0x1f4f))
+				if (networkOccupant->HasAnyNetworkFlag(0x1f4f))
 				{
-					cPathInfo_00715940 *info = lot->GetPathInfo();
+					cISC4PathInfo *info = networkOccupant->GetPathInfo();
 					if (info)
 					{
-						int oppositeEdge = (edge + 2) % 4;   // computed once, before the loop test (0x715B20)
+						int oppositeEdge = (entryEdge + 2) % 4;   // computed once, before the loop test (0x715B20)
 						uint16_t mask = 0;
 						for (int i = 0; i < pointCount; i++)
 						{
-							std::vector<tPathLane_00715940> lanes = info->GetLanes(1, &points[i], 0xff, oppositeEdge, 4.0f);
-							for (std::vector<tPathLane_00715940>::iterator lane = lanes.begin(); lane != lanes.end(); ++lane)
-								mask |= 1 << lane->lane;
+							std::vector<uint32_t> paths = info->GetPathsNearEndPoint(1, points[i], 0xff, oppositeEdge, 4.0f);
+							for (std::vector<uint32_t>::iterator path = paths.begin(); path != paths.end(); ++path)
+								mask |= 1 << GetEntryEdge_00715940(*path);
 						}
 						tCellLinks_00715940 &links = mCellLinks[(x << 8) | z];
-						mask <<= layer * 4;
-						links.stationLanes[edge] = (links.stationLanes[edge] & ~(0xf << (layer * 4))) | mask;
+						mask <<= exitEdge * 4;
+						links.stationLanes[entryEdge] = (links.stationLanes[entryEdge] & ~(0xf << (exitEdge * 4))) | mask;
 					}
 				}
-				lot->Release();
+				networkOccupant->Release();
 			}
 			occupant->Release();
 		}

@@ -1,9 +1,6 @@
 #include "cS3DVector3.h"
-struct I524b_00524AB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual bool Test(int); };
-struct I524a_00524AB0 { virtual bool QI(unsigned, I524b_00524AB0**);
+#include "cISC4NetworkOccupant.h"
+struct I524a_00524AB0 { virtual bool QI(unsigned, cISC4NetworkOccupant**);
     virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void GetPos(cS3DVector3*); };
@@ -14,10 +11,10 @@ struct T524_00524AB0 { void* vt; char unknown_0x04[8]; int m0c; float m10; float
 bool T524_00524AB0::F(I524a_00524AB0* p)
 {
     bool r = false;
-    I524b_00524AB0 *q = 0;
+    cISC4NetworkOccupant *q = 0;
     if (p)
     {
-        if (p->QI(0xa821ef94, &q) && q->Test(m0c))
+        if (p->QI(0xa821ef94, &q) && q->HasAnyNetworkFlag(m0c))
         {
             r = true;
             if (m10 > 0.0f)

@@ -6,6 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cIGZAllocatorService.h"
+#include "cISC4NetworkOccupant.h"
 
 class cIGZFramework
 {
@@ -55,12 +56,6 @@ template <class T, class U> inline bool operator!=(const cGZAllocator_00529680<T
 // Classes of the city situation manager's walk; class, member and method names inferred.
 class cISC4Occupant_00529680 : public cIGZUnknown
 {
-};
-class cISC4NetworkOccupant_00529680 : public cIGZUnknown          // interface 0xA821EF94
-{
-public:
-	virtual void vfn_0x0c_00529680(); virtual void vfn_0x10_00529680(); virtual void vfn_0x14_00529680(); virtual void vfn_0x18_00529680(); virtual void vfn_0x1c_00529680(); virtual void vfn_0x20_00529680(); virtual void vfn_0x24_00529680(); virtual void vfn_0x28_00529680(); virtual void vfn_0x2c_00529680(); virtual void vfn_0x30_00529680(); virtual void vfn_0x34_00529680(); virtual void vfn_0x38_00529680(); virtual void vfn_0x3c_00529680(); virtual void vfn_0x40_00529680(); virtual void vfn_0x44_00529680(); virtual void vfn_0x48_00529680(); virtual void vfn_0x4c_00529680(); virtual void vfn_0x50_00529680(); virtual void vfn_0x54_00529680(); virtual void vfn_0x58_00529680(); virtual void vfn_0x5c_00529680(); virtual void vfn_0x60_00529680(); virtual void vfn_0x64_00529680(); virtual void vfn_0x68_00529680(); virtual void vfn_0x6c_00529680(); virtual void vfn_0x70_00529680(); virtual void vfn_0x74_00529680(); virtual void vfn_0x78_00529680(); virtual void vfn_0x7c_00529680(); virtual void vfn_0x80_00529680(); virtual void vfn_0x84_00529680(); virtual void vfn_0x88_00529680(); virtual void vfn_0x8c_00529680(); virtual void vfn_0x90_00529680(); virtual void vfn_0x94_00529680(); virtual void vfn_0x98_00529680(); virtual void vfn_0x9c_00529680(); virtual void vfn_0xa0_00529680(); virtual void vfn_0xa4_00529680(); virtual void vfn_0xa8_00529680(); virtual void vfn_0xac_00529680(); virtual void vfn_0xb0_00529680(); virtual void vfn_0xb4_00529680(); virtual void vfn_0xb8_00529680(); virtual void vfn_0xbc_00529680(); virtual void vfn_0xc0_00529680(); virtual void vfn_0xc4_00529680(); virtual void vfn_0xc8_00529680(); virtual void vfn_0xcc_00529680(); virtual void vfn_0xd0_00529680(); virtual void vfn_0xd4_00529680(); virtual void vfn_0xd8_00529680(); virtual void vfn_0xdc_00529680(); virtual void vfn_0xe0_00529680(); virtual void vfn_0xe4_00529680(); virtual void vfn_0xe8_00529680();
-	virtual void GetOccupiedCell(int &x, int &z);                // +0xec
 };
 typedef std::list<cISC4Occupant_00529680 *, cGZAllocator_00529680<cISC4Occupant_00529680 *> > tOccupantList_00529680;
 
@@ -187,10 +182,10 @@ void cSC4CitySituationManager_00529680::Run()
 	{
 		cRZAutoRefCount<cIGZUnknown> network_00529680(DAT_00b43d54_00529680);
 		cISC4Occupant_00529680 *occupant = ChooseRandomOccupant_00529680(occupants);
-		cRZAutoRefCount<cISC4NetworkOccupant_00529680> networkOccupant;
+		cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
 		if (occupant && occupant->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()))
 		{
-			int x, z;
+			uint32_t x, z;
 			networkOccupant->GetOccupiedCell(x, z);
 			tNetworkCell_00529680 cell((uint16_t)x, (uint16_t)z);
 			networkCells.insert(cell);

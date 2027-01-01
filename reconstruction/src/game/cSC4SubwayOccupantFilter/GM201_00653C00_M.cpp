@@ -1,20 +1,4 @@
-class cINetworkOccupant_00653C00
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void Release();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual unsigned int GetNetworkFlags();   // +0x30
-};
+#include "cISC4NetworkOccupant.h"
 
 class cIOccupant_00653C00
 {
@@ -62,15 +46,15 @@ public:
 #pragma code_seg(".text$00653C00")
 bool cSC4SubwayOccupantFilter_00653C00::IsOccupantIncluded(cIOccupant_00653C00 *occupant)
 {
-	cINetworkOccupant_00653C00 *network;
+	cISC4NetworkOccupant *network;
 	if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 	{
-		bool included = (network->GetNetworkFlags() & 0x1f4f) != 0;
+		bool included = (network->GetNetworkFlag() & 0x1f4f) != 0;
 		network->Release();
 		if (included)
 			return true;
 	}
-	cINetworkOccupant_00653C00 *other;
+	cIGZUnknown *other;
 	if (occupant->QueryInterface(0xca15ed6b, (void **)&other))
 	{
 		other->Release();

@@ -3,21 +3,13 @@
 #include "cISC4Occupant.h"
 #include "gzcom.h"
 #include "cISTETerrain.h"
+#include "cISC4NetworkOccupant.h"
 struct tVertex_007DC3A0 { float x, y, z; uint32_t color; };
 struct tCell_007DC3A0
 {
 	int x, z;
 	// codegen-only: written copy constructor (the compiler's own copy: rel 0.162)
 	tCell_007DC3A0(const tCell_007DC3A0 &other) : x(other.x), z(other.z) {}
-};
-struct cISC4NetworkOccupant_007DC3A0 : cIGZUnknown            // interface 0xA821EF94
-{
-	virtual void vfn_0x0c_007DC3A0(); virtual void vfn_0x10_007DC3A0(); virtual void vfn_0x14_007DC3A0(); virtual void vfn_0x18_007DC3A0(); virtual void vfn_0x1c_007DC3A0(); virtual void vfn_0x20_007DC3A0(); virtual void vfn_0x24_007DC3A0(); virtual void vfn_0x28_007DC3A0(); virtual void vfn_0x2c_007DC3A0();
-	virtual uint32_t GetNetworkFlag();                      // +0x30
-	virtual void vfn_0x34_007DC3A0(); virtual void vfn_0x38_007DC3A0(); virtual void vfn_0x3c_007DC3A0(); virtual void vfn_0x40_007DC3A0(); virtual void vfn_0x44_007DC3A0(); virtual void vfn_0x48_007DC3A0(); virtual void vfn_0x4c_007DC3A0(); virtual void vfn_0x50_007DC3A0(); virtual void vfn_0x54_007DC3A0(); virtual void vfn_0x58_007DC3A0(); virtual void vfn_0x5c_007DC3A0(); virtual void vfn_0x60_007DC3A0(); virtual void vfn_0x64_007DC3A0(); virtual void vfn_0x68_007DC3A0(); virtual void vfn_0x6c_007DC3A0(); virtual void vfn_0x70_007DC3A0(); virtual void vfn_0x74_007DC3A0(); virtual void vfn_0x78_007DC3A0(); virtual void vfn_0x7c_007DC3A0(); virtual void vfn_0x80_007DC3A0(); virtual void vfn_0x84_007DC3A0(); virtual void vfn_0x88_007DC3A0(); virtual void vfn_0x8c_007DC3A0(); virtual void vfn_0x90_007DC3A0(); virtual void vfn_0x94_007DC3A0(); virtual void vfn_0x98_007DC3A0(); virtual void vfn_0x9c_007DC3A0();
-	virtual bool vfn_0xa0();
-	virtual void vfn_0xa4_007DC3A0(); virtual void vfn_0xa8_007DC3A0(); virtual void vfn_0xac_007DC3A0(); virtual void vfn_0xb0_007DC3A0(); virtual void vfn_0xb4_007DC3A0(); virtual void vfn_0xb8_007DC3A0(); virtual void vfn_0xbc_007DC3A0(); virtual void vfn_0xc0_007DC3A0(); virtual void vfn_0xc4_007DC3A0(); virtual void vfn_0xc8_007DC3A0(); virtual void vfn_0xcc_007DC3A0(); virtual void vfn_0xd0_007DC3A0(); virtual void vfn_0xd4_007DC3A0(); virtual void vfn_0xd8_007DC3A0(); virtual void vfn_0xdc_007DC3A0();
-	virtual float GetAltitude(float x, float z);   // +0xe0
 };
 struct cISC4OccupantManager_007DC3A0
 {
@@ -128,12 +120,12 @@ void SC4MarkedCellView_007DC3A0::DrawCells(SC4DrawContext_007DC3A0 *context, con
 						cAutoRef_007DC3A0<cISC4Occupant> occupant;
 						if (gOccupantManager_007DC3A0->GetOccupant(&occupant.object, cell.x, cell.z, occupantKind))
 						{
-							cAutoRef_007DC3A0<cISC4NetworkOccupant_007DC3A0> networkOccupant;
+							cAutoRef_007DC3A0<cISC4NetworkOccupant> networkOccupant;
 							if (occupant->QueryInterface(0xa821ef94, (void **)&networkOccupant.object))
 							{
 								float offset = 0.0f;
 								uint32_t flags = networkOccupant->GetNetworkFlag();
-								if ((flags & 0x100000) && !networkOccupant->vfn_0xa0())
+								if ((flags & 0x100000) && !static_cast<uint8_t>(networkOccupant->GetActiveEdges()))   // the result is read as one byte (0x007DC612)
 									continue;
 								if (flags & 0x304)
 									offset = 15.5f;

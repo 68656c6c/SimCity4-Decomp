@@ -6,24 +6,9 @@
 #include "cISC4Lot.h"
 #include "cISC4NetworkLotManager.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISC4NetworkOccupant.h"
 
-// Virtual slots without a known role are named after their vtable offset.
-#define SLOT_0060FC30(n) virtual void vfn_0x##n();
-#define SLOT4_0060FC30(n) SLOT_0060FC30(n##0) SLOT_0060FC30(n##4) SLOT_0060FC30(n##8) SLOT_0060FC30(n##c)
-
-class cS3DOccupantModel_0060FC30 { public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void GetPosition(cS3DVector3 &position); };   // +0x20
-class cISC4Occupant_0060FC30 : public cIGZUnknown             // iid 0xA821EF94
-{
-public:
-	SLOT_0060FC30(c) SLOT4_0060FC30(1)
-	virtual bool HasAnyFlag(uint32_t flags);          // +0x20
-	virtual bool IsOccupantOfType(uint32_t types);    // +0x24
-	SLOT_0060FC30(28) SLOT_0060FC30(2c) SLOT4_0060FC30(3) SLOT4_0060FC30(4) SLOT4_0060FC30(5) SLOT4_0060FC30(6) SLOT4_0060FC30(7) SLOT4_0060FC30(8) SLOT4_0060FC30(9) SLOT4_0060FC30(a) SLOT4_0060FC30(b)
-	virtual cS3DOccupantModel_0060FC30 *GetModel();            // +0xc0
-};
 extern cISC4City *gCity_0060FC30;                             // 0xB43CEC
 
 // walks the cells of an area row by row
@@ -105,7 +90,7 @@ public:
 	void UpdateRoadsInCell_0060FC30(int x, int z);                                 // 0x60F980
 	void DoRoadDamageChange_0060FC30(int kind, const cRZRect *area, bool added);  // 0x60DF50
 	void ProcessUpdateList_0060FC30();                                             // 0x60FA10
-	void DoNetworkOccupantRemoved_0060FC30(cISC4Occupant_0060FC30 *occupant);               // 0x60D8B0
+	void DoNetworkOccupantRemoved_0060FC30(cISC4NetworkOccupant *occupant);               // 0x60D8B0
 	bool CreateLotObjects_0060FC30(cIGZUnknown *lot);                              // 0x60D410
 	char pad_0x08[0x6c];
 	cCellSet_0060FC30 updateList;                                                  // +0x74
@@ -117,16 +102,16 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 	{
 	case 0x89D3E9F3:
 		{
-			cISC4Occupant_0060FC30 *occupant;
+			cISC4NetworkOccupant *occupant;
 			if (message->GetIGZUnknown()->QueryInterface(0xA821EF94, (void **)&occupant))
 			{
-				if (occupant->IsOccupantOfType(0x1F4F) && !occupant->HasAnyFlag(0x200000))
+				if (occupant->HasAnyNetworkFlag(0x1F4F) && !occupant->HasNetworkFlag(0x200000))
 				{
 					if (message->GetData1())
 					{
 						cS3DVector3 position;
 						int cellX, cellZ;
-						occupant->GetModel()->GetPosition(position);
+						occupant->AsOccupant()->GetPosition(&position);
 						gCity_0060FC30->PositionToCell(position.x, position.z, cellX, cellZ);
 						UpdateRoadsInCell_0060FC30(cellX, cellZ);
 					}
@@ -165,10 +150,10 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 		}
 	case 0x99EF1143:
 		{
-			cISC4Occupant_0060FC30 *occupant;
+			cISC4NetworkOccupant *occupant;
 			if (static_cast<cIGZUnknown *>(message->GetVoid1())->QueryInterface(0xA821EF94, (void **)&occupant))
 			{
-				if (occupant->IsOccupantOfType(0x1F4F) && !occupant->HasAnyFlag(0x200000))
+				if (occupant->HasAnyNetworkFlag(0x1F4F) && !occupant->HasNetworkFlag(0x200000))
 					DoNetworkOccupantRemoved_0060FC30(occupant);
 				occupant->Release();
 			}

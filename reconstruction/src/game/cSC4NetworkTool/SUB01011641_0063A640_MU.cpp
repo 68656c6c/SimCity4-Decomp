@@ -1,9 +1,8 @@
 // Makes the one-way directions along a dragged network agree: first follows the pieces from both ends, then drops contradictions between the sides of a cell.
 #include <vector>
 #include <hash_set>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
+#include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
 template <class T> struct cGameAllocator_0063A640_0063A640 : std::allocator<T>
 {
 	template <class U> struct rebind { typedef cGameAllocator_0063A640_0063A640<U> other; };
@@ -24,23 +23,6 @@ struct tCellSide_0063A640
 // the cells of one row: indices into the cell list
 struct cSegment_0063A640 { uint32_t first, last; int field_0x08; };
 
-#define SLOTS4_0063A640(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16_0063A640(a) SLOTS4_0063A640(a##0) SLOTS4_0063A640(a##1) SLOTS4_0063A640(a##2) SLOTS4_0063A640(a##3)
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISC4NetworkOccupant : public cIGZUnknown
-{
-public:
-	SLOTS4_0063A640(vfn_a) virtual void vfn_0x1C();
-	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
-	SLOTS16_0063A640(vfn_b) SLOTS16_0063A640(vfn_c) SLOTS16_0063A640(vfn_d) virtual void vfn_0xE4_0063A640(); virtual void vfn_0xE8_0063A640();
-	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);   // +0xec
-};
 class cSC4NetworkTunnelOccupant_0063A640 : public cIGZUnknown
 {
 public:

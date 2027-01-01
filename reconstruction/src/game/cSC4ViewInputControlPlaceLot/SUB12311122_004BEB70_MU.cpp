@@ -1,4 +1,5 @@
 #include "SC4CellRegion.h"
+#include "cISC4NetworkOccupant.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,7 +15,6 @@ struct cS3DVector3 {
     cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 struct cISC4LotConfiguration { V4 V1 V1 V1 virtual void GetSize(int *width, int *depth); };                  // +0x1c
-struct cISC4NetworkOccupant { V4 V4 V4 virtual unsigned long GetNetworkFlag(); };                                     // +0x30
 struct cISC4TrafficNetwork { V4 V4 virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, unsigned long mask, int flag); };   // +0x20
 struct cISC4City { V16 V16 V4 V4 virtual cISC4TrafficNetwork *GetTrafficNetwork(); };                         // +0xa0
 struct cISTETerrain { V4 V1 V1 virtual float CellWidth(); virtual int CellCountX(); virtual int CellCountZ(); };                  // +0x1c, +0x20
