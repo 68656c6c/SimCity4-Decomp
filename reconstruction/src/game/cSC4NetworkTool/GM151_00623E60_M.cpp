@@ -34,6 +34,7 @@ int __cdecl G151_Lowest_00623EC0(unsigned f)
 #include "tSolvedCell.h"
 #include "cISC4Occupant.h"
 #include "cISTETerrain.h"
+#include "SC4Rect.h"
 // Standard allocator under a name of its own, so that the members of the cell sets are not taken for the framework's copies.
 template <class T> struct cCellAllocator_0062A5C0 : std::allocator<T>
 {
@@ -168,7 +169,6 @@ struct tCellPoint_0062A5C0
 {
 	uint32_t x, z;
 };
-struct tCellRect_0062A5C0 { uint32_t left, top, right, bottom; };
 void MarkOccupants_0062A5C0(tOccupantList_0062A5C0 *occupants, bool release);	// 0x605B30
 struct cSC4NetworkWorldCache_0062A5C0
 {
@@ -422,7 +422,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 		{
 			uint32_t z = *it >> 16;
 			uint32_t x = *it & 0xffff;
-			tCellRect_0062A5C0 area;
+			SC4Rect<uint32_t> area;
 			area.left = x > 2 ? x - 2 : 0;
 			area.right = x + 2;
 			LimitToCity_0062A5C0(area.right, mCellCountX);

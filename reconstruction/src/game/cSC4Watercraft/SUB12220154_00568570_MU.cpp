@@ -1,7 +1,7 @@
 #include <math.h>
 #include "cISTETerrain.h"
+#include "SC4Rect.h"
 #pragma intrinsic(sqrt)
-#include "cCellRect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -28,7 +28,7 @@ struct cISC4Occupant_00568570 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetBoundingCityCells(cCellRect *bounds); };                    // +0x2c
+    virtual void GetBoundingCityCells(SC4Rect<int32_t> *bounds); };             // +0x2c
 struct cISC4WaterMap_00568570 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -68,7 +68,7 @@ struct cSC4Watercraft_00568570 {
 #pragma code_seg(".text$00568570")
 void cSC4Watercraft_00568570::Crash_DetermineCase()
 {
-    cCellRect bounds;
+    SC4Rect<int32_t> bounds;
     occupant.GetBoundingCityCells(&bounds);
     long cornerX[4], cornerZ[4];
     cornerX[0] = bounds.left;

@@ -1,6 +1,7 @@
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
 #include <algorithm>
-#include "cCellRect.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -21,8 +22,8 @@ public:
 
 // Covers the cells whose value is at or below the threshold with rectangles of at least the given size.
 #pragma code_seg(".text$007283D0")
-bool FindRectangles_007283D0(cISC4WeatherField_007283D0 *field, std::vector<cCellRect> &rects, uint32_t sizeA, uint32_t sizeB,
-	uint32_t width, uint32_t height, uint32_t stepX, uint32_t stepZ, const cCellRect *region)
+bool FindRectangles_007283D0(cISC4WeatherField_007283D0 *field, std::vector<SC4Rect<int32_t> > &rects, uint32_t sizeA, uint32_t sizeB,
+	uint32_t width, uint32_t height, uint32_t stepX, uint32_t stepZ, const SC4Rect<int32_t> *region)
 {
 	uint8_t used[256][256];
 	uint32_t shortSide = std::min(sizeA, sizeB);
@@ -92,7 +93,7 @@ bool FindRectangles_007283D0(cISC4WeatherField_007283D0 *field, std::vector<cCel
 							for (uint32_t markZ = z; markZ < bottom; ++markZ)
 								used[markX][markZ] = 1;
 						}
-						rects.push_back(cCellRect(left, z, right, bottom));
+						rects.push_back(SC4Rect<int32_t>(left, z, right, bottom));
 					}
 				}
 			}

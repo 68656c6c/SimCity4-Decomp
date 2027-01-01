@@ -7,8 +7,8 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
-#include "cCellRect.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "SC4Rect.h"
 
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
 class SC4ViewUtilities_007184E0
@@ -119,7 +119,7 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 	{
 		mNextAccidentTime = time + (int)mAccidentInterval;
 		cFloatRect_007184E0 view = DAT_00b43dd8_007184E0->mViewRect;
-		cCellRect cells;
+		SC4Rect<int32_t> cells;
 		cells.left = FloorToInt_007184E0(view.left * 0.0625f);
 		cells.right = CeilToInt_007184E0(view.right * 0.0625f);
 		cells.top = FloorToInt_007184E0(view.top * 0.0625f);

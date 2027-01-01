@@ -7,8 +7,8 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISC4City.h"
+#include "SC4Rect.h"
 #include "tCellPoint.h"
-#include "cCellRect.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
 #include "cISC4PathInfo.h"
@@ -199,14 +199,14 @@ public:
 	std::list<tExtraLink_0071A860> extraLinks;                       // +0x104
 	char pad_0x108[0x178 - 0x108];
 	std::hash_map<unsigned long, tCellTraffic_0071A860> cellTraffic; // +0x178, see 0x007110B0
-	cCellRect bounds;                                       // +0x18c
+	SC4Rect<int32_t> bounds;                                // +0x18c
 	char pad_0x19c[0x704 - 0x19c];
 	cISC4NetworkLots_0071A860 *networkLots;                          // +0x704
 	char pad_0x708[0x70c - 0x708];
 	tPieceMap_0071A860 pieces;                                       // +0x70c
 	char pad_0x720[0x81c - 0x720];
 	bool hasChangedArea;                                    // +0x81c
-	cCellRect changedArea;                                  // +0x820
+	SC4Rect<int32_t> changedArea;                           // +0x820
 	char pad_0x830[0x881 - 0x830];
 	bool field_0x881;
 	char pad_0x882[0x888 - 0x882];
