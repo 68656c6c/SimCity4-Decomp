@@ -1,56 +1,13 @@
 #include <vector>
 #include "gzcom.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 typedef std::vector<std::vector<uint8_t> > ByteGrid_006F6A70;
 typedef std::vector<std::vector<int16_t> > ShortGrid_006F6A70;
 
 
 // Visits the cells of a rectangle in random order.
-struct cRandomCellIterator_006F6A70
-{
-	uint8_t state;
-	bool isStepped;
-	SC4Rect<int32_t> rect;               // +0x04
-	int cellCount;                // +0x14
-	std::vector<uint16_t> cells;  // +0x18
-	int index, current, step;     // +0x24
-
-	// codegen-only: body of 0x49CB10 after its integrated source (not byte-verified here); cl must
-	// see that the coordinates do not escape. Without it x and z need copies and get other slots.
-	__declspec(noinline) bool GetNext(int *x, int *z)
-	{
-		if (state == 2)
-			return false;
-		if (!isStepped)
-		{
-			int size = cells.end() - cells.begin();
-			int i = index;
-			if (i < size)
-			{
-				index = i + 1;
-				uint16_t cell = cells[i];
-				*x = (uint8_t)(cell >> 8);
-				*z = (uint8_t)cell;
-				if (index == size)
-					state = 2;
-				return true;
-			}
-		}
-		else if (++index <= cellCount)
-		{
-			current = (step + current) % cellCount;
-			*x = current % rect.Width() + rect.left;
-			*z = current / rect.Width() + rect.top;
-			if (index == cellCount)
-				state = 2;
-			return true;
-		}
-		state = 2;
-		return false;
-	}
-	void Reset(bool reshuffle);   // 0x49D1C0
-};
 
 class cISC4ByteGridSource_006F6A70
 {
@@ -185,7 +142,7 @@ private:
 	uint8_t pad_0x04[0x24];
 	int mCellsPerDay;                   // +0x28
 	uint8_t pad_0x2C[8];
-	cRandomCellIterator_006F6A70 mCellIterator;  // +0x34
+	RandomIterator mCellIterator;  // +0x34
 	uint8_t pad_0x64[0xC];
 	cISC4City_006F6A70 *mCity;                   // +0x70
 	int field_0x74;

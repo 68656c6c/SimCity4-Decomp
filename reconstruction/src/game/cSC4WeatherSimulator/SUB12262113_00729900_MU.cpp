@@ -8,7 +8,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4City.h"
 #include "cISC4WeatherSimulator.h"
-#include "cCellRect.h"
+#include "RandomIterator.h"
 
 class cISC4SerializationManager_00729900 : public cIGZUnknown
 {
@@ -34,37 +34,6 @@ public:
 	}
 };
 
-class cRandomCellIterator_00729900
-{
-public:
-	void SetArea(const cCellRect &area)   // the body of 0x0049C820
-	{
-		rect = area;
-		if (rect.right < rect.left)
-			rect.right = rect.left;
-		if (rect.bottom < rect.top)
-			rect.bottom = rect.top;
-		isRectChanged = true;
-	}
-	void SetUseStep(bool useStep_)
-	{
-		if (useStep != useStep_)
-		{
-			useStep = useStep_;
-			isRectChanged = true;
-		}
-	}
-	void Reset(bool restart);   // 0x0049D1C0
-
-private:
-	uint8_t state;
-	bool useStep;
-	bool isRectChanged;
-	cCellRect rect;                      // +0x04
-	int cellCount;
-	std::vector<uint16_t> cells;         // +0x18
-	int index, current, step;
-};
 
 extern cIGZMessageServer2 *gMessageServer_00729900;                 // 0x00B43CCC
 extern cISC4City *gCity_00729900;                                   // 0x00B43CEC
@@ -101,7 +70,7 @@ private:
 	cGameVector_00729900<cGameVector_00729900<uint8_t> > moisture;         // +0x74
 	cGameVector_00729900<std::vector<bool> > isUpdated;           // +0x80
 	char pad_0x8c[0x98 - 0x8c];
-	cRandomCellIterator_00729900 cellIterator;    // +0x98
+	RandomIterator cellIterator;    // +0x98
 	int cellsPerUpdate;                  // +0xc8
 	char pad_0xcc[0xdc - 0xcc];
 	cGameVector_00729900<cGameVector_00729900<uint8_t> > field_0xdc;
@@ -163,7 +132,7 @@ bool cSC4WeatherSimulator_00729900::Init()
 			serializationManager->RegisterTarget(this, 5, name, 2);
 			serializationManager->RegisterTarget(this, 4, name, 2);
 		}
-		cellIterator.SetArea(cCellRect(0, 0, columnCount - 1, rowCount - 1));
+		cellIterator.SetArea(0, 0, columnCount - 1, rowCount - 1);
 		cellIterator.SetUseStep(true);
 		cellIterator.Reset(true);
 		cellsPerUpdate = (rowCount * columnCount) / updatesPerCycle;

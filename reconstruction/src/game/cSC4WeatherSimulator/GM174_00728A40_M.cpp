@@ -1,14 +1,10 @@
-struct G174_RI_00728A40 {
-    bool GetNext(int* a, int* b);
-    void Reset(bool f);
-};
+#include "RandomIterator.h"
 struct G174_Rc_00728A40 { int l, t, r, b; };
 struct G174_WS_00728A40 {
     char unknown_0x00[0x2c];
     int r2c, r30;
     char pad_0x34[0x98 - 0x34];
-    G174_RI_00728A40 it;
-    char unknown_0x99[0xc8 - 0x98 - 1];
+    RandomIterator it;
     int cnt;
     void Cell(int a, int b);
     void Post(int m, void* o, int a, int b);

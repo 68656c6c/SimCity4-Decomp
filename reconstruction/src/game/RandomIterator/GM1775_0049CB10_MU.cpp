@@ -1,26 +1,27 @@
 #include <vector>
 #include "cRZTimer.h"
 #include "cS3DVector3.h"
+#include "SC4Rect.h"
+#include "gzcom.h"
 
-// Visits every cell of a rectangle once: from a list that can be shuffled, or with a fixed stride
+// Visits every cell of a rectangle once: from a list that can be shuffled, or with a fixed stride.
+// Private copy of the shared RandomIterator: GetNext is inline there, and a copy of an inline method does not get the address 0x0049CB10.
 class RandomIterator_0049CB10
 {
 public:
     bool GetNext(int *x, int *y);
 private:
-    struct CellRect { int x0, y0, x1, y1; int Width() const { return x1 - x0 + 1; } };
     char mState;
     bool mUseSequence;
     bool mListDirty;                          // +0x02, the list must be rebuilt
     char pad_0x03;
-    CellRect mRect;
+    SC4Rect<int32_t> mRect;
     int mCount;
     std::vector<unsigned short> mCells;
     int mIndex, mCurrent, mStep;
 };
 #include <list>
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-typedef unsigned int uint32_t;
 
 struct CellPoint_0049CB10 { int x, z; };
 
@@ -91,8 +92,8 @@ bool RandomIterator_0049CB10::GetNext(int *x, int *y)
     else if (++mIndex <= mCount)
     {
         mCurrent = (mStep + mCurrent) % mCount;
-        *x = mCurrent % mRect.Width() + mRect.x0;
-        *y = mCurrent / mRect.Width() + mRect.y0;
+        *x = mCurrent % mRect.Width() + mRect.left;
+        *y = mCurrent / mRect.Width() + mRect.top;
         if (mIndex == mCount)
             mState = 2;
         return true;

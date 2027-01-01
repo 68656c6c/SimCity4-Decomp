@@ -1,51 +1,10 @@
 #include "gzcom.h"
 #include "SC4Rect.h"
 #include <vector>
+#include "RandomIterator.h"
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef std::vector<std::vector<uint8_t> > ByteGrid_006AF8D0;
-struct RandomIterator_006AF8D0
-{
-	char state;
-	bool isStepped;
-	SC4Rect<int32_t> rect;
-	int cellCount;
-	std::vector<uint16_t> cells;
-	int index, current, step;
-	// codegen-only: body of 0x49CB10 after its integrated source (not byte-verified here); cl must see that the coordinates do not escape
-	__declspec(noinline) bool GetNext(int *x, int *z)
-	{
-		if (state == 2)
-			return false;
-		if (!isStepped)
-		{
-			int size = cells.end() - cells.begin();
-			int i = index;
-			if (i < size)
-			{
-				index = i + 1;
-				uint16_t cell = cells[i];
-				*x = (uint8_t)(cell >> 8);
-				*z = (uint8_t)cell;
-				if (index == size)
-					state = 2;
-				return true;
-			}
-		}
-		else if (++index <= cellCount)
-		{
-			current = (step + current) % cellCount;
-			*x = current % rect.Width() + rect.left;
-			*z = current / rect.Width() + rect.top;
-			if (index == cellCount)
-				state = 2;
-			return true;
-		}
-		state = 2;
-		return false;
-	}
-	void Reset(bool reshuffle);                              // 0x49D1C0
-};
 struct cISC4ByteGridSource_006AF8D0
 {
 	virtual void vfn_0x00_006AF8D0(); virtual void vfn_0x04_006AF8D0(); virtual void vfn_0x08_006AF8D0(); virtual void vfn_0x0c_006AF8D0(); virtual void vfn_0x10_006AF8D0(); virtual void vfn_0x14_006AF8D0(); virtual void vfn_0x18_006AF8D0(); virtual void vfn_0x1c_006AF8D0(); virtual void vfn_0x20_006AF8D0(); virtual void vfn_0x24_006AF8D0(); virtual void vfn_0x28_006AF8D0(); virtual void vfn_0x2c_006AF8D0(); virtual void vfn_0x30_006AF8D0(); virtual void vfn_0x34_006AF8D0(); virtual void vfn_0x38_006AF8D0(); virtual void vfn_0x3c_006AF8D0(); virtual void vfn_0x40_006AF8D0(); virtual void vfn_0x44_006AF8D0(); virtual void vfn_0x48_006AF8D0(); virtual void vfn_0x4c_006AF8D0(); virtual void vfn_0x50_006AF8D0(); virtual void vfn_0x54_006AF8D0(); virtual void vfn_0x58_006AF8D0(); virtual void vfn_0x5c_006AF8D0();
@@ -72,7 +31,7 @@ struct sFireCell_006AF8D0 { int x, z, field_0x08_006AF8D0; sFireCell_006AF8D0(in
 struct cSC4FlammabilitySimulator_006AF8D0
 {
 	char pad_0x00[0x30];
-	RandomIterator_006AF8D0 *cellIterator;          // +0x30
+	RandomIterator *cellIterator;          // +0x30
 	char pad_0x34[0x14];
 	cISC4CellTester_006AF8D0 *cellTester;           // +0x48
 	char pad_0x4c[0xc];

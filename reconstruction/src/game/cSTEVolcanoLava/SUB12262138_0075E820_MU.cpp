@@ -7,28 +7,9 @@
 #include "SC4Rect.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4ViewObject3D.h"
+#include "RandomIterator.h"
 
 
-// Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
-class cRandomCellIterator_0075E820
-{
-public:
-	cRandomCellIterator_0075E820()
-		: mState_0075E820(1), mbUseStep_0075E820(true), mbRectChanged_0075E820(true), mRect(0, 0, 0, 0), mCellCount_0075E820(0), mIndex_0075E820(0), mCurrent_0075E820(0), mStep_0075E820(1)
-	{
-	}
-
-private:
-	uint8_t mState_0075E820;                 // 2 = finished
-	bool mbUseStep_0075E820;                 // too many cells for the list
-	bool mbRectChanged_0075E820;
-	SC4Rect<int32_t> mRect;                // +0x04
-	int mCellCount_0075E820;                 // +0x14
-	std::vector<uint16_t> mCells;   // +0x18
-	int mIndex_0075E820;                     // +0x24
-	int mCurrent_0075E820;                   // +0x28
-	int mStep_0075E820;                      // +0x2C
-};
 
 class cISTETerrain_0075E820;
 class cIGZTexture_0075E820;
@@ -87,7 +68,7 @@ private:
 	std::map<int, tDecalInfo_0075E820> mDecals;         // +0x124
 	int field_0x130, field_0x134_0075E820, field_0x138_0075E820;
 	cIGZUnknown *field_0x13c_0075E820;
-	cRandomCellIterator_0075E820 mBurnCells; // +0x140
+	RandomIterator mBurnCells; // +0x140
 	int mBurnRadius_0075E820;                // +0x170
 	int field_0x174_0075E820;
 };

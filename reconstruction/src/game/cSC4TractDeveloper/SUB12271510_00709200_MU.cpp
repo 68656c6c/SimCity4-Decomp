@@ -1,36 +1,13 @@
 #include <vector>
 #include <new>
 #include <stdlib.h>
-#include "cRZRect.h"
 #include "cISC4LotDeveloper.h"
 #include "cISC4LotManager.h"
+#include "RandomIterator.h"
 #define SLOT_00709200(n) virtual void vfn_0x##n();
 #define SLOT4_00709200(n) SLOT_00709200(n##0) SLOT_00709200(n##4) SLOT_00709200(n##8) SLOT_00709200(n##c)
 
 // visits the cells of an area in random order
-class cRandomIterator_00709200
-{
-public:
-	cRandomIterator_00709200() : state(1), computed(true), areaChanged_00709200(true), area(0, 0, 0, 0), cellCount_00709200(0), index(0), current(0), step(1) {}
-	void SetArea(const cRZRect &area_)
-	{
-		area = area_;
-		if (area.right < area.left)
-			area.right = area.left;
-		if (area.bottom < area.top)
-			area.bottom = area.top;
-		areaChanged_00709200 = true;
-	}
-	void Reset(bool shuffle);                           // 0x49D1C0
-	bool GetNext(int &x, int &z);                       // 0x49CB10
-	char state;
-	bool computed;                                      // cells are computed instead of read from the list
-	bool areaChanged_00709200;
-	cRZRect area;                                       // +0x04
-	int cellCount_00709200;                                      // +0x14
-	std::vector<unsigned short> cells;                  // +0x18
-	int index, current, step;                           // +0x24
-};
 class cSimGrid_00709200 { public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -78,11 +55,11 @@ public:
 	cISC4LotDeveloper *lotDeveloper;                    // +0x28
 	cISC4LotManager *lotManager;                        // +0x2c
 };
-// The original has a function-local `static cRandomIterator_00709200 iterator;`. It is spelled out here (guard,
+// The original has a function-local `static RandomIterator iterator;`. It is spelled out here (guard,
 // constructor, atexit), as in the matched 00707FB0, because the build binds the compiler's name _$E2 for
 // the exit function elsewhere.
 extern unsigned int DAT_00b4b0fc_00709200;             // guard, bit 0
-extern cRandomIterator_00709200 DAT_00b4b0cc_00709200;
+extern RandomIterator DAT_00b4b0cc_00709200;
 void __cdecl Dtor_00A7D270_00709200();                 // frees the cell list
 #pragma code_seg(".text$00709200")
 int cSC4TractDeveloper_00709200::Decline(const cISC4BuildingDevelopmentSimulator_00709200::GrowthProfile_00709200 &profile)
@@ -90,16 +67,16 @@ int cSC4TractDeveloper_00709200::Decline(const cISC4BuildingDevelopmentSimulator
 	if (!(DAT_00b4b0fc_00709200 & 1))
 	{
 		DAT_00b4b0fc_00709200 |= 1;
-		new (&DAT_00b4b0cc_00709200) cRandomIterator_00709200;
+		new (&DAT_00b4b0cc_00709200) RandomIterator;
 		atexit(Dtor_00A7D270_00709200);
 	}
-	cRandomIterator_00709200 &iterator = DAT_00b4b0cc_00709200;
+	RandomIterator &iterator = DAT_00b4b0cc_00709200;
 	int declined = 0;
 	cGrowthDemand_00709200 *demand = profile.demand;
 	int shift = demand->GetGrid()->GetCellShift();
-	iterator.SetArea(cRZRect(profile.x << shift, profile.z << shift, ((profile.x + 1) << shift) - 1, ((profile.z + 1) << shift) - 1));
+	iterator.SetArea(SC4Rect<int32_t>(profile.x << shift, profile.z << shift, ((profile.x + 1) << shift) - 1, ((profile.z + 1) << shift) - 1));
 	iterator.Reset(true);
-	for (int cellX, cellZ; iterator.GetNext(cellX, cellZ);)
+	for (int cellX, cellZ; iterator.GetNext(&cellX, &cellZ);)
 	{
 		cISC4Lot *lot = lotManager->GetLot(cellX, cellZ, false);
 		if (lot && lot->GetState() == 3 && lot->GetDaysSinceLastStateChange() >= 60)

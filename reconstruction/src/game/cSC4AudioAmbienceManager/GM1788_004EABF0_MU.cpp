@@ -1,3 +1,4 @@
+#include "RandomIterator.h"
 template<int N> struct Idx_004EABF0 {};
 template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_004EABF0<N>) = 0; };
 template<> struct Fill<0> { virtual void f(Idx_004EABF0<0>) = 0; };
@@ -15,8 +16,6 @@ template <class T> struct Ref_004EABF0 {
     T *p;
     __forceinline Ref_004EABF0 &operator=(T *q) { T *o = p; if (q != o) { if (q) q->AddRef(); p = q; if (o) o->Release(); } return *this; }
 };
-struct Sub4_004EABF0 { char b4; char on; char dirty; void Set(bool v); /* 0x49D1C0 */
-    __forceinline void Enable(bool v) { if (on != v) { on = v; dirty = v; } Set(v); } };
 extern V24_004EABF0 *g_b43d0c_004EABF0;
 extern App_004EABF0 *g_b43cec_004EABF0;
 extern Reg_004EABF0 *g_b628ac_004EABF0;
@@ -25,7 +24,7 @@ extern void *VT_00a93640_004EABF0;
 struct Obj8_004EABF0 { void *vt; int v; };
 struct M {
     char pad_u1[0x24]; Ref_004EABF0<V24_004EABF0> m24; Ref_004EABF0<RC_004EABF0> m28; char pad_0x2c[0x50-0x2c]; bool f50; char pad_0x51[0x9c-0x51];
-    int f9c, fa0, fa4, fa8; bool fac; char pad_u2[3]; int fb0; Sub4_004EABF0 s4;
+    int f9c, fa0, fa4, fa8; bool fac; char pad_u2[3]; int fb0; RandomIterator s4;
     void F91d0_004EABF0(); void F9c10_004EABF0(); void F92a0_004EABF0(); void Faae0_004EABF0();
     bool Start();
 };
@@ -50,7 +49,8 @@ bool M::Start()
     } else
         r = 0;
     m28 = r;
-    s4.Enable(true);
+    s4.SetUseStep(true);
+    s4.Reset(true);
     fb0 = 0;
     if (!g_b628ac_004EABF0)
         g_b628ac_004EABF0 = GetReg_8793ec_004EABF0();

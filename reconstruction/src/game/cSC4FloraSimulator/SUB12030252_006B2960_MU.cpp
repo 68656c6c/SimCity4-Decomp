@@ -1,3 +1,4 @@
+#include "RandomIterator.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -31,8 +32,6 @@ struct IReg_006B2960 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual
 struct RStr_006B2960 { int vt; char *p; int e; int c; int rc; RStr_006B2960 *Ctor_408480(const char *s);
     __forceinline void Dtor() { vt = 0xa80810; if (p) RZSTLFree(p); } };
 struct Filter_006B2960 { int vt; int vt2; int r; void Ctor_5ea080(); };
-struct Rect_006B2960 { int x0, y0, x1, y1; };
-struct RandIt_006B2960 { char b0, b1, b2, b3; void Ctor_49c820(Rect_006B2960 *r); void Reset_49d1c0(int a); };
 struct Flora_006B2960 { int key; char pad_u1[0x30]; int m34; char pad_0x38[0x11c]; int m154, m158, m15c; char pad_0x160[8]; int m168; int p16c; int m170; int p174; };
 struct KV_006B2960 { int k; Flora_006B2960 *v; };
 struct FloraMap_006B2960 { void *Insert_4fb6c0(void *ret, KV_006B2960 *kv); };
@@ -138,19 +137,15 @@ char Sim_006B2960::Init()
         }
         if (F_006B2960(char,0x50) == 0)
         {
-            Rect_006B2960 r;
-            r.x0 = 0;
-            r.y0 = 0;
-            r.x1 = F_006B2960(int,0x38) / 2 - 1;
-            r.y1 = F_006B2960(int,0x3c) / 2 - 1;
-            RandIt_006B2960 *ri = &F_006B2960(RandIt_006B2960,0x54);
-            ri->Ctor_49c820(&r);
-            if (ri->b1 != 0)
-            {
-                ri->b1 = 0;
-                ri->b2 = 1;
-            }
-            ri->Reset_49d1c0(1);
+            SC4Rect<int32_t> r;
+            r.left = 0;
+            r.top = 0;
+            r.right = F_006B2960(int,0x38) / 2 - 1;
+            r.bottom = F_006B2960(int,0x3c) / 2 - 1;
+            RandomIterator *ri = &F_006B2960(RandomIterator,0x54);
+            ri->SetArea(r);
+            ri->SetUseStep(false);
+            ri->Reset(true);
         }
         Flora_006B2960 *p = (Flora_006B2960 *)operator new(0x178);
         Flora_006B2960 *d;

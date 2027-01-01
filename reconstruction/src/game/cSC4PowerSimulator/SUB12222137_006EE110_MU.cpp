@@ -11,6 +11,7 @@
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NeighborDeal.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006EE110;
 
@@ -38,74 +39,6 @@ int FloodFillCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch
 bool TestCellBits_006EE110(const uint32_t *bits, int pitch, const SC4Rect<int32_t> *rect);                             // 0x00604350
 void CopyCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, const SC4Rect<int32_t> *rect);           // 0x00604440
 
-// Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
-class cRandomCellIterator_006EE110
-{
-public:
-	cRandomCellIterator_006EE110(const SC4Rect<int32_t> &area, bool useStep)
-		: mState_006EE110(1), mCellCount_006EE110(0), mIndex_006EE110(0), mCurrent_006EE110(0), mStep_006EE110(1)
-	{
-		mbUseStep = useStep;
-		SetArea(area);
-		Reset(true);
-	}
-	void SetArea(const SC4Rect<int32_t> &area)   // the inlined body of 0x0049C820
-	{
-		mRect = area;
-		if (mRect.right < mRect.left)
-			mRect.right = mRect.left;
-		if (mRect.bottom < mRect.top)
-			mRect.bottom = mRect.top;
-		mbRectChanged = true;
-	}
-	void Reset(bool reshuffle);           // 0x0049D1C0
-
-	// Body of 0x0049CB10 after its integrated source (not byte-verified here), as in 006F6A70.
-	// codegen-only: noinline because the original calls it; the body must be visible, or tileX and tileZ get their
-	// own slots (plain declaration tested in this source: 0.094).
-	__declspec(noinline) bool GetNext(int *x, int *z)
-	{
-		if (mState_006EE110 == 2)
-			return false;
-		if (!mbUseStep)
-		{
-			int size = mCells.end() - mCells.begin();
-			int i = mIndex_006EE110;
-			if (i < size)
-			{
-				mIndex_006EE110 = i + 1;
-				unsigned short cell = mCells[i];
-				*x = (unsigned char)(cell >> 8);
-				*z = (unsigned char)cell;
-				if (mIndex_006EE110 == size)
-					mState_006EE110 = 2;
-				return true;
-			}
-		}
-		else if (++mIndex_006EE110 <= mCellCount_006EE110)
-		{
-			mCurrent_006EE110 = (mStep_006EE110 + mCurrent_006EE110) % mCellCount_006EE110;
-			*x = mCurrent_006EE110 % mRect.Width() + mRect.left;
-			*z = mCurrent_006EE110 / mRect.Width() + mRect.top;
-			if (mIndex_006EE110 == mCellCount_006EE110)
-				mState_006EE110 = 2;
-			return true;
-		}
-		mState_006EE110 = 2;
-		return false;
-	}
-
-private:
-	unsigned char mState_006EE110;           // 2 = finished
-	bool mbUseStep;                 // too many cells for the list
-	bool mbRectChanged;
-	SC4Rect<int32_t> mRect;                // +0x04
-	int mCellCount_006EE110;                 // +0x14
-	std::vector<unsigned short> mCells;   // +0x18
-	int mIndex_006EE110;                     // +0x24
-	int mCurrent_006EE110;                   // +0x28
-	int mStep_006EE110;                      // +0x2C
-};
 
 struct cPowerPlantEntry_006EE110 { int state; cISC4Occupant *plant; };
 struct cPowerPeriod_006EE110 { int field_0x00, field_0x04, field_0x08, field_0x0C, field_0x10, field_0x14, field_0x18, field_0x1C, field_0x20, field_0x24; };
@@ -235,7 +168,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	tileArea.right = (uint32_t)mCity->CellCountX() / 8 - 1;
 	tileArea.top = (uint32_t)minZ / 8;
 	tileArea.bottom = (uint32_t)maxZ / 8;
-	cRandomCellIterator_006EE110 tiles_006EE110(tileArea, false);
+	RandomIterator tiles_006EE110(tileArea, false);
 	bool overloaded = false;
 	int tileX, tileZ;
 	while (tiles_006EE110.GetNext(&tileX, &tileZ))

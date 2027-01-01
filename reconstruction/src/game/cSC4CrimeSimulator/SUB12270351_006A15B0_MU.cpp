@@ -4,6 +4,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4CrimeSimulator.h"
 #include "SC4Rect.h"
+#include "RandomIterator.h"
 
 class cIGZSerializable_006A15B0 : public cIGZUnknown
 {
@@ -15,26 +16,6 @@ public:
 
 // Header class: its method was visible here. The address of a local rect goes to the call, and yet the binary
 // loads the vtable for GetTractCountX() before it stores left and top.
-class cRandomCellIterator_006A15B0
-{
-public:
-	void SetArea(const SC4Rect<int32_t> &area)	// 0x0049C820 (visible to the original compiler; not byte-verified)
-	{
-		mRect = area;
-		if (mRect.right < mRect.left)
-			mRect.right = mRect.left;
-		if (mRect.bottom < mRect.top)
-			mRect.bottom = mRect.top;
-		mbRectChanged = true;
-	}
-
-private:
-	uint8_t mState;
-	bool mbUseStep;
-	bool mbRectChanged;
-	SC4Rect<int32_t> mRect;	// +0x04
-	char pad_0x14[0x1c];
-};
 
 class cISC4App_006A15B0 : public cIGZUnknown
 {
@@ -253,7 +234,7 @@ private:
 	bool mbInitialized;	// +0x10
 	bool mbLoaded;	// +0x11
 	char pad_0x12[6];
-	cRandomCellIterator_006A15B0 mCells;	// +0x18
+	RandomIterator mCells;	// +0x18
 	cISC4City_006A15B0 *mCity;	// +0x48
 	cIGZMessageServer2 *mMessageServer;
 	cIGZUnknown *mOccupantManager;	// +0x50
