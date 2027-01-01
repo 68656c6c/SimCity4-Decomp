@@ -1,14 +1,11 @@
-struct cSC4PollutionSimulator_006E2FC0 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-    virtual void V9(unsigned a, unsigned b, unsigned *c);
-    unsigned char IsGarbageAccumulated(unsigned a, unsigned b);
-};
-extern unsigned DAT_00b49b80;
+#include "cSC4PollutionSimulator.h"
+
+extern uint32_t DAT_00b49b80;   // a cell with so much garbage counts as accumulated
+
 #pragma code_seg(".text$006E2FC0")
-unsigned char cSC4PollutionSimulator_006E2FC0::IsGarbageAccumulated(unsigned a, unsigned b)
+bool cSC4PollutionSimulator::IsGarbageAccumulated(uint32_t cellX, uint32_t cellZ)
 {
-    V9(a, b, &b);
-    return b >= DAT_00b49b80;
+	GetGarbageValue(cellX, cellZ, reinterpret_cast<int32_t &>(cellZ));   // the parameter takes the value
+	return cellZ >= DAT_00b49b80 ? true : false;
 }
 #pragma code_seg()

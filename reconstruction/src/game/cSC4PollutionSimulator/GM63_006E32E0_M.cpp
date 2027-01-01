@@ -1,13 +1,12 @@
-struct cSC4PollutionSimulator_006E32E0 {
-	char unknown_0x00[0x22c]; int v;
-	void AddToGarbageSupply(int d);
-};
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E32E0")
-void cSC4PollutionSimulator_006E32E0::AddToGarbageSupply(int d)
+// Keeps the supply from 0 to the largest int32_t.
+void cSC4PollutionSimulator::AddToGarbageSupply(int32_t garbage)
 {
-	if (d > 0 && v + d < v) d = 0x7fffffff - v;
-	else if (d < 0 && v + d < 0) d = -v;
-	v += d;
-	if (v < 0) v = 0;
+	if (garbage > 0 && garbageSupply + garbage < garbageSupply) garbage = 0x7fffffff - garbageSupply;
+	else if (garbage < 0 && garbageSupply + garbage < 0) garbage = -garbageSupply;
+	garbageSupply += garbage;
+	if (garbageSupply < 0) garbageSupply = 0;
 }
 #pragma code_seg()

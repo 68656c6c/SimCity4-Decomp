@@ -1,24 +1,8 @@
-#include "cISC4PollutionSimulator.h"
-#include "gzcom.h"
-#include "cSC4ResponseCurve.h"
-// cSC4PollutionSimulator_006E3820::EatGarbage: takes garbage out of the city, first into the landfills, then into two other
-// collectors, then by recycling and last into the uncollected amount. Returns how much was taken.
+#include "cISC4LandfillDeveloper.h"
+#include "cSC4PollutionSimulator.h"
 
-class cISC4ResidentialSimulator : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006E3820();
-	virtual void vfn_0x10_006E3820();
-	virtual void vfn_0x14_006E3820();
-	virtual void vfn_0x18_006E3820();
-	virtual void vfn_0x1c_006E3820();
-	virtual void vfn_0x20_006E3820();
-	virtual void vfn_0x24_006E3820();
-	virtual void GetGarbageRange(int *low, int *high);   // 0x28
-	virtual int GetPopulation();   // 0x2c
-};
-extern cSC4ResponseCurve *gRecyclingCurve_006E3820;   // 0x00B49BC0
-extern int gMaxGarbage_006E3820;                      // 0x00B49B70
+extern cSC4ResponseCurve *gLandfillCurve_006E3820;   // 0x00B49BC0
+extern int gMaxGarbageAbducted_006E3820;            // 0x00B49B70
 
 // float to int through the bits of value + 1.5 * 2^23
 
@@ -39,33 +23,15 @@ __forceinline int FloorToInt_006E3820(float value)
 }
 template <class T> inline const T &Min_006E3820(const T &a, const T &b) { return b < a ? b : a; }
 
-class cSC4PollutionSimulator_006E3820 : public cISC4PollutionSimulator
-{
-public:
-	float EatGarbage(float amount, uint32_t *capacityA, uint32_t *capacityB);
-private:
-	char pad_0x004[0x3c - 4];
-	cISC4ResidentialSimulator *mSimulator;   // +0x3c
-	char pad_0x040[0x150 - 0x40];
-	__int64 field_0x150;
-	char pad_0x158[8];
-	__int64 field_0x160;
-	__int64 field_0x168;
-	char pad_0x170[0x1b0 - 0x170];
-	int field_0x1b0;
-	uint32_t field_0x1b4;
-	char pad_0x1b8[0x228 - 0x1b8];
-	float field_0x228;
-	int field_0x22c;
-};
-
 #pragma code_seg(".text$006E3820")
-float cSC4PollutionSimulator_006E3820::EatGarbage(float amount, uint32_t *capacityA, uint32_t *capacityB)
+// Takes garbage out of the city: first as far as the deals with neighbors allow an export, then into the waste to energy buildings and the incinerators,
+// then into the landfills, and last it is abducted. Returns how much was taken.
+float cSC4PollutionSimulator::eatGarbage(float amount, uint32_t &incineratorLeft, uint32_t &wasteToEnergyLeft)
 {
 	float eaten = 0.0f;
 	if (amount <= 0.0f)
 		return 0.0f;
-	int room = field_0x1b0 - (int)field_0x150;
+	int room = garbageExportLimit - (int)garbageExported;
 	if (amount > 0.0f)
 	{
 		if (room > 0)
@@ -78,64 +44,64 @@ float cSC4PollutionSimulator_006E3820::EatGarbage(float amount, uint32_t *capaci
 			}
 			else
 				amount -= taken;
-			field_0x150 += taken;
+			garbageExported += taken;
 			eaten = taken;
 		}
 		if (amount > 0.0f)
 		{
-			if (*capacityB > 0)
+			if (wasteToEnergyLeft > 0)
 			{
 				float taken;
-				if ((float)*capacityB > amount)
+				if ((float)wasteToEnergyLeft > amount)
 				{
-					*capacityB -= FloorToInt_006E3820(amount);
+					wasteToEnergyLeft -= FloorToInt_006E3820(amount);
 					taken = amount;
 					amount = 0.0f;
 				}
 				else
 				{
-					*capacityB = 0;
-					taken = (float)*capacityB;
+					wasteToEnergyLeft = 0;
+					taken = (float)wasteToEnergyLeft;
 					amount -= taken;
 				}
-				field_0x168 += taken;
+				garbageConvertedToEnergy += taken;
 				eaten += taken;
 			}
 			if (amount > 0.0f)
 			{
-				if (*capacityA > 0)
+				if (incineratorLeft > 0)
 				{
 					float taken;
-					if ((float)*capacityA > amount)
+					if ((float)incineratorLeft > amount)
 					{
-						*capacityA -= FloorToInt_006E3820(amount);
+						incineratorLeft -= FloorToInt_006E3820(amount);
 						taken = amount;
 						amount = 0.0f;
 					}
 					else
 					{
-						*capacityA = 0;
-						taken = (float)*capacityA;
+						incineratorLeft = 0;
+						taken = (float)incineratorLeft;
 						amount -= taken;
 					}
-					field_0x160 += taken;
+					garbageIncinerated += taken;
 					eaten += taken;
 				}
 				if (amount > 0.0f)
 				{
-					int low = 0;
-					int high = 0;
-					mSimulator->GetGarbageRange(&low, &high);
-					room = high - low;
-					float scale = field_0x228;
-					int limit = RoundToInt_006E3820(gRecyclingCurve_006E3820->GetOutputValue((float)mSimulator->GetPopulation()) * scale) - field_0x22c;
+					uint32_t usage = 0;
+					uint32_t capacity = 0;
+					landfillDeveloper->GetLandfillUsage(usage, capacity);
+					room = capacity - usage;
+					float scale = efficiency;
+					int limit = RoundToInt_006E3820(gLandfillCurve_006E3820->GetOutputValue((float)landfillDeveloper->GetLandfillTileCount()) * scale) - garbageSupply;
 					room = Min_006E3820(room, limit);
 					if (room > 0)
 					{
-						// The capacity keeps its own slot and is subtracted from there; what was taken is a second value.
-						float capacity = (float)room;
+						// The free capacity keeps its own slot and is subtracted from there; what was taken is a second value.
+						float free = (float)room;
 						float taken;
-						if (amount <= capacity)
+						if (amount <= free)
 						{
 							AddToGarbageSupply(RoundToInt_006E3820(amount));
 							taken = amount;
@@ -144,20 +110,20 @@ float cSC4PollutionSimulator_006E3820::EatGarbage(float amount, uint32_t *capaci
 						else
 						{
 							AddToGarbageSupply(room);
-							taken = capacity;
+							taken = free;
 							amount -= taken;
 						}
 						eaten += taken;
 					}
 					if (amount > 0.0f)
 					{
-						room = gMaxGarbage_006E3820 - field_0x1b4;
+						room = gMaxGarbageAbducted_006E3820 - garbageAbducted;
 						if (room > 0)
 						{
 							float taken = (float)room;
 							if (amount <= taken)
 								taken = amount;
-							field_0x1b4 += taken;
+							garbageAbducted += taken;
 							eaten += taken;
 						}
 					}

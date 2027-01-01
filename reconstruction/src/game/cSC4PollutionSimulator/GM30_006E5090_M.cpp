@@ -1,5 +1,7 @@
-extern int DAT_00b49b94;
-struct cSC4PollutionSimulator_006E5090 { int GetMaxRadiationPollutionLevelForUI(); };
+#include "cSC4PollutionSimulator.h"
+
+extern int32_t DAT_00b49b94;
+
 #pragma code_seg(".text$006E5090")
-int cSC4PollutionSimulator_006E5090::GetMaxRadiationPollutionLevelForUI() { return DAT_00b49b94; }
+int32_t cSC4PollutionSimulator::GetMaxRadiationPollutionLevelForUI() { return DAT_00b49b94; }
 #pragma code_seg()

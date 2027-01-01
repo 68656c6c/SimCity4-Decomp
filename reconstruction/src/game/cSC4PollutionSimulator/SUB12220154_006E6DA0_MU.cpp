@@ -1,12 +1,13 @@
 #include <list>
-#include <new>
-#include <stddef.h>
-#include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cSCPropertyHelp.h"
+#include "cSC4PollutionSimulator.h"
 
-struct cISCPropertyHolder;
-struct cISC4City { virtual void vfn_0x0_006E6DA0(); virtual void vfn_0x4_006E6DA0(); virtual void vfn_0x8_006E6DA0(); virtual void vfn_0xc_006E6DA0(); virtual void vfn_0x10_006E6DA0(); virtual void vfn_0x14_006E6DA0(); virtual void vfn_0x18_006E6DA0(); virtual void vfn_0x1c_006E6DA0(); virtual void vfn_0x20_006E6DA0(); virtual void vfn_0x24_006E6DA0(); virtual void vfn_0x28_006E6DA0(); virtual void vfn_0x2c_006E6DA0(); virtual void vfn_0x30_006E6DA0(); virtual void vfn_0x34_006E6DA0(); virtual void vfn_0x38_006E6DA0(); virtual void vfn_0x3c_006E6DA0(); virtual int GetPopulation(); };
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006E6DA0;
+// The list of the headers with the allocator of the game written out: the original expands its calls here.
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tSortedList_006E6DA0;
+
 // codegen-only: this is the list's own base destructor (0x413FE0: clear, then free the head node)
 // written out as a noinline specialization, because cl inlines the template's copy at the end of
 // the function while the original calls it on every exit.
@@ -15,72 +16,59 @@ template <> inline __declspec(noinline) std::_List_base<cISC4Occupant *, cGZAllo
 	clear();
 	_M_node.deallocate(_M_node._M_data, 1);
 }
-bool __cdecl GetPropertyValue_006E6DA0(cISCPropertyHolder *holder, uint32_t property, float *value);   // 0x5FD4F0
-extern float gDefaultRecyclingEffect_006E6DA0;   // 0xB49BC4
 
-struct cSC4PollutionSimulator_006E6DA0
-{
-	virtual void vfn_0x0_006E6DA0(); virtual void vfn_0x4_006E6DA0(); virtual void vfn_0x8_006E6DA0(); virtual void vfn_0xc_006E6DA0(); virtual void vfn_0x10_006E6DA0(); virtual void vfn_0x14_006E6DA0(); virtual void vfn_0x18_006E6DA0(); virtual void vfn_0x1c_006E6DA0(); virtual void vfn_0x20_006E6DA0(); virtual void vfn_0x24_006E6DA0(); virtual void vfn_0x28_006E6DA0(); virtual void vfn_0x2c_006E6DA0(); virtual void vfn_0x30_006E6DA0(); virtual void vfn_0x34_006E6DA0(); virtual void vfn_0x38_006E6DA0(); virtual void vfn_0x3c_006E6DA0(); virtual void vfn_0x40_006E6DA0(); virtual void vfn_0x44_006E6DA0(); virtual void vfn_0x48_006E6DA0(); virtual void vfn_0x4c_006E6DA0(); virtual void vfn_0x50_006E6DA0(); virtual void vfn_0x54_006E6DA0(); virtual void vfn_0x58_006E6DA0(); virtual void vfn_0x5c_006E6DA0(); virtual void vfn_0x60_006E6DA0(); virtual void vfn_0x64_006E6DA0(); virtual void vfn_0x68_006E6DA0(); virtual void vfn_0x6c_006E6DA0(); virtual void vfn_0x70_006E6DA0(); virtual void vfn_0x74_006E6DA0(); virtual void vfn_0x78_006E6DA0(); virtual void vfn_0x7c_006E6DA0(); virtual void vfn_0x80_006E6DA0(); virtual void vfn_0x84_006E6DA0(); virtual void vfn_0x88_006E6DA0(); virtual void vfn_0x8c_006E6DA0(); virtual void vfn_0x90_006E6DA0(); virtual void vfn_0x94_006E6DA0(); virtual void vfn_0x98_006E6DA0(); virtual void vfn_0x9c_006E6DA0(); virtual void vfn_0xa0_006E6DA0(); virtual void vfn_0xa4_006E6DA0(); virtual void vfn_0xa8_006E6DA0(); virtual void vfn_0xac_006E6DA0(); virtual void vfn_0xb0_006E6DA0(); virtual void vfn_0xb4_006E6DA0(); virtual void vfn_0xb8_006E6DA0(); virtual void vfn_0xbc_006E6DA0(); virtual void vfn_0xc0_006E6DA0(); virtual void vfn_0xc4_006E6DA0(); virtual void vfn_0xc8_006E6DA0(); virtual void vfn_0xcc_006E6DA0(); virtual void vfn_0xd0_006E6DA0(); virtual void vfn_0xd4_006E6DA0(); virtual void vfn_0xd8_006E6DA0();
-	virtual bool GetRecyclingCenterCurrentCapacity_006E6DA0(cISC4Occupant *occupant, float *effect);   // slot 55
-	char pad_0x4[0x2c - 4];
-	cISC4City *city;
-	char pad_0x30[0x74 - 0x30];
-	OccupantList_006E6DA0 recyclingCenters;
-	char pad_0x78[0xfc - 0x78];
-	int recyclingEnabled;
-	char pad_0x100[0x134 - 0x100];
-	float recyclingEffect;
-	void CalculateRecyclingCenterEffect();
-};
 inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 
+extern SC4Percentage gDefaultRecyclingEffect_006E6DA0;   // 0xB49BC4
+
 #pragma code_seg(".text$006E6DA0")
-void cSC4PollutionSimulator_006E6DA0::CalculateRecyclingCenterEffect()
+void cSC4PollutionSimulator::CalculateRecyclingCenterEffect()
 {
-	float demand = (float)city->GetPopulation();
-	float effect = 0;
-	OccupantList_006E6DA0 sorted;
-	if (!recyclingEnabled)
+	float demand = (float)residentialSimulator->GetPopulation();
+	SC4Percentage effect;
+	tSortedList_006E6DA0 sorted;
+	if (!recyclingCenterCount)
 	{
-		recyclingEffect = gDefaultRecyclingEffect_006E6DA0;
+		recyclingCenterEffect = gDefaultRecyclingEffect_006E6DA0;
 		return;
 	}
-	OccupantList_006E6DA0::iterator end = recyclingCenters.end();
-	for (OccupantList_006E6DA0::iterator it = recyclingCenters.begin(); it != end; ++it)
+	tSortedList_006E6DA0 &centers = reinterpret_cast<tSortedList_006E6DA0 &>(recyclingCenters);
+	tSortedList_006E6DA0::iterator end = centers.end();
+	for (tSortedList_006E6DA0::iterator it = centers.begin(); it != end; ++it)
 	{
-		if (GetRecyclingCenterCurrentCapacity_006E6DA0(*it, &effect))
+		if (GetRecyclingCenterCurrentCapacity(*it, effect))
 		{
-			OccupantList_006E6DA0::iterator pos;
+			tSortedList_006E6DA0::iterator pos;
 			for (pos = sorted.begin(); pos != sorted.end(); ++pos)
 			{
-				float other = 0;
-				if (GetRecyclingCenterCurrentCapacity_006E6DA0(*pos, &other) && other <= effect)
+				SC4Percentage other;
+				if (GetRecyclingCenterCurrentCapacity(*pos, other) && other <= effect)
 					break;
 			}
 			sorted.insert(pos, *it);
 		}
 	}
-	recyclingCenters = sorted;
+	centers = sorted;
 
 	float served = 0;
 	float capacity = 0;
 	float weighted = 0;
-	for (OccupantList_006E6DA0::iterator center = recyclingCenters.begin(); center != recyclingCenters.end(); ++center)
+	for (tSortedList_006E6DA0::iterator center = centers.begin(); center != centers.end(); ++center)
 	{
 		if (!(served < demand))
 			break;
 		cISC4Occupant *occupant = *center;
-		if (GetPropertyValue_006E6DA0(occupant->AsPropertyHolder(), 0x68ed1736, &capacity))
+		if (cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x68ed1736, capacity))
 		{
 			served = capacity + served;
-			float centerEffect = 0;
-			if (GetRecyclingCenterCurrentCapacity_006E6DA0(occupant, &centerEffect))
+			SC4Percentage centerEffect;
+			if (GetRecyclingCenterCurrentCapacity(occupant, centerEffect))
 				weighted = centerEffect * capacity + weighted;
 		}
 	}
 	if (served > 0.0f)
-		recyclingEffect = weighted / Max(served, demand);
+		recyclingCenterEffect = weighted / Max(served, demand);
 	else
-		recyclingEffect = gDefaultRecyclingEffect_006E6DA0;
+		recyclingCenterEffect = gDefaultRecyclingEffect_006E6DA0;
 }
 #pragma code_seg()

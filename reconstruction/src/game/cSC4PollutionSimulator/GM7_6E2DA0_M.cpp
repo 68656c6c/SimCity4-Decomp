@@ -1,11 +1,11 @@
 #include "cISC4Occupant.h"
-struct cISCPropertyHolder;
-bool __cdecl GetPropertyValue(cISCPropertyHolder *h, unsigned long id, unsigned long *out);
-struct cSC4PollutionSimulator { bool GetMaxCapacity(unsigned long id, cISC4Occupant *occ, unsigned long &out) const; };
+#include "cSCPropertyHelp.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E2DA0")
-bool cSC4PollutionSimulator::GetMaxCapacity(unsigned long id, cISC4Occupant *occ, unsigned long &out) const
+bool cSC4PollutionSimulator::GetMaxCapacity(uint32_t propertyID, cISC4Occupant *occupant, uint32_t &capacity)
 {
-	out = 0;
-	return GetPropertyValue(occ->AsPropertyHolder(), id, &out);
+	capacity = 0;
+	return cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), propertyID, capacity);
 }
 #pragma code_seg()
