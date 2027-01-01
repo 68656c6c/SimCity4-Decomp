@@ -1,24 +1,21 @@
-struct IS45_004545D0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual bool SetVersion(int); };
-struct RC45_004545D0;
-extern "C" bool __cdecl FUN_005d99a0_004545D0(IS45_004545D0* s, void* o);
-extern "C" bool __cdecl FUN_005dc1a0_004545D0(int x, RC45_004545D0* c);
-struct App45_004545D0 { char unknown_0x00[0x57]; RC45_004545D0** city; void* m5c; bool Write(IS45_004545D0* s, int x); };
+#include "cIGZOStream.h"
+#include "cISC4City.h"
+#include "cISC4RegionalCity.h"
+#include "cSC4App.h"
+
+bool SC4WriteGZSerializable(cIGZOStream &stream, const cIGZUnknown *object);                        // 0x005D99A0
+bool SC4WriteRegionalCity(cIGZPersistDBSegment *segment, const cISC4RegionalCity *regionalCity);   // 0x005DC1A0
+
 #pragma code_seg(".text$004545D0")
-bool App45_004545D0::Write(IS45_004545D0* s, int x)
+bool cSC4App::Write(cIGZOStream &stream, cIGZPersistDBSegment *segment) const
 {
-    s->SetVersion(2);
-    if (FUN_005d99a0_004545D0(s, m5c))
-    {
-        bool r_38;
-        if (city)
-        {
-            RC45_004545D0* a_49 = *city;
-            r_38 = FUN_005dc1a0_004545D0(x, a_49);
-            return r_38;
-        }
-        r_38 = true;
-        return r_38;
-    }
-    return false;
+	stream.SetUint16(2);
+	if (SC4WriteGZSerializable(stream, mCity))
+	{
+		if (mRegionalCity)
+			return SC4WriteRegionalCity(segment, *mRegionalCity);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

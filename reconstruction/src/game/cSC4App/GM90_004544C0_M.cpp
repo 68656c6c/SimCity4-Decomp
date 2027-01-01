@@ -1,22 +1,24 @@
-struct G90A_004544C0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void Stop(); };
-struct G90B_004544C0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void Setb(int v); };
-struct G90Sub_004544C0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void Close(); };
-struct G90Y_004544C0 { void Fin(); };
-G90A_004544C0 *G90GetA_004544C0();
-G90B_004544C0 *G90GetB_004544C0();
-struct G90Q_004544C0 { char unknown_0x00[0xc]; G90Sub_004544C0 sub; char pad_0x4[0x3c - 4]; bool quit; char unknown_0x49[7]; G90Y_004544C0 *y; bool Quit(); };
+#include "cIGZFramework.h"
+#include "cIGZGraphicSystem.h"
+#include "cSC4App.h"
+#include "cWinSC4App.h"
+
+cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
+cIGZFramework *RZGetFramework();           // 0x008793EC
+
 #pragma code_seg(".text$004544C0")
-bool G90Q_004544C0::Quit()
+bool cSC4App::Quit()
 {
-    if (!quit) {
-        quit = true;
-        G90GetA_004544C0()->Stop();
-        G90GetA_004544C0()->Stop();
-        sub.Close();
-        y->Fin();
-        G90GetB_004544C0()->Setb(0);
-        return true;
-    }
-    return false;
+	if (!mQuitting)
+	{
+		mQuitting = true;
+		RZGetGraphicSystem()->Draw();
+		RZGetGraphicSystem()->Draw();
+		CloseCity();
+		mAppWindow->DestroyCurrentScreen();
+		RZGetFramework()->Quit(0);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()
