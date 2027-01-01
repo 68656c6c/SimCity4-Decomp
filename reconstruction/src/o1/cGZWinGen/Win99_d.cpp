@@ -15,25 +15,25 @@ VS(48, void *, ())
 VS(53, void, (int, int))
 VS(51, void, (int, int, int, int, int, int, int, int, int))
 
-struct Obj
+struct cGZWinGen_0099A361
 {
 	bool f999D43();
 	bool f99A043();
 	void f99A0AF(int, int, int, int);
-	bool f99A361(int, int, int);
+	bool GZOnMouseDownL(int, int, int);
 	void b9cd1ff();
-	void f99922F(int, int, R16 *);
-	void f9992AE(R16 *, R16 *);
+	void calc_user_area(int, int, R16 *);
+	void calc_win_area(R16 *, R16 *);
 	void f999BDD();
-	int f999C15(int, int);
+	int calc_size_mode(int, int);
 	void SetAreaD(int, int, int, int);
 	bool CaptureMouseD();
 };
 
 #pragma code_seg(".text$0099A361")
-bool Obj::f99A361(int x, int y, int)
+bool cGZWinGen_0099A361::GZOnMouseDownL(int x, int y, int)
 {
-	FLD(int, 0xe0) = f999C15(x, y);
+	FLD(int, 0xe0) = calc_size_mode(x, y);
 	if (FLD(int, 0xe0))
 	{
 		if (CaptureMouseD())

@@ -15,7 +15,7 @@
 #pragma warning(disable: 4716)
 
 #pragma code_seg(".text$009CA084")
-void cGZWinListBox::Slot06()
+void cGZWinListBox::RemoveAllStrings()
 {
 	reinterpret_cast<std::list<cLBItem> *>(&member)->erase(reinterpret_cast<std::list<cLBItem> *>(&member)->begin(), reinterpret_cast<std::list<cLBItem> *>(&member)->end());
 	unk164 = 0;

@@ -41,7 +41,7 @@ bool cGZWinListBox::Init()
 		if (b110)
 			Slot47();
 		if (b111)
-			Slot48();
+			ResizeBoxToFitContentsHorizontal();
 		SetTop(0);
 		ScrollIntoView(unkF8);
 		CaptureMouse();

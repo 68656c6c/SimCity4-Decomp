@@ -34,15 +34,15 @@ public:
 	virtual void Slot004() = 0;  // [4] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot005() = 0;  // [5] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot006(uint32_t mask, bool on) = 0;  // [6] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void Slot007() = 0;  // [7] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void SetWinProc() = 0;  // [7] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual cIGZWinProc *GetWinProc() = 0;  // [8] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot009() = 0;  // [9] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot010() = 0;  // [10] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot011() = 0;  // [11] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void Slot012() = 0;  // [12] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void SetBackgroundBitmap() = 0;  // [12] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot013() = 0;  // [13] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot014() = 0;  // [14] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void Slot015() = 0;  // [15] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void GetBackgroundBitmap() = 0;  // [15] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot016() = 0;  // [16] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot017() = 0;  // [17] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot018() = 0;  // [18] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
@@ -52,10 +52,10 @@ public:
 	virtual void Slot022() = 0;  // [22] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot023() = 0;  // [23] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot024() = 0;  // [24] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void Slot025() = 0;  // [25] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void SetGutters() = 0;  // [25] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot026() = 0;  // [26] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot027() = 0;  // [27] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void Slot028() = 0;  // [28] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void GetGutters() = 0;  // [28] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot029() = 0;  // [29] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot030() = 0;  // [30] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot031() = 0;  // [31] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
@@ -71,18 +71,18 @@ public:
 	virtual uint32_t AddRef();  // [1] 008FB729 cGZWinText::AddRef; cGZWinSpinner::AddRef; cGZWinSlider::AddRef
 	virtual uint32_t Release();  // [2] 008FB72E cGZWinText::Release; cGZWinSpinner::Release; cGZWinSlider::Release
 	virtual bool DoMessage(cGZMessage &msg);  // [3] 0099A276 Obj3::BaseDoMessage; WinR::B99a276; cWinA152::DoMessage
-	virtual bool Init();  // [4] 0099AFA8 Obj9::BaseInit99AFA8; cWinA152::Init; WinN::BaseInit99AFA8
+	virtual bool Init();  // [4] 0099AFA8 Obj9::BaseInit99AFA8; cWinA152::Init; WinN::Init
 	virtual bool Shutdown();  // [5] 0099A804 Obj5::BaseShutdown; Obj9::BaseShutdown; Obj::BaseShutdownD
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);  // [55] 0099A0AF cWinA152::SetArea
 	virtual bool IsPointInWindowScreenCoordinates(int32_t x, int32_t y);  // [62] 00998FD7 cWinA152::IsPointInWindowScreenCoordinates; Obj::f998FD7
 	virtual cIGZString &SetCaption(cIGZString const &text);  // [74] 00998FB0 cWinA152::SetCaption; Obj::f998FB0
 	virtual void SetCursor(cIGZCursor *cursor, bool update);  // [85] 00999B56 cWinA152::SetCursor; Obj::f999B56
 	virtual bool GZPaint();  // [88] 009995E7 cWinA152::GZPaint
-	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);  // [121] 0099955D Obj::f99955D
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);  // [130] 00999832 cWinA152::GZOnKeyDown; Obj::f999832
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);  // [131] 00999004 cWinA152::GZOnKeyUp; Obj::f999004
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);  // [134] 0099A361 cWinA152::GZOnMouseDownL; Obj::f99A361
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);  // [136] 00999039 cWinA152::GZOnMouseUpL; Obj::f999039
+	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);  // [121] 0099955D Obj::IsPointInWindowWindowCoordinates
+	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);  // [130] 00999832 cWinA152::GZOnKeyDown; Obj::GZOnKeyDown
+	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);  // [131] 00999004 cWinA152::GZOnKeyUp; Obj::GZOnKeyUp
+	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);  // [134] 0099A361 cWinA152::GZOnMouseDownL; Obj::GZOnMouseDownL
+	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);  // [136] 00999039 cWinA152::GZOnMouseUpL; Obj::GZOnMouseUpL
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);  // [138] 0099A3A7 cWinA152::GZOnMouseMove
 	virtual bool GZOnCommand(uint32_t command, uint32_t data);  // [143] 00999896 cWinA152::GZOnCommand
 	virtual ~cWinA152();  // [148] 0099B485 Obj::f99B485
@@ -92,15 +92,15 @@ public:
 	virtual void Slot004();  // [4] 0099908D cWinA152::Slot004; Obj::f99908D
 	virtual void Slot005();  // [5] 00999055 cGZWinSpinner::GetSpinnerFlag; cGZWinOptGrp::Slot04; cGZWinCombo::IsFlagSet
 	virtual void Slot006(uint32_t mask, bool on);  // [6] 0099B5BF cWinA152::Slot006
-	virtual void Slot007();  // [7] 009998C8 cWinA152::Slot007
+	virtual void SetWinProc();  // [7] 009998C8 cWinA152::SetWinProc
 	virtual cIGZWinProc *GetWinProc();  // [8] 009DB800 cFreshCell::GetValue34; cFreshPlayer::GetValue34; cRZIniFile::GetFile
 	virtual void Slot009();  // [9] 00999093 cWinA152::Slot009; Obj::f999093
 	virtual void Slot010();  // [10] 00999065 cWinA152::Slot010; Obj::f999065
 	virtual void Slot011();  // [11] 00999079 cWinA152::Slot011; Obj::f999079
-	virtual void Slot012();  // [12] 009990EC cWinA152::Slot012; Obj::f9990EC
+	virtual void SetBackgroundBitmap();  // [12] 009990EC cWinA152::SetBackgroundBitmap; Obj::SetBackgroundBitmap
 	virtual void Slot013();  // [13] 009990B0 cWinA152::Slot013; Obj::f9990B0
 	virtual void Slot014();  // [14] 00999131 cWinA152::Slot014; Obj::f999131
-	virtual void Slot015();  // [15] 0099911A cWinA152::Slot015; Obj::f99911A
+	virtual void GetBackgroundBitmap();  // [15] 0099911A cWinA152::GetBackgroundBitmap; Obj::GetBackgroundBitmap
 	virtual void Slot016();  // [16] 00999159 cWinA152::Slot016; Obj::f999159
 	virtual void Slot017();  // [17] 0099914B cWinA152::Slot017; Obj::f99914B
 	virtual void Slot018();  // [18] 0099A90B cWinA152::Slot018; MsgRegistry::f99A90B
@@ -110,10 +110,10 @@ public:
 	virtual void Slot022();  // [22] 00999165 cFreshCell::GetValue38; cDirFiles::GetSegmentID; cDirFiles::GroupId
 	virtual void Slot023();  // [23] 00999180 cWinA152::Slot023; Obj::f999180
 	virtual void Slot024();  // [24] 0099A643 cWinA152::Slot024; RegF::f99A643
-	virtual void Slot025();  // [25] 009991C7 cWinA152::Slot025; Obj::f9991C7
+	virtual void SetGutters();  // [25] 009991C7 cWinA152::SetGutters; Obj::SetGutters
 	virtual void Slot026();  // [26] 0099919B cWinA152::Slot026; Obj::f99919B
 	virtual void Slot027();  // [27] 009991D7 cWinA152::Slot027; Obj::f9991D7
-	virtual void Slot028();  // [28] 009991AE cWinA152::Slot028; Obj::f9991AE
+	virtual void GetGutters();  // [28] 009991AE cWinA152::GetGutters; Obj::GetGutters
 	virtual void Slot029();  // [29] 009999BA cWinA152::Slot029
 	virtual void Slot030();  // [30] 00999AFE cWinA152::Slot030; Obj::f999AFE
 	virtual void Slot031();  // [31] 00999204 cWinA152::Slot031; Obj::f999204

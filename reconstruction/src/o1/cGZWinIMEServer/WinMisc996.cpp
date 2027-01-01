@@ -35,7 +35,7 @@ struct Obj
 	bool fn995EA4(bool);
 	void fn995D3D();
 	bool QueryInterface_00998E73(uint32_t, void **);
-	bool fn998F83(uint32_t, void **);
+	bool QueryInterface_00998F83(uint32_t, void **);
 	bool QueryInterface_00993686(uint32_t, void **);
 	bool QueryInterface_00993872(uint32_t, void **);
 	bool fn996E39(int, int, int, int, int);
@@ -81,7 +81,7 @@ bool Obj::QueryInterface_00998E73(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$00998F83")
-bool Obj::fn998F83(uint32_t iid, void **out)
+bool Obj::QueryInterface_00998F83(uint32_t iid, void **out)
 {
 	if (iid == 0x5386d516)
 	{

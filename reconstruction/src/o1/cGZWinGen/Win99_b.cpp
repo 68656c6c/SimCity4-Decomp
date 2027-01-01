@@ -48,8 +48,8 @@ struct RH { void *Assign(void *); };
 struct Obj
 {
 	bool f999204(uint32_t);
-	bool f99922F(int, int, int *);
-	bool f9992AE(const R16 *, R16 *);
+	bool calc_user_area(int, int, int *);
+	bool calc_win_area(const R16 *, R16 *);
 	bool f99933C();
 	bool f9993D7();
 	bool f9993F7(int);
@@ -61,7 +61,7 @@ struct Obj
 	bool f998F1D(int *, int *);
 	void f9cd7b6(int);
 	bool f999542(IQI **);
-	bool f99955D(int, int);
+	bool IsPointInWindowWindowCoordinates(int, int);
 	bool IsPtD(int, int);
 };
 
@@ -78,7 +78,7 @@ bool Obj::f999204(uint32_t a)
 	return false;
 }
 #pragma code_seg(".text$0099922F")
-bool Obj::f99922F(int w, int h, int *out)
+bool Obj::calc_user_area(int w, int h, int *out)
 {
 	out[0] = FLD(uint8_t, 0x114);
 	if (FLD(uint8_t, 0xde) & 1)
@@ -94,7 +94,7 @@ bool Obj::f99922F(int w, int h, int *out)
 	return true;
 }
 #pragma code_seg(".text$009992AE")
-bool Obj::f9992AE(const R16 *in, R16 *out)
+bool Obj::calc_win_area(const R16 *in, R16 *out)
 {
 	*out = *in;
 	out->a -= FLD(uint8_t, 0x114);
@@ -187,7 +187,7 @@ bool Obj::f999542(IQI **p)
 	return false;
 }
 #pragma code_seg(".text$0099955D")
-bool Obj::f99955D(int x, int y)
+bool Obj::IsPointInWindowWindowCoordinates(int x, int y)
 {
 	if (FLD(Mgr *, 0x10c))
 	{

@@ -1,5 +1,5 @@
 // flags: o1
-// cGZWinGen_0099A96E::CreateTitleBar: makes the title bar child of a generic window and sizes the window to it.
+// cGZWinGen_0099A96E::create_title_bar: makes the title bar child of a generic window and sizes the window to it.
 #include "models/GZWinCore.h"
 
 // (the interface of a text window at +0xD8: the slots used here)
@@ -114,7 +114,7 @@ class cGZWinGen_0099A96E : public cGZWin, public cIGZWinGen_0099A96E
 {
 public:
 	cGZWinGen_0099A96E();
-	bool CreateTitleBar();   // 0x0099A96E (create_title_bar in the Mac build)
+	bool create_title_bar();   // 0x0099A96E (create_title_bar in the Mac build)
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -182,7 +182,7 @@ protected:
 };
 
 #pragma code_seg(".text$0099A96E")
-bool cGZWinGen_0099A96E::CreateTitleBar()
+bool cGZWinGen_0099A96E::create_title_bar()
 {
 	if (!titleBar)
 	{

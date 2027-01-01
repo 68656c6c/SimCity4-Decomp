@@ -26,10 +26,10 @@ struct Obj
 	void SetAreaD(int, int, int, int);
 	void f99B285();
 	void f99933C();
-	void f99A96E();
+	void create_title_bar();
 	void f999EB9();
 	void f9993D7();
-	void f99922F(int, int, void *);
+	void calc_user_area(int, int, void *);
 	void f999D43();
 	void ctorWin();
 	void ctorCur();
@@ -75,8 +75,8 @@ bool Obj::f99B5BF(uint32_t code, bool on)
 		if (on)
 			b->f99933C();
 		else
-			b->f99A96E();
-		b->f99922F(((VS41 *)b)->s41(), ((VS42 *)b)->s42(), &f_0x24);
+			b->create_title_bar();
+		b->calc_user_area(((VS41 *)b)->s41(), ((VS42 *)b)->s42(), &f_0x24);
 		b->f999D43();
 	}
 	else if (code == 0x10000)
@@ -86,7 +86,7 @@ bool Obj::f99B5BF(uint32_t code, bool on)
 			b->f999EB9();
 		else
 			b->f9993D7();
-		b->f99922F(((VS41 *)b)->s41(), ((VS42 *)b)->s42(), &f_0x24);
+		b->calc_user_area(((VS41 *)b)->s41(), ((VS42 *)b)->s42(), &f_0x24);
 		b->f999D43();
 	}
 	return true;

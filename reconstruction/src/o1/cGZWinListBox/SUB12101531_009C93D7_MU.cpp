@@ -39,7 +39,7 @@ bool cGZWinListBox::Slot04(int32_t a)
 		if (b110)
 			Slot47();
 		if (b111)
-			Slot48();
+			ResizeBoxToFitContentsHorizontal();
 	}
 	if (Child92AE() && GetCount() <= unkFC)
 	{
