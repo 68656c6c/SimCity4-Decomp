@@ -10,7 +10,7 @@ extern const uint32_t kPixelStoreMap[];  // 0x00AC45F4
 extern float gIdentityMatrix[16];        // 0x00B542F8
 extern const char *gDriverInfoDX7;       // 0x00B54340
 
-uint32_t GDMakeVertexFormat(uint32_t count, intptr_t gdElementTypes);   // 0x008D02C0
+uint32_t GDMakeVertexFormat(uint32_t count, eGDElementType *gdElementTypes);   // 0x008D02C0
 uint32_t GDVertexFormatNumElements(uint32_t format, uint32_t elementType);   // 0x008D04F0
 uint32_t PackColor(float r, float g, float b, float a);                  // 0x00881AB0
 
@@ -27,13 +27,13 @@ void cGDriver::LoadIdentity()
 }
 
 #pragma code_seg(".text$00881F30")
-uint32_t cGDriver::MakeVertexFormat(uint32_t count, intptr_t gdElementTypes)
+uint32_t cGDriver::MakeVertexFormat(uint32_t count, eGDElementType *gdElementTypes)
 {
 	return GDMakeVertexFormat(count, gdElementTypes);
 }
 
 #pragma code_seg(".text$00881F50")
-uint32_t cGDriver::VertexFormatNumElements(uint32_t format, uint32_t elementType)
+uint32_t cGDriver::VertexFormatNumElements(uint32_t format, uint32_t elementType) const
 {
 	return GDVertexFormatNumElements(format, elementType);
 }
@@ -159,7 +159,7 @@ void cGDriver::ShadeModel(uint32_t gdShade)
 }
 
 #pragma code_seg(".text$00883710")
-void cGDriver::PolygonOffset(int32_t units)
+void cGDriver::PolygonOffset(uint32_t units)
 {
 	long hr = devState->Prepare();
 	if (hr)
@@ -183,7 +183,7 @@ void cGDriver::SetTexture(uint32_t texture, uint32_t stage)
 }
 
 #pragma code_seg(".text$00884860")
-intptr_t cGDriver::GetTexture(uint32_t stage)
+intptr_t cGDriver::GetTexture(uint32_t stage) const
 {
 	return stages[stage].texture;
 }
@@ -216,7 +216,7 @@ void cGDriver::GetVideoModeInfo(sGDMode &out)
 }
 
 #pragma code_seg(".text$008870A0")
-const char *cGDriver::GetDriverInfo() const
+const char *cGDriver::GetDriverInfo()
 {
 	return gDriverInfoDX7;
 }

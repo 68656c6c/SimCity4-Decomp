@@ -166,7 +166,7 @@ void cGDriver::InterleavedArrays(uint32_t gdVertexFormat, int32_t stride, const 
 }
 
 #pragma code_seg(".text$0087C4C0")
-uint32_t cGDriver::VertexFormatElementOffset(uint32_t format, uint32_t elementType, uint32_t index)
+uint32_t cGDriver::VertexFormatElementOffset(uint32_t format, uint32_t elementType, uint32_t index) const
 {
 	return GDVertexFormatElementOffset(format, elementType, index);
 }
@@ -313,7 +313,7 @@ void cGDriver::SetTexture(uint32_t texture, uint32_t stage)
 }
 
 #pragma code_seg(".text$0087C840")
-intptr_t cGDriver::GetTexture(uint32_t stage)
+intptr_t cGDriver::GetTexture(uint32_t stage) const
 {
 	pglActiveTextureARB(GL_TEXTURE0_ARB + stage);
 	glGetIntegerv(GL_TEXTURE_BINDING_2D, (GLint *)&stage);
@@ -337,19 +337,19 @@ void cGDriver::SetCombiner(const cGDCombiner &combiner, uint32_t stage)
 	TexEnv(0, 0, 4);  // texture environment mode: combine
 	TexStageCombine((eGDTextureStageCombineParamType)0, (eGDTextureStageCombineModeParam)combiner.rgbMode);
 	TexStageCombine((eGDTextureStageCombineScaleParamType)0, (eGDTextureStageCombineScaleParam)combiner.rgbScale);
-	TexStageCombine((eGDTextureStageCombineOperandType)0, rgbOperand[combiner.rgbArgs[0].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)0, rgbOperand[combiner.rgbArgs[0].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)0, (eGDTextureStageCombineSourceParam)combiner.rgbArgs[0].source);
-	TexStageCombine((eGDTextureStageCombineOperandType)1, rgbOperand[combiner.rgbArgs[1].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)1, rgbOperand[combiner.rgbArgs[1].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)1, (eGDTextureStageCombineSourceParam)combiner.rgbArgs[1].source);
-	TexStageCombine((eGDTextureStageCombineOperandType)2, rgbOperand[combiner.rgbArgs[2].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)2, rgbOperand[combiner.rgbArgs[2].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)2, (eGDTextureStageCombineSourceParam)combiner.rgbArgs[2].source);
 	TexStageCombine((eGDTextureStageCombineParamType)1, (eGDTextureStageCombineModeParam)combiner.alphaMode);
 	TexStageCombine((eGDTextureStageCombineScaleParamType)1, (eGDTextureStageCombineScaleParam)combiner.alphaScale);
-	TexStageCombine((eGDTextureStageCombineOperandType)4, alphaOperand[combiner.alphaArgs[0].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)4, alphaOperand[combiner.alphaArgs[0].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)4, (eGDTextureStageCombineSourceParam)combiner.alphaArgs[0].source);
-	TexStageCombine((eGDTextureStageCombineOperandType)5, alphaOperand[combiner.alphaArgs[1].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)5, alphaOperand[combiner.alphaArgs[1].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)5, (eGDTextureStageCombineSourceParam)combiner.alphaArgs[1].source);
-	TexStageCombine((eGDTextureStageCombineOperandType)6, alphaOperand[combiner.alphaArgs[2].operand]);
+	TexStageCombine((eGDTextureStageCombineOperandParamType)6, alphaOperand[combiner.alphaArgs[2].operand]);
 	TexStageCombine((eGDTextureStageCombineSourceParamType)6, (eGDTextureStageCombineSourceParam)combiner.alphaArgs[2].source);
 }
 
@@ -593,7 +593,7 @@ void cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType type, eGDTe
 }
 
 #pragma code_seg(".text$0087D1B0")
-void cGDriver::TexStageCombine(eGDTextureStageCombineOperandType type, eGDBlend param)
+void cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType type, eGDBlend param)
 {
 	if (!mode.supportsTextureEnvCombine)
 		pendingError = GL_INVALID_VALUE;
@@ -611,7 +611,7 @@ void cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType type, eGDTex
 }
 
 #pragma code_seg(".text$0087D230")
-void cGDriver::PolygonOffset(int32_t units)
+void cGDriver::PolygonOffset(uint32_t units)
 {
 	glPolygonOffset(0.0f, (float)(uint32_t)units);
 }
@@ -1213,7 +1213,7 @@ bool cGDriver::Init()
 			modes[modeCount].unknown2D = 0;
 			modes[modeCount].unknown2E = 0;
 			modes[modeCount].unknown2F = true;
-			modes[modeCount].unknown30 = true;
+			modes[modeCount].isHardware = true;
 			modeCount++;
 			if (dm.dmPelsWidth < current.dmPelsWidth && dm.dmPelsHeight < current.dmPelsHeight)
 			{
@@ -1233,7 +1233,7 @@ bool cGDriver::Init()
 				modes[modeCount].unknown2D = 0;
 				modes[modeCount].unknown2E = 0;
 				modes[modeCount].unknown2F = true;
-				modes[modeCount].unknown30 = true;
+				modes[modeCount].isHardware = true;
 				modeCount++;
 			}
 		}

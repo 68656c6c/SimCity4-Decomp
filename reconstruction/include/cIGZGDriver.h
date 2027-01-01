@@ -8,7 +8,6 @@
 // cl gives overloads their slots in the reverse order of their declarations. Which overload has which slot shows in the OpenGL driver: slot 57
 // reads the table of combine modes (0x00B121BC), 56 of sources (0x00B121F4), 55 of operands (0x00B12204), 54 of scales (0x00B1222C); slots 28
 // and 31 translate an integer parameter (0x00B12140, 0x00B121A0), slots 27 and 30 take a pointer.
-// GLDriver.h still has its own copy in the namespace nSGLGL.
 #include <stddef.h>
 #include "gzcom.h"
 

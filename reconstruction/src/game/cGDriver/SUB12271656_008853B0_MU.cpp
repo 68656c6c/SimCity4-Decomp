@@ -15,19 +15,8 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGDriver;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
-using nSGLGL::sGDMode;
-using nSGLGL::cGDCombiner;
-using nSGLGL::eGDTextureStageCombineScaleParamType;
-using nSGLGL::eGDTextureStageCombineScaleParam;
-using nSGLGL::eGDTextureStageCombineOperandType;
-using nSGLGL::eGDBlend;
-using nSGLGL::eGDTextureStageCombineSourceParamType;
-using nSGLGL::eGDTextureStageCombineSourceParam;
-using nSGLGL::eGDTextureStageCombineParamType;
-using nSGLGL::eGDTextureStageCombineModeParam;
 
 template <class T> class cComPtr_008853B0
 {
