@@ -926,8 +926,6 @@
 00000000 D ??RHasherH@@QBEIABVcRZString@@@Z
 00000000 D ??0Y1@@QAE@ABU0@@Z
 00000000 D ??_GcAdBase@@UAEPAXI@Z
-00000000 D ?Slot22@cGZWinFileBrowser@@UAE_NPAVcIGZString@@I@Z
-00000000 D ?Slot21@cGZWinFileBrowser@@UAE_NPAVcIGZString@@PAVcIGZUnknown@@II@Z
 00000000 D ??1cGZWinFileBrowser@@UAE@XZ
 00000000 D ?SetBuffering@cGZDBSerialRecordAsIGZFile@@UAE_NII@Z
 00000000 D ?GetBuffering@cGZDBSerialRecordAsIGZFile@@UAEXAAI0@Z
@@ -4342,11 +4340,6 @@
 00000000 D ?Write@cIGZSerializable_006A15B0@@UAE_NPAX@Z
 00000000 D ??_GcGarbageHeap_006BC150@@UAEPAXI@Z
 00000000 D ??1cPortTypeConfig_006EA740@@UAE@XZ
-00000000 D ?GetValue@cSC4ResponseCurve_006FD260@@QAEMM@Z
-00000000 D ?IsBuildingOnStrike_006FD260@cSC4ResidentialSimulator_006FD260@@QAE_NPAVcISC4Occupant_006FD260@@@Z
-00000000 D ?kPercent100_00B0D440_006FD260@@3VSC4Percentage_006FD260@@A
-00000000 D ??0cSC4ResponseCurve_006FD260@@QAE@ABV0@@Z
-00000000 D ?DoesOrdinanceAffectOccupant_006FD260@cSC4ResidentialSimulator_006FD260@@QAE_NPAVcISC4Occupant_006FD260@@PBUOrdinanceEffect_006FD260@@I@Z
 00000000 D ??0OrdinanceEffect_006FD510@@QAE@ABU0@@Z
 00000000 D ??1OrdinanceEffect_006FD510@@QAE@XZ
 00000000 D ?GetOutputValue@ResponseCurve_006FD510@@QAEMM@Z
@@ -4740,7 +4733,6 @@
 00000000 D ?gPattern_00749850@@3PAV?$vector@GV?$allocator@G@_STL@@@_STL@@A
 00000000 D ?gPatternWidth_00749850@@3PAIA
 00000000 D ?gPatternCellSize_00749850@@3V?$vector@IV?$allocator@I@_STL@@@_STL@@A
-00000000 D ?GetOutputValue@cSC4ResponseCurve_00749850@@QAEMM@Z
 00000000 D ?gCellsPerMeter_00749850@@3MA
 00000000 D ?gSurfaceCovers_00749850@@3V?$hash_map@KUtSurfaceCoverInfo_00749850@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtSurfaceCoverInfo_00749850@@@_STL@@@3@@_STL@@A
 00000000 D ?gBeachTexture_00749850@@3PAIA
@@ -5123,10 +5115,7 @@
 00000000 D ??_GcGZDBSDFRecord@@UAEPAXI@Z
 00000000 D ??RcAdviceLess@@QBE_NABV?$cRZAutoRefCount@VcISC4Advice@@@@0@Z
 00000000 D ?Slot93@cGZWinFileBrowser@@UAE_NXZ
-00000000 D ?Slot91@cGZWinFileBrowser@@UAE_NXZ
 00000000 D ?GetSelectionInternal@cGZWinFileBrowser@@UAE_NPAUSelection@cIGZWinFileBrowser@@@Z
-00000000 D ?Slot23@cGZWinFileBrowser@@UAE_NPAVcIGZString@@I@Z
-00000000 D ?Slot20@cGZWinFileBrowser@@UAE_NIPAVcIGZString@@PAPAVcIGZUnknown@@PAII@Z
 00000000 D ?SetSelection@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z
 00000000 D ??_GcHTMLAnchor@@UAEPAXI@Z
 00000000 D ??_GcADVString@@UAEPAXI@Z
@@ -5159,3 +5148,7 @@
 00000000 D ?ReadTimeStamp_006DD380@@YA_JXZ
 00000000 D ?InitRead@cGZPropertyFile@@UAE_NPAURecC@@@Z
 00000000 D ?InitRead@cGZPropertyFile@@UAE_NPAURecC@@I@Z
+00000000 D ??4cSC4ResponseCurve@@QAEAAV0@ABV0@@Z
+00000000 D ?DoesOrdinanceAffectOccupant_006FD260@cSC4ResidentialSimulator_006FD260@@QAE_NPAVcISC4Occupant@@PBUOrdinanceEffect_006FD260@@I@Z
+00000000 D ?IsBuildingOnStrike_006FD260@cSC4ResidentialSimulator_006FD260@@QAE_NPAVcISC4Occupant@@@Z
+00000000 D ?kPercent100_00B0D440_006FD260@@3USC4Percentage@@A

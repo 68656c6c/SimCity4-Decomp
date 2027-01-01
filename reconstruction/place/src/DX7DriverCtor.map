@@ -12,14 +12,14 @@ S ?QueryInterface@cGDriver@nSGLDX7@@W3AE_NIPAPAX@Z .text$00886420
 S ?QueryInterface@cGDriver@nSGLDX7@@W7AE_NIPAPAX@Z .text$00886430
 S ?QueryInterface@cGDriver@nSGLDX7@@WM@AE_NIPAPAX@Z .text$00886440
 S ??_GcGDriver@nSGLDX7@@UAEPAXI@Z .text$00886730
-S ??_7cIGZGBufferRegionExtension@nSGLDX7@@6B@ .rdata$00AC34CC
-S ??_7cIGZGSnapshotExtension@nSGLGL@@6B@ .rdata$00AC34F8
+S ??_7cIGZGBufferRegionExtension@@6B@ .rdata$00AC34CC
+S ??_7cIGZGSnapshotExtension@@6B@ .rdata$00AC34F8
 S ??_7cIGZGLightingExtension@nSGLGL@@6B@ .rdata$00AC3508
 S ??_7cIGZGDriver@@6B@ .rdata$00AC3538
 S ??_7cGDriver@nSGLDX7@@6BcIGZGDriver@@@ .rdata$00AC4660
 S ??_7cGDriver@nSGLDX7@@6BcIGZGLightingExtension@nSGLGL@@@ .rdata$00AC47AC
-S ??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@nSGLGL@@@ .rdata$00AC47DC
-S ??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC47EC
+S ??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@@@ .rdata$00AC47DC
+S ??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@@@ .rdata$00AC47EC
 S ??_7cGDriver@nSGLDX7@@6BcRZRefCount@@@ .rdata$00AC4820
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ

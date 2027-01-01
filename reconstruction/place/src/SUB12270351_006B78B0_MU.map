@@ -9,7 +9,7 @@ R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUSC4Percentage@@@_STL@@U?$_Select1st@U
 R ?_M_insert_overflow@?$vector@U?$SC4Point@M@@V?$allocator@U?$SC4Point@M@@@_STL@@@_STL@@IAEXPAU?$SC4Point@M@@ABU3@ABU__false_type@2@I_N@Z
 R ??A?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@QAEAAMABH@Z
 R ??A?$map@KUSC4Percentage@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUSC4Percentage@@@_STL@@@3@@_STL@@QAEAAUSC4Percentage@@ABK@Z
-R ?erase@?$vector@VcSC4ResponseCurve_006B78B0@@V?$allocator@VcSC4ResponseCurve_006B78B0@@@_STL@@@_STL@@QAEPAVcSC4ResponseCurve_006B78B0@@PAV3@0@Z
-R ?_M_fill_insert@?$vector@VcSC4ResponseCurve_006B78B0@@V?$allocator@VcSC4ResponseCurve_006B78B0@@@_STL@@@_STL@@QAEXPAVcSC4ResponseCurve_006B78B0@@IABV3@@Z
+R ?erase@?$vector@VcSC4ResponseCurve@@V?$allocator@VcSC4ResponseCurve@@@_STL@@@_STL@@QAEPAVcSC4ResponseCurve@@PAV3@0@Z
+R ?_M_fill_insert@?$vector@VcSC4ResponseCurve@@V?$allocator@VcSC4ResponseCurve@@@_STL@@@_STL@@QAEXPAVcSC4ResponseCurve@@IABV3@@Z
 R __real@3c23d70a
 R __real@4f800000

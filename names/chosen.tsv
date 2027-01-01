@@ -3759,3 +3759,117 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	009C2A97	cGZWinPanel::AddA	cGZWinPanel::AddLineGraph	cGZWinGenDlg::AddLineGraph	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	009C2AE3	cGZWinPanel::AddB	cGZWinPanel::AddBarGraph	cGZWinGenDlg::AddBarGraph	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	009C2B2F	cGZWinPanel::AddC	cGZWinPanel::AddScatterGraph	cGZWinGenDlg::AddScatterGraph	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00881EC0	cGDriver_00881EC0::InterleavedArrays	cGDriver::InterleavedArrays	cGDriver::InterleavedArrays	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00885790	cGDriver::Unknown08	cGDriver::IsBufferRegion		nothing	none		4.cf51.3
+2027-01-01	0089645A	d17KeyMap	GetSubstitutionChar	cGZFont::GetSubstitutionChar	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0089671F	cTextFontB_0089671F::DecodeChar	cTextFontB_0089671F::ConvertCharToUnicode	cGZFont::ConvertCharToUnicode	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008973D4	cTextFontB::FitRect	cTextFontB::CalculateTextArea	cGZFont::CalculateTextArea	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0089865F	cScaledFont::SetScale	cScaledFont::SetAdvanceScaling	cGZFont::SetAdvanceScaling	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008989E5	cHtmlView::GetName20	cHtmlView::GetName	cGZFont::GetName	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00898A00	cHtmlView::HasFlags	cHtmlView::GetStyle	cGZFont::GetStyle	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00898A13	cHtmlView::SetPair	cHtmlView::SetFontColor	cGZFont::SetFontColor	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00898A24	cHtmlView::GetName0c	cHtmlView::GetFilePath	cGZFont::GetFilePath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00898A3F	cHtmlView::SetName0c	cHtmlView::SetFilePath	cGZFont::SetFilePath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00899987	cLayout1AA4::SetScale	cLayout1AA4::SetAntialiasingGammaCorrection	cGZFont::SetAntialiasingGammaCorrection	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008999CE	cLayout1AA4::SetShift	cLayout1AA4::SetAntialiasingSharpness	cGZFont::SetAntialiasingSharpness	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00899A15	cLayout1AA4::Convert	cLayout1AA4::ConvertStringToUnicode	cGZFont::ConvertStringToUnicode	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00899BCA	cFontX_00899BCA::Convert	cFontX_00899BCA::GetTextAsUnicode	cGZFont::GetTextAsUnicode	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00899CA7	cFontX::CanDraw	cFontX::IsCharAvailable	cGZFont::IsCharAvailable	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00899D2A	cFontX::DrawText	cFontX::PreloadChars	cGZFont::PreloadChars	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00899FF4	cFontX_00896254::Layout2	cFontX_00896254::GetStringVisibleWidth	cGZFont::GetStringVisibleWidth	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F6809	cB::SetFlagC	cB::SetShouldEncryptCookieDataFile	cRZCookieManager::SetShouldEncryptCookieDataFile	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F683F	cB::RemoveFile	cB::ClearCookieDataFile	cRZCookieManager::ClearCookieDataFile	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F6A7C	cB::s1	cB::Init	cRZCookieManager::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F6E9A	cJar_008F6E9A::FindEntry	cJar_008F6E9A::GetCookieDataForURL	cRZCookieManager::GetCookieDataForURL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008F7507	cJar::BuildHeader	cJar::GetCookieTextForURL	cRZCookieManager::GetCookieTextForURL	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F7784	cJar::Save	cJar::WriteCookieDataFile	cRZCookieManager::WriteCookieDataFile	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F807B	cB::GetPath	cB::GetCookieDataFilePath	cRZCookieManager::GetCookieDataFilePath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F80AA	cB::SetPath	cB::SetCookieDataFilePath	cRZCookieManager::SetCookieDataFilePath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F8BC7	cB::GetEntries	cB::EnumCookies	cRZCookieManager::EnumCookies	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F94F9	cBd18_008F94F9::Parse	cBd18_008F94F9::ParseCookieText	cRZCookieManager::ParseCookieText	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F9DFD	cB::ClearEntries	cB::RemoveAllCookies	cRZCookieManager::RemoveAllCookies	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008F9E2B	cJar_008F9E2B::Load	cJar_008F9E2B::ReadCookieDataFile	cRZCookieManager::ReadCookieDataFile	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FC405	NetworkFileCache::GetA18	NetworkFileCache::GetCachedDataSize	NetworkFileCache::GetCachedDataSize	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FC426	NetworkFileCache::GetA24	NetworkFileCache::GetTimeCreated	NetworkFileCache::GetTimeCreated	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FC5B3	NetworkFileCache::GetEntryPtr	NetworkFileCache::GetCachedFileInfo	NetworkFileCache::GetCachedFileInfo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FCC18	NetworkFileCache::GetCacheDir	NetworkFileCache::GetCacheDirectory	NetworkFileCache::GetCacheDirectory	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FCC2A	NetworkFileCache::SetCacheDir	NetworkFileCache::SetCacheDirectory	NetworkFileCache::SetCacheDirectory	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FCC87	NetworkFileCache::GetCacheName	NetworkFileCache::GetCacheIniFileName	NetworkFileCache::GetCacheIniFileName	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FCC99	NetworkFileCache::SetCacheName	NetworkFileCache::SetCacheIniFileName	NetworkFileCache::SetCacheIniFileName	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FD0DC	NetworkFileCache::IsFresh	NetworkFileCache::IsCachedDataPresent	NetworkFileCache::IsCachedDataPresent	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FD145	NetworkFileCache::HasData	NetworkFileCache::IsCachedDataPresentAsRAMData	NetworkFileCache::IsCachedDataPresentAsRAMData	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FD1B4	NetworkFileCache::HasName	NetworkFileCache::IsCachedDataPresentAsFileData	NetworkFileCache::IsCachedDataPresentAsFileData	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FD227	NetworkFileCache::Lookup	NetworkFileCache::GetCachedFileInfo	NetworkFileCache::GetCachedFileInfo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FD998	NetworkFileCache_008FD998::AddNewCachedDataFromBuffer	NetworkFileCache_008FD998::AddNewCachedData	NetworkFileCache::AddNewCachedData	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00913B97	RZGetServiceC1085722	RZ::MS	RZ::MS	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913BC3	RZGetService652294C7	RZ::MS2	RZ::MS2	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913C1A	RZGetService0073283C	RZ::GS	RZ::GS	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913C72	RZGetService22C2EB1F	RZ::WCM	RZ::WCM	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913C9E	RZGetService106077D2	RZ::SS	RZ::SS	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913CCA	RZGetService3AF85BB7	RZ::SM	RZ::SM	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913CF6	RZGetServiceBB1BD9A8	RZ::HM	RZ::HM	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913D22	RZGetService00673960	RZ::FO	RZ::FO	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913D4E	RZGetServiceE0203660	RZ::FS	RZ::FS	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913D7A	RZGetService0054B7D5	RZ::LM	RZ::LM	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913DA6	RZGetServiceE0203660String04	RZ::ADir	RZ::ADir	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913DDE	RZGetServiceE0203660String07	RZ::DDir	RZ::DDir	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00945E3B	cFreshCell::GetName	cFreshCell::GetFilename	cFreshCell::GetFilename	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00945E3F	cFreshCell::GetFlag30	cFreshCell::GetVolIsRandom	cFreshCell::GetVolIsRandom	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00945E43	cFreshCell::GetFlag31	cFreshCell::GetPanIsRandom	cFreshCell::GetPanIsRandom	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00945E7C	cFreshCell::SetValue2C	cFreshCell::SetPanZ	cFreshCell::SetPanZ	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945EA0	cFreshCell::SetValue34	cFreshCell::SetFadeInTime	cFreshCell::SetFadeInTime	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945EB8	cFreshCell::SetValue3C	cFreshCell::SetStartDelay	cFreshCell::SetStartDelay	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945EF4	cFreshCell::SetValue54	cFreshCell::SetRandPitchShiftLow	cFreshCell::SetRandPitchShiftLow	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945F00	cFreshCell::SetValue58	cFreshCell::SetRandPitchShiftHigh	cFreshCell::SetRandPitchShiftHigh	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945F0C	cFreshCell::SetType	cFreshCell::SetGroupId	cFreshCell::SetGroupId	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00945F18	cFreshCell::SetFlag60	cFreshCell::SetStereoSample	cFreshCell::SetStereoSample	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00996D52	cHostW::Make996D52	cHostW::CreateButton	cGZWinCtrlMgr::CreateButton	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00996E90	cHostW2::Make996E90	cHostW2::CreateLabel	cGZWinCtrlMgr::CreateLabel	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00996F75	cHostW2::Make996F75	cHostW2::CreateWinBMP	cGZWinCtrlMgr::CreateWinBMP	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0099701E	cHostD_0099701E::Make99701E	cHostD_0099701E::CreateSlider	cGZWinCtrlMgr::CreateSlider	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009970E8	cHostE::Make9970E8	cHostE::CreateScrollbar	cGZWinCtrlMgr::CreateScrollbar	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009971AE	cHostF::Make9971AE	cHostF::CreateSpinner	cGZWinCtrlMgr::CreateSpinner	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009972C6	cHostG::Make9972C6	cHostG::CreateLineInput	cGZWinCtrlMgr::CreateLineInput	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009973AA	ImeH_009973AA::f9973AA	ImeH_009973AA::Init	cGZWinCtrlMgr::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009975DC	Forwarder::Fwd9975DC	Forwarder::SetSystemSndVol	cGZWinCtrlMgr::SetSystemSndVol	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009975EB	Forwarder::Fwd9975EB	Forwarder::GetSystemSndVol	cGZWinCtrlMgr::GetSystemSndVol	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009975FA	Forwarder::Fwd9975FA	Forwarder::SystemSndID	cGZWinCtrlMgr::SystemSndID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0099760B	Forwarder::Fwd99760B	Forwarder::SetSystemSndID	cGZWinCtrlMgr::SetSystemSndID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00997667	cHostH::Make997667	cHostH::CreateOptGrp	cGZWinCtrlMgr::CreateOptGrp	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00997B8B	Obj::f997B8B	Obj::DefaultColor	cGZWinCtrlMgr::DefaultColor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0099FD1F	cGZWinFileBrowser::SetFlagsAll	cGZWinFileBrowser::SetFlags	cGZWinFileBrowser::SetFlags	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A0081	cGZWinFileBrowser::Refresh	cGZWinFileBrowser::RemoveAllFilters	cGZWinFileBrowser::RemoveAllFilters	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A0EAD	cGZWinFileBrowser::LoadIconSlot	cGZWinFileBrowser::LoadDefaultIcon	cGZWinFileBrowser::LoadDefaultIcon	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A0FEE	cGZWinFileBrowser::MakeButtonImage	cGZWinFileBrowser::CreateComboDownArrowBuffer	cGZWinFileBrowser::CreateComboDownArrowBuffer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A1163	cGZWinFileBrowser::CreateDefaultImage	cGZWinFileBrowser::CreateDefaultButtonBuffer	cGZWinFileBrowser::CreateDefaultButtonBuffer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A18F5	cGZWinFileBrowser::Slot20	cGZWinFileBrowser::GetFilter	cGZWinFileBrowser::GetFilter	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A1F77	cGZWinFileBrowser::Slot91	cGZWinFileBrowser::AddControls	cGZWinFileBrowser::AddControls	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009A2C2F	cGZWinFileBrowser::Slot33	cGZWinFileBrowser::DeleteDirectory	cGZWinFileBrowser::DeleteDirectory	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A2CCF	cGZWinFileBrowser::FindRowByText	cGZWinFileBrowser::GetRowOfEntryByName	cGZWinFileBrowser::GetRowOfEntryByName	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A2DA6	cGZWinFileBrowser::Slot105	cGZWinFileBrowser::ClearDirectoryList	cGZWinFileBrowser::ClearDirectoryList	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A2E26	cGZWinFileBrowser::Slot23	cGZWinFileBrowser::RemoveFilter	cGZWinFileBrowser::RemoveFilter	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A2EC7	cGZWinFileBrowser::Slot104	cGZWinFileBrowser::ClearFileList	cGZWinFileBrowser::ClearFileList	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A2FCE	cGZWinFileBrowser::Slot24	cGZWinFileBrowser::RemoveFilter	cGZWinFileBrowser::RemoveFilter	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A3447	cGZWinFileBrowser::ActivateEntry	cGZWinFileBrowser::HandleFileListDoubleClick	cGZWinFileBrowser::HandleFileListDoubleClick	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A35F9	cGZWinFileBrowser::ClearFilterSets	cGZWinFileBrowser::ClearFilterList	cGZWinFileBrowser::ClearFilterList	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009A367F	cGZWinFileBrowser::Slot102	cGZWinFileBrowser::HandleSelectionChange	cGZWinFileBrowser::HandleSelectionChange	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A3867	cGZWinFileBrowser::Slot103	cGZWinFileBrowser::HandleSelectionDoubleClick	cGZWinFileBrowser::HandleSelectionDoubleClick	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A3A23	cGZWinFileBrowser::Slot101	cGZWinFileBrowser::HandleDriveListClick	cGZWinFileBrowser::HandleDriveListClick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A3AF3	cGZWinFileBrowser::Slot95	cGZWinFileBrowser::UpdatePath	cGZWinFileBrowser::UpdatePath	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009A41CA	cGZWinFileBrowser::Slot15	cGZWinFileBrowser::SetDefaultDirectoryLocation	cGZWinFileBrowser::SetDefaultDirectoryLocation	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A44A8	cGZWinFileBrowser::Slot31	cGZWinFileBrowser::ChangeDirectory	cGZWinFileBrowser::ChangeDirectory	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A5AAB	cGZWinFileBrowser::Slot21	cGZWinFileBrowser::AddFilter	cGZWinFileBrowser::AddFilter	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A5B6E	cGZWinFileBrowser::Slot22	cGZWinFileBrowser::AddFilterSetDescription	cGZWinFileBrowser::AddFilterSetDescription	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009D7DB1	cAcc51F31::Set	cAcc51F31::SetOrientation	cGZWinScrollbar2::SetOrientation	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D7DD2	cAcc51F31::Get	cAcc51F31::GetOrientation	cGZWinScrollbar2::GetOrientation	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D7E75	cTickerH5::Set7E75	cTickerH5::SetMinimumValue	cGZWinScrollbar2::SetMinimumValue	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D7EA6	cTickerH5::Set7EA6	cTickerH5::SetMaximumValue	cGZWinScrollbar2::SetMaximumValue	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D7ED7	cAccF0CF31::Get	cAccF0CF31::GetMaximumValue	cGZWinScrollbar2::GetMaximumValue	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D7EE5	cAccF18F31::Get	cAccF18F31::GetIncrementDelta	cGZWinScrollbar2::GetIncrementDelta	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D848E	cTickerH5::Set848E	cTickerH5::SetVisibleRange	cGZWinScrollbar2::SetVisibleRange	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D84D4	cAcc14F31::SetF14	cAcc14F31::SetPageOverlapRange	cGZWinScrollbar2::SetPageOverlapRange	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D84F3	cAcc14F31::SetF18	cAcc14F31::SetIncrementDelta	cGZWinScrollbar2::SetIncrementDelta	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D8512	cTickerH5::Set1C	cTickerH5::SetArrowsImage	cGZWinScrollbar2::SetArrowsImage	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D853D	cTickerH5::Set20	cTickerH5::SetContainerImage	cGZWinScrollbar2::SetContainerImage	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D8568	cTickerH5::Set24	cTickerH5::SetThumbImage	cGZWinScrollbar2::SetThumbImage	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009D8593	cTickerH5::GetPair3C	cTickerH5::GetMinimumSize	cGZWinScrollbar2::GetMinimumSize	both Mac pairings	certain	0.980	4.cf51.3

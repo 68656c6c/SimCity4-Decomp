@@ -26,8 +26,8 @@ S ??_C@_06HPOHCGME@nvidia?$AA@ .rdata$00AC36A8
 S ??_7cGDriver@nSGLGL@@6BcIGZGDriverWindowHook@1@@ .rdata$00AC36B0
 S ??_7cGDriver@nSGLGL@@6BcIGZGDriver@@@ .rdata$00AC36D0
 S ??_7cGDriver@nSGLGL@@6BcIGZGLightingExtension@1@@ .rdata$00AC381C
-S ??_7cGDriver@nSGLGL@@6BcIGZGSnapshotExtension@1@@ .rdata$00AC384C
-S ??_7cGDriver@nSGLGL@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC385C
+S ??_7cGDriver@nSGLGL@@6BcIGZGSnapshotExtension@@@ .rdata$00AC384C
+S ??_7cGDriver@nSGLGL@@6BcIGZGBufferRegionExtension@@@ .rdata$00AC385C
 S ??_7cGDriver@nSGLGL@@6BcRZRefCount@@@ .rdata$00AC388C
 S ??_C@_0BG@ICHGCKBG@GDriverWindow?9?9OpenGL?$AA@ .rdata$00AC3F14
 S ??_C@_0BF@OFOONNN@GDriverClass?9?9OpenGL?$AA@ .rdata$00AC3F2C
@@ -52,8 +52,8 @@ R ??1?$allocator@D@_STL@@QAE@XZ
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
-R ??_7cIGZGBufferRegionExtension@nSGLGL@@6B@
-R ??_7cIGZGSnapshotExtension@nSGLGL@@6B@
+R ??_7cIGZGBufferRegionExtension@@6B@
+R ??_7cIGZGSnapshotExtension@@6B@
 R ??_7cIGZGLightingExtension@nSGLGL@@6B@
 R ??_7cIGZGDriver@@6B@
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
