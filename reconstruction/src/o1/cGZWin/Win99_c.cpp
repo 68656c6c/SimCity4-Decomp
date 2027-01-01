@@ -35,14 +35,14 @@ VS(27, void, (void *))
 
 struct Obj
 {
-	bool f999832(int, int);
+	bool GZOnKeyDown(int, int);
 	bool f999896(uint32_t, int);
 	bool f9993F7(int);
-	bool f9998C8(IQI *);
+	bool SetWinProc(IQI *);
 	bool f999AFE(int, int);
 	void f999B56(void *, int);
 	bool f999BDD();
-	int f999C15(int, int);
+	int calc_size_mode(int, int);
 	bool f999EB9();
 	void SetCursorD(void *, int);
 };
@@ -50,7 +50,7 @@ struct RH { void *Assign(void *); };
 void cb999B84(Obj *w, int, VS17 *sink, uint32_t *pk);
 
 #pragma code_seg(".text$00999832")
-bool Obj::f999832(int a, int b)
+bool Obj::GZOnKeyDown(int a, int b)
 {
 	if (FLD(uint32_t, 0xdc) & 4)
 	{

@@ -1,5 +1,5 @@
 // flags: o1
-// BaseInit of a cGZWin-derived window class (names inferred; offsets only).
+// Init of cGZWinGen, a cGZWin-derived window class (other names inferred; offsets only).
 #include "gzcom.h"
 #include "models/RZSysServPtr.h"
 
@@ -87,16 +87,16 @@ public:
 	cIMsgSink *sink;
 	bool IsInit99BC31();
 	void Init99C2C3();
-	void F99A96E();
+	void create_title_bar();
 	void F999BDD();
-	void F99922F(unsigned a, unsigned b, void *c);
+	void calc_user_area(unsigned a, unsigned b, void *c);
 	void F99BDE4();
 	void F999D43();
-	bool BaseInit99AFA8();
+	bool Init();
 };
 
 #pragma code_seg(".text$0099AFA8")
-bool WinN::BaseInit99AFA8()
+bool WinN::Init()
 {
 	if (!IsInit99BC31())
 	{
@@ -109,9 +109,9 @@ bool WinN::BaseInit99AFA8()
 				((cISubD8 *)((char *)this + 0xd8))->m34(0, r);
 		}
 		if (!((cISubD8 *)((char *)this + 0xd8))->m14(0x1000))
-			F99A96E();
+			create_title_bar();
 		F999BDD();
-		F99922F(ma4(), ma8(), f0fc);
+		calc_user_area(ma4(), ma8(), f0fc);
 		cRZSysServPtrGame<cISvcA, 0xC1085722, 0x64063387> sp;
 		if ((cISvcA *)sp)
 			((cISvcA *)sp)->m14(this, 0xa2bf8ad8);

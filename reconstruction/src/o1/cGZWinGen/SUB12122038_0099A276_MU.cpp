@@ -1,5 +1,5 @@
 // flags: o1
-// cGZWin-derived message pre-handler (BaseDoMessage of a window class; names inferred).
+// cGZWin-derived message pre-handler (DoMessage of cGZWinGen; other names inferred).
 #include "gzcom.h"
 
 struct MsgP_0099A276 { uint32_t type, a4, a8, ac; };
@@ -23,14 +23,14 @@ struct WinM_0099A276 : public cIGZUnknown
 	uint32_t f10;
 	char pad_0x14[0x10c - 0x14];
 	cIMsgSink_0099A276 *sink;
-	bool BaseDoMessage99A276(MsgP_0099A276 *m);
+	bool DoMessage(MsgP_0099A276 *m);
 	void F999D43_0099A276();
 	bool DoMessage99CCF0_0099A276(MsgP_0099A276 *m);
 	__forceinline bool Post_0099A276(uint32_t a, uint32_t b, uint32_t c, uint32_t d) { return sink->m10(this, a, b, c, d); }
 	__forceinline bool Post2_0099A276(MsgP_0099A276 *m) { return sink->m10(this, m->type, m->a4, m->a8, m->ac); }
 };
 #pragma code_seg(".text$0099A276")
-bool WinM_0099A276::BaseDoMessage99A276(MsgP_0099A276 *m)
+bool WinM_0099A276::DoMessage(MsgP_0099A276 *m)
 {
 	uint32_t t = m->type;
 	if (t == 0xa2bf8ad8)

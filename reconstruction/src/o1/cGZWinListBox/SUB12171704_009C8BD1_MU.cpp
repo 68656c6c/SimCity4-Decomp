@@ -23,7 +23,7 @@ bool cGZWinListBox::GZOnKeyDown(uint32_t key, uint32_t modifiers)
     case 13:
         SelectItem(unkF8, true);
         if (flag10F) { Ext15(unkF8); return true; }
-        return Ext14();
+        return emit_dblclick_msg();
     case 33: PageUp();
         if (unkF8 != sel) SelectItem(unkF8, true);
         break;

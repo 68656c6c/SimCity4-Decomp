@@ -32,22 +32,22 @@ VS(34, void *, (uint32_t))
 VS(68, void, (int, int))
 VS(27, void, (void *))
 
-struct Obj
+struct cGZWinGen_00999C15
 { char pad_0x0[0xdc]; uint32_t f_0xdc; char pad_0xe0[0x10]; void * f_0xf0; char pad_0xf4[0x8]; char f_0xfc; char pad_0xfd[0x17]; uint8_t f_0x114; uint8_t f_0x115; 
-	bool f999832(int, int);
+	bool GZOnKeyDown(int, int);
 	bool f999896(uint32_t, int);
 	bool f9993F7(int);
-	bool f9998C8(IQI *);
+	bool SetWinProc(IQI *);
 	bool f999AFE(int, int);
 	void f999B56(void *, int);
 	bool f999BDD();
-	int f999C15(int, int);
+	int calc_size_mode(int, int);
 	bool f999EB9();
 	void SetCursorD(void *, int);
 };
 
 #pragma code_seg(".text$00999C15")
-int Obj::f999C15(int x, int y)
+int cGZWinGen_00999C15::calc_size_mode(int x, int y)
 {
 	int r = 0;
 	if (!((cRect *)&f_0xfc)->PointIn(x, y))

@@ -56,8 +56,8 @@ public:
 	virtual cIGZWin * AsIGZWin() = 0;   // 3
 	virtual bool Slot04(int32_t arg) = 0;   // 4
 	virtual bool Slot05() = 0;   // 5
-	virtual bool Slot06() = 0;   // 6
-	virtual bool Slot07() = 0;   // 7
+	virtual bool RemoveAllStrings() = 0;   // 6
+	virtual bool InsertString(const cIGZString *s, int32_t pos, uint32_t value) = 0;   // 7
 	virtual bool Slot08() = 0;   // 8
 	virtual bool Slot09() = 0;   // 9
 	virtual bool SelectItem(int32_t index, bool notify) = 0;   // 10
@@ -78,7 +78,7 @@ public:
 	virtual bool PageDown() = 0;   // 25
 	virtual bool IsIndexVisible(int32_t index) = 0;   // 26
 	virtual void ScrollIntoView(int32_t index) = 0;   // 27
-	virtual bool Slot28(int32_t arg) = 0;   // 28
+	virtual bool ScrollToFirstLetter(int32_t arg) = 0;   // 28
 	virtual void SetTop(int32_t v) = 0;   // 29
 	virtual int32_t GetCount() = 0;   // 30
 	virtual bool Slot31() = 0;   // 31
@@ -93,12 +93,12 @@ public:
 	virtual bool GetColorIdx(int32_t index, uint32_t *color) = 0;   // 40
 	virtual bool ClearColorIdx(int32_t index) = 0;   // 41
 	virtual void SetColorC(uint32_t color) = 0;   // 42
-	virtual bool GetColorC(uint32_t *color) = 0;   // 43
+	virtual bool GetHighlightColor(uint32_t *color) = 0;   // 43
 	virtual void SetByte5A(bool v) = 0;   // 44
 	virtual bool GetByte5A() = 0;   // 45
 	virtual void SetAlpha(float value) = 0;   // 46
 	virtual bool Slot47() = 0;   // 47
-	virtual bool Slot48() = 0;   // 48
+	virtual bool ResizeBoxToFitContentsHorizontal() = 0;   // 48
 	virtual bool Slot49() = 0;   // 49
 	virtual bool Slot50() = 0;   // 50
 	virtual void SetFlag35(bool v) = 0;   // 51
@@ -106,7 +106,7 @@ public:
 	virtual void SetFlag36(bool v) = 0;   // 53
 	virtual bool GetFlag36() = 0;   // 54
 	virtual void SetColors2(uint32_t a, uint32_t b) = 0;   // 55
-	virtual bool GetColors2(uint32_t *a, uint32_t *b) = 0;   // 56
+	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b) = 0;   // 56
 	virtual bool SetBytes54(uint8_t a, uint8_t b) = 0;   // 57
 	virtual bool GetBytes54(uint8_t *a, uint8_t *b) = 0;   // 58
 	virtual bool SetBytes56(uint8_t a, uint8_t b) = 0;   // 59
@@ -139,8 +139,8 @@ public:
 	virtual cIGZWin * AsIGZWin();
 	virtual bool Slot04(int32_t arg);
 	virtual bool Slot05();
-	virtual bool Slot06();
-	virtual bool Slot07();
+	virtual bool RemoveAllStrings();
+	virtual bool InsertString(const cIGZString *s, int32_t pos, uint32_t value);
 	virtual bool Slot08();
 	virtual bool Slot09();
 	virtual bool SelectItem(int32_t index, bool notify);
@@ -161,7 +161,7 @@ public:
 	virtual bool PageDown();
 	virtual bool IsIndexVisible(int32_t index);
 	virtual void ScrollIntoView(int32_t index);
-	virtual bool Slot28(int32_t arg);
+	virtual bool ScrollToFirstLetter(int32_t arg);
 	virtual void SetTop(int32_t v);
 	virtual int32_t GetCount();
 	virtual bool Slot31();
@@ -176,12 +176,12 @@ public:
 	virtual bool GetColorIdx(int32_t index, uint32_t *color);
 	virtual bool ClearColorIdx(int32_t index);
 	virtual void SetColorC(uint32_t color);
-	virtual bool GetColorC(uint32_t *color);
+	virtual bool GetHighlightColor(uint32_t *color);
 	virtual void SetByte5A(bool v);
 	virtual bool GetByte5A();
 	virtual void SetAlpha(float value);
 	virtual bool Slot47();
-	virtual bool Slot48();
+	virtual bool ResizeBoxToFitContentsHorizontal();
 	virtual bool Slot49();
 	virtual bool Slot50();
 	virtual void SetFlag35(bool v);
@@ -189,7 +189,7 @@ public:
 	virtual void SetFlag36(bool v);
 	virtual bool GetFlag36();
 	virtual void SetColors2(uint32_t a, uint32_t b);
-	virtual bool GetColors2(uint32_t *a, uint32_t *b);
+	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b);
 	virtual bool SetBytes54(uint8_t a, uint8_t b);
 	virtual bool GetBytes54(uint8_t *a, uint8_t *b);
 	virtual bool SetBytes56(uint8_t a, uint8_t b);
@@ -212,8 +212,8 @@ public:
 	virtual bool Ext10();
 	virtual bool Ext11();
 	virtual void Ext12(bool a, bool b);
-	virtual bool Ext13();
-	virtual bool Ext14();
+	virtual bool emit_selection_changed_msg();
+	virtual bool emit_dblclick_msg();
 	virtual bool Ext15();
 	virtual bool Ext16();
 	virtual bool Ext17();

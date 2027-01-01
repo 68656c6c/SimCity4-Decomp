@@ -64,7 +64,7 @@ bool cGZWinCombo::do_drop_down()
 	list->SetBytes56(textGutterX, textGutterY);
 	list->AsIGZWin()->SetFlag(0x10000, false);
 	for (std::list<cRZString>::iterator it = strings.begin(); it != strings.end(); ++it)
-		list->Slot07(&*it, -2, 0);   // adds the string at the end
+		list->InsertString(&*it, -2, 0);   // adds the string at the end
 	list->AsIGZWin()->SetFlag(0x10000, true);
 	list->SelectItem(selection, false);
 	cIGZWinMgr *mgr = GetWindowManager();

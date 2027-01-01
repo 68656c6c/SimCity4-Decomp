@@ -37,7 +37,7 @@ bool cGZWinListBox::SelectItem(int32_t index, bool notify)
 		}
 	}
 	if (notify && !flag10F)
-		Ext13();
+		emit_selection_changed_msg();
 	InvalidateSelfAndParents();
 	return true;
 }

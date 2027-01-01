@@ -97,7 +97,7 @@ void cGZWinListBox::SetColors2(uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$009C87FE")
-bool cGZWinListBox::GetColors2(uint32_t *a, uint32_t *b)
+bool cGZWinListBox::GetOutlineColors(uint32_t *a, uint32_t *b)
 {
 	if (color124 != 0xDEADBEEF && color128 != 0xDEADBEEF)
 	{
@@ -216,7 +216,7 @@ void cGZWinListBox::SetColorC(uint32_t color)
 }
 
 #pragma code_seg(".text$009C8A09")
-bool cGZWinListBox::GetColorC(uint32_t *color)
+bool cGZWinListBox::GetHighlightColor(uint32_t *color)
 {
 	if (colorC == 0xDEADBEEF)
 		return false;
@@ -251,7 +251,7 @@ void cGZWinListBox::SetAlpha(float value)
 bool cGZWinListBox::Ext1(int32_t arg)
 {
 	if (!IsMouseCaptured())
-		Slot28(arg);
+		ScrollToFirstLetter(arg);
 	return false;
 }
 
@@ -418,7 +418,7 @@ bool cGZWinListBox::GetFlag160()
 }
 
 #pragma code_seg(".text$009C91EE")
-bool cGZWinListBox::Ext13()
+bool cGZWinListBox::emit_selection_changed_msg()
 {
 	if (b160)
 		PostMsg(notificationTarget, 3, 0x08710E0F, GetID(), GetSelection());
@@ -428,7 +428,7 @@ bool cGZWinListBox::Ext13()
 }
 
 #pragma code_seg(".text$009C924E")
-bool cGZWinListBox::Ext14()
+bool cGZWinListBox::emit_dblclick_msg()
 {
 	if (b160)
 		PostMsg(notificationTarget, 3, 0x08710E10, GetID(), GetSelection());

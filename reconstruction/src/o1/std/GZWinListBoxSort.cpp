@@ -171,12 +171,12 @@ template class std::list<cLBItem>;
 #pragma code_seg(".text$009CA9FA")
 bool cGZWinListBox::Ext16()
 {
-	return Ext13();
+	return emit_selection_changed_msg();
 }
 #pragma code_seg(".text$009CAA02")
 bool cGZWinListBox::Ext17()
 {
-	return Ext14();
+	return emit_dblclick_msg();
 }
 #pragma code_seg()
 #pragma code_seg()

@@ -26,10 +26,10 @@ struct Obj
 	void SetAreaD(int, int, int, int);
 	void f99B285();
 	void f99933C();
-	void f99A96E();
+	void create_title_bar();
 	void f999EB9();
 	void f9993D7();
-	void f99922F(int, int, void *);
+	void calc_user_area(int, int, void *);
 	void f999D43();
 	void ctorWin();
 	void ctorCur();

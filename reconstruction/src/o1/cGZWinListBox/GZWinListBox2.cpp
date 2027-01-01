@@ -57,7 +57,7 @@ bool cGZWinListBox::Slot08(const cIGZString *s, int32_t b)
 			if (b110)
 				Slot47();
 			if (b111)
-				Slot48();
+				ResizeBoxToFitContentsHorizontal();
 		}
 		InvalidateSelfAndParents();
 		return true;
@@ -147,7 +147,7 @@ bool cGZWinListBox::Slot11(int32_t value, bool notify)
 		}
 	}
 	if (notify && !flag10F)
-		Ext13();
+		emit_selection_changed_msg();
 	InvalidateSelfAndParents();
 	return true;
 }
@@ -235,7 +235,7 @@ bool cGZWinListBox::Ext4(int32_t *out, const cLBItem *key)
 
 
 #pragma code_seg(".text$009C9CFA")
-bool cGZWinListBox::Slot28(char c)
+bool cGZWinListBox::ScrollToFirstLetter(char c)
 {
 	std::list<cLBItem> &items = *reinterpret_cast<std::list<cLBItem> *>(&member);
 	int32_t idx = 0;
@@ -269,7 +269,7 @@ bool cGZWinListBox::Slot49(int32_t idx, cIGZString *out)
 }
 
 #pragma code_seg(".text$009C9D3B")
-bool cGZWinListBox::Slot48()
+bool cGZWinListBox::ResizeBoxToFitContentsHorizontal()
 {
 	if (flag10F)
 	{
@@ -310,7 +310,7 @@ void cGZWinListBox::Ext9()
 }
 
 #pragma code_seg(".text$009C9F12")
-bool cGZWinListBox::Slot07(const cIGZString *s, int32_t pos, uint32_t value)
+bool cGZWinListBox::InsertString(const cIGZString *s, int32_t pos, uint32_t value)
 {
 	int32_t n = GetCount();
 	if (pos == -2 || pos > n)
@@ -331,7 +331,7 @@ bool cGZWinListBox::Slot07(const cIGZString *s, int32_t pos, uint32_t value)
 		if (b110)
 			Slot47();
 		if (b111)
-			Slot48();
+			ResizeBoxToFitContentsHorizontal();
 	}
 	if (!Child92AE() && GetCount() > unkFC)
 		AddScrollBar(true, false);

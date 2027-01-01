@@ -41,8 +41,8 @@ struct Obj
 	void f998FB0(const void *);
 	void SetCaptionD(const void *);
 	void f998FD7(int, int);
-	bool f999004(int, int);
-	bool f999039(int, int, int);
+	bool GZOnKeyUp(int, int);
+	bool GZOnMouseUpL(int, int, int);
 	bool ReleaseMouseD();
 	bool f999055(uint32_t);
 	bool f999065(R16 *);
@@ -51,8 +51,8 @@ struct Obj
 	bool f999093(uint32_t, void **);
 	void f9990A5();
 	bool f9990B0(int, IQI *);
-	bool f9990EC(IQI *);
-	bool f99911A(int *, int *);
+	bool SetBackgroundBitmap(IQI *);
+	bool GetBackgroundBitmap(int *, int *);
 	bool f999131(IQI **);
 	bool f99914B(int *);
 	bool f999159(int);
@@ -60,8 +60,8 @@ struct Obj
 	bool f999169(int, int);
 	bool f999180(int, int *);
 	bool f99919B(uint8_t, uint8_t);
-	bool f9991AE(int *, int *);
-	bool f9991C7(int, int, int, int);
+	bool GetGutters(int *, int *);
+	bool SetGutters(int, int, int, int);
 	bool f9991D7(int *, int *, int *, int *);
 };
 
@@ -121,14 +121,14 @@ void Obj::f998FD7(int x, int y)
 	((VS121 *)this)->s121(x, y);
 }
 #pragma code_seg(".text$00999004")
-bool Obj::f999004(int a, int b)
+bool Obj::GZOnKeyUp(int a, int b)
 {
 	if (((VS67 *)this)->s67(0x1000))
 		return false;
 	return ((VS144 *)this)->s144(FLD(int, 0x4c), 6, a, b, 0);
 }
 #pragma code_seg(".text$00999039")
-bool Obj::f999039(int, int, int)
+bool Obj::GZOnMouseUpL(int, int, int)
 {
 	if (FLD(int, 0xe0))
 	{
@@ -185,7 +185,7 @@ bool Obj::f9990B0(int a, IQI *p)
 	return true;
 }
 #pragma code_seg(".text$009990EC")
-bool Obj::f9990EC(IQI *p)
+bool Obj::SetBackgroundBitmap(IQI *p)
 {
 	if (p != FLD(IQI *, 0x20))
 	{
@@ -196,7 +196,7 @@ bool Obj::f9990EC(IQI *p)
 	return true;
 }
 #pragma code_seg(".text$0099911A")
-bool Obj::f99911A(int *a, int *b)
+bool Obj::GetBackgroundBitmap(int *a, int *b)
 {
 	*a = FLD(int, 0x1c);
 	*b = FLD(int, 0x20);
@@ -250,14 +250,14 @@ bool Obj::f99919B(uint8_t a, uint8_t b)
 	return true;
 }
 #pragma code_seg(".text$009991AE")
-bool Obj::f9991AE(int *a, int *b)
+bool Obj::GetGutters(int *a, int *b)
 {
 	*a = FLD(uint8_t, 0x3c);
 	*b = FLD(uint8_t, 0x3d);
 	return true;
 }
 #pragma code_seg(".text$009991C7")
-bool Obj::f9991C7(int a, int b, int, int)
+bool Obj::SetGutters(int a, int b, int, int)
 {
 	return ((VS26 *)this)->s26(a, b);
 }
