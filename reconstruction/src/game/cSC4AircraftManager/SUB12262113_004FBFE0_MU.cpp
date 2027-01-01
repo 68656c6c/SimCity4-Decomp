@@ -1,34 +1,14 @@
 // cSC4AircraftManager_004FBFE0: an occupant was added to the city. Airports and heliports get their first aircraft, landing pads are remembered.
 #include <list>
 #include <map>
-#include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4BuildingOccupant.h"
-#include "cISC4Occupant.h"
-#include "gzcom.h"
+#include "cSC4Aircraft.h"
 
 extern float DAT_00b21af8_004FBFE0;   // coordinate of a point that was not set yet
 
 class cISCPropertyHolder;
 bool GetPropertyValue_004FBFE0(cISCPropertyHolder *holder, uint32_t property, uint8_t &value);   // 0x005FD3C0
-
-class cSC4Aircraft_004FBFE0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004FBFE0(); virtual void vfn_0x10_004FBFE0(); virtual void vfn_0x14_004FBFE0(); virtual void vfn_0x18_004FBFE0(); virtual void vfn_0x1c_004FBFE0();
-	virtual void vfn_0x20_004FBFE0(); virtual void vfn_0x24_004FBFE0(); virtual void vfn_0x28_004FBFE0(); virtual void vfn_0x2c_004FBFE0();
-	virtual void vfn_0x30_004FBFE0(); virtual void vfn_0x34_004FBFE0(); virtual void vfn_0x38_004FBFE0(); virtual void vfn_0x3c_004FBFE0();
-	virtual void vfn_0x40_004FBFE0(); virtual void vfn_0x44_004FBFE0(); virtual void vfn_0x48_004FBFE0(); virtual void vfn_0x4c_004FBFE0();
-	virtual void vfn_0x50_004FBFE0(); virtual void vfn_0x54_004FBFE0(); virtual void vfn_0x58_004FBFE0(); virtual void vfn_0x5c_004FBFE0();
-	virtual void vfn_0x60_004FBFE0(); virtual void vfn_0x64_004FBFE0(); virtual void vfn_0x68_004FBFE0(); virtual void vfn_0x6c_004FBFE0();
-	virtual void vfn_0x70_004FBFE0(); virtual void vfn_0x74_004FBFE0(); virtual void vfn_0x78_004FBFE0(); virtual void vfn_0x7c_004FBFE0();
-	virtual void vfn_0x80_004FBFE0(); virtual void vfn_0x84_004FBFE0(); virtual void vfn_0x88_004FBFE0(); virtual void vfn_0x8c_004FBFE0();
-	virtual void vfn_0x90_004FBFE0(); virtual void vfn_0x94_004FBFE0(); virtual void vfn_0x98_004FBFE0(); virtual void vfn_0x9c_004FBFE0();
-	virtual void vfn_0xa0_004FBFE0(); virtual void vfn_0xa4_004FBFE0(); virtual void vfn_0xa8_004FBFE0(); virtual void vfn_0xac_004FBFE0();
-	virtual void vfn_0xb0_004FBFE0(); virtual void vfn_0xb4_004FBFE0(); virtual void vfn_0xb8_004FBFE0(); virtual void vfn_0xbc_004FBFE0();
-	virtual void vfn_0xc0_004FBFE0(); virtual void vfn_0xc4_004FBFE0(); virtual void vfn_0xc8_004FBFE0(); virtual void vfn_0xcc_004FBFE0();
-	virtual void AddState(int32_t state, int32_t a, float duration, int32_t b, int32_t c, int32_t d, int32_t e);   // +0xd0
-};
 
 // The binary expands this query twice, each time with the queried pointer in one slot and the returned holder in another.
 // codegen-only: __forceinline, plain form tested: a plain inline (with a holder or with a raw pointer inside) is called instead of expanded.
@@ -54,7 +34,7 @@ public:
 	virtual void vfn_0x10_004FBFE0(); virtual void vfn_0x14_004FBFE0(); virtual void vfn_0x18_004FBFE0(); virtual void vfn_0x1c_004FBFE0();
 	virtual void vfn_0x20_004FBFE0(); virtual void vfn_0x24_004FBFE0(); virtual void vfn_0x28_004FBFE0(); virtual void vfn_0x2c_004FBFE0();
 	virtual void vfn_0x30_004FBFE0(); virtual void vfn_0x34_004FBFE0(); virtual void vfn_0x38_004FBFE0();
-	virtual cSC4Aircraft_004FBFE0 *CreateAircraft_004FBFE0(uint32_t type, const cS3DVector3 &position, uint32_t flags, const int32_t *model,
+	virtual cSC4Aircraft *CreateAircraft_004FBFE0(uint32_t type, const cS3DVector3 &position, uint32_t flags, const int32_t *model,
 	                                     int32_t a, int32_t b, const cS3DVector3 &direction_004FBFE0);          // +0x3c
 	virtual void vfn_0x40_004FBFE0(); virtual void vfn_0x44_004FBFE0(); virtual void vfn_0x48_004FBFE0(); virtual void vfn_0x4c_004FBFE0();
 	virtual void vfn_0x50_004FBFE0(); virtual void vfn_0x54_004FBFE0(); virtual void vfn_0x58_004FBFE0(); virtual void vfn_0x5c_004FBFE0();
@@ -63,7 +43,7 @@ public:
 	void HandleOccupantInserted(cISC4Occupant *occupant);
 
 	char pad_0x04[0xa84];
-	std::map<cISC4Occupant *, cSC4Aircraft_004FBFE0 *> mAircraft;   // +0xa88
+	std::map<cISC4Occupant *, cSC4Aircraft *> mAircraft;   // +0xa88
 	std::list<cLandingPad_004FBFE0> mLandingPads;                   // +0xa94
 };
 
@@ -100,14 +80,14 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant *occupan
 		if (building)
 			orientation = reinterpret_cast<int32_t>(building->GetCompletionPercent());
 		cS3DVector3 direction_004FBFE0(directions[orientation]);
-		cSC4Aircraft_004FBFE0 *aircraft = CreateAircraft_004FBFE0(0x4300, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
+		cSC4Aircraft *aircraft = CreateAircraft_004FBFE0(0x4300, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
 		if (aircraft)
 		{
 			occupant->AddRef();
 			aircraft->AddRef();
 			mAircraft[occupant] = aircraft;
 			if (state)
-				aircraft->AddState(state, 0, -1.0f, 0, 0, 0, 0);
+				aircraft->PushState(state, 0, -1.0f, false, 0, 0, 0);
 		}
 	}
 	uint8_t heliport = 0;
@@ -135,7 +115,7 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant *occupan
 		if (building)
 			orientation = reinterpret_cast<int32_t>(building->GetCompletionPercent());
 		cS3DVector3 direction_004FBFE0(directions[orientation]);
-		cSC4Aircraft_004FBFE0 *aircraft = CreateAircraft_004FBFE0(0x4302, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
+		cSC4Aircraft *aircraft = CreateAircraft_004FBFE0(0x4302, position, 0x10002, &model->key, 0, 0, direction_004FBFE0);
 		if (aircraft)
 		{
 			occupant->AddRef();

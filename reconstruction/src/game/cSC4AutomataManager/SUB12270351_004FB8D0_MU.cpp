@@ -4,23 +4,13 @@
 #include <list>
 #include <map>
 #include <math.h>
-#include "cS3DVector3.h"
-#include "cISC4Occupant.h"
-#include "gzcom.h"
+#include "cSC4Aircraft.h"
 
 extern float DAT_00b21af8_004FB8D0;         // coordinate of a point that was not set yet
 extern const float DAT_00a944a0_004FB8D0;   // largest difference between equal coordinates
 
 class cISCPropertyHolder;
 bool GetPropertyValue_004FB8D0(cISCPropertyHolder *holder, uint32_t property, uint8_t &value);   // 0x005FD3C0
-
-class cSC4Aircraft_004FB8D0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004FB8D0(); virtual void vfn_0x10_004FB8D0(); virtual void vfn_0x14_004FB8D0(); virtual void vfn_0x18_004FB8D0(); virtual void vfn_0x1c_004FB8D0();
-	virtual void vfn_0x20_004FB8D0(); virtual void vfn_0x24_004FB8D0(); virtual void vfn_0x28_004FB8D0(); virtual void vfn_0x2c_004FB8D0(); virtual void vfn_0x30_004FB8D0();
-	virtual void vfn_0x34(int32_t value);
-};
 
 struct cLandingPad_004FB8D0
 {
@@ -42,18 +32,18 @@ public:
 	void HandleOccupantRemoved(cISC4Occupant *occupant);
 
 	char pad_0x04[0xa84];
-	std::map<cISC4Occupant *, cSC4Aircraft_004FB8D0 *> mAircraft;   // +0xa88
+	std::map<cISC4Occupant *, cSC4Aircraft *> mAircraft;   // +0xa88
 	std::list<cLandingPad_004FB8D0> mLandingPads;                   // +0xa94
 };
 
 #pragma code_seg(".text$004FB8D0")
 void cSC4AircraftManager_004FB8D0::HandleOccupantRemoved(cISC4Occupant *occupant)
 {
-	std::map<cISC4Occupant *, cSC4Aircraft_004FB8D0 *>::iterator entry = mAircraft.find(occupant);
+	std::map<cISC4Occupant *, cSC4Aircraft *>::iterator entry = mAircraft.find(occupant);
 	if (entry != mAircraft.end())
 	{
-		cSC4Aircraft_004FB8D0 *aircraft = entry->second;
-		aircraft->vfn_0x34(0);
+		cSC4Aircraft *aircraft = entry->second;
+		aircraft->Remove(false);
 		mAircraft.erase(entry);
 		aircraft->Release();
 		occupant->Release();
