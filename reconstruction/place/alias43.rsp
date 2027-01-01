@@ -1,3 +1,5 @@
+"/alternatename:?_M_insert_overflow@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@IAEXPAVcRZString@@ABV3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@VZRS_0044EDA0@@V?$allocator@VZRS_0044EDA0@@@_STL@@@_STL@@IAEXPAVZRS_0044EDA0@@ABV3@ABU__false_type@2@I_N@Z"
+"/alternatename:?_M_insert_overflow@?$vector@VcSC4NetworkBridgeTypeInfo_00642220@@V?$allocator@VcSC4NetworkBridgeTypeInfo_00642220@@@_STL@@@_STL@@IAEXPAVcSC4NetworkBridgeTypeInfo_00642220@@ABV3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UE642@@V?$allocator@UE642@@@_STL@@@_STL@@IAEXPAUE642@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@VcSLBuffer_0042FE60@@V?$allocator@VcSLBuffer_0042FE60@@@_STL@@@_STL@@IAEXPAVcSLBuffer_0042FE60@@ABV3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UG1308E@@V?$allocator@UG1308E@@@_STL@@@_STL@@IAEXPAUG1308E@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@W4eLoadEvent@@V?$allocator@W4eLoadEvent@@@_STL@@@_STL@@IAEXPAW4eLoadEvent@@ABW43@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UQ271_005BFE60@@V?$allocator@UQ271_005BFE60@@@_STL@@@_STL@@IAEXPAUQ271_005BFE60@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@DoubleVector_00464C20@@QAEXPANABNABUTrueTypeTag_00464C20@@I_N@Z=?_M_insert_overflow@?$vector@NV?$allocator@N@_STL@@@_STL@@IAEXPANABNABU__true_type@2@I_N@Z"
@@ -641,7 +643,3 @@
 "/alternatename:?assign@StdS_004E7A90@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?assign@StdStr_005A08E0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
 "/alternatename:?assign@StdStr_0080D0B0@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
-"/alternatename:?assign@StdStr_00815D30@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
-"/alternatename:?assign@Str2_005A20C0@@QAEXPAD0PAUTag2_005A20C0@@@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
-"/alternatename:?assign@Str412m_00812D60@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
-"/alternatename:?assign@Str58_0058BFF0@@QAEAAU1@PBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"

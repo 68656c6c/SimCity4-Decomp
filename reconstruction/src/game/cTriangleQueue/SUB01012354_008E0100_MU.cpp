@@ -82,7 +82,11 @@ public:
 	uint8_t pad_0x00[0x14];
 	cQueuedTriangle *triangles;     // +0x14
 	uint32_t pad_0x18[2];
-	// volatile as in the integrated 0x008E05D0 and 0x008E06E0 (SGLMMXRaster.cpp): read again at 008E0115 and 008E0129.
+	// codegen-only: these three are volatile in the original, as in 008E05D0 and 008E06E0. It loads queuedCount twice with no
+	// store between (008E0106, 008E0115) and again right after storing it (008E05B8, 008E05BB), and loads readIndex twice for
+	// one use and its increment (008E0123, 008E0129). Plain members, accessors, references, other pointers and types, bit-fields,
+	// _InterlockedDecrement and _ReadWriteBarrier were tried: none gives all of these loads. No second thread that uses the
+	// queue was found, so why they were volatile is not known.
 	volatile uint32_t queuedCount;  // +0x20
 	volatile uint32_t readIndex;  // +0x24
 	volatile uint32_t writeIndex;  // +0x28
@@ -110,17 +114,19 @@ void cTriangleQueue::Flush()
 			cRasterState state = triangle->state;
 			cRasterVertex *v0 = &triangle->vertices[0];
 			cRasterVertex *v1 = &triangle->vertices[1];
+			// codegen-only: a second name for *v1; through v1 alone cl loads its colour once, the original twice (008E0195, 008E019A)
+			const cRasterVertex &middle = triangle->vertices[1];
 			int32_t texture = triangle->texture;
 			cRasterVertex *v2 = &triangle->vertices[2];
 			state.format &= ~0x1000;
 			state.mode &= ~0x100000;
 			uint8_t flags = triangle->flags;
-			if ((triangle->vertices[2].color & triangle->vertices[0].color & v1->color) == 0xFFFFFFFF && (state.mode & 0xE0000) != 0x80000)
+			if ((v2->color & triangle->vertices[0].color & v1->color) == 0xFFFFFFFF && (state.mode & 0xE0000) != 0x80000)
 				state.mode &= ~0x8000;
 			else
 			{
 				state.mode &= ~0x10000;
-				if ((triangle->vertices[0].color ^ v1->color) | (triangle->vertices[1].color ^ triangle->vertices[2].color))
+				if ((triangle->vertices[0].color ^ v1->color) | (middle.color ^ v2->color))
 					state.mode |= 0x10000;
 			}
 			bool backFacing = true;
@@ -204,7 +210,17 @@ void cTriangleQueue::Flush()
 				if (code)
 				{
 					uint32_t size;
-					stackSize = BuildSpanRoutine(code, state.key, &size);
+					// codegen-only: the four arms are equal and cl merges them into one store (008E0416), but it counts the stores
+					// first, which gives stackSize its stack slot in front of texture. Inferred: the original text is not known.
+					uint32_t builtSize = BuildSpanRoutine(code, state.key, &size);
+					if (builtSize & 1)
+						stackSize = builtSize;
+					else if (builtSize & 2)
+						stackSize = builtSize;
+					else if (builtSize & 4)
+						stackSize = builtSize;
+					else
+						stackSize = builtSize;
 					routine = spans.Insert(state.key, stackSize);
 					memcpy(routine, code, size);
 					RZFree(code);
@@ -232,5 +248,3 @@ void cTriangleQueue::Flush()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 008E0100

@@ -23826,6 +23826,7 @@ $L8431
 ?BuildScanlines@cGZWinOutline@@QAEXXZ
 ?BuildSetOfCellsToBeSolved@Tool_006345B0@@QAEXXZ
 ?BuildSet_006359B0@NTool797_006359B0@@QAEXPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@0I@Z
+?BuildSpanRoutine@@YAIPAX_KPAI@Z
 ?BuildSpecification@cSC4StringSpecificationOccupantFilter@@QAEXABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
 ?BuildSpecification@cSC4StringSpecificationOccupantFilter@@QAEXABVcIGZString@@@Z
 ?BuildTables@nEAMad@@YAXXZ
@@ -45708,6 +45709,7 @@ $L8431
 ?Find@cSC4MySim_004293B0@@UAEXXZ
 ?Find@cSC4TileEvaluator@@QAE_NABUtCellPattern_006340D0@@PAPAV?$vector@UtTileInfo_006340D0@@V?$allocator@UtTileInfo_006340D0@@@_STL@@@_STL@@@Z
 ?Find@cSegRange@@QAEII@Z
+?Find@cSpanCache@@QAEPAX_KPAI@Z
 ?Find@cTT48@@QAEPAXABI@Z
 ?Find@cTable_00633970@@QBEPAUsNode_00633970@@ABUsKey_00633970@@@Z
 ?Find@cTree3@@QAEXPAUcIter3@@PBI@Z
@@ -46135,6 +46137,7 @@ $L8431
 ?Flush@cSTEVertBufExtn_0075BA90@@QAEXXZ
 ?Flush@cSTEVertBufExtn_0075CB50@@QAEXXZ
 ?Flush@cSTEVertBufExtn_0075D050@@QAEXXZ
+?Flush@cTriangleQueue@@QAEXXZ
 ?Flush@cTriangleQueue@nSGLDX7@@QAEXXZ
 ?Flush@cTriangleQueue_008E05D0@@QAEXXZ
 ?Flush@cWinDrv77_008E1F00@@QAEXXZ
@@ -53625,6 +53628,7 @@ $L8431
 ?GetSize@cStmXA@@UAEIXZ
 ?GetSize@cTexMgr@@QAEXIPAH0@Z
 ?GetSize@cTexMgr@@QAEXIPAI0@Z
+?GetSize@cTextureTable@@QAEXHPAI0@Z
 ?GetSize@tBmpMem@@QAE_NPAI@Z
 ?GetSize@tRec48@@QAEHXZ
 ?GetSizeAboveBaseline@cFont@@QAEHXZ
@@ -56744,6 +56748,7 @@ $L8431
 ?Insert@cSC4LuaHost@@UAEXH@Z
 ?Insert@cSC4LuaHost@@WDI@AEXH@Z
 ?Insert@cSCLua@@UAEXH@Z
+?Insert@cSpanCache@@QAEPAX_KI@Z
 ?Insert@cVarTree@@QAE?AURbIter@@PAURbNode@@0ABUcVarPair@@0@Z
 ?Insert@cVisitedOccupants@@QAE_NPAVcISC4Occupant@@@Z
 ?Insert@cVisitedOccupants_0049D8B0@@QAE_NPAVcISC4Occupant@@@Z
@@ -63913,6 +63918,7 @@ $L8431
 ?RTrim@cRZString@@QAEXXZ
 ?RTrim@cRZTrimString_009D9F56@@QAEXXZ
 ?RZAlloc78@@YAPAXI@Z
+?RZAlloc@@YAPAXI@Z
 ?RZAlloc_0048BCF0@@YAPAXI@Z
 ?RZAlloc_0048E2B0@@YAPAXI@Z
 ?RZAlloc_004AC040@@YAPAXI@Z
@@ -64834,6 +64840,7 @@ $L8431
 ?RastWalkB_008F2CA0@@YAXPAHPAFHHHHHHHHHHH@Z
 ?RastWalkC_008F2CA0@@YAXPAHPAFHHHHHHHHHHH@Z
 ?RastWalkD_008F2CA0@@YAXPAHPAFHHHHHHHHHHH@Z
+?RasterTriangle@@YAXPAUcRasterVertex@@00I@Z
 ?RasterizeCubicBezier@cGZDrawContext_0082D5A0@@QAEXPBMH@Z
 ?RasterizeFillEllipse@cGZDrawContext_0082E130_0082E130@@QAEXPBMH@Z
 ?RasterizeLine@TS_0082E8A0_0082E8A0@@QAEXPAMH@Z
@@ -68829,6 +68836,7 @@ $L8431
 ?Sel_0079BA40@G1748F_79BA40_0079BA40@@QAEXH@Z
 ?Select@cGZWinF2@@UAE_NH_N@Z
 ?Select@cSC4AdviceWin_00775BE0@@QAEXH@Z
+?Select@cTextureTable@@QAEPBXHH@Z
 ?SelectAdvisor_0041F830@cSC4AdvisorUIAdvisorWinProc_0041F830@@QAEXH@Z
 ?SelectAndCreateLotProp@cSC4LotDeveloper@@QAEPAVcISC4Occupant@@PAVcISC4Lot@@I@Z
 ?SelectAndCreateProp@cSC4PropDeveloper@@QAE_NPAUsPropPlace@@H@Z
@@ -83125,6 +83133,7 @@ $L8431
 ?gDefaultStrikeEndLevel_006FA280@@3USC4Percentage@@A
 ?gDefaultStrikeStartLevel_006FA280@@3USC4Percentage@@A
 ?gDefaultSwitchValue_00723AF0@@3MA
+?gDefaultTexels@@3DB
 ?gDefaultVertexColor_008038D0@@3IA
 ?gDefault_00478360@@3HA
 ?gDefaultsA@@3PAUcElemA@@A
@@ -84241,6 +84250,7 @@ $L8431
 ?gService_00B43DBC_004439F0@@3PAVcISC424HourClock@@A
 ?gService_00B43DBC_006105F0@@3PAVcIGZUnknownService_00B43DBC_006105F0@@A
 ?gSet_00B2162C@@3V?$set@KU?$less@K@_STL@@V?$allocator@K@2@@_STL@@A
+?gShade@@3IA
 ?gShadowDropScale_007DAE70@@3MA
 ?gShadowLineInitialized_007DAE70@@3IA
 ?gShadowLine_007DAE70@@3UcFloatVector_007DAE70_007DAE70@@A
@@ -84313,6 +84323,7 @@ $L8431
 ?gSnowHeight_00742F60@@3MA
 ?gSoundPlayer_004F2140@@3PAVcSoundPlayer_004F2140@@A
 ?gSoundSystem_004E6E00@@3PAUcIGZSoundSystem_004E6E00@@A
+?gSpanRoutine@@3PAXA
 ?gSpawnRecords_00512940@@3V?$hash_map@KUtSpawnRecord_00512940@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtSpawnRecord_00512940@@@_STL@@@3@@_STL@@A
 ?gSpreadRateUnderSea@@3MA
 ?gStat_006A7020@@3PAUIStat_006A7020@@A
@@ -84472,6 +84483,9 @@ $L8431
 ?gTerrain_007DC3A0@@3PAVcISTETerrain@@A
 ?gTerrain_00B43CF4_00577810@@3PAVcISTETerrain@@A
 ?gTerrain_00B43CF4_005DF9E0@@3PAVcISTETerrain@@A
+?gTexelMask@@3_KA
+?gTexelWrap@@3_KA
+?gTexels@@3PBXB
 ?gTextColor_0080AB90@nS3D@@3IA
 ?gText_00B213E4_004439F0@@3QBDB
 ?gTextureDetail_0075B460@@3HA

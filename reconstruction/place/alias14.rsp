@@ -1,3 +1,5 @@
+"/alternatename:?Ctor_0040F0C0@G189T_0041DC20@@QAEXPAU1@@Z=??0?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Advice@@@@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@@_STL@@QAE@ABV01@@Z"
+"/alternatename:?Ctor_0040ae00@Str3_00443970@@QAEXI@Z=??0cRZString@@QAE@ABVcIGZString@@@Z"
 "/alternatename:?Ctor_0040ae00@Str778@@QAEXH@Z=??0cRZString@@QAE@ABVcIGZString@@@Z"
 "/alternatename:?Ctor_0041DB50@G74Q_Obj_004187B0@@QAEPAU1@XZ=??0cSC4AdvisorUIAdvisorWinProc_0041DB50@@QAE@XZ"
 "/alternatename:?Ctor_0041a990@d26F0041B220@@QAEPAXXZ=??0cSC4AdvisorSystem_0041A990@@QAE@XZ"
@@ -866,7 +868,3 @@
 "/alternatename:?DoBaseAnimationTick_00549A50@cSC4SimFireCrew_00549A50@@AAE_NIM@Z=?DoAnimationTick@G146P_00544580_00544580@@QAEEHH@Z"
 "/alternatename:?DoBudgetFailure@cSC4View3DWin@@QAEXXZ=?DoBudgetFailure_007E6E00@@YAXXZ"
 "/alternatename:?DoBudgetGroupChanged_00690e80_006951A0@Sim_695_006951A0@@QAEXH@Z=?DoBudgetGroupChanged@cSC4BudgetSimulator_00690E80@@QAEXI@Z"
-"/alternatename:?DoBuildingCompletionChanged@cSC4ModelMaker@@QAEXPAVcISC4Occupant@@@Z=?Do@MM@@QAEXPAUMsg@@@Z"
-"/alternatename:?DoBuildingCompletionChanged_00494390@cSC4ModelMaker_00494390@@QAEXPAUcISC4Occupant_00494390@@@Z=?Do@MM@@QAEXPAUMsg@@@Z"
-"/alternatename:?DoCellPick@D9AE0@@QAEDHHPAUP9AE0@@@Z=?F@G169_004B8980@@QAE_NHHPAH@Z"
-"/alternatename:?DoCellPick@Demo@@QAEDHHPAH@Z=?F@G169_004B8980@@QAE_NHHPAH@Z"

@@ -1,3 +1,4 @@
+"/alternatename:?Cc_004B00B0@G176_E_004B3950@@QAEXPBU1@@Z=??0?$vector@UG16_004B3D60@@V?$allocator@UG16_004B3D60@@@_STL@@@_STL@@QAE@ABV01@@Z"
 "/alternatename:?Cc_004B2450@V004B3810_004B3810@@QAEXPBU1@@Z=??0S4B2_004B2450@@QAE@ABU0@@Z"
 "/alternatename:?Cc_004B24C0@V004B38B0_004B38B0@@QAEXPBU1@@Z=??0Arr4B2@@QAE@ABU0@@Z"
 "/alternatename:?Cc_0050BCB0@S0053FF10_0053FF10@@QAEXPBU1@@Z=??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z"
@@ -748,4 +749,3 @@
 "/alternatename:?ConvertCharToUnicode@cTextFontB@@QAEHPBDIPAI@Z=?ConvertCharToUnicode@cTextFontB_0089671F@@QAEHPBDIPAI@Z"
 "/alternatename:?ConvertColor@@YAII_N@Z=?CRC24_00932F76@nRZHash@@YAIPBD_N@Z"
 "/alternatename:?ConvertConnectionCellToNeighborCell_004A8DF0@@YADHHPAH0PAPAUNCell_4A8_004A8DF0@@00@Z=?GetNeighborCityTile_006CE920@@YA_NHHPAH0PAPAUICity_006CE920@@00@Z"
-"/alternatename:?ConvertKeyStringToValue_005C7180@cGZWinCommandSystemSupport_005C7180@@QAEHAAVcRZString@@@Z=?ConvertKeyStringToValue_005C66B0@@YGHAAVcRZString@@@Z"

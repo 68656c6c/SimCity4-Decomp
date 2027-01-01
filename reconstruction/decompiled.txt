@@ -42303,3 +42303,4 @@
 006562B0 93A text  # ?CreateGeometry@cSC4UndergroundConnectionOccupant@@QAEXXZ  src/game/cSC4UndergroundConnectionOccupant/SUB01012321_006562B0_M.cpp
 0072EDD0 A00 text  # ?Parcellize@cSC4ZoneDeveloper@@QAEXXZ  src/game/cSC4ZoneDeveloper/SUB01012321_0072EDD0_M.cpp
 0079E600 378 text  # ?DrawRotatedBuffer@@YAXPAVcIGZBuffer@@0HHI@Z  src/game/cSC4WinMapView/SUB01012321_0079E600_M.cpp
+008E0100 4D0 text  # ?Flush@cTriangleQueue@@QAEXXZ  src/game/cTriangleQueue/SUB01012354_008E0100_MU.cpp

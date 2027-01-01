@@ -11,13 +11,13 @@ rule	lib-open-private		44
 rule	mem-offset-cast		2398
 rule	mem-offset-index		67
 rule	mem-offset-macro		533
-rule	name-generated		459
+rule	name-generated		460
 rule	obj-deleting-dtor		332
 rule	obj-static-guard		30
 rule	obj-this-adjust		945
 rule	obj-vtable-store		723
 rule	steer-wrapper		806
-rule	type-private-copy		29125
+rule	type-private-copy		29128
 rule	virt-by-offset		800
 rule	virt-filler		1732
 cell	00407000	1192	3.0
@@ -1221,7 +1221,7 @@ cell	008DC000	4214	51.4
 cell	008DD000	3336	17.0
 cell	008DE000	3075	16.2
 cell	008DF000	2461	15.0
-cell	008E0000	671	7.0
+cell	008E0000	1903	11.0
 cell	008E1000	4998	32.0
 cell	008E2000	2955	8.0
 cell	008E3000	7906	8.0

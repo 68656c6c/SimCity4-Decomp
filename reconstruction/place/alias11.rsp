@@ -624,6 +624,7 @@
 "/alternatename:?BuildPixelTables_008EA950@@YAXXZ=?BuildExpandTables@@YAXXZ"
 "/alternatename:?BuildReplacement_0070D130@cSC4TractDeveloper_0070D130@@AAEHPAUcCandidateLot_0070D130@@@Z=?BuildFarm@cSC4TractDeveloper_0070B640@@QAEHPAUcTract_0070B640@@@Z"
 "/alternatename:?BuildSet_006359B0@NTool797_006359B0@@QAEXPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@0I@Z=?F@Tool_00634480_00634480@@QAEXPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@0I@Z"
+"/alternatename:?BuildSpanRoutine@@YAIPAX_KPAI@Z=_sub_008EFFF0"
 "/alternatename:?BuildWindowClipList@cSC4DispatchVehicleView@@AAEXXZ=?BuildWindowClipList@cSC4DispatchVehicleView_0046D1D0@@QAEXXZ"
 "/alternatename:?Build_005ea610_005EB850@F850_005EB850@@QAE_NPAX@Z=?BuildSpecification@cSC4StringSpecificationOccupantFilter@@QAEXABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z"
 "/alternatename:?BuildingTokenCallback_0078EAC0_007EFF40@@YAXXZ=?PropertyTokenReplacementFunction_0078D810@@YA_NPAUTok_0078D810@@PAUOut_0078D810@@PAUSCPropertyHolder_0078D810@@@Z"
@@ -928,4 +929,3 @@
 "/alternatename:?Cc_00464760@G281_E_00464810@@QAEXPBU1@@Z=??0V00464760_00464760@@QAE@ABU0@@Z"
 "/alternatename:?Cc_004652f0@G281_E_00465360@@QAEXPBU1@@Z=??0V004652F0_004652F0@@QAE@ABU0@@Z"
 "/alternatename:?Cc_004788D0@G176_E_00479910@@QAEXPBU1@@Z=??0G45S@@QAE@ABU0@@Z"
-"/alternatename:?Cc_004B00B0@G176_E_004B3950@@QAEXPBU1@@Z=??0?$vector@UG16_004B3D60@@V?$allocator@UG16_004B3D60@@@_STL@@@_STL@@QAE@ABV01@@Z"
