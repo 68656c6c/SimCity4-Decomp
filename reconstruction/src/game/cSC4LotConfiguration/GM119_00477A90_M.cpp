@@ -1,13 +1,11 @@
-struct G119_L_00477A90 {
-    char unknown_0x00[0x24]; int *b; int *e;
-    bool BelongsToFamily(int v);
-};
+#include "cSC4LotConfiguration.h"
+
 #pragma code_seg(".text$00477A90")
-bool G119_L_00477A90::BelongsToFamily(int v)
+bool cSC4LotConfiguration::BelongsToFamily(uint32_t family) const
 {
-    for (int i = 0; i < e - b; i++)
-        if (b[i] == v)
-            return true;
-    return false;
+	for (int i = 0; i < familyIDs.end() - familyIDs.begin(); i++)
+		if (familyIDs[i] == family)
+			return true;
+	return false;
 }
 #pragma code_seg()

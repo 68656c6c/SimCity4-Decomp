@@ -1,6 +1,6 @@
 #include <math.h>
+#include "cSC4LotConfiguration.h"
 struct cSC4AudioAmbienceLayer { char unknown_0x00[0x1e8]; int masterVolume; void SetScoreMasterVolume(int v); void Refresh(int); };
-struct cSC4LotConfiguration { char unknown_0x00[0x80]; unsigned *begin, *end; bool IsCompatibleWithStyle(unsigned style); };
 struct tRoll { bool Roll(int pct); };      // 0x00913A06
 extern tRoll g_roll;                       // 0x00B21D78
 struct cSC4Vehicle { 
@@ -17,10 +17,10 @@ struct cSC4Vehicle {
 #pragma code_seg(".text$004E61F0")
 void cSC4AudioAmbienceLayer::SetScoreMasterVolume(int v) { masterVolume = v; Refresh(0x7fffffff); }
 #pragma code_seg(".text$00477AC0")
-bool cSC4LotConfiguration::IsCompatibleWithStyle(unsigned style)
+bool cSC4LotConfiguration::IsCompatibleWithStyleType(uint32_t style) const
 {
-	for (unsigned *p = begin; p != end; ++p)
-		if (*p == style) return true;
+	for (std::vector<uint32_t>::const_iterator it = styles.begin(); it != styles.end(); ++it)
+		if (*it == style) return true;
 	return false;
 }
 #pragma code_seg(".text$0055B750")

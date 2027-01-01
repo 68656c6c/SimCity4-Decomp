@@ -1,31 +1,13 @@
-struct G148_E_00477B60 { unsigned char type; char unknown_0x01[0x33]; };
-struct G148_V_00477B60 {
-    G148_E_00477B60 *b, *e;
-    int size() const { return e - b; }
-    G148_E_00477B60& operator[](unsigned i) { return b[i]; }
-};
-struct cSC4LotConfiguration_00477B60 {
-    char unknown_0x00[0x90];
-    G148_V_00477B60 v;
-    bool HasObjectsOfType(long t);
-};
+#include "cSC4LotConfiguration.h"
+
 #pragma code_seg(".text$00477B60")
-bool cSC4LotConfiguration_00477B60::HasObjectsOfType(long t)
+bool cSC4LotConfiguration::HasObjectsOfType(uint32_t type)
 {
-    unsigned i = 0;
-    int n = v.size();
-    while (true != 0)
-    {
-        if ((int)i >= n)
-        {
-            return false;
-        }
-        if ((long)v[i].type == t)
-        {
-            break;
-        }
-        i++;
-    }
-    return true;
+	for (int i = 0, count = objects.size(); i < count; i++)
+	{
+		if (objects[i].type == type)
+			return true;
+	}
+	return false;
 }
 #pragma code_seg()

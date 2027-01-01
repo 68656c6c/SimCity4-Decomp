@@ -1,14 +1,9 @@
-// cSC4LotConfiguration_00478AC0, 0x00478AC0: writes the lot configuration into a property holder. It is the counterpart of the matched
-// Load (0x00479F70) and is called by Save (0x00479580); property ids and member names are those of Load, the function name is that of the Mac build.
+// cSC4LotConfiguration, 0x00478AC0: writes the lot configuration into a property holder. It is the counterpart of the matched
+// Load (0x00479F70) and is called by Save (0x00479580); the property ids are those of Load, the function name is that of the Mac build.
 // The library copies of 0x00461A10 and 0x004618E0 that the STLport 4.6.0 headers emit differ from the game (201 against 200 and 285 against 259 bytes);
 // the first one also in the matched 0x008E1F00.
-#include <vector>
-#include "gzcom.h"
-#include "cRZString.h"
 #include "cISCPropertyHolder.h"
-#include "cSC4LotConfigurationObject.h"
-
-struct cSC4FenceSegmentPosition_00478AC0 { signed char x0, z0, x1, z1; };
+#include "cSC4LotConfiguration.h"
 
 // cSCPropertyHelp: each one adds the property when the holder does not have it yet, then sets its value
 void SetPropertyUint8_00478AC0(cISCPropertyHolder *holder, uint32_t property, uint8_t value);                             // 0x005FE2A0
@@ -17,38 +12,6 @@ void SetPropertyFloat_00478AC0(cISCPropertyHolder *holder, uint32_t property, fl
 void SetPropertyString_00478AC0(cISCPropertyHolder *holder, uint32_t property, const cIGZString &value);                  // 0x005FE580
 void SetPropertyUint8Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<signed char> &values);   // 0x005FE610
 void SetPropertyUint32Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<uint32_t> &values); // 0x005FE6B0
-
-void ConvertObjectArrayToProperties_00478AC0(cISCPropertyHolder *holder, std::vector<cSC4LotConfigurationObject> &objects);   // 0x004783A0
-
-class cSC4LotConfiguration_00478AC0
-{
-public:
-	bool SaveToPropertyHolder(cISCPropertyHolder *holder);
-
-private:
-	char pad_0x00[0x0C];
-	cRZString mName;                             // +0x0C
-	uint8_t mSizeX, mSizeZ;                      // +0x20
-	std::vector<uint32_t> mFamilies;             // +0x24
-	float mMaximumSlope;                         // +0x30
-	float mMinimumSlope;                         // +0x34
-	float mMaximumSlopeBeforeFoundation;         // +0x38
-	uint8_t mGrowthStage;                        // +0x3C
-	short mMinBuildingCapacity;                  // +0x3E
-	short mMaxBuildingCapacity;                  // +0x40
-	bool mCompatibleWithWater;                   // +0x42
-	std::vector<bool> mZoneTypes;                // +0x44
-	std::vector<bool> mWealthTypes;              // +0x58
-	std::vector<bool> mPurposeTypes;             // +0x6C
-	char pad_0x80[0x0C];
-	bool field_0x8C;
-	bool field_0x8D;                          // +0x8D
-	uint8_t mRequiredRoads;                      // +0x8E
-	std::vector<cSC4LotConfigurationObject> mObjects;   // +0x90
-	std::vector<uint32_t> mRetainingWalls;       // +0x9C
-	std::vector<uint32_t> mFences;               // +0xA8
-	std::vector<cSC4FenceSegmentPosition_00478AC0> mFenceSegments;   // +0xB4
-};
 
 // The elements are signed char, as in the matched 0x0060E810, which passes the same kind of vector to 0x005FE610: the growth function
 // 0x00461A10 fills with a byte loop (0x00461A88); with unsigned char the call lists differ (rel 0.382).
@@ -68,7 +31,7 @@ public:
 };
 
 #pragma code_seg(".text$00478AC0")
-bool cSC4LotConfiguration_00478AC0::SaveToPropertyHolder(cISCPropertyHolder *holder)
+bool cSC4LotConfiguration::SaveToPropertyHolder(cISCPropertyHolder *holder)
 {
 	if (holder)
 	{
@@ -77,88 +40,88 @@ bool cSC4LotConfiguration_00478AC0::SaveToPropertyHolder(cISCPropertyHolder *hol
 		uint32_t i, count;   // one pair for all loops: the stack slots are the only reason
 		holder->RemoveAllProperties(false);
 		SetPropertyUint32_00478AC0(holder, 0x10, 0x10);
-		SetPropertyString_00478AC0(holder, 0x20, mName);
+		SetPropertyString_00478AC0(holder, 0x20, name);
 		SetPropertyUint8_00478AC0(holder, 0x88edc789, 2);
 		bytes.resize(2);
-		bytes[0] = mSizeX;
-		bytes[1] = mSizeZ;
+		bytes[0] = width;
+		bytes[1] = depth;
 		SetPropertyUint8Array_00478AC0(holder, 0x88edc790, bytes);
-		if (!mFamilies.empty())
-			SetPropertyUint32Array_00478AC0(holder, 0x88edc791, mFamilies);
-		SetPropertyFloat_00478AC0(holder, 0x88edc792, mMaximumSlopeBeforeFoundation);
-		SetPropertyFloat_00478AC0(holder, 0xe99b068c, mMaximumSlope);
-		SetPropertyFloat_00478AC0(holder, 0x699b08a4, mMinimumSlope);
-		SetPropertyUint8_00478AC0(holder, 0x27812837, mGrowthStage);
-		if (mCompatibleWithWater)
-			SetPropertyUint8_00478AC0(holder, 0x89136440, mCompatibleWithWater);
-		if (!mZoneTypes.empty())
+		if (!familyIDs.empty())
+			SetPropertyUint32Array_00478AC0(holder, 0x88edc791, familyIDs);
+		SetPropertyFloat_00478AC0(holder, 0x88edc792, maximumSlopeBeforeFoundation);
+		SetPropertyFloat_00478AC0(holder, 0xe99b068c, maximumSlope);
+		SetPropertyFloat_00478AC0(holder, 0x699b08a4, minimumSlope);
+		SetPropertyUint8_00478AC0(holder, 0x27812837, growthStage);
+		if (compatibleWithWater)
+			SetPropertyUint8_00478AC0(holder, 0x89136440, compatibleWithWater);
+		if (!zoneTypes.empty())
 		{
 			bytes.clear();
-			for (i = 0, count = mZoneTypes.size(); i < count; ++i)
+			for (i = 0, count = zoneTypes.size(); i < count; ++i)
 			{
-				if (mZoneTypes[i])
+				if (zoneTypes[i])
 					bytes.push_back(i);
 			}
 			SetPropertyUint8Array_00478AC0(holder, 0x88edc793, bytes);
 		}
-		if (!mWealthTypes.empty())
+		if (!wealthTypes.empty())
 		{
 			bytes.clear();
-			for (i = 0, count = mWealthTypes.size(); i < count; ++i)
+			for (i = 0, count = wealthTypes.size(); i < count; ++i)
 			{
-				if (mWealthTypes[i])
+				if (wealthTypes[i])
 					bytes.push_back(i);
 			}
 			SetPropertyUint8Array_00478AC0(holder, 0x88edc795, bytes);
 		}
-		if (!mPurposeTypes.empty())
+		if (!purposeTypes.empty())
 		{
 			bytes.clear();
-			for (i = 0, count = mPurposeTypes.size(); i < count; ++i)
+			for (i = 0, count = purposeTypes.size(); i < count; ++i)
 			{
-				if (mPurposeTypes[i])
+				if (purposeTypes[i])
 					bytes.push_back(i);
 			}
 			SetPropertyUint8Array_00478AC0(holder, 0x88edc796, bytes);
 		}
-		if (field_0x8D)
-			SetPropertyUint8_00478AC0(holder, 0xe99b068d, field_0x8D);
-		for (i = 0, count = mObjects.size(); i < count; ++i)
+		if (doConstruction)
+			SetPropertyUint8_00478AC0(holder, 0xe99b068d, doConstruction);
+		for (i = 0, count = objects.size(); i < count; ++i)
 		{
-			if (mObjects[i].type == 3)
+			if (objects[i].type == 3)
 			{
-				if (mObjects[i].id)
+				if (objects[i].id)
 				{
-					SetPropertyUint32_00478AC0(holder, 0x88fcd877, mObjects[i].id);
+					SetPropertyUint32_00478AC0(holder, 0x88fcd877, objects[i].id);
 					break;
 				}
-				if (!mObjects[i].parameters.empty())
+				if (!objects[i].parameters.empty())
 				{
-					SetPropertyUint32_00478AC0(holder, 0x88fcd877, mObjects[i].parameters[0]);
+					SetPropertyUint32_00478AC0(holder, 0x88fcd877, objects[i].parameters[0]);
 					break;
 				}
 			}
 		}
-		if (!mRetainingWalls.empty())
-			SetPropertyUint32Array_00478AC0(holder, 0x88edc798, mRetainingWalls);
-		if (!mFences.empty())
+		if (!retainingWallIDs.empty())
+			SetPropertyUint32Array_00478AC0(holder, 0x88edc798, retainingWallIDs);
+		if (!fenceIDs.empty())
 		{
 			values.clear();
-			values.push_back(mFences.size());
-			for (i = 0, count = mFences.size(); i < count; ++i)
-				values.push_back(mFences[i]);
-			values.push_back(mFenceSegments.size());
-			for (i = 0, count = mFenceSegments.size(); i < count; ++i)
+			values.push_back(fenceIDs.size());
+			for (i = 0, count = fenceIDs.size(); i < count; ++i)
+				values.push_back(fenceIDs[i]);
+			values.push_back(fenceSegments.size());
+			for (i = 0, count = fenceSegments.size(); i < count; ++i)
 			{
-				values.push_back(mFenceSegments[i].x0);
-				values.push_back(mFenceSegments[i].z0);
-				values.push_back(mFenceSegments[i].x1);
-				values.push_back(mFenceSegments[i].z1);
+				values.push_back(fenceSegments[i].left);
+				values.push_back(fenceSegments[i].top);
+				values.push_back(fenceSegments[i].right);
+				values.push_back(fenceSegments[i].bottom);
 			}
 			SetPropertyUint32Array_00478AC0(holder, 0x88edc797, values);
 		}
-		SetPropertyUint8_00478AC0(holder, 0x4a4a88f0, mRequiredRoads);
-		ConvertObjectArrayToProperties_00478AC0(holder, mObjects);
+		SetPropertyUint8_00478AC0(holder, 0x4a4a88f0, requiredRoads);
+		ConvertObjectArrayToProperties(holder, &objects);
 		return true;
 	}
 	return false;
