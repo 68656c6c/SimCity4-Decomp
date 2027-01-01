@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 43.12% |
-| Issues only in the types and declarations they use | 42.50% |
-| Issues in their own code | 14.38% |
+| No issue found | 43.31% |
+| Issues only in the types and declarations they use | 42.33% |
+| Issues in their own code | 14.36% |
 
-- **Counted by scripts:** 40,853 issues in 25,921 functions, 1,576 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,314 came with new functions, 12,076 appeared in existing ones, 59,768 were resolved.
+- **Counted by scripts:** 40,721 issues in 25,921 functions, 1,571 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,314 came with new functions, 12,079 appeared in existing ones, 59,903 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 9,218 | 31.34% |
-| Probably original | some evidence for it, but weaker or not measured | 1,731 | 5.88% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,309 | 31.65% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,708 | 5.81% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,449 | 25.32% |
+| Original, 90%+ sure | the original name, at least 90% likely | 9,226 | 31.36% |
+| Probably original | some evidence for it, but weaker or not measured | 1,737 | 5.91% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,305 | 31.63% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,705 | 5.80% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,442 | 25.30% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,547 | 1,733 | 17,648 | 74% |
-| Types | 24,849 | 1,902 | 15,381 | 37% |
-| Members | 20,930 | 15,377 | 31,757 | 47% |
-| Virtual methods | 11,646 | 1,904 | 22,523 | 62% |
-| Parameters | 4,324 | 17,482 | 27,009 | 55% |
-| Locals | 3,679 | 29,251 | 53,045 | 62% |
+| Functions | 4,544 | 1,729 | 17,655 | 74% |
+| Types | 24,806 | 1,901 | 15,428 | 37% |
+| Members | 20,915 | 15,369 | 31,910 | 47% |
+| Virtual methods | 11,625 | 1,902 | 22,497 | 62% |
+| Parameters | 4,313 | 17,461 | 27,040 | 55% |
+| Locals | 3,678 | 29,223 | 53,068 | 62% |
 | Globals | 3,757 | 12 | 1,289 | 25% |
 | Other | 436 | 154 | 5,226 | 90% |
-| **All** | 74,168 | 67,815 | 173,878 | 55% |
+| **All** | 74,074 | 67,751 | 174,113 | 55% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,10 +85,10 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 9,218 | 61.95% |
-| Our source has another name | 1,615 | 10.85% |
-| Our source has a generated name | 699 | 4.70% |
-| Our source has a weak name | 544 | 3.66% |
+| Our source uses it | 9,226 | 62.00% |
+| Our source has another name | 1,612 | 10.83% |
+| Our source has a generated name | 696 | 4.68% |
+| Our source has a weak name | 542 | 3.64% |
 | Only passes a call on, made by a tool, gets no name | 1,078 | 7.24% |
 | Not integrated yet | 1,726 | 11.60% |
 

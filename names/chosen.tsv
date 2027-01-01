@@ -4496,3 +4496,61 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	009BA1EB	cPieDataText36::SetElem	cPieDataText36::SetSeriesInfo	cGZScatterGraph::SetSeriesInfo	second 64-bit table, sure	certain	0.984	4.cf51.3
 2027-01-01	009DA82A	cWinMgrH5::Show9DA82A	cWinMgrH5::GZShowCursor	cGZWinMgrW32::GZShowCursor	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	009DA848	cWinMgrH5::Get1D4	cWinMgrH5::GetCanvas	cGZWinMgrW32::GetCanvas	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	007C1910	FUN_007c1910	cSC43DRender::GetLightingManager	cSC4City::CellCountX	archive, by position only	open		4.cf51.3
+2027-01-01	007C1920	cSC43DRender_007C1920::GetViewportSize	cSC43DRender::GetViewportSize	cSC43DRender::GetViewportSize	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C1940	cSC43DRender_007C1920::SetViewportSize	cSC43DRender::SetViewportSize	cSC43DRender::SetViewportSize	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C1960	cSC43DRender_007C1920::SetSubpixelImageBias	cSC43DRender::SetSubpixelImageBias	cSC43DRender::SetSubpixelImageBias	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C1FD0	cSC43DRender_007C1FD0::GetFrustumRect	cSC43DRender::GetVisibleContainerRect	cSC43DRender::GetVisibleContainerRect	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	007C2330	cSC43DRender_007C1920::GetShakeOffsets	cSC43DRender::GetShakeOffsets	cSC43DRender::GetShakeOffsets	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C2350	cSC43DRender_007C1920::SetViewportClearColor	cSC43DRender::SetViewportClearColor	cSC43DRender::SetViewportClearColor	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C25F0	cSC43DRender_007C1920::GetBackgroundPicture	cSC43DRender::GetBackgroundPicture	cSC43DRender::GetBackgroundPicture	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C2C00	cSC43DRender_007C1920::GetViewFogEnabled	cSC43DRender::GetViewFogEnabled	cSC43DRender::GetViewFogEnabled	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C2C10	G102T_007C2C10::SetFog	cSC43DRender::SetViewFogEnabled	cSC43DRender::SetViewFogEnabled	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C2C30	cSC43DRender_007C1920::GetLightingEnabled	cSC43DRender::GetLightingEnabled	cSC43DRender::GetLightingEnabled	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007C2DB0	cSC43DRender_007C1920::GetStatsString2	cSC43DRender::GetStatsString2	cSC43DRender::GetStatsString2	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007C3180	cSC43DRender_007C3180::Read	cSC43DRender::Read	cSC43DRender::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007C3350	cSC43DRender_007C3350::ClearViewportWithSolidColor	cSC43DRender::ClearViewportWithSolidColor	cSC43DRender::ClearViewportWithSolidColor	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007C38D0	cSC43DRender_007C38D0::RestoreScrolledView	cSC43DRender::RestoreBackingStore	cSC43DRender::RestoreBackingStore	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-01	007C6BC0	R3_007C6BC0::FUN_007c6bc0	cSC43DRender::StartScreenShake	cSC43DRender::StartScreenShake	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007C7370	cSC43DRender_007C7370::DrawModels	cSC43DRender::DrawStaticView	cSC43DRender::DrawStaticView	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007C7830	cSC43DRender::DrawModels	cSC43DRender::DrawDynamicView	cSC43DRender::DrawDynamicView	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007C8630	cSC43DRender_007C8630::StopScreenShake	cSC43DRender::StopScreenShake	cSC43DRender::StopScreenShake	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007C9320	cSC43DRender_007C9320::ChangeModel	cSC43DRender::ChangeModel	cSC43DRender::ChangeModel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007E56F0	FUN_007e56f0	cSC4View3DWin::GetKeyAccelerator	cSC4View3DWin::GetKeyAccelerator	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E57A0	cSC4View3DWin_007E57A0::CanZoomOut	cSC4View3DWin::CanZoomOut	cSC4View3DWin::CanZoomOut	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E57E0	cSC4View3DWin_007E57E0::GetCurrentViewLevelInfo	cSC4View3DWin::GetCurrentViewLevelInfo	cSC4View3DWin::GetCurrentViewLevelInfo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E57F0	cSC4View3DWin_007E57E0::GetCurrentViewLevel	cSC4View3DWin::GetCurrentViewLevel	cSC4View3DWin::GetCurrentViewLevel	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E5890	cSC4View3DWin_007E5890::PickOccupant	cSC4View3DWin::PickOccupant	cSC4View3DWin::PickOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E5900	cSC4View3DWin_007E57E0::GetTerrainQueryEnabled	cSC4View3DWin::GetTerrainQueryEnabled	cSC4View3DWin::GetTerrainQueryEnabled	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E59B0	cSC4View3DWin_007E59B0::UpdateSpeedButtons	cSC4View3DWin::UpdateSpeedButtons	cSC4View3DWin::UpdateSpeedButtons	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007E5BB0	cSC4View3DWin_007E5BB0::CreateProgressScreen	cSC4View3DWin::CreateProgressScreen	cSC4View3DWin::CreateProgressScreen	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007E5FB0	cSC4View3DWin_007E5FB0::ToggleContourDisplay	cSC4View3DWin::ToggleContourDisplay	cSC4View3DWin::ToggleContourDisplay	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007E6150	cSC4View3DWin_007E6150::SetZoomLimits	cSC4View3DWin::SetZoomLimits	cSC4View3DWin::SetZoomLimits	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E61D0	cSC4View3DWin_007E61D0::SetRotation	cSC4View3DWin::SetRotation	cSC4View3DWin::SetRotation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E6220	cSC4View3DWin_007E6220::RotateLeft	cSC4View3DWin::RotateLeft	cSC4View3DWin::RotateLeft	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E6380	cSC4View3DWin_007E6380::SetZoomAndRotation	cSC4View3DWin::SetZoomAndRotation	cSC4View3DWin::SetZoomAndRotation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E63F0	cSC4View3DWin_007E63F0::SetCurrentViewFilterInfo	cSC4View3DWin::SetCurrentViewFilterInfo	cSC4View3DWin::SetCurrentViewFilterInfo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E8030	cSC4View3DWin_007E8030::RemoveAllPersistentViewInputControls	cSC4View3DWin::RemoveAllPersistentViewInputControls	cSC4View3DWin::RemoveAllPersistentViewInputControls	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E8F30	cSC4View3DWin_007E8F30::UpdateCostIndicator	cSC4View3DWin::UpdateCostIndicator	cSC4View3DWin::UpdateCostIndicator	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007E9390	cSC4View3DWin_007E9390::RemoveCurrentViewInputControl	cSC4View3DWin::RemoveCurrentViewInputControl	cSC4View3DWin::RemoveCurrentViewInputControl	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E9460	cSC4View3DWin_007E9460::GZOnMouseMove	cSC4View3DWin::GZOnMouseMove	cSC4View3DWin::GZOnMouseMove	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007EBD70	cSC4View3DWin_007EBD70::SetCurrentViewInputControl	cSC4View3DWin::SetCurrentViewInputControl	cSC4View3DWin::SetCurrentViewInputControl	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007EC680	cSC4View3DWin_007EC680::DoFloraCatalogView	cSC4View3DWin::DoFloraCatalogView	cSC4View3DWin::DoFloraCatalogView	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EC6E0	cSC4View3DWin_007EC6E0::DoZoneCatalogView	cSC4View3DWin::DoZoneCatalogView	cSC4View3DWin::DoZoneCatalogView	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007ECF60	cSC4View3DWin_007ECF60::ShowMissionStatusPanel	cSC4View3DWin::ShowMissionStatusPanel	cSC4View3DWin::ShowMissionStatusPanel	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007EF7A0	cSC4View3DWin_007EF7A0::ClearCursorText	cSC4View3DWin::ClearCursorText	cSC4View3DWin::ClearCursorText	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007EF820	cSC4View3DWin_007EF820::ReadTunableValues	cSC4View3DWin::ReadTunableValues	cSC4View3DWin::ReadTunableValues	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007F0FE0	cSC4View3DWin_007F0FE0::GetModelMaker	cSC4View3DWin::GetModelMaker	cSC4View3DWin::GetModelMaker	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F1010	cSC4View3DWin_007F0FE0::GetCoverageHelper	cSC4View3DWin::GetCoverageHelper	cSC4View3DWin::GetCoverageHelper	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F1020	cSC4View3DWin_007F0FE0::SetLastSelectedBuilding	cSC4View3DWin::SetLastSelectedBuilding	cSC4View3DWin::SetLastSelectedBuilding	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F1040	cSC4View3DWin_007F0FE0::SetLastSelectedLot	cSC4View3DWin::SetLastSelectedLot	cSC4View3DWin::SetLastSelectedLot	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F1060	cSC4View3DWin_007F0FE0::GetLastSelectedBuilding	cSC4View3DWin::GetLastSelectedBuilding	cSC4View3DWin::GetLastSelectedBuilding	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F1080	cSC4View3DWin_007F0FE0::GetLastSelectedLot	cSC4View3DWin::GetLastSelectedLot	cSC4View3DWin::GetLastSelectedLot	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F5CF0	cSC4View3DWin_007F5CF0::SetCursorText	cSC4View3DWin::SetCursorText	cSC4View3DWin::SetCursorText	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F6710	G188V_007F6710::F	SC4ViewUtilities::ProjectPointToFixedViewCoordinates	SC4ViewUtilities::ProjectPointToFixedViewCoordinates	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007F7750	G21Vu::Edges	SC4ViewUtilities::GetVisibleEdges	SC4ViewUtilities::GetVisibleEdges	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F77D0	G21Pj::Proj	SC4ViewUtilities::ProjectPointToViewCoordinates	SC4ViewUtilities::ProjectPointToViewCoordinates	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F7850	G21Pj::F	SC4ViewUtilities::ProjectPointToViewportCoordinates	SC4ViewUtilities::ProjectPointToViewportCoordinates	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F78E0	G21Pj::G	SC4ViewUtilities::ProjectPointToViewportCoordinates2D	SC4ViewUtilities::ProjectPointToViewportCoordinates2D	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F79B0	G41Cam::M	SC4ViewUtilities::UnProjectPointFromViewportCoordinatesToWorldCoordinates	SC4ViewUtilities::UnProjectPointFromViewportCoordinatesToWorldCoordinates	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007F9160	G130V_007F9160::Ground_007F9160	SC4ViewUtilities::GetViewportPointIntersectionWithGroundPlane	SC4ViewUtilities::GetViewportPointIntersectionWithGroundPlane	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
