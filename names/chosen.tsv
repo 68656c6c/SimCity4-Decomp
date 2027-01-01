@@ -4835,3 +4835,4 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	006FCD70	cSC4ResidentialSimulator_006FCD70::GetOrdinanceCurves	cSC4ResidentialSimulator::GetOrdinanceCurveListsForOccupant	cSC4ResidentialSimulator::GetOrdinanceCurveListsForOccupant	plain function, second 64-bit table, likely	estimated		4.cf51.3
 2027-01-01	006FE0F0	cSC4ResidentialSimulator_006FE0F0::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	unique text or constant	likely	0.953	4.cf51.3
 2027-01-01	006FEAD0	cSC4ResidentialSimulator_006FEAD0::Init	cSC4ResidentialSimulator::Init	cSC4ResidentialSimulator::Init	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	00630F70	G7Line_00630F70	AddSupportLines	cSC4NetworkTool::PlotBridgeCables	plain function, 64-bit Mac pair	none		4.cf51.3

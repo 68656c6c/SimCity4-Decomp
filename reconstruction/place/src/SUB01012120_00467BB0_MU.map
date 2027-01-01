@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4Demolition/SUB01012120_00467BB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilterBase2_00467BB0@@@ .rdata$00A88038
+S ??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilter@@@ .rdata$00A88050
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cRZListAllocator_00467BB0@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXXZ
+R __real@3fc00000
+R __real@3d4ccccd

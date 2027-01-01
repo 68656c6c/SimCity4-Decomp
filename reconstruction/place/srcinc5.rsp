@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0N@PAECHFNN@follow_roads?$AA@
+/INCLUDE:??_C@_0N@PCKGMCAG@RotationRing?$AA@
+/INCLUDE:??_C@_0N@PLCJCBGE@RenderDecals?$AA@
+/INCLUDE:??_C@_0N@PMAMJMCC@ntfile?5eexec?$AA@
+/INCLUDE:??_C@_0N@PMLHALMF@window_query?$AA@
 /INCLUDE:??_C@_0N@POEJCLDI@tlhelp32?4dll?$AA@
 /INCLUDE:??_C@_0O@A@PC?5Shape?5File?$AA@
 /INCLUDE:??_C@_0O@BBALABNA@?$CF02?42d?3?$CF02?42d?$AA@
@@ -1748,4 +1753,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$LIF62@$00@@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHVcRZString@@@_STL@@@2@ABU?$pair@$$CBHVcRZString@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@ABU?$pair@$$CBII@2@@Z

@@ -5,12 +5,12 @@
 #include "cS3DVector2.h"
 
 
-extern float gUnsetVectorComponent;                             // 0x00B4B384, fill value of an unset vector component
+extern float gUnsetVectorComponent_00726BF0;                             // 0x00B4B384, fill value of an unset vector component
 
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(gUnsetVectorComponent), y(gUnsetVectorComponent), z(gUnsetVectorComponent) {}
+	cS3DVector3() : x(gUnsetVectorComponent_00726BF0), y(gUnsetVectorComponent_00726BF0), z(gUnsetVectorComponent_00726BF0) {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	float Dot(const cS3DVector3 &v) const { return x * v.x + y * v.y + z * v.z; }
 };
@@ -19,10 +19,10 @@ struct cS3DVector3
 #include "SC4Rect.h"
 #include "cRZMessage2Standard.h"
 #include "cIGZMessageServer2.h"
-extern cIGZMessageServer2 *gMessageServer;                // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_00726BF0;                // 0x00B43CCC
 
-typedef std::vector<uint8_t> cMoistureRow;
-typedef std::vector<cMoistureRow> cMoistureMap;
+typedef std::vector<uint8_t> cMoistureRow_00726BF0;
+typedef std::vector<cMoistureRow_00726BF0> cMoistureMap_00726BF0;
 
 // rounds through the bits of a float: 1.5 * 2^23 leaves the integer in the mantissa
 inline int RoundToInt(float value)
@@ -43,8 +43,8 @@ public:
 	char pad_0x2c[0x20];
 	uint32_t cellsPerTileX, cellsPerTileZ;                // +0x4c
 	char pad_0x54[0x88];
-	cMoistureMap moisture;                                // +0xdc
-	cMoistureMap waterMoisture;                           // +0xe8
+	cMoistureMap_00726BF0 moisture;                                // +0xdc
+	cMoistureMap_00726BF0 waterMoisture;                           // +0xe8
 	float baseMoisture;                                   // +0xf4
 	char pad_0xf8[0xc];
 	float windEffect;                                     // +0x104
@@ -53,7 +53,7 @@ public:
 };
 
 // weights 1 2 1; source has one value more than target at each end
-inline void SmoothRow(float *target, const float *source, uint32_t count)
+inline void SmoothRow_00726BF0(float *target, const float *source, uint32_t count)
 {
 	if (count)
 	{
@@ -66,8 +66,8 @@ inline void SmoothRow(float *target, const float *source, uint32_t count)
 }
 
 // the same weights for one element, p[1] is the middle
-// codegen-only: written p[1] + p[1] and apart from SmoothRow; one shared text or p[1] * 2.0f moves 4 to 10 more rows
-inline float WeightedSum(const float *p)
+// codegen-only: written p[1] + p[1] and apart from SmoothRow_00726BF0; one shared text or p[1] * 2.0f moves 4 to 10 more rows
+inline float WeightedSum_00726BF0(const float *p)
 {
 	return (p[0] + p[2]) + (p[1] + p[1]);
 }
@@ -99,7 +99,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 	float heightScale = 1.0f / cellsPerTile;
 	uint32_t cellCount = countX * countZ;
 	std::vector<float> heights(cellCount);
-	std::vector<float> smoothed(cellCount);
+	std::vector<float> smoothed_00726BF0(cellCount);
 	// signed char: the fill constructor called here, 0x00608EC0, has the bytes of the signed char one; all reads are unsigned
 	std::vector<int8_t> tiles(cellCount);
 	if (left4 > 0 || top4 > 0 || right4 < countX || bottom4 < countZ)
@@ -115,7 +115,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 		for (x = left2; x < right2; ++x)
 		{
 			int8_t *tileRow = &tiles[x * countZ];
-			const cMoistureRow &waterRow = waterMoisture[x];
+			const cMoistureRow_00726BF0 &waterRow = waterMoisture[x];
 			for (z = top2; z < bottom2; ++z)
 			{
 				uint8_t value = waterRow[z];
@@ -129,8 +129,8 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 	{
 		for (x = left4; x < right4; ++x)
 		{
-			cMoistureRow &moistureRow = moisture[x];
-			const cMoistureRow &waterRow = waterMoisture[x];
+			cMoistureRow_00726BF0 &moistureRow = moisture[x];
+			const cMoistureRow_00726BF0 &waterRow = waterMoisture[x];
 			float *heightRow = &heights[x * countZ];
 			for (z = top4; z < bottom4; ++z)
 			{
@@ -153,14 +153,14 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 		}
 	}
 
-	// heights smoothed with 1 2 1, first along z, then along x
+	// heights smoothed_00726BF0 with 1 2 1, first along z, then along x
 	{
 		std::vector<float> line(std::max<int>(countX, countZ) + 2, 0.0f);
 		std::fill(line.begin(), line.end(), 0.0f);        // the binary clears it twice
 		float *values = line.begin();
 		for (x = left4; x < right4; ++x)
 		{
-			float *smoothedRow = &smoothed[x * countZ];
+			float *smoothedRow = &smoothed_00726BF0[x * countZ];
 			const float *heightRow = &heights[x * countZ];
 			// element by element in the binary; std::copy (tested) becomes memmove
 			float *lineHeight = &values[top4 + 1];
@@ -169,17 +169,17 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 				*lineHeight++ = *height++;
 			std::reverse_copy(values + 1, values + 3, values);
 			std::reverse_copy(values + countX - 1, values + countX, values + countX + 1);
-			SmoothRow(smoothedRow, values, countZ);
+			SmoothRow_00726BF0(smoothedRow, values, countZ);
 		}
 		float smoothScale = heightScale * 0.0625f;
 		for (z = top4; z < bottom4; ++z)
 		{
 			for (x = left4; x < right4; ++x)
-				values[x + 1] = smoothed[x * countZ + z];
+				values[x + 1] = smoothed_00726BF0[x * countZ + z];
 			std::reverse_copy(values + 1, values + 3, values);
 			std::reverse_copy(values + countX - 1, values + countX, values + countX + 1);
 			for (x = left4; x < right4; ++x)
-				smoothed[x * countZ + z] = WeightedSum(values + x) * smoothScale;
+				smoothed_00726BF0[x * countZ + z] = WeightedSum_00726BF0(values + x) * smoothScale;
 		}
 	}
 
@@ -192,9 +192,9 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 	for (x = left2; x < right2; ++x)
 	{
 		int8_t *tileRow = &tiles[x * countZ];
-		const float *before = &smoothed[(x > 0 ? x - 1 : x) * countZ];
-		const float *center = &smoothed[x * countZ];
-		const float *after = &smoothed[(x < countX - 1 ? x + 1 : x) * countZ];
+		const float *before = &smoothed_00726BF0[(x > 0 ? x - 1 : x) * countZ];
+		const float *center = &smoothed_00726BF0[x * countZ];
+		const float *after = &smoothed_00726BF0[(x < countX - 1 ? x + 1 : x) * countZ];
 		for (z = top2; z < bottom2; ++z)
 		{
 			if (tileRow[z] == -1)
@@ -218,10 +218,10 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 					if ((curveX < 0.0f || curveZ < 0.0f) && height > smoothHeight)
 					{
 						// on a ridge: dry or wet by how the slope faces the wind
-						cS3DVector3 windVector(wind.x, 0.0f, wind.y);
+						cS3DVector3 windVector_00726BF0(wind.x, 0.0f, wind.y);
 						cS3DVector3 normal;
 						terrain->GetVertexNormal(cellX, cellZ, normal);
-						int value = RoundToInt(flatMoisture - normal.Dot(windVector) * windEffect);
+						int value = RoundToInt(flatMoisture - normal.Dot(windVector_00726BF0) * windEffect);
 						if (value & ~0xff)
 							value = ~(value >> 31);
 						sum += static_cast<uint8_t>(value);
@@ -239,7 +239,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 		}
 	}
 
-	// moisture smoothed with 1 4 6 4 1, first along z, then along x
+	// moisture smoothed_00726BF0 with 1 4 6 4 1, first along z, then along x
 	{
 		std::vector<int8_t> line(std::max<int>(countZ, countX) + 4);
 		int8_t *values = line.begin();
@@ -271,10 +271,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 	message->SetType(0x9b6d58e);
 	message->SetVoid1(this);
 	message->SetIGZUnknown(static_cast<cISC4WeatherSimulator *>(this));
-	gMessageServer->MessagePost(message, false);
+	gMessageServer_00726BF0->MessagePost(message, false);
 	message->Release();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: ploppable-llama; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -959,6 +959,8 @@
 /INCLUDE:??_7cSC4NewsTickerWinProc_773@@6BI0_773@@@
 /INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcISC4ObliterateCity_0049CF90@@@
 /INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcSC4ViewInputControl_0049CF90@@@
+/INCLUDE:??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilter@@@
+/INCLUDE:??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilterBase2_00467BB0@@@
 /INCLUDE:??_7cSC4ParticlesEffect_005B2B50_005B2B50@@6BcEffectBase_005B9F00_005B2B50@@@
 /INCLUDE:??_7cSC4ParticlesEffect_005B2B50_005B2B50@@6BcISC4VisualEffect_005B2B50@@@
 /INCLUDE:??_7cSC4PipeTool@@6BcNetTool1@@@
@@ -2232,7 +2234,3 @@
 /INCLUDE:??_C@_04ODODHOMI@soft?$AA@
 /INCLUDE:??_C@_04ODPLAIPH@6?f?$JM?$II?$AA@
 /INCLUDE:??_C@_04OGPKMANJ@NOBR?$AA@
-/INCLUDE:??_C@_04OHJIHAFH@None?$AA@
-/INCLUDE:??_C@_04OHLPDOFO@Fire?$AA@
-/INCLUDE:??_C@_04OIHHNFHN@cube?$AA@
-/INCLUDE:??_C@_04OJAKJOIH@quad?$AA@

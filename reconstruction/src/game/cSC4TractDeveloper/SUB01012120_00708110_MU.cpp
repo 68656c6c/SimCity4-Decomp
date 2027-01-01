@@ -1,4 +1,4 @@
-// cSC4TractDeveloper::ProposeForLots: proposes a new building of the same size for every lot that is suitable
+// cSC4TractDeveloper_00708110::ProposeForLots: proposes a new building of the same size for every lot that is suitable
 #include <vector>
 #include <map>
 #include <set>
@@ -21,7 +21,7 @@ struct ConstructionProfile
 	uint8_t minLandValue, maxLandValue;               // +0x10
 	char pad_0x12[0x24 - 0x12];
 };
-struct BuildingClass { int purpose; int wealth; };
+struct BuildingClass_00708110 { int purpose; int wealth; };
 class cISC4LotConfiguration
 {
 public:
@@ -47,19 +47,19 @@ public:
 	virtual bool GetLocation(int &x, int &z);   // +0x54
 	virtual bool GetSize(uint8_t &width, uint8_t &depth);   // +0x58
 	virtual int GetFacing();   // +0x5c
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68_00708110(); virtual void vfn_0x6c();
 	virtual bool HasRoadAccess();   // +0x70
 	virtual bool HasOrganicRoadAccess(int purpose);   // +0x74
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+	virtual void vfn_0x78_00708110(); virtual void vfn_0x7c_00708110(); virtual void vfn_0x80_00708110();
 	virtual int GetState();   // +0x84
-	virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
+	virtual void vfn_0x88_00708110(); virtual void vfn_0x8c_00708110(); virtual void vfn_0x90_00708110();
 	virtual bool IsInLivableState();   // +0x94
 	virtual bool HasCapacity();   // +0x98
 	virtual void vfn_0x9c();
 	virtual uint32_t GetDaysSinceLastStateChange();   // +0xa0
-	virtual void vfn_0xa4(); virtual void vfn_0xa8();
+	virtual void vfn_0xa4_00708110(); virtual void vfn_0xa8_00708110();
 	virtual bool IsHistorical();   // +0xac
-	virtual void vfn_0xb0(); virtual void vfn_0xb4();
+	virtual void vfn_0xb0_00708110(); virtual void vfn_0xb4_00708110();
 	virtual uint32_t GetBuildingType(bool flag);   // +0xb8
 };
 class cISC4BuildingDevelopmentSimulator
@@ -70,10 +70,10 @@ public:
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual const BuildingClass *vfn_0x9c(uint32_t buildingType);   // +0x9c
+	virtual void vfn_0x64(); virtual void vfn_0x68_00708110(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74_00708110();
+	virtual void vfn_0x78_00708110(); virtual void vfn_0x7c_00708110(); virtual void vfn_0x80_00708110(); virtual void vfn_0x84_00708110(); virtual void vfn_0x88_00708110();
+	virtual void vfn_0x8c_00708110(); virtual void vfn_0x90_00708110(); virtual void vfn_0x94_00708110(); virtual void vfn_0x98_00708110();
+	virtual const BuildingClass_00708110 *vfn_0x9c(uint32_t buildingType);   // +0x9c
 };
 class cISC4LandValueSimulator
 {
@@ -100,7 +100,7 @@ public:
 	virtual int GetZoneType(int x, int z);   // +0x30
 };
 // result of slot 0x34 of the traffic simulator
-class cTrafficCellMap
+class cTrafficCellMap_00708110
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual cTrafficCellMap *vfn_0x34();   // +0x34
+	virtual cTrafficCellMap_00708110 *vfn_0x34();   // +0x34
 };
 class cISC4GrowthDeveloper
 {
@@ -124,7 +124,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void GetConstructionInfo(ConstructionProfile &profile);   // +0x24
 };
-struct tProposal
+struct tProposal_00708110
 {
 	int kind;
 	cISC4Lot *lot;                                    // +0x04
@@ -132,17 +132,17 @@ struct tProposal
 	int facing;                                       // +0x10
 	uint8_t width, depth;                             // +0x14
 };
-bool PurposeMatchesZone(int purpose, int zone);           // 0x00695390
-bool ZoneAllowsGrowthStage(int stage, int zone);          // 0x00695340
-tProposal *NewProposal();                             // 0x00707D90
-void DeleteProposal(tProposal *proposal);             // 0x00707320
-class cSC4TractDeveloper
+bool PurposeMatchesZone_00708110(int purpose, int zone);           // 0x00695390
+bool ZoneAllowsGrowthStage_00708110(int stage, int zone);          // 0x00695340
+tProposal_00708110 *NewProposal_00708110();                             // 0x00707D90
+void DeleteProposal_00708110(tProposal_00708110 *proposal);             // 0x00707320
+class cSC4TractDeveloper_00708110
 {
 public:
 	int ProposeForLots();
 	int IsLotSuitable(cISC4Lot *lot, bool useCache);  // 0x00707A60
-	void FindNetworks(tProposal *proposal);           // 0x00705040
-	int EvaluateProposal(cISC4LotConfiguration *configuration, tProposal *proposal, int mode);   // 0x00706500
+	void FindNetworks_00708110(tProposal_00708110 *proposal);           // 0x00705040
+	int EvaluateProposal_00708110(cISC4LotConfiguration *configuration, tProposal_00708110 *proposal, int mode);   // 0x00706500
 
 	char pad_0x00[0x1c];
 	cISC4BuildingDevelopmentSimulator *buildingDevelopmentSim;   // +0x1c
@@ -164,7 +164,7 @@ public:
 	char pad_0xa0[0xcc - 0xa0];
 	std::set<cISC4Lot *> lots;                        // +0xcc
 	std::set<cISC4LotConfiguration *> configurations; // +0xd8
-	std::vector<tProposal *> proposals;               // +0xe4
+	std::vector<tProposal_00708110 *> proposals;               // +0xe4
 	char pad_0xf0[8];
 	int rejectedLandValue;                            // +0xf8
 	char pad_0xfc[0x108 - 0xfc];
@@ -176,7 +176,7 @@ public:
 };
 // body of 0x00707A60, matched out of line with the same statements; GetZoneType returns an int here (0x00708110 passes it on
 // unextended), so the sign extension of its low byte shows the int8_t local
-inline int cSC4TractDeveloper::IsLotSuitable(cISC4Lot *lot, bool useCache)
+inline int cSC4TractDeveloper_00708110::IsLotSuitable(cISC4Lot *lot, bool useCache)
 {
 	if (useCache)
 	{
@@ -190,7 +190,7 @@ inline int cSC4TractDeveloper::IsLotSuitable(cISC4Lot *lot, bool useCache)
 	lot->GetLocation(x, z);
 	growthDeveloper->GetConstructionInfo(profile);
 	int8_t zone = zoneManager->GetZoneType(x, z);
-	if (!PurposeMatchesZone(profile.purpose, zone))
+	if (!PurposeMatchesZone_00708110(profile.purpose, zone))
 		result = 6;
 	if (result == 0x1b)
 	{
@@ -237,7 +237,7 @@ inline int cSC4TractDeveloper::IsLotSuitable(cISC4Lot *lot, bool useCache)
 		uint32_t building = lot->GetBuildingType(false);
 		if (building)
 		{
-			const BuildingClass *type = buildingDevelopmentSim->vfn_0x9c(building);
+			const BuildingClass_00708110 *type = buildingDevelopmentSim->vfn_0x9c(building);
 			if (type->purpose == 5 || (type->purpose == 7 && purpose == 6))
 				result = 0xf;
 			else
@@ -295,7 +295,7 @@ inline int cSC4TractDeveloper::IsLotSuitable(cISC4Lot *lot, bool useCache)
 	return result;
 }
 #pragma code_seg(".text$00708110")
-int cSC4TractDeveloper::ProposeForLots()
+int cSC4TractDeveloper_00708110::ProposeForLots()
 {
 	int best = 0;
 	for (std::set<cISC4Lot *>::iterator it = lots.begin(); it != lots.end(); ++it)
@@ -324,21 +324,21 @@ int cSC4TractDeveloper::ProposeForLots()
 				if (width == lotWidth && depth == lotDepth)
 				{
 					int stage = configuration->GetGrowthStage();
-					if (ZoneAllowsGrowthStage(stage, zoneManager->GetZoneType(x, z)))
+					if (ZoneAllowsGrowthStage_00708110(stage, zoneManager->GetZoneType(x, z)))
 					{
 						float minimum = configuration->GetMinimumSlope();
 						float maximum = configuration->GetMaximumSlope();
 						if (minimum <= slope && slope <= maximum)
 						{
-							tProposal *proposal = NewProposal();
+							tProposal_00708110 *proposal = NewProposal_00708110();
 							proposal->kind = 2;
 							proposal->lot = lot;
 							lot->GetLocation(proposal->x, proposal->z);
 							proposal->width = lotWidth;
 							proposal->depth = lotDepth;
 							proposal->facing = lot->GetFacing();
-							FindNetworks(proposal);
-							int proposed = EvaluateProposal(configuration, proposal, 0);
+							FindNetworks_00708110(proposal);
+							int proposed = EvaluateProposal_00708110(configuration, proposal, 0);
 							if (proposed > best)
 								best = proposed;
 							if (proposed == 0x1b)
@@ -347,7 +347,7 @@ int cSC4TractDeveloper::ProposeForLots()
 								++outcomeCounts[3][0x1b];
 								break;
 							}
-							DeleteProposal(proposal);
+							DeleteProposal_00708110(proposal);
 						}
 						else
 						{
@@ -385,5 +385,3 @@ int cSC4TractDeveloper::ProposeForLots()
 	return best;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

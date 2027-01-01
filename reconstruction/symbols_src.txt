@@ -28206,7 +28206,6 @@
 00000000 X ?Clear@H615040_00615040@@QAEXXZ  # src/game/std/SUB12101000_00615040_MU.cpp
 00000000 X ?Get@Tab_616e_00616E20@@QAEGG@Z  # src/game/_unsorted/SUB12101000_00616E20_MU.cpp
 00000000 X ?Get@Tab_616f_00616EC0@@QAEGG@Z  # src/game/_unsorted/SUB12101000_00616EC0_MU.cpp
-00000000 X ?G7Line_00630F70@@YAXHHHPAUcS3DVector3@@000HHH@Z  # src/game/cSC4NetworkTool/SUB12101000_00630F70_MU.cpp
 00000000 X ?F@C16_0065E410@@QAEX_N@Z  # src/game/cSC4UndergroundOccupant/SUB12101000_0065E410_MU.cpp
 00000000 X ??1?$deque@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@QAE@XZ  # src/game/cGZPersistResourceKeyList/SUB12101000_00668AB0_M.cpp
 00000000 X ?F@C_00683CD0_00683CD0@@QAE_NPAUSS_00683CD0_00683CD0@@@Z  # src/eh/_unsorted/SUB12101000_00683CD0_MU.cpp
@@ -35107,7 +35106,6 @@
 00000000 X ?GetNetworkOccupantSummaryInfo@cSC4ViewInputControlQuery_004CF8A0@@QAEXAAVcRZString@@0@Z  # src/game/cSC4ViewInputControlQuery/SUB12271609_004CF8A0_MU.cpp
 00000000 X ?_GetEquallyDistributedPositions@cSC4AudioAmbienceLayer_004E6070@@QAEXPAV?$list@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@IPAUcS3DVector3@@PAH@Z  # src/game/cSC4AudioAmbienceLayer/SUB12271609_004E6070_MU.cpp
 00000000 X ?HandleConstructionMessages@cSC4AudioEventHandler_004EEC10@@QAE_NPAVcIGZMessage2@@@Z  # src/game/cSC4AudioEventHandler/SUB12271609_004EEC10_MU.cpp
-00000000 X ?HandleControlMessage@cSC4AudioPreferencesWinProc_004F2140@@QAE_NIPAVcIGZWin@@H@Z  # src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp
 00000000 X ?AddInstance@tGroup_004F6050@@QAE_NPBUtAudioInstance_004F6050@@@Z  # src/game/cSC4AudioScapeManager/SUB12271609_004F6050_MU.cpp
 00000000 X ?AI_GotoDestination@cSC4Airplane_00502BC0@@QAE_NABUcS3DVector3@@M@Z  # src/game/cSC4Airplane/SUB12271609_00502BC0_MU.cpp
 00000000 X __real@3e19999a  # src/game/cSC4Airplane/SUB12271609_00502BC0_MU.cpp
@@ -39869,3 +39867,17 @@
 00000000 X ?TGA_write_A08510_00A08510@@YGHPAUGINSTANCE@@PBUGINFO@@PAXH@Z  # src/icl/_unsorted/SUB01011905_00A08510_MU.cpp
 00000000 X ?gYuvFactors@@3QBMB  # src/icl/_unsorted/SUB01011905_00A27BB0_MU.cpp
 00000000 X ?lib_A27BB0_00A27BB0@@YAHPAD00H0PAUShapeEntry_00A27BB0@@H@Z  # src/icl/_unsorted/SUB01011905_00A27BB0_MU.cpp
+00000000 X ??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilter@@@  # src/game/cSC4Demolition/SUB01012120_00467BB0_MU.cpp
+00000000 X ??_7cSC4OccupantImmovabilityFilter_00467BB0@@6BcISC4OccupantFilterBase2_00467BB0@@@  # src/game/cSC4Demolition/SUB01012120_00467BB0_MU.cpp
+00000000 X ?ModifyTerrainHeight@cSC4Demolition@@UAEH_N0HHHHMPAVcISC4Lot@@IPA_J@Z  # src/game/cSC4Demolition/SUB01012120_00467BB0_MU.cpp
+00000000 X ??_C@_05HMJEJAFG@?$CL?$CF?41f?$AA@  # src/game/cSC4WinLotConfigurationEditor/SUB01012120_0047CF90_MU.cpp
+00000000 X ?DrawItem@cSC4WinLotConfigurationEditor@@QAEXPBUcLotEditorItem_0047CF90@@PAVcIGZBuffer@@@Z  # src/game/cSC4WinLotConfigurationEditor/SUB01012120_0047CF90_MU.cpp
+00000000 X ?DoPlayerDriveTick@cSC4Train_005591A0@@QAE_NM@Z  # src/game/cSC4Train/SUB01012120_005591A0_MU.cpp
+00000000 X ?RunOut@cSC4Watercraft_0056AF90@@QAE_NM@Z  # src/game/cSC4Watercraft/SUB01012120_0056AF90_MU.cpp
+00000000 X ?PlacePoles@cSC4PowerLineTool_00651560@@QAEX_N@Z  # src/game/cSC4PowerLineTool/SUB01012120_00651560_MU.cpp
+00000000 X ?ProposeForLots@cSC4TractDeveloper_00708110@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB01012120_00708110_MU.cpp
+00000000 X ?SimulateMoisture@cSC4WeatherSimulator@@QAEXABU?$SC4Rect@I@@@Z  # src/game/cSC4WeatherSimulator/SUB01012120_00726BF0_MU.cpp
+00000000 X ?AddSupportLines@@YAXPAUtBridgePiece@@HHPBUcS3DVector3@@111HIM@Z  # src/game/cSC4NetworkTool/SUB12101000_00630F70_MU.cpp
+00000000 X ?LayOutBridge@cSC4NetworkTool@@QAEXPAUtBridgeRequest@@@Z  # src/game/cSC4NetworkTool/SUB12101000_00630F70_MU.cpp
+00000000 X ?HandleControlMessage@cSC4AudioPreferencesWinProc_004F2140@@QAE_NIPAVcIGZWin@@H@Z  # src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp
+00000000 X ?InsertMusicList@cSC4AudioPreferencesWinProc_004F44C0@@QAEXXZ  # src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp

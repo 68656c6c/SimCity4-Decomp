@@ -6,18 +6,24 @@
 
 #include "cIGZBuffer.h"
 #include "cIGZFont.h"
-void FloodFill(cIGZBuffer *canvas, int32_t x, int32_t y, uint32_t color);   // 0x008DA370
-bool BlendRect(uint32_t color, float alpha, cIGZBuffer *canvas, const cRZRect &rect, const cRZRect &clip);   // 0x00988ED0
-bool DrawRectOutline(cIGZBuffer *canvas, const cRZRect &rect, uint32_t color, int32_t thickness);   // 0x00931180
+void FloodFill_0047CF90(cIGZBuffer *canvas, int32_t x, int32_t y, uint32_t color);   // 0x008DA370
+bool BlendRect_0047CF90(uint32_t color, float alpha, cIGZBuffer *canvas, const cRZRect &rect, const cRZRect &clip);   // 0x00988ED0
+bool DrawRectOutline_0047CF90(cIGZBuffer *canvas, const cRZRect &rect, uint32_t color, int32_t thickness);   // 0x00931180
 
-struct cRectF
+struct cRectF_0047CF90
 {
-	cRectF(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
+	cRectF_0047CF90(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
 	float left, top, right, bottom;
 };
 
+// First and last row of a small box.
+struct cRowSpan_0047CF90
+{
+	int32_t top, bottom;
+};
+
 // A rectangle placed on the lot by the configuration editor.
-struct cLotEditorItem
+struct cLotEditorItem_0047CF90
 {
 	uint8_t type;            // +0x00
 	uint8_t unknown01;
@@ -30,47 +36,47 @@ struct cLotEditorItem
 	float left, top;         // +0x18
 	uint32_t hasShadow;      // +0x20
 
-	cRectF GetArea() const { return cRectF(left, top, right, bottom); }
+	cRectF_0047CF90 GetArea() const { return cRectF_0047CF90(left, top, right, bottom); }
 };
 
 class cSC4WinLotConfigurationEditor : public cGZWin
 {
 public:
-	void DrawItem(const cLotEditorItem *item, cIGZBuffer *canvas);
-	void GetLotArea(cRZRect *area);   // 0x0047B390
-	void GetItemColor(const cLotEditorItem *item, uint8_t *red, uint8_t *green, uint8_t *blue, float *alpha);   // 0x0047A930
+	void DrawItem(const cLotEditorItem_0047CF90 *item, cIGZBuffer *canvas);
+	void GetLotArea_0047CF90(cRZRect *area);   // 0x0047B390
+	void GetItemColor_0047CF90(const cLotEditorItem_0047CF90 *item, uint8_t *red, uint8_t *green, uint8_t *blue, float *alpha);   // 0x0047A930
 
 	// The original divides each value by the scale here; for the rectangle it computes 1 / scale once per pair.
-	void LotToWindow(float x, float y, int32_t &windowX, int32_t &windowY) const
+	void LotToWindow_0047CF90(float x, float y, int32_t &windowX, int32_t &windowY) const
 	{
 		windowX = (int32_t)(x / mScale);
 		windowY = (int32_t)(y / mScale);
 	}
-	void LotToWindow(const cRectF &lotArea, cRZRect &windowArea) const
+	void LotToWindow_0047CF90(const cRectF_0047CF90 &lotArea, cRZRect &windowArea) const
 	{
-		LotToWindow(lotArea.left, lotArea.top, windowArea.left, windowArea.top);
-		LotToWindow(lotArea.right, lotArea.bottom, windowArea.right, windowArea.bottom);
+		LotToWindow_0047CF90(lotArea.left, lotArea.top, windowArea.left, windowArea.top);
+		LotToWindow_0047CF90(lotArea.right, lotArea.bottom, windowArea.right, windowArea.bottom);
 	}
 private:
 	uint8_t pad_0xD8[0x130 - 0xd8];
 	cIGZFont *mFont;                    // +0x130
 	uint8_t pad_0x134[0x1ac - 0x134];
 	float mScale;                             // +0x1AC
-	const cLotEditorItem *mSelectedItem;      // +0x1B0
+	const cLotEditorItem_0047CF90 *mSelectedItem;      // +0x1B0
 };
 
 #pragma code_seg(".text$0047CF90")
-void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuffer *canvas)
+void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem_0047CF90 *item, cIGZBuffer *canvas)
 {
 	if (item->type == 3)
 	{
 		uint32_t color = MakeFillColor(0, 0x48, 0x48);
 		cRZRect lot;
-		GetLotArea(&lot);
+		GetLotArea_0047CF90(&lot);
 		if (canvas->Lock(0x8400))
 		{
-			FloodFill(canvas, lot.right + 2, lot.top + 6, color);
-			FloodFill(canvas, lot.left + 6, lot.bottom + 2, color);
+			FloodFill_0047CF90(canvas, lot.right + 2, lot.top + 6, color);
+			FloodFill_0047CF90(canvas, lot.left + 6, lot.bottom + 2, color);
 			canvas->Unlock(0x8400);
 		}
 	}
@@ -79,7 +85,7 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 		cRZRect clip(0, 0, 0x7fffffff, 0x7fffffff);
 		{
 			cRZRect lot;
-			GetLotArea(&lot);
+			GetLotArea_0047CF90(&lot);
 			clip.right = lot.right;
 			clip.bottom = lot.bottom;
 		}
@@ -88,18 +94,18 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 		uint32_t color;
 		cRZPoint center;   // as points, not single ints: only then the rectangles share stack slots as in the original
 		{
-			cRectF lotArea = item->GetArea();
-			LotToWindow(lotArea, area);
+			cRectF_0047CF90 lotArea = item->GetArea();
+			LotToWindow_0047CF90(lotArea, area);
 
 			{
 				float alpha;
 				{
 					uint8_t red = 0, green = 0, blue = 0;
 					alpha = 1.0f;
-					GetItemColor(item, &red, &green, &blue, &alpha);
+					GetItemColor_0047CF90(item, &red, &green, &blue, &alpha);
 					color = MakeFillColor(red, green, blue);
 				}
-				BlendRect(color, alpha, canvas, cRZRect(area), clip);
+				BlendRect_0047CF90(color, alpha, canvas, cRZRect(area), clip);
 			}
 
 			if (canvas->Lock(0x8008))
@@ -107,9 +113,9 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 				cRZRect box(area);
 				float white = MakeFillColor(0xff, 0xff, 0xff);
 				if (mSelectedItem == item)
-					DrawRectOutline(canvas, box, (uint32_t)white, 1);
+					DrawRectOutline_0047CF90(canvas, box, (uint32_t)white, 1);
 				else
-					DrawRectOutline(canvas, box, color, 1);
+					DrawRectOutline_0047CF90(canvas, box, color, 1);
 				canvas->Unlock(0x8008);
 			}
 
@@ -131,10 +137,14 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 			if (canvas->Lock(0x8001))
 			{
 				cRZRect box;
-				box.top = center.y - 1;
 				box.left = center.x - 1;
 				box.right = center.x + 2;
-				box.bottom = center.y + 2;
+				// codegen-only: the two rows go through a small struct. The binary shows only the four values and their order, not the struct.
+				cRowSpan_0047CF90 rows;
+				rows.bottom = center.y + 2;
+				rows.top = center.y - 1;
+				box.bottom = rows.bottom;
+				box.top = rows.top;
 				canvas->Fill(color, box, &clip);
 				canvas->Unlock(0x8001);
 			}
@@ -143,7 +153,7 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 			switch (item->frontSide)
 			{
 			default:
-				LotToWindow(lotCenterX, lotArea.top, side.x, side.y);
+				LotToWindow_0047CF90(lotCenterX, lotArea.top, side.x, side.y);
 				side.y++;
 				break;
 			case 3:
@@ -155,7 +165,7 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 				break;
 			}
 			case 2:
-				LotToWindow(lotCenterX, lotArea.bottom, side.x, side.y);
+				LotToWindow_0047CF90(lotCenterX, lotArea.bottom, side.x, side.y);
 				side.y--;
 				break;
 			case 1:
@@ -198,7 +208,3 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuf
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 0047CF90
-// submitted: ploppable-llama; model claude-opus-5-6
-// improves: 0047CF90

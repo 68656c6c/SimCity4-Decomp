@@ -1,22 +1,22 @@
-// cSC4Watercraft: one step of the crash onto land (state 0x46). In the first half of the time the boat may slide on over the
+// cSC4Watercraft_0056AF90: one step of the crash onto land (state 0x46). In the first half of the time the boat may slide on over the
 // terrain; every step also rolls it about its last direction and turns its heading, until the largest roll (member names inferred,
 // two as in the integrated 0x00568570; the method keeps the name of the function list).
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt, acos, fabs)
-extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
-extern float DAT_00b22a80;           // default fill value of an unset vector component
+extern const float DAT_00b0a18c_0056AF90;     // numerator of the vector normalisation (1.0f)
+extern float DAT_00b22a80_0056AF90;           // default fill value of an unset vector component
 // codegen-only: every __forceinline in this file; as plain inline functions they stay calls that the original does not have.
-// codegen-only: the subscripts in operator=, Normalize, Normalized and operator*, the right operand of operator+ by value, the copy in
+// codegen-only: the subscripts in operator=, Normalize, Normalized_0056AF90 and operator*, the right operand of operator+ by value, the copy in
 // RotateVector, q set by an assignment after its declaration, and the local name level; the binary shows none of these.
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(DAT_00b22a80), y(DAT_00b22a80), z(DAT_00b22a80) {}
+	cS3DVector3() : x(DAT_00b22a80_0056AF90), y(DAT_00b22a80_0056AF90), z(DAT_00b22a80_0056AF90) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
-	cS3DVector3 &operator/=(float divisor) { float factor = DAT_00b0a18c / divisor; x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 &operator/=(float divisor) { float factor = DAT_00b0a18c_0056AF90 / divisor; x *= factor; y *= factor; z *= factor; return *this; }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 	float &operator[](int i) { return (&x)[i]; }
@@ -24,7 +24,7 @@ struct cS3DVector3
 	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	void Normalize()
 	{
-		float factor = DAT_00b0a18c / Length(x, y, z);
+		float factor = DAT_00b0a18c_0056AF90 / Length(x, y, z);
 		(*this)[0] = factor * (*this)[0];
 		(*this)[1] = factor * (*this)[1];
 		(*this)[2] = factor * (*this)[2];
@@ -45,9 +45,9 @@ inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 // The order of the operands in the last cross product (0056BC70 to 0056BC97) needs right to be made from the finished result, not assigned first.
-inline cS3DVector3 Normalized(const cS3DVector3 &v)
+inline cS3DVector3 Normalized_0056AF90(const cS3DVector3 &v)
 {
-	float factor = DAT_00b0a18c / v.Length();
+	float factor = DAT_00b0a18c_0056AF90 / v.Length();
 	return cS3DVector3(v[0] * factor, v[1] * factor, v[2] * factor);
 }
 struct cS3DMatrix3
@@ -122,10 +122,10 @@ struct cS3DTransform
 	{
 		cS3DVector3 forward(direction);
 		forward.Normalize();
-		cS3DVector3 right(Normalized(Cross(up, forward)));
-		cS3DVector3 newUp(Cross(forward, right));
+		cS3DVector3 right(Normalized_0056AF90(Cross(up, forward)));
+		cS3DVector3 newUp_0056AF90(Cross(forward, right));
 		rotation.SetColumn(0, right);
-		rotation.SetColumn(1, newUp);
+		rotation.SetColumn(1, newUp_0056AF90);
 		rotation.SetColumn(2, forward);
 		changeFlags |= 4;
 		++changeCount;
@@ -140,7 +140,7 @@ public:
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual float GetMaxSurfaceLevel(int x, int z);                                    // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68_0056AF90();
 	virtual void GetLerpedNormal(float x, float z, cS3DVector3 *normal);                  // +0x6c
 };
 class cISC4City
@@ -151,27 +151,27 @@ public:
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
-	virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4();
-	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
-	virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
-	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
-	virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128();
-	virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c();
-	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150();
-	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164();
-	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
+	virtual void vfn_0x64(); virtual void vfn_0x68_0056AF90(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74_0056AF90();
+	virtual void vfn_0x78_0056AF90(); virtual void vfn_0x7c_0056AF90(); virtual void vfn_0x80_0056AF90(); virtual void vfn_0x84_0056AF90(); virtual void vfn_0x88_0056AF90();
+	virtual void vfn_0x8c_0056AF90(); virtual void vfn_0x90_0056AF90(); virtual void vfn_0x94_0056AF90(); virtual void vfn_0x98_0056AF90(); virtual void vfn_0x9c_0056AF90();
+	virtual void vfn_0xa0_0056AF90(); virtual void vfn_0xa4_0056AF90(); virtual void vfn_0xa8_0056AF90(); virtual void vfn_0xac_0056AF90(); virtual void vfn_0xb0_0056AF90();
+	virtual void vfn_0xb4_0056AF90(); virtual void vfn_0xb8_0056AF90(); virtual void vfn_0xbc_0056AF90(); virtual void vfn_0xc0_0056AF90(); virtual void vfn_0xc4_0056AF90();
+	virtual void vfn_0xc8_0056AF90(); virtual void vfn_0xcc_0056AF90(); virtual void vfn_0xd0_0056AF90(); virtual void vfn_0xd4_0056AF90(); virtual void vfn_0xd8_0056AF90();
+	virtual void vfn_0xdc_0056AF90(); virtual void vfn_0xe0_0056AF90(); virtual void vfn_0xe4_0056AF90(); virtual void vfn_0xe8_0056AF90(); virtual void vfn_0xec_0056AF90();
+	virtual void vfn_0xf0_0056AF90(); virtual void vfn_0xf4_0056AF90(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100_0056AF90();
+	virtual void vfn_0x104_0056AF90(); virtual void vfn_0x108_0056AF90(); virtual void vfn_0x10c_0056AF90(); virtual void vfn_0x110_0056AF90(); virtual void vfn_0x114_0056AF90();
+	virtual void vfn_0x118_0056AF90(); virtual void vfn_0x11c_0056AF90(); virtual void vfn_0x120_0056AF90(); virtual void vfn_0x124_0056AF90(); virtual void vfn_0x128_0056AF90();
+	virtual void vfn_0x12c_0056AF90(); virtual void vfn_0x130_0056AF90(); virtual void vfn_0x134_0056AF90(); virtual void vfn_0x138_0056AF90(); virtual void vfn_0x13c_0056AF90();
+	virtual void vfn_0x140_0056AF90(); virtual void vfn_0x144_0056AF90(); virtual void vfn_0x148_0056AF90(); virtual void vfn_0x14c_0056AF90(); virtual void vfn_0x150_0056AF90();
+	virtual void vfn_0x154_0056AF90(); virtual void vfn_0x158_0056AF90(); virtual void vfn_0x15c_0056AF90(); virtual void vfn_0x160_0056AF90(); virtual void vfn_0x164_0056AF90();
+	virtual void vfn_0x168_0056AF90(); virtual void vfn_0x16c_0056AF90(); virtual void vfn_0x170_0056AF90(); virtual void vfn_0x174_0056AF90(); virtual void vfn_0x178_0056AF90();
 	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);          // +0x17c
-	virtual void vfn_0x180(); virtual void vfn_0x184();
+	virtual void vfn_0x180_0056AF90(); virtual void vfn_0x184_0056AF90();
 	virtual bool LocationIsInBounds(float x, float z);                              // +0x188
 };
-extern cISTETerrain *DAT_00b43cf4;
-extern cISC4City *DAT_00b43cec;
-class cSC4Watercraft
+extern cISTETerrain *DAT_00b43cf4_0056AF90;
+extern cISC4City *DAT_00b43cec_0056AF90;
+class cSC4Watercraft_0056AF90
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -180,27 +180,27 @@ public:
 	virtual void GetTransform(cS3DTransform *transform);                            // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
-	virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0();
-	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4();
-	virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8();
-	virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
-	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120();
-	virtual void vfn_0x124(); virtual void vfn_0x128();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68_0056AF90(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74_0056AF90(); virtual void vfn_0x78_0056AF90(); virtual void vfn_0x7c_0056AF90(); virtual void vfn_0x80_0056AF90();
+	virtual void vfn_0x84_0056AF90(); virtual void vfn_0x88_0056AF90(); virtual void vfn_0x8c_0056AF90(); virtual void vfn_0x90_0056AF90(); virtual void vfn_0x94_0056AF90();
+	virtual void vfn_0x98_0056AF90(); virtual void vfn_0x9c_0056AF90(); virtual void vfn_0xa0_0056AF90(); virtual void vfn_0xa4_0056AF90(); virtual void vfn_0xa8_0056AF90();
+	virtual void vfn_0xac_0056AF90(); virtual void vfn_0xb0_0056AF90(); virtual void vfn_0xb4_0056AF90(); virtual void vfn_0xb8_0056AF90(); virtual void vfn_0xbc_0056AF90();
+	virtual void vfn_0xc0_0056AF90(); virtual void vfn_0xc4_0056AF90(); virtual void vfn_0xc8_0056AF90(); virtual void vfn_0xcc_0056AF90(); virtual void vfn_0xd0_0056AF90();
+	virtual void vfn_0xd4_0056AF90(); virtual void vfn_0xd8_0056AF90(); virtual void vfn_0xdc_0056AF90(); virtual void vfn_0xe0_0056AF90(); virtual void vfn_0xe4_0056AF90();
+	virtual void vfn_0xe8_0056AF90(); virtual void vfn_0xec_0056AF90(); virtual void vfn_0xf0_0056AF90(); virtual void vfn_0xf4_0056AF90(); virtual void vfn_0xf8();
+	virtual void vfn_0xfc(); virtual void vfn_0x100_0056AF90(); virtual void vfn_0x104_0056AF90(); virtual void vfn_0x108_0056AF90(); virtual void vfn_0x10c_0056AF90();
+	virtual void vfn_0x110_0056AF90(); virtual void vfn_0x114_0056AF90(); virtual void vfn_0x118_0056AF90(); virtual void vfn_0x11c_0056AF90(); virtual void vfn_0x120_0056AF90();
+	virtual void vfn_0x124_0056AF90(); virtual void vfn_0x128_0056AF90();
 	virtual void SetTransform(const cS3DTransform *transform);                      // +0x12c
-	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140();
-	virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154();
-	virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
-	virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c();
-	virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c();
-	virtual void vfn_0x190(int, int);                                               // +0x190
-	virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4();
-	virtual void vfn_0x1a8(); virtual void vfn_0x1ac();
-	void ApplyLean(cS3DTransform *transform);                                       // 0x005682F0
+	virtual void vfn_0x130_0056AF90(); virtual void vfn_0x134_0056AF90(); virtual void vfn_0x138_0056AF90(); virtual void vfn_0x13c_0056AF90(); virtual void vfn_0x140_0056AF90();
+	virtual void vfn_0x144_0056AF90(); virtual void vfn_0x148_0056AF90(); virtual void vfn_0x14c_0056AF90(); virtual void vfn_0x150_0056AF90(); virtual void vfn_0x154_0056AF90();
+	virtual void vfn_0x158_0056AF90(); virtual void vfn_0x15c_0056AF90(); virtual void vfn_0x160_0056AF90(); virtual void vfn_0x164_0056AF90(); virtual void vfn_0x168_0056AF90();
+	virtual void vfn_0x16c_0056AF90(); virtual void vfn_0x170_0056AF90(); virtual void vfn_0x174_0056AF90(); virtual void vfn_0x178_0056AF90(); virtual void vfn_0x17c_0056AF90();
+	virtual void vfn_0x180_0056AF90(); virtual void vfn_0x184_0056AF90(); virtual void vfn_0x188_0056AF90(); virtual void vfn_0x18c_0056AF90();
+	virtual void vfn_0x190_0056AF90(int, int);                                               // +0x190
+	virtual void vfn_0x194_0056AF90(); virtual void vfn_0x198_0056AF90(); virtual void vfn_0x19c_0056AF90(); virtual void vfn_0x1a0_0056AF90(); virtual void vfn_0x1a4_0056AF90();
+	virtual void vfn_0x1a8_0056AF90(); virtual void vfn_0x1ac_0056AF90();
+	void ApplyLean_0056AF90(cS3DTransform *transform);                                       // 0x005682F0
 	bool RunOut(float dt);
 
 	char pad_0x004[0x58 - 0x04];
@@ -226,7 +226,7 @@ public:
 	float maxStep;                                    // +0x3ac
 };
 #pragma code_seg(".text$0056AF90")
-bool cSC4Watercraft::RunOut(float dt)
+bool cSC4Watercraft_0056AF90::RunOut(float dt)
 {
 	if (timeInState >= crashAnimDuration)
 		return false;
@@ -234,25 +234,25 @@ bool cSC4Watercraft::RunOut(float dt)
 	{
 		cS3DVector3 back(-currentDirection);
 		cS3DVector3 normal;
-		DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &normal);
+		DAT_00b43cf4_0056AF90->GetLerpedNormal(currentPosition.x, currentPosition.z, &normal);
 		back /= back.Length();
 		normal /= normal.Length();
 		if (acos(Dot(back, normal)) > maxCrashAngle)
 		{
 			speed *= slideFriction;
 			cS3DTransform transform;
-			ApplyLean(&transform);
+			ApplyLean_0056AF90(&transform);
 			cS3DVector3 up;
-			DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
+			DAT_00b43cf4_0056AF90->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
 			transform.RotateVector(up);
 			cS3DVector3 position;
 			float distance = dt * slideRate * speed;
 			position = currentPosition + currentDirection * distance;
-			if (DAT_00b43cec->LocationIsInBounds(position[0], position[2]))
+			if (DAT_00b43cec_0056AF90->LocationIsInBounds(position[0], position[2]))
 			{
 				int cellX = -1, cellZ = -1;
-				DAT_00b43cec->PositionToCell(position[0], position[2], &cellX, &cellZ);
-				float level = DAT_00b43cf4->GetMaxSurfaceLevel(cellX, cellZ);
+				DAT_00b43cec_0056AF90->PositionToCell(position[0], position[2], &cellX, &cellZ);
+				float level = DAT_00b43cf4_0056AF90->GetMaxSurfaceLevel(cellX, cellZ);
 				position[1] = level;
 				if (fabs(position[1] - currentPosition.y) < maxStep)
 				{
@@ -264,9 +264,9 @@ bool cSC4Watercraft::RunOut(float dt)
 					lastPosition = currentPosition;
 					currentPosition = position;
 					direction = currentDirection;
-					vfn_0x190(1, 1);
-					vfn_0x1a0();
-					vfn_0x1ac();
+					vfn_0x190_0056AF90(1, 1);
+					vfn_0x1a0_0056AF90();
+					vfn_0x1ac_0056AF90();
 				}
 				else
 					sliding = false;
@@ -292,17 +292,17 @@ bool cSC4Watercraft::RunOut(float dt)
 			GetTransform(&transform);
 			cS3DVector3 heading(currentDirection);
 			cS3DVector3 up;
-			DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
+			DAT_00b43cf4_0056AF90->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
 			{
 				cS3DTransform rotation;
 				rotation.SetRotation(lastDirection, turned);
 				rotation.TransformVector(up);
 			}
-			up *= DAT_00b0a18c / up.Length();
+			up *= DAT_00b0a18c_0056AF90 / up.Length();
 			{
 				cS3DTransform rotation;
-				cS3DVector3 worldUp(0.0f, 1.0f, 0.0f);
-				rotation.SetRotation(worldUp, turn);
+				cS3DVector3 worldUp_0056AF90(0.0f, 1.0f, 0.0f);
+				rotation.SetRotation(worldUp_0056AF90, turn);
 				rotation.TransformVector(heading);
 			}
 			heading /= heading.Length();
@@ -311,13 +311,12 @@ bool cSC4Watercraft::RunOut(float dt)
 			SetTransform(&transform);
 			currentDirection = heading;
 			direction = currentDirection;
-			vfn_0x190(1, 1);
-			vfn_0x1a0();
-			vfn_0x1ac();
+			vfn_0x190_0056AF90(1, 1);
+			vfn_0x1a0_0056AF90();
+			vfn_0x1ac_0056AF90();
 			return true;
 		}
 	}
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

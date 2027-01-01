@@ -5570,3 +5570,7 @@ date	function	new	original	grade
 2027-01-01	0063A640	cSC4NetworkTool_0063A640::ResolveOneWayConflicts	cSC4NetworkTool::ResolveOneWayConflicts	certain
 2027-01-01	0057C7C0	cSC4DisasterInstancePipeBurst_0057C7C0::StartLeakAtPipe	cSC4DisasterInstancePipeBurst::StartLeakAtPipe	certain
 2027-01-01	00916EAA	cRZVariant::ConvertToString	cRZVariant::ConvertToString	certain
+2027-01-01	00467BB0	cSC4Demolition::ModifyTerrainHeight	cSC4Demolition::ModifyTerrainHeight	certain
+2027-01-01	004F44C0	cSC4AudioPreferencesWinProc_004F44C0::InsertMusicList	cSC4AudioPreferencesWinProc::InsertMusicList	likely
+2027-01-01	005591A0	cSC4Train_005591A0::DoPlayerDriveTick	cSC4Train::DoPlayerDriveTick	certain
+2027-01-01	00726BF0	cSC4WeatherSimulator::SimulateMoisture	cSC4WeatherSimulator::SimulateMoisture	certain
