@@ -27,15 +27,15 @@ public:
 	using cRZIniFile::SetPath;
 
 	bool AddDataBlock(const cIGZString &path);
-	bool LoadTrackDataBlocks();
-	bool LoadHitManTypeGroups();
+	bool InitTrackDataBlocks();
+	bool InitHitManTypeGroups();
 	bool LoadSndDataSourceCreators();
 	bool LoadSndCreators();
-	bool LoadResourceFactories();
-	bool LoadPackedDbSegments();
+	bool InitResourceFactories();
+	bool InitPackedDBSegments();
 	bool AddGroupEntry(uint32_t id, cRZString &text);
-	bool AddPackedDbSegment(uint32_t key, const cRZString &text);
-	bool RegisterFactory(uint32_t key, const cIGZString &clsidText);
+	bool ProcessPackedDBSegmentEntry(uint32_t key, const cRZString &text);
+	bool ProcessDBSegmentsEntryCreate(uint32_t key, const cIGZString &clsidText);
 
 private:
 	uint32_t refCount;          // +0x40

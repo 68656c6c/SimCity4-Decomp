@@ -29,14 +29,14 @@ bool cHitTrackPlayer::HandleTimerCallback(uint32_t elapsed)
 		if (b58 || !list98.empty())
 		{
 			cIPropertyStore *store = static_cast<cIPropertyStore *>(this);
-			if (store->GetProperty(0xFF0AD592))
+			if (store->GetRegisterVal(0xFF0AD592))
 			{
-				uint32_t id = store->GetProperty(0xFF47F685);
-				int value = store->GetProperty(id);
-				int target = store->GetProperty(0xFF2D16F2);
-				int rate = store->GetProperty(0xFFD1C82F);
+				uint32_t id = store->GetRegisterVal(0xFF47F685);
+				int value = store->GetRegisterVal(id);
+				int target = store->GetRegisterVal(0xFF2D16F2);
+				int rate = store->GetRegisterVal(0xFFD1C82F);
 				if (rate == 0)
-					store->SetProperty(0xFF0AD592, 0, false);
+					store->SetRegisterVal(0xFF0AD592, 0, false);
 				if ((value < target) ^ (rate > 0))
 					rate = -rate;
 				value += rate * (int)elapsed / 1000;
@@ -44,13 +44,13 @@ bool cHitTrackPlayer::HandleTimerCallback(uint32_t elapsed)
 				if ((rate > 0 && value > target) || (rate < 0 && value < target))
 				{
 					value = target;
-					store->SetProperty(0xFF0AD592, 0, false);
+					store->SetRegisterVal(0xFF0AD592, 0, false);
 				}
-				store->SetProperty(id, value, quiet);
+				store->SetRegisterVal(id, value, quiet);
 			}
 			if (b100)
 			{
-				if (!store->GetProperty(0xFF0AD592))
+				if (!store->GetRegisterVal(0xFF0AD592))
 				{
 					b100 = false;
 					return static_cast<cI206077D2 *>(this)->Kill();

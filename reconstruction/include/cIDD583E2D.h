@@ -15,7 +15,7 @@ class cIDD583E2D : public cIGZUnknown
 public:
 	virtual cIdSet GetIds() = 0;
 	virtual bool AddId(uint32_t id) = 0;
-	virtual bool RemoveId(uint32_t id) = 0;
+	virtual bool RemoveSource(uint32_t id) = 0;
 	virtual bool ClearIds() = 0;
 	virtual bool Changed() = 0;
 };

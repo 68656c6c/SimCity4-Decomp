@@ -18,12 +18,12 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Slot3(const char *key, int32_t value);
+	virtual bool ShouldOutputLevel(const char *key, int32_t value);
 	virtual bool Slot4(const char *key, int32_t value);
-	virtual int32_t Slot5(const char *key);
+	virtual int32_t GetOutputLevel(const char *key);
 	virtual bool Slot6(const char *key);
 	virtual int32_t Slot7(uint32_t a) = 0;
-	virtual void Slot8(const char *key);
+	virtual void SetName(const char *key);
 	virtual void Slot9(uint32_t a);
 	virtual ~cAdBase();
 
@@ -76,13 +76,13 @@ cAdBase::~cAdBase()
 }
 
 #pragma code_seg(".text$00935535")
-bool cAdBase::Slot3(const char *key, int32_t value)
+bool cAdBase::ShouldOutputLevel(const char *key, int32_t value)
 {
-	return value < Slot5(key);
+	return value < GetOutputLevel(key);
 }
 
 #pragma code_seg(".text$00935585")
-int32_t cAdBase::Slot5(const char *key)
+int32_t cAdBase::GetOutputLevel(const char *key)
 {
 	if (key)
 	{
@@ -100,7 +100,7 @@ int32_t cAdBase::Slot5(const char *key)
 }
 
 #pragma code_seg(".text$00935717")
-void cAdBase::Slot8(const char *key)
+void cAdBase::SetName(const char *key)
 {
 	name = cRZString(key);
 }

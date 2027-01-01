@@ -129,12 +129,12 @@ public:
 
 	virtual void Tick(uint32_t);
 
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet);
-	virtual uint32_t GetProperty(uint32_t id);
-	virtual void Set05(uint32_t id, bool quiet);
-	virtual bool Get06(uint32_t id);
-	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet);
-	virtual float GetFloatProperty(uint32_t id);
+	virtual bool SetRegisterVal(uint32_t id, uint32_t value, bool quiet);
+	virtual uint32_t GetRegisterVal(uint32_t id);
+	virtual void ClearRegisterVal(uint32_t id, bool quiet);
+	virtual bool HasRegisterVal(uint32_t id);
+	virtual bool SetRegisterFloat(uint32_t id, float value, bool quiet);
+	virtual float GetRegisterFloat(uint32_t id);
 
 	virtual bool Notify();
 

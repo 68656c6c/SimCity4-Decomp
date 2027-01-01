@@ -206,19 +206,19 @@ void cHitTrackPlayer::SetID(uint32_t s)
 #pragma code_seg(".text$0093E453")
 uint32_t cHitTrackPlayer::GetSoundPriority()
 {
-	return GetProperty(0x13);
+	return GetRegisterVal(0x13);
 }
 
 #pragma code_seg(".text$0093E45E")
 void cHitTrackPlayer::SetSoundPriority(uint32_t v)
 {
-	SetProperty(0x13, v, false);
+	SetRegisterVal(0x13, v, false);
 }
 
 #pragma code_seg(".text$0093E471")
 uint32_t cHitTrackPlayer::GetOriginalFrequency()
 {
-	return GetProperty(0x49);
+	return GetRegisterVal(0x49);
 }
 
 #pragma code_seg(".text$0093E482")
@@ -236,55 +236,55 @@ bool cHitTrackPlayer::IsPaused()
 #pragma code_seg(".text$0093E494")
 uint32_t cHitTrackPlayer::GetVolume()
 {
-	return GetProperty(0x15);
+	return GetRegisterVal(0x15);
 }
 
 #pragma code_seg(".text$0093E49F")
 bool cHitTrackPlayer::SetVolume(uint32_t v)
 {
-	return SetProperty(0x15, v, false);
+	return SetRegisterVal(0x15, v, false);
 }
 
 #pragma code_seg(".text$0093E4B2")
 bool cHitTrackPlayer::SetProperty17(uint32_t v)
 {
-	return SetProperty(0x17, v, false);
+	return SetRegisterVal(0x17, v, false);
 }
 
 #pragma code_seg(".text$0093E4C5")
 uint32_t cHitTrackPlayer::GetPan()
 {
-	return GetProperty(0x16);
+	return GetRegisterVal(0x16);
 }
 
 #pragma code_seg(".text$0093E4D0")
 bool cHitTrackPlayer::SetPan(uint32_t v)
 {
-	return SetProperty(0x16, v, false);
+	return SetRegisterVal(0x16, v, false);
 }
 
 #pragma code_seg(".text$0093E4E3")
 bool cHitTrackPlayer::SetProperty19(uint32_t v)
 {
-	return SetProperty(0x19, v, false);
+	return SetRegisterVal(0x19, v, false);
 }
 
 #pragma code_seg(".text$0093E4F6")
 bool cHitTrackPlayer::SetProperty1A(uint32_t v)
 {
-	return SetProperty(0x1A, v, false);
+	return SetRegisterVal(0x1A, v, false);
 }
 
 #pragma code_seg(".text$0093E509")
 bool cHitTrackPlayer::IsFading()
 {
-	return GetProperty(0x2A) != 0;
+	return GetRegisterVal(0x2A) != 0;
 }
 
 #pragma code_seg(".text$0093E51A")
 uint32_t cHitTrackPlayer::GetFrequency()
 {
-	return GetProperty(0x17);
+	return GetRegisterVal(0x17);
 }
 
 #pragma code_seg(".text$0093E525")
@@ -326,22 +326,22 @@ void cHitTrackPlayer::CompareFloat(float a, float b)
 #pragma code_seg(".text$0093A9BC")
 void cHitTrackPlayer::GetPosition(float *x, float *y, float *z)
 {
-	*x = (float)(int)GetProperty(0xFFCC4D2D);
-	*y = (float)(int)GetProperty(0xFF4A01D6);
-	*z = (float)(int)GetProperty(0xFF469820);
+	*x = (float)(int)GetRegisterVal(0xFFCC4D2D);
+	*y = (float)(int)GetRegisterVal(0xFF4A01D6);
+	*z = (float)(int)GetRegisterVal(0xFF469820);
 }
 
 #pragma code_seg(".text$0093AA0E")
 bool cHitTrackPlayer::SetPosition(float x, float y, float z)
 {
-	SetProperty(0xFFCC4D2D, (uint32_t)x, false);
-	SetProperty(0xFF4A01D6, (uint32_t)y, false);
-	SetProperty(0xFF469820, (uint32_t)z, false);
-	return SetProperty(0xFFCC156F, 0, false);
+	SetRegisterVal(0xFFCC4D2D, (uint32_t)x, false);
+	SetRegisterVal(0xFF4A01D6, (uint32_t)y, false);
+	SetRegisterVal(0xFF469820, (uint32_t)z, false);
+	return SetRegisterVal(0xFFCC156F, 0, false);
 }
 
 #pragma code_seg(".text$0093AEB1")
-bool cHitTrackPlayer::Slot26(uint32_t id)
+bool cHitTrackPlayer::SetTrackDataEntryPoint(uint32_t id)
 {
 	cRZSysServPtrGame<cIGZServiceBB1BD9A8, 0xBB1BD9A8, 0x1B2CE671> service;
 	cIResBlock *block;
@@ -361,9 +361,9 @@ bool cHitTrackPlayer::Slot26(uint32_t id)
 #pragma code_seg(".text$0093AF0D")
 bool cHitTrackPlayer::SetFrequency(uint32_t frequency)
 {
-	SetProperty(0xFF099DB2, frequency, false);
+	SetRegisterVal(0xFF099DB2, frequency, false);
 	if (a7c)
-		return a7c->SetProperty(0xFF099DB2, frequency, false);
+		return a7c->SetRegisterVal(0xFF099DB2, frequency, false);
 	return true;
 }
 
@@ -436,7 +436,7 @@ bool cHitTrackPlayer::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$0093B200")
-uint32_t cHitTrackPlayer::GetProperty(uint32_t id)
+uint32_t cHitTrackPlayer::GetRegisterVal(uint32_t id)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -457,7 +457,7 @@ uint32_t cHitTrackPlayer::GetProperty(uint32_t id)
 }
 
 #pragma code_seg(".text$0093ADDD")
-float cHitTrackPlayer::GetFloatProperty(uint32_t id)
+float cHitTrackPlayer::GetRegisterFloat(uint32_t id)
 {
 	cSndFloatValue value;
 	std::vector<cSndRef<cITrackPropMap> >::iterator end = regs.end();
@@ -470,7 +470,7 @@ float cHitTrackPlayer::GetFloatProperty(uint32_t id)
 }
 
 #pragma code_seg(".text$0093AE2D")
-bool cHitTrackPlayer::Get06(uint32_t id)
+bool cHitTrackPlayer::HasRegisterVal(uint32_t id)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -486,7 +486,7 @@ bool cHitTrackPlayer::Get06(uint32_t id)
 }
 
 #pragma code_seg(".text$0093B268")
-bool cHitTrackPlayer::SetProperty(uint32_t id, uint32_t value, bool quiet)
+bool cHitTrackPlayer::SetRegisterVal(uint32_t id, uint32_t value, bool quiet)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -513,7 +513,7 @@ bool cHitTrackPlayer::SetProperty(uint32_t id, uint32_t value, bool quiet)
 			if (m)
 			{
 				if (!m->Contains(key))
-					track->AsIGZSndRegisterSet()->SetProperty(key, value, quiet);
+					track->AsIGZSndRegisterSet()->SetRegisterVal(key, value, quiet);
 			}
 		}
 	}
@@ -524,7 +524,7 @@ bool cHitTrackPlayer::SetProperty(uint32_t id, uint32_t value, bool quiet)
 }
 
 #pragma code_seg(".text$0093B36F")
-bool cHitTrackPlayer::SetFloatProperty(uint32_t id, float value, bool quiet)
+bool cHitTrackPlayer::SetRegisterFloat(uint32_t id, float value, bool quiet)
 {
 	cITrack *self = this;
 	CompareFloat(value, 0.0f);
@@ -544,7 +544,7 @@ bool cHitTrackPlayer::SetFloatProperty(uint32_t id, float value, bool quiet)
 			if (m)
 			{
 				if (!m->Contains(id))
-					track->AsIGZSndRegisterSet()->SetProperty(id, (uint32_t)value, quiet);
+					track->AsIGZSndRegisterSet()->SetRegisterVal(id, (uint32_t)value, quiet);
 			}
 		}
 	}
@@ -555,7 +555,7 @@ bool cHitTrackPlayer::SetFloatProperty(uint32_t id, float value, bool quiet)
 }
 
 #pragma code_seg(".text$0093B481")
-void cHitTrackPlayer::Set05(uint32_t id, bool quiet)
+void cHitTrackPlayer::ClearRegisterVal(uint32_t id, bool quiet)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -569,7 +569,7 @@ void cHitTrackPlayer::Set05(uint32_t id, bool quiet)
 	{
 		cRZAutoRefCount<cITrack> track;
 		if ((*it)->QueryInterface(0xBB1BE367, (void **)&track.p))
-			track->AsIGZSndRegisterSet()->Set05(key, false);
+			track->AsIGZSndRegisterSet()->ClearRegisterVal(key, false);
 	}
 	if (!quiet)
 		static_cast<cITrack *>(this)->Slot32(key);
@@ -583,15 +583,15 @@ bool cHitTrackPlayer::Stop()
 		(*it)->Stop();
 	if (IsPlaying())
 	{
-		if (a7c && a80->IsPlaying() && GetProperty(0xFF595FFD) && !GetProperty(0xFF0AD592))
+		if (a7c && a80->IsPlaying() && GetRegisterVal(0xFF595FFD) && !GetRegisterVal(0xFF0AD592))
 		{
-			SetProperty(0xFF47F685, 0xFF53DBF3, true);
-			SetProperty(0xFF2D16F2, 0, true);
-			uint32_t divisor = GetProperty(0xFF595FFD);
-			uint32_t rate = GetProperty(0xFF53DBF3) * 1000 / divisor;
-			SetProperty(0xFFD1C82F, rate, true);
-			if (GetProperty(0xFFD1C82F))
-				SetProperty(0xFF0AD592, 1, false);
+			SetRegisterVal(0xFF47F685, 0xFF53DBF3, true);
+			SetRegisterVal(0xFF2D16F2, 0, true);
+			uint32_t divisor = GetRegisterVal(0xFF595FFD);
+			uint32_t rate = GetRegisterVal(0xFF53DBF3) * 1000 / divisor;
+			SetRegisterVal(0xFFD1C82F, rate, true);
+			if (GetRegisterVal(0xFFD1C82F))
+				SetRegisterVal(0xFF0AD592, 1, false);
 			b100 = true;
 		}
 		else
@@ -611,7 +611,7 @@ bool cHitTrackPlayer::Kill()
 	Restart();
 	if (a7c)
 		a80->Kill();
-	SetProperty(0xFF0AD592, 0, false);
+	SetRegisterVal(0xFF0AD592, 0, false);
 	b100 = false;
 	a84 = 0;
 	f44 = 0;
@@ -622,7 +622,7 @@ bool cHitTrackPlayer::Kill()
 	RZGetServiceBB1BD9A8()->Slot39(this, 0);
 	if (pc0)
 		static_cast<cIParentObj *>(pc0)->Notify(this);
-	SetProperty(0xFF245400, 0, false);
+	SetRegisterVal(0xFF245400, 0, false);
 	if (b58)
 	{
 		b58 = false;
@@ -637,43 +637,43 @@ bool cHitTrackPlayer::Play(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
 	if (IsPlaying())
 	{
-		if (GetProperty(0xFF303B1B))
+		if (GetRegisterVal(0xFF303B1B))
 			Kill();
 		else
 			return true;
 	}
-	SetProperty(0xFF141C48, a, true);
-	SetProperty(0xFF9250B3, b, true);
-	SetProperty(0xFF9EC945, c, true);
-	SetProperty(0xFF1885BE, d, true);
-	switch (GetProperty(0xFF4DCD0D))
+	SetRegisterVal(0xFF141C48, a, true);
+	SetRegisterVal(0xFF9250B3, b, true);
+	SetRegisterVal(0xFF9EC945, c, true);
+	SetRegisterVal(0xFF1885BE, d, true);
+	switch (GetRegisterVal(0xFF4DCD0D))
 	{
 	case 1:
-		SetProperty(0xFF90AAC8, a, true);
-		SetProperty(0xFF3EC880, b, true);
+		SetRegisterVal(0xFF90AAC8, a, true);
+		SetRegisterVal(0xFF3EC880, b, true);
 		break;
 	case 2:
-		SetProperty(0xFFB4335C, a, true);
+		SetRegisterVal(0xFFB4335C, a, true);
 		break;
 	case 3:
-		SetProperty(0xFFB4335C, a, true);
-		SetProperty(0xFF90AAC8, b, true);
-		SetProperty(0xFF3EC880, c, true);
+		SetRegisterVal(0xFFB4335C, a, true);
+		SetRegisterVal(0xFF90AAC8, b, true);
+		SetRegisterVal(0xFF3EC880, c, true);
 		break;
 	case 4:
-		SetProperty(0xFFCC4D2D, a, true);
-		SetProperty(0xFF4A01D6, b, true);
-		SetProperty(0xFF469820, c, true);
+		SetRegisterVal(0xFFCC4D2D, a, true);
+		SetRegisterVal(0xFF4A01D6, b, true);
+		SetRegisterVal(0xFF469820, c, true);
 		break;
 	case 5:
-		SetProperty(0xFFB4335C, a, true);
-		SetProperty(0xFFCC4D2D, b, true);
-		SetProperty(0xFF4A01D6, c, true);
-		SetProperty(0xFF469820, d, true);
+		SetRegisterVal(0xFFB4335C, a, true);
+		SetRegisterVal(0xFFCC4D2D, b, true);
+		SetRegisterVal(0xFF4A01D6, c, true);
+		SetRegisterVal(0xFF469820, d, true);
 		break;
 	}
 	bool result = PlayPause();
-	uint32_t child = GetProperty(0xFF59FDD8);
+	uint32_t child = GetRegisterVal(0xFF59FDD8);
 	if (child)
 		StartSndDependent(child);
 	if (result)
@@ -691,7 +691,7 @@ bool cHitTrackPlayer::AddId(uint32_t id)
 }
 
 #pragma code_seg(".text$0093E303")
-bool cHitTrackPlayer::RemoveId(uint32_t id)
+bool cHitTrackPlayer::RemoveSource(uint32_t id)
 {
 	cIdSet::iterator it = ids.find(id);
 	if (it != ids.end())
@@ -719,7 +719,7 @@ cIdSet cHitTrackPlayer::GetIds()
 #pragma code_seg(".text$0093B791")
 bool cHitTrackPlayer::PlayPause()
 {
-	uint32_t sound = GetProperty(0xFFB0333D);
+	uint32_t sound = GetRegisterVal(0xFFB0333D);
 	if (sound)
 	{
 		cISndInfoA *info = RZGetServiceBB1BD9A8()->Lookup(sound);
@@ -732,46 +732,46 @@ bool cHitTrackPlayer::PlayPause()
 		return Unpause();
 	}
 	b100 = false;
-	if (GetProperty(0xFFFF4E79))
+	if (GetRegisterVal(0xFFFF4E79))
 	{
-		if (GetProperty(0xFF0AD592))
-			SetProperty(0xFF53DBF3, GetProperty(0xFF2D16F2), true);
-		SetProperty(0xFF47F685, 0xFF53DBF3, true);
-		SetProperty(0xFF2D16F2, GetProperty(0xFF53DBF3), true);
-		SetProperty(0xFF53DBF3, 0, true);
-		SetProperty(0xFFD1C82F, (int)GetProperty(0xFF2D16F2) * 1000 / (int)GetProperty(0xFFFF4E79), true);
-		if (GetProperty(0xFFD1C82F))
-			SetProperty(0xFF0AD592, 1, false);
+		if (GetRegisterVal(0xFF0AD592))
+			SetRegisterVal(0xFF53DBF3, GetRegisterVal(0xFF2D16F2), true);
+		SetRegisterVal(0xFF47F685, 0xFF53DBF3, true);
+		SetRegisterVal(0xFF2D16F2, GetRegisterVal(0xFF53DBF3), true);
+		SetRegisterVal(0xFF53DBF3, 0, true);
+		SetRegisterVal(0xFFD1C82F, (int)GetRegisterVal(0xFF2D16F2) * 1000 / (int)GetRegisterVal(0xFFFF4E79), true);
+		if (GetRegisterVal(0xFFD1C82F))
+			SetRegisterVal(0xFF0AD592, 1, false);
 	}
 	f5c = 0;
-	uint32_t track = GetProperty(0xFFAEC905);
-	SetProperty(0xFFAEC905, track, false);
+	uint32_t track = GetRegisterVal(0xFFAEC905);
+	SetRegisterVal(0xFFAEC905, track, false);
 	PushState();
-	bool registered = SetProperty(0xFF5F15E1, GetProperty(0xFF5F15E1), false);
+	bool registered = SetRegisterVal(0xFF5F15E1, GetRegisterVal(0xFF5F15E1), false);
 	if (!registered)
 		return false;
 	f6c = f70;
 	f74 = f70;
 	ab0 = aac;
-	uint32_t service = GetProperty(0xFF3C2160);
+	uint32_t service = GetRegisterVal(0xFF3C2160);
 	if (service)
 	{
 		cRZSysServPtrGame<cIGZServiceBB1BD9A8, 0xBB1BD9A8, 0x1B2CE671> svc;
 		if (!svc->CreateInto(service, 0xDB1ACFB2, (void **)&ab0))
 			return false;
 	}
-	f44 = GetProperty(0xFF0246FE);
+	f44 = GetRegisterVal(0xFF0246FE);
 	UpdatePitch();
 	b58 = true;
 	AddRef();
-	SetProperty(0xFF245400, 1, false);
+	SetRegisterVal(0xFF245400, 1, false);
 	return true;
 }
 
 #pragma code_seg(".text$0093BD06")
 bool cHitTrackPlayer::Slot32(uint32_t id)
 {
-	uint32_t value = GetProperty(id);
+	uint32_t value = GetRegisterVal(id);
 	switch ((int)id)
 	{
 	case 0xFF2D16F2:
@@ -782,7 +782,7 @@ bool cHitTrackPlayer::Slot32(uint32_t id)
 		UpdatePitch();
 		break;
 	case 0xFF5F15E1:
-		if (!Slot26(value))
+		if (!SetTrackDataEntryPoint(value))
 			return false;
 		break;
 	case 0xFF3071B9:
@@ -791,7 +791,7 @@ bool cHitTrackPlayer::Slot32(uint32_t id)
 	case 0xFF86FE79:
 	case 0xFFD3D39B:
 		if (a7c)
-			a7c->SetFloatProperty(id, GetFloatProperty(id), false);
+			a7c->SetRegisterFloat(id, GetRegisterFloat(id), false);
 		break;
 	case 0xFFAEC905:
 		UpdatePatch();
@@ -799,7 +799,7 @@ bool cHitTrackPlayer::Slot32(uint32_t id)
 	case 0xFFB36659:
 		if (a7c)
 		{
-			if (GetProperty(0xFFB36659))
+			if (GetRegisterVal(0xFFB36659))
 				a80->Pause(false);
 			else
 				a80->Unpause();
@@ -851,7 +851,7 @@ bool cHitTrackPlayer::Slot32(uint32_t id)
 	case 0xFFF7B8DF:
 	case 0xFFFF4E79:
 		if (a7c)
-			a7c->SetProperty(id, value, false);
+			a7c->SetRegisterVal(id, value, false);
 		break;
 	}
 	return true;
@@ -862,8 +862,8 @@ bool cHitTrackPlayer::Slot32(uint32_t id)
 bool cHitTrackPlayer::UpdatePatch()
 {
 	{
-	uint32_t sound = GetProperty(0xFFAEC905);
-	uint32_t other = GetProperty(0xFF6F9546);
+	uint32_t sound = GetRegisterVal(0xFFAEC905);
+	uint32_t other = GetRegisterVal(0xFF6F9546);
 	if (other && sound == other)
 	{
 		RZGetServiceBB1BD9A8()->Log(static_cast<cITrack *>(this), "Recursive sound id");
@@ -887,14 +887,14 @@ bool cHitTrackPlayer::UpdatePatch()
 	if (a7c)
 	{
 		a7c->QueryInterface(0x206077D2, a80.AsPPVoid());
-		uint32_t syncId = GetProperty(0xFF891EAA);
+		uint32_t syncId = GetRegisterVal(0xFF891EAA);
 		if (syncId)
 		{
 			a88 = a8c->GetSync(syncId);
 			if (a88)
 				a88->Bind(this, a7c);
 		}
-		a7c->SetProperty(0xFFF7B8DF, GetProperty(0xFFF7B8DF), false);
+		a7c->SetRegisterVal(0xFFF7B8DF, GetRegisterVal(0xFFF7B8DF), false);
 	}
 	PushState();
 	UpdatePitch();

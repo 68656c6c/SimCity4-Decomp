@@ -61,11 +61,11 @@ public:
 	virtual uint32_t Release();
 	virtual bool v3(uint32_t);
 	virtual bool v4(uint32_t);
-	virtual bool SetTriple(const uint32_t *v);
-	virtual bool GetTriple(uint32_t *v);
+	virtual bool SetKey(const uint32_t *v);
+	virtual bool GetKey(uint32_t *v);
 	virtual bool v7();
-	virtual bool Free();
-	virtual bool HasBuffer();
+	virtual bool Close();
+	virtual bool IsOpen();
 	virtual uint32_t GetSize();
 	virtual bool Acquire(void **out, uint32_t *size);
 	virtual bool Unlock();
@@ -73,14 +73,14 @@ public:
 	virtual uint32_t Read(void *dst, uint32_t n);
 	virtual bool Forward();
 	virtual void *GetName();
-	virtual bool Ready();
+	virtual bool DataIsValid();
 	virtual bool SetReady(bool b);
 	virtual uint32_t v19();
 	virtual void v20(uint32_t);
 	virtual ~cStmUTM_0096C1E1();
 
 	bool Parse();   // 0x0096C1E1
-	void Reset();   // 0x0096C0EF
+	void CloseRecords();   // 0x0096C0EF
 
 	uint32_t refCount;                   // +4
 	uint32_t x08, x0c, x10;
@@ -114,41 +114,41 @@ bool cStmUTM_0096C1E1::Parse()
     }
     if (!aux->QueryInterface(0xC56B8F08, src.AsPPVoid()))
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     uint32_t tag = 0;
     if (!src->ReadU32(&tag, 1))
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     if (tag != 0x304D5455)
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     if (!src->ReadU32(&x44, 1))
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     uint32_t size = 0;
     src->ReadU32(&size, 1);
     if (size != 0x14)
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     if (!src->Read(blob, 0x14))
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     uint32_t total = src->GetSize();
     if (!total)
     {
-        Reset();
+        CloseRecords();
         return false;
     }
     x40 = total - size - 0xC;

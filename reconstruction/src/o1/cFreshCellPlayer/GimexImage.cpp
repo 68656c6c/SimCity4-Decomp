@@ -87,12 +87,12 @@ uint32_t cClass2A316C02::Release()
 {
 	if (refCount > 1)
 		return --refCount;
-	Destroy();
+	FinalRelease();
 	return 0;
 }
 
 #pragma code_seg(".text$0090C669")
-void cClass2A316C02::Destroy()
+void cClass2A316C02::FinalRelease()
 {
 	if (image)
 	{
@@ -107,7 +107,7 @@ void cClass2A316C02::Destroy()
 bool cClass2A316C02::SetImage(cIGimexImage *img)
 {
 	if (opened)
-		Close();
+		EndRead();
 	bool ok = false;
 	if (img)
 	{
@@ -139,7 +139,7 @@ bool cClass2A316C02::OpenInner(void **out)
 }
 
 #pragma code_seg(".text$0090C724")
-bool cClass2A316C02::Close()
+bool cClass2A316C02::EndRead()
 {
 	if (!opened)
 		return false;
@@ -158,7 +158,7 @@ bool cClass2A316C02::Close()
 }
 
 #pragma code_seg(".text$0090C772")
-unsigned cClass2A316C02::Query(unsigned x)
+unsigned cClass2A316C02::GetFrameInfo(unsigned x)
 {
 	GIMEX_LOCK.Enter();
 	GimexSelect(handle);
@@ -236,27 +236,27 @@ uint32_t cClassCA316C55::Release()
 {
 	if (refCount > 1)
 		return --refCount;
-	Destroy();
+	FinalRelease();
 	return 0;
 }
 
 #pragma code_seg(".text$0090C82A")
-void cClassCA316C55::Destroy()
+void cClassCA316C55::FinalRelease()
 {
 	if (image)
 	{
 		if (image->IsReady())
 			image->Get05();
-		SetImage(0);
+		SetOutput(0);
 	}
 	delete this;
 }
 
 #pragma code_seg(".text$0090C85B")
-bool cClassCA316C55::SetImage(cIGimexImage *img)
+bool cClassCA316C55::SetOutput(cIGimexImage *img)
 {
 	if (opened)
-		Close();
+		EndWrite();
 	bool ok = false;
 	if (img)
 	{
@@ -290,7 +290,7 @@ bool cClassCA316C55::OpenInner(unsigned x)
 }
 
 #pragma code_seg(".text$0090C960")
-bool cClassCA316C55::Close()
+bool cClassCA316C55::EndWrite()
 {
 	if (!opened)
 		return false;
@@ -328,7 +328,7 @@ cClassCA316C55::cClassCA316C55() : image(0), opened(false), aux2(0), handle(0), 
 }
 
 #pragma code_seg(".text$0090CAB2")
-bool cClassCA316C55::Attach(unsigned a, unsigned b)
+bool cClassCA316C55::BeginWrite(unsigned a, unsigned b)
 {
 	if (!opened && image)
 	{

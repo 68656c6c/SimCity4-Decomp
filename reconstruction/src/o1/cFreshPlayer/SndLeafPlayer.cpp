@@ -195,14 +195,14 @@ bool cFreshPlayer::Init()
 bool cFreshPlayer::StartWithVolume(uint32_t newVolume)
 {
 	SetVolume(newVolume);
-	return Start();
+	return Play();
 }
 
 #pragma code_seg(".text$00947167")
 bool cFreshPlayer::Stop()
 {
 	cRZCriticalSectionHolder lock(sLock);
-	return StopUnlocked();
+	return StopNoLock();
 }
 
 #pragma code_seg(".text$00947197")
@@ -295,7 +295,7 @@ void cFreshPlayer::FadeStep()
 		{
 			StopFade();
 			if (stopAfterFade)
-				StopUnlocked();
+				StopNoLock();
 		}
 		else if (fadeStep > 0 && newVolume >= fadeTarget)
 			StopFade();
@@ -303,7 +303,7 @@ void cFreshPlayer::FadeStep()
 }
 
 #pragma code_seg(".text$009476C3")
-void cFreshPlayer::UpdateCounts()
+void cFreshPlayer::UpdatePlayerInfo()
 {
 	cellCount = 0;
 	typeCount = 0;
@@ -332,7 +332,7 @@ void cFreshPlayer::UpdateCounts()
 }
 
 #pragma code_seg(".text$0094776D")
-bool cFreshPlayer::SetValue34(uint32_t value)
+bool cFreshPlayer::SetZoom(uint32_t value)
 {
 	if (loaded)
 		value34 = value;
@@ -340,7 +340,7 @@ bool cFreshPlayer::SetValue34(uint32_t value)
 }
 
 #pragma code_seg(".text$0094777F")
-bool cFreshPlayer::SetValue4088(uint32_t value)
+bool cFreshPlayer::SetPlayPercent(uint32_t value)
 {
 	if (loaded)
 		value4088 = value;
@@ -496,7 +496,7 @@ int32_t cFreshPlayer::GetLastRow()
 }
 
 #pragma code_seg(".text$009479D4")
-bool cFreshPlayer::SetSeed(uint32_t seed)
+bool cFreshPlayer::Reseed(uint32_t seed)
 {
 	random->Seed(seed);
 	value3C = 0;
@@ -508,11 +508,11 @@ bool cFreshPlayer::SetSeed(uint32_t seed)
 	value60 = 0;
 	value64 = 0;
 	value68 = 0;
-	UpdateCounts();
+	UpdatePlayerInfo();
 	if (started)
 	{
 		Stop();
-		Start();
+		Play();
 	}
 	return true;
 }
@@ -529,7 +529,7 @@ bool cFreshPlayer::SetGridFlag(uint32_t row, uint32_t col, bool flag)
 }
 
 #pragma code_seg(".text$00947A55")
-bool cFreshPlayer::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
+bool cFreshPlayer::SetDivision3DPosition(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
 {
 	if (row < 3 && col < 3)
 	{
@@ -591,7 +591,7 @@ bool cFreshPlayer::Shutdown()
 }
 
 #pragma code_seg(".text$00947DB8")
-bool cFreshPlayer::Start()
+bool cFreshPlayer::Play()
 {
 	cRZCriticalSectionHolder lock(sLock);
 	if (loaded)
@@ -607,11 +607,11 @@ bool cFreshPlayer::Start()
 				value44 = data->value34 - 1;
 			value3C = value44;
 			value40 = value44;
-			UpdateCounts();
+			UpdatePlayerInfo();
 			timer = new cRZTimer(4);
 			timer->Start();
-			SetY(data->x);
-			SetX(data->y);
+			SetXPos(data->x);
+			SetYPos(data->y);
 			started = true;
 			if (GetService913C9E())
 				GetService913C9E()->RegisterTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
@@ -621,7 +621,7 @@ bool cFreshPlayer::Start()
 }
 
 #pragma code_seg(".text$00947E90")
-bool cFreshPlayer::StopUnlocked()
+bool cFreshPlayer::StopNoLock()
 {
 	if (loaded && started)
 	{
@@ -648,14 +648,14 @@ bool cFreshPlayer::StopUnlocked()
 }
 
 #pragma code_seg(".text$009482C5")
-bool cFreshPlayer::StartCell(int32_t cellX, int32_t cellY)
+bool cFreshPlayer::ToggleCell(int32_t cellX, int32_t cellY)
 {
 	if (cells[cellX][cellY]->IsPlaying())
 		StopCell(cellX, cellY);
 	else
 	{
 		cBDDA72DDCellObj *cell = cells[cellX][cellY];
-		if (CanStart(cell))
+		if (CalculateCellplayer3DPosition(cell))
 		{
 			cell->SetData(data->cells[cellX][cellY]);
 			cell->Start();
@@ -671,7 +671,7 @@ void cFreshPlayer::FadeCallback(void *owner)
 }
 
 #pragma code_seg(".text$0094832A")
-bool cFreshPlayer::FadeTo(uint32_t time, int32_t newVolume, bool stopAfter)
+bool cFreshPlayer::FadeVolume(uint32_t time, int32_t newVolume, bool stopAfter)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	cRZTimer unused(4);
@@ -700,7 +700,7 @@ bool cFreshPlayer::FadeTo(uint32_t time, int32_t newVolume, bool stopAfter)
 }
 
 #pragma code_seg(".text$00948420")
-bool cFreshPlayer::SetValue24(uint32_t value)
+bool cFreshPlayer::SetTempo(uint32_t value)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	bool ok = IsStarted() && value24 != value;
@@ -719,7 +719,7 @@ bool cFreshPlayer::SetValue24(uint32_t value)
 }
 
 #pragma code_seg(".text$009484A0")
-bool cFreshPlayer::SetY(uint32_t value)
+bool cFreshPlayer::SetXPos(uint32_t value)
 {
 	if (loaded)
 	{
@@ -736,13 +736,13 @@ bool cFreshPlayer::SetY(uint32_t value)
 		if (pos >= height)
 			pos = height - 1;
 		y = pos;
-		UpdateCounts();
+		UpdatePlayerInfo();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$00948504")
-bool cFreshPlayer::SetX(uint32_t value)
+bool cFreshPlayer::SetYPos(uint32_t value)
 {
 	if (loaded)
 	{
@@ -759,7 +759,7 @@ bool cFreshPlayer::SetX(uint32_t value)
 		if (pos < 0)
 			pos = 0;
 		x = pos;
-		UpdateCounts();
+		UpdatePlayerInfo();
 	}
 	return true;
 }
@@ -771,7 +771,7 @@ void cFreshPlayer::SetObject4140(cIGZUnknown *object)
 }
 
 #pragma code_seg(".text$00948B7F")
-cFreshScore *cFreshPlayer::GetData(uint32_t)
+cFreshScore *cFreshPlayer::GetScore(uint32_t)
 {
 	return data;
 }
@@ -783,7 +783,7 @@ bool cFreshPlayer::IsStarted()
 }
 
 #pragma code_seg(".text$00948B89")
-cBDDA72DDCellObj *cFreshPlayer::GetCell(int32_t cellX, int32_t cellY, uint32_t)
+cBDDA72DDCellObj *cFreshPlayer::GetCellPlayer(int32_t cellX, int32_t cellY, uint32_t)
 {
 	return cells[cellX][cellY];
 }
@@ -816,26 +816,26 @@ void cFreshPlayer::SetFlag4090(bool flag)
 }
 
 #pragma code_seg(".text$00948BDD")
-void cFreshPlayer::SetTriple(const cGZPersistResourceKey &value)
+void cFreshPlayer::SetKey(const cGZPersistResourceKey &value)
 {
 	triple = value;
 }
 
 #pragma code_seg(".text$00948BFA")
-const cGZPersistResourceKey &cFreshPlayer::GetTriple()
+const cGZPersistResourceKey &cFreshPlayer::GetKey()
 {
 	return triple;
 }
 
 #pragma code_seg(".text$00948C11")
-bool cFreshPlayer::Load(const cIGZString &path, uint32_t)
+bool cFreshPlayer::LoadScore(const cIGZString &path, uint32_t)
 {
 	cRZString copy(path);
 	return LoadPath(copy);
 }
 
 #pragma code_seg(".text$00948E0B")
-bool cFreshPlayer::SetDataAndName(cFreshScore *newData, const cRZString &newName)
+bool cFreshPlayer::Init(cFreshScore *newData, const cRZString &newName)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	data = newData;
@@ -851,7 +851,7 @@ bool cFreshPlayer::GetName(cRZString &out)
 }
 
 #pragma code_seg(".text$00947AD9")
-bool cFreshPlayer::CanStart(cBDDA72DDCellObj *cell)
+bool cFreshPlayer::CalculateCellplayer3DPosition(cBDDA72DDCellObj *cell)
 {
 	uint32_t count = 0;
 	for (uint32_t row = 0; row < mode40B4 + 1; row++)
@@ -945,10 +945,10 @@ int32_t cFreshPlayer::RateCell(int32_t cellX, int32_t cellY, int32_t type)
 }
 
 #pragma code_seg(".text$00947C38")
-bool cFreshPlayer::LoadFromId(const cGZPersistResourceKey &key)
+bool cFreshPlayer::Init(const cGZPersistResourceKey &key)
 {
 	bool result = false;
-	SetTriple(key);
+	SetKey(key);
 	cResManPtrW3 resMan;
 	if (resMan)
 	{

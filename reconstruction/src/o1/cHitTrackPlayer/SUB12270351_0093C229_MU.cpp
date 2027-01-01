@@ -294,7 +294,7 @@ public:
 	virtual uint32_t Slot23() = 0;                               // 23
 	virtual bool HandleTimerCallback_0093C229(uint32_t elapsed) = 0;                   // 24
 	virtual bool Slot25(uint32_t, uint32_t) = 0;                 // 25
-	virtual bool Slot26_0093C229(uint32_t) = 0;                           // 26
+	virtual bool SetTrackDataEntryPoint_0093C229(uint32_t) = 0;           // 26
 	virtual bool Slot27(uint32_t, uint32_t) = 0;                 // 27
 	virtual bool Slot28() = 0;                                   // 28
 	virtual bool SetProperty19_0093C229(uint32_t) = 0;                    // 29
@@ -366,7 +366,7 @@ public:
 	virtual uint32_t Slot23();
 	virtual bool HandleTimerCallback_0093C229(uint32_t elapsed);
 	virtual bool Slot25(uint32_t, uint32_t);
-	virtual bool Slot26_0093C229(uint32_t);
+	virtual bool SetTrackDataEntryPoint_0093C229(uint32_t);
 	virtual bool Slot27(uint32_t, uint32_t);
 	virtual bool Slot28();
 	virtual bool SetProperty19_0093C229(uint32_t);
@@ -376,12 +376,12 @@ public:
 	virtual uint32_t Slot33(uint32_t);
 
 	// property store
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet);
-	virtual uint32_t GetProperty(uint32_t id);
-	virtual void Set05(uint32_t id, bool quiet);
-	virtual bool Get06(uint32_t id);
-	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet);
-	virtual float GetFloatProperty(uint32_t id);
+	virtual bool SetRegisterVal(uint32_t id, uint32_t value, bool quiet);
+	virtual uint32_t GetRegisterVal(uint32_t id);
+	virtual void ClearRegisterVal(uint32_t id, bool quiet);
+	virtual bool HasRegisterVal(uint32_t id);
+	virtual bool SetRegisterFloat(uint32_t id, float value, bool quiet);
+	virtual float GetRegisterFloat(uint32_t id);
 
 	// 0x306077D2
 	virtual cI206077D2 *AsPrimary();
@@ -442,7 +442,7 @@ public:
 	// 0xDD583E2D
 	virtual cIdSet GetIds();
 	virtual bool AddId(uint32_t id);
-	virtual bool RemoveId(uint32_t id);
+	virtual bool RemoveSource(uint32_t id);
 	virtual bool ClearIds();
 	virtual bool Changed();
 	// 0xE9D00A9A
@@ -520,17 +520,17 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		int a = CheckedRegId_0093C229(*ip++);
 		int b = CheckedRegId_0093C229(*ip++);
-		uint32_t value = GetProperty(b);
-		a7c->SetProperty(a, value, false);
+		uint32_t value = GetRegisterVal(b);
+		a7c->SetRegisterVal(a, value, false);
 		break;
 	}
 	case 92:
-		a80->Play(GetProperty(0xFF141C48), GetProperty(0xFF9250B3), GetProperty(0xFF9EC945), GetProperty(0xFF1885BE));
+		a80->Play(GetRegisterVal(0xFF141C48), GetRegisterVal(0xFF9250B3), GetRegisterVal(0xFF9EC945), GetRegisterVal(0xFF1885BE));
 		break;
 	case 83:
 	{
 		cRZSysServPtrGame<cIGZServiceBB1BD9A8_0093C229, 0xBB1BD9A8, 0x1B2CE671> service;
-		uint32_t value = GetProperty(0xFFAE9DDB);
+		uint32_t value = GetRegisterVal(0xFFAE9DDB);
 		service->Slot39(static_cast<cI206077D2 *>(this), value);
 		break;
 	}
@@ -543,12 +543,12 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 1:
 	{
 		int a = CheckedRegId_0093C229(*ip++);
-		uint32_t patch = GetProperty(a);
+		uint32_t patch = GetRegisterVal(a);
 		int b = CheckedRegId_0093C229(*ip++);
-		f48 = GetProperty(b);
+		f48 = GetRegisterVal(b);
 		if (!NoteOn_0093C229(patch))
 		{
-			GetProperty(0xFFAEC905);
+			GetRegisterVal(0xFFAEC905);
 			TRK_LOG_0093C229("Could not set patch - file or resource not found");
 		}
 		break;
@@ -564,7 +564,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 4:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdLoadb");
-		if (!SetProperty(r, *ip++, false))
+		if (!SetRegisterVal(r, *ip++, false))
 			TRK_LOG_0093C229("Could not set register at kTrackCmdLoadb");
 		break;
 	}
@@ -573,7 +573,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdLoadl");
 		uint32_t value = *(const uint32_t *)ip;
 		ip += 4;
-		if (!SetProperty(r, value, false))
+		if (!SetRegisterVal(r, value, false))
 			TRK_LOG_0093C229("Could not set register at kTrackCmdLoadl");
 		break;
 	}
@@ -583,8 +583,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		ip += 4;
 		uint32_t src = *(const uint32_t *)ip;
 		ip += 4;
-		uint32_t value = GetProperty(src);
-		if (!SetProperty(dest, value, false))
+		uint32_t value = GetRegisterVal(src);
+		if (!SetRegisterVal(dest, value, false))
 			TRK_LOG_0093C229("Could not set local property at kTrackCmdSetDirect");
 		break;
 	}
@@ -594,9 +594,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		ip += 4;
 		uint32_t src = *(const uint32_t *)ip;
 		ip += 4;
-		uint32_t id = GetProperty(src);
-		uint32_t value = GetProperty(id);
-		if (!SetProperty(dest, value, false))
+		uint32_t id = GetRegisterVal(src);
+		uint32_t value = GetRegisterVal(id);
+		if (!SetRegisterVal(dest, value, false))
 			TRK_LOG_0093C229("Could not set local property at kTrackCmdSetIndirect");
 		break;
 	}
@@ -605,8 +605,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdSet Dest");
 		TRK_REG_0093C229(src, "TRACK ERROR: kTrackCmdSet Src");
-		uint32_t value = GetProperty(src);
-		if (!SetProperty(dest, value, false))
+		uint32_t value = GetRegisterVal(src);
+		if (!SetRegisterVal(dest, value, false))
 			TRK_LOG_0093C229("Could not set local property at kTrackCmdSet");
 		break;
 	}
@@ -614,8 +614,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdSetLocalTarget Dest");
 		TRK_REG_0093C229(src, "TRACK ERROR: kTrackCmdSetLocalTarget Src");
-		uint32_t value = GetProperty(src);
-		if (a84 && !a84->SetProperty(dest, value, false))
+		uint32_t value = GetRegisterVal(src);
+		if (a84 && !a84->SetRegisterVal(dest, value, false))
 			TRK_LOG_0093C229("Could not set register at kTrackCmdSetLocalTarget");
 		break;
 	}
@@ -623,17 +623,17 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdSetTargetLocal Dest");
 		TRK_REG_0093C229(src, "TRACK ERROR: kTrackCmdSetTargetLocal Src");
-		uint32_t value = GetProperty(src);
-		if (!SetProperty(dest, value, false))
+		uint32_t value = GetRegisterVal(src);
+		if (!SetRegisterVal(dest, value, false))
 			TRK_LOG_0093C229("Could not set local property at kTrackCmdSetTargetLocal");
 		break;
 	}
 	case 86:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdSetLocalGlobal Dest");
-		uint32_t key = GetProperty(a);
+		uint32_t key = GetRegisterVal(a);
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdSetLocalGlobal Src");
-		uint32_t value = GetProperty(b);
+		uint32_t value = GetRegisterVal(b);
 		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
 		cRZAutoRefCount<cIGlobalCache_0093C229> cache;
 		if (!service->GetObjectD8Ref(reinterpret_cast<cIGZUnknown **>(&cache.p)))
@@ -654,22 +654,22 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 			TRK_LOG_0093C229("Could not get global property cache at kTrackCmdSetGlobalLocal");
 		else if (!cache->GetGlobal(id, &value))
 			TRK_LOG_0093C229("Could not get global property at kTrackCmdSetGlobalLocal");
-		if (!SetProperty(dest, value.value, false))
+		if (!SetRegisterVal(dest, value.value, false))
 			TRK_LOG_0093C229("Could not set local property at kTrackCmdSetGlobalLocal");
 		break;
 	}
 	case 47:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdInc Dest");
-		uint32_t value = GetProperty(r) + 1;
-		SetProperty(r, value, false);
+		uint32_t value = GetRegisterVal(r) + 1;
+		SetRegisterVal(r, value, false);
 		break;
 	}
 	case 48:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdDec Dest");
-		uint32_t value = GetProperty(r) - 1;
-		SetProperty(r, value, false);
+		uint32_t value = GetRegisterVal(r) - 1;
+		SetRegisterVal(r, value, false);
 		break;
 	}
 	case 13:
@@ -721,7 +721,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 9:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdWait");
-		f44 = GetProperty(r);
+		f44 = GetRegisterVal(r);
 		break;
 	}
 	case 11:
@@ -735,8 +735,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitEq Src");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitEq Dest");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (av != bv)
 		{
 			ip -= 3;
@@ -748,8 +748,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitNe Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitNe Src");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (av == bv)
 		{
 			ip -= 3;
@@ -761,8 +761,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitGt Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitGt lDestRegNum");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (!(av > bv))
 		{
 			ip -= 3;
@@ -774,8 +774,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitLt Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitLt lDestRegNum");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (!(av < bv))
 		{
 			ip -= 3;
@@ -787,8 +787,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitGe Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitGe lDestRegNum");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (!(av >= bv))
 		{
 			ip -= 3;
@@ -800,8 +800,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdWaitLe Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdWaitLe lDestRegNum");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		if (!(av <= bv))
 		{
 			ip -= 3;
@@ -812,7 +812,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 14:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdTest");
-		CompareInt_0093C229(GetProperty(r), 0);
+		CompareInt_0093C229(GetRegisterVal(r), 0);
 		break;
 	}
 	case 85:
@@ -820,9 +820,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdTextX Dest");
 		TRK_REG_0093C229(lowReg, "TRACK ERROR: kTrackCmdTextX Min");
 		int highReg = CheckedRegId_0093C229(*ip++);
-		int value = GetProperty(dest);
-		int low = GetProperty(lowReg);
-		int high = GetProperty(highReg);
+		int value = GetRegisterVal(dest);
+		int low = GetRegisterVal(lowReg);
+		int high = GetRegisterVal(highReg);
 		cmpGt = value < high;
 		cmpLt = value > low;
 		cmpEq = (value < low || value > high) ? 1 : 0;
@@ -832,8 +832,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdCmp Dest");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdCmp Src");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		CompareInt_0093C229(av, bv);
 		break;
 	}
@@ -889,56 +889,56 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdAdd lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdAdd lSrcReg");
-		int value = GetProperty(a);
-		value += GetProperty(b);
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value += GetRegisterVal(b);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 17:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdSub lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdSub lSrcReg");
-		int value = GetProperty(a);
-		value -= GetProperty(b);
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value -= GetRegisterVal(b);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 18:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdDiv lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdDiv lSrcReg");
-		int value = GetProperty(a);
-		value /= static_cast<int>(GetProperty(b));
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value /= static_cast<int>(GetRegisterVal(b));
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 19:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdMul lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdMul lSrcReg");
-		int value = GetProperty(a);
-		value *= GetProperty(b);
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value *= GetRegisterVal(b);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 21:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdLess lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdLess lSrcReg");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		int result = av < bv;
-		SetProperty(a, result, false);
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 22:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdGreater lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdGreater lSrcReg");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		int result = av > bv;
-		SetProperty(a, result, false);
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 40:
@@ -946,51 +946,51 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		// (the original computes a > b here, the same as Greater)
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdAnd lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdAnd lSrcReg");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		int result = av > bv;
-		SetProperty(a, result, false);
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 41:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdNand lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdNand lSrcReg");
-		int result = !(GetProperty(a) && GetProperty(b));
-		SetProperty(a, result, false);
+		int result = !(GetRegisterVal(a) && GetRegisterVal(b));
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 42:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdOr lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdOr lSrcReg");
-		int value = GetProperty(a);
-		value |= GetProperty(b);
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value |= GetRegisterVal(b);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 43:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdNor lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdNor lSrcReg");
-		int result = !(GetProperty(a) || GetProperty(b));
-		SetProperty(a, result, false);
+		int result = !(GetRegisterVal(a) || GetRegisterVal(b));
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 44:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdXor lDestReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdXor lSrcReg");
-		int value = GetProperty(a);
-		value ^= GetProperty(b);
-		SetProperty(a, value, false);
+		int value = GetRegisterVal(a);
+		value ^= GetRegisterVal(b);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 23:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdNot lDestReg");
-		int result = !GetProperty(a);
-		SetProperty(a, result, false);
+		int result = !GetRegisterVal(a);
+		SetRegisterVal(a, result, false);
 		break;
 	}
 	case 24:
@@ -998,19 +998,19 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdRand lDestReg");
 		TRK_REG_0093C229(lowReg, "TRACK ERROR: kTrackCmdRand lMinReg");
 		TRK_REG_0093C229(highReg, "TRACK ERROR: kTrackCmdRand lMaxReg");
-		int low = GetProperty(lowReg);
-		int high = GetProperty(highReg);
+		int low = GetRegisterVal(lowReg);
+		int high = GetRegisterVal(highReg);
 		int value = RZGetServiceBB1BD9A8_0093C229()->Random(high, low);
-		SetProperty(a, value, false);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 25:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdRand lDestReg");
-		int value = GetProperty(a);
+		int value = GetRegisterVal(a);
 		if (value < 0)
 			value = -value;
-		SetProperty(a, value, false);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 45:
@@ -1018,9 +1018,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdMax lDestReg");
 		int limit = *(const int *)ip;
 		ip += 4;
-		int value = GetProperty(a);
+		int value = GetRegisterVal(a);
 		if (value > limit)
-			SetProperty(a, limit, false);
+			SetRegisterVal(a, limit, false);
 		break;
 	}
 	case 46:
@@ -1028,15 +1028,15 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdMin lDestReg");
 		int limit = *(const int *)ip;
 		ip += 4;
-		int value = GetProperty(a);
+		int value = GetRegisterVal(a);
 		if (value < limit)
-			SetProperty(a, limit, false);
+			SetRegisterVal(a, limit, false);
 		break;
 	}
 	case 28:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdAssert lDestReg");
-		if (GetProperty(a) == 0)
+		if (GetRegisterVal(a) == 0)
 			Stop();
 		break;
 	}
@@ -1047,9 +1047,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdGetVar lMaxReg");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdGetVar lSrcReg");
-		uint32_t id = GetProperty(b);
-		uint32_t value = GetProperty(id);
-		SetProperty(a, value, false);
+		uint32_t id = GetRegisterVal(b);
+		uint32_t value = GetRegisterVal(id);
+		SetRegisterVal(a, value, false);
 		break;
 	}
 	case 32:
@@ -1062,15 +1062,15 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdCallback lRegId1");
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdCallback lRegId2");
-		int av = GetProperty(a);
-		int bv = GetProperty(b);
+		int av = GetRegisterVal(a);
+		int bv = GetRegisterVal(b);
 		RZGetServiceBB1BD9A8_0093C229()->Unknown27(av, bv);
 		break;
 	}
 	case 68:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSmartSetList lSrcReg");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		if (id)
 			a8c->CreateInto(id, 0xDB1ACFB2, ab0.AsPPVoid());
 		else
@@ -1082,7 +1082,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 69:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSeqGroupKill Src");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		cI206077D2 *object = 0;
 		RZGetServiceBB1BD9A8_0093C229()->Method38(id, &object);
 		if (object && object != AsIGZSnd_0093C229())
@@ -1092,18 +1092,18 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 				cITrack_0093C229 *track = 0;
 				object->QueryInterface(0xBB1BE367, (void **)&track);
 				cIPropertyStore *other = track->AsIGZSndRegisterSet();
-				if (!other->GetProperty(0xFF53DBF3))
+				if (!other->GetRegisterVal(0xFF53DBF3))
 					object->Kill();
-				else if (other->GetProperty(0xFF0AD592) && other->GetProperty(0xFF47F685) == 0xFF53DBF3)
+				else if (other->GetRegisterVal(0xFF0AD592) && other->GetRegisterVal(0xFF47F685) == 0xFF53DBF3)
 				{
 					ip = start;
 					f44 = 2;
 				}
 				else
 				{
-					other->SetProperty(0xFFD1C82F, 0xC350, false);
-					other->SetProperty(0xFF47F685, 0xFF53DBF3, false);
-					other->SetProperty(0xFF0AD592, 1, false);
+					other->SetRegisterVal(0xFFD1C82F, 0xC350, false);
+					other->SetRegisterVal(0xFF47F685, 0xFF53DBF3, false);
+					other->SetRegisterVal(0xFF0AD592, 1, false);
 					ip = start;
 					f44 = 2;
 				}
@@ -1119,7 +1119,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 71:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSeqGroupReturn lSrcReg");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		if (id == 0)
 		{
 			TRK_LOG_0093C229("kTrackCmdSeqGroupKill: No group ID");
@@ -1140,7 +1140,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	{
 		TRK_REG_0093C229(src, "TRACK ERROR: kTrackCmdSeqGroupTrackId lSrcReg");
 		int dest = CheckedRegId_0093C229(*ip++);
-		uint32_t id = GetProperty(src);
+		uint32_t id = GetRegisterVal(src);
 		if (id == 0)
 		{
 			TRK_LOG_0093C229("Illegal sequence group ID");
@@ -1150,20 +1150,20 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		cI206077D2 *object;
 		if (RZGetServiceBB1BD9A8_0093C229()->Method38(id, &object) && object)
 			state = object->GetID();
-		SetProperty(dest, state, false);
+		SetRegisterVal(dest, state, false);
 		break;
 	}
 	case 35:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSmartAdd lSrcReg");
-		uint32_t value = GetProperty(r);
+		uint32_t value = GetRegisterVal(r);
 		ab0->Add(value);
 		break;
 	}
 	case 36:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSmartRemove lSrcReg");
-		uint32_t value = GetProperty(r);
+		uint32_t value = GetRegisterVal(r);
 		ab0->Remove(value);
 		break;
 	}
@@ -1173,7 +1173,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 38:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSmartSetCrit lSrcReg");
-		uint32_t value = GetProperty(r);
+		uint32_t value = GetRegisterVal(r);
 		ab0->SetCriterion(value);
 		break;
 	}
@@ -1191,7 +1191,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 			break;
 		}
 		uint32_t value = ab0->Choose();
-		SetProperty(dest, value, false);
+		SetRegisterVal(dest, value, false);
 		break;
 	}
 	case 95:
@@ -1208,24 +1208,24 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 			TRK_LOG_0093C229("Attempt to index empty hitlist");
 			break;
 		}
-		int index = GetProperty(src);
+		int index = GetRegisterVal(src);
 		if (index >= (int)ab0->GetCount())
 			index = ab0->GetCount() - 1;
 		uint32_t value;
 		ab0->GetAt(index, &value);
-		SetProperty(dest, value, false);
+		SetRegisterVal(dest, value, false);
 		break;
 	}
 	case 49:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdPrintReg lSrcReg");
-		GetProperty(r);
+		GetRegisterVal(r);
 		break;
 	}
 	case 50:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdPlayTrack Src");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		if (id == 0)
 		{
 			TRK_LOG_0093C229("Attempt to playtrack 0");
@@ -1237,7 +1237,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 51:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdKillTrack Src");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		if (id)
 		{
 			cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
@@ -1250,7 +1250,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 	case 90:
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdKillTrack Src");
-		uint32_t id = GetProperty(r);
+		uint32_t id = GetRegisterVal(r);
 		if (id == 0)
 			break;
 		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
@@ -1262,35 +1262,35 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdKillTrack Dest");
 		CheckedRegId_0093C229(*ip++);
 		TRK_REG_0093C229(parm, "TRACK ERROR: kTrackCmdKillTrack Parm");
-		uint32_t object = GetProperty(0xFFB4335C);
+		uint32_t object = GetRegisterVal(0xFFB4335C);
 		if (!object)
 		{
 			TRK_LOG_0093C229("App data request has no game object id\n");
 			break;
 		}
-		uint32_t parameter = GetProperty(parm);
+		uint32_t parameter = GetRegisterVal(parm);
 		uint32_t result;
 		if (!RZGetServiceBB1BD9A8_0093C229()->Method32(object, parameter, &result))
 		{
 			TRK_LOG_0093C229("Illegal source parameter request");
 			break;
 		}
-		SetProperty(dest, result, false);
+		SetRegisterVal(dest, result, false);
 		break;
 	}
 	case 89:
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdKillTrack Dest");
-		uint32_t av = GetProperty(a);
+		uint32_t av = GetRegisterVal(a);
 		CheckedRegId_0093C229(*ip++);
-		uint32_t object = GetProperty(0xFFB4335C);
+		uint32_t object = GetRegisterVal(0xFFB4335C);
 		if (!object)
 		{
 			TRK_LOG_0093C229("App data request has no game object id\n");
 			break;
 		}
 		TRK_REG_0093C229(c, "TRACK ERROR: kTrackCmdKillTrack Parm");
-		uint32_t cv = GetProperty(c);
+		uint32_t cv = GetRegisterVal(c);
 		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
 		cRZAutoRefCount<cIGlobalCache_0093C229> cache;
 		if (!service->GetObjectD8Ref(reinterpret_cast<cIGZUnknown **>(&cache.p)))

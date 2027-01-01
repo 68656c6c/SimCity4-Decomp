@@ -119,7 +119,7 @@ void cFreshPlayer::Tick(uint32_t)
 					if (ok)
 					{
 						cBDDA72DDCellObj *cell = cells[px][py];
-						if (CanStart(cell))
+						if (CalculateCellplayer3DPosition(cell))
 						{
 							gTickA8++;
 							cell->SetData(data->cells[px][py]);

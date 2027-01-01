@@ -216,7 +216,7 @@ public:
 	virtual uint32_t Slot23() = 0;                               // 23
 	virtual bool HandleTimerCallback(uint32_t elapsed) = 0;                   // 24
 	virtual bool Slot25(uint32_t, uint32_t) = 0;                 // 25
-	virtual bool Slot26(uint32_t) = 0;                           // 26
+	virtual bool SetTrackDataEntryPoint(uint32_t) = 0;           // 26
 	virtual bool Slot27(uint32_t, uint32_t) = 0;                 // 27
 	virtual bool Slot28() = 0;                                   // 28
 	virtual bool SetProperty19(uint32_t) = 0;                    // 29
@@ -271,7 +271,7 @@ public:
 	virtual uint32_t Slot23();
 	virtual bool HandleTimerCallback(uint32_t elapsed);
 	virtual bool Slot25(uint32_t, uint32_t);
-	virtual bool Slot26(uint32_t);
+	virtual bool SetTrackDataEntryPoint(uint32_t);
 	virtual bool Slot27(uint32_t, uint32_t);
 	virtual bool Slot28();
 	virtual bool SetProperty19(uint32_t);
@@ -281,12 +281,12 @@ public:
 	virtual uint32_t Slot33(uint32_t);
 
 	// property store
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet);
-	virtual uint32_t GetProperty(uint32_t id);
-	virtual void Set05(uint32_t id, bool quiet);
-	virtual bool Get06(uint32_t id);
-	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet);
-	virtual float GetFloatProperty(uint32_t id);
+	virtual bool SetRegisterVal(uint32_t id, uint32_t value, bool quiet);
+	virtual uint32_t GetRegisterVal(uint32_t id);
+	virtual void ClearRegisterVal(uint32_t id, bool quiet);
+	virtual bool HasRegisterVal(uint32_t id);
+	virtual bool SetRegisterFloat(uint32_t id, float value, bool quiet);
+	virtual float GetRegisterFloat(uint32_t id);
 
 	// 0x306077D2
 	virtual cI206077D2 *AsPrimary();
@@ -347,7 +347,7 @@ public:
 	// 0xDD583E2D
 	virtual cIdSet GetIds();
 	virtual bool AddId(uint32_t id);
-	virtual bool RemoveId(uint32_t id);
+	virtual bool RemoveSource(uint32_t id);
 	virtual bool ClearIds();
 	virtual bool Changed();
 	// 0xE9D00A9A

@@ -206,11 +206,11 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void V3(); virtual void V4();
-	virtual bool SetTriple(const uint32_t *v);   // 5
-	virtual bool GetTriple(uint32_t *v);         // 6
+	virtual bool SetKey(const uint32_t *v);      // 5
+	virtual bool GetKey(uint32_t *v);            // 6
 	virtual bool V7();
 	virtual bool V8();
-	virtual bool HasBuffer();                    // 9
+	virtual bool IsOpen();                       // 9
 	virtual void V10();
 	virtual bool V11(void **a, uint32_t *b);
 	virtual bool Unlock();                       // 12
@@ -219,7 +219,7 @@ public:
 	virtual bool Forward();                      // 15
 	virtual char *GetName();                     // 16
 	virtual void V17();
-	virtual bool SetFlag(bool value);            // 18
+	virtual bool SetDataIsValid(bool value);     // 18
 	virtual void V19(); virtual void V20();
 	virtual ~cStmA();
 protected:
@@ -237,7 +237,7 @@ protected:
 };
 
 #pragma code_seg(".text$0096C024")
-bool cStmA::SetTriple(const uint32_t *v)
+bool cStmA::SetKey(const uint32_t *v)
 {
 	triple[0] = v[0];
 	triple[1] = v[1];
@@ -246,7 +246,7 @@ bool cStmA::SetTriple(const uint32_t *v)
 }
 
 #pragma code_seg(".text$0096C03E")
-bool cStmA::GetTriple(uint32_t *v)
+bool cStmA::GetKey(uint32_t *v)
 {
 	v[0] = triple[0];
 	v[1] = triple[1];
@@ -255,7 +255,7 @@ bool cStmA::GetTriple(uint32_t *v)
 }
 
 #pragma code_seg(".text$0096C058")
-bool cStmA::HasBuffer()
+bool cStmA::IsOpen()
 {
 	return buffer3C != 0;
 }
@@ -275,7 +275,7 @@ bool cStmA::Forward()
 }
 
 #pragma code_seg(".text$0096BEF8")
-bool cStmA::SetFlag(bool value)
+bool cStmA::SetDataIsValid(bool value)
 {
 	flag4C = value;
 	flag4D = true;
@@ -295,7 +295,7 @@ bool cStmA::Unlock()
 
 
 #pragma code_seg(".text$0096C43C")
-bool cStmC::SetTriple(const uint32_t *v)
+bool cStmC::SetKey(const uint32_t *v)
 {
 	triple[0] = v[0];
 	triple[1] = v[1];
@@ -319,7 +319,7 @@ bool cStmC::GetFlag4C()
 }
 
 #pragma code_seg(".text$0096C474")
-uint32_t cStmC::GetValue70()
+uint32_t cStmC::GetDataSize()
 {
 	return value70;
 }

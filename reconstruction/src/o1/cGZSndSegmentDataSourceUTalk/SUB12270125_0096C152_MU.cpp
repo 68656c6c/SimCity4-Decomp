@@ -50,7 +50,7 @@ public:
 	virtual bool SetTriple_0096C152(const uint32_t *v);
 	virtual bool GetTriple_0096C152(uint32_t *v);
 	virtual bool v7_0096C152();
-	virtual bool Free();
+	virtual bool Close();
 	virtual bool HasBuffer_0096C152();
 	virtual uint32_t GetSize_0096C152();
 	virtual bool Acquire(void **out, uint32_t *size);
@@ -66,7 +66,7 @@ public:
 	virtual ~cStmUTM_0096C152();
 
 	bool Parse_0096C152();   // 0x0096C1E1
-	void Reset();   // 0x0096C0EF
+	void CloseRecords();   // 0x0096C0EF
 
 	uint32_t refCount;                   // +4
 	cGZPersistResourceKey key;            // +0x08

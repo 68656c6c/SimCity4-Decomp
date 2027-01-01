@@ -61,6 +61,6 @@ bool cFreshPlayer::LoadFile(const cRZString &directory, const cRZString &fileNam
 	data = new cFreshScore;
 	sStr path((std::string)(directory + fileName));
 	((sData5C *)data)->Load(path);
-	return SetDataAndName(data, directory);
+	return Init(data, directory);
 }
 
