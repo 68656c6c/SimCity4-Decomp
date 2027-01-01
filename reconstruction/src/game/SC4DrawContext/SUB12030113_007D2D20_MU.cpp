@@ -1,10 +1,4 @@
-#ifndef VP
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#endif
+#include "cIGZGDriver.h"
 struct G995l_Xf_007D2D20 {
     unsigned char serial; unsigned char flags; char unknown_0x02[2]; float m[13];
     __forceinline G995l_Xf_007D2D20 &operator=(const G995l_Xf_007D2D20 &o) {
@@ -15,10 +9,9 @@ struct G995l_Xf_007D2D20 {
     }
 };
 struct G995l_Cam_007D2D20 { G995l_Xf_007D2D20* ViewXform(); };
-struct G995l_Dev_007D2D20 { V16 V16 V4 V4 V1 virtual void SetModelView(float*); };
 struct G995l_DC_007D2D20 {
     char unknown_0x00[0x30];
-    G995l_Dev_007D2D20 *mDev;      // 0x30
+    cIGZGDriver *mDev;      // 0x30
     char unknown_0x34[8];
     G995l_Cam_007D2D20 *mCam;      // 0x3c
     char pad_0x40[0x138 - 0x40];
@@ -47,7 +40,7 @@ void G995l_DC_007D2D20::ResetModelViewTransform()
             *++q = t[2]; *++q = t[5]; *++q = t[8];
         }
         *++q = 0.0f; *++q = t[9]; *++q = t[10]; *++q = t[11]; *++q = 1.0f;
-        mDev->SetModelView(mMat);
+        mDev->LoadMatrix(mMat);
         mValid = true;
     }
 }

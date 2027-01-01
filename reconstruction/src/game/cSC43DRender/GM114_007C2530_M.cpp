@@ -1,5 +1,5 @@
-struct G114D_R_007C2530 { virtual void s0(); virtual void s1(); virtual void s2(); virtual int Snap(int a, int b, int c, int d, int e); };
-extern G114D_R_007C2530 *DAT_00b4e1f4;
+#include "cIGZGBufferRegionExtension.h"
+extern cIGZGSnapshotExtension *DAT_00b4e1f4;
 struct G114D_007C2530 {
  char unknown_0x00[0x68]; int w; int h;
  bool M(int *out, int unused);
@@ -8,8 +8,8 @@ struct G114D_007C2530 {
 bool G114D_007C2530::M(int *out, int)
 {
   if (DAT_00b4e1f4) {
-    int r = DAT_00b4e1f4->Snap(0, 0, w, h, 0);
-    *out = r;
+    cIGZBuffer *r = DAT_00b4e1f4->CopyColorBuffer(0, 0, w, h, 0);
+    *out = reinterpret_cast<int>(r);
     return r != 0;
   }
   return false;

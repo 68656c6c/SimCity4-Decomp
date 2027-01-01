@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "cIGZGDriver.h"
 struct IShutdown_007C7070 : cIGZUnknown { virtual void s3_007C7070(); virtual void Shutdown(); };
 struct Dib_007C7070 : cIGZUnknown { bool Init(); };                        // 00648F00
 struct MsgServ_007C7070 { virtual bool QI_007C7070(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release();
@@ -16,10 +17,9 @@ struct Slot_007C7070;
 void ReleaseSlot_007C7070(Slot_007C7070** s);                                // 007C3B60
 void* NewArray_007C7070(unsigned n);                                // 005E55E0
 void DeleteArray_007C7070(void* p);                                 // 005E5620
-struct Pylons_007C7070;
-void RemovePylon_007C7070(Pylons_007C7070* p, int h);                        // 00604690
+void ReleaseCurrentTexture(cIGZGDriver *driver, int texture);   // 00604690
 extern MsgServ_007C7070* g_msgServ_b43ccc_007C7070;
-extern Pylons_007C7070* g_pylons_b4e1ec_007C7070;
+extern cIGZGDriver *DAT_00b4e1ec;
 
 struct Renderer_007C7070 {
     void* vt;
@@ -112,8 +112,8 @@ bool Renderer_007C7070::Shutdown()
         }
         if (f54)
         {
-            if (g_pylons_b4e1ec_007C7070)
-                RemovePylon_007C7070(g_pylons_b4e1ec_007C7070, f54);
+            if (DAT_00b4e1ec)
+                ReleaseCurrentTexture(DAT_00b4e1ec, f54);
             f54 = 0;
         }
         if (f88)
