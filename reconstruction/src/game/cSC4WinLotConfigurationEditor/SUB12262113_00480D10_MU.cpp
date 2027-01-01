@@ -1,182 +1,69 @@
 #include <algorithm>
 #include <string>
-#include <vector>
-#include "cRZString.h"
-#include "cGZPersistResourceKey.h"
-#include "cRZAutoRefCount.h"
-#include "cIGZWinGrid.h"
-#include "cISC4LotConfiguration.h"
-#include "cIGZWin.h"
+#include "cGZWinGrid.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinSpinner.h"
+#include "cSC4LotConfiguration.h"
+#include "cSC4WinLotConfigurationEditor.h"
 
-struct CellCoordinates { int column, row; };
+class cModalWindowHost_00480D10   // the object at 0x00B43CE0, the names are ours
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void EndModal(cIGZWin *window);                  // +0x18
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void StartModal(cIGZWin *window, bool value);    // +0x28
+};
+extern cModalWindowHost_00480D10 *DAT_00b43ce0_00480D10;
+extern cIGZWin *DAT_00b43dc8_00480D10;
 
-class cIGZWinCheckBox_00480D10
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void vfn_0x18_00480D10();
-	virtual void vfn_0x1c_00480D10();
-	virtual void vfn_0x20_00480D10();
-	virtual void SetChecked(bool checked);   // 0x24
-	virtual bool IsChecked();   // 0x28
-};
-class cIGZWinNumberEdit_00480D10
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x18
-	virtual void vfn_0x1c_00480D10();
-	virtual int GetValue();   // 0x20
-	virtual void SetValue(int value);   // 0x24
-};
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual void vfn_0x08_00480D10();
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void vfn_0x18_00480D10();
-	virtual void vfn_0x1c_00480D10();
-	virtual void vfn_0x20_00480D10();
-	virtual void vfn_0x24_00480D10();
-	virtual void vfn_0x28_00480D10();
-	virtual void vfn_0x2c_00480D10();
-	virtual void vfn_0x30_00480D10();
-	virtual void vfn_0x34_00480D10();
-	virtual void vfn_0x38_00480D10();
-	virtual void vfn_0x3c_00480D10();
-	virtual void vfn_0x40_00480D10();
-	virtual void vfn_0x44_00480D10();
-	virtual void vfn_0x48_00480D10();
-	virtual void vfn_0x4c_00480D10();
-	virtual void vfn_0x50_00480D10();
-	virtual void vfn_0x54_00480D10();
-	virtual void vfn_0x58_00480D10();
-	virtual void vfn_0x5c_00480D10();
-	virtual void vfn_0x60_00480D10();
-	virtual void vfn_0x64_00480D10();
-	virtual void vfn_0x68_00480D10();
-	virtual void vfn_0x6c_00480D10();
-	virtual void vfn_0x70_00480D10();
-	virtual void vfn_0x74_00480D10();
-	virtual void vfn_0x78_00480D10();
-	virtual void vfn_0x7c_00480D10();
-	virtual void vfn_0x80_00480D10();
-	virtual void vfn_0x84_00480D10();
-	virtual void vfn_0x88_00480D10();
-	virtual void vfn_0x8c_00480D10();
-	virtual void vfn_0x90_00480D10();
-	virtual void GZSetFocus(class cSC4WinLotConfigurationEditor_00480D10* window);   // 0x94
-	virtual void vfn_0x98_00480D10();
-	virtual void vfn_0x9c_00480D10();
-	virtual void vfn_0xa0_00480D10();
-	virtual uint32_t DoModalWin(cIGZWin* dialog);   // 0xa4
-};
-class cISC4App_00480D10
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual void vfn_0x08_00480D10();
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual void vfn_0x14_00480D10();
-	virtual void EndDialog(cIGZWin* dialog);   // 0x18
-	virtual void vfn_0x1c_00480D10();
-	virtual void vfn_0x20_00480D10();
-	virtual void vfn_0x24_00480D10();
-	virtual void BeginDialog(cIGZWin* dialog, bool modal);   // 0x28
-};
-class cSC4LotConfiguration_00480D10 : public cISC4LotConfiguration
-{
-public:
-	char pad_0x04[0x2c];
-	float maximumSlope;                     // 0x30
-	float minimumSlope;                     // 0x34
-	float maximumSlopeBeforeFoundation;                       // 0x38
-	uint8_t growthStage;                     // 0x3c
-	char pad_0x3d[7];
-	std::vector<bool> zoneTypes;        // 0x44
-	std::vector<bool> wealthTypes;         // 0x58
-	std::vector<bool> purposeTypes;      // 0x6c
-	char pad_0x80[0x0e];
-	uint8_t requiredRoads;                 // 0x8e
-};
-extern cIGZWin* gMainWindow_00480D10;   // 0x00B43DC8
-extern cISC4App_00480D10* gApp_00480D10;         // 0x00B43CE0
-cIGZWin* LoadDialog_00480D10(const cGZPersistResourceKey& key, cIGZWin* parent, uint32_t id);   // 0x005F9390
-void RZSprintf_00480D10(cRZString* out, const char* format, ...);   // 0x0090F574
+cIGZWin *SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
 
-class cSC4WinLotConfigurationEditor_00480D10
-{
-public:
-	bool DoSetLotCompatibilitiesUI();
-private:
-	void UpdateLotList_00480D10();   // 0x0047F0B0
-	void* vtable;
-	cIGZWinMgr* mWindowManager;        // 0x04
-	char pad_0x08[0x124];
-	bool mbLotChanged;               // 0x12c
-	char pad_0x12d[0x63];
-	cRZAutoRefCount<cSC4LotConfiguration_00480D10> mLotConfiguration;   // 0x190
-};
 #pragma code_seg(".text$00480D10")
-bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
+bool cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI()
 {
 	bool accepted = false;
 	cGZPersistResourceKey key(0, 0x96a006b0, 0xe9263d4d);
 	// The parent is a local of its own: at 0x00480D2B the key's address goes to eax while ecx still
-	// holds this (copied to esi only after the push). With gMainWindow_00480D10 written as the argument, this
+	// holds this (copied to esi only after the push). With DAT_00b43dc8_00480D10 written as the argument, this
 	// is copied first and the address goes to ecx. The other dialogs of this class (0x0047DDF0,
 	// 0x0047E650, 0x00480770, 0x00486BA0) start the same way.
-	cIGZWin* parent = gMainWindow_00480D10;
-	cIGZWin* dialog = LoadDialog_00480D10(key, parent, 0xe9264b49);
+	cIGZWin* parent = DAT_00b43dc8_00480D10;
+	cIGZWin* dialog = SC4CreateWindowFromScript(key, parent, 0xe9264b49);
 	if (dialog)
 	{
-		cIGZWinCheckBox_00480D10* waterBox = 0;
-		cIGZWinNumberEdit_00480D10* foundationSlopeEdit = 0;
-		cIGZWinNumberEdit_00480D10* maxSlopeEdit = 0;
-		cIGZWinNumberEdit_00480D10* minSlopeEdit = 0;
-		cIGZWinNumberEdit_00480D10* growthStageEdit = 0;
+		cIGZWinBtn* waterBox = 0;
+		cIGZWinSpinner* foundationSlopeEdit = 0;
+		cIGZWinSpinner* maxSlopeEdit = 0;
+		cIGZWinSpinner* minSlopeEdit = 0;
+		cIGZWinSpinner* growthStageEdit = 0;
 		cIGZWinGrid* zoneGrid = 0;
 		cIGZWinGrid* wealthGrid = 0;
 		cIGZWinGrid* purposeGrid = 0;
-		cIGZWinCheckBox_00480D10* roadBoxes[4] = { 0, 0, 0, 0 };
+		cIGZWinBtn* roadBoxes[4] = { 0, 0, 0, 0 };
 
 		if (dialog->GetChildAs(0x294053db, 0x8810, (void**)&waterBox))
-			waterBox->SetChecked(mLotConfiguration->IsCompatibleWithWater());
+			waterBox->SetChecked(lotConfiguration->IsCompatibleWithWater());
 		if (dialog->GetChildAs(0x294053da, 0x612ce0c3, (void**)&foundationSlopeEdit))
 		{
-			foundationSlopeEdit->SetValue((int)mLotConfiguration->GetMaximumSlopeBeforeFoundation());
-			foundationSlopeEdit->SetFlag(0x4000, false);
+			foundationSlopeEdit->SetValue((int)lotConfiguration->GetMaximumSlopeBeforeFoundation());
+			foundationSlopeEdit->SetSpinnerFlag(0x4000, false);
 		}
 		if (dialog->GetChildAs(0xe9b98665, 0x612ce0c3, (void**)&maxSlopeEdit))
 		{
-			maxSlopeEdit->SetValue((int)mLotConfiguration->GetMaximumSlope());
-			maxSlopeEdit->SetFlag(0x4000, false);
+			maxSlopeEdit->SetValue((int)lotConfiguration->GetMaximumSlope());
+			maxSlopeEdit->SetSpinnerFlag(0x4000, false);
 		}
 		if (dialog->GetChildAs(0xe9b98666, 0x612ce0c3, (void**)&minSlopeEdit))
 		{
-			minSlopeEdit->SetValue((int)mLotConfiguration->GetMinimumSlope());
-			minSlopeEdit->SetFlag(0x4000, false);
+			minSlopeEdit->SetValue((int)lotConfiguration->GetMinimumSlope());
+			minSlopeEdit->SetSpinnerFlag(0x4000, false);
 		}
 		if (dialog->GetChildAs(0xc9b981c9, 0x612ce0c3, (void**)&growthStageEdit))
 		{
-			growthStageEdit->SetValue(mLotConfiguration->GetGrowthStage());
-			growthStageEdit->SetFlag(0x4000, false);
+			growthStageEdit->SetValue(lotConfiguration->GetGrowthStage());
+			growthStageEdit->SetSpinnerFlag(0x4000, false);
 		}
 		if (dialog->GetChildAs(0x49405340, 0xdaa6b9be, (void**)&zoneGrid))
 		{
@@ -184,95 +71,95 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 			cRZString text;
 			zoneGrid->ActLikeAListbox(2, 32, 0);
 			zoneGrid->ClearSelection();
-			RZSprintf_00480D10(&number, "%d", 1);
+			number.Sprintf("%d", 1);
 			text = "Low Density Residential";
 			zoneGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[1])
+			if (lotConfiguration->zoneTypes[1])
 				zoneGrid->AddCellToSelection(0, 0, true);
-			RZSprintf_00480D10(&number, "%d", 2);
+			number.Sprintf("%d", 2);
 			text = "Medium Density Residential";
 			zoneGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[2])
+			if (lotConfiguration->zoneTypes[2])
 				zoneGrid->AddCellToSelection(0, 1, true);
-			RZSprintf_00480D10(&number, "%d", 3);
+			number.Sprintf("%d", 3);
 			text = "High Density Residential";
 			zoneGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[3])
+			if (lotConfiguration->zoneTypes[3])
 				zoneGrid->AddCellToSelection(0, 2, true);
-			RZSprintf_00480D10(&number, "%d", 4);
+			number.Sprintf("%d", 4);
 			text = "Low Density Commercial";
 			zoneGrid->SetCellTextValue(0, 3, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 3, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[4])
+			if (lotConfiguration->zoneTypes[4])
 				zoneGrid->AddCellToSelection(0, 3, true);
-			RZSprintf_00480D10(&number, "%d", 5);
+			number.Sprintf("%d", 5);
 			text = "Medium Density Commercial";
 			zoneGrid->SetCellTextValue(0, 4, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 4, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[5])
+			if (lotConfiguration->zoneTypes[5])
 				zoneGrid->AddCellToSelection(0, 4, true);
-			RZSprintf_00480D10(&number, "%d", 6);
+			number.Sprintf("%d", 6);
 			text = "High Density Commercial";
 			zoneGrid->SetCellTextValue(0, 5, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 5, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[6])
+			if (lotConfiguration->zoneTypes[6])
 				zoneGrid->AddCellToSelection(0, 5, true);
-			RZSprintf_00480D10(&number, "%d", 7);
+			number.Sprintf("%d", 7);
 			text = "Resource Industrial";
 			zoneGrid->SetCellTextValue(0, 6, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 6, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[7])
+			if (lotConfiguration->zoneTypes[7])
 				zoneGrid->AddCellToSelection(0, 6, true);
-			RZSprintf_00480D10(&number, "%d", 8);
+			number.Sprintf("%d", 8);
 			text = "Light Industrial";
 			zoneGrid->SetCellTextValue(0, 7, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 7, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[8])
+			if (lotConfiguration->zoneTypes[8])
 				zoneGrid->AddCellToSelection(0, 7, true);
-			RZSprintf_00480D10(&number, "%d", 9);
+			number.Sprintf("%d", 9);
 			text = "Heavy Industrial";
 			zoneGrid->SetCellTextValue(0, 8, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 8, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[9])
+			if (lotConfiguration->zoneTypes[9])
 				zoneGrid->AddCellToSelection(0, 8, true);
-			RZSprintf_00480D10(&number, "%d", 10);
+			number.Sprintf("%d", 10);
 			text = "Military";
 			zoneGrid->SetCellTextValue(0, 9, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 9, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[10])
+			if (lotConfiguration->zoneTypes[10])
 				zoneGrid->AddCellToSelection(0, 9, true);
-			RZSprintf_00480D10(&number, "%d", 11);
+			number.Sprintf("%d", 11);
 			text = "Airport";
 			zoneGrid->SetCellTextValue(0, 10, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 10, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[11])
+			if (lotConfiguration->zoneTypes[11])
 				zoneGrid->AddCellToSelection(0, 10, true);
-			RZSprintf_00480D10(&number, "%d", 12);
+			number.Sprintf("%d", 12);
 			text = "Seaport";
 			zoneGrid->SetCellTextValue(0, 11, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 11, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[12])
+			if (lotConfiguration->zoneTypes[12])
 				zoneGrid->AddCellToSelection(0, 11, true);
-			RZSprintf_00480D10(&number, "%d", 13);
+			number.Sprintf("%d", 13);
 			text = "Spaceport";
 			zoneGrid->SetCellTextValue(0, 12, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 12, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[13])
+			if (lotConfiguration->zoneTypes[13])
 				zoneGrid->AddCellToSelection(0, 12, true);
-			RZSprintf_00480D10(&number, "%d", 14);
+			number.Sprintf("%d", 14);
 			text = " Landfill";
 			zoneGrid->SetCellTextValue(0, 13, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 13, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[14])
+			if (lotConfiguration->zoneTypes[14])
 				zoneGrid->AddCellToSelection(0, 13, true);
-			RZSprintf_00480D10(&number, "%d", 15);
+			number.Sprintf("%d", 15);
 			text = "Plopped Building";
 			zoneGrid->SetCellTextValue(0, 14, number.c_str(), number.size(), true, 0);
 			zoneGrid->SetCellTextValue(1, 14, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->zoneTypes[15])
+			if (lotConfiguration->zoneTypes[15])
 				zoneGrid->AddCellToSelection(0, 14, true);
 		}
 		if (dialog->GetChildAs(0x49405342, 0xdaa6b9be, (void**)&wealthGrid))
@@ -281,23 +168,23 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 			cRZString text;
 			wealthGrid->ActLikeAListbox(2, 32, 0);
 			wealthGrid->ClearSelection();
-			RZSprintf_00480D10(&number, "%d", 1);
+			number.Sprintf("%d", 1);
 			text = "Low Wealth";
 			wealthGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
 			wealthGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->wealthTypes[1])
+			if (lotConfiguration->wealthTypes[1])
 				wealthGrid->AddCellToSelection(0, 0, true);
-			RZSprintf_00480D10(&number, "%d", 2);
+			number.Sprintf("%d", 2);
 			text = "Medium Wealth";
 			wealthGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
 			wealthGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->wealthTypes[2])
+			if (lotConfiguration->wealthTypes[2])
 				wealthGrid->AddCellToSelection(0, 1, true);
-			RZSprintf_00480D10(&number, "%d", 3);
+			number.Sprintf("%d", 3);
 			text = "High Wealth";
 			wealthGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
 			wealthGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->wealthTypes[3])
+			if (lotConfiguration->wealthTypes[3])
 				wealthGrid->AddCellToSelection(0, 2, true);
 		}
 		if (dialog->GetChildAs(0x49405343, 0xdaa6b9be, (void**)&purposeGrid))
@@ -306,104 +193,104 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 			cRZString text;
 			purposeGrid->ActLikeAListbox(2, 32, 0);
 			purposeGrid->ClearSelection();
-			RZSprintf_00480D10(&number, "%d", 1);
+			number.Sprintf("%d", 1);
 			text = "Residence";
 			purposeGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[1])
+			if (lotConfiguration->purposeTypes[1])
 				purposeGrid->AddCellToSelection(0, 0, true);
-			RZSprintf_00480D10(&number, "%d", 2);
+			number.Sprintf("%d", 2);
 			text = "Services";
 			purposeGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[2])
+			if (lotConfiguration->purposeTypes[2])
 				purposeGrid->AddCellToSelection(0, 1, true);
-			RZSprintf_00480D10(&number, "%d", 3);
+			number.Sprintf("%d", 3);
 			text = "Office";
 			purposeGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[3])
+			if (lotConfiguration->purposeTypes[3])
 				purposeGrid->AddCellToSelection(0, 2, true);
-			RZSprintf_00480D10(&number, "%d", 4);
+			number.Sprintf("%d", 4);
 			text = "Tourism";
 			purposeGrid->SetCellTextValue(0, 3, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 3, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[4])
+			if (lotConfiguration->purposeTypes[4])
 				purposeGrid->AddCellToSelection(0, 3, true);
-			RZSprintf_00480D10(&number, "%d", 5);
+			number.Sprintf("%d", 5);
 			text = "Agriculture";
 			purposeGrid->SetCellTextValue(0, 4, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 4, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[5])
+			if (lotConfiguration->purposeTypes[5])
 				purposeGrid->AddCellToSelection(0, 4, true);
-			RZSprintf_00480D10(&number, "%d", 6);
+			number.Sprintf("%d", 6);
 			text = "Processing";
 			purposeGrid->SetCellTextValue(0, 5, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 5, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[6])
+			if (lotConfiguration->purposeTypes[6])
 				purposeGrid->AddCellToSelection(0, 5, true);
-			RZSprintf_00480D10(&number, "%d", 7);
+			number.Sprintf("%d", 7);
 			text = "Manufacturing";
 			purposeGrid->SetCellTextValue(0, 6, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 6, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[7])
+			if (lotConfiguration->purposeTypes[7])
 				purposeGrid->AddCellToSelection(0, 6, true);
-			RZSprintf_00480D10(&number, "%d", 8);
+			number.Sprintf("%d", 8);
 			text = "High Tech";
 			purposeGrid->SetCellTextValue(0, 7, number.c_str(), number.size(), true, 0);
 			purposeGrid->SetCellTextValue(1, 7, text.c_str(), text.size(), true, 0);
-			if (mLotConfiguration->purposeTypes[8])
+			if (lotConfiguration->purposeTypes[8])
 				purposeGrid->AddCellToSelection(0, 7, true);
 		}
 		for (int i = 0; i < 4; i++)
 		{
 			if (dialog->GetChildAs(0xca4a929a + i, 0x8810, (void**)&roadBoxes[i]))
-				roadBoxes[i]->SetChecked((mLotConfiguration->requiredRoads & (1 << i)) != 0);
+				roadBoxes[i]->SetChecked((lotConfiguration->requiredRoads & (1 << i)) != 0);
 		}
 
-		gApp_00480D10->BeginDialog(dialog, true);
-		uint32_t command = mWindowManager->DoModalWin(dialog);
-		gApp_00480D10->EndDialog(dialog);
-		mWindowManager->GZSetFocus(this);
+		DAT_00b43ce0_00480D10->StartModal(dialog, true);
+		uint32_t command = winMgr->DoModalWin(dialog);
+		DAT_00b43ce0_00480D10->EndModal(dialog);
+		winMgr->GZSetFocus(this);
 		if (command == 0x42b7c356)
 		{
 			accepted = true;
-			CellCoordinates cells[32];
+			cIGZWinGrid::CellCoordinates cells[32];
 			int count;
 			count = 32;
-			zoneGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
-			std::fill(mLotConfiguration->zoneTypes.begin(), mLotConfiguration->zoneTypes.end(), false);
+			zoneGrid->GetSelections(cells, count);
+			std::fill(lotConfiguration->zoneTypes.begin(), lotConfiguration->zoneTypes.end(), false);
 			for (int i = 0; i < count; i++)
-				mLotConfiguration->zoneTypes[cells[i].row + 1] = true;
+				lotConfiguration->zoneTypes[cells[i].row + 1] = true;
 			count = 32;
-			wealthGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
-			std::fill(mLotConfiguration->wealthTypes.begin(), mLotConfiguration->wealthTypes.end(), false);
+			wealthGrid->GetSelections(cells, count);
+			std::fill(lotConfiguration->wealthTypes.begin(), lotConfiguration->wealthTypes.end(), false);
 			for (int i = 0; i < count; i++)
-				mLotConfiguration->wealthTypes[cells[i].row + 1] = true;
+				lotConfiguration->wealthTypes[cells[i].row + 1] = true;
 			count = 32;
-			purposeGrid->GetSelections(reinterpret_cast<cIGZWinGrid::CellCoordinates *>(cells), count);
-			std::fill(mLotConfiguration->purposeTypes.begin(), mLotConfiguration->purposeTypes.end(), false);
+			purposeGrid->GetSelections(cells, count);
+			std::fill(lotConfiguration->purposeTypes.begin(), lotConfiguration->purposeTypes.end(), false);
 			for (int i = 0; i < count; i++)
-				mLotConfiguration->purposeTypes[cells[i].row + 1] = true;
+				lotConfiguration->purposeTypes[cells[i].row + 1] = true;
 			if (foundationSlopeEdit)
-				mLotConfiguration->maximumSlopeBeforeFoundation = foundationSlopeEdit->GetValue();
+				lotConfiguration->maximumSlopeBeforeFoundation = foundationSlopeEdit->GetValue();
 			if (maxSlopeEdit)
-				mLotConfiguration->maximumSlope = maxSlopeEdit->GetValue();
+				lotConfiguration->maximumSlope = maxSlopeEdit->GetValue();
 			if (minSlopeEdit)
-				mLotConfiguration->minimumSlope = minSlopeEdit->GetValue();
+				lotConfiguration->minimumSlope = minSlopeEdit->GetValue();
 			if (growthStageEdit)
 			{
-				mLotConfiguration->growthStage = growthStageEdit->GetValue();
-				mLotConfiguration->growthStage = std::max((uint8_t)1, mLotConfiguration->growthStage);
+				lotConfiguration->growthStage = growthStageEdit->GetValue();
+				lotConfiguration->growthStage = std::max((uint8_t)1, lotConfiguration->growthStage);
 			}
-			mLotConfiguration->requiredRoads = 0;
+			lotConfiguration->requiredRoads = 0;
 			for (int i = 0; i < 4; i++)
 			{
 				if (roadBoxes[i] && roadBoxes[i]->IsChecked())
-					mLotConfiguration->requiredRoads |= 1 << i;
+					lotConfiguration->requiredRoads |= 1 << i;
 			}
-			mbLotChanged = true;
-			UpdateLotList_00480D10();
+			dataHasChanged = true;
+			SetTitle();
 		}
 
 		if (waterBox)
