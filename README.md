@@ -22,7 +22,7 @@ An issue is a place that breaks one of our [structural rules](docs/structural-ru
 
 ![Function names by strength of the evidence](docs/img/overview_names.svg)
 
-How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 26% of the function names are backed so far. For types, members and variables there is no such evidence yet.
+How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 27% of the function names are backed so far. For types, members and variables there is no such evidence yet.
 
 ## More details
 
@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 42.89% |
-| Issues only in the types and declarations they use | 42.73% |
+| No issue found | 42.91% |
+| Issues only in the types and declarations they use | 42.71% |
 | Issues in their own code | 14.38% |
 
-- **Counted by scripts:** 41,104 issues in 25,908 functions, 1,587 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,289 came with new functions, 12,071 appeared in existing ones, 59,487 were resolved.
+- **Counted by scripts:** 41,089 issues in 25,908 functions, 1,586 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,289 came with new functions, 12,071 appeared in existing ones, 59,502 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 8,299 | 28.23% |
-| Probably original | some evidence for it, but weaker or not measured | 1,714 | 5.83% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,315 | 31.68% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,415 | 8.21% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,659 | 26.05% |
+| Original, 90%+ sure | the original name, at least 90% likely | 8,489 | 28.87% |
+| Probably original | some evidence for it, but weaker or not measured | 1,716 | 5.84% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,313 | 31.67% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,247 | 7.64% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,637 | 25.97% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,748 | 1,725 | 17,443 | 73% |
+| Functions | 4,726 | 1,725 | 17,465 | 73% |
 | Types | 24,858 | 1,903 | 15,345 | 36% |
-| Members | 20,903 | 15,391 | 31,646 | 47% |
-| Virtual methods | 11,732 | 1,906 | 22,474 | 62% |
+| Members | 20,903 | 15,391 | 31,647 | 47% |
+| Virtual methods | 11,726 | 1,906 | 22,479 | 62% |
 | Parameters | 4,322 | 17,493 | 26,935 | 55% |
 | Locals | 3,679 | 29,182 | 52,770 | 62% |
 | Globals | 3,756 | 12 | 1,290 | 26% |
 | Other | 437 | 154 | 5,199 | 90% |
-| **All** | 74,435 | 67,766 | 173,102 | 55% |
+| **All** | 74,407 | 67,766 | 173,130 | 55% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,16 +85,16 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 8,299 | 55.77% |
-| Our source has another name | 2,324 | 15.62% |
-| Our source has a generated name | 906 | 6.09% |
+| Our source uses it | 8,489 | 57.05% |
+| Our source has another name | 2,156 | 14.49% |
+| Our source has a generated name | 884 | 5.94% |
 | Our source has a weak name | 544 | 3.66% |
 | Only passes a call on, made by a tool, gets no name | 1,078 | 7.24% |
 | Not integrated yet | 1,729 | 11.62% |
 
 For another 2,949 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
-392 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
+411 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
 
 ### Matching
 

@@ -1,6 +1,3 @@
-"/alternatename:?FUN_007d3400@DC5f@@QAEXPAX@Z=?SetModelTransform@SC4DrawContext_007D3400@@QAEXPBUcS3DTransform_007D3400@@@Z"
-"/alternatename:?FUN_007d3d80@DC_004209D0@@QAEXPAX@Z=?SetCamera@G231_007D3D80_007D3D80@@QAEXPAUG231Cam_007D3D80_007D3D80@@@Z"
-"/alternatename:?FUN_007d3ef0@DC5f@@QAEXHH@Z=?Enable@DC@@QAEX_NH@Z"
 "/alternatename:?FUN_007d3ef0@DC@@QAEXHH@Z=?Enable@DC@@QAEX_NH@Z"
 "/alternatename:?FUN_007d3ef0@DCq_007C2400@@QAEXHH@Z=?Enable@DC@@QAEX_NH@Z"
 "/alternatename:?FUN_007d4010@DC@@QAEXH@Z=?M@C86_007D4010@@QAEX_N@Z"
@@ -1057,3 +1054,6 @@
 "/alternatename:?F_004bc4d0@G221_004BC7D0@@QAEXXZ=?Refresh@Game_004BC4D0@@QAEXXZ"
 "/alternatename:?F_004e4eb0@cSC4AudioAmbienceLayer_004E8180@@QAE_NXZ=?Init@G195C_004E4EB0@@QAE_NXZ"
 "/alternatename:?F_004e4f60@cSC4AudioAmbienceLayer_004E8180@@QAEXXZ=?CreateTimers@cTimerOwner_004E4F60@@QAEXXZ"
+"/alternatename:?F_004e78e0@cSC4AudioAmbienceLayer_004E8180@@QAEXXZ=?F@Amb_004E78E0_004E78E0@@QAEXXZ"
+"/alternatename:?F_004e7a90@cSC4AudioAmbienceLayer_004E8180@@QAEXH@Z=?ReadTuning@Layer_004E7A90@@QAEDI@Z"
+"/alternatename:?F_004f20a0@G194H_00493C80_00493C80@@QAEPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"

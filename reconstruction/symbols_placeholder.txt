@@ -131,17 +131,9 @@
 00000000 D ??_GcRZThread@@UAEPAXI@Z
 00000000 D ??_GcRZLanguageUtility@@UAEPAXI@Z
 00000000 D ??_GcRZLanguageManager@@UAEPAXI@Z
-00000000 D ?SetKey@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBUcGZPersistResourceKey@@I@Z
-00000000 D ?SetStr@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBVcIGZString@@I@Z
-00000000 D ?SetF64@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBNI@Z
-00000000 D ?SetF32@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBMI@Z
 00000000 D ?SetS64@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PB_JI@Z
-00000000 D ?SetS32@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBHI@Z
-00000000 D ?SetU32@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBII@Z
 00000000 D ?SetU16@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBGI@Z
 00000000 D ?SetU8@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PBEI@Z
-00000000 D ?OpenAs@cGZPropertyFile@@UAE_NPAURecC@@I@Z
-00000000 D ?Open@cGZPropertyFile@@UAE_NPAURecC@@@Z
 00000000 D ?AddRef@cGZPropertyFile@@UAEIXZ
 00000000 D ??1cGZPropertyFile@@UAE@XZ
 00000000 D ??_GcClass02AE197F@@UAEPAXI@Z
@@ -5165,3 +5157,5 @@
 00000000 D ?GetClearingCost_004C1740@cSC4ViewInputControlPlaceLot_004C1740@@AAE_NPAVcISC4LotConfiguration_004C1740@@ABUcS3DVector3_004C1740@@HABU?$SC4Rect@H@@AA_J@Z
 00000000 D ?IsNetworkClear_004C1740@cSC4ViewInputControlPlaceLot_004C1740@@AAE_NABU?$SC4Rect@H@@HH@Z
 00000000 D ?ReadTimeStamp_006DD380@@YA_JXZ
+00000000 D ?InitRead@cGZPropertyFile@@UAE_NPAURecC@@@Z
+00000000 D ?InitRead@cGZPropertyFile@@UAE_NPAURecC@@I@Z

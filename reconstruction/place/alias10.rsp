@@ -251,7 +251,7 @@
 "/alternatename:?ApplyLuaString@@YAHPAVcISCLua@@HPBD@Z=?FUN_005fbf50_005FBF50@@YAHHHPBD@Z"
 "/alternatename:?ApplyName_006639A0@@YAXPAUcRZStringArg_006639A0@@PAUcSC4Thing_006639A0@@PAHABUcAlloc_006639A0@@H@Z=??$__copy_backward@PAVcRZString_c7e@@PAV1@H@_STL@@YAPAVcRZString_c7e@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:?ApplyParameters@cSC4VisualEffect_00591730@@QAEXXZ=?DrawAll@cOwner_005BFCD0@@QAEXXZ"
-"/alternatename:?ApplyProps@@YAXPAVcIGZUnknown@@PAUPropBag@@_N@Z=?ApplyProps_0094C1A4@@YAXPAVcWinObj@@PAUPropBag@@_N@Z"
+"/alternatename:?ApplyProps@@YAXPAVcIGZUnknown@@PAUPropBag@@_N@Z=?InterpretPropertiesGZWinCommon@@YAXPAVcWinObj@@PAUPropBag@@_N@Z"
 "/alternatename:?ApplyRenderState_007D5310@SC4DrawContext_007D5310@@QAEXPAUsPackedRenderState_007D5310@@@Z=?SetRenderState@DC873_00620160@@QAEXPAX@Z"
 "/alternatename:?ApplyRgb@sStage@nSGLDX7@@QAEJIPAVIDirect3DDevice7@2@@Z=?ApplyRgb@sStageC@nSGLDX7@@QAEJIPAVIDev37@2@@Z"
 "/alternatename:?ApplyRoundBrush@cSTETerrain_0074D730@@AAEXIIMMP81@AEXABUtBrushContext_0074D730@@HHM@ZHPAU2@PAUtCellRect@@@Z=?ApplyToCells@cSTETerrain@@QAEXHHMMP81@AE_NHPAX@ZI0PAUtCellBounds@@@Z"

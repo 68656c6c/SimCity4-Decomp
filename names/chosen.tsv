@@ -3493,3 +3493,214 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	009BBCB7	cDataD4F::ClearStrings	cDataD4F::RemoveCategoryNames	cGZLineGraph::RemoveCategoryNames	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-01	009BBE63	cDataD4::SetString	cDataD4::InsertCategoryName	cGZLineGraph::InsertCategoryName	second 64-bit table, sure	certain	0.984	4.cf51.3
 2027-01-01	009BC01A	cDataD4::SetCount	cDataD4::SetSeriesCount	cGZLineGraph::SetSeriesCount	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0081F7D0	Sock81F::Create	Sock81F::SetupWindow	cRZNetSocket::SetupWindow	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F8D0	gm1254_W81F::WindowShutdown	gm1254_W81F::ShutdownWindow	cRZNetSocket::ShutdownWindow	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F900	cThing_0081F900::SetField	cThing_0081F900::SetSaveSocketOnDelete	cRZNetSocket::SetSaveSocketOnDelete	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F950	cOwner_0081F950::Forward	cOwner_0081F950::StartAsyncStandardNotification	cRZNetSocket::StartAsyncStandardNotification	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F960	cThing_0081F960::Caller	cThing_0081F960::StartAsyncAcceptNotification	cRZNetSocket::StartAsyncAcceptNotification	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F970	cThing_0081F970::Update	cThing_0081F970::StopAsyncNotification	cRZNetSocket::StopAsyncNotification	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F9A0	cThing_0081F9A0::Query	cThing_0081F9A0::IsSocketCreated	cRZNetSocket::IsSocketCreated	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0081F9B0	cOwner_0081F9B0::Forward	cOwner_0081F9B0::BindSocket	cRZNetSocket::BindSocket	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0081FA30	C0081FA30_0081FA30::Set	C0081FA30_0081FA30::SetPeerSocketAddress	cRZNetSocket::SetPeerSocketAddress	archive pair	likely	0.927	4.cf51.3
+2027-01-01	008203A0	G112_008203A0::Start	G112_008203A0::StartAsyncCustomNotification	cRZNetSocket::StartAsyncCustomNotification	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00820410	Sock_00820410::Open	Sock_00820410::CreateSocket	cRZNetSocket::CreateSocket	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008204E0	G226_Sock3::F_008204E0	G226_Sock3::BindSocket	cRZNetSocket::BindSocket	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00820590	gm1273_Sock_00820590::F_00820590	gm1273_Sock_00820590::GetPeerAddress	cRZNetSocket::GetPeerAddress	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008206D0	Sock_008206D0::Poll	Sock_008206D0::IsWaitingDataAvailable	cRZNetSocket::IsWaitingDataAvailable	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820760	G226_Sock4::F_00820760	G226_Sock4::IsWritable	cRZNetSocket::IsWritable	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008207F0	SKT_Sock_0081FED0::F_008207F0	SKT_Sock_0081FED0::SetBroadcastOption	cRZNetSocket::SetBroadcastOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820890	G211_Sock_00820890::F_00820890	G211_Sock_00820890::SetLingerOption	cRZNetSocket::SetLingerOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008208F0	SKT_Sock_0081FED0::F_008208F0	SKT_Sock_0081FED0::SetRouteOption	cRZNetSocket::SetRouteOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820940	SKT_Sock_0081FED0::F_00820940	SKT_Sock_0081FED0::SetKeepAliveOption	cRZNetSocket::SetKeepAliveOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820990	SKT_Sock_0081FED0::F_00820990	SKT_Sock_0081FED0::SetOOBOption	cRZNetSocket::SetOOBOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008209E0	G226_Sock::F_008209E0	G226_Sock::SetReceiveBufferOption	cRZNetSocket::SetReceiveBufferOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820A30	G226_Sock::F_00820A30	G226_Sock::SetSendBufferOption	cRZNetSocket::SetSendBufferOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820A80	G226_Sock::F_00820A80	G226_Sock::SetReuseAddressOption	cRZNetSocket::SetReuseAddressOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820AD0	G226_Sock::F_00820AD0	G226_Sock::SetSendTimeout	cRZNetSocket::SetSendTimeout	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820B20	G226_Sock::F_00820B20	G226_Sock::SetReceiveTimeout	cRZNetSocket::SetReceiveTimeout	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820D40	SKT_Sock_0081FED0::F_00820D40	SKT_Sock_0081FED0::GetOOBOption	cRZNetSocket::GetOOBOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820DB0	SKT_Sock_0081FED0::F_00820DB0	SKT_Sock_0081FED0::GetReceiveBufferOption	cRZNetSocket::GetReceiveBufferOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820E10	SKT_Sock_0081FED0::F_00820E10	SKT_Sock_0081FED0::GetSendBufferOption	cRZNetSocket::GetSendBufferOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820E70	SKT_Sock_0081FED0::F_00820E70	SKT_Sock_0081FED0::GetReuseAddressOption	cRZNetSocket::GetReuseAddressOption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820F50	SKT_Sock_0081FED0::F_00820F50	SKT_Sock_0081FED0::GetSendTimeout	cRZNetSocket::GetSendTimeout	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00820FB0	SKT_Sock::F_00820FB0	SKT_Sock::GetReceiveTimeout	cRZNetSocket::GetReceiveTimeout	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FE6D0	cHtmlView::F6D0	cHtmlView::InvalidateVisual	cHTMLDocument::InvalidateVisual	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	008FE71C	cHtmlView::F71C	cHtmlView::LoadFromImageFile	cHTMLDocument::LoadFromImageFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FE7B8	cHTMLDocument::SkipWhite	cHTMLDocument::SkipDocumentWhitespace	cHTMLDocument::SkipDocumentWhitespace	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FE8D6	ParseHAlign	MakeOutputStyle	cHTMLDocument::MakeOutputStyle	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FE92B	ParseVAlign	MakeRelativeToTextAlignmentStyle	cHTMLDocument::MakeRelativeToTextAlignmentStyle	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FEB74	TrimString	StripWhiteSpace	cHTMLDocument::StripWhiteSpace	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FEE66	H7Lay::Pull	H7Lay::GetFontSizeTable	cHTMLDocument::GetFontSizeTable	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FEEB8	H7Lay::Push	H7Lay::SetFontSizeTable	cHTMLDocument::SetFontSizeTable	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	008FF8AB	cHTMLDocument::Lookup	cHTMLDocument::CreateBullet	cHTMLDocument::CreateBullet	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FFAC2	cHTMLDocument_008FFAC2::ReadText	cHTMLDocument_008FFAC2::ParseCDATA	cHTMLDocument::ParseCDATA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	008FFF91	cHTMLDocument_008FFF91::ParseDocumentType	cHTMLDocument_008FFF91::ParseSGMLDocumentType	cHTMLDocument::ParseSGMLDocumentType	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00900138	SplitAtDelimiter	SplitTag	cHTMLDocument::SplitTag	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00900302	cHTMLDocument::SetB8	cHTMLDocument::SetBaseURL	cHTMLDocument::SetBaseURL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00900357	cHtmlViewR_00900357::Release	cHtmlViewR_00900357::Shutdown	cHTMLDocument::Shutdown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009006B4	cHtmlThing_009006B4::GetAt180	cHtmlThing_009006B4::GetDocument	cHTMLDocument::GetDocument	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009006C0	cHtmlThing_009006B4::SetByte29	cHtmlThing_009006B4::MarkPageLayoutStatus	cHTMLDocument::MarkPageLayoutStatus	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009006CA	cHtmlThing_009006B4::GetG9c	cHtmlThing_009006B4::GetActiveLinkColor	cHTMLDocument::GetActiveLinkColor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009006D0	cHtmlThing_009006B4::GetG98	cHtmlThing_009006B4::GetVisitedLinkColor	cHTMLDocument::GetVisitedLinkColor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009006D6	cHtmlThing_009006B4::GetByte2A	cHtmlThing_009006B4::IsBlinkingPresent	cHTMLDocument::IsBlinkingPresent	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009006F2	cHtmlThing_009006B4::Get40	cHtmlThing_009006B4::GetDefaultVariableWidthFontInfo	cHTMLDocument::GetDefaultVariableWidthFontInfo	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0090070F	cHtmlThing_009006B4::Get58	cHtmlThing_009006B4::GetDefaultFixedWidthFontInfo	cHTMLDocument::GetDefaultFixedWidthFontInfo	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0090072C	cViewF90::TryAttr	cViewF90::FindAttribute	cHTMLDocument::FindAttribute	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009007A1	cHtmlThing_009006B4::GetB8	cHtmlThing_009006B4::GetBaseURL	cHTMLDocument::GetBaseURL	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0090083A	cHTMLDocument::ParseArea	cHTMLDocument::ParseAREA	cHTMLDocument::ParseAREA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090092D	cHTMLDocument::ParseHref	cHTMLDocument::ParseBASE	cHTMLDocument::ParseBASE	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090097A	cHTMLDocument::ParseImg	cHTMLDocument::ParseHR	cHTMLDocument::ParseHR	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00900A58	cHTMLDocument::ParseImg2	cHTMLDocument::ParseIMG	cHTMLDocument::ParseIMG	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00900C31	cHTMLDocument::ParseLink	cHTMLDocument::ParseLINK	cHTMLDocument::ParseLINK	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00900D78	cHTMLDocument::ParseMeta	cHTMLDocument::ParseMETA	cHTMLDocument::ParseMETA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00902D4F	InitHtmlTagTable	InitTagList	cHTMLDocument::InitTagList	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00905985	cHTMLDocument::Reload	cHTMLDocument::ParseTextDocument	cHTMLDocument::ParseTextDocument	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009059FC	cHTMLDocument_009059FC::RegisterItem	cHTMLDocument_009059FC::RequestImage	cHTMLDocument::RequestImage	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	00905FED	cHTMLDocument::ListF	cHTMLDocument::ParseLI	cHTMLDocument::ParseLI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009060DF	cHTMLDocument::ItemC	cHTMLDocument::ParseOPTION	cHTMLDocument::ParseOPTION	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009063E6	cHTMLDocument::ListE	cHTMLDocument::ParseTH	cHTMLDocument::ParseTH	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009065C5	cHTMLDocument::SkipTo	cHTMLDocument::SkipUntilToken	cHTMLDocument::SkipUntilToken	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00906AFF	cHTMLDocument::ParseZ	cHTMLDocument::ParseSELECT	cHTMLDocument::ParseSELECT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00906D32	cHTMLDocument::ParseW	cHTMLDocument::ParseDIV	cHTMLDocument::ParseDIV	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00906E59	cHTMLDocument::DispatchA	cHTMLDocument::ParseFORMCTRL	cHTMLDocument::ParseFORMCTRL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00906E94	cHTMLDocument::M906E94	cHTMLDocument::ParseHEAD	cHTMLDocument::ParseHEAD	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090727D	cHTMLDocument::FontLike	cHTMLDocument::ParseFONTSTYLE	cHTMLDocument::ParseFONTSTYLE	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009074D3	cHTMLDocument::ParseMap	cHTMLDocument::ParseMAP	cHTMLDocument::ParseMAP	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00907A47	cHTMLDocument::ParseAnchor	cHTMLDocument::ParseA	cHTMLDocument::ParseA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00907C3E	cHTMLDocument::DispatchC	cHTMLDocument::ParseSPECIAL	cHTMLDocument::ParseSPECIAL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00907E42	cHTMLDocument::BodyTag	cHTMLDocument::ParseBODY	cHTMLDocument::ParseBODY	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009080A2	cHTMLDocument::BuildDoc	cHTMLDocument::ParseHTMLElements	cHTMLDocument::ParseHTMLElements	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00908122	cHTMLDocument::Load	cHTMLDocument::ParseSGMLElements	cHTMLDocument::ParseSGMLElements	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090818E	cHTMLDocument::LoadDoc	cHTMLDocument::ParseHTMLDocument	cHTMLDocument::ParseHTMLDocument	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094451C	cClassBA2E7953::SetSource	cClassBA2E7953::SetScriptTarget	cGZScriptTerp::SetScriptTarget	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00944589	cClassBA2E7953::SetTarget	cClassBA2E7953::SetContext	cGZScriptTerp::SetContext	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00944891	cClassBA2E7953::Top4	cClassBA2E7953::AddToken	cGZScriptTerp::AddToken	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094489C	cClassBA2E7953::AddUInt	cClassBA2E7953::AddToken	cGZScriptTerp::AddToken	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009448CE	cClassBA2E7953::Top5	cClassBA2E7953::RemoveToken	cGZScriptTerp::RemoveToken	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009448D9	cClassBA2E7953::Top7	cClassBA2E7953::RemoveAllTokens	cGZScriptTerp::RemoveAllTokens	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009448E4	cClassBA2E7953::PopScope	cClassBA2E7953::PopVocabulary	cGZScriptTerp::PopVocabulary	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094490C	cClassBA2E7953::FindVar	cClassBA2E7953::GetLocalTranslation	cGZScriptTerp::GetLocalTranslation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00944940	cClassBA2E7953::ParseUInt	cClassBA2E7953::GetUint32	cGZScriptTerp::GetUint32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009449DD	cClassBA2E7953::EnsureVar	cClassBA2E7953::parseParmValue	cGZScriptTerp::parseParmValue	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00944C4B	cClassBA2E7953::AddScope	cClassBA2E7953::PushVocabulary	cGZScriptTerp::PushVocabulary	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00944C72	cClassBA2E7953::LoadResource	cClassBA2E7953::ExecuteScriptResource	cGZScriptTerp::ExecuteScriptResource	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00944FB6	cClassBA2E7953_00944D45::Parse_00944D45	cClassBA2E7953_00944D45::ExecuteScript	cGZScriptTerp::ExecuteScript	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00945198	cClassBA2E7953::LoadFile	cClassBA2E7953::ExecuteScriptFile	cGZScriptTerp::ExecuteScriptFile	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00945229	cClassBA2E7953::SetBuffer	cClassBA2E7953::ExecuteScriptString	cGZScriptTerp::ExecuteScriptString	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0094C30E	cHost::GetNameService	cHost::GetControlVocabulary	cGZLegacyControl::GetControlVocabulary	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C314	cHost::SetFlag	cHost::SetOwnControl	cGZLegacyControl::SetOwnControl	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C31E	cHost::SetProvider	cHost::SetParent	cGZLegacyControl::SetParent	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C375	cHost::SetR10	cHost::UseWinProc	cGZLegacyControl::UseWinProc	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C3A1	cHost::SetR8	cHost::ForceControl	cGZLegacyControl::ForceControl	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C3CD	cForward::Fwd63	cForward::GetID	cGZLegacyControl::GetID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C3E1	cForward::Fwd64	cForward::SetID	cGZLegacyControl::SetID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C431	cSib::QueryInterfaceX	cSib::QueryInterface	cGZLegacyControl::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094C483	cSib::ReleaseX	cSib::Release	cGZLegacyControl::Release	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0094C77D	cHostF72::ReleaseRequest	cHostF72::DoExceptions	cGZLegacyControl::DoExceptions	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094CE28	ApplyLabelProps_0094CE28	InterpretPropertiesGZWinTextTicker	cGZLegacyControl::InterpretPropertiesGZWinTextTicker	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094D17E	ApplyButtonProps_0094C1A4	InterpretPropertiesGZWinFolders	cGZLegacyControl::InterpretPropertiesGZWinFolders	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094E33B	ApplyColorProps_0094C1A4	InterpretPropertiesGZWinFlatRect	cGZLegacyControl::InterpretPropertiesGZWinFlatRect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094E516	ApplyTextProps_0094C1A4	InterpretPropertiesGZWinText	cGZLegacyControl::InterpretPropertiesGZWinText	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094E7C8	ApplyKProps	InterpretPropertiesGZWinTextEdit	cGZLegacyControl::InterpretPropertiesGZWinTextEdit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094EE39	ApplyLProps_0094C1A4	InterpretPropertiesGZWinListBox	cGZLegacyControl::InterpretPropertiesGZWinListBox	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0094F36D	ApplyMProps_0094C1A4	InterpretPropertiesGZWinCombo	cGZLegacyControl::InterpretPropertiesGZWinCombo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0095002C	ApplyImageProps_0094C1A4	InterpretPropertiesGZWinBMP	cGZLegacyControl::InterpretPropertiesGZWinBMP	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00950218	ApplySliderProps_0094C1A4	InterpretPropertiesGZWinSlider	cGZLegacyControl::InterpretPropertiesGZWinSlider	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009503AB	ApplyScrollProps_0094C1A4	InterpretPropertiesGZWinScrollbar	cGZLegacyControl::InterpretPropertiesGZWinScrollbar	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00951084	ApplyBarProps_0094C1A4	InterpretPropertiesGZWinOutline	cGZLegacyControl::InterpretPropertiesGZWinOutline	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00951269	Register_GZWinTextTicker	ControlVocabularyGZWinTextTicker	cGZLegacyControl::ControlVocabularyGZWinTextTicker	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009513BC	ApplyFlagProps_0094C1A4	InterpretPropertiesSC3WinGen	cGZLegacyControl::InterpretPropertiesSC3WinGen	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009518A8	Register_GZWinFolders	ControlVocabularyGZWinFolders	cGZLegacyControl::ControlVocabularyGZWinFolders	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0095195E	Register_GZWinCustom	ControlVocabularyGZWinCustom	cGZLegacyControl::ControlVocabularyGZWinCustom	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00951A14	Register_GZWinFlatRect	ControlVocabularyGZWinFlatRect	cGZLegacyControl::ControlVocabularyGZWinFlatRect	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00951C9F	Register_GZWinText	ControlVocabularyGZWinText	cGZLegacyControl::ControlVocabularyGZWinText	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00952046	Register_GZWinTextEdit	ControlVocabularyGZWinTextEdit	cGZLegacyControl::ControlVocabularyGZWinTextEdit	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00952645	Register_GZWinListBox	ControlVocabularyGZWinListBox	cGZLegacyControl::ControlVocabularyGZWinListBox	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00952868	Register_GZWinCombo	ControlVocabularyGZWinCombo	cGZLegacyControl::ControlVocabularyGZWinCombo	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009529EF	Register_GZWinBtn	ControlVocabularyGZWinBtn	cGZLegacyControl::ControlVocabularyGZWinBtn	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00953056	Register_GZWinBMP	ControlVocabularyGZWinBMP	cGZLegacyControl::ControlVocabularyGZWinBMP	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009531A9	Register_GZWinSlider	ControlVocabularyGZWinSlider	cGZLegacyControl::ControlVocabularyGZWinSlider	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00953330	Register_GZWinScrollbar	ControlVocabularyGZWinScrollbar	cGZLegacyControl::ControlVocabularyGZWinScrollbar	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00953483	Register_GZWinLineInput	ControlVocabularyGZWinLineInput	cGZLegacyControl::ControlVocabularyGZWinLineInput	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009537AA	Register_GZWinSpinner	ControlVocabularyGZWinSpinner	cGZLegacyControl::ControlVocabularyGZWinSpinner	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00953A9D	Register_GZWinOutline	ControlVocabularyGZWinOutline	cGZLegacyControl::ControlVocabularyGZWinOutline	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00953BF0	Register_SC3WinGen	ControlVocabularySC3WinGen	cGZLegacyControl::ControlVocabularySC3WinGen	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009552BE	Register_GZWinFileBrowser	ControlVocabularyGZWinFileBrowser	cGZLegacyControl::ControlVocabularyGZWinFileBrowser	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0095660D	ApplyProps_0094C1A4	InterpretPropertiesGZWinCommon	cGZLegacyControl::InterpretPropertiesGZWinCommon	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00956C46	ApplyOptGroupProps	InterpretPropertiesGZWinOptGrp	cGZLegacyControl::InterpretPropertiesGZWinOptGrp	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00957A9B	cHostF72_0094C1A4::Create	cHostF72_0094C1A4::SetParameters	cGZLegacyControl::SetParameters	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00957C88	Register_GZWinOptGrp	ControlVocabularyGZWinOptGrp	cGZLegacyControl::ControlVocabularyGZWinOptGrp	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009599D2	Register_GZWinTreeView	ControlVocabularyGZWinTreeView	cGZLegacyControl::ControlVocabularyGZWinTreeView	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0095B021	Register_GZWinGrid	ControlVocabularyGZWinGrid	cGZLegacyControl::ControlVocabularyGZWinGrid	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0096638D	cDumpHost::CreateDump	cDumpHost::GetScriptFragment	cGZLegacyControl::GetScriptFragment	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097EBA0	cGZPropertyRecordIO::ReadGuid	cGZPropertyRecordIO::ReadTokenDef		nothing	none		4.cf51.3
+2027-01-01	0097EBE6	cGZPropertyRecordIO::ReadUint8	cGZPropertyRecordIO::Read	cSLTokenSerialRecordIO_Text::Read	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EBFE	cGZPropertyRecordIO::ReadSint8	cGZPropertyRecordIO::Read	cSLTokenSerialRecordIO_Text::Read	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EC16	cGZPropertyRecordIO::ReadUint16	cGZPropertyRecordIO::Read	cSLTokenSerialRecordIO_Text::Read	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EC2F	cGZPropertyRecordIO::ReadSint16	cGZPropertyRecordIO::Read	cSLTokenSerialRecordIO_Text::Read	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EC48	cGZPropertyRecordIO::ReadUint32	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097EC61	cGZPropertyRecordIO::ReadSint32	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097EC7A	cGZPropertyRecordIO::ReadUint64	cGZPropertyRecordIO::Read	cSLTokenSerialRecordIO_Text::Read	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EC93	cGZPropertyRecordIO::ReadSint64	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097ECAC	cGZPropertyRecordIO::ReadFloat32	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097ECC5	cGZPropertyRecordIO::ReadFloat64	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097ECDE	cGZPropertyRecordIO::ReadString	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097ED17	cGZPropertyRecordIO::ReadKey	cGZPropertyRecordIO::Read		nothing	none		4.cf51.3
+2027-01-01	0097ED30	cGZPropertyRecordIO::WriteGuid	cGZPropertyRecordIO::WriteTokenDef		nothing	none		4.cf51.3
+2027-01-01	0097ED78	cGZPropertyRecordIO::WriteUint8	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097ED8B	cGZPropertyRecordIO::WriteSint8	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097ED9E	cGZPropertyRecordIO::WriteUint16	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EDB4	cGZPropertyRecordIO::WriteSint16	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EDCA	cGZPropertyRecordIO::WriteUint32	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EDDE	cGZPropertyRecordIO::WriteSint32	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EDF2	cGZPropertyRecordIO::WriteUint64	cGZPropertyRecordIO::Write	cSLTokenSerialRecordIO_Text::Write	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EE09	cGZPropertyRecordIO::WriteSint64	cGZPropertyRecordIO::Write	cSLTokenSerialRecordIO_Text::Write	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0097EE20	cGZPropertyRecordIO::WriteFloat32	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EE38	cGZPropertyRecordIO::WriteFloat64	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EE51	cGZPropertyRecordIO::WriteString	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EE5C	cGZPropertyRecordIO::WriteKey	cGZPropertyRecordIO::Write		nothing	none		4.cf51.3
+2027-01-01	0097EE9C	cGZPropertyTextIO::ReadKey	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097EEEB	cGZPropertyTextIO::WriteKey	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097EFC3	cGZPropertyFile::GetRecordKey	cGZPropertyFile::GetKey	cSLTokenRecord::GetKey	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097EFFF	cGZPropertyFile::GetOpenFormat	cGZPropertyFile::GetCookie	cSLTokenRecord::GetCookie	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097F00C	cGZPropertyFile::OpenNewText	cGZPropertyFile::InitWriteText	cSLTokenRecord::InitWriteText	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097F03E	cGZPropertyFile::OpenNewBinary	cGZPropertyFile::InitWriteBinary	cSLTokenRecord::InitWriteBinary	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097F070	cGZPropertyFile::IsText	cGZPropertyFile::IsRecordFormatText	cSLTokenRecord::IsRecordFormatText	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097F218	cGZPropertyFile::Has	cGZPropertyFile::IsTokenAvailable	cSLTokenRecord::IsTokenAvailable	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0097F2B4	cGZPropertyFile::GetU32	cGZPropertyFile::GetFieldUint32	cSLTokenRecord::GetFieldUint32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F2E2	cGZPropertyFile::GetS32	cGZPropertyFile::GetFieldSint32	cSLTokenRecord::GetFieldSint32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F33E	cGZPropertyFile::GetF32	cGZPropertyFile::GetFieldFloat32	cSLTokenRecord::GetFieldFloat32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F36C	cGZPropertyFile::GetF64	cGZPropertyFile::GetFieldFloat64	cSLTokenRecord::GetFieldFloat64	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F39A	cGZPropertyFile::GetStr	cGZPropertyFile::GetFieldString	cSLTokenRecord::GetFieldString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F3C8	cGZPropertyFile::GetKey	cGZPropertyFile::GetFieldResKey	cSLTokenRecord::GetFieldResKey	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0097F54D	cGZPropertyTextIO::WriteGuid	cGZPropertyTextIO::WriteTokenDef	cSLTokenSerialRecordIO_Text::WriteTokenDef	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F5E4	cGZPropertyTextIO::WriteUint8	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F639	cGZPropertyTextIO::WriteSint8	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F68E	cGZPropertyTextIO::WriteUint16	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F6E3	cGZPropertyTextIO::WriteSint16	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F738	cGZPropertyTextIO::WriteUint32	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0097F78B	cGZPropertyTextIO::WriteSint32	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0097F7DE	cGZPropertyTextIO::WriteUint64	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F834	cGZPropertyTextIO::WriteSint64	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F88A	cGZPropertyTextIO::WriteFloat32	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F8E2	cGZPropertyTextIO::WriteFloat64	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0097F93A	cGZPropertyTextIO::WriteString	cGZPropertyTextIO::Write	cSLTokenSerialRecordIO_Text::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980881	cGZPropertyFile::SetU32	cGZPropertyFile::SetFieldUint32	cSLTokenRecord::SetFieldUint32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009808C1	cGZPropertyFile::SetS32	cGZPropertyFile::SetFieldSint32	cSLTokenRecord::SetFieldSint32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00980941	cGZPropertyFile::SetF32	cGZPropertyFile::SetFieldFloat32	cSLTokenRecord::SetFieldFloat32	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00980981	cGZPropertyFile::SetF64	cGZPropertyFile::SetFieldFloat64	cSLTokenRecord::SetFieldFloat64	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009809C1	cGZPropertyFile::SetStr	cGZPropertyFile::SetFieldString	cSLTokenRecord::SetFieldString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00980A01	cGZPropertyFile::SetKey	cGZPropertyFile::SetFieldResKey	cSLTokenRecord::SetFieldResKey	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00980B80	cGZPropertyTextIO::ReadSint64	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980BEA	cGZPropertyTextIO::ReadFloat32	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980C59	cGZPropertyTextIO::ReadFloat64	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980CC0	cGZPropertyTextIO::ReadString	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980CCE	cGZPropertyTextIO::ReadGuid	cGZPropertyTextIO::ReadTokenDef	cSLTokenSerialRecordIO_Text::ReadTokenDef	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980D81	cGZPropertyTextIO::ReadUint8	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-01	00980D9C	cGZPropertyTextIO::ReadUint16	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-01	00980DB9	cGZPropertyTextIO::ReadUint32	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980DC7	cGZPropertyTextIO::ReadSint32	cGZPropertyTextIO::Read	cSLTokenSerialRecordIO_Text::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00980E3C	cGZPropertyFile::WriteAll	cGZPropertyFile::WriteTokensToSerialRecord	cSLTokenRecord::WriteTokensToSerialRecord	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00980F3A	cGZPropertyFile::SetName	cGZPropertyFile::SetTokenString	cSLTokenRecord::SetTokenString	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00981052	cGZPropertyFile_00981052::OpenAs	cGZPropertyFile_00981052::InitRead	cSLTokenRecord::InitRead	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009810CD	cGZPropertyFile::Open	cGZPropertyFile::InitRead	cSLTokenRecord::InitRead	archive pair	likely	0.927	4.cf51.3

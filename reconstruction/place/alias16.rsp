@@ -1,3 +1,4 @@
+"/alternatename:?Dtor_00915eb5@G198Arr_0051C7D0_0051C7D0@@QAEXXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?Dtor_00915eb5@G363L_005247E0@@QAEXXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?Dtor_00915eb5@G363L_00524830@@QAEXXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?Dtor_00915eb5@G363L_0069D740@@QAEEXZ=??1cRZVariant@@UAE@XZ"
@@ -133,7 +134,7 @@
 "/alternatename:?EnlargeBlock4_007A7FF0@@YAXPAIH0HHH@Z=?Enlarge4x@cPixelScaler_007A6EE0@@SAXPAIH0HII@Z"
 "/alternatename:?EnsureCaretVisible_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ=?PutInsertionPositionInView@cGZWinTextEdit@@QAEXXZ"
 "/alternatename:?EnsureFirstLine_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEXXZ=?EnsureLine@TE@@QAEXXZ"
-"/alternatename:?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?EnsureVar@cClassBA2E7953@@QAE_NPBUcIName@@@Z"
+"/alternatename:?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?parseParmValue@cClassBA2E7953@@QAE_NPBUcIName@@@Z"
 "/alternatename:?Enter@AsInst_004F6B30@@QAE_NPAUAsRegion_004F6B30@@@Z=?AddInstance@tGroup_004F6050@@QAE_NPBUtAudioInstance_004F6050@@@Z"
 "/alternatename:?Enter@T921@@QAEDH@Z=?HandleEnterState@cSC4TrainCar_00557410@@QAE_NPAUG154_Arg_00557410_00557410@@@Z"
 "/alternatename:?Enter@cGimexLock@@QAEIXZ=?Lock@cRZCriticalSection@@UAEIXZ"
@@ -655,4 +656,3 @@
 "/alternatename:?F00517b70@G17Lst@@QAEXPAUG17Ob@@@Z=?MoveController@CellBounds_00515290@@QAEXPAUBoundsProvider_00515290@@@Z"
 "/alternatename:?F00517fd0@G21At@@QAE_NPAUG21S@@@Z=?Write@S_00517FD0@@QAEJPAUSt_00517FD0@@@Z"
 "/alternatename:?F0051C9F0@G56S_0051CF90@@QAEPAUG56N_0051CF90@@PAD@Z=?_M_find@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z"
-"/alternatename:?F0051fe90@G20V12@@QAEXPBU1@@Z=??0?$vector@UcRZString_0051FE90@@V?$allocator@UcRZString_0051FE90@@@_STL@@@_STL@@QAE@ABV01@@Z"

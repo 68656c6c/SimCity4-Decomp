@@ -131,6 +131,7 @@
 "/alternatename:?DoEndOfSimulationCycle@cSC4AuraSimulator_0068F190@@AAEXXZ=?End@G118_B_0068BA40@@QAEXXZ"
 "/alternatename:?DoErosion_0074A470@cSTETerrain_0074A470@@QAEXH_N@Z=?Erosion@G166J_Ter_00747B20@@QAEXH_N@Z"
 "/alternatename:?DoEstablishCityDialog@cSC4View3DWin_007F58E0@@QAE_NXZ=?DoEstablishCityDialog@cSC4View3DWin_007EB320@@QAE_NXZ"
+"/alternatename:?DoExceptions@cHostF72_0094C1A4@@QAEXPAVcIGZUnknown@@_N@Z=?DoExceptions@cHostF72@@QAEXPAVcIGZUnknown@@_N@Z"
 "/alternatename:?DoFerryTerminalActivated@cSC4TrafficSimulator_00723AF0@@QAEXPAVcISC4Lot@@@Z=?AddRoute@cSC4TrafficSimulator_00723620@@QAEXPAVcISC4Occupant_00723620@@@Z"
 "/alternatename:?DoFullViewUpdate_007C9220@G994_R3D_007C9220@@QAEXH@Z=?F@G39P_007c7310@@QAEXH@Z"
 "/alternatename:?DoFullViewUpdate_007CA3D0@G991_Render_007CA3D0@@QAEXH@Z=?F@G39P_007c7310@@QAEXH@Z"
@@ -891,4 +892,3 @@
 "/alternatename:?Dtor_00915EB5@G200L_00524880@@QAEXXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?Dtor_00915EB5@R_0042E460_0042E460@@QAEJXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?Dtor_00915EB5@R_00525550_00525550_00525550@@QAEXXZ=??1cRZVariant@@UAE@XZ"
-"/alternatename:?Dtor_00915eb5@G198Arr_0051C7D0_0051C7D0@@QAEXXZ=??1cRZVariant@@UAE@XZ"
