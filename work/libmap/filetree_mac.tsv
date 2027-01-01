@@ -1,7 +1,7 @@
 # Names of the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1) by source file, by alfrothull (issue #169). Names and paths only.
 # Written by `python tools/filetree.py build`; used by tools/filetree.py. Not verified against the Mac binary.
 # "@F path": functions of that file; "@V path": variables; a trailing tab and s = static.
-# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold).
+# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold). 18 wrong rows of the list are taken out; they are named in more_pairs.tsv.
 @F GZFrame/GZWWW/Win32/source/GZWWWCOMDirectorW32.cpp
 GetGZWWWWin32COMDllDirector()
 cGZWWWWin32COMDirector::GetDirectorID() const
@@ -45014,7 +45014,6 @@ GetSCLuaCOMDirector()::gDirector	s
 00556F80	SC4000/SC4Automata/source/SC4Train.cpp
 00557170	SC4000/SC4Automata/source/SC4Train.cpp
 00557220	SC4000/SC4Automata/source/SC4Train.cpp
-00557290	SC4000/SC4Sim/source/SC4Simulator.cpp
 00557410	SC4000/SC4Automata/source/SC4Train.cpp
 00557680	SC4000/SC4Automata/source/SC4Train.cpp
 00557A20	SC4000/SC4Automata/source/SC4Train.cpp
@@ -45842,7 +45841,6 @@ GetSCLuaCOMDirector()::gDirector	s
 00601FF0	SC4000/SC4Lib/source/SLAccessor.cpp
 00602160	SC4000/SC4Lib/source/SLAccessor.cpp
 00602180	SC4000/SC4Lib/source/SLAccessor.cpp
-00602190	GZFrame/Rizzo/source/RZAccessor.cpp
 00602230	SC4000/SC4Lib/source/SLAccessor.cpp
 00602270	SC4000/SC4Lib/source/SLAccessor.cpp
 00602290	SC4000/SC4Lib/source/SLAccessor.cpp
@@ -46740,7 +46738,6 @@ GetSCLuaCOMDirector()::gDirector	s
 006D5630	SC4000/SC4Sim/source/SC4ParkManager.cpp
 006D58B0	SC4000/SC4Sim/source/SC4ParkManager.cpp
 006D5990	SC4000/SC4Sim/source/SC4ParkManager.cpp
-006D5AE0	SC4000/SC4UI/source/SC4WinMiniMap.cpp
 006D5B00	SC4000/SC4Sim/source/SC4ParkManager.cpp
 006D5C50	SC4000/SC4Sim/source/SC4ParkManager.cpp
 006D5D20	SC4000/SC4Sim/source/SC4PathFinder.cpp
@@ -46943,7 +46940,6 @@ GetSCLuaCOMDirector()::gDirector	s
 006FF520	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp
 00700350	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp
 007009A0	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp
-00700E60	SC4000/SC4000App/source/SC4City.cpp
 00700EE0	SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp
 00700F20	SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp
 00701190	SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp
@@ -47757,7 +47753,6 @@ GetSCLuaCOMDirector()::gDirector	s
 007C2CE0	SC4000/SC4000App/source/SC43DRender.cpp
 007C2D50	SC4000/SC4000App/source/SC43DRender.cpp
 007C2DB0	SC4000/SC4000App/source/SC43DRender.cpp
-007C2EB0	SC4000/SC4Lib/source/SC4QuadGrid.cpp
 007C2F80	SC4000/SC4000App/source/SC43DRender.cpp
 007C3180	SC4000/SC4000App/source/SC43DRender.cpp
 007C3230	SC4000/SC4000App/source/SC4ViewUtilities.cpp
@@ -48247,7 +48242,6 @@ GetSCLuaCOMDirector()::gDirector	s
 0083E070	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender565.cpp
 00847D30	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp
 00847F10	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp
-0084BD40	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp
 00864B60	GZFrame/Package/EASnd/source/snd/dev/cmn/sserver.c
 00865380	GZFrame/Package/EASnd/source/snd/dev/cmn/saems.c
 00865A00	GZFrame/Package/EASnd/source/snd/dev/cmn/saems.c
@@ -48403,7 +48397,6 @@ GetSCLuaCOMDirector()::gDirector	s
 00873D20	GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_cos.c
 00873DB0	GZFrame/Package/EASnd/source/snd/dev/mix/scrsfc.c
 00874720	GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_sin.c
-00876894	GZFrame/Rizzo/source/RZMathHelp.cpp
 0087948C	GZFrame/Gonzo/source/GZFrame.cpp
 008797AD	GZFrame/Gonzo/source/GZFrame.cpp
 0087B212	GZFrame/Gonzo/source/GZCOMDirector.cpp
@@ -48411,8 +48404,6 @@ GetSCLuaCOMDirector()::gDirector	s
 0087B35B	GZFrame/Gonzo/source/GZCOM.cpp
 0087B4C0	GZFrame/Gonzo/source/GZCOM.cpp
 0087B9A1	GZFrame/Gonzo/source/GZCOM.cpp
-0087C4C0	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp
-0087D670	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp
 008800F0	SC4000/SCLua/source/SCLuaCOMDirector.cpp
 00880180	SC4000/SCLua/source/SCLuaCOMDirector.cpp
 00880570	SC4000/SCLua/source/SCLua.cpp
@@ -48438,11 +48429,9 @@ GetSCLuaCOMDirector()::gDirector	s
 0088C5A0	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7D3DX.cpp
 0088CF90	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp
 0088CFC0	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp
-0088FF4E	GZFrame/Package/Gimex/source/gimex/jpeg/jchuff.c
 008907AA	GZFrame/Rizzo/RizzoUnix/source/GZFileSys.cpp
 00890FC4	GZFrame/Rizzo/RizzoUnix/source/GZFileSys.cpp
 00892A2C	GZFrame/Rizzo/RizzoUnix/source/RZExceptionNotification.cpp
-00892EA0	GZFrame/GZWin/source/GZWinSpinner.cpp
 0089433C	GZFrame/Graphic/GZFont/source/GZFontSys.cpp
 00894ADF	GZFrame/Graphic/GZFont/source/GZFontSys.cpp
 00895564	GZFrame/Graphic/GZFont/source/GZFontSys.cpp
@@ -48967,8 +48956,6 @@ GetSCLuaCOMDirector()::gDirector	s
 008D9470	GZFrame/Graphic/RZDrawSupport/source/RZDrawBufferExtra.cpp
 008D9870	GZFrame/Graphic/RZDrawSupport/source/RZDrawBufferExtra.cpp
 008D9900	GZFrame/Graphic/RZDrawSupport/source/RZDrawBufferExtra.cpp
-008DBBE0	GZFrame/GZWin/source/GZWinBtn.cpp
-008DBF70	SC4000/SC4Automata/source/SC4ViewInputControlPlayerDrive.cpp
 008F698B	GZFrame/GZWWW/source/GZWWWSystem.cpp
 008F6B15	GZFrame/GZWWW/source/GZWWWSystem.cpp
 008F6E9A	GZFrame/GZWWW/source/GZWWWSystem.cpp
@@ -48985,7 +48972,6 @@ GetSCLuaCOMDirector()::gDirector	s
 008FB168	GZFrame/GZWWW/source/GZWinHTML.cpp
 008FB3F5	GZFrame/GZWWW/source/GZWinHTML.cpp
 008FBBB9	GZFrame/GZWWW/source/GZWinHTML.cpp
-008FBDBD	SC4000/SC4Automata/source/SC4AutomataCOMDirector.cpp
 008FBDE4	GZFrame/GZWWW/source/GZWinHTML.cpp
 008FBF73	GZFrame/GZWWW/source/GZWinHTML.cpp
 008FBFE5	GZFrame/GZWWW/source/GZWinHTML.cpp
@@ -49075,8 +49061,6 @@ GetSCLuaCOMDirector()::gDirector	s
 0090AA54	GZFrame/GZWWW/source/HTMLShared.cpp
 0090AD97	GZFrame/Gimex/source/GXCOMDirector.cpp
 0090ADE3	GZFrame/Gimex/source/GXCOMDirector.cpp
-0090AE54	GZFrame/Rizzo/source/RZVariant.cpp
-0090B9E7	GZFrame/Persist/GZPersist/Win32/source/GZPersistBufferResource.cpp
 0090BF3C	GZFrame/Gimex/source/GZGimexFactory.CPP
 0090C1D4	GZFrame/Gimex/source/GZGimexFactory.CPP
 0090C443	GZFrame/Gimex/source/GZGimexFactory.CPP
@@ -49115,7 +49099,6 @@ GetSCLuaCOMDirector()::gDirector	s
 0090FBE5	GZFrame/Rizzo/source/RZString.cpp
 0090FC5B	GZFrame/Rizzo/source/RZXGlobal.cpp
 0090FC6F	GZFrame/Rizzo/source/RZXGlobal.cpp
-0090FD90	GZFrame/Graphic/GZFont/Freetype2/src/type1/type1.c
 0090FE93	GZFrame/Rizzo/source/RZXGlobal.cpp
 0090FF9C	GZFrame/Rizzo/source/RZXGlobal.cpp
 0090FFB1	GZFrame/Rizzo/source/RZXGlobal.cpp
@@ -49379,7 +49362,6 @@ GetSCLuaCOMDirector()::gDirector	s
 009425A2	GZFrame/Sound/HitMan/source/HitFactory.cpp
 0094286B	GZFrame/Sound/HitMan/source/HitFactory.cpp
 00942F24	GZFrame/Sound/HitMan/source/HitFactory.cpp
-0094309C	GZFrame/Script/GZLua5/Lib/lua/lparser.c
 00943809	GZFrame/Sound/HitMan/source/HitFactory.cpp
 0094392E	GZFrame/Sound/HitMan/source/HitList.cpp
 00944088	GZFrame/Sound/HitMan/source/HitSem.cpp

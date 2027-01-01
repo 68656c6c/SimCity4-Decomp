@@ -163,8 +163,9 @@ is our own folder; neither is an original path.
   contradicts its surroundings. Most sources of low confidence are not in it, so check both before a move.
 - `work/libmap/segments.tsv`: the stretches of one directory in link order. It is finer than `libs.tsv`, which needs 31 neighbouring pairs for a block.
 
-`./sc4 filetree where` answers for one address, first from its own pair. This table answers for a whole source and compares the pairs with their surroundings. Of the
-16,047 sources both give the same library for 15,402, `filetree` gives none for 540, and they differ for 105, mostly where a pair contradicts its surroundings.
+`./sc4 filetree where` answers for one address and takes its pair first. This table answers for a whole source and compares each pair with its surroundings. It has its own rules
+for that, because `filetree` gives no answer by position where an address has a pair. Of the 16,047 sources both give the same directory for 15,385 and another directory of the same library
+for 30. `filetree` gives none for 533. They name different libraries for 99, mostly where a pair contradicts its surroundings.
 
 Only the evidence "content pair" says something about the source itself. Every other kind is a guess. All directories and files in the tables are in
 `mac64_tree.tsv`. Run the script again when sources or pairs change; `--check` shows whether the tables are current.
@@ -219,7 +220,7 @@ functions, 108 lie in the library of their Mac file, which is only one of those 
 | 8747B0-8791A6 | 41 | a sound system for Windows, with EAX |
 | 87C1B0-87FA00 | 14 | the OpenGL driver `nSGLGL::cGDriver` |
 | 88F8D0-89064D, 892C50-8933C0 | 10 | timers and processor speed, next to the RizzoUnix counterpart |
-| 89D610-8AE16E | 59 | font code, probably FreeType: the pairs around it are in `GZFrame/Graphic/GZFont/Freetype2/src`; the executable has no "FreeType" string |
+| 89D610-8AE16E | 59 | font code, probably FreeType: the last three published pairs before it (two are candidates) and one low-limit pair inside it (8A1A4A) are in `GZFrame/Graphic/GZFont/Freetype2/src`; the executable has no "FreeType" string |
 | 8D9930-8F4530 | 120 | a software driver for the DirectX 7 interface, with its own assembler and DirectDraw |
 | 94A079-94AEAE | 13 | an MP3 decoder and wave streams |
 | 984F9A-985690 | 8 | `cGZThreadService` |
@@ -289,7 +290,7 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR25 | Interpolated functions, marked as guesses, in a generated table | link order | open |
 | **More evidence** | | | |
 | LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)) | - | done (1 Jan 2027, alfrothull) |
-| LR32 | Files for the 330 addresses that only the independent pairing has; look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
+| LR32 | Files for the 330 addresses that only the independent pairing has (17 of them were wrong and are taken out, see `more_pairs.tsv`); look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
 | LR33 | Shared headers at their Mac paths (`Interface/` first) | `mac64_tree.tsv` | open |
 | LR27 | Check the `external/` material for file or library information | - | open |
 | **Unassigned areas** | | | |
