@@ -1,5 +1,3 @@
-"/alternatename:??1cSpanList_00930BE0@@QAE@XZ=?FUN_00676da0@@YIXPAH@Z"
-"/alternatename:??1cSpecElem@@QAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cSpecElem@@QAE@XZ$F=??1cRZString@@UAE@XZ"
 "/alternatename:??1cSpecElem_0094C1A4@@QAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cStr48@@QAE@XZ=??1cRZString@@UAE@XZ"
@@ -729,6 +727,7 @@
 "/alternatename:??4tIntersectionRule@@QAEAAU0@ABU0@@Z=??4Rule785@@QAEAAU0@ABU0@@Z"
 "/alternatename:??4tManagedEntry_006690D0@@QAEAAU0@ABU0@@Z=??4Pair_004731D0_004731D0@@QAEAAU0@ABU0@@Z"
 "/alternatename:??4tNetworkOccupantRef@@QAEXPAVcISC4NetworkOccupant@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
+"/alternatename:??4tPlacementParams@@QAEAAV0@ABV0@@Z=??4Pl_6268_00626860@@QAEAAU0@ABU0@@Z"
 "/alternatename:??4tPlacementParams_006269C0@@QAEAAU0@ABU0@@Z=??4Pl_6268_00626860@@QAEAAU0@ABU0@@Z"
 "/alternatename:??5@YAAAUSt_6F3620_006F3620@@AAU0@AAUBlob_6F3620_006F3620@@@Z=?G141Rd_005DA410@@YAAAUG141St_005DA410@@AAU1@AAUG141V_005DA410@@@Z"
 "/alternatename:??5@YAAAVcIGZIStream@@AAV0@AAUcSC4CameraParams_005A51E0@@@Z=?FUN_005ab2f0_005AB2F0@@YAXPAUS_005AB2F0_005AB2F0@@PAH@Z"

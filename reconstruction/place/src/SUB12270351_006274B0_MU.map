@@ -1,4 +1,4 @@
 # COMDATs of src/game/cSC4NetworkTool/SUB12270351_006274B0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ??$__uninitialized_copy@PAUBridgeEnd_006274B0@@PAU1@@_STL@@YAPAUBridgeEnd_006274B0@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUtImmovablePortion@cSC4NetworkTool@@PAU12@@_STL@@YAPAUtImmovablePortion@cSC4NetworkTool@@PAU12@00ABU__false_type@0@@Z
