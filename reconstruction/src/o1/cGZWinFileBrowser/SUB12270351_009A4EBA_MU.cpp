@@ -37,7 +37,7 @@ bool cGZWinFileBrowser::UpdateFileList()
 
 	fileGrid->ClearSelection();
 	fileGrid->ClearAllCells();
-	Slot104();
+	ClearFileList();
 
 	if (IsFlagBitSet(kShowDirectories))
 	{
@@ -257,7 +257,7 @@ bool cGZWinFileBrowser::UpdateFileList()
 	if (!fileGrid->IsCellVisible(0, rowToSelect))
 		fileGrid->SetFirstVisibleCell(0, rowToSelect);
 	if (!entries.empty())
-		Slot102(rowToSelect);
+		HandleSelectionChange(rowToSelect);
 	return true;
 }
 #pragma code_seg()

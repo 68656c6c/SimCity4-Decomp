@@ -51,7 +51,7 @@ bool cGZWinFileBrowser::GZPaint()
 	if (layoutDirty)
 	{
 		Slot92();
-		Slot95();
+		UpdatePath();
 		layoutDirty = false;
 	}
 	return true;

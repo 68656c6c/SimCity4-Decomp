@@ -1,5 +1,5 @@
 // flags: o1
-// Window-creation helpers of a window manager style class (name inferred):
+// Window-creation helpers of cGZWinCtrlMgr (name from the Mac editions):
 // each fetches a window-object factory from GZCOM or builds the default one.
 #include "gzcom.h"
 #include "cIGZCOM.h"
@@ -67,11 +67,11 @@ public:
 	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
 	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
 	virtual uint32_t Get80(uint32_t id);
-	cIObjA *Make996D52(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t g);
+	cIObjA *CreateButton(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t g);
 };
 
 #pragma code_seg(".text$00996D52")
-cIObjA *cHostW::Make996D52(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t g)
+cIObjA *cHostW::CreateButton(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t g)
 {
 	cIObjA *o = 0;
 	if (!GZCOM()->GetClassObject(0x22ecfc47, 0x8810, (void **)&o))
@@ -165,11 +165,11 @@ struct Rc { virtual void s0(); virtual void s1(); virtual void s2(); virtual voi
 class cHostW2 : public cHostW
 {
 public:
-	cIObjB *Make996E90(uint32_t a, uint32_t b);
-	cIObjC *Make996F75(uint32_t a, Rc *b, bool c);
+	cIObjB *CreateLabel(uint32_t a, uint32_t b);
+	cIObjC *CreateWinBMP(uint32_t a, Rc *b, bool c);
 };
 #pragma code_seg(".text$00996E90")
-cIObjB *cHostW2::Make996E90(uint32_t a, uint32_t b)
+cIObjB *cHostW2::CreateLabel(uint32_t a, uint32_t b)
 {
 	cIObjB *o = 0;
 	if (!GZCOM()->GetClassObject(0x592, 0x212cdc1f, (void **)&o))
@@ -195,7 +195,7 @@ cIObjB *cHostW2::Make996E90(uint32_t a, uint32_t b)
 #pragma code_seg()
 
 #pragma code_seg(".text$00996F75")
-cIObjC *cHostW2::Make996F75(uint32_t a, Rc *b, bool c)
+cIObjC *cHostW2::CreateWinBMP(uint32_t a, Rc *b, bool c)
 {
 	cIObjC *o = 0;
 	if (!GZCOM()->GetClassObject(0x82fe68c4, 0xc12cea13, (void **)&o))

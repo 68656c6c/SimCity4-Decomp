@@ -13,7 +13,7 @@ cGZWinFileBrowser::~cGZWinFileBrowser()
 }
 
 #pragma code_seg(".text$009A35F9")
-bool cGZWinFileBrowser::ClearFilterSets()
+bool cGZWinFileBrowser::ClearFilterList()
 {
 	std::vector<std::vector<FilterEntry *> > &sets = filterSets;
 	int32_t count = sets.size();
@@ -43,7 +43,7 @@ bool cGZWinFileBrowser::GoToParentDirectory()
 	if (count > 1)
 	{
 		cRZString parent(parts[1]);
-		Slot31(&parent);
+		ChangeDirectory(&parent);
 		return true;
 	}
 	return false;
@@ -51,7 +51,7 @@ bool cGZWinFileBrowser::GoToParentDirectory()
 
 bool __cdecl RZStringEqual(const std::string *a, const std::string *b);   // 0x0043AB70 (name inferred)
 #pragma code_seg(".text$009A2CCF")
-int32_t cGZWinFileBrowser::FindRowByText(cRZString *text)
+int32_t cGZWinFileBrowser::GetRowOfEntryByName(cRZString *text)
 {
 	if (fileGrid && columns[1].visible)
 	{

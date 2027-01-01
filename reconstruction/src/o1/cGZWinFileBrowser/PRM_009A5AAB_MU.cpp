@@ -1,10 +1,10 @@
 // flags: o1
-// cGZWinFileBrowser::Slot21 (0x009A5AAB, AddFilter in the Mac build): adds a filter to a filter set.
+// cGZWinFileBrowser::AddFilter (0x009A5AAB): adds a filter to a filter set.
 #include "gzcom.h"
 #include "cGZWinFileBrowser.h"
 
 #pragma code_seg(".text$009A5AAB")
-bool cGZWinFileBrowser::Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex)
+bool cGZWinFileBrowser::AddFilter(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex)
 {
 	if (filterIndex == (uint32_t)-1)
 		filterIndex = currentFilterSet;

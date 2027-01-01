@@ -31,7 +31,7 @@ struct ImeH_009973AA
 { char pad_0x0[0x20]; uint8_t f_0x20; 
 	bool f9969DD_009973AA(void *hwnd, unsigned msg, unsigned wp, int lp, bool *handled);
 	void f997A30_009973AA();
-	bool f9973AA();
+	bool Init();
 };
 
 struct cIRefU_009973AA { virtual void qi_009973AA() = 0; virtual void addref_009973AA() = 0; virtual void Release() = 0; };
@@ -48,7 +48,7 @@ public:
     virtual void SetColor(uint32_t id, int r, int g, int b) = 0;
 };
 #pragma code_seg(".text$009973AA")
-bool ImeH_009973AA::f9973AA()
+bool ImeH_009973AA::Init()
 {
     if (f_0x20)
         return true;

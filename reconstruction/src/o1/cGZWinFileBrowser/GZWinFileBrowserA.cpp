@@ -13,7 +13,7 @@
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 #pragma code_seg(".text$009A0EAD")
-bool cGZWinFileBrowser::LoadIconSlot(uint32_t index)
+bool cGZWinFileBrowser::LoadDefaultIcon(uint32_t index)
 {
 	cIGZBuffer *surf = 0;
 	bool result = false;
@@ -51,7 +51,7 @@ bool cGZWinFileBrowser::LoadIconSlot(uint32_t index)
 }
 #pragma code_seg()
 #pragma code_seg(".text$009A18F5")
-bool cGZWinFileBrowser::Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex)
+bool cGZWinFileBrowser::GetFilter(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex)
 {
 	if (filterIndex == (uint32_t)-1)
 		filterIndex = currentFilterSet;
@@ -71,7 +71,7 @@ bool cGZWinFileBrowser::Slot20(uint32_t index, cIGZString *name, cIGZUnknown **o
 }
 
 #pragma code_seg(".text$009A2E26")
-bool cGZWinFileBrowser::Slot23(cIGZString *name, uint32_t filterIndex)
+bool cGZWinFileBrowser::RemoveFilter(cIGZString *name, uint32_t filterIndex)
 {
 	if (filterIndex == (uint32_t)-1)
 		filterIndex = currentFilterSet;
@@ -98,7 +98,7 @@ bool cGZWinFileBrowser::Slot23(cIGZString *name, uint32_t filterIndex)
 }
 
 #pragma code_seg(".text$009A2FCE")
-bool cGZWinFileBrowser::Slot24(uint32_t value, uint32_t filterIndex)
+bool cGZWinFileBrowser::RemoveFilter(uint32_t value, uint32_t filterIndex)
 {
 	if (filterIndex == (uint32_t)-1)
 		filterIndex = currentFilterSet;
@@ -126,7 +126,7 @@ bool cGZWinFileBrowser::Slot24(uint32_t value, uint32_t filterIndex)
 }
 #pragma code_seg()
 #pragma code_seg(".text$009A3447")
-bool cGZWinFileBrowser::ActivateEntry(uint32_t index)
+bool cGZWinFileBrowser::HandleFileListDoubleClick(uint32_t index)
 {
 	if (index < entries.size())
 	{
@@ -141,7 +141,7 @@ bool cGZWinFileBrowser::ActivateEntry(uint32_t index)
 				cRZString path(currentDirectory);
 				path.append(e->name);
 				path.push_back('\\');
-				Slot31(&path);
+				ChangeDirectory(&path);
 			}
 			break;
 		}

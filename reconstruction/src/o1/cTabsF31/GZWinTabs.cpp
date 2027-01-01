@@ -233,26 +233,26 @@ void cTabsC::SetObjF0(cIGZUnknown *obj)
 	}
 }
 
-// ---- f31: assorted small accessors of the window family around 0x9D7000 (class names
-// unknown; the three field readers belong to three different classes).
+// ---- f31: assorted small accessors of the window family around 0x9D7000 (all of
+// cGZWinScrollbar2, see cIGZWinScrollbar2.h).
 struct cAccF04F31 { uint8_t pad0[4]; int32_t f04; bool Get(int32_t *out); };           // 0x009D7E67
-struct cAccF0CF31 { uint8_t pad0[0xC]; int32_t f0C; bool Get(int32_t *out); };         // 0x009D7ED7
-struct cAccF18F31 { uint8_t pad0[0x18]; int32_t f18; bool Get(int32_t *out); };        // 0x009D7EE5
+struct cAccF0CF31 { uint8_t pad0[0xC]; int32_t f0C; bool GetMaximumValue(int32_t *out); };   // 0x009D7ED7
+struct cAccF18F31 { uint8_t pad0[0x18]; int32_t f18; bool GetIncrementDelta(int32_t *out); };   // 0x009D7EE5
 struct cAcc51F31
 {
 	uint8_t pad0[0x50];
 	uint8_t flags50;
 	uint8_t b51;
-	bool Set(uint32_t v);   // 0x009D7DB1
-	bool Get(uint32_t *out);   // 0x009D7DD2
+	bool SetOrientation(uint32_t v);   // 0x009D7DB1
+	bool GetOrientation(uint32_t *out);   // 0x009D7DD2
 };
 struct cAcc14F31
 {
 	uint8_t pad0[0x14];
 	int32_t f14;
 	int32_t f18;
-	bool SetF14(int32_t v);   // 0x009D84D4
-	bool SetF18(int32_t v);   // 0x009D84F3
+	bool SetPageOverlapRange(int32_t v);   // 0x009D84D4
+	bool SetIncrementDelta(int32_t v);   // 0x009D84F3
 };
 
 #pragma code_seg(".text$009D7E67")
@@ -263,28 +263,28 @@ bool cAccF04F31::Get(int32_t *out)
 }
 
 #pragma code_seg(".text$009D7ED7")
-bool cAccF0CF31::Get(int32_t *out)
+bool cAccF0CF31::GetMaximumValue(int32_t *out)
 {
 	*out = f0C;
 	return true;
 }
 
 #pragma code_seg(".text$009D7EE5")
-bool cAccF18F31::Get(int32_t *out)
+bool cAccF18F31::GetIncrementDelta(int32_t *out)
 {
 	*out = f18;
 	return true;
 }
 
 #pragma code_seg(".text$009D7DD2")
-bool cAcc51F31::Get(uint32_t *out)
+bool cAcc51F31::GetOrientation(uint32_t *out)
 {
 	*out = b51;
 	return true;
 }
 
 #pragma code_seg(".text$009D7DB1")
-bool cAcc51F31::Set(uint32_t v)
+bool cAcc51F31::SetOrientation(uint32_t v)
 {
 	if (v != 0 && v == 1)
 		return true;
@@ -297,7 +297,7 @@ bool cAcc51F31::Set(uint32_t v)
 }
 
 #pragma code_seg(".text$009D84D4")
-bool cAcc14F31::SetF14(int32_t v)
+bool cAcc14F31::SetPageOverlapRange(int32_t v)
 {
 	int32_t zero = 0;
 	f14 = std::max(zero, v);
@@ -305,7 +305,7 @@ bool cAcc14F31::SetF14(int32_t v)
 }
 
 #pragma code_seg(".text$009D84F3")
-bool cAcc14F31::SetF18(int32_t v)
+bool cAcc14F31::SetIncrementDelta(int32_t v)
 {
 	int32_t zero = 0;
 	f18 = std::max(zero, v);

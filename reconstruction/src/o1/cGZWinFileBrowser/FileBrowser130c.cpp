@@ -15,13 +15,13 @@ bool cGZWinFileBrowser::Init()
 	cGZWin::Init();
 	SetW(0x18C);
 	SetH(0xEC);
-	LoadIconSlot(0);
-	LoadIconSlot(1);
-	LoadIconSlot(2);
-	LoadIconSlot(3);
-	LoadIconSlot(4);
-	LoadIconSlot(5);
-	LoadIconSlot(6);
+	LoadDefaultIcon(0);
+	LoadDefaultIcon(1);
+	LoadDefaultIcon(2);
+	LoadDefaultIcon(3);
+	LoadDefaultIcon(4);
+	LoadDefaultIcon(5);
+	LoadDefaultIcon(6);
 	Slot93();
 	Slot94();
 	if (currentDirectory.empty())
@@ -63,22 +63,22 @@ bool cGZWinFileBrowser::Init()
 	if (img)
 		img->AddRef();
 	else
-		CreateDefaultImage(2, &img);
+		CreateDefaultButtonBuffer(2, &img);
 	SetButtonBuffer(2, reinterpret_cast<cIGZBuffer *>(img));
 	img->Release();
 	img = ctrlMgr->SystemBMP(0x683DB4E6);
 	if (img)
 		img->AddRef();
 	else
-		CreateDefaultImage(3, &img);
+		CreateDefaultButtonBuffer(3, &img);
 	SetButtonBuffer(3, reinterpret_cast<cIGZBuffer *>(img));
 	img->Release();
 	img = 0;
-	if (Slot91())
+	if (AddControls())
 	{
 		SetCurrentFilterSet(currentFilterSet);
 		Slot92();
-		Slot95();
+		UpdatePath();
 	}
 	layoutDirty = false;
 	return true;

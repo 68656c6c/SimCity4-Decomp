@@ -75,11 +75,11 @@ uint32_t cGZWinFileBrowser::SetFlag(uint32_t flag, bool value)
 void cGZWinFileBrowser::SetFlagBits(uint32_t flag)
 {
 	if (!(flag & dialogFlags))
-		SetFlagsAll(flag | dialogFlags);
+		SetFlags(flag | dialogFlags);
 }
 
 #pragma code_seg(".text$0099FD1F")
-void cGZWinFileBrowser::SetFlagsAll(uint32_t flags)
+void cGZWinFileBrowser::SetFlags(uint32_t flags)
 {
 	if (flags != dialogFlags)
 	{
@@ -103,7 +103,7 @@ void cGZWinFileBrowser::SetFlagsAll(uint32_t flags)
 				InvalidateSelfAndParents();
 			}
 			else if (changed & 0xD)
-				Slot95();
+				UpdatePath();
 		}
 	}
 }
@@ -112,7 +112,7 @@ void cGZWinFileBrowser::SetFlagsAll(uint32_t flags)
 void cGZWinFileBrowser::ClearFlagBits(uint32_t flag)
 {
 	if (flag & dialogFlags)
-		SetFlagsAll(dialogFlags & ~flag);
+		SetFlags(dialogFlags & ~flag);
 }
 
 #pragma code_seg(".text$0099FDC8")
@@ -145,9 +145,9 @@ void cGZWinFileBrowser::SetIconBuffer(uint32_t index, cIGZBuffer *buffer)
 }
 
 #pragma code_seg(".text$009A0081")
-bool cGZWinFileBrowser::Refresh()
+bool cGZWinFileBrowser::RemoveAllFilters()
 {
-	LayoutControls();
+	ClearFilterList();
 }
 
 #pragma code_seg(".text$009A0089")
@@ -161,7 +161,7 @@ void cGZWinFileBrowser::SetArea(int32_t left, int32_t top, int32_t right, int32_
 #pragma code_seg(".text$009A00B6")
 bool cGZWinFileBrowser::SetCurrentDirectoryLocation(cIGZString *path)
 {
-	Slot15(path);
+	SetDefaultDirectoryLocation(path);
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -656,7 +656,7 @@ bool cGZWinFileBrowser::SetCurrentFilterSet(uint32_t index)
 bool __cdecl RZIsValidDirectory(const cRZString &path);   // 0x0091B6CA
 
 #pragma code_seg(".text$009A41CA")
-bool cGZWinFileBrowser::Slot15(cIGZString *path)
+bool cGZWinFileBrowser::SetDefaultDirectoryLocation(cIGZString *path)
 {
 	cRZString candidate(*path);
 	if (RZIsValidDirectory(candidate))
@@ -669,20 +669,20 @@ bool cGZWinFileBrowser::Slot15(cIGZString *path)
 }
 
 #pragma code_seg(".text$009A44A8")
-bool cGZWinFileBrowser::Slot31(cIGZString *path)
+bool cGZWinFileBrowser::ChangeDirectory(cIGZString *path)
 {
 	cRZString candidate(*path);
 	if (RZIsValidDirectory(candidate))
 	{
 		currentDirectory = candidate;
-		Slot95();
+		UpdatePath();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009A3AF3")
-bool cGZWinFileBrowser::Slot95()
+bool cGZWinFileBrowser::UpdatePath()
 {
 	if (!RZIsValidDirectory(currentDirectory))
 		currentDirectory = string184;
@@ -714,13 +714,13 @@ bool cGZWinFileBrowser::SetDefaultSelection(uint32_t id, cIGZString *a, cIGZStri
 }
 
 #pragma code_seg(".text$009A2C2F")
-bool cGZWinFileBrowser::Slot33(cIGZString *path)
+bool cGZWinFileBrowser::DeleteDirectory(cIGZString *path)
 {
 	cRZString candidate(*path);
 	std::string *current = &currentDirectory;
 	if (candidate.find(current->c_str(), 0, current->size()) == 0 && candidate.size() != currentDirectory.size() && RZFunc91BF93(&candidate, 1))
 	{
-		Slot95();
+		UpdatePath();
 		return true;
 	}
 	return false;

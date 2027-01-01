@@ -1,5 +1,5 @@
 // flags: o1
-// Ticker window accessors and setters (class name inferred). The object at
+// Ticker window accessors and setters (cGZWinScrollbar2 in the Mac editions). The object at
 // this-0xD8 is the outer window; its slot at +0x170 (Vx92 here) is called with no arguments.
 #include <stddef.h>
 #include "gzcom.h"
@@ -208,13 +208,13 @@ public:
 	bool Q99BE0A();   // 0x0099BE0A
 	void Q99BE1E();   // 0x0099BE1E
 	bool GZOnMouseExit(uint32_t unused);   // 0x009D7EF3
-	bool Set7E75(uint32_t v);   // 0x009D7E75
-	bool Set7EA6(uint32_t v);   // 0x009D7EA6
-	bool Set848E(int32_t v);   // 0x009D848E
-	bool Set1C(uint32_t v);    // 0x009D8512
-	bool Set20(uint32_t v);    // 0x009D853D
-	bool Set24(uint32_t v);    // 0x009D8568
-	bool GetPair3C(uint32_t *out);   // 0x009D8593
+	bool SetMinimumValue(uint32_t v);   // 0x009D7E75
+	bool SetMaximumValue(uint32_t v);   // 0x009D7EA6
+	bool SetVisibleRange(int32_t v);   // 0x009D848E
+	bool SetArrowsImage(uint32_t v);   // 0x009D8512
+	bool SetContainerImage(uint32_t v);   // 0x009D853D
+	bool SetThumbImage(uint32_t v);   // 0x009D8568
+	bool GetMinimumSize(uint32_t *out);   // 0x009D8593
 protected:
 	uint32_t f04;
 	uint32_t f08;
@@ -235,7 +235,7 @@ protected:
 };
 
 #pragma code_seg(".text$009D7E75")
-bool cTickerH5::Set7E75(uint32_t v)
+bool cTickerH5::SetMinimumValue(uint32_t v)
 {
 	if (f08 != v)
 	{
@@ -247,7 +247,7 @@ bool cTickerH5::Set7E75(uint32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D7EA6")
-bool cTickerH5::Set7EA6(uint32_t v)
+bool cTickerH5::SetMaximumValue(uint32_t v)
 {
 	if (f0C != v)
 	{
@@ -259,7 +259,7 @@ bool cTickerH5::Set7EA6(uint32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D848E")
-bool cTickerH5::Set848E(int32_t v)
+bool cTickerH5::SetVisibleRange(int32_t v)
 {
 	int32_t zero = 0;
 	int32_t *pv = v > 0 ? &v : &zero;
@@ -274,7 +274,7 @@ bool cTickerH5::Set848E(int32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D8512")
-bool cTickerH5::Set1C(uint32_t v)
+bool cTickerH5::SetArrowsImage(uint32_t v)
 {
 	flags50 |= 3;
 	reinterpret_cast<cTickSubH5 *>(&f1C)->Set(v);
@@ -282,7 +282,7 @@ bool cTickerH5::Set1C(uint32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D853D")
-bool cTickerH5::Set20(uint32_t v)
+bool cTickerH5::SetContainerImage(uint32_t v)
 {
 	flags50 |= 3;
 	reinterpret_cast<cTickSubH5 *>(&f20)->Set(v);
@@ -290,7 +290,7 @@ bool cTickerH5::Set20(uint32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D8568")
-bool cTickerH5::Set24(uint32_t v)
+bool cTickerH5::SetThumbImage(uint32_t v)
 {
 	flags50 |= 3;
 	reinterpret_cast<cTickSubH5 *>(&f24)->Set(v);
@@ -298,7 +298,7 @@ bool cTickerH5::Set24(uint32_t v)
 	return true;
 }
 #pragma code_seg(".text$009D8593")
-bool cTickerH5::GetPair3C(uint32_t *o)
+bool cTickerH5::GetMinimumSize(uint32_t *o)
 {
 	if (flags50 & 1)
 		Outer()->Clear80AD();

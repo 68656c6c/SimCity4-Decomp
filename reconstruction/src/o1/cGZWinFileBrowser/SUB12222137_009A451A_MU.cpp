@@ -39,7 +39,7 @@ bool cGZWinFileBrowser::CreateNewDirectory()
 		UpdateFileList();
 		if (fileGrid)
 		{
-			int32_t row = FindRowByText(&name);
+			int32_t row = GetRowOfEntryByName(&name);
 			fileGrid->ScrollToRow(row);
 			if (!fileGrid->IsCellVisible(0, row))
 				fileGrid->SetFirstVisibleCell(0, row);

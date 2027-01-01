@@ -5,7 +5,7 @@
 #include "cIGZWinCombo.h"
 
 #pragma code_seg(".text$009A5B6E")
-bool cGZWinFileBrowser::Slot22(cIGZString *name, uint32_t filterIndex)
+bool cGZWinFileBrowser::AddFilterSetDescription(cIGZString *name, uint32_t filterIndex)
 {
 	if (filterIndex == (uint32_t)-1)
 		filterIndex = currentFilterSet;

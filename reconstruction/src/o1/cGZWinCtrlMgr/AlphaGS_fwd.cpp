@@ -1,5 +1,5 @@
 // flags: o1
-// Forwarding members around 0x9975DC (names inferred): pass the call on to the wrapped object at +0xc
+// Forwarding members around 0x9975DC (cGZWinCtrlMgr in the Mac editions): pass the call on to the wrapped object at +0xc
 typedef unsigned int uint32_t;
 
 struct Wrapped
@@ -15,23 +15,23 @@ class Forwarder
 {
 public:
 	virtual void V0();
-	void Fwd9975DC(uint32_t a);
-	uint32_t Fwd9975EB();
-	uint32_t Fwd9975FA(uint32_t a);
-	void Fwd99760B(uint32_t a, uint32_t b);
+	void SetSystemSndVol(uint32_t a);
+	uint32_t GetSystemSndVol();
+	uint32_t SystemSndID(uint32_t a);
+	void SetSystemSndID(uint32_t a, uint32_t b);
 	char unknown_0x04[8];
 	Wrapped *inner;   // +0xc
 };
 
 #pragma code_seg(".text$009975DC")
-void Forwarder::Fwd9975DC(uint32_t a)
+void Forwarder::SetSystemSndVol(uint32_t a)
 {
 	Wrapped *p = inner;
 	if (p)
 		p->F4(a);
 }
 #pragma code_seg(".text$009975EB")
-uint32_t Forwarder::Fwd9975EB()
+uint32_t Forwarder::GetSystemSndVol()
 {
 	Wrapped *p = inner;
 	if (p)
@@ -39,7 +39,7 @@ uint32_t Forwarder::Fwd9975EB()
 	return 0;
 }
 #pragma code_seg(".text$009975FA")
-uint32_t Forwarder::Fwd9975FA(uint32_t a)
+uint32_t Forwarder::SystemSndID(uint32_t a)
 {
 	Wrapped *p = inner;
 	if (p)
@@ -47,7 +47,7 @@ uint32_t Forwarder::Fwd9975FA(uint32_t a)
 	return 0;
 }
 #pragma code_seg(".text$0099760B")
-void Forwarder::Fwd99760B(uint32_t a, uint32_t b)
+void Forwarder::SetSystemSndID(uint32_t a, uint32_t b)
 {
 	Wrapped *p = inner;
 	if (p)

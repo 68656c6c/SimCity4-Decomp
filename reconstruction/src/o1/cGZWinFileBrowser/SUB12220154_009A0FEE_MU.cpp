@@ -37,7 +37,7 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
 #pragma code_seg(".text$009A0FEE")
-bool cGZWinFileBrowser::MakeButtonImage(cIGZBuffer **out)
+bool cGZWinFileBrowser::CreateComboDownArrowBuffer(cIGZBuffer **out)
 {
     bool result = false;
     if (!GZCOM()->GetClassObject(0xC470D325, 0x20732180, (void **)out))
