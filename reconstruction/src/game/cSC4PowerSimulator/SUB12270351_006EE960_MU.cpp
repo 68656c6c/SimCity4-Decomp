@@ -6,7 +6,6 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cIGZMessageServer2.h"
-#include "cCellRect.h"
 #include "cISC4City.h"
 #include "cISCProperty.h"
 #include "cISCPropertyHolder.h"
@@ -18,6 +17,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4NeighborDeal.h"
+#include "SC4Rect.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006EE960 { cIGZAllocatorService *p; ~AllocHold_006EE960(); };   // 0x411870
@@ -189,8 +189,8 @@ public:
 	void DoIdle(uint32_t unknown);
 
 private:
-	void ResetWireBits_006EE960(const cCellRect *rect);                          // 0x006EB020
-	void UpdateRect_006EE960(cCellRect *rect, cISC4Occupant *occupant);      // 0x006ED6E0
+	void ResetWireBits_006EE960(const SC4Rect<int32_t> *rect);                          // 0x006EB020
+	void UpdateRect_006EE960(SC4Rect<int32_t> *rect, cISC4Occupant *occupant);      // 0x006ED6E0
 	void UpdatePowerGrid_006EE960(int x, int z);                                 // 0x006EE110
 	void GetConnectionCell(cISC4NeighborConnection *connection, int *x, int *z);  // 0x006EB280
 	void UpdatePoweredLots_006EE960();                                           // 0x006EBD00
@@ -230,7 +230,7 @@ private:
 	bool mbRestart;                          // +0x338
 	bool mbPlantsChanged;                    // +0x339
 	bool mbRectChanged;                      // +0x33A
-	cCellRect mChangedRect;                  // +0x33C
+	SC4Rect<int32_t> mChangedRect;           // +0x33C
 	int mState;                              // +0x34C
 };
 

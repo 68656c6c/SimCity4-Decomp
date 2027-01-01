@@ -1,9 +1,9 @@
 #include "cS3DVector3.h"
 #include "cISC43DRender.h"
-#include "cCellRect.h"
+#include "SC4Rect.h"
 
 struct cFloatRect_0048F660 { float left, top, right, bottom; };
-class cSC4ModelBackgroundLoader_0048F660 { public: void ExpandLoadRect(cCellRect *rect, int zoom); };   // 0x0048CA40
+class cSC4ModelBackgroundLoader_0048F660 { public: void ExpandLoadRect(SC4Rect<int32_t> *rect, int zoom); };   // 0x0048CA40
 class cSC4CameraControl_0048F660
 {
 public:
@@ -45,7 +45,7 @@ private:
 	int mCityWidth, mCityDepth;                     // +0x28
 	char pad_0x30[0x48];
 	int mLimits[5];                                 // +0x78
-	cCellRect mUpdateRect;                          // +0x8c
+	SC4Rect<int32_t> mUpdateRect;                   // +0x8c
 	int field_0x9c, field_0xa0;
 	bool field_0xa4;
 	int field_0xa8, field_0xac;

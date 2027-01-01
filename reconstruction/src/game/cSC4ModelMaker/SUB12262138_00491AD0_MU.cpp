@@ -2,6 +2,7 @@
 #include <vector>
 #include "cIGZMessageTarget.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 extern float DAT_00b216f8_00491AD0;   // 0xB216F8, not in the image: set at start-up
 
@@ -39,11 +40,6 @@ public:
 	}
 	T *p;
 };
-struct cCellRect_00491AD0   // 0x0048F200 tests a cell against the one at +0x30
-{
-	int left, top, right, bottom;
-	cCellRect_00491AD0() : left(0), top(0), right(0), bottom(0) {}
-};
 struct cRefCountedModel_00491AD0 { void AddRef(); void Release(); };   // Release: 0x008090E0
 struct cModelEntry_00491AD0 { cRZAutoRefCount<cIGZUnknown> model; uint32_t data; };   // 8 bytes, see 0x007B3BD0
 
@@ -71,7 +67,7 @@ private:
 	cIGZUnknown *field_0x1c_00491AD0;
 	int mSelectedCellX_00491AD0, mSelectedCellZ_00491AD0;             // +0x20
 	int mCityWidth_00491AD0, mCityDepth_00491AD0;                     // +0x28
-	cCellRect_00491AD0 mVisibleCells;                        // +0x30
+	SC4Rect<int32_t> mVisibleCells;                          // +0x30, 0x0048F200 tests a cell against it
 	int field_0x40_00491AD0;
 	bool field_0x44_00491AD0;
 	cCellPoint_00491AD0 mPendingCell;                        // +0x48
@@ -100,7 +96,7 @@ private:
 cSC4ModelMaker_00491AD0::cSC4ModelMaker_00491AD0()
 	: mInitialized_00491AD0(false), mRegistered_00491AD0(false), field_0x0a_00491AD0(false), mRefCount_00491AD0(0), field_0x10_00491AD0(0), field_0x14_00491AD0(0), field_0x18_00491AD0(0),
 	field_0x1c_00491AD0(0), mSelectedCellX_00491AD0(-1), mSelectedCellZ_00491AD0(-1), mCityWidth_00491AD0(0), mCityDepth_00491AD0(0),
-	field_0x40_00491AD0(0), field_0x44_00491AD0(false), field_0x50_00491AD0(false), field_0x54_00491AD0(0), field_0x58_00491AD0(0), field_0x5c_00491AD0(0),
+	mVisibleCells(0, 0, 0, 0), field_0x40_00491AD0(0), field_0x44_00491AD0(false), field_0x50_00491AD0(false), field_0x54_00491AD0(0), field_0x58_00491AD0(0), field_0x5c_00491AD0(0),
 	field_0x60_00491AD0(0), field_0x64_00491AD0(0), field_0x68_00491AD0(0), field_0x6c_00491AD0(0), field_0x70_00491AD0(0), field_0x74_00491AD0(0), field_0x9c_00491AD0(0), field_0xa0_00491AD0(0),
 	field_0xa4_00491AD0(false), field_0xa8_00491AD0(0), field_0xac_00491AD0(0), field_0xb8_00491AD0(true), field_0xbc_00491AD0(0), field_0xc0_00491AD0(false), field_0xc1_00491AD0(false),
 	field_0xc2_00491AD0(false), field_0xc3_00491AD0(false), field_0xc4_00491AD0(DAT_00b216f8_00491AD0), field_0xc8_00491AD0(DAT_00b216f8_00491AD0), field_0xcc_00491AD0(DAT_00b216f8_00491AD0)

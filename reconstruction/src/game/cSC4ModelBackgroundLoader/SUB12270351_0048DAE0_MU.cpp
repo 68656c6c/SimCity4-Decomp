@@ -3,7 +3,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cISC43DRender.h"
-#include "cCellRect.h"
+#include "SC4Rect.h"
 
 class cIGZCriticalSection
 {
@@ -52,7 +52,7 @@ struct cCellPoint_0048DAE0
 struct tLoadTask_0048DAE0
 {
 	int kind, state, speed_0048DAE0;
-	cCellRect cells;
+	SC4Rect<int32_t> cells;
 	cCellPoint_0048DAE0 center;
 	tLoadTask_0048DAE0() : kind(0), state(0), speed_0048DAE0(0) {}
 };
@@ -88,7 +88,7 @@ public:
 class cSC4ModelBackgroundLoader_0048DAE0
 {
 public:
-	void StartLoading(int newZoom, int newRotation, const cCellRect &cells, const cCellPoint_0048DAE0 &center);
+	void StartLoading(int newZoom, int newRotation, const SC4Rect<int32_t> &cells, const cCellPoint_0048DAE0 &center);
 private:
 	void ReadTunableValues_0048DAE0();                             // 0x0048CF10
 	void ClearResourceSet_0048DAE0();                              // 0x0048CC30
@@ -114,7 +114,7 @@ private:
 };
 
 #pragma code_seg(".text$0048DAE0")
-void cSC4ModelBackgroundLoader_0048DAE0::StartLoading(int newZoom, int newRotation, const cCellRect &cells, const cCellPoint_0048DAE0 &center)
+void cSC4ModelBackgroundLoader_0048DAE0::StartLoading(int newZoom, int newRotation, const SC4Rect<int32_t> &cells, const cCellPoint_0048DAE0 &center)
 {
 	cRZCriticalSectionHolder lock(criticalSection);
 	int detail = DAT_00b43d44_0048DAE0->vfn_0x34() ? 3 : DAT_00b43cc4_0048DAE0->GetOption(0x15);

@@ -3,8 +3,8 @@
 #include <list>
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
-#include "cCellRect.h"
 #include "cISC4PathInfo.h"
+#include "SC4Rect.h"
 
 
 // the traffic an occupant sends over its four edges; the types as in 0x004B4DE0
@@ -69,8 +69,8 @@ void cSC4TrafficNetworkMap_004B4300::AddOccupant(cISC4NetworkOccupant *occupant)
 				UpdateEdges_004B4300(occupant, result.first);
 			}
 		}
-		cCellRect cells;
-		occupant->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+		SC4Rect<int32_t> cells;
+		occupant->AsOccupant()->GetBoundingCityCells(cells);
 		const tCellOffset_004B4300 *offset = DAT_00a8fdc4_004B4300;
 		for (int side = 0; side < 4; ++side, ++offset)
 		{

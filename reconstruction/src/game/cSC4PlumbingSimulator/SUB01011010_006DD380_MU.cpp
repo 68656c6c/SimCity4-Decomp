@@ -674,7 +674,6 @@ void SetPropertyValue(cISCPropertyHolder* holder, uint32_t id, uint32_t value); 
 #include "cSC4ResponseCurve.h"
 
 #include "SC4Rect.h"
-typedef SC4Rect<int> cCellRect;
 class cCellIterator
 {
 public:
@@ -683,7 +682,7 @@ public:
 private:
 	uint8_t state;      // 2 = finished
 	int x, z, step;
-	cCellRect area;     // 0x10
+	SC4Rect<int32_t> area;   // 0x10
 };
 
 // 0x0060C8D0, visible callee body (written from the assembly, not byte-verified): the binary keeps the cell coordinates in registers across later calls.

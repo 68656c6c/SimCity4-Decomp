@@ -6,11 +6,7 @@
 #include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
-
-struct cCellRect_00495B00
-{
-	int left, top, right, bottom;
-};
+#include "SC4Rect.h"
 
 struct cCellPoint_00495B00
 {
@@ -65,7 +61,7 @@ public:
 class cSC4ModelBackgroundLoader_00495B00 : public cIGZUnknown
 {
 public:
-	void StartLoadingForZoomAndRotation(int zoom, int rotation, const cCellRect_00495B00 &cells, const cCellPoint_00495B00 &center);   // 0x0048DAE0
+	void StartLoadingForZoomAndRotation(int zoom, int rotation, const SC4Rect<int32_t> &cells, const cCellPoint_00495B00 &center);   // 0x0048DAE0
 	void CancelAllLoadTasks();   // 0x0048CD60
 };
 
@@ -81,14 +77,14 @@ public:
 private:
 	void RemoveModelsInappropriateForRotation(int rotation);   // 0x00492780
 	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation);   // 0x00495430
-	bool DoTerrainHidingForCells(const cCellRect_00495B00 &area, bool clear);   // 0x00491CD0
+	bool DoTerrainHidingForCells(const SC4Rect<int32_t> &area, bool clear);   // 0x00491CD0
 
 	char pad_0x00[0x18];
 	SC4ViewUtilities_00495B00 *camera;                                                  // +0x18
 	char pad_0x1c[0x0c];
 	int cityWidth;                                                             // +0x28
 	int cityDepth;                                                             // +0x2c
-	cCellRect_00495B00 visibleCells;                                                    // +0x30
+	SC4Rect<int32_t> visibleCells;                                                      // +0x30
 	char pad_0x40[0x10];
 	bool updatingModels;                                                       // +0x50
 	char pad_0x51[3];
@@ -98,7 +94,7 @@ private:
 	char pad_0x68[8];
 	cRZAutoRefCount<cISTETerrain> terrain;                                     // +0x70
 	char pad_0x74[0x18];
-	cCellRect_00495B00 loadCells;                                                       // +0x8c
+	SC4Rect<int32_t> loadCells;                                                         // +0x8c
 	cCellPoint_00495B00 center;                                                         // +0x9c
 	bool loading;                                                              // +0xa4
 	char pad_0xa5[3];
@@ -186,9 +182,9 @@ void cSC4ModelMaker_00495B00::DoZoomAndRotationChange(int fromZoom, int fromRota
 					}
 					updatingModels = false;
 
-					cCellRect_00495B00 area = { 0, 0, cityWidth - 1, cityDepth - 1 };
+					SC4Rect<int32_t> area(0, 0, cityWidth - 1, cityDepth - 1);
 					DoTerrainHidingForCells(area, false);
-					terrain->RedisplayTerrain(false, false, reinterpret_cast<const SC4Rect<int32_t> &>(visibleCells), 0);
+					terrain->RedisplayTerrain(false, false, visibleCells, 0);
 				}
 			}
 			else

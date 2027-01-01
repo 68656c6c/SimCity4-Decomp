@@ -8,8 +8,8 @@
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
-#include "cCellRect.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006D7960;
 
@@ -68,10 +68,10 @@ private:
 	uint8_t pad_0x0[0x0c];
 	cSC4TrafficSimulator_006D7960 *mTrafficSimulator;   // +0x0C
 	uint8_t pad_0x10[0x18 - 0x10];
-	cCellRect mSource;            // +0x18
-	cCellRect mTarget;            // +0x28
+	SC4Rect<int32_t> mSource;     // +0x18
+	SC4Rect<int32_t> mTarget;     // +0x28
 	uint8_t pad_0x38[0x48 - 0x38];
-	cCellRect mExcluded;          // +0x48
+	SC4Rect<int32_t> mExcluded;   // +0x48
 	int32_t mDestinationX, mDestinationZ;   // +0x58
 	uint8_t pad_0x60[0x68 - 0x60];
 	uint32_t mMaxTrips;           // +0x68
@@ -143,8 +143,8 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 									mDestinationZ = nextZ;
 									return true;
 								}
-								cCellRect cells;
-								lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+								SC4Rect<int32_t> cells;
+								lot->GetBoundingRect(cells);
 								for (int32_t cellX = cells.left; cellX <= cells.right; cellX++)
 									for (int32_t cellZ = cells.top; cellZ <= cells.bottom; cellZ++)
 										mTrafficSimulator->modes[cellX + 1][cellZ + 1] &= ~modeBit;

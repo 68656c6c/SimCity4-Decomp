@@ -6,11 +6,11 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4NeighborDeal.h"
 #include "cISC4NeighborsSimulator.h"
-#include "cCellRect.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
+#include "SC4Rect.h"
 
 class cISCPropertyHolder;
 class cISCProperty;
@@ -58,7 +58,7 @@ private:
 	unsigned char mState;           // 2 = finished
 	bool mbUseStep;
 	bool mbRectChanged;
-	cCellRect mRect;                // +0x04
+	SC4Rect<int32_t> mRect;         // +0x04
 	int mCellCount;                 // +0x14
 	unsigned short *mCells[3];      // +0x18
 	int mIndex;                     // +0x24

@@ -1,8 +1,8 @@
 // Terrain: collects the cells and the vertices around each vertex that a reconciliation has moved.
 #include <math.h>
 #include "sc4_asm.h"
-#include "tCellRect.h"
 #include "cSTETerrain.h"
+#include "SC4Rect.h"
 
 class cResponseCurve_0074B0D0
 {
@@ -22,7 +22,7 @@ void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const std::map<i
 		uint32_t z = index / vertexCountX;
 		int radius = RoundToInt(gReconcileCurve_0074B0D0.GetOutputValue(fabsf(it->second - vertices[index].height)));
 
-		tCellRect vertexRect;
+		SC4Rect<int32_t> vertexRect;
 		vertexRect.left = x - radius;
 		if (vertexRect.left < 0)
 			vertexRect.left = 0;
@@ -36,7 +36,7 @@ void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const std::map<i
 		if (vertexRect.bottom > cellCountZ)
 			vertexRect.bottom = cellCountZ;
 
-		tCellRect cellRect = vertexRect;
+		SC4Rect<int32_t> cellRect = vertexRect;
 		if (cellRect.left > 0)
 			cellRect.left--;
 		if (cellRect.right > maxCellX)

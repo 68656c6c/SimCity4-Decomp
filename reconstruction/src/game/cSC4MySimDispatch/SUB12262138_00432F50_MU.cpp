@@ -3,7 +3,7 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
-#include "cCellRect.h"
+#include "SC4Rect.h"
 
 // smart pointer with the copy operations that the location records use
 
@@ -114,7 +114,7 @@ public:
 	virtual void vfn_0x40_00432F50();
 	virtual void vfn_0x44_00432F50();
 	virtual void SetSelectionSize(int cells);   // 0x48
-	virtual void SetStartArea(cCellRect area);   // 0x4c
+	virtual void SetStartArea(SC4Rect<int32_t> area);   // 0x4c
 	virtual void vfn_0x50_00432F50();
 	virtual void vfn_0x54_00432F50();
 	virtual void vfn_0x58_00432F50();
@@ -192,7 +192,7 @@ public:
 	void Reset();                                  // 0x00432EE0
 	// the binary shifts the flag down and tests bit 0: the bit is read as a bool value
 	bool IsPickingAllowed_00432F50() const { return (flags >> 7) & 1; }
-	cCellRect GetCellArea_00432F50(const cLocation_00432F50 &place); // 0x00431880
+	SC4Rect<int32_t> GetCellArea_00432F50(const cLocation_00432F50 &place); // 0x00431880
 
 	char pad_0x00[0x48];
 	uint32_t flags;                                // 0x48

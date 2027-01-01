@@ -6,8 +6,8 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
-#include "cCellRect.h"
 #include "cSC4ResponseCurve.h"
+#include "SC4Rect.h"
 
 // changeFlags_006E63C0: 1 = translated, 2 = scaled
 
@@ -39,8 +39,8 @@ public:
 		else if (++mIndex <= mCellCount)
 		{
 			mCurrent = (mStep + mCurrent) % mCellCount;
-			*x = mCurrent % mRect.GetWidth() + mRect.left;
-			*z = mCurrent / mRect.GetWidth() + mRect.top;
+			*x = mCurrent % mRect.Width() + mRect.left;
+			*z = mCurrent / mRect.Width() + mRect.top;
 			if (mIndex == mCellCount)
 				mState = 2;
 			return true;
@@ -53,7 +53,7 @@ private:
 	uint8_t mState;                 // 2 = finished
 	bool mbUseStep;                 // too many cells for the list
 	bool mbRectChanged;
-	cCellRect mRect;                // +0x04
+	SC4Rect<int32_t> mRect;         // +0x04
 	int32_t mCellCount;             // +0x14
 	std::vector<uint16_t> mCells;   // +0x18
 	int32_t mIndex;                 // +0x24
@@ -129,7 +129,7 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 	while (mTractIterator.GetNext(&tractX, &tractZ))
 	{
 		int32_t water = 0, air = 0, radiation = 0, garbage = 0;
-		cCellRect cells;
+		SC4Rect<int32_t> cells;
 		cells.left = tractX * 8;
 		cells.top = tractZ * 8;
 		cells.right = cells.left + 7;

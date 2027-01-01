@@ -3,7 +3,7 @@
 #include <new>
 #include "cIGZAllocatorService.h"
 #include "cISC4Occupant.h"
-#include "cCellRect.h"
+#include "SC4Rect.h"
 #define VFN4_00495D90(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
 class cIGZCOM
@@ -70,7 +70,7 @@ public:
 class cSC4ModelBackgroundLoader_00495D90
 {
 public:
-	int Start(int rotation, int zoom, cCellRect *cells, cCellPoint_00495D90 *center);  // 0x0048DAE0
+	int Start(int rotation, int zoom, SC4Rect<int32_t> *cells, cCellPoint_00495D90 *center);  // 0x0048DAE0
 };
 
 class cSC4ModelMaker_00495D90
@@ -86,7 +86,7 @@ private:
 	int field_0x58;
 	int occupantFilter;                                   // +0x5c
 	char pad_0x60[0x2c];
-	cCellRect visibleCells;                               // +0x8c
+	SC4Rect<int32_t> visibleCells;                        // +0x8c
 	cCellPoint_00495D90 center;                                    // +0x9c
 	bool loading;                                         // +0xa4
 	cCellPoint_00495D90 lastCenter;                                // +0xa8
