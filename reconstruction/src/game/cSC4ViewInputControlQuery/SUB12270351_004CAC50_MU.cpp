@@ -3,10 +3,11 @@
 #include "cRZAutoRefCount.h"
 #include "cISC43DRender.h"
 #include "cISC4Occupant.h"
-class cISC4ViewObject3D : public cIGZUnknown
+#include "cISC4ViewObject3D.h"
+class cSC4PathView : public cISC4ViewObject3D
 {
 public:
-	void Hide(); // 0x53C940
+	void Shutdown(); // 0x53C940
 };
 extern cISC43DRender *DAT_00b43dd0_004CAC50;
 class cSC4ViewInputControlQuery_004CAC50_004CAC50
@@ -18,16 +19,16 @@ public:
 	char pad_0x00[0x2c];
 	cISC4Occupant *occupant;
 	char pad_0x30[0x9c - 0x30];
-	cRZAutoRefCount<cISC4ViewObject3D> text;
+	cRZAutoRefCount<cSC4PathView> pathView;
 };
 #pragma code_seg(".text$004CAC50")
 bool cSC4ViewInputControlQuery_004CAC50_004CAC50::Query()
 {
-	if (text)
+	if (pathView)
 	{
-		DAT_00b43dd0_004CAC50->RemoveViewObject(text);
-		text->Hide();
-		text = 0;
+		DAT_00b43dd0_004CAC50->RemoveViewObject(pathView);
+		pathView->Shutdown();
+		pathView = 0;
 	}
 	if (occupant)
 	{

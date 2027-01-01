@@ -7,8 +7,10 @@
 #include "gzcom.h"
 #include "cS3DVector3.h"
 #include "SC4Rect.h"
+#include "cISC4ViewObject3D.h"
+#include "SC4QuadGrid.h"
+#include "cSC43DRender.h"
 
-struct cS3DVector3T_007C6830 { float x, y, z; cS3DVector3T_007C6830(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {} };
 struct cSC4PickContext {
     cS3DVector3 origin;
     cS3DVector3 direction;
@@ -18,46 +20,9 @@ struct cSC4PickContext {
     cISC4OccupantFilter *filter;
     float distance;
 };
-struct SC4QuadGridElement_007C6830 {
-    int pad_0x0;
-    unsigned short pad_0x4;
-    unsigned short flags;
-    char pad_0x8[0x18 - 8];
-    cIS3DModelInstance *model;
-};
-struct SC4QuadGridQuadrant_007C6830 {
-    SC4QuadGridElement_007C6830 **begin;
-    SC4QuadGridElement_007C6830 **end;
-};
-struct SC4QuadGrid_007C6830 {
-    int GetQuadrantsOfScreenRect(const SC4Rect<float> &rect, SC4QuadGridQuadrant_007C6830 **quads, int &count);
-};
-struct cISC4BackgroundObject_007C6830 {
-    virtual void vfn_0x0_007C6830();
-    virtual void vfn_0x4_007C6830();
-    virtual void vfn_0x8_007C6830();
-    virtual void vfn_0xc_007C6830();
-    virtual bool Intersect(const cS3DVector3T_007C6830 &start, const cS3DVector3T_007C6830 &direction, void *drawContext, cS3DVector3 &hit);
-};
-
-class cSC43DRender_007C6830 {
-public:
-    virtual bool Pick(int x, int y, const float *origin, const float *direction, cISC4OccupantFilter *filter, cIS3DModelInstance *&result);
-    void GetViewportRayContainerRect_007C6830(int x, int y, SC4Rect<float> &rect);
-
-    char pad_0x4[0x114 - 4];
-    void *viewUtilities_;
-    void *lightingManager_;
-    void *drawContext_;
-    SC4QuadGrid_007C6830 *quadGrid_;
-    float gridSize_;
-    std::vector<SC4QuadGridElement_007C6830 *> candidates_;
-    char pad_0x134[0x198 - 0x134];
-    cISC4BackgroundObject_007C6830 *background_;
-};
 
 #pragma code_seg(".text$007C6830")
-bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float *direction, cISC4OccupantFilter *filter, cIS3DModelInstance *&result)
+bool cSC43DRender::Pick(int x, int y, const float *origin, const float *direction, cISC4OccupantFilter *filter, cIS3DModelInstance *&result)
 {
     result = 0;
     cSC4PickContext info;
@@ -67,43 +32,44 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
     info.direction.x = direction[0];
     info.direction.y = direction[1];
     info.direction.z = direction[2];
-    info.viewUtilities = viewUtilities_;
+    info.viewUtilities = viewUtilities;
     bool found = false;
     info.x = x;
     info.y = y;
     info.filter = filter;
     info.distance = FLT_MAX;
-    candidates_.clear();
+    overlayElements.clear();
 
     SC4Rect<float> rect;
-    GetViewportRayContainerRect_007C6830(x, y, rect);
-    if (quadGrid_) {
-        SC4QuadGridQuadrant_007C6830 *quads[6];
+    GetViewportRayContainerRect(x, y, rect);
+    if (quadGrid) {
+        SC4QuadGridQuadrant *quads[6];
         int count = 6;
-        quadGrid_->GetQuadrantsOfScreenRect(rect, quads, count);
+        quadGrid->GetQuadrantsOfScreenRect(rect, quads, count);
         for (int i = 0; i < count; i++) {
-            SC4QuadGridElement_007C6830 **it = quads[i]->begin;
-            SC4QuadGridElement_007C6830 **end = quads[i]->end;
+            SC4QuadGridElement **it = quads[i]->mElements.begin();
+            SC4QuadGridElement **end = quads[i]->mElements.end();
             for (; it != end; ++it) {
-                SC4QuadGridElement_007C6830 *elem = *it;
-                if (!(elem->flags & 2)) {
-                    elem->flags |= 2;
-                    candidates_.push_back(elem);
+                SC4QuadGridElement *elem = *it;
+                if (!(elem->flags & SC4QuadGridElement::kPicked)) {
+                    elem->flags |= SC4QuadGridElement::kPicked;
+                    overlayElements.push_back(elem);
                 }
             }
         }
     }
 
-    if (background_) {
+    if (terrainView) {
         cS3DVector3 hit;
-        if (background_->Intersect(info.origin, info.direction, drawContext_, hit)) {
+        // the original copies both vectors before each call
+        if (terrainView->Pick(cS3DVector3(info.origin), cS3DVector3(info.direction), drawContext, &hit.x)) {
             float dx = hit.x - info.origin.x;
             float dy = hit.y - info.origin.y;
             float dz = hit.z - info.origin.z;
             info.distance = (float)sqrt(dz * dz + dy * dy + dx * dx);
         } else {
             info.origin.y += 4.0f;
-            if (background_->Intersect(info.origin, info.direction, drawContext_, hit)) {
+            if (terrainView->Pick(cS3DVector3(info.origin), cS3DVector3(info.direction), drawContext, &hit.x)) {
                 float dx = hit.x - info.origin.x;
                 float dy = hit.y - info.origin.y;
                 float dz = hit.z - info.origin.z;
@@ -113,9 +79,9 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
         }
     }
 
-    int n = candidates_.size();
+    int n = overlayElements.size();
     for (int i = 0; i < n; i++) {
-        cIS3DModelInstance *model = candidates_[i]->model;
+        cIS3DModelInstance *model = overlayElements[i]->model;
         bool pass = true;
         if (info.filter) {
             pass = false;
@@ -134,7 +100,7 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
             result = model;
             model->AddRef();
         }
-        candidates_[i]->flags &= ~2;
+        overlayElements[i]->flags &= ~SC4QuadGridElement::kPicked;
     }
     return found;
 }

@@ -1,4 +1,5 @@
 #include "cISC43DRender.h"
+#include "cISC4ViewObject3D.h"
 // The particle manager singleton (DAT_00b22c30_00583860) counts its users: 0x00585110
 // opens it for the first user, this function closes it after the last one.
 class cSC4ServiceList_00583860_00583860
@@ -10,23 +11,20 @@ public:
 };
 cSC4ServiceList_00583860_00583860 *GetServiceList_00602600_00583860();
 
-class cISC4ViewObject3D;
-
 extern cISC43DRender *DAT_00b43dd0_00583860;
 
-class cISC4ViewObject3D
+class cSC4DynamicParticleSystem : public cISC4ViewObject3D
 {
 public:
-	virtual void vfn_0x00_00583860(); virtual void AddRef(); virtual void Release();
 	void Close();
 private:
 	char pad_0x04[0x0c - 0x04];
 	char service[0x30 - 0x0c];   // +0x0C, the second interface
 	int userCount;               // +0x30
 };
-extern cISC4ViewObject3D *DAT_00b22c30_00583860;
+extern cSC4DynamicParticleSystem *DAT_00b22c30_00583860;
 
-inline void cISC4ViewObject3D::Close()
+inline void cSC4DynamicParticleSystem::Close()
 {
 	if (--userCount == 0)
 	{
