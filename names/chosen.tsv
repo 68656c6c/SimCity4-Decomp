@@ -4685,3 +4685,54 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	00999D43	cGZWinGen_00999D43::on_layout	cGZWinGen::on_layout	cGZWinGen::on_layout	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	0099A0AF	cGZWinGen_0099A0AF::SetArea	cGZWinGen::SetArea	cGZWinGen::SetArea	archive pair, other name proposed	open	0.825	4.cf51.3
 2027-01-01	0099A361	cGZWinGen_0099A361::GZOnMouseDownL	cGZWinGen::GZOnMouseDownL	cGZWinGen::GZOnMouseDownL	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0044CD70	G85C_0044CD70::Fix	cSC4App::FixStartupResolutionValuesIfNeeded	cSC4App::FixStartupResolutionValuesIfNeeded	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0044CE40	cSC4App_0044CE40::DoPreferencesChanged	cSC4App::DoPreferencesChanged	cSC4App::DoPreferencesChanged	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0044D810	cSC4App_0044D810::SetupWinCtrlMgr	cSC4App::SetupWinCtrlMgr	cSC4App::SetupWinCtrlMgr	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0044E980	SApp_0044E980::Launch	cSC4App::LaunchExceptionReportUploader	cSC4App::LaunchExceptionReportUploader	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0044EAF0	cSC4App_0044EAF0::AddDynamicLibraryByPath	cSC4App::AddDynamicLibraryByPath	cSC4App::AddDynamicLibraryByPath	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0044EED0	cSC4App_0044EED0::ReadCommandLine	cSC4App::ReadCommandLine	cSC4App::ReadCommandLine	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00450100	cSC4App_00450100::FindTestScript	cSC4App::FindTestScript	cSC4App::FindTestScript	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00451A10	cSC4App_00451A10::AddDynamicLibraryByName	cSC4App::AddDynamicLibraryByName	cSC4App::AddDynamicLibraryByName	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00451FD0	cSC4App_00451FD0::FindAndRegisterAllAvailableLanguages	cSC4App::FindAndRegisterAllAvailableLanguages	cSC4App::FindAndRegisterAllAvailableLanguages	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00452360	cSC4App_00452360::PreFrameWorkInit	cSC4App::PreFrameWorkInit	cSC4App::PreFrameWorkInit	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00453A30	cSC4App_00453A30::SetupFontSet	cSC4App::SetupFontSet	cSC4App::SetupFontSet	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00454510	FUN_00454510	cSC4App::SaveCityForObliteration	cSC4App::SaveCityForObliteration	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00454620	G126T_00454620::Fn_00454620	cSC4App::Read	cSC4App::Read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004546B0	cSC4App_004546B0::RequestQuit	cSC4App::RequestQuit	cSC4App::RequestQuit	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00454A10	G77_00454A10::Unreg	cSC4App::UnregisterCityDBSegment	cSC4App::UnregisterCityDBSegment	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00454C10	cSC4App_00454C10::RequestCloseCity	cSC4App::RequestCloseCity	cSC4App::RequestCloseCity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00455330	cSC4App_00455330::CloseCity	cSC4App::CloseCity	cSC4App::CloseCity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00455AE0	cSC4App_00455AE0::RequestSaveCity	cSC4App::RequestSaveCity	cSC4App::RequestSaveCity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00456860	cSC4App_00456860::DoLoadCityUI	cSC4App::DoLoadCityUI	cSC4App::DoLoadCityUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00456BA0	LoadPluginSegment_00456BA0	cSC4App::CreateDBSegmentCallback	cSC4App::CreateDBSegmentCallback	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	006C3D50	cSC4LotDeveloper_006C3D50::ReoccupyBuilding	cSC4LotDeveloper::ReoccupyBuilding	cSC4LotDeveloper::ReoccupyBuilding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006C40E0	G95C_006C40E0::Run	cSC4LotDeveloper::AddBuildingFoundation	cSC4LotDeveloper::AddBuildingFoundation	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	006C43D0	G225_006C43D0::Run	cSC4LotDeveloper::LevelAreaInternalVertices	cSC4LotDeveloper::LevelAreaInternalVertices	archive pair	likely	0.927	4.cf51.3
+2027-01-01	006C44F0	G228_006C44F0::Run	cSC4LotDeveloper::AttemptAreaLevelling	cSC4LotDeveloper::AttemptAreaLevelling	archive pair	likely	0.927	4.cf51.3
+2027-01-01	006C47C0	cSC4LotDeveloper_006C47C0::TestDesirability	cSC4LotDeveloper::TestDesirability	cSC4LotDeveloper::TestDesirability	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006C4A20	cSC4LotDeveloper_006C4A20::ReadSimulatorTunableValues	cSC4LotDeveloper::ReadSimulatorTunableValues	cSC4LotDeveloper::ReadSimulatorTunableValues	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006C56C0	cSC4LotDeveloper_006C56C0::GetLowestOrHighestAreaAltitude	cSC4LotDeveloper::GetLowestOrHighestAreaAltitude	cSC4LotDeveloper::GetLowestOrHighestAreaAltitude	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	006C5C30	cSC4LotDeveloper_006C5C30::IsAreaFlat	cSC4LotDeveloper::IsAreaFlat	cSC4LotDeveloper::IsAreaFlat	archive pair	likely	0.927	4.cf51.3
+2027-01-01	006C5DC0	cSC4LotDeveloper_006C5DC0::GetAreaSlope	cSC4LotDeveloper::GetAreaSlope	cSC4LotDeveloper::GetAreaSlope	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006C66F0	cSC4LotDeveloper_006C66F0::Write	cSC4LotDeveloper::Write	cSC4LotDeveloper::Write	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	006C7860	cSC4LotDeveloper_006C7860::CreateLotProps	cSC4LotDeveloper::AddLotProps	cSC4LotDeveloper::AddLotProps	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	006C7A70	cSC4LotDeveloper_006C7A70::NeedsAnchorBuilding	cSC4LotDeveloper::NeedsAnchorBuilding	cSC4LotDeveloper::NeedsAnchorBuilding	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006C8A20	cSC4LotDeveloper_006C8A20::ResetLot	cSC4LotDeveloper::ClearLot	cSC4LotDeveloper::ClearLot	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006C8AB0	cSC4LotDeveloper_006C8AB0::AddLotFoundation	cSC4LotDeveloper::AddLotFoundation	cSC4LotDeveloper::AddLotFoundation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006C90A0	cSC4LotDeveloper_006C90A0::EndDemolishLot	cSC4LotDeveloper::EndDemolishLot	cSC4LotDeveloper::EndDemolishLot	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006CAFC0	cSC4LotDeveloper_006CAFC0::TestTravel	cSC4LotDeveloper::TestTravel	cSC4LotDeveloper::TestTravel	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006CB260	cSC4LotDeveloper_006CB260::PickUnitToJoin	cSC4LotDeveloper::PickUnitToJoin	cSC4LotDeveloper::PickUnitToJoin	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006CB9A0	cSC4LotDeveloper_006CB9A0::Init	cSC4LotDeveloper::Init	cSC4LotDeveloper::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006CC970	cSC4LotDeveloper_006CC970::SetEmptyLotBaseTexture	cSC4LotDeveloper::SetEmptyLotBaseTexture	cSC4LotDeveloper::SetEmptyLotBaseTexture	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006CD770	cSC4LotDeveloper_006CD770::DoDailySimulation	cSC4LotDeveloper::DoDailySimulation	cSC4LotDeveloper::DoDailySimulation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0073CEF0	cSTESurfaceWater_0073CEF0::IsNavigable	cSTESurfaceWater::IsNavigable	cSTESurfaceWater::IsNavigable	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0073D090	G334T_0073D090::Fn_0073D090	cSTESurfaceWater::SaveWaterInfo	cSTESurfaceWater::SaveWaterInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0073D2B0	Flow_73D_0073D2B0::FindLowest	cSTESurfaceWater::FindLocalMinimumOrWater	cSTESurfaceWater::FindLocalMinimumOrWater	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	0073D490	C73D_0073D490::F	cSTETerrain::BrushFnRain	cSTETerrain::BrushFnRain	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	0073D7F0	G173_0073D7F0::Get	cSTESurfaceWater::GetWaterType	cSTESurfaceWater::GetWaterType	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0073D850	cSTESurfaceWater_0073D850::UpdateEdgeConnections	cSTESurfaceWater::UpdateNeighborConnections	cSTESurfaceWater::UpdateNeighborConnections	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	0073E630	Fill630_0073E630::Flood	cSTESurfaceWater::FloodFillBodyOfWater	cSTESurfaceWater::FloodFillBodyOfWater	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	0073EF00	cSTESurfaceWater::Simulate	cSTESurfaceWater::UpdateFloodWaters	cSTESurfaceWater::UpdateFloodWaters	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	00740060	O::FUN_00740060	cSTESurfaceWater::LoadWaterInfo	cSTESurfaceWater::LoadWaterInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007C35C0	cSC43DRender_007C35C0::PickTerrain	cSC43DRender::PickTerrain	cSC43DRender::PickTerrain	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007C6830	cSC43DRender_007C6830::Pick	cSC43DRender::Pick	cSC43DRender::Pick	64-bit Mac pair	likely	0.950	4.cf51.3

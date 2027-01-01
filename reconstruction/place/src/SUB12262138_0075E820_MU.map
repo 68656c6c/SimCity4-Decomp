@@ -1,14 +1,14 @@
 # COMDATs of src/game/cSTEVolcanoLava/SUB12262138_0075E820_MU.cpp placed at their original addresses (tools/check.py)
-S ??_7cSTEVolcanoLava_0075E820@@6BcIGZMessageTarget2_0075E820@@@ .rdata$00AB4580
+S ??_7cSTEVolcanoLava_0075E820@@6BcIGZMessageTarget2@@@ .rdata$00AB4580
 S ??_7cSTEVolcanoLava_0075E820@@6BcRZUnknown@@@ .rdata$00AB4590
-S ??_7cSTEVolcanoLava_0075E820@@6BcISTEEffect_0075E820@@@ .rdata$00AB45A8
+S ??_7cSTEVolcanoLava_0075E820@@6BcISC4ViewObject3D@@@ .rdata$00AB45A8
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@G@_STL@@QAE@XZ
-R ??_7cISTEEffect_0075E820@@6B@
-R ??_7cIGZMessageTarget2_0075E820@@6B@
+R ??_7cISC4ViewObject3D@@6B@
+R ??_7cIGZMessageTarget2@@6B@
 R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
 R ?QueryInterface@cSTEVolcanoLava_0075E820@@W3AE_NIPAPAX@Z
 R ?AddRef@cSTEVolcanoLava_0075E820@@W3AEIXZ

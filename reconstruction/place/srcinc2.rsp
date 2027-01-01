@@ -942,7 +942,7 @@
 /INCLUDE:??_7cSC4NetworkOccupant_0061BDD0@@6BcPropertyBase1_0061BDD0@@@
 /INCLUDE:??_7cSC4NetworkOccupant_0061BDD0@@6BcS3DModelInstanceBase_0061BDD0@@@
 /INCLUDE:??_7cSC4NetworkOccupant_0061BDD0@@6BcS3DModelInstanceBasic_0061BDD0@@@
-/INCLUDE:??_7cSC4NetworkPreview_00620AD0@@6BcISC4ViewObject3D_00620AD0@@@
+/INCLUDE:??_7cSC4NetworkPreview_00620AD0@@6BcISC4ViewObject3D@@@
 /INCLUDE:??_7cSC4NetworkPreview_00620AD0@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4NetworkToolUI_645D50_00645D50@@6BA_645D50_00645D50@@@
 /INCLUDE:??_7cSC4NetworkToolUI_645D50_00645D50@@6BB_645D50_00645D50@@@
@@ -1093,8 +1093,8 @@
 /INCLUDE:??_7cSTEOverlayManager_0073BC20@@6BIfc73b_0073BC20@@@
 /INCLUDE:??_7cSTEOverlayManager_0073BC20@@6BIfc73c_0073BC20@@@
 /INCLUDE:??_7cSTEOverlayManager_0073BC20@@6BcRZUnknownD3_0073BC20@@@
-/INCLUDE:??_7cSTEVolcanoLava_0075E820@@6BcIGZMessageTarget2_0075E820@@@
-/INCLUDE:??_7cSTEVolcanoLava_0075E820@@6BcISTEEffect_0075E820@@@
+/INCLUDE:??_7cSTEVolcanoLava_0075E820@@6BcIGZMessageTarget2@@@
+/INCLUDE:??_7cSTEVolcanoLava_0075E820@@6BcISC4ViewObject3D@@@
 /INCLUDE:??_7cSTEVolcanoLava_0075E820@@6BcRZUnknown@@@
 /INCLUDE:??_7cSequenceEffect_005BD710@@6BcIEffectUnknown_005BD710@@@
 /INCLUDE:??_7cSequenceEffect_005BD710@@6BcRZRefCount@@@
