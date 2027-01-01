@@ -1,76 +1,35 @@
-// cSC4ResidentialSimulator_006FB120::DoBuildingChanged (Mac name): keeps the budget line items and the lists of
+// cSC4ResidentialSimulator::DoBuildingChanged (Mac name): keeps the budget line items and the lists of
 // hospitals, schools and other service buildings up to date when a building is added or removed.
-#include <stddef.h>
-#include <list>
-#include <vector>
 #include <algorithm>
 #include "cISC4Occupant.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISCPropertyHolder.h"
 #include "cISC4LineItem.h"
 #include "cISC4DepartmentBudget.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
-
-
-bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float &value);      // 0x005FD4F0
-bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
-void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float value);       // 0x005FE4F0
-void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t value);    // 0x005FE3C0
+#include "cISC4BuildingOccupant.h"
+#include "cSCPropertyHelp.h"
+#include "cSC4ResidentialSimulator.h"
 
 struct tBuildingPurpose_006FB120
 {
 	int purpose;   // 1: residential
 };
 
-class cISC4BuildingOccupant_006FB120
-{
-public:
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	virtual cISC4Occupant *AsOccupant();                // +0x0c
-	virtual uint32_t GetBuildingType();                 // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual const tBuildingPurpose_006FB120 *GetBuildingProfile();       // +0x2c
-};
-
-
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006FB120;
-
-class cSC4ResidentialSimulator_006FB120
-{
-public:
-	void DoBuildingChanged(cISC4BuildingOccupant_006FB120 *building, bool added);
-
-	char pad_0x000[0xa0];
-	bool mBuildingsChanged;                             // +0x0a0
-	char pad_0x0a1[0xd0 - 0xa1];
-	cISC4BudgetSimulator *mBudgetSimulator;             // +0x0d0
-	char pad_0x0d4[0x19c - 0xd4];
-	tOccupantList_006FB120 mNewSchools;                          // +0x19c
-	tOccupantList_006FB120 mNewHospitals;                        // +0x1a0
-	tOccupantList_006FB120 mNewOtherBuildings;                   // +0x1a4
-	std::vector<tOccupantList_006FB120> mSchools;                // +0x1a8
-	std::vector<tOccupantList_006FB120> mHospitals;              // +0x1b4
-	tOccupantList_006FB120 mOtherBuildings;                      // +0x1c0
-};
-
 #pragma code_seg(".text$006FB120")
-void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_006FB120 *building, bool added)
+void cSC4ResidentialSimulator::DoBuildingChanged(cISC4BuildingOccupant *building, bool added)
 {
 	cISCPropertyHolder *holder = building->AsOccupant()->AsPropertyHolder();
 
 	bool isHospital;
 	cISC4BudgetSimulator::BudgetItem hospitalBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, hospitalBudget))
+	if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, hospitalBudget))
 	{
 		if (hospitalBudget.lineItem == 0)
 		{
 			hospitalBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.index, hospitalBudget.lineItem);
+			budgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.index, hospitalBudget.lineItem);
 		}
-		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(hospitalBudget.department);
+		cISC4DepartmentBudget *department = budgetSimulator->GetDepartmentBudget(hospitalBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(hospitalBudget.lineItem))
@@ -84,16 +43,16 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(hospitalBudget.lineItem);
 
-		cISC4BudgetSimulator::BudgetItem staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, staffBudget))
+		cISC4BudgetSimulator::BudgetItem equipmentBudget;
+		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, equipmentBudget))
 		{
-			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
-			if (!staffDepartment)
+			cISC4DepartmentBudget *equipmentDepartment = budgetSimulator->GetDepartmentBudget(equipmentBudget.department);
+			if (!equipmentDepartment)
 				return;
 			if (!added)
-				staffDepartment->RemoveLocallyFundedObject(holder, 0xEA56549E);
+				equipmentDepartment->RemoveLocallyFundedObject(holder, 0xEA56549E);
 			else
-				staffDepartment->AddLocallyFundedObject(holder, 0xEA56549E);
+				equipmentDepartment->AddLocallyFundedObject(holder, 0xEA56549E);
 		}
 		isHospital = true;
 	}
@@ -104,42 +63,42 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (added)
 		{
 			holder->AddProperty(0xC922015C, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0xC922015C, static_cast<uint32_t>(-1));
+			cSCPropertyHelp::SetPropertyValue(holder, 0xC922015C, static_cast<uint32_t>(-1));
 			holder->AddProperty(0x092453CB, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0x092453CB, 1.0f);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x092453CB, 1.0f);
 			holder->AddProperty(0xAA976BE7, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0xAA976BE7, 1.0f);
+			cSCPropertyHelp::SetPropertyValue(holder, 0xAA976BE7, 1.0f);
 			uint32_t capacity;
-			GetPropertyValue_006FB120(holder, 0x69220415, capacity);
+			cSCPropertyHelp::GetPropertyValue(holder, 0x69220415, capacity);
 			holder->AddProperty(0x49244B21, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0x49244B21, capacity);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x49244B21, capacity);
 			building->AddRef();
-			mNewHospitals.push_back(building->AsOccupant());
-			mBuildingsChanged = true;
+			newHospitals.push_back(building->AsOccupant());
+			buildingsChanged = true;
 		}
 		else
 		{
 			bool removed = false;
-			for (uint32_t i = 0; i < mHospitals.size(); ++i)
+			for (uint32_t i = 0; i < hospitals.size(); ++i)
 			{
-				tOccupantList_006FB120::iterator it = std::find(mHospitals[i].begin(), mHospitals[i].end(), building->AsOccupant());
-				if (it != mHospitals[i].end())
+				tOccupantList::iterator it = std::find(hospitals[i].begin(), hospitals[i].end(), building->AsOccupant());
+				if (it != hospitals[i].end())
 				{
-					mHospitals[i].erase(it);
+					hospitals[i].erase(it);
 					building->AsOccupant()->Release();
-					mBuildingsChanged = true;
+					buildingsChanged = true;
 					removed = true;
 					break;
 				}
 			}
 			if (!removed)
 			{
-				tOccupantList_006FB120::iterator it = std::find(mNewHospitals.begin(), mNewHospitals.end(), building->AsOccupant());
-				if (it != mNewHospitals.end())
+				tOccupantList::iterator it = std::find(newHospitals.begin(), newHospitals.end(), building->AsOccupant());
+				if (it != newHospitals.end())
 				{
-					mNewHospitals.erase(it);
+					newHospitals.erase(it);
 					building->AsOccupant()->Release();
-					mBuildingsChanged = true;
+					buildingsChanged = true;
 				}
 			}
 		}
@@ -147,14 +106,14 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 
 	bool isSchool;
 	cISC4BudgetSimulator::BudgetItem schoolBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, schoolBudget))
+	if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, schoolBudget))
 	{
 		if (schoolBudget.lineItem == 0)
 		{
 			schoolBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.index, schoolBudget.lineItem);
+			budgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.index, schoolBudget.lineItem);
 		}
-		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(schoolBudget.department);
+		cISC4DepartmentBudget *department = budgetSimulator->GetDepartmentBudget(schoolBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(schoolBudget.lineItem))
@@ -168,16 +127,16 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(schoolBudget.lineItem);
 
-		cISC4BudgetSimulator::BudgetItem staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, staffBudget))
+		cISC4BudgetSimulator::BudgetItem equipmentBudget;
+		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, equipmentBudget))
 		{
-			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
-			if (!staffDepartment)
+			cISC4DepartmentBudget *equipmentDepartment = budgetSimulator->GetDepartmentBudget(equipmentBudget.department);
+			if (!equipmentDepartment)
 				return;
 			if (!added)
-				staffDepartment->RemoveLocallyFundedObject(holder, 0x4A5654BA);
+				equipmentDepartment->RemoveLocallyFundedObject(holder, 0x4A5654BA);
 			else
-				staffDepartment->AddLocallyFundedObject(holder, 0x4A5654BA);
+				equipmentDepartment->AddLocallyFundedObject(holder, 0x4A5654BA);
 		}
 		isSchool = true;
 	}
@@ -188,80 +147,80 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (added)
 		{
 			holder->AddProperty(0x09220161, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0x09220161, static_cast<uint32_t>(-1));
+			cSCPropertyHelp::SetPropertyValue(holder, 0x09220161, static_cast<uint32_t>(-1));
 			holder->AddProperty(0x292453C5, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0x292453C5, 1.0f);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x292453C5, 1.0f);
 			holder->AddProperty(0x2A976C20, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0x2A976C20, 1.0f);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x2A976C20, 1.0f);
 			uint32_t capacity;
-			GetPropertyValue_006FB120(holder, 0x8922041B, capacity);
+			cSCPropertyHelp::GetPropertyValue(holder, 0x8922041B, capacity);
 			holder->AddProperty(0xE9244B2E, 0, 1, false);
-			SetPropertyValue_006FB120(holder, 0xE9244B2E, capacity);
+			cSCPropertyHelp::SetPropertyValue(holder, 0xE9244B2E, capacity);
 			building->AddRef();
-			mNewSchools.push_back(building->AsOccupant());
-			mBuildingsChanged = true;
+			newSchools.push_back(building->AsOccupant());
+			buildingsChanged = true;
 		}
 		else
 		{
 			bool removed = false;
-			for (uint32_t i = 0; i < mSchools.size(); ++i)
+			for (uint32_t i = 0; i < schools.size(); ++i)
 			{
-				tOccupantList_006FB120::iterator it = std::find(mSchools[i].begin(), mSchools[i].end(), building->AsOccupant());
-				if (it != mSchools[i].end())
+				tOccupantList::iterator it = std::find(schools[i].begin(), schools[i].end(), building->AsOccupant());
+				if (it != schools[i].end())
 				{
-					mSchools[i].erase(it);
+					schools[i].erase(it);
 					building->AsOccupant()->Release();
-					mBuildingsChanged = true;
+					buildingsChanged = true;
 					removed = true;
 					break;
 				}
 			}
 			if (!removed)
 			{
-				tOccupantList_006FB120::iterator it = std::find(mNewSchools.begin(), mNewSchools.end(), building->AsOccupant());
-				if (it != mNewSchools.end())
+				tOccupantList::iterator it = std::find(newSchools.begin(), newSchools.end(), building->AsOccupant());
+				if (it != newSchools.end())
 				{
-					mNewSchools.erase(it);
+					newSchools.erase(it);
 					building->AsOccupant()->Release();
-					mBuildingsChanged = true;
+					buildingsChanged = true;
 				}
 			}
 			// (the binary runs this loop and does not use its result)
-			bool noSchools = mNewSchools.empty();
-			for (uint32_t i = 0; i < mSchools.size() && noSchools; ++i)
-				noSchools = mSchools[i].empty();
+			bool noSchools = newSchools.empty();
+			for (uint32_t i = 0; i < schools.size() && noSchools; ++i)
+				noSchools = schools[i].empty();
 		}
 	}
 
 	float radius, strength;
-	if (GetPropertyValue_006FB120(holder, 0x6A19F6B5, radius) && GetPropertyValue_006FB120(holder, 0xAA19F6EA, strength) && radius > 0.0f && strength > 0.0f)
+	if (cSCPropertyHelp::GetPropertyValue(holder, 0x6A19F6B5, radius) && cSCPropertyHelp::GetPropertyValue(holder, 0xAA19F6EA, strength) && radius > 0.0f && strength > 0.0f)
 	{
 		if (added)
 		{
 			building->AsOccupant()->AddRef();
-			mNewOtherBuildings.push_back(building->AsOccupant());
+			newOtherBuildings.push_back(building->AsOccupant());
 		}
 		else
 		{
-			tOccupantList_006FB120::iterator it = std::find(mOtherBuildings.begin(), mOtherBuildings.end(), building->AsOccupant());
-			if (it != mOtherBuildings.end())
+			tOccupantList::iterator it = std::find(otherBuildings.begin(), otherBuildings.end(), building->AsOccupant());
+			if (it != otherBuildings.end())
 			{
-				mOtherBuildings.erase(it);
+				otherBuildings.erase(it);
 				building->AsOccupant()->Release();
 			}
 			else
 			{
-				it = std::find(mNewOtherBuildings.begin(), mNewOtherBuildings.end(), building->AsOccupant());
-				if (it != mNewOtherBuildings.end())
+				it = std::find(newOtherBuildings.begin(), newOtherBuildings.end(), building->AsOccupant());
+				if (it != newOtherBuildings.end())
 				{
-					mNewOtherBuildings.erase(it);
+					newOtherBuildings.erase(it);
 					building->AsOccupant()->Release();
 				}
 			}
 		}
-		mBuildingsChanged = true;
+		buildingsChanged = true;
 	}
-	if (building->GetBuildingProfile()->purpose == 1)
-		mBuildingsChanged = true;
+	if (reinterpret_cast<const tBuildingPurpose_006FB120 &>(building->GetBuildingProfile()).purpose == 1)
+		buildingsChanged = true;
 }
 #pragma code_seg()

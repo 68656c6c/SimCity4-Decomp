@@ -1,95 +1,24 @@
 #include <string>
 #include "cRZString.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Demand.h"
+#include "cISC4DemandSimulator.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISC4GrowthDeveloper.h"
+#include "cISC4LineItem.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4Simulator.h"
+#include "cSC4ResidentialSimulator.h"
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
-struct IRef_006FEAD0 { virtual void vfn_0x00(); virtual void AddRef(); };
-
-// cISC4SimGrid_006FEAD0: +0xc Init, +0x18 SetInstanceID, +0x24 SetTractSize(size), +0x28 size, +0x30/+0x34 extents
-struct cISC4SimGrid_006FEAD0
-{
-	virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08();
-	virtual void Init();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void SetInstanceID(unsigned long id);
-	virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void SetTractSize(int size);
-	virtual int GetTractSize();
-	virtual void vfn_0x2c();
-	virtual int GetTractCountX();
-	virtual int GetTractCountZ();
-};
-
-struct IGridSource_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual cISC4SimGrid_006FEAD0 *GetGrid(); };   // +0x3c
-struct IObjRegistry_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-    virtual IRef_006FEAD0 *Get(unsigned long id); };       // +0x80
-struct IDemandSim_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual IRef_006FEAD0 *Get(unsigned long id, unsigned long arg); };   // +0x18
-struct IMsgServer_006FEAD0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool AddNotification(void *target, unsigned long id); };
-struct ISimulator_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual bool AddAgent(void *target, int interval, cRZString *name, int flags); };   // +0x4c
 struct IStatistics_006FEAD0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30();
     virtual bool Register(unsigned long id, int kind); };   // +0x34
-struct IBudgetLine_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void Set(int a, int b); };   // +0x48
-struct IDepartment_006FEAD0
-{
-	virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetName(unsigned long group, unsigned long id);   // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void SetPercentage(void *p, int b);                     // +0x2c
-	virtual void vfn_0x30();
-	virtual void SetThreshold(void *p);                             // +0x34
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void SetFlags(int a, int b);                            // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual IBudgetLine_006FEAD0 *GetLine(int i);                            // +0x50
-};
-struct IBudgetSim_006FEAD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60();
-    virtual IDepartment_006FEAD0 *GetDepartment(unsigned long id, unsigned long kind); };   // +0x64
-struct ICity_006FEAD0 { V16 V16 V16 V4 virtual IRef_006FEAD0 *GetBudgetSimulator(); };   // +0xd0
-
 void *G20NewArray_006FEAD0(unsigned n);
 
 // the 0x44-byte sim grids (U8: 00A878C0, U16: 00A87D40, Float32: 00A87C20)
@@ -121,133 +50,40 @@ struct GridF32_006FEAD0 : GridBase_006FEAD0
 	__forceinline GridF32_006FEAD0() { vt0 = VT_00a87c20; vt1 = VT_00a87c04_006FEAD0; m8 = false; mC = 0; m10 = 0x49b9e60a; m18 = 0; m38 = 0; m3c = 0; m40 = 0; }
 };
 
-struct SC4Rect_006FEAD0
-{
-	int x0, z0, x1, z1;
-	__forceinline SC4Rect_006FEAD0() {}
-	__forceinline SC4Rect_006FEAD0(int ax0, int az0, int ax1, int az1) : x0(ax0), z0(az0), x1(ax1), z1(az1) {}
-	__forceinline void Set(int ax0, int az0, int ax1, int az1)
-	{
-		x0 = ax0;
-		z0 = az0;
-		x1 = ax1;
-		z1 = az1;
-	}
-	__forceinline void Normalize_006FEAD0()
-	{
-		if (x1 < x0)
-			x1 = x0;
-		if (z1 < z0)
-			z1 = z0;
-	}
-};
-
-struct Region_006FEAD0
-{
-	unsigned char state;
-	int a, b;
-	int pad_0xc;
-	SC4Rect_006FEAD0 rect;
-	__forceinline bool Outside() const { return rect.x0 > 0 || rect.z0 > 0 || rect.x1 < 0 || rect.z1 < 0; }
-	__forceinline void Check() { if (rect.x0 > 0 || rect.z0 > 0 || rect.x1 < 0 || rect.z1 < 0) state = 2; }
-	__forceinline void Reset() { a = 0; b = 0; state = 0; if (rect.x0 > 0 || rect.z0 > 0 || rect.x1 < 0 || rect.z1 < 0) state = 2; }
-};
-
-struct GridVec_006FEAD0 { cISC4SimGrid_006FEAD0 **start, **finish, **eos; unsigned size() const { return finish - start; } };
-
 extern bool DAT_00b4af8c_006FEAD0;
-extern ICity_006FEAD0 *DAT_00b43cec_006FEAD0;
-extern IObjRegistry_006FEAD0 *DAT_00b43d68_006FEAD0;
-extern IRef_006FEAD0 *DAT_00b43d0c_006FEAD0;
-extern IDemandSim_006FEAD0 *DAT_00b43d74_006FEAD0;
-extern IMsgServer_006FEAD0 *DAT_00b43ccc_006FEAD0;
-extern ISimulator_006FEAD0 *DAT_00b43d5c_006FEAD0;
+extern cISC4City *DAT_00b43cec_006FEAD0;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_006FEAD0;
+extern cISC4OccupantManager *DAT_00b43d0c_006FEAD0;
+extern cISC4DemandSimulator *DAT_00b43d74_006FEAD0;
+extern cIGZMessageServer2 *DAT_00b43ccc_006FEAD0;
+extern cISC4Simulator *DAT_00b43d5c_006FEAD0;
 extern IStatistics_006FEAD0 *DAT_00b43dc0_006FEAD0;
-extern unsigned long DAT_00ab2b7c_006FEAD0[];
-extern unsigned long DAT_00ab2ba4_006FEAD0[];
-extern char DAT_00b0d440_006FEAD0[];
+extern unsigned long DAT_00ab2b7c_006FEAD0[];   // the class IDs of the maps, by kind of school
+extern unsigned long DAT_00ab2ba4_006FEAD0[];   // by kind of hospital
+extern SC4Percentage DAT_00b0d440_006FEAD0;
 
-struct cSC4ResidentialSimulator_006FEAD0
-{
-	void *vt0;
-	void *target;                    // +0x04 message target
-	int m08;
-	bool initialized;                // +0x0c
-	bool tractsSet;                  // +0x0d
-	char pad_0x0e[2];
-	int m10;
-	IMsgServer_006FEAD0 *messageServer;       // +0x14
-	ICity_006FEAD0 *city;                     // +0x18
-	IRef_006FEAD0 *obj1c;                     // +0x1c
-	IObjRegistry_006FEAD0 *obj20;             // +0x20
-	IRef_006FEAD0 *demand;                    // +0x24
-	IGridSource_006FEAD0 *obj28;              // +0x28
-	IRef_006FEAD0 *obj2c;                     // +0x2c
-	IRef_006FEAD0 *obj30;                     // +0x30
-	int proximitySize;               // +0x34
-	cISC4SimGrid_006FEAD0 *proximity[3];      // +0x38
-	int gridSize;                    // +0x44
-	cISC4SimGrid_006FEAD0 *population[3];     // +0x48
-	cISC4SimGrid_006FEAD0 *averageAge;        // +0x54
-	GridVec_006FEAD0 vec58;                   // +0x58
-	GridVec_006FEAD0 vec64;                   // +0x64
-	cISC4SimGrid_006FEAD0 *schoolGrade;       // +0x70
-	cISC4SimGrid_006FEAD0 *hospitalGrade;     // +0x74
-	int tractSize;                   // +0x78
-	cISC4SimGrid_006FEAD0 *eq[3];             // +0x7c
-	cISC4SimGrid_006FEAD0 *hq[3];             // +0x88
-	int fundingTicks;                // +0x94
-	char pad_0x98[0xa4 - 0x98];
-	int populationTotal;             // +0xa4
-	int ma8;                         // +0xa8
-	char pad_0xac[0xd0 - 0xac];
-	IBudgetSim_006FEAD0 *budgetSim;           // +0xd0
-	char pad_0xd4[4];
-	int healthThreshold;             // +0xd8
-	char pad_0xdc[0x120 - 0xdc];
-	IDepartment_006FEAD0 *healthDept[2];      // +0x120
-	int healthPct;                   // +0x128
-	char pad_0x12c[0x138 - 0x12c];
-	int eduThreshold;                // +0x138
-	char pad_0x13c[0x180 - 0x13c];
-	IDepartment_006FEAD0 *eduDept[2];         // +0x180
-	int eduPct;                      // +0x188
-	char pad_0x18c[0x194 - 0x18c];
-	int ordinance194;                // +0x194
-	int ordinance198;                // +0x198
-	char pad_0x19c[0x328 - 0x19c];
-	Region_006FEAD0 region;                   // +0x328
-	int m348;                        // +0x348
-	int m34c;                        // +0x34c
-	int tunables;                    // +0x350
-
-	void ReadSimulatorTunableValues_006FEAD0();                 // 0x006FBAB0
-	void GetOrdinanceEffects_006FEAD0(int *a, int *b);          // 0x006FE0F0
-	void ReadTunablePopulationValues_006FEAD0(int *values);     // 0x006FC0C0
-	bool Init();
-};
-
+inline bool IsOutside(const ScanningIterator &iterator) { return iterator.area.left > 0 || iterator.area.top > 0 || iterator.area.right < 0 || iterator.area.bottom < 0; }
 #pragma code_seg(".text$006FEAD0")
-bool cSC4ResidentialSimulator_006FEAD0::Init()
+bool cSC4ResidentialSimulator::Init()
 {
 	if (!DAT_00b4af8c_006FEAD0)
 		DAT_00b4af8c_006FEAD0 = true;
 
-	if (!city) { city = DAT_00b43cec_006FEAD0; ((IRef_006FEAD0 *)city)->AddRef(); }
-	if (!obj20) { obj20 = DAT_00b43d68_006FEAD0; ((IRef_006FEAD0 *)obj20)->AddRef(); }
-	if (!obj1c) { obj1c = DAT_00b43d0c_006FEAD0; obj1c->AddRef(); }
-	if (!obj28)
+	if (!city) { city = DAT_00b43cec_006FEAD0; city->AddRef(); }
+	if (!buildingDevelopmentSimulator) { buildingDevelopmentSimulator = DAT_00b43d68_006FEAD0; buildingDevelopmentSimulator->AddRef(); }
+	if (!occupantManager) { occupantManager = DAT_00b43d0c_006FEAD0; occupantManager->AddRef(); }
+	if (!developers[0])
 	{
-		obj28 = (IGridSource_006FEAD0 *)DAT_00b43d68_006FEAD0->Get(0x1010);
-		((IRef_006FEAD0 *)obj28)->AddRef();
-		obj2c = DAT_00b43d68_006FEAD0->Get(0x1020);
-		obj2c->AddRef();
-		obj30 = DAT_00b43d68_006FEAD0->Get(0x1030);
-		obj30->AddRef();
+		developers[0] = DAT_00b43d68_006FEAD0->GetDeveloper(0x1010);
+		developers[0]->AddRef();
+		developers[1] = DAT_00b43d68_006FEAD0->GetDeveloper(0x1020);
+		developers[1]->AddRef();
+		developers[2] = DAT_00b43d68_006FEAD0->GetDeveloper(0x1030);
+		developers[2]->AddRef();
 	}
 	if (!demand)
 	{
-		demand = DAT_00b43d74_006FEAD0->Get(0x1000, 0);
+		demand = DAT_00b43d74_006FEAD0->GetDemand(0x1000, 0);
 		if (!demand)
 			return false;
 		demand->AddRef();
@@ -258,22 +94,22 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 		if (!messageServer)
 			return false;
 		messageServer->AddRef();
-		messageServer->AddNotification(&target, 0x99ef1142);
-		messageServer->AddNotification(&target, 0x99ef1143);
+		messageServer->AddNotification(this, 0x99ef1142);
+		messageServer->AddNotification(this, 0x99ef1143);
 	}
-	if (!budgetSim)
+	if (!budgetSimulator)
 	{
-		budgetSim = (IBudgetSim_006FEAD0 *)city->GetBudgetSimulator();
-		((IRef_006FEAD0 *)budgetSim)->AddRef();
+		budgetSimulator = city->GetBudgetSimulator();
+		budgetSimulator->AddRef();
 	}
-	ISimulator_006FEAD0 *simulator = DAT_00b43d5c_006FEAD0;
+	cISC4Simulator *simulator = DAT_00b43d5c_006FEAD0;
 	if (!simulator)
 		return false;
 	cRZString name("cSC4ResidentialSimulator");
-	simulator->AddAgent(&target, 0, &name, 2);
-	simulator->AddAgent(&target, 10, &name, 2);
-	simulator->AddAgent(&target, 6, &name, 2);
-	simulator->AddAgent(&target, 4, &name, 2);
+	simulator->AddAgent(this, 0, name, 2);
+	simulator->AddAgent(this, 10, name, 2);
+	simulator->AddAgent(this, 6, name, 2);
+	simulator->AddAgent(this, 4, name, 2);
 
 	IStatistics_006FEAD0 *stats = DAT_00b43dc0_006FEAD0;
 	unsigned long id = 0xca545cca;
@@ -287,181 +123,180 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 	stats->Register(0x4a8a3fe2, 2);
 	stats->Register(0x4a8a3fe5, 2);
 
-	if (!tractsSet)
+	if (!isCityReady)
 	{
-		int size = obj28->GetGrid()->GetTractSize();
-		gridSize = size;
-		populationTotal = 0;
-		ma8 = 0;
-		tractSize = size;
-		fundingTicks = 0;
-		tractsSet = true;
+		int size = developers[0]->GetPopulationMap()->GetTractSize();
+		populationTractSize = size;
+		population = 0;
+		newPopulation = 0;
+		quotientTractSize = size;
+		updateState = 0;
+		isCityReady = true;
 	}
-	if (!initialized)
+	if (!isInitialized)
 	{
-		ReadSimulatorTunableValues_006FEAD0();
-		GetOrdinanceEffects_006FEAD0(&ordinance194, &ordinance198);
+		ReadSimulatorTunableValues();
+		GetOrdinanceEffects(hospitalEffects, schoolEffects);
 	}
 
-	if (!proximity[2])
+	if (!proximityMaps[2])
 	{
-		proximity[2] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-		proximity[2]->AddRef();
-		proximity[2]->Init();
-		proximity[2]->SetTractSize(proximitySize);
-		proximity[2]->SetInstanceID(0x49d5bc96);
+		proximityMaps[2] = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+		proximityMaps[2]->AddRef();
+		proximityMaps[2]->Init();
+		proximityMaps[2]->SetTractSize(proximityTractSize);
+		proximityMaps[2]->SetInstanceID(0x49d5bc96);
 	}
-	if (!proximity[1])
+	if (!proximityMaps[1])
 	{
-		proximity[1] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-		proximity[1]->AddRef();
-		proximity[1]->Init();
-		proximity[1]->SetTractSize(proximitySize);
-		proximity[1]->SetInstanceID(0x49d5bca6);
+		proximityMaps[1] = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+		proximityMaps[1]->AddRef();
+		proximityMaps[1]->Init();
+		proximityMaps[1]->SetTractSize(proximityTractSize);
+		proximityMaps[1]->SetInstanceID(0x49d5bca6);
 	}
-	if (!proximity[0])
+	if (!proximityMaps[0])
 	{
-		proximity[0] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-		proximity[0]->AddRef();
-		proximity[0]->Init();
-		proximity[0]->SetTractSize(proximitySize);
-		proximity[0]->SetInstanceID(0x49d5bcb7);
+		proximityMaps[0] = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+		proximityMaps[0]->AddRef();
+		proximityMaps[0]->Init();
+		proximityMaps[0]->SetTractSize(proximityTractSize);
+		proximityMaps[0]->SetInstanceID(0x49d5bcb7);
 	}
-	if (!population[0])
+	if (!populationGrids[0])
 	{
 		for (int i = 0; i < 3; i++)
 		{
-			population[i] = (cISC4SimGrid_006FEAD0 *)new GridU16_006FEAD0;
-			population[i]->AddRef();
-			population[i]->Init();
-			population[i]->SetTractSize(gridSize);
-			population[i]->SetInstanceID(0x69d5c2a0 + i);
+			populationGrids[i] = reinterpret_cast<cISC4SimGrid<uint16_t> *>(new GridU16_006FEAD0);
+			populationGrids[i]->AddRef();
+			populationGrids[i]->Init();
+			populationGrids[i]->SetTractSize(populationTractSize);
+			populationGrids[i]->SetInstanceID(0x69d5c2a0 + i);
 		}
 	}
-	if (!averageAge)
+	if (!averageAgeMap)
 	{
-		averageAge = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-		averageAge->AddRef();
-		averageAge->Init();
-		averageAge->SetTractSize(gridSize);
-		averageAge->SetInstanceID(0x69d5c303);
+		averageAgeMap = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+		averageAgeMap->AddRef();
+		averageAgeMap->Init();
+		averageAgeMap->SetTractSize(populationTractSize);
+		averageAgeMap->SetInstanceID(0x69d5c303);
 	}
-	if (!*vec58.start)
+	if (!schoolCoverage[0])
 	{
-		for (unsigned i = 0; i < (unsigned)(vec58.finish - vec58.start); i++)
+		for (unsigned i = 0; i < schoolCoverage.size(); i++)
 		{
-			vec58.start[i] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-			vec58.start[i]->AddRef();
-			vec58.start[i]->Init();
-			vec58.start[i]->SetTractSize(gridSize);
-			vec58.start[i]->SetInstanceID(DAT_00ab2b7c_006FEAD0[i]);
+			schoolCoverage[i] = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+			schoolCoverage[i]->AddRef();
+			schoolCoverage[i]->Init();
+			schoolCoverage[i]->SetTractSize(populationTractSize);
+			schoolCoverage[i]->SetInstanceID(DAT_00ab2b7c_006FEAD0[i]);
 		}
 	}
-	if (!*vec64.start)
+	if (!hospitalCoverage[0])
 	{
-		for (unsigned i = 0; i < vec64.size(); i++)
+		for (unsigned i = 0; i < hospitalCoverage.size(); i++)
 
 		{
-			vec64.start[i] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
-			vec64.start[i]->AddRef();
-			vec64.start[i]->Init();
-			vec64.start[i]->SetTractSize(gridSize);
-			vec64.start[i]->SetInstanceID(DAT_00ab2ba4_006FEAD0[i]);
+			hospitalCoverage[i] = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new GridU8_006FEAD0);
+			hospitalCoverage[i]->AddRef();
+			hospitalCoverage[i]->Init();
+			hospitalCoverage[i]->SetTractSize(populationTractSize);
+			hospitalCoverage[i]->SetInstanceID(DAT_00ab2ba4_006FEAD0[i]);
 		}
 	}
-	if (!schoolGrade)
+	if (!schoolGrades)
 	{
-		schoolGrade = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
-		schoolGrade->AddRef();
-		schoolGrade->Init();
-		schoolGrade->SetTractSize(gridSize);
-		schoolGrade->SetInstanceID(0x69d5c324);
+		schoolGrades = reinterpret_cast<cISC4SimGrid<float> *>(new GridF32_006FEAD0);
+		schoolGrades->AddRef();
+		schoolGrades->Init();
+		schoolGrades->SetTractSize(populationTractSize);
+		schoolGrades->SetInstanceID(0x69d5c324);
 	}
-	if (!hospitalGrade)
+	if (!hospitalGrades)
 	{
-		hospitalGrade = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
-		hospitalGrade->AddRef();
-		hospitalGrade->Init();
-		hospitalGrade->SetTractSize(gridSize);
-		hospitalGrade->SetInstanceID(0x69d5c330);
+		hospitalGrades = reinterpret_cast<cISC4SimGrid<float> *>(new GridF32_006FEAD0);
+		hospitalGrades->AddRef();
+		hospitalGrades->Init();
+		hospitalGrades->SetTractSize(populationTractSize);
+		hospitalGrades->SetInstanceID(0x69d5c330);
 	}
-	if (!eq[0])
+	if (!eqGrids[0])
 	{
 		for (int i = 0; i < 3; i++)
 		{
-			eq[i] = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
-			eq[i]->AddRef();
-			eq[i]->Init();
-			eq[i]->SetTractSize(tractSize);
-			eq[i]->SetInstanceID(0x69d5c2d0 + i);
+			eqGrids[i] = reinterpret_cast<cISC4SimGrid<float> *>(new GridF32_006FEAD0);
+			eqGrids[i]->AddRef();
+			eqGrids[i]->Init();
+			eqGrids[i]->SetTractSize(quotientTractSize);
+			eqGrids[i]->SetInstanceID(0x69d5c2d0 + i);
 		}
 	}
-	if (!hq[0])
+	if (!hqGrids[0])
 	{
 		for (int i = 0; i < 3; i++)
 		{
-			hq[i] = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
-			hq[i]->AddRef();
-			hq[i]->Init();
-			hq[i]->SetTractSize(tractSize);
-			hq[i]->SetInstanceID(0x69d5c2e0 + i);
+			hqGrids[i] = reinterpret_cast<cISC4SimGrid<float> *>(new GridF32_006FEAD0);
+			hqGrids[i]->AddRef();
+			hqGrids[i]->Init();
+			hqGrids[i]->SetTractSize(quotientTractSize);
+			hqGrids[i]->SetInstanceID(0x69d5c2e0 + i);
 		}
 	}
 
-	if (!healthDept[0])
+	if (!health.budgets[0])
 	{
-		healthDept[0] = budgetSim->GetDepartment(0x09188f42, 0x6a357b7f);
-		healthDept[0]->AddRef();
-		healthDept[0]->SetName(0x6a3ff01c, 0xca493a56);
-		healthDept[0]->SetThreshold(&healthThreshold);
-		healthDept[0]->SetPercentage(&healthPct, 0);
+		health.budgets[0] = budgetSimulator->CreateDepartmentBudget(0x09188f42, 0x6a357b7f);
+		health.budgets[0]->AddRef();
+		health.budgets[0]->SetDepartmentName(0x6a3ff01c, 0xca493a56);
+		health.budgets[0]->SetMaxAllowedFundingPercentage(health.maximumFunding);
+		health.budgets[0]->SetFundingPercentage(health.minimumFunding, 0);
 	}
-	if (!healthDept[1])
+	if (!health.budgets[1])
 	{
-		healthDept[1] = budgetSim->GetDepartment(0xaa538cb3, 0x6a357b7f);
-		healthDept[1]->AddRef();
-		healthDept[1]->SetName(0x6a3ff01c, 0xca538d98);
-		healthDept[1]->SetThreshold(&healthThreshold);
-		healthDept[1]->SetPercentage(DAT_00b0d440_006FEAD0, 0);
-		healthDept[1]->SetFlags(1, 1);
-		healthDept[1]->GetLine(1)->Set(1, 0);
+		health.budgets[1] = budgetSimulator->CreateDepartmentBudget(0xaa538cb3, 0x6a357b7f);
+		health.budgets[1]->AddRef();
+		health.budgets[1]->SetDepartmentName(0x6a3ff01c, 0xca538d98);
+		health.budgets[1]->SetMaxAllowedFundingPercentage(health.maximumFunding);
+		health.budgets[1]->SetFundingPercentage(DAT_00b0d440_006FEAD0, 0);
+		health.budgets[1]->CreateLineItem(1, true);
+		health.budgets[1]->GetLineItem(1)->SetDisplayFlag(1, false);
 	}
-	if (!eduDept[0])
+	if (!education.budgets[0])
 	{
-		eduDept[0] = budgetSim->GetDepartment(0x09188f4c, 0x6a357b7f);
-		eduDept[0]->AddRef();
-		eduDept[0]->SetName(0x6a3ff01c, 0x6a493a66);
-		eduDept[0]->SetThreshold(&eduThreshold);
-		eduDept[0]->SetPercentage(&eduPct, 0);
+		education.budgets[0] = budgetSimulator->CreateDepartmentBudget(0x09188f4c, 0x6a357b7f);
+		education.budgets[0]->AddRef();
+		education.budgets[0]->SetDepartmentName(0x6a3ff01c, 0x6a493a66);
+		education.budgets[0]->SetMaxAllowedFundingPercentage(education.maximumFunding);
+		education.budgets[0]->SetFundingPercentage(education.minimumFunding, 0);
 	}
-	if (!eduDept[1])
+	if (!education.budgets[1])
 	{
-		eduDept[1] = budgetSim->GetDepartment(0x4a538cc6, 0x6a357b7f);
-		eduDept[1]->AddRef();
-		eduDept[1]->SetName(0x6a3ff01c, 0x8a538dac);
-		eduDept[1]->SetThreshold(&eduThreshold);
-		eduDept[1]->SetPercentage(DAT_00b0d440_006FEAD0, 0);
-		eduDept[1]->SetFlags(1, 1);
-		eduDept[1]->GetLine(1)->Set(1, 0);
+		education.budgets[1] = budgetSimulator->CreateDepartmentBudget(0x4a538cc6, 0x6a357b7f);
+		education.budgets[1]->AddRef();
+		education.budgets[1]->SetDepartmentName(0x6a3ff01c, 0x8a538dac);
+		education.budgets[1]->SetMaxAllowedFundingPercentage(education.maximumFunding);
+		education.budgets[1]->SetFundingPercentage(DAT_00b0d440_006FEAD0, 0);
+		education.budgets[1]->CreateLineItem(1, true);
+		education.budgets[1]->GetLineItem(1)->SetDisplayFlag(1, false);
 	}
 
-	int maxZ = population[0]->GetTractCountZ() - 1;
-	int maxX = population[0]->GetTractCountX() - 1;
-	region.rect = SC4Rect_006FEAD0(0, 0, maxX, maxZ);
-	if (region.rect.x1 < region.rect.x0)
-		region.rect.x1 = region.rect.x0;
-	if (region.rect.z1 < region.rect.z0)
-		region.rect.z1 = region.rect.z0;
-	region.a = 0;
-	region.b = 0;
-	region.state = 0;
-	if (region.Outside())
-		region.state = 2;
+	int maxZ = populationGrids[0]->GetTractCountZ() - 1;
+	int maxX = populationGrids[0]->GetTractCountX() - 1;
+	tractIterator.area = SC4Rect<int32_t>(0, 0, maxX, maxZ);
+	if (tractIterator.area.right < tractIterator.area.left)
+		tractIterator.area.right = tractIterator.area.left;
+	if (tractIterator.area.bottom < tractIterator.area.top)
+		tractIterator.area.bottom = tractIterator.area.top;
+	tractIterator.x = 0;
+	tractIterator.z = 0;
+	tractIterator.state = 0;
+	if (IsOutside(tractIterator))
+		tractIterator.state = 2;
 
-	ReadTunablePopulationValues_006FEAD0(&tunables);
-	m348 = 0;
-	m34c = 0;
-	initialized = true;
+	ReadTunablePopulationValues(populationValues);
+	totalLifeExpectancy = 0;
+	isInitialized = true;
 	return true;
 }
 #pragma code_seg()
