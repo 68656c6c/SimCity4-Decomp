@@ -1,11 +1,7 @@
-#include "gzcom.h"
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget.h"
-#include "cIGZMessageTarget2.h"
-#include "cISC4App.h"
 #include "cISC4City.h"
-#include "cIGZWinMessageTarget.h"
 #include "cRZMessage2Standard.h"
+#include "cSC4App.h"
 
 // pauses the game while a dialog is up
 class cSC4AutoGamePause_004546B0
@@ -16,37 +12,32 @@ public:
 	bool options[4];
 };
 
-uint32_t ShowMessageDialog_004546B0(uint32_t textID, uint32_t captionID);   // 0x0078E2F0, returns the id of the button pressed
+namespace nSC4UI
+{
+	uint32_t DoScriptedModalDialog(uint32_t scriptID, uint32_t windowID);   // 0x0078E2F0, returns the id of the button pressed
+}
 bool RZIsKeyDownNow_004546B0(uint32_t key);                                 // 0x00891AE4
 
 extern cIGZMessageServer2 *gMessageServer_004546B0;   // 0x00B43CCC
-
-class cSC4App_004546B0 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App
-{
-public:
-	virtual bool RequestQuit(bool showDialog, bool saveFirst);
-	char pad_0x10[0x5c - 0x10];
-	cISC4City *city;          // +0x5C
-};
 
 // answers of the "save before quitting" dialog
 const uint32_t kSaveAndQuit = 0x8a921f5b;
 const uint32_t kQuitWithoutSaving = 0x8a921f65;
 
 #pragma code_seg(".text$004546B0")
-bool cSC4App_004546B0::RequestQuit(bool showDialog, bool saveFirst)
+bool cSC4App::RequestQuit(bool showDialog, bool saveFirst)
 {
 	cSC4AutoGamePause_004546B0 pause_004546B0(false, true, true, true);
-	if (city && city->IsSaveDisabled())
+	if (mCity && mCity->IsSaveDisabled())
 	{
-		if (showDialog && ShowMessageDialog_004546B0(0x4a89b3f2, 0x2a96ed21) != 0xea57da59)
+		if (showDialog && nSC4UI::DoScriptedModalDialog(0x4a89b3f2, 0x2a96ed21) != 0xea57da59)
 			return false;
 	}
 	else
 	{
 		uint32_t button;
 		if (showDialog)
-			button = ShowMessageDialog_004546B0(0x0a55161d, 0xaa921f4f);
+			button = nSC4UI::DoScriptedModalDialog(0x0a55161d, 0xaa921f4f);
 		else if (saveFirst)
 			button = kSaveAndQuit;
 		else

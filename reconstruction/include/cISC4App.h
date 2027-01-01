@@ -95,7 +95,7 @@ public:
 	virtual void GetTempDirectory(cIGZString &szPathOut) = 0;
 	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut) = 0;
 	virtual void GetTestScriptDirectory(cIGZString &szPathOut) = 0;
-	virtual bool AddDynamicLibraryByName(const cIGZString &sName, cIGZString *pBasePath, bool bIgnoreINI) = 0;
+	virtual bool AddDynamicLibraryByName(const cIGZString &sName, cRZString *pBasePath, bool bIgnoreINI) = 0;
 	virtual bool AddDynamicLibraryByPath(const cIGZString &sPath, bool bIgnoreINI) = 0;
 	virtual bool RegisterShutdownCallbackFunction(ShutdownCallback pfCallback, void *pUnknown) = 0;
 	virtual bool UnregisterShutdownCallbackFunction(ShutdownCallback pfCallback, void *pUnknown) = 0;   // slot 70

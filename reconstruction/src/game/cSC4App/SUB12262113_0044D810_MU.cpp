@@ -2,10 +2,8 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-#include "gzcom.h"
 
 #include "cRZAutoRefCount.h"
-#include "cRZString.h"
 #include "cGZPersistResourceKey.h"
 #include "cIGZBuffer.h"
 #include "cIGZCmdLine.h"
@@ -13,7 +11,7 @@
 #include "cIGZFont.h"
 #include "cIGZFramework.h"
 #include "cIGZGraphicSystem.h"
-#include "cISC4App.h"
+#include "cSC4App.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 cIGZCOM *RZGetCOM_0044D810();   // 0x0090DDF1
@@ -187,23 +185,8 @@ bool RZFileRemove_0044D810(const cIGZString &path);                             
 int SC4ExtractResourceToFile_0044D810(const cGZPersistResourceKey &key, const cRZString &path);          // 0x005DBDC0
 bool SC4LoadString_0044D810(cIGZString *text, uint32_t group, uint32_t instance, int unknown);           // 0x00603040
 
-class cSC4AppBase00_0044D810 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
-	virtual void vfn_0x24_0044D810();
-	virtual void appVfn_0x28_0044D810();   // +0x28
-};
-class cSC4AppBase04_0044D810 { public: virtual void vfn_0x00_0044D810(); };
-class cSC4AppBase08_0044D810 { public: virtual void vfn_0x00_0044D810(); };
-class cSC4App_0044D810 : public cSC4AppBase00_0044D810, public cSC4AppBase04_0044D810, public cSC4AppBase08_0044D810, public cISC4App
-{
-public:
-	void SetupWinCtrlMgr();
-};
-
 #pragma code_seg(".text$0044D810")
-void cSC4App_0044D810::SetupWinCtrlMgr()
+void cSC4App::SetupWinCtrlMgr()
 {
 	cIGZWinManager_0044D810 *windowManager = RZGetWinManager_0044D810();
 	RZGetGraphicSystem();
@@ -242,7 +225,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 			if (RZGetCOM_0044D810()->GetClassObject(0x8B3255F9, 0xA8BC2A75, converter.AsPPVoid()))
 				fontManager->SetConverter(converter);
 		}
-		appVfn_0x28_0044D810();
+		SetupFontSet();
 
 		cIGZFont *font = fontManager->CreateFont(cRZString("Arta"), 0, 12, 2, 1);
 		if (font)

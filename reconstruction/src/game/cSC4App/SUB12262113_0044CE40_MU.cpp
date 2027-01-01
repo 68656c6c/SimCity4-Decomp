@@ -2,17 +2,17 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-#include "gzcom.h"
 
 #include <vector>
-#include "cRZString.h"
 #include "cIGZCheatCodeManager.h"
 #include "cIGZCmdLine.h"
 #include "cIGZFramework.h"
+#include "cIGZGraphicSystem2.h"
 #include "cIGZLanguageManager.h"
-#include "cISC4App.h"
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
+#include "cSC4App.h"
+#include "SC4Preferences.h"
 class cRZCmdLine_0044CE40 : public cIGZCmdLine
 {
 public:
@@ -45,12 +45,6 @@ cIGZFramework *RZGetFramework();   // 0x008793EC
 cIGZLanguageManager *RZGetLanguageManager_0044CE40();                       // 0x00913D7A
 bool SC4GetSystemLanguage_0044CE40(uint32_t *language, uint32_t *region);   // 0x005FAEF0
 
-class cIGZCursorTypeControl_0044CE40 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40();
-	virtual void SetCursorType(uint32_t type);   // +0x20
-};
 struct sDisplayMode_0044CE40
 {
 	uint32_t width, height, depth;
@@ -73,55 +67,22 @@ public:
 	virtual void vfn_0xBC_0044CE40(); virtual void vfn_0xC0_0044CE40(); virtual void vfn_0xC4_0044CE40(); virtual void vfn_0xC8_0044CE40(); virtual void vfn_0xCC_0044CE40(); virtual void vfn_0xD0_0044CE40();
 	virtual void PreInitSetDesiredGameResolution(const sDisplayMode_0044CE40 &mode);   // +0xD4
 	virtual void vfn_0xD8_0044CE40();
-	virtual void SetFullScreen(bool fullScreen);   // +0xDC
+	virtual void PreInitSetWindowedMode(bool windowed);   // +0xDC
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
-struct cSC4Preferences_0044CE40
-{
-	char pad_0x000[0x470];
-	float mScrollSpeed;          // +0x470
-	char pad_0x474[0x4A4 - 0x474];
-	uint8_t mSoundEnabled;       // +0x4A4
-	uint32_t mLanguage;          // +0x4A8
-	char mLanguageName[0x3F];    // +0x4AC
-	bool mFlag_0x4EB;            // +0x4EB
-	char pad_0x4EC[0xF13 - 0x4EC];
-	signed char mCursorMode;     // +0xF13: 0, 1, or -1 for another cursor type
-	char pad_0xF14[3];
-	bool mWindowed;              // +0xF17
-	char pad_0xF18[4];
-	uint32_t mWidth;             // +0xF1C
-	uint32_t mHeight;            // +0xF20
-	uint32_t mDepth;             // +0xF24
-};
-
-class cSC4AppBase00_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
-class cSC4AppBase04_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
-class cSC4AppBase08_0044CE40 { public: virtual void vfn_0x00_0044CE40(); };
-class cSC4App_0044CE40 : public cSC4AppBase00_0044CE40, public cSC4AppBase04_0044CE40, public cSC4AppBase08_0044CE40, public cISC4App
-{
-public:
-	void DoPreferencesChanged(bool applySystemSettings);
-private:
-	char pad_0x010[0x3B0 - 0x10];
-	cSC4Preferences_0044CE40 *mpPreferences;   // +0x3B0
-	char pad_0x3B4[0x65C - 0x3B4];
-	uint32_t mCursorType;             // +0x65C
-};
-
 #pragma code_seg(".text$0044CE40")
-void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
+void cSC4App::DoPreferencesChanged(bool applySystemSettings)
 {
-	EnableFullGamePauseOnAppFocusLoss(mpPreferences->mSoundEnabled != 0);
+	EnableFullGamePauseOnAppFocusLoss(mPreferences->pauseOnFocusLoss != 0);
 	if (applySystemSettings)
 	{
-		mpPreferences->mFlag_0x4EB = false;
+		mPreferences->languageName[0x3F] = 0;
 		cIGZLanguageManager *languageManager = RZGetLanguageManager_0044CE40();
 		if (languageManager)
 		{
 			uint32_t language = 1;
-			cRZString languageName_0044CE40(mpPreferences->mLanguageName);
+			cRZString languageName_0044CE40(mPreferences->languageName);
 			uint32_t region;
 			// a named language that is not supported, or none at all, falls back to the system's language
 			if (languageName_0044CE40.size() == 0)
@@ -153,7 +114,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 				}
 			}
 			languageManager->SetCurrentLanguage(language);
-			mpPreferences->mLanguage = language;
+			mPreferences->language = language;
 		languageDone:;
 		}
 
@@ -163,36 +124,36 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 			sDisplayMode_0044CE40 current;
 			graphicSystem->GetScreenMetrics(current);
 			if (current.depth != 16 && current.depth != 32)
-				mpPreferences->mWindowed = true;
-			if (!mpPreferences->mWindowed && (current.width < mpPreferences->mWidth || current.height < mpPreferences->mHeight))
-				mpPreferences->mWindowed = true;
-			sDisplayMode_0044CE40 mode(mpPreferences->mWidth, mpPreferences->mHeight, mpPreferences->mDepth);
-			if ((mode.depth == 0 || !mpPreferences->mWindowed) && mode.depth != current.depth)
+				mPreferences->video.fullScreen = true;
+			if (!mPreferences->video.fullScreen && (current.width < mPreferences->video.width || current.height < mPreferences->video.height))
+				mPreferences->video.fullScreen = true;
+			sDisplayMode_0044CE40 mode(mPreferences->video.width, mPreferences->video.height, mPreferences->video.depth);
+			if ((mode.depth == 0 || !mPreferences->video.fullScreen) && mode.depth != current.depth)
 				mode.depth = current.depth;
 			graphicSystem->PreInitSetDesiredGameResolution(mode);
-			graphicSystem->SetFullScreen(!mpPreferences->mWindowed);
+			graphicSystem->PreInitSetWindowedMode(!mPreferences->video.fullScreen);
 
-			cIGZCursorTypeControl_0044CE40 *cursorControl;
-			if (graphicSystem->QueryInterface(0xC47B747C, reinterpret_cast<void **>(&cursorControl)))
+			cIGZGraphicSystem2 *graphicSystem2;
+			if (graphicSystem->QueryInterface(0xC47B747C, reinterpret_cast<void **>(&graphicSystem2)))
 			{
-				uint32_t cursorType = 0;
-				if (mCursorType != 0)
+				uint32_t driverID = 0;
+				if (mDriverID != 0)
 				{
-					cursorType = mCursorType;
-					if (cursorType == 0x7ACA35C6)
-						mpPreferences->mCursorMode = 0;
-					else if (cursorType == 0xBADB6906)
-						mpPreferences->mCursorMode = 1;
+					driverID = mDriverID;
+					if (driverID == 0x7ACA35C6)
+						mPreferences->video.driver = 0;
+					else if (driverID == 0xBADB6906)
+						mPreferences->video.driver = 1;
 					else
-						mpPreferences->mCursorMode = -1;
+						mPreferences->video.driver = 0xFF;
 				}
-				else if (mpPreferences->mCursorMode == 0)
-					cursorType = 0x7ACA35C6;
-				else if (mpPreferences->mCursorMode == 1)
-					cursorType = 0xBADB6906;
-				if (cursorType != 0)
-					cursorControl->SetCursorType(cursorType);
-				cursorControl->Release();
+				else if (mPreferences->video.driver == 0)
+					driverID = 0x7ACA35C6;
+				else if (mPreferences->video.driver == 1)
+					driverID = 0xBADB6906;
+				if (driverID != 0)
+					graphicSystem2->SetDefaultDriverClassID(driverID);
+				graphicSystem2->Release();
 			}
 		}
 	}
@@ -204,7 +165,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		if (view)
 		{
 			int speeds[8] = { 5, 10, 15, 20, 30, 45, 60, 80 };
-			int index = static_cast<int>(mpPreferences->mScrollSpeed * (8.0f / 101.0f));
+			int index = static_cast<int>(mPreferences->simulatorSpeed * (8.0f / 101.0f));
 			if (index < 0)
 				index = 0;
 			else if (index >= 8)
