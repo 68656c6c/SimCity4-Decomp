@@ -1,10 +1,9 @@
 #include <string>
-#include "gzcom.h"
-#include "cRZString.h"
 #include "cIGZCOM.h"
 #include "cIGZLanguageManager.h"
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistResourceManager.h"
+#include "cSC4App.h"
 
 uint32_t RZHexToULong_00456BA0(const char *s);   // 0x0090FCEF
 
@@ -55,20 +54,13 @@ public:
 };
 bool RZDoesFileExist_00456BA0(const cRZString &path);   // 0x00919E96
 
-class cSC4App_00456BA0
-{
-public:
-	char pad_0x0[0xa0];
-	cRZString dataDirectory;     // +0xa0
-	cRZString cdDataDirectory;   // +0xb4
-};
-
 #pragma code_seg(".text$00456BA0")
-void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App_00456BA0 *app)
+void cSC4App::CreateDBSegmentCallback(const cIGZString &segmentId, const cIGZString &spec, void *context)
 {
+	cSC4App *app = static_cast<cSC4App *>(context);
 	bool loaded = false;
-	uint32_t id = RZHexToULong_00456BA0(segmentId->ToChar());
-	cRZString path(spec->Data(), spec->Strlen());
+	uint32_t id = RZHexToULong_00456BA0(segmentId.ToChar());
+	cRZString path(spec.Data(), spec.Strlen());
 	cRZString clsidText_00456BA0(path.SplitToken(";"));
 	cRZString primary_00456BA0(path);
 	cRZString secondary_00456BA0(path);
@@ -105,10 +97,10 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 				cRZString head_00456BA0(path.SplitToken("%DataDirectory%"), 0);
 				cRZString tail(path, 0);
 				primary_00456BA0 = head_00456BA0;
-				primary_00456BA0.append(app->dataDirectory);
+				primary_00456BA0.append(app->mDataDir);
 				primary_00456BA0.append(tail);
 				secondary_00456BA0 = head_00456BA0;
-				secondary_00456BA0.append(app->cdDataDirectory);
+				secondary_00456BA0.append(app->mCDDataDir);
 				secondary_00456BA0.append(tail);
 			}
 			if (path.find("%Language%") < path.size())

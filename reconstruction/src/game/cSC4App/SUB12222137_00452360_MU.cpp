@@ -2,18 +2,10 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-#include "gzcom.h"
-#include "cRZString.h"
-#include "cRZAutoRefCount.h"
-#include "cRZTimer.h"
 #include "cIGZCmdLine.h"
 #include "cIGZFramework.h"
-#include "cIGZMessageTarget.h"
-#include "cIGZMessageTarget2.h"
-#include "cRZCrashReporter.h"
-#include "cISC4App.h"
 #include "cFileVersionInfo.h"
-#include "cIGZWinMessageTarget.h"
+#include "cSC4App.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -80,12 +72,13 @@ public:
 	virtual void vfn_0x14_00452360(); virtual void vfn_0x18_00452360();
 	virtual const char *GetInstallDirectory();   // +0x1C
 	virtual void vfn_0x20_00452360(); virtual void vfn_0x24_00452360();
-	virtual const char *GetApplicationName();   // +0x28
+	virtual const char *GetCDApplicationDirectory();   // +0x28
 	virtual const char *GetCDDirectory();   // +0x2C
 };
 cIGZInstallationInfo_00452360 *RZGetInstallationInfo_00452360();   // 0x00913D4E
 
-class cSC4DrawOptions_00452360 : public cIGZUnknown
+class cISC4RenderProperties : public cIGZUnknown {};
+class cSC4DrawOptions_00452360 : public cISC4RenderProperties
 {
 public:
 	cSC4DrawOptions_00452360();                             // 0x007E3650
@@ -95,15 +88,6 @@ public:
 	virtual uint32_t Release();
 private:
 	char pad_0x04[0x30 - 4];
-};
-// held while one copy of the game runs
-class cInstanceLock_00452360
-{
-public:
-	virtual void vfn_0x00_00452360();
-	virtual void vfn_0x04_00452360();
-	virtual void vfn_0x08_00452360();
-	virtual int TryLock();   // +0x0C
 };
 
 void RZInitializeStandardOutput_00452360();                                              // 0x005F85E0
@@ -121,52 +105,8 @@ bool RZSetEnvironmentVariable_00452360(const char *name, const char *value);    
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA_00452360(uint32_t action, uint32_t parameter, void *data, uint32_t flags);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetVersion_00452360();
 
-class cSC4AppBase10_00452360 { public: virtual void vfn_0x00_00452360(); };
-class cSC4AppBase14_00452360 { public: virtual void vfn_0x00_00452360(); private: char pad_0x04[0x14]; };
-class cGZApp_00452360
-{
-public:
-	virtual void vfn_0x00_00452360(); virtual void vfn_0x04_00452360(); virtual void vfn_0x08_00452360(); virtual void vfn_0x0C_00452360();
-	virtual void vfn_0x10_00452360(); virtual void vfn_0x14_00452360();
-	virtual bool PreFrameWorkInit();   // +0x18
-};
-class cSC4App_00452360 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App, public cSC4AppBase10_00452360,
-	public cSC4AppBase14_00452360, public cGZApp_00452360
-{
-public:
-	virtual bool WindowSetup_00452360();         // +0x10
-	virtual bool WindowShutdown_00452360();      // +0x14
-	virtual bool ReadPreferences_00452360();     // +0x18
-	virtual void ReadCommandLine_00452360();     // +0x1C
-	virtual bool PreFrameWorkInit();
-	void AddCOMDirectors_00452360();                              // 0x004493B0
-	void FindAndPossiblyFixIniFiles_00452360();                   // 0x00450350
-	void SendCrashReports_00452360();                             // 0x0044E980
-	int AddCodePlugins_00452360(const cRZString &directory);      // 0x00451260
-	void AddResourceSegments_00452360();                          // 0x00451FD0
-	void SetupGraphics_00452360(bool enable);                     // 0x0044CE40
-private:
-	char pad_0x030[0x64 - 0x30];
-	cRZString mApplicationName;                          // +0x064
-	cRZString mApplicationDirectory;                     // +0x078
-	cRZString mTitle;                                    // +0x08C
-	cRZString mInstallDirectory;                         // +0x0A0
-	cRZString mCDDirectory;                              // +0x0B4
-	cRZString mPluginDirectory;                          // +0x0C8
-	cRZString mCDPluginDirectory;                        // +0x0DC
-	char pad_0x0F0[0x104 - 0xF0];
-	cRZString mSkuDataDirectory;                         // +0x104
-	cRZString mUserDirectory;                            // +0x118
-	char pad_0x12C[0x1E8 - 0x12C];
-	cRZCrashReporter mCrashReporter;                     // +0x1E8
-	char pad_0x314[0x630 - 0x314];
-	cRZAutoRefCount<cSC4DrawOptions_00452360> mpDrawOptions;      // +0x630
-	char pad_0x634[0x648 - 0x634];
-	cInstanceLock_00452360 mInstanceLock;                         // +0x648
-};
-
 #pragma code_seg(".text$00452360")
-bool cSC4App_00452360::PreFrameWorkInit()
+bool cSC4App::PreFrameWorkInit()
 {
 	RZInitializeStandardOutput_00452360();
 	SC4InitializeRandom_00452360();
@@ -187,25 +127,25 @@ bool cSC4App_00452360::PreFrameWorkInit()
 	cFileVersionInfo versionInfo;
 	cRZString executablePath;
 	versionInfo.GetPath(&executablePath);
-	RZPathDirectory_00452360(executablePath, mApplicationDirectory);
-	RZPathStem_00452360(executablePath, mApplicationName, false);
+	RZPathDirectory_00452360(executablePath, mAppDir);
+	RZPathStem_00452360(executablePath, mAppName, false);
 	char pathParts[2][260];
 	uint32_t partCount = 2;
-	if (RZSplitPath_00452360(mApplicationDirectory.c_str(), pathParts, &partCount))
-		mInstallDirectory.assign(pathParts[1]);
+	if (RZSplitPath_00452360(mAppDir.c_str(), pathParts, &partCount))
+		mDataDir.assign(pathParts[1]);
 	else
-		mInstallDirectory = mApplicationDirectory;
-	SC4GetUserDirectory_00452360(mUserDirectory, true);
+		mDataDir = mAppDir;
+	SC4GetUserDirectory_00452360(mUserDataDir, true);
 
 	cRZString crashReportDirectory;
 	GetExceptionReportsDirectory(crashReportDirectory);
 	mCrashReporter.SetDirectory(crashReportDirectory);
 	mCrashReporter.AddTarget(this);
-	mpDrawOptions = new cSC4DrawOptions_00452360;
-	ReadPreferences_00452360();
-	ReadCommandLine_00452360();
+	mRenderProperties = new cSC4DrawOptions_00452360;
+	ReadPreferences();
+	ReadCommandLine();
 
-	bool isRunning = mInstanceLock.TryLock() == 0;
+	bool isRunning = mInstanceMutex.TryLock() == 0;
 	bool allowMultipleInstances = false;
 	if (RZGetFramework()->CommandLine()->IsSwitchPresent(cRZString("AllowMultipleInstances")))
 		allowMultipleInstances = true;
@@ -217,7 +157,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 			cRZTimer timer(5);
 			while (timer.GetElapsedTime() < 30)
 			{
-				if (mInstanceLock.TryLock() != 0)
+				if (mInstanceMutex.TryLock() != 0)
 				{
 					isRunning = false;
 					break;
@@ -228,8 +168,8 @@ bool cSC4App_00452360::PreFrameWorkInit()
 		if (isRunning)
 			return false;
 	}
-	AddCOMDirectors_00452360();
-	FindAndPossiblyFixIniFiles_00452360();
+	AddCOMDirectors();
+	AddSystemServices();
 
 	cRZSysServPtrGame<cIGZGraphicSystem, 0x73283c, 0xc416025c> graphicSystem;
 	cRZSysServPtrGame<cIGZCursorService_00452360, 0xc47b747c, 0xc416025c> cursorService;
@@ -278,34 +218,34 @@ bool cSC4App_00452360::PreFrameWorkInit()
 	cIGZInstallationInfo_00452360 *installationInfo = RZGetInstallationInfo_00452360();
 	if (installationInfo)
 	{
-		mApplicationDirectory = installationInfo->GetApplicationDirectory();
-		mTitle = installationInfo->GetApplicationName();
-		mInstallDirectory = installationInfo->GetInstallDirectory();
-		mCDDirectory = installationInfo->GetCDDirectory();
-		if (mPluginDirectory.empty())
+		mAppDir = installationInfo->GetApplicationDirectory();
+		mCDAppDir = installationInfo->GetCDApplicationDirectory();
+		mDataDir = installationInfo->GetInstallDirectory();
+		mCDDataDir = installationInfo->GetCDDirectory();
+		if (mPluginDir.empty())
 		{
-			mPluginDirectory = mInstallDirectory;
-			mPluginDirectory.Append("Plugins", 7);
-			mPluginDirectory.push_back('\\');
+			mPluginDir = mDataDir;
+			mPluginDir.Append("Plugins", 7);
+			mPluginDir.push_back('\\');
 		}
-		if (mCDPluginDirectory.empty())
+		if (mCDPluginDir.empty())
 		{
-			mCDPluginDirectory = mCDDirectory;
-			mCDPluginDirectory.Append("Plugins", 7);
-			mCDPluginDirectory.push_back('\\');
+			mCDPluginDir = mCDDataDir;
+			mCDPluginDir.Append("Plugins", 7);
+			mCDPluginDir.push_back('\\');
 		}
-		if (mSkuDataDirectory.empty())
+		if (mSkuDir.empty())
 		{
-			mSkuDataDirectory = mInstallDirectory;
-			mSkuDataDirectory.Append("Sku_Data", 8);
-			mSkuDataDirectory.push_back('\\');
+			mSkuDir = mDataDir;
+			mSkuDir.Append("Sku_Data", 8);
+			mSkuDir.push_back('\\');
 		}
-		if (mUserDirectory.empty())
-			SC4GetUserDirectory_00452360(mUserDirectory, true);
+		if (mUserDataDir.empty())
+			SC4GetUserDirectory_00452360(mUserDataDir, true);
 	}
 	if (mCrashReporter.HasFiles())
-		SendCrashReports_00452360();
-	AddCodePlugins_00452360(cRZString());
+		LaunchExceptionReportUploader();
+	AddCodePlugins(cRZString());
 
 	cRZString value;
 	cRZString option;
@@ -349,14 +289,14 @@ bool cSC4App_00452360::PreFrameWorkInit()
 			if (value.empty())
 				value = "StdOut: ";
 			if (!RZIsFullPathString_00452360(&logPath))
-				logPath.insert(0, mApplicationDirectory);
+				logPath.insert(0, mAppDir);
 			RZFileRemove_00452360(logPath);
 			RZSetEnvironmentVariable_00452360("RZSTD_OUTPUT_FILE_PATH", logPath.c_str());
 			RZSetEnvironmentVariable_00452360("RZSTD_OUTPUT_PREFIX", value.c_str());
 		}
 	}
-	AddResourceSegments_00452360();
-	SetupGraphics_00452360(true);
+	FindAndRegisterAllAvailableLanguages();
+	DoPreferencesChanged(true);
 	return true;
 }
 #pragma code_seg()

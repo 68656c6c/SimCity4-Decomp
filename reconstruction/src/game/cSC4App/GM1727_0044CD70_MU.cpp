@@ -1,16 +1,19 @@
-struct G85C_0044CD70 { bool IsValid(int w, int h); void Fix(int *h, int *w); };
+#include "cSC4App.h"
+
 #pragma code_seg(".text$0044CD70")
-void G85C_0044CD70::Fix(int *h, int *w)
+// Replaces a resolution that IsStartupResolutionOK refuses by the next larger usual one, by the number of pixels;
+// 1024 x 768 when there is none.
+void cSC4App::FixStartupResolutionValuesIfNeeded(uint32_t &width, uint32_t &height)
 {
-	if (IsValid(*h, *w)) return;
-	unsigned a = *h * *w;
-	if (a < 0x75300) { *h = 0x320; *w = 0x258; }
-	else if (a < 0xc0000) { *h = 0x400; *w = 0x300; }
-	else if (a < 0xf3000) { *h = 0x480; *w = 0x360; }
-	else if (a < 0x140000) { *h = 0x500; *w = 0x400; }
-	else if (a < 0x1d4c00) { *h = 0x640; *w = 0x4b0; }
-	else if (a < 0x278d00) { *h = 0x708; *w = 0x5a0; }
-	else if (a < 0x300000) { *h = 0x800; *w = 0x600; }
-	else { *h = 0x400; *w = 0x300; }
+	if (IsStartupResolutionOK(width, height)) return;
+	uint32_t pixelCount = width * height;
+	if (pixelCount < 800 * 600) { width = 800; height = 600; }
+	else if (pixelCount < 1024 * 768) { width = 1024; height = 768; }
+	else if (pixelCount < 1152 * 864) { width = 1152; height = 864; }
+	else if (pixelCount < 1280 * 1024) { width = 1280; height = 1024; }
+	else if (pixelCount < 1600 * 1200) { width = 1600; height = 1200; }
+	else if (pixelCount < 1800 * 1440) { width = 1800; height = 1440; }
+	else if (pixelCount < 2048 * 1536) { width = 2048; height = 1536; }
+	else { width = 1024; height = 768; }
 }
 #pragma code_seg()

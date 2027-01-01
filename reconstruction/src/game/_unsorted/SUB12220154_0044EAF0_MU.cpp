@@ -5,9 +5,8 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-#include "gzcom.h"
-#include "cRZString.h"
 #include "cIGZCOM.h"
+#include "cSC4App.h"
 
 class cRZIniFile_0044EAF0                                                 // 0x3C bytes
 {
@@ -21,13 +20,8 @@ cIGZCOM *RZGetFrameworkCOM_0044EAF0();                                    // 0x9
 bool FileExists(const cIGZString &path);                         // 0x919E96
 bool RZPathStem_0044EAF0(const cIGZString &path, cIGZString &stem, bool withExtension);   // 0x91A93D
 bool RZPathDirectory_0044EAF0(const cIGZString &path, cIGZString &directory);             // 0x91A847
-class cSC4App_0044EAF0
-{
-public:
-	bool AddDynamicLibraryByPath(const cIGZString &path, bool ignoreSettings);
-};
 #pragma code_seg(".text$0044EAF0")
-bool cSC4App_0044EAF0::AddDynamicLibraryByPath(const cIGZString &path, bool ignoreSettings)
+bool cSC4App::AddDynamicLibraryByPath(const cIGZString &path, bool ignoreSettings)
 {
 	bool result = false;
 	cIGZCOM *com = RZGetFrameworkCOM_0044EAF0();

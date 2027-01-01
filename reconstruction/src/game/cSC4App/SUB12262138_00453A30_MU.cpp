@@ -3,8 +3,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string>
 #include <vector>
-#include "gzcom.h"
-#include "cRZString.h"
+#include "cSC4App.h"
 
 class cIGZPieFontSvc_00453A30
 {
@@ -48,88 +47,16 @@ cIGZLanguageSvc_00453A30 *RZGetLanguageSvc_00453A30();   // 0x00913D7A
 bool RZFileExists_00453A30(const cRZString &path);   // 0x00919E96
 bool SC4GetSystemFontDirectory_00453A30(cRZString &path);   // 0x005FA8E0
 
-class cIGZApp_SC4_00453A30
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_00453A30();
-	virtual void vfn_0x10_00453A30();
-	virtual void vfn_0x14_00453A30();
-	virtual void vfn_0x18_00453A30();
-	virtual void vfn_0x1c_00453A30();
-	virtual void vfn_0x20_00453A30();
-	virtual void vfn_0x24_00453A30();
-	virtual void vfn_0x28_00453A30();
-	virtual void vfn_0x2c_00453A30();
-	virtual void vfn_0x30_00453A30();
-	virtual void vfn_0x34_00453A30();
-	virtual void vfn_0x38_00453A30();
-	virtual void vfn_0x3c_00453A30();
-	virtual void vfn_0x40_00453A30();
-	virtual void vfn_0x44_00453A30();
-	virtual void vfn_0x48_00453A30();
-	virtual void vfn_0x4c_00453A30();
-	virtual void vfn_0x50_00453A30();
-	virtual void vfn_0x54_00453A30();
-	virtual void vfn_0x58_00453A30();
-	virtual void vfn_0x5c_00453A30();
-	virtual void vfn_0x60_00453A30();
-	virtual void vfn_0x64_00453A30();
-	virtual void vfn_0x68_00453A30();
-	virtual void vfn_0x6c_00453A30();
-	virtual void vfn_0x70_00453A30();
-	virtual void vfn_0x74_00453A30();
-	virtual void vfn_0x78_00453A30();
-	virtual void vfn_0x7c_00453A30();
-	virtual void vfn_0x80_00453A30();
-	virtual void vfn_0x84_00453A30();
-	virtual void vfn_0x88_00453A30();
-	virtual void vfn_0x8c_00453A30();
-	virtual void vfn_0x90_00453A30();
-	virtual void vfn_0x94_00453A30();
-	virtual void vfn_0x98_00453A30();
-	virtual void vfn_0x9c_00453A30();
-	virtual void vfn_0xa0_00453A30();
-	virtual void vfn_0xa4_00453A30();
-	virtual void vfn_0xa8_00453A30();
-	virtual void vfn_0xac_00453A30();
-	virtual void vfn_0xb0_00453A30();
-	virtual void vfn_0xb4_00453A30();
-	virtual void vfn_0xb8_00453A30();
-	virtual void vfn_0xbc_00453A30();
-	virtual void vfn_0xc0_00453A30();
-	virtual void vfn_0xc4_00453A30();
-	virtual void vfn_0xc8_00453A30();
-	virtual void vfn_0xcc_00453A30();
-	virtual void vfn_0xd0_00453A30();
-	virtual void vfn_0xd4_00453A30();
-	virtual void vfn_0xd8_00453A30();
-	virtual void GetUserDataDirectory(cIGZString &dir);   // +0xdc
-};
-
-class cSC4App_00453A30
-{
-public:
-	virtual void vfn_0x00_00453A30();
-	char pad_0x4[0x8];
-	cIGZApp_SC4_00453A30 app;           // +0xc
-	char pad_0x10[0x90];
-	cRZString dataDirectory;   // +0xa0
-	void SetupFontSet();
-};
-
 #pragma code_seg(".text$00453A30")
-void cSC4App_00453A30::SetupFontSet()
+void cSC4App::SetupFontSet()
 {
 	cIGZPieFontSvc_00453A30 *fontSvc = RZGetPieFontSvc_00453A30();
 	if (!fontSvc)
 		return;
 	cRZString dir;
-	app.GetUserDataDirectory(dir);
+	GetPluginDirectory(dir);
 	fontSvc->AddFontDirectory(dir);
-	dir = dataDirectory + "Fonts" + '\\';
+	dir = mDataDir + "Fonts" + '\\';
 	fontSvc->AddFontDirectory(dir);
 	uint32_t language = RZGetLanguageSvc_00453A30()->GetCurrentLanguage();
 	if (language == 0xf || language == 0x11 || language == 0x12 || language == 0x14 || language == 0x13)

@@ -2,7 +2,7 @@
 // +0 cIGZMessageTarget (primary, vtable 0xA86C2C), +4 cIGZMessageTarget2 (0xA86C1C), +8 cIGZWinMessageTarget
 // (0xA86C0C), +0xC cISC4App (0xA86AF0, 71 slots in header order), +0x10 cGZApp (0xA86ABC/0xA86AA4/0xA86A68).
 // Only methods are matched here; ctor 0x44ACD0, dtor 0x44B690
-// and the vtables are not (cSC4App is only a partial class declaration).
+// and the vtables are not.
 #include <algorithm>
 #include <stdlib.h>
 #include <string>
@@ -18,7 +18,6 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
-#include "cGZAppBase.h"
 #include "cIGZWinMessageTarget.h"
 #include "cISC4App.h"
 #include "cSC4App.h"
@@ -26,6 +25,7 @@
 #include "cISC4Nation.h"
 #include "cIGZMessageServer.h"
 #include "cRZMessage2Standard.h"
+#include "SC4Preferences.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 // the first message server (0xB43CC8): slots 9 and 10 used by the pumps
@@ -89,12 +89,10 @@ void cSC4App::GetUserDataDirectory(cIGZString &szPathOut) { szPathOut.FromChar(m
 		szPathOut.FromChar(member.c_str()); \
 	}
 
-struct SC4PreferencesStub { char pad[0x4A4]; bool mFullPause; };
-
 #pragma code_seg(".text$00449320")
 void cSC4App::EnableFullGamePauseOnAppFocusLoss(bool bEnable)
 {
-	((SC4PreferencesStub *)mPreferences)->mFullPause = bEnable;
+	mPreferences->pauseOnFocusLoss = bEnable;
 	mFullPauseEnabled = bEnable;
 }
 #pragma code_seg(".text$004494A0")
@@ -254,13 +252,6 @@ void cSC4App::RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessag
 	}
 }
 
-struct SC4VideoPreferences
-{
-	uint8_t b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, bA, bB, bC;
-	uint8_t pad[3];
-	uint32_t width, height, depth;
-	uint8_t b1C;
-};
 class cIPrefStore : public cIGZUnknown
 {
 public:
@@ -272,18 +263,18 @@ public:
 #pragma code_seg(".text$0044A1C0")
 void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 {
-	mPropertySystem->Set(0, p.b1);
-	mPropertySystem->Set(1, p.b2);
-	mPropertySystem->Set(2, p.b3);
-	mPropertySystem->Set(3, p.b4);
-	mPropertySystem->Set(6, p.b7);
-	mPropertySystem->Set(4, p.b5);
-	mPropertySystem->Set(5, p.b6);
-	mPropertySystem->Set(8, p.b9);
-	mPropertySystem->Set(7, p.b8);
-	mPropertySystem->Set(9, p.bA);
-	mPropertySystem->Set(10, p.bC);
-	mPropertySystem->Set(15, p.b1C);
+	mPropertySystem->Set(0, p.option_0x01);
+	mPropertySystem->Set(1, p.option_0x02);
+	mPropertySystem->Set(2, p.option_0x03);
+	mPropertySystem->Set(3, p.option_0x04);
+	mPropertySystem->Set(6, p.driver);
+	mPropertySystem->Set(4, p.showClouds);
+	mPropertySystem->Set(5, p.option_0x06);
+	mPropertySystem->Set(8, p.option_0x09);
+	mPropertySystem->Set(7, p.option_0x08);
+	mPropertySystem->Set(9, p.option_0x0A);
+	mPropertySystem->Set(10, p.option_0x0C);
+	mPropertySystem->Set(15, p.option_0x1C);
 	cMessageServer2Ptr server;
 	if (server)
 	{
@@ -299,19 +290,19 @@ void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 #pragma code_seg(".text$0044A330")
 void cSC4App::GetAutoVideoPreferences(SC4VideoPreferences &p)
 {
-	p.b1 = (uint8_t)mPropertySystem->Get(0);
-	p.b2 = (uint8_t)mPropertySystem->Get(1);
-	p.b3 = (uint8_t)mPropertySystem->Get(2);
-	p.b4 = (uint8_t)mPropertySystem->Get(3);
-	p.b7 = (uint8_t)mPropertySystem->Get(6);
-	p.b5 = (uint8_t)mPropertySystem->Get(4);
-	p.b6 = (uint8_t)mPropertySystem->Get(5);
-	p.b9 = (uint8_t)mPropertySystem->Get(8);
-	p.b8 = (uint8_t)mPropertySystem->Get(7);
-	p.bA = (uint8_t)mPropertySystem->Get(9);
-	p.bC = (uint8_t)mPropertySystem->Get(10);
-	p.bB = 1;
-	p.b1C = (uint8_t)mPropertySystem->Get(15);
+	p.option_0x01 = (uint8_t)mPropertySystem->Get(0);
+	p.option_0x02 = (uint8_t)mPropertySystem->Get(1);
+	p.option_0x03 = (uint8_t)mPropertySystem->Get(2);
+	p.option_0x04 = (uint8_t)mPropertySystem->Get(3);
+	p.driver = (uint8_t)mPropertySystem->Get(6);
+	p.showClouds = (uint8_t)mPropertySystem->Get(4);
+	p.option_0x06 = (uint8_t)mPropertySystem->Get(5);
+	p.option_0x09 = (uint8_t)mPropertySystem->Get(8);
+	p.option_0x08 = (uint8_t)mPropertySystem->Get(7);
+	p.option_0x0A = (uint8_t)mPropertySystem->Get(9);
+	p.option_0x0C = (uint8_t)mPropertySystem->Get(10);
+	p.fullScreen = 1;
+	p.option_0x1C = (uint8_t)mPropertySystem->Get(15);
 	switch (mPropertySystem->Get(11))
 	{
 	case 0:

@@ -3,10 +3,9 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-#include "cRZString.h"
-#include "cISC4App.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4RegionalCity.h"
+#include "cSC4App.h"
 
 typedef cRZAutoRefCount<cISC4RegionalCity> CityRef_00455330;
 typedef std::list<CityRef_00455330, cGZAllocatorServiceSTLAllocator<CityRef_00455330> > CityList_00455330;
@@ -32,35 +31,26 @@ struct IService_00b43ca8_00455330
 	virtual void vfn_0xa0_00455330(); virtual void vfn_0xa4_00455330(); virtual void vfn_0xa8_00455330(); virtual void vfn_0xac();
 };
 extern IService_00b43ca8_00455330 *DAT_00b43ca8_00455330;
-struct cGZApp_00455330 { virtual void vfn_0x00_00455330(); char pad_0x04[8]; };   // the primary base, 0xc bytes: TODO(layout)
-class cSC4App_00455330 : public cGZApp_00455330, public cISC4App
-{
-public:
-	virtual bool CloseCity();
-	bool CloseCurrentCity_00455330();                      // 0x454A60
-	char pad_0x10[0x48];
-	CityRef_00455330 *currentCity;                         // +0x58
-};
 #pragma code_seg(".text$00455330")
-bool cSC4App_00455330::CloseCity()
+bool cSC4App::CloseCity()
 {
 	bool closed = false;
-	if (CloseCurrentCity_00455330())
+	if (PartialCloseCity())
 	{
-		if (currentCity)
+		if (mRegionalCity)
 		{
 			cRZString path;
-			(*currentCity)->GetCitySaveFilePath(path);
+			(*mRegionalCity)->GetCitySaveFilePath(path);
 			cISC4Region *region = GetRegion();
 			if (path.empty())
-				region->RemoveCity(currentCity);
+				region->RemoveCity(mRegionalCity);
 			else
 			{
 				CityList_00455330 cities;
 				region->GetAllCities(&cities);
 				int cityX, cityZ, cityW, cityH;
-				(*currentCity)->GetPosition(cityX, cityZ);
-				(*currentCity)->GetCitySize(cityW, cityH);
+				(*mRegionalCity)->GetPosition(cityX, cityZ);
+				(*mRegionalCity)->GetCitySize(cityW, cityH);
 				CityList_00455330::iterator end = cities.end();
 				for (CityList_00455330::iterator it = cities.begin(); it != end; ++it)
 				{
@@ -69,8 +59,8 @@ bool cSC4App_00455330::CloseCity()
 					(*it)->GetCitySize(w, h);
 					if ((uint32_t)(w - cityX + x) <= (uint32_t)(w + cityW) && (uint32_t)(h - cityZ + z) <= (uint32_t)(h + cityH))
 					{
-						if (*it == *currentCity)
-							region->ReloadCity(currentCity);
+						if (*it == *mRegionalCity)
+							region->ReloadCity(mRegionalCity);
 						else
 							region->ReloadCity(region->GetCity(x, z));
 					}

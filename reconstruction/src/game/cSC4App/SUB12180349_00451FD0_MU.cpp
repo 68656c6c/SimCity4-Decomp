@@ -1,24 +1,14 @@
 #include <string>
 #include <vector>
-#include "cRZString.h"
 #include "cIGZLanguageManager.h"
-#include "gzcom.h"
+#include "cSC4App.h"
 
 cIGZLanguageManager *RZGetLanguageManager_00451FD0();   // 0x00913D7A
 
 bool RZDirectoryExists_00451FD0(const cRZString &path);   // 0x0091B312 (takes a wildcard pattern here)
 
-class cSC4App_00451FD0
-{
-public:
-	virtual void vfn_0x00_00451FD0();
-	char pad_0x4[0x9c];
-	cRZString dataDirectory;   // +0xa0
-	void FindAndRegisterAllAvailableLanguages();
-};
-
 #pragma code_seg(".text$00451FD0")
-void cSC4App_00451FD0::FindAndRegisterAllAvailableLanguages()
+void cSC4App::FindAndRegisterAllAvailableLanguages()
 {
 	cIGZLanguageManager *languageManager = RZGetLanguageManager_00451FD0();
 	cRZString languagePath;
@@ -28,7 +18,7 @@ void cSC4App_00451FD0::FindAndRegisterAllAvailableLanguages()
 	{
 		if (languageManager->GetLanguageDirectoryName(directoryName, language))
 		{
-			languagePath = cRZString(dataDirectory + directoryName + '\\');
+			languagePath = cRZString(mDataDir + directoryName + '\\');
 			pattern = cRZString(languagePath + "*.str*");
 			if (RZDirectoryExists_00451FD0(pattern))
 				languageManager->AddAvailableLanguage(language);
