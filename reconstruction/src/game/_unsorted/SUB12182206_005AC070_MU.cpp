@@ -162,7 +162,7 @@ struct tWarpWave_005B3DA0
 // Moves a position along a sum of sine waves. Its body was visible to the caller below: the binary keeps the description
 // pointer in a register across the call.
 #pragma code_seg(".text$005AC070")
-void ApplyWarp_005B3DA0(float time, const std::vector<tWarpWave_005B3DA0> &waves, cS3DVector3_005B3DA0 *position)
+void WigglePoint(float time, const std::vector<tWarpWave_005B3DA0> &waves, cS3DVector3_005B3DA0 *position)
 {
 	cS3DVector3_005B3DA0 start(*position);
 	for (std::vector<tWarpWave_005B3DA0>::const_iterator wave = waves.begin(); wave != waves.end(); ++wave)
@@ -318,7 +318,7 @@ __forceinline void cSC4ParticlesEffect_005B3DA0::WarpPosition(cS3DVector3_005B3D
 		position.z = offset.x * sine + offset.z * cosine + center.z;
 	}
 	if (!mDescription->warpWaves.empty())
-		ApplyWarp_005B3DA0(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
+		WigglePoint(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
 }
 // Works out the scaled and rotated edges of the quad of a particle; also limits its size and moves its position by mTransform.
 __forceinline void cSC4ParticlesEffect_005B3DA0::ComputeParticleAxes(const cSC4EffectsParticle_005B3DA0 *particle, float &size, float aspect, float rotation, cS3DVector3_005B3DA0 &position, cS3DVector3_005B3DA0 &up, cS3DVector3_005B3DA0 &right)

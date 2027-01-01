@@ -4,12 +4,12 @@ template<> struct Fill<0> { virtual void f(Idx_00604D60<0>) {} };
 struct F604_00604D60_00604D60 : Fill<9> {
     virtual bool SetFlag(unsigned long f);    // +0x28
     virtual bool ClearFlag_00604D60(unsigned long f);  // +0x2c
-    void SetA(bool on);
-    void SetB(bool on);
+    void SetImmovable(bool on);
+    void SetUsable(bool on);
 };
 
 #pragma code_seg(".text$00604D60")
-void F604_00604D60_00604D60::SetA(bool on)
+void F604_00604D60_00604D60::SetImmovable(bool on)
 {
     if (on)
         SetFlag(0x400000);
@@ -18,7 +18,7 @@ void F604_00604D60_00604D60::SetA(bool on)
 }
 #pragma code_seg()
 #pragma code_seg(".text$00604D90")
-void F604_00604D60_00604D60::SetB(bool on)
+void F604_00604D60_00604D60::SetUsable(bool on)
 {
     unsigned long f = 0x10000000;
     if (on)

@@ -8,13 +8,13 @@ void BlitMask16(const void *src, int b, void *dst, int a, int c, int d, int e, u
 void BlitMask32(const void *src, int b, void *dst, int a, int c, int d, int e, uint32_t mask);   // 0x008D0750
 
 #pragma code_seg(".text$008D0820")
-void Blit1555(void *dst, int a, const void *src, int b, int c, int d, int e)
+void BltColorkeyToAlpha_ARGB1555(void *dst, int a, const void *src, int b, int c, int d, int e)
 {
 	BlitMask16(src, b, dst, a, c, d, e, 0x7fff7fff);
 }
 
 #pragma code_seg(".text$008D0860")
-void Blit4444(void *dst, int a, const void *src, int b, int c, int d, int e)
+void BltColorkeyToAlpha_ARGB4444(void *dst, int a, const void *src, int b, int c, int d, int e)
 {
 	BlitMask16(src, b, dst, a, c, d, e, 0x0fff0fff);
 }

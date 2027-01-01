@@ -113,7 +113,7 @@ class cISC4PowerB { public:
 };
 #pragma code_seg(".text$006C3B10")
 // the integrated file-static helper 0x006C3B10 (register arguments), kept a call as in the binary
-static __declspec(noinline) bool ShowsZotAt(cISC4Lot *occupant, int x, int z)
+static __declspec(noinline) bool IsEmptyLotSuitableForZot(cISC4Lot *occupant, int x, int z)
 {
 	bool result = false;
 	switch (occupant->vfn_0x7c())
@@ -135,7 +135,7 @@ class cSim
 public:
 	void ShowZot(cISC4Lot *occupant, uint32_t id, int);    // 0x006C98C0
 	bool RemoveZot(cISC4Lot *occupant, int);               // 0x006C9780
-	void UpdateRegion(const cRZRect &region);
+	void DoPowerChanged(const cRZRect &region);
 	char pad_0x00[0x18];
 	cISC4PowerA *field_0x18;
 	cISC4City *mCity;                                 // +0x1c
@@ -145,7 +145,7 @@ public:
 	cISC4PowerB *field_0x34;
 };
 #pragma code_seg(".text$006CBF40")
-void cSim::UpdateRegion(const cRZRect &region)
+void cSim::DoPowerChanged(const cRZRect &region)
 {
 	LotList lots;
 	if (mLotManager->GetLotsInCellRect(&lots, region.left, region.top, region.right, region.bottom, 1))
@@ -186,7 +186,7 @@ void cSim::UpdateRegion(const cRZRect &region)
 			bool visible = !view || occupant->vfn_0x104();
 			if (!powered && visible)
 			{
-				if (view || ShowsZotAt(occupant, x, z))
+				if (view || IsEmptyLotSuitableForZot(occupant, x, z))
 					ShowZot(occupant, 0xfd10000, 4);
 			}
 			else
@@ -380,7 +380,7 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
                     break;
                 }
             }
-            if (ShowsZotAt(reinterpret_cast<cISC4Lot *>(lot), x, z))
+            if (IsEmptyLotSuitableForZot(reinterpret_cast<cISC4Lot *>(lot), x, z))
             {
                 TestPower_006C3B10(lot, x, z);
             }

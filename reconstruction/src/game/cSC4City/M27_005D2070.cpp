@@ -28,8 +28,8 @@ unsigned char __fastcall FUN_005d3500(int *arg1);
 unsigned int * __fastcall FUN_005d4920(unsigned int *arg1);
 unsigned int  FUN_005d4ab0();
 double __fastcall FUN_005d4ac0(int arg1);
-double __fastcall FUN_005d4ad0(int arg1);
-int __fastcall FUN_005d4ae0(int arg1);
+double __fastcall GetTaxModifier(int arg1);
+int __fastcall GetDemandCap(int arg1);
 unsigned int __fastcall SimulationBegin_005D4B90(int *arg1);
 void __fastcall FUN_005d4cc0(int arg1, int _edx, float arg2);
 unsigned char __fastcall EndOfCycle_005D4CF0(int *arg1);
@@ -137,13 +137,13 @@ double __fastcall FUN_005d4ac0(int arg1)
 }
 
 #pragma code_seg(".text$005D4AD0")
-double __fastcall FUN_005d4ad0(int arg1)
+double __fastcall GetTaxModifier(int arg1)
 {
   return (double)*(float *)(arg1 + 0x40);
 }
 
 #pragma code_seg(".text$005D4AE0")
-int __fastcall FUN_005d4ae0(int arg1)
+int __fastcall GetDemandCap(int arg1)
 {
   return arg1 + 0x44;
 }

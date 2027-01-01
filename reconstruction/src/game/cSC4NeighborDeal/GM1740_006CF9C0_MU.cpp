@@ -32,7 +32,7 @@ struct G91_006CF9C0_006CF5C0 : G1232U_006CF5C0 {
 };
 
 #pragma code_seg(".text$006CF5C0")
-static void G1232Report_006CF5C0(G1232U_006CF5C0 *target, bool post, uint32_t data)
+static void sReportDealStatus(G1232U_006CF5C0 *target, bool post, uint32_t data)
 {
     G1232Ref_006CF5C0 self;
     if (target && !target->QI(1, self.PP()))
@@ -60,7 +60,7 @@ void G91_006CF9C0_006CF5C0::UpdateCost()
         if (cost == 0)
             cost = 1;
         if (!Has_006CF5C0(0x80))
-            G1232Report_006CF5C0(this, true, 0);
+            sReportDealStatus(this, true, 0);
     }
 }
 #pragma code_seg()
@@ -87,7 +87,7 @@ void cSC4NeighborDeal_006CF960::SetAmount(int amt)
         if (!CheckFlagsOr(0x300)) {
             amount = amt;
             if (!CheckFlagsOr(0x80))
-                G1232Report_006CF5C0(this, false, 0);
+                sReportDealStatus(this, false, 0);
             UpdateCost();
         }
     }
@@ -105,7 +105,7 @@ bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
         flags = ~mask & old;
     }
     if (!CheckFlagsOr(0x80) && flags != old)
-        G1232Report_006CF5C0(this, true, 0);
+        sReportDealStatus(this, true, 0);
     return true;
 }
 #pragma code_seg()
@@ -114,7 +114,7 @@ bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
 #include "cRZAutoRefCount.h"
 #pragma code_seg()
 #pragma code_seg()
-// cSC4NeighborsSimulator_006D0E50::SimulateDeals: once a simulated day, moves every neighbor deal on through its states (proposed,
+// cSC4NeighborsSimulator_006D0E50::simulate_deals: once a simulated day, moves every neighbor deal on through its states (proposed,
 // accepted, delayed, renewed, cancelled), reports each change and removes the deals that ended.
 typedef int int32_t;
 typedef G1232U_006CF5C0 cIGZUnknown;
@@ -506,7 +506,7 @@ public:
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
 	virtual cIGZApp_006D0E50 *GetTuningExemplar();   // 0x94
-	void SimulateDeals();
+	void simulate_deals();
 private:
 	void UpdateDeals(bool removed, bool changed);   // 0x006D0A40
 
@@ -522,7 +522,7 @@ private:
 	bool mSimulating;
 };
 #pragma code_seg(".text$006D0E50")
-void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
+void cSC4NeighborsSimulator_006D0E50::simulate_deals()
 {
 	if (mInitialized)
 	{
@@ -564,7 +564,7 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 					if (deal->TestAnyFlag(4))
 					{
 						mEndedDeals.push_back(it);
-						G1232Report_006CF5C0(deal, true, 2);
+						sReportDealStatus(deal, true, 2);
 						deal->SetActive(0);
 					}
 					else if (!deal->TestAnyFlag(0x200))
@@ -576,19 +576,19 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 					else if (deal->TestAnyFlag(8))
 					{
 						mEndedDeals.push_back(it);
-						G1232Report_006CF5C0(deal, true, 3);
+						sReportDealStatus(deal, true, 3);
 						deal->SetActive(0);
 					}
 					else if (deal->TestAnyFlag(0x10))
 					{
 						mEndedDeals.push_back(it);
-						G1232Report_006CF5C0(deal, true, 4);
+						sReportDealStatus(deal, true, 4);
 						deal->SetActive(0);
 					}
 					else if (deal->TestAnyFlag(0x20))
 					{
 						mEndedDeals.push_back(it);
-						G1232Report_006CF5C0(deal, true, 5);
+						sReportDealStatus(deal, true, 5);
 						deal->SetActive(0);
 					}
 				}
@@ -597,7 +597,7 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 					if (deal->vfn_0x8c())
 					{
 						deal->SetLastDate(*DAT_00b43d5c->GetDate());
-						G1232Report_006CF5C0(deal, true, 1);
+						sReportDealStatus(deal, true, 1);
 						mDealsChanged = true;
 					}
 				}
@@ -657,7 +657,7 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 							int length = end.Hash() - start.Hash();
 							deal->SetStartDate(now);
 							deal->SetEndDate(&cGZDate_006D0E50(now.Hash() + length));
-							G1232Report_006CF5C0(deal, true, 7);
+							sReportDealStatus(deal, true, 7);
 						}
 						else
 							deal->SetFlags(0x10, true);
@@ -665,7 +665,7 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 					else if (today >= endDate)
 					{
 						deal->SetFlags(0x40, true);
-						G1232Report_006CF5C0(deal, true, 6);
+						sReportDealStatus(deal, true, 6);
 					}
 				}
 				else

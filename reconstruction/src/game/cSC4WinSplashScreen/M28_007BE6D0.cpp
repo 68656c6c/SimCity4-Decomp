@@ -1,6 +1,6 @@
 typedef unsigned char byte;
 unsigned int __fastcall FUN_007be6d0(unsigned int arg1, int _edx, byte arg2);
-unsigned int  FUN_007be6f0();
+unsigned int  GZCOM_cSC4WinTextCLSID();
 unsigned int __fastcall FUN_007be780(unsigned int arg1, int _edx, byte arg2);
 int FUN_007be570(...);
 int FUN_009c1a6b(...);
@@ -16,7 +16,7 @@ unsigned int __fastcall FUN_007be6d0(unsigned int arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$007BE6F0")
-unsigned int  FUN_007be6f0()
+unsigned int  GZCOM_cSC4WinTextCLSID()
 {
   return 0xaa7cecfd;
 }

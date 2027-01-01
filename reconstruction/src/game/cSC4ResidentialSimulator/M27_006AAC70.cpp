@@ -1,7 +1,7 @@
 unsigned char __fastcall FUN_006aac70(int arg1);
 unsigned int __fastcall FUN_006aaeb0(int arg1);
-unsigned long long __fastcall FUN_006aaec0(int arg1);
-void __fastcall FUN_006aaed0(int arg1, int _edx, unsigned int arg2, unsigned int arg3);
+unsigned long long __fastcall GetSecondaryInfoField(int arg1);
+void __fastcall SetSecondaryInfoField(int arg1, int _edx, unsigned int arg2, unsigned int arg3);
 unsigned long long __fastcall FUN_006aaef0(int arg1);
 unsigned long long __fastcall FUN_006aaf00(int arg1);
 unsigned char __fastcall FUN_006aaf40(int arg1);
@@ -25,13 +25,13 @@ unsigned int __fastcall FUN_006aaeb0(int arg1)
 }
 
 #pragma code_seg(".text$006AAEC0")
-unsigned long long __fastcall FUN_006aaec0(int arg1)
+unsigned long long __fastcall GetSecondaryInfoField(int arg1)
 {
   return *(unsigned long long *)(arg1 + 0x30);
 }
 
 #pragma code_seg(".text$006AAED0")
-void __fastcall FUN_006aaed0(int arg1, int _edx, unsigned int arg2, unsigned int arg3)
+void __fastcall SetSecondaryInfoField(int arg1, int _edx, unsigned int arg2, unsigned int arg3)
 {
   *(unsigned int *)(arg1 + 0x30) = arg2;
   *(unsigned int *)(arg1 + 0x34) = arg3;

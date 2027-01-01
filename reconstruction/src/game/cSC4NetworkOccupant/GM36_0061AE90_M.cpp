@@ -1,14 +1,14 @@
 struct G36E { int a; unsigned b; };
-struct G36Z { char unknown_0x00[0x108]; unsigned char n; char unknown_0x109[7]; unsigned init; G36E *arr; unsigned F1(); unsigned F2(); };
+struct G36Z { char unknown_0x00[0x108]; unsigned char n; char unknown_0x109[7]; unsigned init; G36E *arr; unsigned GetGroupedEdges(); unsigned GetActiveEdges(); };
 #pragma code_seg(".text$0061AF40")
-unsigned G36Z::F1()
+unsigned G36Z::GetGroupedEdges()
 {
     unsigned r = init;
     for (unsigned char i = 0; i < n; i++) r |= arr[i].b;
     return ((r & 0x4040404) * 0x1020408) >> 26;
 }
 #pragma code_seg(".text$0061AE90")
-unsigned G36Z::F2()
+unsigned G36Z::GetActiveEdges()
 {
     unsigned r = init;
     for (unsigned char i = 0; i < n; i++) r |= arr[i].b;

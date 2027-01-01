@@ -63,7 +63,7 @@ public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual cISC4Advisor *GetAdvisor(int id);   // 0x1c
-    bool UpdateAdvisors();
+    bool update_advisors();
     void CreateAdvisor(int row);                // 0x004199B0
 
     char pad_0x04[0x58 - 0x04];
@@ -72,7 +72,7 @@ public:
 extern const char *DAT_00b07d08;   // name of the script table that lists the advisors
 #pragma code_seg(".text$00419D60")
 // reads the advisor table again: advisors that exist load their row, new ones are created
-bool cSC4AdvisorSystem::UpdateAdvisors()
+bool cSC4AdvisorSystem::update_advisors()
 {
     {
         cTablePropertyReader table(mState, DAT_00b07d08, 0);
@@ -121,7 +121,7 @@ class cAdvice_004217C0
 {
 public:
     bool ReadBase(uint32_t id);               // 0x00408C70
-    bool Read(uint32_t id);
+    bool Init(uint32_t id);
 
     uint8_t pad_0x00[0x88];
     int mRow;                                 // +0x88
@@ -130,7 +130,7 @@ public:
 };
 
 #pragma code_seg(".text$004217C0")
-bool cAdvice_004217C0::Read(uint32_t id)
+bool cAdvice_004217C0::Init(uint32_t id)
 {
     bool result = ReadBase(id);
     cIGZPropTable_84E0 *source = DAT_00b207c0->vfn_0x28();
