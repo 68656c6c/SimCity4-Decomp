@@ -4,13 +4,11 @@
 // know that the callee cannot reach the property values through the address of `size` (4 rows without it).
 #include <string>
 #include <vector>
-#include "gzcom.h"
 #include "cRZString.h"
 #include "cS3DVector3.h"
-#include "cISC4Occupant.h"
 #include "cISC4PropOccupant.h"
 #include "cISC4PropOccupantVisualEffect.h"
-#include "cISCPropertyHolder.h"
+#include "cSC4Occupant.h"
 
 extern float DAT_00b231a0_005EF5D0;                                 // fill value of an unset vector component
 
@@ -18,34 +16,20 @@ bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, std:
 bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, cRZString &value);             // 0x005FD570
 bool GetPropertyValue_005EF5D0(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);              // 0x005FD480
 
-class cIOccupantPart0_005EF5D0 { public: virtual void vfn_part0_005EF5D0(); };
-class cIOccupantPart1_005EF5D0 { public: virtual void vfn_part1_005EF5D0(); };
-class cIOccupantPart2_005EF5D0 { public: virtual void vfn_part2_005EF5D0(); };
-
-class cSC4Occupant_005EF5D0 : public cISC4Occupant, public cIOccupantPart0_005EF5D0, public cIOccupantPart1_005EF5D0, public cIOccupantPart2_005EF5D0
-{
-public:
-	virtual bool Init();                                   // 0x005E8C90
-protected:
-	char pad_0x10[0x1f];
-	unsigned char mFlags;                                  // +0x2f
-	int pad_0x30;
-};
-
 class cIPropOccupantPart_005EF5D0 { public: virtual void vfn_part_005EF5D0(); };
 
-class cSC4PropOccupant_005EF5D0 : public cISC4PropOccupant, public cIPropOccupantPart_005EF5D0, public cSC4Occupant_005EF5D0
+class cSC4PropOccupant_005EF5D0 : public cISC4PropOccupant, public cIPropOccupantPart_005EF5D0, public cSC4Occupant
 {
 public:
 	void SetSize(const cS3DVector3 &size)                  // 0x005ED220
 	{
 		cS3DVector3 position(DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0, DAT_00b231a0_005EF5D0);
-		GetPosition(reinterpret_cast<cS3DVector3 *>(&position.x));
+		GetPosition(&position);
 		mBoundsMin.x = 0.0f;
 		mBoundsMin.y = 0.0f;
 		mBoundsMin.z = 0.0f;
 		mSize = size;
-		SetPosition(reinterpret_cast<const cS3DVector3 *>(&position.x));
+		SetPosition(&position);
 	}
 protected:
 	cS3DVector3 mBoundsMin;                                // +0x3c
@@ -102,7 +86,7 @@ bool cSC4PropOccupantVisualEffect_005EF5D0::Init()
 			mHasEffect = true;
 		}
 		if (!IsInitialized())
-			cSC4Occupant_005EF5D0::Init();
+			cSC4Occupant::Init();
 		if (!mEffectName.empty() || mEffectType != 0)
 			RestartEffect_005EF5D0();
 	}

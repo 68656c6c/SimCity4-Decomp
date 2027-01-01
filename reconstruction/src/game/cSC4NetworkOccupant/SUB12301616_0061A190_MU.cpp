@@ -3,11 +3,10 @@
 // their offsets are those of Read; member and helper names are inferred from their use here.
 #include <vector>
 #include "cIGZOStream.h"
-#include "cIGZSerializable.h"
 #include "cISC4NetworkOccupant.h"
-#include "cISC4Occupant.h"
 #include "cS3DModelInstanceBasic.h"
 #include "cS3DTransform.h"
+#include "cSC4Occupant.h"
 
 struct cNetworkVertex_0061A190
 {
@@ -38,15 +37,7 @@ struct cSC4EdgeConnectionStore_0061A190 { int field_0x00[4]; bool Write(cIGZOStr
 cIGZOStream &operator<<(cIGZOStream &stream, const cS3DTransform &transform);	// 0x005DA8C0
 bool WriteObject_0061A190(cIGZOStream &stream, void *object);	// 0x005D9940
 
-class cSC4Occupant_0061A190 : public cISC4Occupant, public cIGZSerializable
-{
-public:
-	virtual bool Write(cIGZOStream &stream);
-private:
-	char pad_0x08[0x2c];
-};
-
-class cSC4NetworkOccupant_0061A190 : public cISC4NetworkOccupant, public cSC4Occupant_0061A190, public cS3DModelInstanceBasic
+class cSC4NetworkOccupant_0061A190 : public cISC4NetworkOccupant, public cSC4Occupant, public cS3DModelInstanceBasic
 {
 public:
 	virtual bool Write(cIGZOStream &stream);
@@ -73,7 +64,7 @@ private:
 bool cSC4NetworkOccupant_0061A190::Write(cIGZOStream &stream)
 {
 	stream.SetUint16(8);	// the version
-	if (cSC4Occupant_0061A190::Write(stream))
+	if (cSC4Occupant::Write(stream))
 	{
 		stream << mTransform;
 		for (uint32_t corner = 0; corner < 4; ++corner)

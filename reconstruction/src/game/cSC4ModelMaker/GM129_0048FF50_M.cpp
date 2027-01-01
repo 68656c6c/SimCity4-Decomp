@@ -1,20 +1,8 @@
 // cSC4UndergroundConnectionOccupant::Draw (00656E90), override of the virtual base at +0x24c
 #include <vector>
+#include "cRZAutoRefCount.h"
 #include "cS3DTransform.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-    cRZAutoRefCount() : p(0) {}
-    cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-    ~cRZAutoRefCount() { if (p) p->Release(); }
-    T *operator->() const { return p; }
-    operator T *() const { return p; }
-
-    T *p;
-};
-
-typedef unsigned int uint32_t;
+#include "cSC4Occupant.h"
 
 // default fill value of an unset vector component
 extern float g_unsetComponent_00B4683C;
@@ -43,28 +31,6 @@ struct cISecondInterface {             // vtable 0xA81174
 };
 
 class SC4DrawContext;
-
-// cSC4Occupant, laid out as in the integrated constructor 0x5E9220
-struct cOccupantInterface0 { virtual void a0() = 0; };
-struct cOccupantInterface1 { virtual void b0() = 0; };
-struct cPropertyBase0 { virtual void c0(); int field_0x4[4]; };
-struct cPropertyBase1 { virtual void e0(); };
-struct cPropertyHolder : cPropertyBase0, cPropertyBase1 {
-    cPropertyHolder();
-    ~cPropertyHolder();
-    int field_0x18;
-    unsigned type;
-    unsigned char field_0x20;
-};
-struct cOccupantFlags { short field_0x0; char field_0x2; char field_0x3; };
-struct cSC4Occupant : cOccupantInterface0, cOccupantInterface1, cPropertyHolder, cOccupantFlags {
-    void *field_0x30;
-    cSC4Occupant();                    // 0x5E9220
-    virtual void a0();
-    virtual void b0();
-    virtual void c0();
-    virtual void e0();
-};
 
 // cS3DModelInstanceBasic, laid out as in the integrated constructor 0x801CF0
 struct cS3DModelInstanceBase {
@@ -185,10 +151,10 @@ struct sConnectionOptions { char pad_0x00[0x29]; bool isStrip; };
 class cSC4UndergroundConnectionOccupant : public cSC4Occupant, public cISecondInterface, public cS3DModelInstanceBasic {
 public:
     cSC4UndergroundConnectionOccupant();
-    virtual void a0();
-    virtual void b0();
-    virtual void c0();
-    virtual void e0();
+    virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
+    virtual uint32_t GetGZCLSID();
     virtual void vfn_b_0x00();
     virtual void vfn_b_0x04();
     virtual void vfn_b_0x08();
