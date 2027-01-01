@@ -1,1 +1,0 @@
-008E0100	alfrothull	No gain, 0.029 stays. New: it is not the compiler or an option. cl 13.00 gives 0.029 with /O2 /G6 and with /Ox, and 0.224 with its default flags; #pragma optimize with a, w, p, s, t, y or g on or off gives 0.029 or much worse. With plain members instead of the three volatile ones the best is 0.195.
