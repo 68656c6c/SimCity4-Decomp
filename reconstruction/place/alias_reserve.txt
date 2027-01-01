@@ -10632,11 +10632,11 @@
 00000000 X ?CreateFerryCourses_00570DF0@cSC4WatercraftManager_00570DF0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_00570DF0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_00570DF0@@PAUcFerryCourse_00570DF0@@2@Z
 00000000 X ?CreateFerryStruct@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUFerryStationInformation_005736A0@@2@Z
 00000000 X ?CreateFireCrew@cSC4FireTruck@@QAEXXZ
+00000000 X ?CreateFloor@cSC4UndergroundConnectionOccupant@@QAEXXZ
 00000000 X ?CreateFloor_0064C6C0@PPO_0064C6C0@@QAEXXZ
 00000000 X ?CreateFloor_0064C800@PPOccData_0064C800@@QAEXXZ
 00000000 X ?CreateFloor_0064bfd0@PPOuter@@QAEXXZ
 00000000 X ?CreateGLDriver@@YAPAVcIGZUnknown@@XZ
-00000000 X ?CreateGeometry@cSC4UndergroundConnectionOccupant@@QAEXXZ
 00000000 X ?CreateGeometry_00656C80@UCO_00656C80@@QAEXXZ
 00000000 X ?CreateGroups@T1149@@QAEXXZ
 00000000 X ?CreateInstance@cGZImageFactory1@@MAE_NIIPAPAX@Z
@@ -10650,6 +10650,7 @@
 00000000 X ?CreateLeakEffectForPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@QAEXAAUtLeakyPipe_0057C7C0@1@@Z
 00000000 X ?CreateLineInput_0066D240@@YAXHHPAVcIGZWin@@IABVcIGZString@@I@Z
 00000000 X ?CreateLotObjects_0060FC30@cSC4NetworkLotManager_0060FC30@@QAE_NPAVcIGZUnknown@@@Z
+00000000 X ?CreateLotRemnants@cSC4ZoneDeveloper@@AAEXHHHHI@Z
 00000000 X ?CreateMarinaBoat@cSC4WatercraftManager_005736A0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@@_STL@@I@Z
 00000000 X ?CreateNewBinding@Fac881@@QAEPAUEnt881@@PAX@Z
 00000000 X ?CreateNewLotConfiguration_0049C570@C_0049C570_0049C570@@QAE_NXZ
@@ -10667,6 +10668,7 @@
 00000000 X ?CreateParticle_005A9150@cSC4ParticlesEffect_005A9150@@QAEPAUcSC4EffectsParticle_005A9150@@ABUcS3DVector3@@@Z
 00000000 X ?CreateParticle_005A9820@cSC4ParticlesEffect_005A9820@@QAEPAUcSC4EffectsParticle_005A9820@@ABUcS3DVector3_005A9820@@@Z
 00000000 X ?CreateParticles_00607890@G1519NCC_00607890_00607890@@QAEPAUG1519Eff_00607890_00607890@@PAUG1519Ob_00607890_00607890@@@Z
+00000000 X ?CreatePieceModel@cSC4UndergroundConnectionOccupant@@QAEXXZ
 00000000 X ?CreatePlaceHolderModelInstance@cSC4ModelMaker_004902E0@@QAEPAVcIS3DModelInstance_004902E0@@PAVcISC4Occupant_004902E0@@HHH_N@Z
 00000000 X ?CreatePlaceholderCellInfo@cSC4NetworkTool@@QAEPAVcSC4NetworkCellInfo@@IIH@Z
 00000000 X ?CreatePowerPole_00651560@cSC4PowerLineTool_00651560@@QAEXPAUcPoleInfo_00651560@@@Z
@@ -10698,6 +10700,7 @@
 00000000 X ?CreateTextureFromText_005D8330@@YA_NPBDPAPAVcPooledTexture_005D8330@@PAVcIGZFont@@PAUtTextSize_005D8330@@PAUtTextRect_005D8330@@_N@Z
 00000000 X ?CreateThread@cGZLua5Main@@UAEHPAPAVcSCLua@@IH@Z
 00000000 X ?CreateVertexNormals_005AC200@cSC4EffectsModelProcessor_005AC200@@AAE_NXZ
+00000000 X ?CreateWalls@cSC4UndergroundConnectionOccupant@@QAEXXZ
 00000000 X ?CreateWalls_0064C6C0@PPO_0064C6C0@@QAEXXZ
 00000000 X ?CreateWalls_0064C800@PPOccData_0064C800@@QAEXXZ
 00000000 X ?CreateWalls_0064c470@PPOuter@@QAEXXZ
@@ -12185,6 +12188,7 @@
 00000000 X ?DrawRectangleOutline@@YA_NPAVcIGZBuffer@@ABUcRZRect@@II@Z
 00000000 X ?DrawRegion_007CB0B0@cSC43DRender_007CB0B0@@QAEXHPAM0HH@Z
 00000000 X ?DrawSpan@cSTEVertBufExtn_0075D050@@QAEXHHH@Z
+00000000 X ?DrawStreet@cSC4ZoneDeveloper@@AAEXHHHH_N@Z
 00000000 X ?DrawStreet@cSC4ZoneDeveloper@@QAEXHHHH_N@Z
 00000000 X ?DrawSubsetExtInDraw@TerrainView3D20@@QAEXHHURect20@@@Z
 00000000 X ?DrawSubsetExtInView@TerrainView3D20@@QAEXHHURect20@@@Z
@@ -20691,6 +20695,7 @@
 00000000 X ?GetAltitude_00537130@Heli_00537130@@QAEMPAUcS3DVector3@@@Z
 00000000 X ?GetAltitude_005399D0@cSC4Helicopter_005399D0@@QAEMABUcS3DVector3@@@Z
 00000000 X ?GetAltitude_0053AC50@cSC4Helicopter_0053AC50@@QAEMABUcS3DVector3@@@Z
+00000000 X ?GetAngles@SC4ViewUtilities@@QAEXPAM00@Z
 00000000 X ?GetAnimInfo@cS3DResModel_00806640@@UBEPBVcS3DAnimInfo@@XZ
 00000000 X ?GetAnim_004D9970_004D9970@@YAPAUG171_A_004D9970_004D9970@@XZ
 00000000 X ?GetAnimatedModelFromResourceKey_0046F240@@YA_NABUcGZPersistResourceKey@@PAPAVcISC4AnimatedModel_0046F240@@@Z
@@ -22156,6 +22161,7 @@
 00000000 X ?GetRetainingWallName@cSC4WinLotConfigurationEditor@@QAEXIAAVcRZString@@PAVcISC4BuildingDevelopmentSimulator@@@Z
 00000000 X ?GetRetainingWallType833f_005E3070@@YAKPAUILot833f_005E3070@@@Z
 00000000 X ?GetRoadAccessScore@cSC4ViewInputControlPlaceLot@@QAEHABU?$SC4Rect@H@@PAUcISC4LotConfiguration@@ABUcS3DVector3@@H@Z
+00000000 X ?GetRotationAngle@@YAMH@Z
 00000000 X ?GetRotationAngle_0065B700@@YAMH@Z
 00000000 X ?GetRotationIndex@@YAIII@Z
 00000000 X ?GetRouteTravelTypes@cSC4ViewInputControlQuery_004CFD20@@QAEIAAVcSC4TripData@@_N@Z
@@ -22637,6 +22643,7 @@
 00000000 X ?GetZoneDeveloper@cSC4City@@UBEPAVcISC4ZoneDeveloper@@XZ
 00000000 X ?GetZoneManager@cSC4City@@UBEPAVcISC4ZoneManager@@XZ
 00000000 X ?GetZoomAndRotation@SC4ViewUtilities@@QAEXAAH0@Z
+00000000 X ?GetZoomAndRotation@SC4ViewUtilities@@QAEXPAH0@Z
 00000000 X ?GetZoomAndRotation@SC4ViewUtilities_0050E4D0@@QAEXPAH0@Z
 00000000 X ?GetZoomAndRotation@View@@QAEXPAH0@Z
 00000000 X ?GetZoomAndRotation@ZoomSource_006460F0@@QAEXPAH0@Z
@@ -25917,7 +25924,6 @@
 00000000 X ?Pal8To32@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
 00000000 X ?Pal8To8@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
 00000000 X ?Pan3D_004F9050@C9050_004F9050@@QAEXXZ
-00000000 X ?Parcellize@cSC4ZoneDeveloper@@QAEXXZ
 00000000 X ?Parse@G808FD0F@@QAE_NH@Z
 00000000 X ?Parse@Parser_5a2@@QAEXHPAURec_5a2@@@Z
 00000000 X ?Parse@Parser_6436_006436D0@@QAEEPBDH@Z
@@ -32216,7 +32222,6 @@
 00000000 X ?SumSegments2@cPersistMgr@@UAEIII@Z
 00000000 X ?SupportsMultitexture_007CF780@@YA_NPAVcIGZGDriver@@@Z
 00000000 X ?SurfFactory_0097DDAB@@YAPAVtSurfFactory_0097DDAB@@XZ
-00000000 X ?SurfacePointTo3D@cSC4EffectsManager@@QAE?AUcS3DVector3@@ABUcS3DVector2@@@Z
 00000000 X ?SurfacePointTo3D_00594120@cSC4EffectsManager_00594120@@QAE?AUcS3DVector3@@ABUcCellPoint_00594120@@@Z
 00000000 X ?Sw_0056F700@cSC4Watercraft_00570140@@QAEXXZ
 00000000 X ?SwapBuffers_006027C0@@YAXAAV?$cRZAutoRefCount@VcIGZBuffer@@@@0@Z

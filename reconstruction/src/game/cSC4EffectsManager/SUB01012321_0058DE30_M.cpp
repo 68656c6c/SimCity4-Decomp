@@ -36,4 +36,3 @@ cS3DVector3 cSC4EffectsManager::SurfacePointTo3D(const cS3DVector2 &point)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

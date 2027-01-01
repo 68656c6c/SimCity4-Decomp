@@ -23077,6 +23077,7 @@ $L8431
 ?CreateFerryCourses_00570DF0@cSC4WatercraftManager_00570DF0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_00570DF0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_00570DF0@@PAUcFerryCourse_00570DF0@@2@Z
 ?CreateFerryStruct@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUFerryStationInformation_005736A0@@2@Z
 ?CreateFireCrew@cSC4FireTruck@@QAEXXZ
+?CreateFloor@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreateFloor_0064C6C0@PPO_0064C6C0@@QAEXXZ
 ?CreateFloor_0064C800@PPOccData_0064C800@@QAEXXZ
 ?CreateFloor_0064bfd0@PPOuter@@QAEXXZ
@@ -23098,6 +23099,7 @@ $L8431
 ?CreateLeakEffectForPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@QAEXAAUtLeakyPipe_0057C7C0@1@@Z
 ?CreateLineInput_0066D240@@YAXHHPAVcIGZWin@@IABVcIGZString@@I@Z
 ?CreateLotObjects_0060FC30@cSC4NetworkLotManager_0060FC30@@QAE_NPAVcIGZUnknown@@@Z
+?CreateLotRemnants@cSC4ZoneDeveloper@@AAEXHHHHI@Z
 ?CreateMarinaBoat@cSC4WatercraftManager_005736A0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@@_STL@@I@Z
 ?CreateMessage@cGZMessageServer2@@UAE_NIIPAPAX@Z
 ?CreateNewBinding@Fac881@@QAEPAUEnt881@@PAX@Z
@@ -23118,6 +23120,7 @@ $L8431
 ?CreateParticle_005A9150@cSC4ParticlesEffect_005A9150@@QAEPAUcSC4EffectsParticle_005A9150@@ABUcS3DVector3@@@Z
 ?CreateParticle_005A9820@cSC4ParticlesEffect_005A9820@@QAEPAUcSC4EffectsParticle_005A9820@@ABUcS3DVector3_005A9820@@@Z
 ?CreateParticles_00607890@G1519NCC_00607890_00607890@@QAEPAUG1519Eff_00607890_00607890@@PAUG1519Ob_00607890_00607890@@@Z
+?CreatePieceModel@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreatePlaceHolderModelInstance@cSC4ModelMaker_004902E0@@QAEPAVcIS3DModelInstance_004902E0@@PAVcISC4Occupant_004902E0@@HHH_N@Z
 ?CreatePlaceholderCellInfo@cSC4NetworkTool@@QAEPAVcSC4NetworkCellInfo@@IIH@Z
 ?CreatePowerPole_00651560@cSC4PowerLineTool_00651560@@QAEXPAUcPoleInfo_00651560@@@Z
@@ -23152,6 +23155,7 @@ $L8431
 ?CreateThread@cGZLua5Main@@UAEHPAPAVcSCLua@@IH@Z
 ?CreateValString@cRZVariant@@UBE_NPAPAVcIGZString@@@Z
 ?CreateVertexNormals_005AC200@cSC4EffectsModelProcessor_005AC200@@AAE_NXZ
+?CreateWalls@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreateWalls_0064C6C0@PPO_0064C6C0@@QAEXXZ
 ?CreateWalls_0064C800@PPOccData_0064C800@@QAEXXZ
 ?CreateWalls_0064c470@PPOuter@@QAEXXZ
@@ -30272,6 +30276,7 @@ $L8431
 ?DrawRegion_007CB0B0@cSC43DRender_007CB0B0@@QAEXHPAM0HH@Z
 ?DrawSelf@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
 ?DrawSpan@cSTEVertBufExtn_0075D050@@QAEXHHH@Z
+?DrawStreet@cSC4ZoneDeveloper@@AAEXHHHH_N@Z
 ?DrawStreet@cSC4ZoneDeveloper@@QAEXHHHH_N@Z
 ?DrawSubsetExtInDraw@TerrainView3D20@@QAEXHHURect20@@@Z
 ?DrawSubsetExtInView@TerrainView3D20@@QAEXHHURect20@@@Z
@@ -39295,6 +39300,7 @@ $L8431
 ?GetAltitude_005399D0@cSC4Helicopter_005399D0@@QAEMABUcS3DVector3@@@Z
 ?GetAltitude_0053AC50@cSC4Helicopter_0053AC50@@QAEMABUcS3DVector3@@@Z
 ?GetAnchorPosition@cGZWinHTML@@UAE_NABVcIGZString@@AAUcRZRect@@@Z
+?GetAngles@SC4ViewUtilities@@QAEXPAM00@Z
 ?GetAnimInfo@cS3DResModel_00806640@@UBEPBVcS3DAnimInfo@@XZ
 ?GetAnim_004D9970_004D9970@@YAPAUG171_A_004D9970_004D9970@@XZ
 ?GetAnimatedModelFromResourceKey_0046F240@@YA_NABUcGZPersistResourceKey@@PAPAVcISC4AnimatedModel_0046F240@@@Z
@@ -41097,6 +41103,7 @@ $L8431
 ?GetRetainingWallType833f_005E3070@@YAKPAUILot833f_005E3070@@@Z
 ?GetRoadAccessScore@cSC4ViewInputControlPlaceLot@@QAEHABU?$SC4Rect@H@@PAUcISC4LotConfiguration@@ABUcS3DVector3@@H@Z
 ?GetRolloffFactor@cHitChannel@@UAEXAAM@Z
+?GetRotationAngle@@YAMH@Z
 ?GetRotationAngle_0065B700@@YAMH@Z
 ?GetRotationIndex@@YAIII@Z
 ?GetRouteTravelTypes@cSC4ViewInputControlQuery_004CFD20@@QAEIAAVcSC4TripData@@_N@Z
@@ -41690,6 +41697,7 @@ $L8431
 ?GetZoneDeveloper@cSC4City@@UBEPAVcISC4ZoneDeveloper@@XZ
 ?GetZoneManager@cSC4City@@UBEPAVcISC4ZoneManager@@XZ
 ?GetZoomAndRotation@SC4ViewUtilities@@QAEXAAH0@Z
+?GetZoomAndRotation@SC4ViewUtilities@@QAEXPAH0@Z
 ?GetZoomAndRotation@SC4ViewUtilities_0050E4D0@@QAEXPAH0@Z
 ?GetZoomAndRotation@View@@QAEXPAH0@Z
 ?GetZoomAndRotation@ZoomSource_006460F0@@QAEXPAH0@Z
@@ -62658,6 +62666,7 @@ $L8431
 ?gTerrain_00566000@@3PAVcISTETerrain@@A
 ?gTerrain_0056C990@@3PAVcISTETerrain@@A
 ?gTerrain_00585520@@3PAVcISTETerrain@@A
+?gTerrain_0058DE30@@3PAVcISTETerrain@@A
 ?gTerrain_005C5380@@3PAVcISTETerrain@@A
 ?gTerrain_00609A00@@3PAVcISTETerrain@@A
 ?gTerrain_006269C0@@3PAVcISTETerrain@@A

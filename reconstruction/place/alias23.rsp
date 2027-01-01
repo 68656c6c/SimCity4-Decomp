@@ -1,3 +1,5 @@
+"/alternatename:?FloodFillDistanceSetup_006FF520@@YAXPAVcSC4ByteGrid_006FF520@@PAVcBuildingMap_006FF520@@E@Z=?FloodFillDistanceSetup_005E4FA0@@YAXPAVcISC4SimGrid8_005E4FA0@@0E@Z"
+"/alternatename:?FloodFillRegion_004daa20_004DBD40@Zone4DB_004DBD40@@QAEPAURg4DB_004DBD40@@UPt4DB_004DBD40@@@Z=?FloodFillRegion@cSC4ViewInputControlZone_004DA880@@QAEPAV?$SC4CellRegion@H@@UtCell_004DA880@@@Z"
 "/alternatename:?FloodFillWaterZone_0052B450@cSC4CitySituationManager@@QAEXHHHAAV?$hash_set@U?$SC4Point@G@@UtCellHash_0052B450@@U?$equal_to@U?$SC4Point@G@@@_STL@@U?$tCellAllocator_0052B450@U?$SC4Point@G@@@@@_STL@@AAIIHHPAV?$cISC4SimGrid@C@@@Z=?Flood@cSC4CitySituationManager_00527EA0@@QAEXHHHAAV?$hash_set@UtCell_00527EA0@@UtCellHash_00527EA0@@U?$equal_to@UtCell_00527EA0@@@_STL@@V?$allocator@UtCell_00527EA0@@@4@@_STL@@AAIIHHPAVcISC4CellMap_00527EA0@@@Z"
 "/alternatename:?FloodFill_0047CF90@@YAXPAVcIGZBuffer@@HHI@Z=?FloodFill_008D9990@@YA_NPAVcIGZBuffer@@HHI@Z"
 "/alternatename:?FloodFill_009B6AE5@@YAXPAVcIGZBuffer@@HHI@Z=?FloodFill_008D9990@@YA_NPAVcIGZBuffer@@HHI@Z"
@@ -930,7 +932,3 @@
 "/alternatename:?G149TV_00602160@@YAPAUG149Tv_005F7C80@@XZ=?G17_602160@@YAHXZ"
 "/alternatename:?G149WSer_005d99a0@@YAXPAUG149Out_007C30F0@@PAX@Z=?G172W_005D99A0_005D99A0@@YA_NPAUG172St_005D99A0_005D99A0@@PAUG172U_005D99A0_005D99A0@@@Z"
 "/alternatename:?G14Free@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G14Set@@YAXPAXIEH@Z=?SetWindowVisible@nsGZWinUtils@@YA_NPAVcIGZWin@@I_N1@Z"
-"/alternatename:?G14Wr@@YAXPAUG14Ob@@H@Z=?G172W_005D99A0_005D99A0@@YA_NPAUG172St_005D99A0_005D99A0@@PAUG172U_005D99A0_005D99A0@@@Z"
-"/alternatename:?G14f_Close@@YADPAX@Z=?G75_005DBC10@@YA_NPAUG75_005DBC10_S_005DBC10@@@Z"
-"/alternatename:?G14f_GetCityVertRect@@YAXPAUG14f_City@@PAUG14f_Rect@@@Z=?G132K_Rect@@YAXPAUG132K_T_007420F0@@PAH@Z"

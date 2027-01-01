@@ -26676,6 +26676,7 @@ $L8431
 ?CreateFlatAreas@cSTETerrain@@UAEX_N@Z
 ?CreateFloor@Occ656_00656010@@QAEXXZ
 ?CreateFloor@cSC4PowerPoleOccupant_0064BFD0@@QAEXXZ
+?CreateFloor@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreateFloor_0064C6C0@PPO_0064C6C0@@QAEXXZ
 ?CreateFloor_0064C800@PPOccData_0064C800@@QAEXXZ
 ?CreateFloor_0064bfd0@PPOuter@@QAEXXZ
@@ -26729,6 +26730,7 @@ $L8431
 ?CreateLotObjects@NLM887_0060D410@@QAEXPAUILot887_0060D410@@@Z
 ?CreateLotObjects_0060FC30@cSC4NetworkLotManager_0060FC30@@QAE_NPAVcIGZUnknown@@@Z
 ?CreateLotProp@C16_006C6230@@QAEPAUR16_006C6230@@PAULot16_006C6230@@HPAX@Z
+?CreateLotRemnants@cSC4ZoneDeveloper@@AAEXHHHHI@Z
 ?CreateLotRemnants@cSC4ZoneDeveloper@@QAE_NHHHHI@Z
 ?CreateLotTexture@cSC4ConstructionOccupant_005CF380@@QAEXXZ
 ?CreateLotToFaceRoad@cSC4ZoneDeveloper@@QAE_NHHHHAAV?$list@IV?$allocator@I@_STL@@@_STL@@PAPAVcISC4Lot@@@Z
@@ -26787,6 +26789,7 @@ $L8431
 ?CreateParticle_005B9E20@@YAPAUG113N_005B9E20@@XZ
 ?CreateParticles@G994_NCC_00605940@@QAEPAUG994_Eff_00605940@@PAUG994_Obj_00605940@@@Z
 ?CreateParticles_00607890@G1519NCC_00607890_00607890@@QAEPAUG1519Eff_00607890_00607890@@PAUG1519Ob_00607890_00607890@@@Z
+?CreatePieceModel@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreatePieceModel@cSC4UndergroundConnectionOccupant_00655850@@QAEXXZ
 ?CreatePlaceHolder@A13MM@@QAEPAUA13Inst@@PAUA13Occ@@HHH_N@Z
 ?CreatePlaceHolderModelInstance@cSC4ModelMaker_004902E0@@QAEPAVcIS3DModelInstance_004902E0@@PAVcISC4Occupant_004902E0@@HHH_N@Z
@@ -26869,6 +26872,7 @@ $L8431
 ?CreateVertexNormals@cS3DVertexColorizer_00803370@@QAEXXZ
 ?CreateVertexNormals_005AC200@cSC4EffectsModelProcessor_005AC200@@AAE_NXZ
 ?CreateVisualEffect@Mgr_005939B0@@QAE_NPBDPAPAUEff_005939B0@@@Z
+?CreateWalls@cSC4UndergroundConnectionOccupant@@QAEXXZ
 ?CreateWalls@cSC4UndergroundOccupant_0065E260@@QAEXD@Z
 ?CreateWalls_0064C6C0@PPO_0064C6C0@@QAEXXZ
 ?CreateWalls_0064C800@PPOccData_0064C800@@QAEXXZ
@@ -35123,6 +35127,7 @@ $L8431
 ?DrawRectangleOutline@@YA_NPAVcILineTarget_00930BE0@@PBUcRectI_00930BE0@@HH@Z
 ?DrawRects@cGZDrawContextRenderToHardware@@QAEHPBUcRTHFloatRect@@H@Z
 ?DrawRegion_007CB0B0@cSC43DRender_007CB0B0@@QAEXHPAM0HH@Z
+?DrawRotatedBuffer@@YAXPAVcIGZBuffer@@0HHI@Z
 ?DrawScreenAnimation@cSC4EffectsManager_0058E870@@QAEXPAVSC4DrawContext_0058E870@@M@Z
 ?DrawSelf@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
 ?DrawSelf@cPieShapeFill@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
@@ -35136,6 +35141,7 @@ $L8431
 ?DrawSpan@cSTEVertBufExtn_0075CB50@@QAEXHHH@Z
 ?DrawSpan@cSTEVertBufExtn_0075D050@@QAEXHHH@Z
 ?DrawStaticView@cSC43DRender@@QAEXXZ
+?DrawStreet@cSC4ZoneDeveloper@@AAEXHHHH_N@Z
 ?DrawStreet@cSC4ZoneDeveloper@@QAEXHHHH_N@Z
 ?DrawStreet@cSC4ZoneDeveloper_0072A2A0@@QAEXHHHH_N@Z
 ?DrawSubsetExtInDraw@TerrainView3D20@@QAEXHHURect20@@@Z
@@ -50243,6 +50249,7 @@ $L8431
 ?GetAltitudes@X_742_00742A00@@QAEXABURc_742_00742A00@@PAMHH@Z
 ?GetAmbientWind@G71_00725A00@@QAEMPAUG71_V_00725A00@@@Z
 ?GetAnchorPosition@cGZWinHTML@@UAE_NABVcIGZString@@AAUcRZRect@@@Z
+?GetAngles@SC4ViewUtilities@@QAEXPAM00@Z
 ?GetAnimCount@@YIEPAD@Z
 ?GetAnimInfo@cS3DResModel_00806640@@UBEPBVcS3DAnimInfo@@XZ
 ?GetAnimOffsetByName@G199A_005058A0_005058A0@@QAEHH@Z
@@ -53459,6 +53466,7 @@ $L8431
 ?GetRolloffFactor@cHitChannel@@UAEXAAM@Z
 ?GetRotation@cSC4NetworkOccupant@@UBEEXZ
 ?GetRotationAndFlip@@YIEH@Z
+?GetRotationAngle@@YAMH@Z
 ?GetRotationAngle_0065B700@@YAMH@Z
 ?GetRotationIndex@@YAIII@Z
 ?GetRotationSteps_007A65D0@@YAXHHPAH0@Z
@@ -54479,6 +54487,7 @@ $L8431
 ?GetZoneTypeForNetwork_0060D030@@YGHHH@Z
 ?GetZoningCost@A6Dev_006B9030@@QAE_KPAUA6Area_006B9030@@@Z
 ?GetZoomAndRotation@SC4ViewUtilities@@QAEXAAH0@Z
+?GetZoomAndRotation@SC4ViewUtilities@@QAEXPAH0@Z
 ?GetZoomAndRotation@SC4ViewUtilities_0050E4D0@@QAEXPAH0@Z
 ?GetZoomAndRotation@View@@QAEXPAH0@Z
 ?GetZoomAndRotation@ZoomSource_006460F0@@QAEXPAH0@Z
@@ -84491,6 +84500,7 @@ $L8431
 ?gTerrain_00566000@@3PAVcISTETerrain@@A
 ?gTerrain_0056C990@@3PAVcISTETerrain@@A
 ?gTerrain_00585520@@3PAVcISTETerrain@@A
+?gTerrain_0058DE30@@3PAVcISTETerrain@@A
 ?gTerrain_005C5380@@3PAVcISTETerrain@@A
 ?gTerrain_00609A00@@3PAVcISTETerrain@@A
 ?gTerrain_006269C0@@3PAVcISTETerrain@@A

@@ -62031,3 +62031,12 @@
 00B43DDC D ?DAT_00b43ddc@@3PAVcISC4LightingManager@@A
 00B45254 D ?DAT_00b45254@@3PAVcIGZPersistResourceManager@@A
 00779FE0 F ??$__uninitialized_copy@PAUBudgetRow@@PAU1@@_STL@@YAPAUBudgetRow@@PAU1@00ABU__false_type@0@@Z
+00B43CF8 D ?gTerrain_0058DE30@@3PAVcISTETerrain@@A
+00655850 F ?CreatePieceModel@cSC4UndergroundConnectionOccupant@@QAEXXZ
+00655F10 F ?CreateWalls@cSC4UndergroundConnectionOccupant@@QAEXXZ
+00656010 F ?CreateFloor@cSC4UndergroundConnectionOccupant@@QAEXXZ
+007F66A0 F ?GetZoomAndRotation@SC4ViewUtilities@@QAEXPAH0@Z
+007F6CB0 F ?GetRotationAngle@@YAMH@Z
+007F8340 F ?GetAngles@SC4ViewUtilities@@QAEXPAM00@Z
+0072A2A0 F ?DrawStreet@cSC4ZoneDeveloper@@AAEXHHHH_N@Z
+0072D440 F ?CreateLotRemnants@cSC4ZoneDeveloper@@AAEXHHHHI@Z

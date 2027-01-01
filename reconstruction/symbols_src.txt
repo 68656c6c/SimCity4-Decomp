@@ -39882,3 +39882,7 @@
 00000000 X ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
 00000000 X ?set_comboBox@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@IIPAVcISC4NeighborDeal@@HHPAUBudgetRow@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
 00000000 X ?updateNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+00000000 X ?SurfacePointTo3D@cSC4EffectsManager@@QAE?AUcS3DVector3@@ABUcS3DVector2@@@Z  # src/game/cSC4EffectsManager/SUB01012321_0058DE30_M.cpp
+00000000 X ?CreateGeometry@cSC4UndergroundConnectionOccupant@@QAEXXZ  # src/game/cSC4UndergroundConnectionOccupant/SUB01012321_006562B0_M.cpp
+00000000 X ?Parcellize@cSC4ZoneDeveloper@@QAEXXZ  # src/game/cSC4ZoneDeveloper/SUB01012321_0072EDD0_M.cpp
+00000000 X ?DrawRotatedBuffer@@YAXPAVcIGZBuffer@@0HHI@Z  # src/game/cSC4WinMapView/SUB01012321_0079E600_M.cpp

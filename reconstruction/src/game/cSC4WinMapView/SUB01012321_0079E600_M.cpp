@@ -154,4 +154,3 @@ void DrawRotatedBuffer(cIGZBuffer *dst, cIGZBuffer *src, int x, int y, uint32_t 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

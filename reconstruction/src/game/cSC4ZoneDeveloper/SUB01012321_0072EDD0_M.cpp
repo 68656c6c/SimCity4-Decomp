@@ -426,5 +426,3 @@ void cSC4ZoneDeveloper::Parcellize()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

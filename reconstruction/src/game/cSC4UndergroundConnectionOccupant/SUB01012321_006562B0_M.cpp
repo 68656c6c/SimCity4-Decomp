@@ -38,7 +38,7 @@ struct cS3DVector4
 	float &operator[](int i) { return (&x)[i]; }
 };
 
-// codegen-only: __forceinline on the row constructor, the assignment, the product and RotateY; without any one of
+// codegen-only: __forceinline on the row constructor, the assignment, the two products, SetRotationY and RotateY; without any one of
 // them the code of CreateGeometry is far from the original, which has no call to them
 struct cS3DMatrix4
 {
@@ -62,6 +62,7 @@ struct cS3DMatrix4
 	void SetRow(int i, const cS3DVector4 &v) { rows[i] = v; }
 	void SetColumn(int i, const cS3DVector4 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; rows[3][i] = v.w; }
 	void RotateY(float angle);
+	void SetRotationY(float angle);
 	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector4(1.0f, 0.0f, 0.0f, 0.0f));
@@ -70,21 +71,20 @@ struct cS3DMatrix4
 		SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
 	}
 };
-// codegen-only: the parentheses round each sum, and one factor each in five elements spelled the other way than its
-// neighbours (a.rows[1].w and a.rows[3].y by name; b.rows[1][0], b.rows[3][0] and b.rows[3][2] by subscript); they change
-// the order in which cl adds the terms, known only from the bytes
+// codegen-only: the parentheses round each sum, and the factors spelled the other way than their neighbours (a by name,
+// b by subscript); they change the order in which cl adds the terms, known only from the bytes
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
 	return cS3DMatrix4(
 		cS3DVector4(
-			(a.rows[0][0] * b.rows[0].x + a.rows[0][1] * b.rows[1][0] + a.rows[0][2] * b.rows[2].x + a.rows[0][3] * b.rows[3].x),
+			(a.rows[0].x * b.rows[0].x + a.rows[0].y * b.rows[1][0] + a.rows[0][2] * b.rows[2][0] + a.rows[0][3] * b.rows[3].x),
 			(a.rows[0][0] * b.rows[0].y + a.rows[0][1] * b.rows[1].y + a.rows[0][2] * b.rows[2].y + a.rows[0][3] * b.rows[3].y),
 			(a.rows[0][0] * b.rows[0].z + a.rows[0][1] * b.rows[1].z + a.rows[0][2] * b.rows[2].z + a.rows[0][3] * b.rows[3].z),
 			(a.rows[0][0] * b.rows[0].w + a.rows[0][1] * b.rows[1].w + a.rows[0][2] * b.rows[2].w + a.rows[0][3] * b.rows[3].w)),
 		cS3DVector4(
 			(a.rows[1][0] * b.rows[0].x + a.rows[1][1] * b.rows[1].x + a.rows[1][2] * b.rows[2].x + a.rows[1][3] * b.rows[3].x),
-			(a.rows[1][0] * b.rows[0].y + a.rows[1][1] * b.rows[1].y + a.rows[1][2] * b.rows[2].y + a.rows[1][3] * b.rows[3].y),
-			(a.rows[1][0] * b.rows[0].z + a.rows[1][1] * b.rows[1].z + a.rows[1][2] * b.rows[2].z + a.rows[1][3] * b.rows[3].z),
+			(a.rows[1][0] * b.rows[0].y + a.rows[1][1] * b.rows[1][1] + a.rows[1][2] * b.rows[2][1] + a.rows[1][3] * b.rows[3][1]),
+			(a.rows[1].x * b.rows[0].z + a.rows[1].y * b.rows[1].z + a.rows[1][2] * b.rows[2].z + a.rows[1][3] * b.rows[3].z),
 			(a.rows[1][0] * b.rows[0].w + a.rows[1][1] * b.rows[1].w + a.rows[1][2] * b.rows[2].w + a.rows[1].w * b.rows[3].w)),
 		cS3DVector4(
 			(a.rows[2][0] * b.rows[0].x + a.rows[2][1] * b.rows[1].x + a.rows[2][2] * b.rows[2].x + a.rows[2][3] * b.rows[3].x),
@@ -93,25 +93,58 @@ __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 			(a.rows[2][0] * b.rows[0].w + a.rows[2][1] * b.rows[1].w + a.rows[2][2] * b.rows[2].w + a.rows[2][3] * b.rows[3].w)),
 		cS3DVector4(
 			(a.rows[3][0] * b.rows[0].x + a.rows[3][1] * b.rows[1].x + a.rows[3][2] * b.rows[2].x + a.rows[3][3] * b.rows[3][0]),
-			(a.rows[3][0] * b.rows[0].y + a.rows[3].y * b.rows[1].y + a.rows[3][2] * b.rows[2].y + a.rows[3][3] * b.rows[3].y),
-			(a.rows[3][0] * b.rows[0].z + a.rows[3][1] * b.rows[1].z + a.rows[3][2] * b.rows[2].z + a.rows[3][3] * b.rows[3][2]),
+			(a.rows[3][0] * b.rows[0].y + a.rows[3][1] * b.rows[1].y + a.rows[3][2] * b.rows[2].y + a.rows[3][3] * b.rows[3].y),
+			(a.rows[3].x * b.rows[0].z + a.rows[3][1] * b.rows[1].z + a.rows[3][2] * b.rows[2].z + a.rows[3][3] * b.rows[3][2]),
 			(a.rows[3][0] * b.rows[0].w + a.rows[3][1] * b.rows[1].w + a.rows[3][2] * b.rows[2].w + a.rows[3][3] * b.rows[3].w)));
 }
 
-// turns the space the matrix starts from about the y axis
-__forceinline void cS3DMatrix4::RotateY(float angle)
+// codegen-only: a second product for modelTransform, the same sums as operator* with other factors by name; the binary only
+// shows that the two inlined products add their terms in different orders, not that there are two functions
+__forceinline cS3DMatrix4 Multiply(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
+{
+	return cS3DMatrix4(
+		cS3DVector4(
+			(a.rows[0][0] * b.rows[0].x + a.rows[0][1] * b.rows[1].x + a.rows[0][2] * b.rows[2][0] + a.rows[0][3] * b.rows[3][0]),
+			(a.rows[0][0] * b.rows[0].y + a.rows[0][1] * b.rows[1].y + a.rows[0][2] * b.rows[2].y + a.rows[0][3] * b.rows[3].y),
+			(a.rows[0][0] * b.rows[0].z + a.rows[0][1] * b.rows[1].z + a.rows[0][2] * b.rows[2].z + a.rows[0][3] * b.rows[3].z),
+			(a.rows[0][0] * b.rows[0].w + a.rows[0][1] * b.rows[1].w + a.rows[0][2] * b.rows[2].w + a.rows[0][3] * b.rows[3].w)),
+		cS3DVector4(
+			(a.rows[1][0] * b.rows[0].x + a.rows[1][1] * b.rows[1].x + a.rows[1][2] * b.rows[2].x + a.rows[1][3] * b.rows[3].x),
+			(a.rows[1][0] * b.rows[0].y + a.rows[1][1] * b.rows[1][1] + a.rows[1][2] * b.rows[2][1] + a.rows[1][3] * b.rows[3].y),
+			(a.rows[1][0] * b.rows[0].z + a.rows[1][1] * b.rows[1].z + a.rows[1][2] * b.rows[2].z + a.rows[1][3] * b.rows[3].z),
+			(a.rows[1][0] * b.rows[0].w + a.rows[1][1] * b.rows[1].w + a.rows[1][2] * b.rows[2].w + a.rows[1].w * b.rows[3].w)),
+		cS3DVector4(
+			(a.rows[2][0] * b.rows[0].x + a.rows[2][1] * b.rows[1].x + a.rows[2][2] * b.rows[2].x + a.rows[2][3] * b.rows[3].x),
+			(a.rows[2][0] * b.rows[0].y + a.rows[2][1] * b.rows[1].y + a.rows[2][2] * b.rows[2].y + a.rows[2][3] * b.rows[3].y),
+			(a.rows[2][0] * b.rows[0].z + a.rows[2][1] * b.rows[1].z + a.rows[2][2] * b.rows[2].z + a.rows[2][3] * b.rows[3].z),
+			(a.rows[2][0] * b.rows[0].w + a.rows[2][1] * b.rows[1].w + a.rows[2][2] * b.rows[2].w + a.rows[2][3] * b.rows[3].w)),
+		cS3DVector4(
+			(a.rows[3][0] * b.rows[0].x + a.rows[3][1] * b.rows[1].x + a.rows[3][2] * b.rows[2].x + a.rows[3][3] * b.rows[3].x),
+			(a.rows[3][0] * b.rows[0].y + a.rows[3][1] * b.rows[1].y + a.rows[3][2] * b.rows[2].y + a.rows[3][3] * b.rows[3][1]),
+			(a.rows[3].x * b.rows[0].z + a.rows[3][1] * b.rows[1].z + a.rows[3][2] * b.rows[2].z + a.rows[3][3] * b.rows[3][2]),
+			(a.rows[3][0] * b.rows[0].w + a.rows[3][1] * b.rows[1].w + a.rows[3][2] * b.rows[2].w + a.rows[3][3] * b.rows[3].w)));
+}
+
+// codegen-only: the rotation built by a method of its own, called directly for modelTransform; both are inlined
+__forceinline void cS3DMatrix4::SetRotationY(float angle)
 {
 	float cosine = (float)cos(angle);
 	float sine = (float)sin(angle);
 	cS3DVector3 side(1.0f, 0.0f, 0.0f);
 	cS3DVector3 front(0.0f, 0.0f, 1.0f);
-	cS3DMatrix4 rotation;
 	cS3DVector3 newSide = side * cosine - front * sine;
 	cS3DVector3 newFront = side * sine + front * cosine;
-	rotation.SetColumn(0, cS3DVector4(newSide, 0.0f));
-	rotation.SetColumn(1, cS3DVector4(0.0f, 1.0f, 0.0f, 0.0f));
-	rotation.SetColumn(2, cS3DVector4(newFront, 0.0f));
-	rotation.SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
+	SetColumn(0, cS3DVector4(newSide, 0.0f));
+	SetColumn(1, cS3DVector4(0.0f, 1.0f, 0.0f, 0.0f));
+	SetColumn(2, cS3DVector4(newFront, 0.0f));
+	SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
+}
+
+// turns the space the matrix starts from about the y axis
+__forceinline void cS3DMatrix4::RotateY(float angle)
+{
+	cS3DMatrix4 rotation;
+	rotation.SetRotationY(angle);
 	*this = *this * rotation;
 }
 
@@ -207,7 +240,9 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 	modelTransform.SetIdentity();
 	int zoom, rotation;
 	static_cast<SC4ViewUtilities *>(GetRenderer()->GetViewUtilities())->GetZoomAndRotation(&zoom, &rotation);
-	modelTransform.RotateY(GetRotationAngle(rotation));
+	cS3DMatrix4 turn;
+	turn.SetRotationY(GetRotationAngle(rotation));
+	modelTransform = Multiply(modelTransform, turn);
 	modelTransform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 
 	CreatePieceModel();
@@ -215,7 +250,3 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 	CreateFloor();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 006562B0
-// submitted: ploppable-llama; model claude-opus-5-6
-// improves: 006562B0
