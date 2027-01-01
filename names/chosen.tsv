@@ -4873,3 +4873,50 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	0075BEE0	cSTETerrainView3D_0075BEE0::DrawTerrainLayers	cSTETerrainView3D::DrawTerrainLayers	cSTETerrainView3D::DrawTerrainLayers	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	0075BFD0	cSTETerrainView3D_0075BFD0::Update	cSTETerrainView3D::Update	cSTETerrainView3D::Update	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-01	0075C0C0	cSTETerrainView3D_0075C0C0::StaticInit	cSTETerrainView3D::StaticInit	cSTETerrainView3D::StaticInit	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0047A890	G66E_0047A890::F	cSC4WinLotConfigurationEditor::DoEditMouseUpL		nothing	none		4.cf51.3
+2027-01-01	0047A8C0	G49B_0047A8C0::M0047A8C0	cSC4WinLotConfigurationEditor::CycleLotCondition		nothing	none		4.cf51.3
+2027-01-01	0047B0A0	G50_0047B0A0::F	cSC4WinLotConfigurationEditor::SelectNetworkNodeTool		nothing	none		4.cf51.3
+2027-01-01	0047B0D0	G51X_0047b0d0::F	cSC4WinLotConfigurationEditor::SelectFenceTool		nothing	none		4.cf51.3
+2027-01-01	0047CC30	cSC4WinLotConfigurationEditor_0047CC30::DoSelectTexturesUI	cSC4WinLotConfigurationEditor::DoSelectTexturesUI	cSC4WinLotConfigurationEditor::DoSelectTexturesUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0047DDF0	Ed_0047DDF0::FUN_0047ddf0	cSC4WinLotConfigurationEditor::DoSet3DViewSlopeUI	cSC4WinLotConfigurationEditor::DoSet3DViewSlopeUI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047E870	G27C_0047e870::g	cSC4WinLotConfigurationEditor::TriggerLotConfigurationRedraw		nothing	none		4.cf51.3
+2027-01-01	0047FC50	cSC4WinLotConfigurationEditor_0047FC50::GetAllLotBaseTextureTypes	cSC4WinLotConfigurationEditor::GetAllLotBaseTextureTypes	cSC4WinLotConfigurationEditor::GetAllLotBaseTextureTypes	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00480910	Ed646_00480910::DoSet	cSC4WinLotConfigurationEditor::DoSetRetainingWallUI	cSC4WinLotConfigurationEditor::DoSetRetainingWallUI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00480D10	cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI	cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI	cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00482DC0	cSC4WinLotConfigurationEditor_00482DC0::SelectFlora	cSC4WinLotConfigurationEditor::DoSelectFloraFamiliesUI	cSC4WinLotConfigurationEditor::DoSelectFloraFamiliesUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	004832E0	cSC4WinLotConfigurationEditor_004832E0::ChooseProps	cSC4WinLotConfigurationEditor::DoSelectPropFamiliesUI	cSC4WinLotConfigurationEditor::DoSelectPropFamiliesUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00483920	G212_C_00483920_00483920::F	cSC4WinLotConfigurationEditor::DoAddNewBuilding	cSC4WinLotConfigurationEditor::DoAddNewBuilding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00483A20	W383k_00483A20::F	cSC4WinLotConfigurationEditor::DoAddNewProp	cSC4WinLotConfigurationEditor::DoAddNewProp	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00483AA0	W383j_00483AA0::F	cSC4WinLotConfigurationEditor::DoAddNewLotBaseTexture	cSC4WinLotConfigurationEditor::DoAddNewLotBaseTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00484D40	G125E_00484D40_00484D40::F	cSC4WinLotConfigurationEditor::RotateObject	cSC4WinLotConfigurationEditor::RotateObject	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-01	00484DD0	G14Ed::Mirror	cSC4WinLotConfigurationEditor::MirrorObject	cSC4WinLotConfigurationEditor::MirrorObject	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00485710	cSC4WinLotConfigurationEditor_00485710::GZOnKeyDown	cSC4WinLotConfigurationEditor::GZOnKeyDown	cSC4WinLotConfigurationEditor::GZOnKeyDown	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-01	00485D60	Editor_00485D60::FUN_00485d60	cSC4WinLotConfigurationEditor::DoSetFoundationUI	cSC4WinLotConfigurationEditor::DoSetFoundationUI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00486D30	cSC4WinLotConfigurationChooser_00486D30::OpenEditor	cSC4WinLotConfigurationChooser::OpenEditor	cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration	unique text or constant	none		4.cf51.3
+2027-01-01	004FB180	FUN_004fb180	cSC4Aircraft::ClipToWorld	cSC4Aircraft::ClipToWorld	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	004FB380	cDrivenVehicle_004FB380::Tick	cSC4Aircraft::DoPlayerDriveTick	cSC4Aircraft::DoPlayerDriveTick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0054D7F0	cSC4TrafficAutomaton_0054D7F0::QueryInterface	cSC4TrafficAutomaton::QueryInterface	cSC4TrafficAutomaton::QueryInterface	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0054E1A0	cSC4TrafficAutomaton_0054E1A0::UpdateCollision	cSC4TrafficAutomaton::UpdateCollision	cSC4TrafficAutomaton::UpdateCollision	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0054E790	cSC4TrafficAutomaton_0054E790::ApplyAttractionWeight	cSC4TrafficAutomaton::ApplyAttractionWeight	cSC4TrafficAutomaton::ApplyAttractionWeight	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0054FC30	cSC4TrafficAutomaton_0054FC30::FindLeaderInTile	cSC4TrafficAutomaton::FindLeaderInTile	cSC4TrafficAutomaton::FindLeaderInTile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0054FDC0	cSC4TrafficAutomaton_0054FDC0::DoPathTick	cSC4TrafficAutomaton::DoPathTick	cSC4TrafficAutomaton::DoPathTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00550090	cSC4TrafficAutomaton_00550090::DoStateTick	cSC4TrafficAutomaton::DoStateTick	cSC4TrafficAutomaton::DoStateTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	005500D0	cSC4TrafficAutomaton_005500D0::DoStopSignTick	cSC4TrafficAutomaton::DoStopSignTick	cSC4TrafficAutomaton::DoStopSignTick	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00550190	cSC4TrafficAutomaton_00550190::DoStraightLineTick	cSC4TrafficAutomaton::DoStraightLineTick	cSC4TrafficAutomaton::DoStraightLineTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	005504E0	cSC4TrafficAutomaton_005504E0::InterpolateAlongPath	cSC4TrafficAutomaton::InterpolateAlongPath	cSC4TrafficAutomaton::InterpolateAlongPath	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00550B60	cSC4TrafficAutomaton_00550B60::SnapToPath	cSC4TrafficAutomaton::SnapToPath	cSC4TrafficAutomaton::SnapToPath	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	005510D0	cSC4TrafficAutomaton_005510D0::ApplySideOffset	cSC4TrafficAutomaton::OffsetPathPoint	cSC4TrafficAutomaton::OffsetPathPoint	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00551300	cSC4TrafficAutomaton_00551300::GetSafeDistance	cSC4TrafficAutomaton::GetSafeDistance	cSC4TrafficAutomaton::GetSafeDistance	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00551480	cSC4TrafficAutomaton_00551480::FUN_00551480	cSC4TrafficAutomaton::RemoveSurroundingAutomata	cSC4TrafficAutomaton::RemoveSurroundingAutomata	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00551C20	cSC4TrafficAutomaton_00551C20::FindLeader	cSC4TrafficAutomaton::FindLeader	cSC4TrafficAutomaton::FindLeader	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00551DE0	cSC4TrafficAutomaton_00551DE0::Write	cSC4TrafficAutomaton::Write	cSC4TrafficAutomaton::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00552520	cSC4TrafficAutomaton_00552520::ChooseBestPath	cSC4TrafficAutomaton::ChooseBestPath	cSC4TrafficAutomaton::ChooseBestPath	archive pair, corrected since	doubtful		4.cf51.3
+2027-01-01	00554640	Auto_554::ClearLookahead	cSC4TrafficAutomaton::ClearLookaheadDeque	cSC4TrafficAutomaton::ClearLookaheadDeque	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00554EA0	cSC4TrafficAutomaton_00554EA0::FindBestNeighborConnection	cSC4TrafficAutomaton::FindBestNeighborConnection	cSC4TrafficAutomaton::FindBestNeighborConnection	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0061D230	H8::Recompute	cSC4NetworkOccupantWithPreBuiltModel::RecomputeShearTransform	cSC4NetworkOccupantWithPreBuiltModel::RecomputeShearTransform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0061D540	cSC4NetworkOccupantWithPreBuiltModel_0061D540::SetTranslucency	cSC4NetworkOccupantWithPreBuiltModel::SetTranslucency	cSC4NetworkOccupantWithPreBuiltModel::SetTranslucency	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0061D790	Occ_D790_0061D790::Height	cSC4NetworkOccupantWithPreBuiltModel::GetAltitude	cSC4NetworkOccupantWithPreBuiltModel::GetAltitude	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0061D840	C61_0061D840::FUN_0061d840	cSC4NetworkOccupantWithPreBuiltModel::GetNormal	cSC4NetworkOccupantWithPreBuiltModel::GetNormal	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-01	0061E8A0	cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances	cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances	cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0061F480	cSC4NetworkOccupantWithPreBuiltModel_0061F480::UpdateLighting	cSC4NetworkOccupantWithPreBuiltModel::UpdateLighting	cSC4NetworkOccupantWithPreBuiltModel::UpdateLighting	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00647530	G46X_00647530::Set	cSC4NetworkTunnelOccupant::SetOtherEndOccupant	cSC4NetworkTunnelOccupant::SetOtherEndOccupant	plain function, second 64-bit table, sure	estimated		4.cf51.3

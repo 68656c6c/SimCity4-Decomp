@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4NetworkOccupantWithPreBuiltModel/SUB12271510_0061E8A0_MU.cpp placed at their original addresses (tools/check.py)
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ??4?$cRZAutoRefCount@VcIS3DModelInstance_0061E8A0@@@@QAEAAV0@PAVcIS3DModelInstance_0061E8A0@@@Z
+R ??4?$cRZAutoRefCount@VcIS3DModelInstance@@@@QAEAAV0@PAVcIS3DModelInstance@@@Z
 R ??$min@M@_STL@@YAABMABM0@Z
 R __real@3b808081
 R __real@41800000

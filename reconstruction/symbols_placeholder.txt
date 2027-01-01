@@ -4041,7 +4041,6 @@
 00000000 D ??1AllocHold_006D0E50@@QAE@XZ
 00000000 D ?gDealListAllocService_006D0E50@@3PAUcIGZAllocatorService_006D0E50@@A
 00000000 D ??_GcGZPersistResourceKeyFilter_0047FC50@@UAEPAXI@Z
-00000000 D ?IsKeyIncluded_0047FC50@cGZPersistResourceKeyFilter_0047FC50@@UAE_NABUcGZPersistResourceKey@@@Z
 00000000 D ?GetGZCLSID@cIGZSerializable_00491AD0@@UAEIXZ
 00000000 D ?Read@cIGZSerializable_00491AD0@@UAE_NPAX@Z
 00000000 D ?Write@cIGZSerializable_00491AD0@@UAE_NPAX@Z
@@ -4210,8 +4209,6 @@
 00000000 D ?vfn0_0x00_0043F5A0@cSC4TutorialSystem_0043F5A0@@UAEXXZ
 00000000 D ??_GcSC4TutorialSystem_0043F5A0@@UAEPAXI@Z
 00000000 D ?gFamilyNames_004827D0@@3V?$hash_map@KVcRZString@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKVcRZString@@@_STL@@@3@@_STL@@A
-00000000 D ?gMappedStrings_00482DC0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
-00000000 D ?gPropFamilyNames_004832E0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
 00000000 D ??4LotConfigObject_0048BCF0@@QAEAAU0@ABU0@@Z
 00000000 D ?Release@cDialogCallback_004CCCB0@@UAEXXZ
 00000000 D ?AddRef@cDialogCallback_004CCCB0@@UAEXXZ
@@ -5179,3 +5176,6 @@
 00000000 D ?ChangeTerrainType@cSTETerrainView3D@@SAXH@Z
 00000000 D ?gTextureSpansOfRow_0075B460@@3PAV?$list@UtTextureSpans@cSTETerrainView3D@@V?$allocator@UtTextureSpans@cSTETerrainView3D@@@_STL@@@_STL@@A
 00000000 D ?gTextureSpansOfRow_0075B790@@3PAV?$list@UtTextureSpans@cSTETerrainView3D@@V?$allocator@UtTextureSpans@cSTETerrainView3D@@@_STL@@@_STL@@A
+00000000 D ?DAT_00b2167c_004832E0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
+00000000 D ?DAT_00b216a4_00482DC0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
+00000000 D ?IsKeyIncluded@cGZPersistResourceKeyFilter_0047FC50@@UAE_NABUcGZPersistResourceKey@@@Z
