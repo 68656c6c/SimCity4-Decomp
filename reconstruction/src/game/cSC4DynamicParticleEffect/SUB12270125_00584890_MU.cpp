@@ -1,21 +1,11 @@
 #include <string>
-#include <math.h>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector2.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
-#include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
 extern const float DAT_00b0a220_00584890;    // 1.0f
-
-struct cS3DTransform
-{
-	unsigned char type;
-	unsigned char flags;
-	float rotation[3][3];                           // +0x04
-	cS3DVector3 translation;                        // +0x28
-	float scale;                                    // +0x34
-};
 
 extern cISC4EffectsManager *DAT_00b43d1c_00584890;
 
@@ -82,22 +72,22 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 		{
 			cS3DTransform transform;
 			cS3DVector3 forward(body->hitDirectionX, 0.0f, body->hitDirectionZ);
-			transform.translation = body->hitPosition;
+			transform.position = body->hitPosition;
 			transform.scale = 1.0f;
-			transform.rotation[0][1] = 0.0f;
-			transform.rotation[1][1] = 1.0f;
-			transform.rotation[2][1] = 0.0f;
-			transform.flags = 5;
-			transform.type = 2;
+			transform.rotation.rows[0][1] = 0.0f;
+			transform.rotation.rows[1][1] = 1.0f;
+			transform.rotation.rows[2][1] = 0.0f;
+			transform.changeFlags = cS3DTransform::kTranslated | cS3DTransform::kRotated;
+			transform.changeCount = 2;
 			float inverse = DAT_00b0a220_00584890 / forward.Length();
 			forward.x *= inverse; forward.y *= inverse; forward.z *= inverse;
 			cS3DVector3 side = forward.Cross(cS3DVector3(0.0f, 1.0f, 0.0f));
-			transform.rotation[0][0] = forward.x;
-			transform.rotation[0][2] = side.x;
-			transform.rotation[1][0] = forward.y;
-			transform.rotation[1][2] = side.y;
-			transform.rotation[2][0] = forward.z;
-			transform.rotation[2][2] = side.z;
+			transform.rotation.rows[0][0] = forward.x;
+			transform.rotation.rows[0][2] = side.x;
+			transform.rotation.rows[1][0] = forward.y;
+			transform.rotation.rows[1][2] = side.y;
+			transform.rotation.rows[2][0] = forward.z;
+			transform.rotation.rows[2][2] = side.z;
 			effect->SetSourceTransform(transform);
 			effect->Start(0);
 		}

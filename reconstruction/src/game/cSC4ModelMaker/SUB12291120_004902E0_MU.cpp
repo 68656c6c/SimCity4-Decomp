@@ -2,31 +2,13 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cGZPersistResourceKey.h"
-#include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
 #include "cIS3DResModel.h"
+#include "cS3DTransform.h"
 struct cS3DBoundingBox
 {
 	cS3DVector3 low, high;
 	cS3DBoundingBox() : low(1.0f, 1.0f, 1.0f), high(0.0f, 0.0f, 0.0f) {}    // empty
-};
-struct cS3DTransform_004902E0
-{
-	uint8_t serial;           // +0x00, change counter
-	uint8_t flags;            // +0x01
-	float rotation[3][3];     // +0x04
-	cS3DVector3 position;     // +0x28
-	float scale;              // +0x34
-	cS3DTransform_004902E0()
-	{
-		rotation[0][0] = 1.0f; rotation[1][0] = 0.0f; rotation[2][0] = 0.0f;
-		rotation[0][1] = 0.0f; rotation[1][1] = 1.0f; rotation[2][1] = 0.0f;
-		rotation[0][2] = 0.0f; rotation[1][2] = 0.0f; rotation[2][2] = 1.0f;
-		scale = 1.0f;
-		position.x = 0.0f; position.y = 0.0f; position.z = 0.0f;
-		flags = 0;
-		serial = 0;
-	}
 };
 class cISC4Occupant_004902E0;
 class cIS3DModelInstance_004902E0 : public cIGZUnknown
@@ -36,7 +18,7 @@ public:
 	virtual void SetOwner(cISC4Occupant_004902E0 *occupant) = 0;   // +0x10
 	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0;
 	virtual void vfn_0x24() = 0;
-	virtual void SetTransform(cS3DTransform_004902E0 *transform) = 0;   // +0x28
+	virtual void SetTransform(cS3DTransform *transform) = 0;   // +0x28
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0;
 	virtual short GetProperties() = 0;                // +0x34
 	virtual void SetProperties(short properties) = 0;   // +0x38
@@ -88,7 +70,7 @@ class cSC4ModelMaker_004902E0
 public:
 	cIS3DModelInstance_004902E0 *AddModel(cISC4Occupant_004902E0 *occupant, const cGZPersistResourceKey &modelKey, int, int rotation, bool useRotation, const cS3DVector3 *position, const cS3DVector3 *offset);
 	cIS3DModelInstance_004902E0 *CreatePlaceHolderModelInstance(cISC4Occupant_004902E0 *occupant, int zoom, int viewRotation, int rotation, bool isFixed);   // 0x0048F920
-	void FindModelTransform(cISCPropertyHolder *properties, bool useRotation, int rotation, const cS3DVector3 *position, const cS3DVector3 *offset, cS3DTransform_004902E0 *transform);   // 0x0048FA40
+	void FindModelTransform(cISCPropertyHolder *properties, bool useRotation, int rotation, const cS3DVector3 *position, const cS3DVector3 *offset, cS3DTransform *transform);   // 0x0048FA40
 
 	char pad_0x000[0x10];
 	cIGZPersistResourceManager *resourceManager;      // +0x10
@@ -163,7 +145,7 @@ cIS3DModelInstance_004902E0 *cSC4ModelMaker_004902E0::AddModel(cISC4Occupant_004
 	}
 	if (instance)
 	{
-		cS3DTransform_004902E0 transform;
+		cS3DTransform transform;
 		FindModelTransform(properties, useRotation, rotation, position, offset, &transform);
 		instance->SetTransform(&transform);
 		if (occupant->IsFlagSet(0x10))

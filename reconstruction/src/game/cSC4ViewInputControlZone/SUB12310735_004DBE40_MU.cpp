@@ -1,58 +1,10 @@
 // cSC4ViewInputControlZone::OnMouseMove: moves the cell cursor and its grid effect, and the zone selection while the button is down.
-#include <math.h>
 #include "cISC4View3DWin.h"
 #include "cISC4ZoneDeveloper.h"
-#include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
-
-// The transform as in the matched 0x00662290. codegen-only: the two __forceinline marks on the constructors; the original has them expanded.
-struct cS3DMatrix3_004DBE40
-{
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_004DBE40() {}
-	cS3DMatrix3_004DBE40 &operator=(const cS3DMatrix3_004DBE40 &other) { rows[0] = other.rows[0]; rows[1] = other.rows[1]; rows[2] = other.rows[2]; return *this; }
-	void SetColumn(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-};
-
-struct cS3DTransform_004DBE40
-{
-	uint8_t changeCount;
-	uint8_t changeFlags;     // 1: moved, 2: scaled, 4: rotated
-	cS3DMatrix3_004DBE40 rotation;    // +0x04
-	cS3DVector3 position;    // +0x28
-	float scale;             // +0x34
-	__forceinline cS3DTransform_004DBE40()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position = cS3DVector3(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= 1;
-		changeCount++;
-	}
-	void SetScale(float newScale)
-	{
-		scale = newScale;
-		if (newScale == 1.0f)
-			changeFlags &= ~2;
-		else
-			changeFlags |= 2;
-		changeCount++;
-	}
-};
 
 inline double RoundDown(double value, double step) { return floor(value / step) * step; }
 
@@ -64,7 +16,7 @@ public:
 	virtual void Stop(int transition);                                      // +0x10
 	virtual bool IsRunning();                                               // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetTransform(const cS3DTransform_004DBE40 *transform);              // +0x20
+	virtual void SetTransform(const cS3DTransform *transform);              // +0x20
 };
 
 class cSC4LocalGridHelper
@@ -132,7 +84,7 @@ bool cSC4ViewInputControlZone::OnMouseMove(int screenX, int screenY, uint32_t mo
 		gridHelper.Show(!view->IsScrolling() && !isDragging);
 		if (gridHelper.effect)
 		{
-			cS3DTransform_004DBE40 transform;
+			cS3DTransform transform;   // as in the matched 0x00662290
 			cS3DVector3 center;
 			center.x = (float)(RoundDown(position.x, cellSize) + cellSize * 0.5);
 			center.y = position.y;

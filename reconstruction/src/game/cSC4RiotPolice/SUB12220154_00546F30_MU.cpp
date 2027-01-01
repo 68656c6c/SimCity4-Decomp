@@ -1,7 +1,5 @@
-#include <math.h>
 #include "cRZRect.h"
-#include "cS3DVector3.h"
-#pragma intrinsic(sin, cos, sqrt)
+#include "cS3DTransform.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -10,54 +8,17 @@
 #define V64 V16 V16 V16 V16
 extern float g_zero_b228e4_00546F30;         // 0x00B228E4
 extern const float g_one_b0a028_00546F30;    // 0x00B0A028 (1.0f)
-struct Matrix3_00546F30
+__forceinline void ClearPosition(cS3DTransform &transform)
 {
-	float m[3][3];
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z,
-		                   m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z,
-		                   m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z);
-	}
-	cS3DVector3 Column(int i) const { return cS3DVector3(m[0][i], m[1][i], m[2][i]); }
-	void SetColumn(int i, cS3DVector3 v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
-};
-struct cS3DTransform_00546F30
+	transform.position.x = transform.position.y = transform.position.z = 0.0f;
+	transform.changeFlags &= ~cS3DTransform::kTranslated;
+	transform.changeCount++;
+}
+
+__forceinline cS3DVector3 TransformDirection(const cS3DTransform &transform, const cS3DVector3 &v)
 {
-	unsigned char serial;     // +0x0, change counter
-	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3_00546F30 rotation;         // +0x4
-	cS3DVector3 position;    // +0x28
-	float scale;              // +0x34
-	__forceinline cS3DTransform_00546F30()
-	{
-		rotation.m[0][0] = 1.0f; rotation.m[1][0] = 0.0f; rotation.m[2][0] = 0.0f;
-		rotation.m[0][1] = 0.0f; rotation.m[1][1] = 1.0f; rotation.m[2][1] = 0.0f;
-		rotation.m[0][2] = 0.0f; rotation.m[1][2] = 0.0f; rotation.m[2][2] = 1.0f;
-		scale = 1.0f;
-		position.x = 0.0f; position.y = 0.0f; position.z = 0.0f;
-		flags = 0;
-		serial = 0;
-	}
-	__forceinline void ClearPosition()
-	{
-		position.x = position.y = position.z = 0.0f;
-		flags &= ~1;
-		serial++;
-	}
-	__forceinline void RotateY(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3 side = rotation.Column(0);
-		cS3DVector3 front = rotation.Column(2);
-		rotation.SetColumn(0, side * c - front * s);
-		rotation.SetColumn(2, side * s + front * c);
-		flags |= 4;
-		serial++;
-	}
-	__forceinline cS3DVector3 TransformDirection(const cS3DVector3 &v) const { return rotation * v * scale; }
-};
+	return transform.rotation * v * transform.scale;
+}
 struct cISC4Occupant_00546F30 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -69,7 +30,7 @@ struct cISC4Automaton_00546F30
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3 *position);      // +0x1c
 	V4
-	virtual void GetTransform(cS3DTransform_00546F30 *transform);  // +0x30
+	virtual void GetTransform(cS3DTransform *transform);  // +0x30
 	V1 V1
 	virtual void GetOrientation(cS3DVector3 *direction);    // +0x3c
 	V4 V4 V1 V1
@@ -150,12 +111,12 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 	{
 		cS3DVector3 position(g_zero_b228e4_00546F30);
 		cS3DVector3 target(g_zero_b228e4_00546F30);
-		cS3DTransform_00546F30 transform;
+		cS3DTransform transform;
 		leader->GetPosition(&position);
 		leader->GetTransform(&transform);
-		transform.ClearPosition();
+		ClearPosition(transform);
 		transform.RotateY(1.5707964f);
-		cS3DVector3 forward = transform.TransformDirection(cS3DVector3(0.0f, 0.0f, -1.0f));
+		cS3DVector3 forward = TransformDirection(transform, cS3DVector3(0.0f, 0.0f, -1.0f));
 		target = position + forward * 6.0f;
 		cISC4Lot_00546F30 *lot = leader->GetLot();
 		if (lot)

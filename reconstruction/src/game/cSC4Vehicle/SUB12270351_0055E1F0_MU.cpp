@@ -1,35 +1,13 @@
 // cSC4Vehicle_0055E1F0::DoPlummetTick: a vehicle that lost the ground below it. It rocks for a while, then falls until it hits the
 // terrain or the water, where a splash effect is started.
-#include <math.h>
-#pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cRZRandom.h"
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
+#include "cS3DTransform.h"
 
 extern const float DAT_00b0a0e8_0055E1F0;    // 1.0f
-
-struct cS3DTransform
-{
-	unsigned char changeCount_0055E1F0;
-	unsigned char changeFlags_0055E1F0;
-	float rotation[9];
-	cS3DVector3 position;
-	float scale;
-	// codegen-only: __forceinline here and on SetPosition, each tested alone as a plain member: cl calls it, the binary expands it
-	__forceinline cS3DTransform() : changeCount_0055E1F0(0), changeFlags_0055E1F0(0) { SetIdentity_0055E1F0(); }
-	void SetIdentity_0055E1F0()
-	{
-		rotation[0] = 1.0f; rotation[3] = 0.0f; rotation[6] = 0.0f;
-		rotation[1] = 0.0f; rotation[4] = 1.0f; rotation[7] = 0.0f;
-		rotation[2] = 0.0f; rotation[5] = 0.0f; rotation[8] = 1.0f;
-		scale = 1.0f;
-		position[0] = 0.0f; position[1] = 0.0f; position[2] = 0.0f;
-	}
-	__forceinline void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags_0055E1F0 |= 1; changeCount_0055E1F0++; }
-};
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)

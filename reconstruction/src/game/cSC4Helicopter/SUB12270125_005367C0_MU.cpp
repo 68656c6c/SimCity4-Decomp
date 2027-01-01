@@ -1,25 +1,8 @@
 // cSC4Helicopter_005367C0: horizontal movement of the flight model (class shapes inferred; offsets from the asm).
-#include <math.h>
+#include "cS3DMatrix3.h"
 #pragma intrinsic(sqrt, fabs)
 extern float g_zero_b22898_005367C0;         // 0x00B22898
 extern const float g_one_b09b34_005367C0;    // 0x00B09B34 (1.0f)
-struct cS3DVector3_005367C0
-{
-	float x, y, z;
-	cS3DVector3_005367C0() : x(g_zero_b22898_005367C0), y(g_zero_b22898_005367C0), z(g_zero_b22898_005367C0) {}
-	cS3DVector3_005367C0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_005367C0(const cS3DVector3_005367C0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005367C0 &operator=(const cS3DVector3_005367C0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	cS3DVector3_005367C0 operator-() const { return cS3DVector3_005367C0(-x, -y, -z); }
-	cS3DVector3_005367C0 operator*(float s) const { return cS3DVector3_005367C0(x * s, y * s, z * s); }
-	cS3DVector3_005367C0 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	cS3DVector3_005367C0 &operator+=(const cS3DVector3_005367C0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	// codegen-only: __forceinline (plain inline tested: cl calls it)
-	__forceinline void ClampLength(float maximum);
-};
 inline float LengthSquared_005367C0(float x, float y, float z) { return x * x + y * y + z * z; }
 inline float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 inline float Length(float x, float z) { return (float)sqrt(x * x + z * z); }
@@ -34,23 +17,13 @@ __forceinline void Normalize_005367C0(float &x, float &y, float &z)
 		z *= inverse;
 	}
 }
-void cS3DVector3_005367C0::ClampLength(float maximum)
+// codegen-only: __forceinline (plain inline tested: cl calls it)
+__forceinline void ClampLength(cS3DVector3 &vector, float maximum)
 {
-	float squared = LengthSquared_005367C0(x, y, z);
+	float squared = LengthSquared_005367C0(vector.x, vector.y, vector.z);
 	if (squared > 0.0f)
-		*this *= maximum / (float)sqrt(squared);
+		vector *= maximum / (float)sqrt(squared);
 }
-struct Matrix3_005367C0
-{
-	float m[3][3];
-	// codegen-only: __forceinline (plain inline tested: cl calls it)
-	__forceinline cS3DVector3_005367C0 operator*(const cS3DVector3_005367C0 &v) const
-	{
-		return cS3DVector3_005367C0(m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z,
-		                   m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z,
-		                   m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z);
-	}
-};
 inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 struct FlightParameters_005367C0
 {
@@ -61,22 +34,25 @@ struct FlightParameters_005367C0
 };
 struct FlightPose_005367C0
 {
+	FlightPose_005367C0() : position(g_zero_b22898_005367C0) {}
 	char pad_0x0[0x18];
-	cS3DVector3_005367C0 position;   // +0x18
+	cS3DVector3 position;   // +0x18
 	char pad_0x24[4];
-	Matrix3_005367C0 rotation;       // +0x28
+	cS3DMatrix3 rotation;       // +0x28
 };
 struct Rotor_005367C0
 {
+	Rotor_005367C0() : up(g_zero_b22898_005367C0), force(g_zero_b22898_005367C0) {}
 	char pad_0x0[0x1c];
-	cS3DVector3_005367C0 up;         // +0x1c
+	cS3DVector3 up;         // +0x1c
 	float lift;             // +0x28
 	int control;            // +0x2c
 	float drag;             // +0x30
-	cS3DVector3_005367C0 force;      // +0x34
+	cS3DVector3 force;      // +0x34
 };
 struct FlightBody_005367C0
 {
+	FlightBody_005367C0() : velocity(g_zero_b22898_005367C0), heading(g_zero_b22898_005367C0) {}
 	FlightParameters_005367C0 *parameters;   // +0x0
 	int state;                      // +0x4
 	char pad_0x8[0x94 - 0x8];
@@ -84,11 +60,11 @@ struct FlightBody_005367C0
 	char pad_0x98[0xc8 - 0x98];
 	float mass;                     // +0xc8
 	float forwardSpeed;             // +0xcc
-	cS3DVector3_005367C0 velocity;           // +0xd0
+	cS3DVector3 velocity;           // +0xd0
 	float field_0xdc;
 	float airSpeed;                 // +0xe0
 	char pad_0xe4[0xf0 - 0xe4];
-	cS3DVector3_005367C0 heading;            // +0xf0
+	cS3DVector3 heading;            // +0xf0
 	float field_0xfc;
 	int slowTimer;                  // +0x100
 	char pad_0x104[0x10c - 0x104];
@@ -106,20 +82,21 @@ struct FlightBody_005367C0
 };
 struct cSC4Helicopter_005367C0
 {
+	cSC4Helicopter_005367C0() : heading(g_zero_b22898_005367C0) {}
 	char pad_0x0[0x58];
-	cS3DVector3_005367C0 heading;            // +0x58
+	cS3DVector3 heading;            // +0x58
 	char pad_0x64[0x258 - 0x64];
 	Rotor_005367C0 *rotor;                   // +0x258
-	void ComputeControlForce_005367C0(int control, FlightBody_005367C0 *body, cS3DVector3_005367C0 *force, float speed);   // 0x00534AB0
+	void ComputeControlForce_005367C0(int control, FlightBody_005367C0 *body, cS3DVector3 *force, float speed);   // 0x00534AB0
 	float ComputeRotorDrag(FlightBody_005367C0 *body);                                                  // 0x005367C0
-	void Integrate_005367C0(cS3DVector3_005367C0 *force, float *mass, float dt, cS3DVector3_005367C0 *drag, float *airSpeed);   // 0x00534C90
+	void Integrate_005367C0(cS3DVector3 *force, float *mass, float dt, cS3DVector3 *drag, float *airSpeed);   // 0x00534C90
 	void MoveXZReal(FlightBody_005367C0 *body, float dt);
 };
 // Matched body (submissions/match/005367C0.cpp). It stands above its caller: the original keeps a value in edx over the call.
 #pragma code_seg(".text$005367C0")
 float cSC4Helicopter_005367C0::ComputeRotorDrag(FlightBody_005367C0 *body)
 {
-	cS3DVector3_005367C0 wind = -body->velocity;
+	cS3DVector3 wind = -body->velocity;
 	float length = wind.Length();
 	if (length > 0.0f)
 		wind *= g_one_b09b34_005367C0 / length;
@@ -144,7 +121,7 @@ void cSC4Helicopter_005367C0::MoveXZReal(FlightBody_005367C0 *body, float dt)
 {
 	float oldSpeed = body->speed;
 	FlightParameters_005367C0 *parameters = body->parameters;
-	cS3DVector3_005367C0 force;
+	cS3DVector3 force(g_zero_b22898_005367C0);
 	if (body->state == 6)
 	{
 		body->stepX = 0.0f;
@@ -153,9 +130,9 @@ void cSC4Helicopter_005367C0::MoveXZReal(FlightBody_005367C0 *body, float dt)
 	}
 	if (body->state == 5)
 		return;
-	cS3DVector3_005367C0 forward = body->heading = heading;
+	cS3DVector3 forward = body->heading = heading;
 	Normalize_005367C0(body->heading[0], body->heading[1], body->heading[2]);
-	rotor->up = body->pose->rotation * cS3DVector3_005367C0(0.0f, 1.0f, 0.0f);
+	rotor->up = body->pose->rotation * cS3DVector3(0.0f, 1.0f, 0.0f);
 	Normalize_005367C0(rotor->up[0], rotor->up[1], rotor->up[2]);
 	float upY = rotor->up[1];
 	float upX = rotor->up[0];
@@ -212,7 +189,7 @@ void cSC4Helicopter_005367C0::MoveXZReal(FlightBody_005367C0 *body, float dt)
 	if (rotor->drag > 1.0f)
 		rotor->drag = 1.0f;
 	if (Length(body->velocity[0], body->velocity[1], body->velocity[2]) > parameters->maxSpeed)
-		body->velocity.ClampLength(parameters->maxSpeed);
+		ClampLength(body->velocity, parameters->maxSpeed);
 	body->stepX = dt * body->velocity[0];
 	body->stepZ = dt * body->velocity[2];
 	if (body->state == 0)

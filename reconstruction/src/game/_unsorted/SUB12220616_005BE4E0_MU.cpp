@@ -1,52 +1,28 @@
-#include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
-template <class T> struct W_prmw_005BE4E0 { T v; W_prmw_005BE4E0() {} W_prmw_005BE4E0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005BE4E0 &operator=(T x) { v = x; return *this; } };
-struct Matrix3_005BE4E0
+__forceinline cS3DVector3 Apply(const cS3DTransform &transform, const cS3DVector3 &p)
 {
-    float m[3][3];
-    Matrix3_005BE4E0() {}
-    Matrix3_005BE4E0(const Matrix3_005BE4E0 &o)
-    {
-        m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
-        m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
-        m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
-    }
-};
-__forceinline cS3DVector3 operator*(const Matrix3_005BE4E0 &r, const cS3DVector3 &v)
-{
-    return cS3DVector3(r.m[0][1] * v.y + (r.m[0][2] * v.z + r.m[0][0] * v.x),
-                r.m[1][1] * v.y + (r.m[1][2] * v.z + r.m[1][0] * v.x),
-                r.m[2][1] * v.y + (r.m[2][2] * v.z + r.m[2][0] * v.x));
+	return transform.position + (transform.rotation * p) * transform.scale;
 }
-struct cS3DTransform_005BE4E0
-{
-    unsigned char serial;   // +0x0, change counter, not copied
-    W_prmw_005BE4E0<bool> valid;             // +0x1
-    Matrix3_005BE4E0 rotation;       // +0x4
-    cS3DVector3 position;          // +0x28
-    float scale;            // +0x34
-    __forceinline cS3DTransform_005BE4E0(const cS3DTransform_005BE4E0 &o) : rotation(o.rotation), position(o.position), scale(o.scale) { valid = o.valid; }
-    __forceinline cS3DVector3 Apply(const cS3DVector3 &p) const { return position + (rotation * p) * scale; }
-};
 class cEffect_00AA1118_005BE4E0
 {
 public:
     virtual void Start();
     virtual void Stop_005BE4E0();
     virtual bool IsStarted_005BE4E0();
-    virtual void SetTransforms(const cS3DTransform_005BE4E0 &local, const cS3DTransform_005BE4E0 &parent);
+    virtual void SetTransforms(const cS3DTransform &local, const cS3DTransform &parent);
     char pad_0x4[0xc];    // TODO(layout): secondary vptr at +4
     cS3DVector3 position;   // +0x10
 };
 #pragma code_seg(".text$005BE4E0")
-void cEffect_00AA1118_005BE4E0::SetTransforms(const cS3DTransform_005BE4E0 &local, const cS3DTransform_005BE4E0 &parent)
+void cEffect_00AA1118_005BE4E0::SetTransforms(const cS3DTransform &local, const cS3DTransform &parent)
 {
-    cS3DTransform_005BE4E0 world_005BE4E0(parent);
-    if (local.valid)
+    cS3DTransform world_005BE4E0(parent);
+    if (local.changeFlags)
     {
-        if (world_005BE4E0.valid)
+        if (world_005BE4E0.changeFlags)
         {
-            world_005BE4E0.position = world_005BE4E0.Apply(local.position);
+            world_005BE4E0.position = Apply(world_005BE4E0, local.position);
         }
         else
         {

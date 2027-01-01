@@ -1,37 +1,43 @@
 // cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners: places the four corners of the sprite quad for the current view and
 // rebuilds the bounding box. Class and context as in 007FEA90 (cS3DModelInstanceAnimatedSprite_007FE400::Draw).
 #include "cS3DTransform.h"
+#include "cS3DBox3.h"
 
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min_007FE400(float a, float b) { return a < b ? a : b; }
-struct cS3DBox3_007FE400
+// an empty box: the minimum is above the maximum
+__forceinline bool IsEmpty_007FE400(const cS3DBox3 &box)
 {
-	cS3DVector3 min, max;
-	// an empty box: the minimum is above the maximum
-	bool IsEmpty_007FE400() const { return min.x > max.x; }
-	void Reset() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
-	// codegen-only: __forceinline, tested alone without it: cl calls Add (775 bytes, 0.785), the original expands it
-	__forceinline void Add(const cS3DVector3 &point)
+	return box.min.x > box.max.x;
+}
+
+__forceinline void Reset(cS3DBox3 &box)
+{
+	box.min.Set(1.0f, 1.0f, 1.0f);
+	box.max.Set(0.0f, 0.0f, 0.0f);
+}
+
+// codegen-only: __forceinline, tested alone without it: cl calls Add (775 bytes, 0.785), the original expands it
+__forceinline void Add(cS3DBox3 &box, const cS3DVector3 &point)
+{
+	if (!IsEmpty_007FE400(box))
 	{
-		if (!IsEmpty_007FE400())
-		{
-			max[0] = Max(max[0], point[0]);
-			min[0] = Min_007FE400(min[0], point[0]);
-			max[1] = Max(max[1], point[1]);
-			min[1] = Min_007FE400(min[1], point[1]);
-			max[2] = Max(max[2], point[2]);
-			min[2] = Min_007FE400(min[2], point[2]);
-		}
-		else
-		{
-			max = point;
-			min = point;
-		}
+		box.max[0] = Max(box.max[0], point[0]);
+		box.min[0] = Min_007FE400(box.min[0], point[0]);
+		box.max[1] = Max(box.max[1], point[1]);
+		box.min[1] = Min_007FE400(box.min[1], point[1]);
+		box.max[2] = Max(box.max[2], point[2]);
+		box.min[2] = Min_007FE400(box.min[2], point[2]);
 	}
-};
+	else
+	{
+		box.max = point;
+		box.min = point;
+	}
+}
 class cS3DCamera_007FE400
 {
 public:
@@ -71,7 +77,7 @@ public:
 	void UpdateCorners(SC4DrawContext_007FE400 *context);
 
 	char pad_0x00[0x70];
-	cS3DBox3_007FE400 bounds;          // +0x70
+	cS3DBox3 bounds;          // +0x70
 	char pad_0x88[0x94 - 0x88];
 	sSpriteFrame_007FE400 *frame;      // +0x94
 	char pad_0x98[0x13c - 0x98];
@@ -106,19 +112,19 @@ void cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners(SC4DrawContext_007F
 		origin = direction * distance;
 	}
 	cS3DVector3 across = view.GetColumn(0) * unitsPerPixel;
-	bounds.Reset();
+	Reset(bounds);
 	across *= magnification;
-	bounds.Add(cS3DVector3(0.0f, 0.0f, 0.0f));
+	Add(bounds, cS3DVector3(0.0f, 0.0f, 0.0f));
 	cS3DVector3 top = origin;
 	top.y += scale * frame->originY;
 	cS3DVector3 toLeft = across * frame->originX;
 	cS3DVector3 toRight = across * (frame->width - frame->originX);
-	bounds.Add(corners[0] = top - toLeft);
-	bounds.Add(corners[3] = toRight + top);
+	Add(bounds, corners[0] = top - toLeft);
+	Add(bounds, corners[3] = toRight + top);
 	cS3DVector3 bottom = origin;
 	bottom.y -= scale * height;
 	corners[1] = bottom - toLeft;
 	corners[2] = toRight + bottom;
-	bounds.Add(cS3DVector3(-bounds.max.x, bounds.max.y, -bounds.max.z));
+	Add(bounds, cS3DVector3(-bounds.max.x, bounds.max.y, -bounds.max.z));
 }
 #pragma code_seg()

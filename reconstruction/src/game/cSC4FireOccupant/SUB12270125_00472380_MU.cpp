@@ -3,42 +3,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRandom.h"
-#include "cS3DMatrix3.h"
 #include "cISC4Occupant.h"
 #include "cISC4View3DWin.h"
+#include "cS3DTransform.h"
 
 extern float DAT_00b21640_00472380;   // fill value of an unset vector component
-
-struct cS3DVector3_00472380
-{
-	float x, y, z;
-
-	cS3DVector3_00472380() : x(DAT_00b21640_00472380), y(DAT_00b21640_00472380), z(DAT_00b21640_00472380) {}
-	cS3DVector3_00472380(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_00472380(const cS3DVector3_00472380 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00472380 &operator=(const cS3DVector3_00472380 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00472380 &operator+=(const cS3DVector3_00472380 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3_00472380 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3_00472380 operator*(float factor) const { return cS3DVector3_00472380(x * factor, y * factor, z * factor); }
-	cS3DVector3_00472380 operator+(const cS3DVector3_00472380 &o) const { return cS3DVector3_00472380(x + o.x, y + o.y, z + o.z); }
-};
-inline cS3DVector3_00472380 operator*(const cS3DMatrix3 &a, const cS3DVector3_00472380 &v)
-{
-	return cS3DVector3_00472380(a.rows[0][0] * v.x + a.rows[0][1] * v.y + a.rows[0][2] * v.z,
-	                   a.rows[1][0] * v.x + a.rows[1][1] * v.y + a.rows[1][2] * v.z,
-	                   a.rows[2][0] * v.x + a.rows[2][1] * v.y + a.rows[2][2] * v.z);
-}
-struct cS3DTransform_00472380
-{
-	uint8_t changeCount_00472380;
-	uint8_t flags;
-	cS3DMatrix3 rotation;                                       // +0x04
-	cS3DVector3_00472380 position;                                       // +0x28
-	float scale;                                                // +0x34
-
-	// expanded in vector::resize (0x00471C60)
-	cS3DTransform_00472380() : changeCount_00472380(0), flags(0), scale(1.0f), position(0.0f, 0.0f, 0.0f) {}
-};
 
 // The game's vector takes the fill value of resize() by reference, the build's by value.
 template <class T> class cGameVector_00472380 : public std::vector<T>
@@ -56,7 +25,8 @@ public:
 
 struct tFlamePlacement_00472380
 {
-	cS3DVector3_00472380 position;
+	tFlamePlacement_00472380() : position(DAT_00b21640_00472380) {}
+	cS3DVector3 position;
 	bool isFacingReference;                                             // +0x0c
 	uint32_t side;                                              // +0x10
 };
@@ -64,20 +34,20 @@ struct tMeshTriangle_00472380
 {
 	bool isFacingReference;                                             // normal against a constant direction (0x00B07FBC)
 	float cumulativeArea;                                       // +0x04, including the triangles before it
-	const cS3DTransform_00472380 *transform;                             // +0x08
-	const cS3DVector3_00472380 *corner0;                                 // +0x0c
-	const cS3DVector3_00472380 *corner1;                                 // +0x10
-	const cS3DVector3_00472380 *corner2;                                 // +0x14
-	cS3DVector3_00472380 normal;                                         // +0x18
+	const cS3DTransform *transform;                             // +0x08
+	const cS3DVector3 *corner0;                                 // +0x0c
+	const cS3DVector3 *corner1;                                 // +0x10
+	const cS3DVector3 *corner2;                                 // +0x14
+	cS3DVector3 normal;                                         // +0x18
 	uint32_t side;                                              // +0x24, 0 to 3
 
-	tMeshTriangle_00472380(float areaBefore, const cS3DTransform_00472380 *transform, const cS3DVector3_00472380 *corner0,
-	              const cS3DVector3_00472380 *corner1, const cS3DVector3_00472380 *corner2);   // 0x00470EC0
+	tMeshTriangle_00472380(float areaBefore, const cS3DTransform *transform, const cS3DVector3 *corner0,
+	              const cS3DVector3 *corner1, const cS3DVector3 *corner2);   // 0x00470EC0
 	tMeshTriangle_00472380(const tMeshTriangle_00472380 &o)
 		: isFacingReference(o.isFacingReference), cumulativeArea(o.cumulativeArea), transform(o.transform),
 		  corner0(o.corner0), corner1(o.corner1), corner2(o.corner2), normal(o.normal), side(o.side) {}
 	// (by value: 0x00472248 copies the third component before the sum is stored)
-	cS3DVector3_00472380 GetNormal() const { return normal; }
+	cS3DVector3 GetNormal() const { return normal; }
 };
 
 struct tVertexData_00472380 { uint32_t field_0x00; uint16_t stride; uint16_t field_0x06; const char *vertices; };
@@ -102,7 +72,7 @@ class cISC4ModelPart_00472380 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void GetTransform(cS3DTransform_00472380 *transform);        // +0x24
+	virtual void GetTransform(cS3DTransform *transform);        // +0x24
 };
 class cISC43DPlaceableObject : public cIGZUnknown
 {
@@ -126,7 +96,7 @@ inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant *occupa
 
 			float totalArea = 0.0f;
 			std::vector<tMeshTriangle_00472380> triangles;
-			cGameVector_00472380<cS3DTransform_00472380> transforms;
+			cGameVector_00472380<cS3DTransform> transforms;   // its constructor is expanded in vector::resize (0x00471C60)
 			transforms.resize(partCount);
 			for (uint32_t i = 0; i < partCount; i++)
 			{
@@ -146,9 +116,9 @@ inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant *occupa
 						for (uint32_t k = 0; k < indexCount; k += 3)
 						{
 							triangles.push_back(tMeshTriangle_00472380(totalArea, &transforms[i],
-								reinterpret_cast<const cS3DVector3_00472380 *>(vertices + indices[k] * stride),
-								reinterpret_cast<const cS3DVector3_00472380 *>(vertices + indices[k + 1] * stride),
-								reinterpret_cast<const cS3DVector3_00472380 *>(vertices + indices[k + 2] * stride)));
+								reinterpret_cast<const cS3DVector3 *>(vertices + indices[k] * stride),
+								reinterpret_cast<const cS3DVector3 *>(vertices + indices[k + 1] * stride),
+								reinterpret_cast<const cS3DVector3 *>(vertices + indices[k + 2] * stride)));
 							totalArea = triangles.back().cumulativeArea;
 						}
 					}
@@ -178,7 +148,7 @@ inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant *occupa
 				placement.side = triangle.side;
 				placement.position = *triangle.corner0 * weight0 + *triangle.corner1 * weight1 + *triangle.corner2 * weight2;
 				placement.position += triangle.GetNormal();
-				const cS3DTransform_00472380 &transform = *triangle.transform;   // loaded once (0x0047227C) across the stores to the placement
+				const cS3DTransform &transform = *triangle.transform;   // loaded once (0x0047227C) across the stores to the placement
 				placement.position = transform.rotation * placement.position;
 				placement.position *= transform.scale;
 				placement.position += transform.position;
@@ -190,7 +160,7 @@ inline bool PlaceFlamesOnOccupant_00472380(uint32_t count, cISC4Occupant *occupa
 }
 struct cS3DBox_00472380
 {
-	cS3DVector3_00472380 low, high;
+	cS3DVector3 low, high;
 	cS3DBox_00472380() : low(1.0f, 1.0f, 1.0f), high(0.0f, 0.0f, 0.0f) {}
 };
 
@@ -202,7 +172,7 @@ public:
 	bool lit;                  // +0x01
 	bool outer;                // +0x02
 	int side;                  // +0x04
-	cS3DVector3_00472380 position;      // +0x08
+	cS3DVector3 position;      // +0x08
 	char pad_0x14[0x38];       // TODO(layout): only the members used here are named
 	cISC4Effect_00472380 *effect;       // +0x4c
 	cSC4Flame_00472380();                           // 0x470BC0
@@ -214,7 +184,7 @@ public:
 		if (!active)
 			active = true;
 	}
-	void SetPosition(const cS3DVector3_00472380 &newPosition)
+	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
 		UpdateTransform_00472380();
@@ -235,7 +205,7 @@ public:
 		}
 	}
 };
-struct cISC4OccupantBase_00472380 { virtual void vfn_0x00_00472380(); virtual void vfn_0x04_00472380(); virtual void vfn_0x08_00472380(); virtual void vfn_0x0c_00472380(); virtual void vfn_0x10_00472380(); virtual void vfn_0x14_00472380(); virtual void vfn_0x18_00472380(); virtual void vfn_0x1c_00472380(); virtual void vfn_0x20_00472380(); virtual void vfn_0x24_00472380(); virtual bool GetBoundingBox(cS3DVector3_00472380 &low, cS3DVector3_00472380 &high); };   // +0x28
+struct cISC4OccupantBase_00472380 { virtual void vfn_0x00_00472380(); virtual void vfn_0x04_00472380(); virtual void vfn_0x08_00472380(); virtual void vfn_0x0c_00472380(); virtual void vfn_0x10_00472380(); virtual void vfn_0x14_00472380(); virtual void vfn_0x18_00472380(); virtual void vfn_0x1c_00472380(); virtual void vfn_0x20_00472380(); virtual void vfn_0x24_00472380(); virtual bool GetBoundingBox(cS3DVector3 &low, cS3DVector3 &high); };   // +0x28
 extern cISC4View3DWin *gView3DWin_00472380;     // 0xB43DC4
 extern cRZRandom gFireRandom_00472380;          // 0xB21648
 
@@ -283,7 +253,7 @@ void cSC4FireOccupant_00472380::CreateFlames()
 		{
 			cSC4Flame_00472380 *flame = new cSC4Flame_00472380;
 			flame->SetActive();
-			cS3DVector3_00472380 position = cS3DVector3_00472380(bounds.low.x + bounds.high.x, bounds.low.y + bounds.high.y, bounds.low.z + bounds.high.z) * 0.5f;
+			cS3DVector3 position = cS3DVector3(bounds.low.x + bounds.high.x, bounds.low.y + bounds.high.y, bounds.low.z + bounds.high.z) * 0.5f;
 			if (burningOccupant->GetType() == 0x74758926)
 				position.y = bounds.low.y;
 			else

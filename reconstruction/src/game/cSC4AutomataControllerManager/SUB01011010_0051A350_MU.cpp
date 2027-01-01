@@ -3,6 +3,7 @@
 #include <hash_map>
 #include <list>
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
 class cISC4AutomataController : public cIGZUnknown
 {
@@ -57,11 +58,6 @@ struct cAutomataGroup
 {
 	uint8_t pad_0x00[0x30];
 	std::list<uint32_t> controllerTypes;   // +0x30
-};
-
-struct cS3DVector3
-{
-	float x, y, z;
 };
 
 struct cControllerCell
