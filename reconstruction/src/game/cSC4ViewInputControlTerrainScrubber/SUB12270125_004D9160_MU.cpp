@@ -1,6 +1,7 @@
 // cSC4ViewInputControlTerrainScrubber_004D9160::SetCursorEchoPos (004D9160)
 #include <numeric>
 #include <functional>
+#include "SC4ViewUtilities.h"
 #include "cS3DVector3.h"
 
 // Virtual slots without a known role are named after their vtable offset.
@@ -61,12 +62,7 @@ public:
 	SLOT4_004D9160(c) SLOT4_004D9160(d) SLOT4_004D9160(e) SLOT_004D9160(f0)
 	virtual float vfn_0xf4(int brush);                         // +0xf4
 };
-class cSC4CameraControl_004D9160
-{
-public:
-	void GetZoomAndRotation(int &zoom, int &rotation);        // 0x007F66A0
-};
-extern cSC4CameraControl_004D9160 *gCameraControl_004D9160;                     // 0x00B43DD8
+extern SC4ViewUtilities *gCameraControl_004D9160;                     // 0x00B43DD8
 
 class cSC4ViewInputControlTerrainScrubber_004D9160   // TODO(layout)
 {

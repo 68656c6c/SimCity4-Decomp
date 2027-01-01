@@ -1,5 +1,6 @@
 // cSC4NetworkOccupant::ComputeBounds: the box around the occupant's models (or its two cell corners
 // when no model has one), widened by the occupant's own triangles and limited to the cell in x and z.
+#include "SC4ViewUtilities.h"
 #include "cS3DVector3.h"
 
 struct cS3DBounds_0061DB50
@@ -72,8 +73,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual int GetModelCount();                                    // +0x10
 };
-class cSC4View3DWin_0061DB50 { public: void GetZoomAndRotation(int *zoom, int *rotation); };
-extern cSC4View3DWin_0061DB50 *gView3DWin_0061DB50;           // 0x00B43DD8
+extern SC4ViewUtilities *gView3DWin_0061DB50;           // 0x00B43DD8
 
 struct cLitVertex_0061DB50                            // 0x18 bytes
 {
@@ -136,7 +136,7 @@ void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3 *lowest, cS3DVector
 		return;
 	}
 	int zoom, rotation;
-	gView3DWin_0061DB50->GetZoomAndRotation(&zoom, &rotation);
+	gView3DWin_0061DB50->GetZoomAndRotation(zoom, rotation);
 	cIDrawable_0061DB50 *models[10];
 	int count;
 	GetModelInstances(zoom, rotation, models, 10, &count);

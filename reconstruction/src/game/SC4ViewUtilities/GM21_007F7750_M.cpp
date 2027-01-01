@@ -1,8 +1,9 @@
-struct G21Vu { char unknown_0x00[0x10]; int rot; void Edges(int *a, int *b); };
+#include "SC4ViewUtilities.h"
+
 #pragma code_seg(".text$007F7750")
-void G21Vu::Edges(int *a, int *b)
+void SC4ViewUtilities::GetVisibleEdges(int32_t &first, int32_t &second)
 {
-    *a = (rot + 1) % 4;
-    *b = (*a + 1) % 4;
+    first = (rotation + 1) % 4;
+    second = (first + 1) % 4;
 }
 #pragma code_seg()

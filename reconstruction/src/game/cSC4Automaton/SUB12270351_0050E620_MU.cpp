@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4ViewUtilities.h"
 #include "cISC4Occupant.h"
 #define V4_0050E620(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 struct ResourceKey_0050E620
@@ -51,12 +52,7 @@ public:
     virtual cISModelInstance_0050E620 *GetSelected();
 };
 
-class cSC4View3DWin_0050E620
-{
-public:
-    void GetZoomAndRotation(int *zoom, int *rotation);   // 0x007F66A0
-};
-extern cSC4View3DWin_0050E620 *gView3D_0050E620;
+extern SC4ViewUtilities *gView3D_0050E620;
 
 template <class T> class cRZAutoRefCount
 {
@@ -145,7 +141,7 @@ void cSC4Automaton_0050E620::ReplaceModelInstance(cAutomatonModel_0050E620 *oldM
         properties->SetOwner(owner);
         properties->SetFlags(1);
         int zoom, rotation;
-        gView3D_0050E620->GetZoomAndRotation(&zoom, &rotation);
+        gView3D_0050E620->GetZoomAndRotation(zoom, rotation);
         model->SetZoomAndRotation(zoom, rotation);
         PositionModel_0050E620(model);
         if (it != mModels.end())

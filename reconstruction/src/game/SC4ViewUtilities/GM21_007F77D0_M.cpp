@@ -1,44 +1,39 @@
+#include "SC4ViewUtilities.h"
 #include "cS3DVector3.h"
 
-typedef unsigned int uint32_t;
-
-struct tScreenPoint { int x, y; };
-
-struct G21Pj { char pad_u1[0x10]; uint32_t viewRotation; char pad_0x14[0x3c-0x14]; float ox, oy, oz; char pad_0x48[0x108-0x48]; float f108; char pad_0x10c[0x114-0x10c]; float f114; float f118; char pad_0x11c[0x448-0x11c]; float c1, c2, c3, c4; float f458; float f45c; float f460; void Proj(float *p); void F(float *v); void G(float *p);
-	void ProjectBoundingBoxToViewportRectangle(const cS3DVector3 &boxMin, const cS3DVector3 &boxMax, tScreenPoint &topLeft, tScreenPoint &bottomRight); };
 #pragma code_seg(".text$007F77D0")
-void G21Pj::Proj(float *p)
+void SC4ViewUtilities::ProjectPointToViewCoordinates(float *p)
 {
-    p[0] = p[0] - ox;
-    p[1] = p[1] - oy;
-    p[2] = p[2] - oz;
+    p[0] = p[0] - position.x;
+    p[1] = p[1] - position.y;
+    p[2] = p[2] - position.z;
     float x = p[0];
     float z = p[2];
-    p[0] = x * c2 - z * c1;
-    p[2] = x * c1 + z * c2;
+    p[0] = x * cosYaw - z * sinYaw;
+    p[2] = x * sinYaw + z * cosYaw;
     float y = p[1];
     float zz = p[2];
-    p[1] = y * c4 - zz * c3;
-    p[2] = zz * c4 + y * c3;
+    p[1] = y * cosPitch - zz * sinPitch;
+    p[2] = zz * cosPitch + y * sinPitch;
 }
 #pragma code_seg()
 #pragma code_seg(".text$007F7850")
-void G21Pj::F(float *v)
+void SC4ViewUtilities::ProjectPointToViewportCoordinates(float *v)
 {
-    Proj(v);
-    v[0] -= f108; v[0] *= f458;
-    v[1] = f114 - v[1]; v[1] *= f45c;
-    v[2] = f118 + v[2]; v[2] *= f460;
+    ProjectPointToViewCoordinates(v);
+    v[0] -= viewLeft; v[0] *= viewToViewportX;
+    v[1] = viewTop - v[1]; v[1] *= viewToViewportY;
+    v[2] = viewNear + v[2]; v[2] *= viewToViewportZ;
 }
 #pragma code_seg()
 #pragma code_seg(".text$007F78E0")
-void G21Pj::G(float *p)
+void SC4ViewUtilities::ProjectPointToViewportCoordinates2D(float *p)
 {
-	Proj(p);
-	p[0] -= f108;
-	p[0] *= f458;
-	p[1] = f114 - p[1];
-	p[1] *= f45c;
+	ProjectPointToViewCoordinates(p);
+	p[0] -= viewLeft;
+	p[0] *= viewToViewportX;
+	p[1] = viewTop - p[1];
+	p[1] *= viewToViewportY;
 }
 #pragma code_seg()
 
@@ -50,98 +45,98 @@ __forceinline int RoundToInt(float value)
 }
 
 #pragma code_seg(".text$007F7A40")
-void G21Pj::ProjectBoundingBoxToViewportRectangle(const cS3DVector3 &boxMin, const cS3DVector3 &boxMax, tScreenPoint &topLeft, tScreenPoint &bottomRight)
+void SC4ViewUtilities::ProjectBoundingBoxToViewportRectangle(const float *low, const float *high, int32_t *topLeft, int32_t *bottomRight)
 {
 	cS3DVector3 corner;
-	switch (viewRotation)
+	switch (rotation)
 	{
 	case 0:
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		topLeft.x = RoundToInt(corner.x - 0.5f);
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		topLeft.y = RoundToInt(corner.y - 0.5f);
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		bottomRight.x = RoundToInt(corner.x);
-		corner.x = boxMax.x;
-		corner.y = boxMin.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		bottomRight.y = RoundToInt(corner.y);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[0] = RoundToInt(corner.x - 0.5f);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[1] = RoundToInt(corner.y - 0.5f);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[0] = RoundToInt(corner.x);
+		corner.x = high[0];
+		corner.y = low[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[1] = RoundToInt(corner.y);
 		break;
 	case 1:
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		topLeft.x = RoundToInt(corner.x - 0.5f);
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		topLeft.y = RoundToInt(corner.y - 0.5f);
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		bottomRight.x = RoundToInt(corner.x);
-		corner.x = boxMin.x;
-		corner.y = boxMin.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		bottomRight.y = RoundToInt(corner.y);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[0] = RoundToInt(corner.x - 0.5f);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[1] = RoundToInt(corner.y - 0.5f);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[0] = RoundToInt(corner.x);
+		corner.x = low[0];
+		corner.y = low[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[1] = RoundToInt(corner.y);
 		break;
 	case 2:
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		topLeft.x = RoundToInt(corner.x - 0.5f);
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		topLeft.y = RoundToInt(corner.y - 0.5f);
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		bottomRight.x = RoundToInt(corner.x);
-		corner.x = boxMin.x;
-		corner.y = boxMin.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		bottomRight.y = RoundToInt(corner.y);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[0] = RoundToInt(corner.x - 0.5f);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[1] = RoundToInt(corner.y - 0.5f);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[0] = RoundToInt(corner.x);
+		corner.x = low[0];
+		corner.y = low[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[1] = RoundToInt(corner.y);
 		break;
 	case 3:
-		corner.x = boxMax.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		topLeft.x = RoundToInt(corner.x - 0.5f);
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMax.z;
-		G(&corner.x);
-		topLeft.y = RoundToInt(corner.y - 0.5f);
-		corner.x = boxMin.x;
-		corner.y = boxMax.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		bottomRight.x = RoundToInt(corner.x);
-		corner.x = boxMax.x;
-		corner.y = boxMin.y;
-		corner.z = boxMin.z;
-		G(&corner.x);
-		bottomRight.y = RoundToInt(corner.y);
+		corner.x = high[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[0] = RoundToInt(corner.x - 0.5f);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = high[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		topLeft[1] = RoundToInt(corner.y - 0.5f);
+		corner.x = low[0];
+		corner.y = high[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[0] = RoundToInt(corner.x);
+		corner.x = high[0];
+		corner.y = low[1];
+		corner.z = low[2];
+		ProjectPointToViewportCoordinates2D(&corner.x);
+		bottomRight[1] = RoundToInt(corner.y);
 		break;
 	}
 }
