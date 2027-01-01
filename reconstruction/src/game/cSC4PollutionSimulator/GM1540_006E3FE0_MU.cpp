@@ -1,71 +1,45 @@
-#include <list>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Cap3FE0_006E3FE0 {
-    V16 V4 V4 V1 V1 V1 V1 V1
-    virtual void SetUsed(unsigned int);              // +0x74
-    V16 V16 V4 V1 V1 V1 V1 V1 V1 V1 V1 V1
-    virtual unsigned int *GetUsed();                 // +0x12c
-};
-struct Sub3FE0_006E3FE0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Cap3FE0_006E3FE0 *Get(); };   // +0x14
-struct Occ3FE0info_006E3FE0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual Sub3FE0_006E3FE0 *Find(unsigned int); };  // +0x24
-struct Occ3FE0_006E3FE0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual Occ3FE0info_006E3FE0 *Info(); };  // +0x18
-struct cSC4PollutionSimulator_006E3FE0 {
-    V16 V16 V16 V4 V1
-    virtual bool GetCurrentCapacity_006E3FE0(unsigned int, Occ3FE0_006E3FE0 *, unsigned int *);   // +0xd4
-    void SetOccupantListUsedCapacity(std::list<Occ3FE0_006E3FE0 *> *occs, unsigned int type, unsigned int key,
-                                     unsigned int amount, unsigned int *remaining, unsigned int count);
-};
+#include "cIGZVariant.h"
+#include "cISC4Occupant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E3FE0")
-void cSC4PollutionSimulator_006E3FE0::SetOccupantListUsedCapacity(std::list<Occ3FE0_006E3FE0 *> *occs, unsigned int type, unsigned int key,
-                                                         unsigned int amount, unsigned int *remaining, unsigned int count)
+// Shares what remains, at most the free capacity of the list, out evenly among its occupants; what one cannot take goes to the ones after it.
+void cSC4PollutionSimulator::SetOccupantListUsedCapacity(tOccupantList &occupants, uint32_t capacityProperty, uint32_t usedProperty,
+	uint32_t freeCapacity, uint32_t &remaining, uint32_t count)
 {
-    if (amount == 0 || count == 0)
-        return;
-    unsigned int share = std::min(*remaining, amount) / count;
-    std::list<Occ3FE0_006E3FE0 *>::iterator end = occs->end();
-    for (std::list<Occ3FE0_006E3FE0 *>::iterator it = occs->begin(); *remaining > 0 && it != end; ++it)
-    {
-        Occ3FE0info_006E3FE0 *info = (*it)->Info();
-        --count;
-        unsigned int cap;
-        if (GetCurrentCapacity_006E3FE0(type, *it, &cap))
-        {
-            Sub3FE0_006E3FE0 *s = info->Find(key);
-            if (s)
-            {
-                Cap3FE0_006E3FE0 *c = s->Get();
-                unsigned int used = *c->GetUsed();
-                unsigned int avail = cap <= used ? 0 : cap - used;
-                unsigned int give;
-                if ((int)share > (int)avail)
-                {
-                    give = avail;
-                    if (count != 0)
-                        share = *remaining / count;
-                }
-                else
-                    give = share;
-                *remaining -= give;
-                c->SetUsed(give + used);
-            }
-        }
-    }
+	if (freeCapacity == 0 || count == 0)
+		return;
+	uint32_t share = std::min(remaining, freeCapacity) / count;
+	tOccupantList::iterator end = occupants.end();
+	for (tOccupantList::iterator it = occupants.begin(); remaining > 0 && it != end; ++it)
+	{
+		cISCPropertyHolder *holder = (*it)->AsPropertyHolder();
+		--count;
+		uint32_t capacity;
+		if (GetCurrentCapacity(capacityProperty, *it, capacity))
+		{
+			const cISCProperty *property = holder->GetProperty(usedProperty);
+			if (property)
+			{
+				cIGZVariant *value = const_cast<cIGZVariant *>(property->GetPropertyValue());
+				uint32_t used = value->AsSint32();
+				uint32_t available = capacity <= used ? 0 : capacity - used;
+				uint32_t taken;
+				if ((int32_t)share > (int32_t)available)
+				{
+					taken = available;
+					if (count != 0)
+						share = remaining / count;
+				}
+				else
+					taken = share;
+				remaining -= taken;
+				value->SetValSint32(taken + used);
+			}
+		}
+	}
 }
 #pragma code_seg()
-
-

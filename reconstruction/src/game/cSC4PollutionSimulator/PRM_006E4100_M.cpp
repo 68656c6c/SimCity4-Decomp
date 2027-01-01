@@ -1,68 +1,37 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct PKey { int a[4]; __int64 v; int f18; int z; };
-struct POcc {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual unsigned GetID(); };
-struct PRes {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30();
-    virtual void Add(__int64 d); };
-struct PBud {
-    V16 V16 V16 V1 V1 V1
-    virtual bool Get(unsigned id, unsigned type, PKey* k);
-    V1
-    virtual void Set(unsigned id, int f, __int64 v);
-    V1 V1 V1
-    virtual PRes* Find(PKey* k);
-};
-extern PBud* DAT_00b43d64;
-struct PNode { PNode* next; PNode* prev; POcc* o; };
-struct PList { PNode* head; };
-struct cSC4PollutionSimulator {
-    V64 V1
-    virtual bool CalcOccupantMaintenanceCost(POcc* o, __int64* c);
-    void CalcMaintenanceCosts(PList* l);
-};
+#include "cISC4BudgetSimulator.h"
+#include "cISC4LineItem.h"
+#include "cISC4Occupant.h"
+#include "cSC4PollutionSimulator.h"
+
+extern cISC4BudgetSimulator *DAT_00b43d64;
+
 #pragma code_seg(".text$006E4100")
-void cSC4PollutionSimulator::CalcMaintenanceCosts(PList* l)
+// Brings the maintenance cost of each occupant into its budget item and the difference into the line of the budget.
+void cSC4PollutionSimulator::CalcMaintenanceCosts(tOccupantList &occupants)
 {
-    PNode* h = l->head;
-    PNode* n = h->next;
-    if (n != h)
-    {
-        do
-        {
-            unsigned id = n->o->GetID();
-            __int64 cost = 0;
-            if (CalcOccupantMaintenanceCost(n->o, &cost))
-            {
-                PBud* b = DAT_00b43d64;
-                PKey k;
-                k.z = 0;
-                if (b->Get(id, 0xca58edc7, &k))
-                {
-                    if (cost != k.v)
-                    {
-                        PRes* r = b->Find(&k);
-                        if (r)
-                        {
-                            r->Add(cost - k.v);
-                            b->Set(id, k.f18, cost);
-                        }
-                    }
-                }
-            }
-            n = n->next;
-        }
-        while (n != h);
-    }
+	int64_t cost;
+	tOccupantList::iterator end = occupants.end();
+	for (tOccupantList::iterator it = occupants.begin(); it != end; ++it)
+	{
+		cISCPropertyHolder *holder = (*it)->AsPropertyHolder();
+		cost = 0;
+		if (CalcOccupantMaintenanceCost(*it, cost))
+		{
+			cISC4BudgetSimulator *budget = DAT_00b43d64;
+			cISC4BudgetSimulator::BudgetItem item;
+			if (budget->GetBudgetItemForPurpose(holder, 0xca58edc7, item))
+			{
+				if (cost != item.cost)
+				{
+					cISC4LineItem *line = budget->GetLineItemFromBudgetItem(item);
+					if (line)
+					{
+						line->AddToFullExpenses(cost - item.cost);
+						budget->ChangeBudgetItemCost(holder, item.index, cost);
+					}
+				}
+			}
+		}
+	}
 }
 #pragma code_seg()
