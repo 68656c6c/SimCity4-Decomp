@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser state-machine glue (class name and member names inferred from the
+// HTML parser state-machine glue (names inferred, except the methods known from the Mac builds, from the
 // "ParseAREA"/"ParseIMG" strings; state at +0xE8, dirty flag at +0x28).
 #include <string>
 #include <set>
@@ -100,7 +100,7 @@ public:
 	cBrowserString *SetEquiv(const cBrowserString &s);     // 0x00900588
 	cBrowserString *&content() { return *(cBrowserString **)((char *)this + 0x20); }
 };
-int RZAlignValue(cRZString *s);   // 0x008FE92B (cdecl, inferred)
+int MakeRelativeToTextAlignmentStyle(cRZString *s);   // 0x008FE92B (cdecl)
 unsigned long RZStringToULong(const char *s);   // 0x0090FE93
 extern int gHtml62490, gHtml62494, gHtml62498, gHtml6249c;
 #define FLD(T, off) (*(T *)((char *)this + (off)))
@@ -127,17 +127,16 @@ public:
 	bool SkipA(cHtmlSink *sink);
 	bool ListA(cHtmlSink *sink);
 	bool ListB(cHtmlSink *sink);
-	bool ItemC(cHtmlSink *sink);
+	bool ParseOPTION(cHtmlSink *sink);
 	bool ParseX();
 	bool ParseBLOCK(cHTMLElement *item);  // 0x00907135 (F907135)
 	bool ParseV(cHtmlSink *sink);
 	bool ParseU(cHtmlSink *sink);
 	bool ParseY(cHTMLElement *item);
-	bool ParseZ(cHtmlSink *sink);
-	bool ParseW(int arg);
+	bool ParseSELECT(cHtmlSink *sink);
+	bool ParseDIV(int arg);
 	bool FindAttribute(const char *name, cRZString *out, int flag);  // 0x0090072C
-	bool SkipTo(int c);
-	bool Reload();
+	bool ParseTextDocument();
 	void Reset();   // 0x00902D28
 	void Update();  // 0x00900E5F
 	bool IsEqualsToken();
@@ -145,21 +144,21 @@ public:
 	bool EndTagB(int arg);
 	bool EndTagC(int arg);
 	bool TokenAny(int arg);
-	bool DispatchA(int arg);
+	bool ParseFORMCTRL(int arg);
 	bool DispatchB(int arg);
 	bool Init(cIGZUnknown *a, cIGZUnknown *b, const cRZString &c);   // 0x009007CA
-	bool SetB8(const cRZString &s);   // 0x00900302
-	bool ParseArea(cHtmlSink *sink);   // 0x0090083A
-	bool ParseHref();   // 0x0090092D
-	bool ParseImg(cHtmlSink *sink);   // 0x0090097A
+	bool SetBaseURL(const cRZString &s);   // 0x00900302
+	bool ParseAREA(cHtmlSink *sink);   // 0x0090083A
+	bool ParseBASE();   // 0x0090092D
+	bool ParseHR(cHtmlSink *sink);    // 0x0090097A
 	void EndTagX(const char *a, const char *b);   // 0x008FF7FD
-	bool ParseMeta();   // 0x00900D78
-	bool ParseImg2(cHtmlSink *sink);   // 0x00900A58
-	bool ParseLink();   // 0x00900C31
+	bool ParseMETA();   // 0x00900D78
+	bool ParseIMG(cHtmlSink *sink);    // 0x00900A58
+	bool ParseLINK();   // 0x00900C31
 };
 
 #pragma code_seg(".text$00900302")
-bool cHTMLDocument::SetB8(const cRZString &s)
+bool cHTMLDocument::SetBaseURL(const cRZString &s)
 {
 	cBrowserString *p = FLD(cBrowserString *, 0xb8);
 	if (p)
@@ -181,7 +180,7 @@ bool cHTMLDocument::Init(cIGZUnknown *a, cIGZUnknown *b, const cRZString &c)
 		FLD(cIGZUnknown *, 0x30) = b;
 		if (b)
 			b->AddRef();
-		SetB8(c);
+		SetBaseURL(c);
 		FLD(int, 0x144) = 1;
 		FLD(int, 0x148) = FLD(int, 0x1b4);
 		FLD(int, 0x14c) = gHtml62494;
@@ -193,7 +192,7 @@ bool cHTMLDocument::Init(cIGZUnknown *a, cIGZUnknown *b, const cRZString &c)
 }
 
 #pragma code_seg(".text$0090083A")
-bool cHTMLDocument::ParseArea(cHtmlSink *sink)
+bool cHTMLDocument::ParseAREA(cHtmlSink *sink)
 {
 	cHtmlAreaItem *item = new cHtmlAreaItem;
 	cRZString attr;
@@ -215,22 +214,22 @@ bool cHTMLDocument::ParseArea(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$0090092D")
-bool cHTMLDocument::ParseHref()
+bool cHTMLDocument::ParseBASE()
 {
 	cRZString attr;
 	if (FindAttribute("HREF", &attr, 1))
-		SetB8(attr);
+		SetBaseURL(attr);
 	return true;
 }
 
 #pragma code_seg(".text$0090097A")
-bool cHTMLDocument::ParseImg(cHtmlSink *sink)
+bool cHTMLDocument::ParseHR(cHtmlSink *sink)
 {
 	cHtmlImgItem *item = new cHtmlImgItem;
 	sink->Add(item);
 	cRZString attr;
 	if (FindAttribute("ALIGN", &attr, 1))
-		item->align() = RZAlignValue(&attr);
+		item->align() = MakeRelativeToTextAlignmentStyle(&attr);
 	if (FindAttribute("SIZE", &attr, 1))
 		item->size() = RZStringToULong(attr.c_str());
 	if (FindAttribute("WIDTH", &attr, 1))
@@ -271,7 +270,7 @@ cBrowserString *cHtmlMetaItem::SetEquiv(const cBrowserString &s)
 }
 
 #pragma code_seg(".text$00900D78")
-bool cHTMLDocument::ParseMeta()
+bool cHTMLDocument::ParseMETA()
 {
 	cHtmlMetaItem *item = new cHtmlMetaItem;
 	cHTMLElement **pi = (cHTMLElement **)&item;
@@ -301,7 +300,7 @@ cBrowserString *cHtmlImageItem::SetAlt(const cBrowserString &s)
 }
 
 #pragma code_seg(".text$00900A58")
-bool cHTMLDocument::ParseImg2(cHtmlSink *sink)
+bool cHTMLDocument::ParseIMG(cHtmlSink *sink)
 {
 	cRZString alt;
 	cRZString src;
@@ -322,7 +321,7 @@ bool cHTMLDocument::ParseImg2(cHtmlSink *sink)
 		if (FindAttribute("HEIGHT", &alt, 1))
 			*(int *)((char *)item + 0x30) = RZStringToULong(alt.c_str());
 		if (FindAttribute("ALIGN", &alt, 1))
-			*(int *)((char *)item + 0x34) = RZAlignValue(&alt);
+			*(int *)((char *)item + 0x34) = MakeRelativeToTextAlignmentStyle(&alt);
 		*(int *)((char *)item + 0x38) = FLD(int, 0x158);
 		EndTagX("ParseIMG", "IMG");
 		sink->Add(item);
@@ -333,7 +332,7 @@ bool cHTMLDocument::ParseImg2(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$00900C31")
-bool cHTMLDocument::ParseLink()
+bool cHTMLDocument::ParseLINK()
 {
 	cRZString attr;
 	if (FindAttribute("HREF", &attr, 1))

@@ -1,5 +1,5 @@
 // flags: o1
-// f56: small pieces of the HTML parser view (see src/o1/HtmlParserView*.cpp; names inferred).
+// f56: small pieces of the HTML parser view (see src/o1/HtmlParserView*.cpp; names inferred, except SkipDocumentWhitespace).
 #include <string>
 #include <vector>
 typedef unsigned int uint32_t;
@@ -19,13 +19,13 @@ extern std::vector<sTag16> gTags;   // 0x00B62524
 class cHTMLDocument
 { char pad_0x0[0x194]; unsigned f_0x194; 
 public:
-	void SkipWhite();   // 0x008FE7B8
+	void SkipDocumentWhitespace();   // 0x008FE7B8
 };
 bool ClearTags();   // 0x008FF86D
 template class std::vector<sTag16>;
 
 #pragma code_seg(".text$008FE7B8")
-void cHTMLDocument::SkipWhite()
+void cHTMLDocument::SkipDocumentWhitespace()
 {
 	std::string *s = &FLD(std::string, 0x180);
 	while (F90A929(s, f_0x194))

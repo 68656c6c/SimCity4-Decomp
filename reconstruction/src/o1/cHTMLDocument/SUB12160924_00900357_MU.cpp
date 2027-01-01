@@ -1,5 +1,5 @@
 // flags: o1
-// The in-game browser view object: its Release/teardown method (names inferred).
+// The in-game browser view object: its Shutdown/teardown method (names inferred, except the methods known from the Mac builds).
 #include <vector>
 
 class cObjV_00900357
@@ -73,11 +73,11 @@ public:
 	H7TreeB_00900357 listeners;              // +0x198
 	char pad_0x1a0[0x1a4 - 0x1a0];
 	cRel_00900357 *ref1a4;                   // +0x1a4
-	bool Release();   // 0x00900357
+	bool Shutdown();   // 0x00900357
 };
 
 #pragma code_seg(".text$00900357")
-bool cHtmlViewR_00900357::Release()
+bool cHtmlViewR_00900357::Shutdown()
 {
 	if (active)
 	{

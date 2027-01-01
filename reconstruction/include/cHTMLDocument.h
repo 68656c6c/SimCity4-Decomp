@@ -47,15 +47,15 @@ public:
 	virtual cHTMLBODY *GetBody();
 	virtual cHTMLElement *FindAnchor(const cIGZString &name);   // 0x008FE89E
 	virtual bool IsLaidOut();
-	virtual void SetLaidOut(bool value);
+	virtual void MarkPageLayoutStatus(bool value);
 	virtual void RequestImage(cHTMLImageRequester *requester, const cRZString &url);   // 0x009059FC
-	virtual void vfn_0x44();
-	virtual int vfn_0x48();
-	virtual int vfn_0x4c();
-	virtual bool NeedsTimer();
-	virtual bool vfn_0x54(cRZString &url);
-	virtual void vfn_0x58(cRZString &fontName, uint32_t &fontSize);
-	virtual void vfn_0x5c(cRZString &fontName, uint32_t &fontSize);
+	virtual void InvalidateVisual();
+	virtual int GetActiveLinkColor();
+	virtual int GetVisitedLinkColor();
+	virtual bool IsBlinkingPresent();
+	virtual bool GetBaseURL(cRZString &url);
+	virtual void GetDefaultVariableWidthFontInfo(cRZString &fontName, uint32_t &fontSize);
+	virtual void GetDefaultFixedWidthFontInfo(cRZString &fontName, uint32_t &fontSize);
 
 	bool Init(cGZWinHTML *window, cIGZWWWSystem *system, const cRZString &baseURL);   // 0x009007CA
 	bool Shutdown();                           // 0x00900357
@@ -75,7 +75,7 @@ public:
 	bool SkipA(cHtmlSink *sink);
 	bool ListA(cHtmlSink *sink);
 	bool ListB(cHtmlSink *sink);
-	bool ItemC(cHtmlSink *sink);
+	bool ParseOPTION(cHtmlSink *sink);
 	bool ParseX();
 	bool ParseBLOCK(cHTMLElement *item);  // 0x00907135 (F907135)
 	bool ParseV(cHtmlSink *sink);
@@ -88,21 +88,19 @@ public:
 	bool ParseSpan(cHtmlSink *sink);
 	bool ParseList2(cHtmlSink *sink);
 	bool TokenEq();
-	bool DispatchC(int arg);
-	bool ParseAnchor(cHtmlSink *sink);
-	bool F900A58(int arg);
+	bool ParseSPECIAL(int arg);
+	bool ParseA(cHtmlSink *sink);
+	bool ParseIMG(int arg);
 	bool F8FF725(int arg);
 	bool F9075FD(int arg);
-	bool ParseMap(cHtmlSink *sink);
+	bool ParseMAP(cHtmlSink *sink);
 	void EndTagX(const char *a, const char *b);   // 0x008FF7FD
 	bool ParseAREA(cHTMLElement *item);   // 0x0090083A
 	bool ParseU(cHtmlSink *sink);
 	bool ParseY(cHTMLElement *item);
-	bool ParseZ(cHtmlSink *sink);
-	bool ParseW(int arg);
+	bool ParseSELECT(cHtmlSink *sink);
+	bool ParseDIV(int arg);
 	bool FindAttribute(const char *name, cRZString *out, int flag);  // 0x0090072C
-	bool SkipTo(int c);
-	bool Reload();
 	void Reset();   // 0x00902D28
 	void Update();  // 0x00900E5F
 	bool IsEqualsToken();
@@ -110,7 +108,7 @@ public:
 	bool EndTagB(int arg);
 	bool EndTagC(int arg);
 	bool TokenAny(int arg);
-	bool DispatchA(int arg);
+	bool ParseFORMCTRL(int arg);
 	bool DispatchB(int arg);
 
 	std::map<cRZString, tURLToImageMapItem *> urlToImageMap;   // +0x08

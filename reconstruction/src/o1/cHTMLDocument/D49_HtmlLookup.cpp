@@ -4,7 +4,7 @@
 // NM 00907CCA cHTMLDocument::AddChild: orig 161 B, ours 161 B, 2 diff lines; only add esi,0x100 where the original has lea eax,[esi+0x100] (this must stay live after the call)
 // NM 008FFAC2 cHTMLDocument::NextText: orig 314 B, ours 280 B, 28 diff lines; size cached in ebx where original reloads; 11% short
 // NM 008FFF91 cHTMLDocument::ParseHttpHeader: orig 423 B, ours 384 B, 29 diff lines; loop/branch layout, 9% short
-// NM 008FF8AB cHTMLDocument::Lookup: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
+// NM 008FF8AB cHTMLDocument::CreateBullet: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
 // NM 00905AC5 cHTMLDocument::cHTMLDocument: orig 555 B, ours 557 B, 13 diff lines; member-init store order
 #include <new>
 #include <list>
@@ -15,7 +15,7 @@
 #include "cRZString.h"
 #include "cHtmlSink.h"
 
-// ---- cHTMLDocument model (names inferred) ----
+// ---- cHTMLDocument model (names inferred, except the methods known from the Mac builds) ----
 
 class cHTMLElement
 {
@@ -35,7 +35,7 @@ class cHTMLDocument { public:
     virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
     virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void M40(cHTMLElement *q, cRZString *bg);
-	bool BodyTag();   // 0x907E42
+	bool ParseBODY();   // 0x907E42
 	bool F906ACD();
 	bool F905EA7(cHTMLElement *i);
 	bool F906C26(cHTMLElement *i);
@@ -50,27 +50,27 @@ class cHTMLDocument { public:
 	bool StateB(cHtmlSink *sink);
 	bool StateC(cHtmlSink *sink);
 	bool ParseTR(cHtmlSink *sink);
-	bool FontLike(cHTMLElement *item);   // 0x90727D
+	bool ParseFONTSTYLE(cHTMLElement *item);   // 0x90727D
 	bool F906985(cHTMLElement *item);
-	bool F907C3E(cHTMLElement *item);
-	bool F906E59(cHTMLElement *item);
-	bool F905FED(cHTMLElement *item, int n);
-	bool F9063E6(cHTMLElement *item);
+	bool ParseSPECIAL(cHTMLElement *item);
+	bool ParseFORMCTRL(cHTMLElement *item);
+	bool ParseLI(cHTMLElement *item, int n);
+	bool ParseTH(cHTMLElement *item);
 	bool F9061DC(cHTMLElement *item);
 	bool F906D9B(cHTMLElement *item);
 	bool F906C6B(cHTMLElement *item);
-	bool F906D32(cHTMLElement *item);
+	bool ParseDIV(cHTMLElement *item);
 	bool F9066A3(cHTMLElement *item);
 	bool F906A5D(cHTMLElement *item);
 	bool F90614F(cHTMLElement *item);
-	bool F90097A(cHTMLElement *item);
+	bool ParseHR(cHTMLElement *item);
 	bool F906754(cHTMLElement *item);
 	bool F906F1D(cHTMLElement *item);
 	bool F906D22(cHTMLElement *item);
 	bool ParseTABLE(cHTMLElement *item);
-	bool F8FFAC2();   // M8FFAC2
-	bool F8FFF91();
-	cHTMLElement *Lookup(int key);
+	bool ParseCDATA();   // 0x008FFAC2
+	bool ParseSGMLDocumentType();
+	cHTMLElement *CreateBullet(int key);
 	void ParseFLOW(cHTMLElement *item);
 	void Reset();     // 0x902D28
 	void Update();    // 0x900E5F
@@ -121,7 +121,7 @@ struct cHtmlImageItem : public cHTMLElement { cHtmlImageItem(); char unknown_0x2
 void ColorBox8D6CF0(void *surf, int a, int b, int c, int d, int col, int e);   // cdecl 0x8D6CF0
 
 #pragma code_seg(".text$008FF8AB")
-cHTMLElement *cHTMLDocument::Lookup(int key)
+cHTMLElement *cHTMLDocument::CreateBullet(int key)
 {
 	void *surf = 0;
 	int col = field_0x14c;

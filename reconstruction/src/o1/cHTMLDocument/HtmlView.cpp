@@ -1,5 +1,5 @@
 // flags: o1
-// Pieces of the HTML browser view class (names inferred): its interface
+// Pieces of the HTML browser view class (names inferred, except the methods known from the Mac builds): its interface
 // subobject (vtable 0x00ACD928) and a few helpers.
 #include <vector>
 #include "gzcom.h"
@@ -60,20 +60,20 @@ struct cHtmlView
 	cHtmlChild **childrenEnd;     // +0xCC
 	char pad_0xd0[0x1a4 - 0xd0];
 	cHtmlSvc *svc;                // +0x1A4
-	void F71C(int a, int b);      // 0x008FE71C
-	void F6D0();                  // 0x008FE6D0
+	void LoadFromImageFile(int a, int b);   // 0x008FE71C
+	void InvalidateVisual();      // 0x008FE6D0
 	cHtmlChild *F89E(int a);      // 0x008FE89E
 };
 
 #pragma code_seg(".text$008FE6D0")
-void cHtmlView::F6D0()
+void cHtmlView::InvalidateVisual()
 {
 	if (win2C)
 		win2C->W92();
 }
 
 #pragma code_seg(".text$008FE71C")
-void cHtmlView::F71C(int a, int b)
+void cHtmlView::LoadFromImageFile(int a, int b)
 {
 	if (!svc)
 	{

@@ -26,7 +26,7 @@ bool cGZWinHTML::GZPaint()
 		}
 		return true;
 	}
-	if (SetHTMLPaintArea()) document->SetLaidOut(false);
+	if (SetHTMLPaintArea()) document->MarkPageLayoutStatus(false);
 	if (body->backgroundColor) cGZWin::SetFillColor(*body->backgroundColor);
 	if (body->backgroundImage) {
 		if (member68->Lock(0x8010)) {
@@ -56,7 +56,7 @@ bool cGZWinHTML::GZPaint()
 		context->InitForFreshPainting();
 		body->Slot3(context);
 		body->Slot4();
-		document->SetLaidOut(true);
+		document->MarkPageLayoutStatus(true);
 		TestForPossibleScrollBarAdditionOrRemoval();
 	}
 	layout.InitForFreshPainting();

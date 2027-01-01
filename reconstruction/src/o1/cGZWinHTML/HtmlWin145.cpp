@@ -261,7 +261,7 @@ void cGZWinHTML::GetDocumentSize(cRZSize &size)
 			context->InitForFreshPainting();
 			body->Slot3(context);
 			body->Slot4();
-			document->SetLaidOut(true);
+			document->MarkPageLayoutStatus(true);
 			TestForPossibleScrollBarAdditionOrRemoval();
 		}
 		size.width = body->area.right;

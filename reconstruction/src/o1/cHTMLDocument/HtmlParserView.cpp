@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser state-machine glue (class name and member names inferred from the
+// HTML parser state-machine glue (names inferred, except the methods known from the Mac builds, from the
 // "ParseAREA"/"ParseIMG" strings; state at +0xE8, dirty flag at +0x28).
 #include <string>
 #include <set>
@@ -36,7 +36,7 @@ public:
 	int *Begin() { return *(int **)((char *)this + 0x1c); }
 	int *End() { return *(int **)((char *)this + 0x20); }
 };
-int RZStringToTagValue(cRZString *s);  // 0x008FE8D6 (cdecl, inferred name)
+int MakeOutputStyle(cRZString *s);     // 0x008FE8D6 (cdecl)
 extern std::set<int> gTagSet00B624E8;
 bool IsInTagSet(int tag, const std::set<int> &set);  // 0x008FEE4A (cdecl)
 
@@ -182,7 +182,7 @@ top:
 }
 
 #pragma code_seg(".text$009060DF")
-bool cHTMLDocument::ItemC(cHtmlSink *sink)
+bool cHTMLDocument::ParseOPTION(cHtmlSink *sink)
 {
 	bool ok = true;
 	cHtmlItemC *item = new cHtmlItemC;
@@ -216,7 +216,7 @@ bool cHTMLDocument::ParseX()
 }
 
 #pragma code_seg(".text$009065C5")
-bool cHTMLDocument::SkipTo(int c)
+bool cHTMLDocument::SkipUntilToken(int c)
 {
 	while (FLD(unsigned int, 0x194) < (unsigned int)(FLD(int, 0x188) - FLD(int, 0x184)))
 	{
@@ -228,7 +228,7 @@ bool cHTMLDocument::SkipTo(int c)
 }
 
 #pragma code_seg(".text$00905985")
-bool cHTMLDocument::Reload()
+bool cHTMLDocument::ParseTextDocument()
 {
 	cHtmlDoc *doc = FLD(cHtmlDoc *, 0x14);
 	if (doc)
@@ -262,12 +262,12 @@ bool cHTMLDocument::ParseY(cHTMLElement *item)
 }
 
 #pragma code_seg(".text$00906D32")
-bool cHTMLDocument::ParseW(int arg)
+bool cHTMLDocument::ParseDIV(int arg)
 {
 	cRZString tmp;
 	int value = FLD(int, 0x158);
 	if (FindAttribute("ALIGN", &tmp, 1))
-		value = RZStringToTagValue(&tmp);
+		value = MakeOutputStyle(&tmp);
 	return ParseDIVActual(arg, 0x70, value);
 }
 

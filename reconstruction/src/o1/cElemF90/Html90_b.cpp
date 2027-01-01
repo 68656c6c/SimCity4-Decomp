@@ -32,14 +32,14 @@ struct cViewF90 {
 	bool SetBase(const cRZString &s);
 	bool Init(cIGZUnknown *a, cIGZUnknown *b, const cRZString &s);
 	void Update();
-	bool TryAttr(const char *name, void *out, bool flag);
+	bool FindAttribute(const char *name, void *out, bool flag);
 	void EndTagX(const char *a, const char *b);   // 0x8FF7FD
-	bool ParseArea(cSinkF90 *sink);
-	bool ParseHref();
-	bool ParseImg(cSinkF90 *sink);
+	bool ParseAREA(cSinkF90 *sink);
+	bool ParseBASE();
+	bool ParseHR(cSinkF90 *sink);
 	bool ParseImage(cSinkF90 *sink);
-	bool ParseLink();
-	bool ParseMeta();
+	bool ParseLINK();
+	bool ParseMETA();
 };
 struct sKeyF90 { void *vp; std::string s; unsigned rc; sKeyF90(const char *p); };   // 0x408480
 struct ItF90 { void *n; void *c; ItF90(void *a, void *b) : n(a), c(b) {} ItF90(const ItF90 &o) : n(o.n), c(o.c) {} };
@@ -57,7 +57,7 @@ cElemF90 &cElemF90::operator=(const cElemF90 &o)
 	return *this;
 }
 #pragma code_seg(".text$0090072C")
-bool cViewF90::TryAttr(const char *name, void *out, bool flag)
+bool cViewF90::FindAttribute(const char *name, void *out, bool flag)
 {
 	cTreeF90 *tree;
 	void *n;

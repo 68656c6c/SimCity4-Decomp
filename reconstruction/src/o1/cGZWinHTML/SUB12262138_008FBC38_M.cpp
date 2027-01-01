@@ -42,7 +42,7 @@ bool cGZWinHTML::InternalSetDocument(const std::string &text, const cRZString &b
 	}
 
 	documentLock.Lock();
-	if (newDocument->NeedsTimer())
+	if (newDocument->IsBlinkingPresent())
 	{
 		if (!refreshTimer.IsRunning())
 		{

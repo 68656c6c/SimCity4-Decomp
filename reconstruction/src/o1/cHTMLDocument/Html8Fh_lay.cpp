@@ -1,6 +1,6 @@
 // flags: o1
 // Two methods of a layout-like class with a 7-entry int array at +0x1A8 (names
-// inferred). Both clamp the count to 7 through a reference-returning min; 0x462D10
+// inferred, except the methods known from the Mac builds). Both clamp the count to 7 through a reference-returning min; 0x462D10
 // is a three-argument copy (first, last, result), declared here under a private name.
 void H7CopyInts(const void *first, const void *last, void *result);   // 0x00462D10
 
@@ -12,8 +12,8 @@ template<class T> inline const T &H7Min(const T &a, const T &b)
 class H7Lay
 {
 public:
-	int Pull(int *src, int n);       // 0x008FEE66: copies this->arr[0..k) out, zeroes src[k..n)
-	void Push(int *src, int n);      // 0x008FEEB8: copies src[0..k) into this->arr
+	int GetFontSizeTable(int *src, int n);   // 0x008FEE66: copies this->arr[0..k) out, zeroes src[k..n)
+	void SetFontSizeTable(int *src, int n);   // 0x008FEEB8: copies src[0..k) into this->arr
 	char unknown_0x00[0x54];
 	int f54;
 	char pad_0x58[0x6C - 0x58];
@@ -23,7 +23,7 @@ public:
 };
 
 #pragma code_seg(".text$008FEE66")
-int H7Lay::Pull(int *src, int n)
+int H7Lay::GetFontSizeTable(int *src, int n)
 {
 	int seven = 7;
 	int k = H7Min(n, seven);
@@ -35,7 +35,7 @@ int H7Lay::Pull(int *src, int n)
 }
 
 #pragma code_seg(".text$008FEEB8")
-void H7Lay::Push(int *src, int n)
+void H7Lay::SetFontSizeTable(int *src, int n)
 {
 	int seven = 7;
 	int k = H7Min(n, seven);

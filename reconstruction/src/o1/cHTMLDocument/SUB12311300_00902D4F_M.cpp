@@ -31,7 +31,7 @@ typedef std::hash_map<cRZString, long, HasherH, EqH> cHtmlTagTable;
 extern cHtmlTagTable gHtmlTagTable;   // 0x00B624A4
 
 #pragma code_seg(".text$00902D4F")
-void InitHtmlTagTable()
+void InitTagList()
 {
 	gHtmlTagTable.insert(cHtmlTagTable::value_type("!DOCTYPE", 2));
 	gHtmlTagTable.insert(cHtmlTagTable::value_type("HTML", 4));

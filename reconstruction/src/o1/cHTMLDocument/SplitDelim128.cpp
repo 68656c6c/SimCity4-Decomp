@@ -8,10 +8,10 @@
 
 bool F90A929(const cRZString *s, unsigned idx);      // 0x0090A929
 unsigned F90A947(const cRZString *s, unsigned idx);  // 0x0090A947
-void TrimString(cRZString *s);   // 0x008FEB74
+void StripWhiteSpace(cRZString *s);   // 0x008FEB74
 
 #pragma code_seg(".text$00900138")
-void SplitAtDelimiter(cRZString *s, cRZString *out)
+void SplitTag(cRZString *s, cRZString *out)
 {
 	unsigned len = s->size();
 	unsigned i = 0;
@@ -31,8 +31,8 @@ void SplitAtDelimiter(cRZString *s, cRZString *out)
 	}
 	out->erase(0, (unsigned)-1);
 done:
-	TrimString(s);
+	StripWhiteSpace(s);
 	s->MakeUpper();
-	TrimString(out);
+	StripWhiteSpace(out);
 }
 #pragma code_seg()

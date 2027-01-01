@@ -68,7 +68,7 @@ public:
 	virtual bool vfn_0x28_008FFF91() = 0;
 
 	void GetToken_008FFF91(bool atEnd);
-	bool ParseDocumentType();
+	bool ParseSGMLDocumentType();
 	bool ParseText_008FFF91();        // 0x008FFAC2
 	void ReadAttributes_008FFF91();   // 0x009056DA
 
@@ -90,7 +90,7 @@ protected:
 };
 
 #pragma code_seg(".text$008FFF91")
-bool cHTMLDocument_008FFF91::ParseDocumentType()
+bool cHTMLDocument_008FFF91::ParseSGMLDocumentType()
 {
 	cRZString kind(tagRest.Left(4));
 	kind.MakeUpper();
