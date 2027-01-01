@@ -9,12 +9,11 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-#include "cRZCriticalSection.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessage2.h"
 #include "cIGZMessageServer2.h"
 #include "cGZThreadService.h"
-#include "cRZThreadObj.h"
+#include "cThreadServiceState.h"
 
 class cIGZMessage2Standard : public cIGZMessage2
 {
@@ -89,20 +88,6 @@ public:
 };
 class cIGZMessageTarget2;
 cIGZMessageServer2 *GetMessageServer2();   // 0x00913BC3
-
-class cThreadServiceState
-{
-public:
-	cThreadServiceState();    // 0x00984FA0
-	~cThreadServiceState();   // 0x00984FC4
-
-	bool running;             // +0x00
-	void *changeHandle;       // +0x04
-	void *wakeEvent;          // +0x08
-	cRZThreadObj thread;      // +0x0C
-	bool stopRequested;       // +0x14
-	cRZCriticalSection lock;  // +0x18
-};
 
 // Adds a reference to a new object and returns it; the caller releases it.
 __forceinline cIGZMessage2 *AddReference_009851F9(cIGZMessage2 *object)

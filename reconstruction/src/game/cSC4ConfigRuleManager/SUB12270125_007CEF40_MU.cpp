@@ -2,7 +2,7 @@
 #include <bitset>
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZTextFile.h"
 #include <time.h>
 class cRZDate_007CEF40
 {
@@ -52,13 +52,6 @@ inline int cRZTime_007CEF40::GetMinute() const
 		seconds += 3600;
 	return seconds % 3600 / 60;
 }
-class cRZTextFile_007CEF40
-{
-public:
-	virtual void vfn_0x00_007CEF40(); virtual void vfn_0x04_007CEF40(); virtual void vfn_0x08_007CEF40(); virtual void vfn_0x0c_007CEF40();
-	virtual bool IsOpen();                           // +0x10
-	bool WriteLine(const char *text, uint32_t length);   // 0x9306DE
-};
 namespace nSCRes
 {
 	struct tNamedValue_007CEF40 { const char *name; int value; };
@@ -79,7 +72,7 @@ public:
 	std::vector<float> numbers;                      // +0x34
 	char pad_0x40[0x58 - 0x40];
 	cRZString lineBuffer;                            // +0x58
-	cRZTextFile_007CEF40 logFile;                             // +0x6c
+	cRZTextFile logFile;                             // +0x6c
 };
 #define LOG_LINE_007CEF40(args) \
 	if (logFile.IsOpen()) \

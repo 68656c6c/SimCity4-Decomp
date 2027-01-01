@@ -1,27 +1,7 @@
 #include "cFPUGuard.h"
-
-struct lua_State_008B6C80;
+#include "cSCLua.h"
 
 // scoped switch of the x87 precision control (name inferred)
-
-class cSCLua_008B6C80
-{
-public:
-	virtual void vfn_0x0_008B6C80();
-	virtual void vfn_0x4_008B6C80();
-	virtual void vfn_0x8_008B6C80();
-	virtual void vfn_0xc_008B6C80();
-	virtual void vfn_0x10_008B6C80();
-	virtual void vfn_0x14_008B6C80();
-	virtual void vfn_0x18_008B6C80();
-	virtual void vfn_0x1c_008B6C80();
-	virtual void vfn_0x20_008B6C80();
-	virtual void vfn_0x24_008B6C80();
-	virtual void vfn_0x28_008B6C80();
-	virtual bool IsValid();   // slot 11
-	int tag;
-	lua_State_008B6C80 *L;
-};
 
 class cLuaMainBase_008B6C80
 {
@@ -30,13 +10,13 @@ public:
 	int x;
 };
 
-class cGZLua5Thread_008B6C80 : public cLuaMainBase_008B6C80, public cSCLua_008B6C80
+class cGZLua5Thread_008B6C80 : public cLuaMainBase_008B6C80, public cSCLua
 {
 public:
 	bool IsValid();
 };
 
-__forceinline cSCLua_008B6C80 *LuaHostOf_008B6C80(lua_State_008B6C80 *L) { return ((cSCLua_008B6C80 **)L)[-1]; }
+__forceinline cSCLua *LuaHostOf_008B6C80(lua_State *L) { return ((cSCLua **)L)[-1]; }
 
 #pragma code_seg(".text$008B6C80")
 bool cGZLua5Thread_008B6C80::IsValid()

@@ -2,6 +2,7 @@
 #include <list>
 #include <vector>
 #include "cRZTimer.h"
+#include "cRZThread.h"
 
 class cRZCriticalSection
 {
@@ -39,14 +40,7 @@ struct cSC4ModelLoadSink_0048E170
 
 struct cThing_0048EAD0_0048E170 { void SetZoom(unsigned); };
 
-struct cRZThread_0048E170
-{
-    virtual void vfn_0x00_0048E170(); virtual void vfn_0x04_0048E170(); virtual void vfn_0x08_0048E170(); virtual void vfn_0x0c_0048E170();
-    virtual void Wake();
-    char pad[4];
-};
-
-enum eCommand_0048E170 { kCmdProcessQueue, kCmdSetZoom, kCmdWakeThread, kCmdBeginSink, kCmdEndSink };
+enum eCommand_0048E170 { kCmdProcessQueue, kCmdSetZoom, kCmdSuspendThread, kCmdBeginSink, kCmdEndSink };
 
 struct cCellPoint_0048E170 { int x, z; };
 struct tLoadTask_0048E170 { int kind, state, speed; int left, top, right, bottom; cCellPoint_0048E170 center; };
@@ -62,7 +56,7 @@ struct cSC4ModelBackgroundLoader_0048E170
     bool sinkActive;                    // +0x29
     char pad_0x2a[0x1e];
     cRZTimer timer;                     // +0x48
-    cRZThread_0048E170 thread;                   // +0x60
+    cRZThread thread;                   // +0x60
     char pad_0x68[0x4];
     cRZCriticalSection cs;              // +0x6c
     std::list<tLoadTask_0048E170> tasks;         // +0x74
@@ -100,10 +94,10 @@ void cSC4ModelBackgroundLoader_0048E170::ProcessBackgroundThreadToMainThreadComm
         case kCmdSetZoom:
             thing->SetZoom(zoom);
             break;
-        case kCmdWakeThread:
+        case kCmdSuspendThread:
             if (tasks.empty() && threadState != 2)
             {
-                thread.Wake();
+                thread.Suspend();
                 threadState = 2;
             }
             break;

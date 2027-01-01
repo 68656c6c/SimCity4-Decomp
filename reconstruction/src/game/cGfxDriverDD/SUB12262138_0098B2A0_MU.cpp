@@ -1,55 +1,12 @@
 // The DirectDraw graphics driver's window-side class (names inferred): the
 // concrete cGfxDriverDD_0098B2A0 (vtables 0x00ADAB84, 0x00ADAB6C, 0x00ADAA58, 0x00ADA9F8,
 // 0x00ADA9C8, 0x00ADA9B8, 0x00ADA9A8, 0x00ADA958, 0x00ADA93C) over the abstract
-// cGfxDriverBase_0098B2A0 (constructor 0x0098FDC0), a cRZSystemService_0098B2A0 with five
+// cGfxDriverBase_0098B2A0 (constructor 0x0098FDC0), a cRZSystemService with five
 // interfaces at +0x1C..+0x2C. Slot names are the slot numbers.
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZTimer.h"
 #include "cIGZFramework.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_0098B2A0() = 0;
-	virtual void SetServiceID_0098B2A0(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_0098B2A0() = 0;
-	virtual bool IsServiceRunning_0098B2A0() = 0;
-	virtual void SetServiceRunning_0098B2A0(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_0098B2A0(uint32_t tickCount) = 0;
-	virtual bool OnIdle_0098B2A0(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_0098B2A0() = 0;
-};
-
-class cRZSystemService_0098B2A0 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_0098B2A0(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService_0098B2A0();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID_0098B2A0();
-	virtual void SetServiceID_0098B2A0(uint32_t id);
-	virtual int32_t GetServicePriority_0098B2A0();
-	virtual bool IsServiceRunning_0098B2A0();
-	virtual void SetServiceRunning_0098B2A0(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick_0098B2A0(uint32_t tickCount);
-	virtual bool OnIdle_0098B2A0(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_0098B2A0();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
 
 struct cGfxMode_0098B2A0 { int32_t width, height, bits; };
 struct cGfxModeDesc_0098B2A0 { uint32_t d0, d1, d2, bits, r0, r1, r2, r3; uint8_t pad[0x2d - 0x20]; uint8_t b2d, b2e, b2f; uint32_t d30; };
@@ -79,6 +36,7 @@ extern int32_t g_b17ae8_0098B2A0;   // 0x00B17AE8
 #include <map>
 #include <vector>
 #include "cRZCriticalSection.h"
+#include "cRZSystemService.h"
 void *RZSTLAlloc_0098B2A0(uint32_t bytes);   // 0x0090CF54
 
 class cGfxMsgInfo_0098B2A0 : public cIGZUnknown
@@ -433,7 +391,7 @@ public:
 	virtual bool g05_0098B2A0(uint32_t idx, int a, int b, int c, int d, int e) = 0;
 	virtual bool g06_0098B2A0(uint32_t a, uint32_t b) = 0;
 };
-class cGfxDriverBase_0098B2A0 : public cRZSystemService_0098B2A0, public cIGfxA_0098B2A0, public cIGfxB_0098B2A0, public cIGfxC_0098B2A0, public cIGfxD_0098B2A0, public cIGfxE_0098B2A0
+class cGfxDriverBase_0098B2A0 : public cRZSystemService, public cIGfxA_0098B2A0, public cIGfxB_0098B2A0, public cIGfxC_0098B2A0, public cIGfxD_0098B2A0, public cIGfxE_0098B2A0
 {
 public:
 	cGfxDriverBase_0098B2A0();   // 0x0098FDC0
@@ -443,7 +401,7 @@ public:
 	virtual uint32_t Release();   // 0x005C1F90
 	virtual bool Init();   // 0x00990880
 	virtual bool Shutdown();   // 0x0098FCE0
-	virtual bool OnTick_0098B2A0(uint32_t tickCount);   // 0x0098DF90
+	virtual bool OnTick(uint32_t tickCount);   // 0x0098DF90
 	virtual bool x13_0098B2A0(bool v);   // 0x0098E790
 	bool ReleaseAll_0098B2A0();   // 0x0098FBE0
 	virtual void a03_0098B2A0();

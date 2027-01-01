@@ -1,52 +1,9 @@
 #include <string.h>
 #include "cRZUnknown.h"
+#include "cRZSystemService.h"
 
 extern "C" __declspec(dllimport) void *__stdcall LoadLibraryA_0081F4A0(const char *fileName);
 extern "C" __declspec(dllimport) void *__stdcall GetProcAddress_0081F4A0(void *module, const char *procName);
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_0081F4A0() = 0;
-	virtual void SetServiceID_0081F4A0(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_0081F4A0() = 0;
-	virtual bool IsServiceRunning_0081F4A0() = 0;
-	virtual void SetServiceRunning_0081F4A0(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_0081F4A0(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_0081F4A0(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_0081F4A0() = 0;
-};
-
-class cRZSystemService_0081F4A0 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_0081F4A0(uint32_t id, int32_t priority);
-	cRZSystemService_0081F4A0(uint32_t id, int32_t priority, int32_t tickPriority);
-	virtual ~cRZSystemService_0081F4A0();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID_0081F4A0();
-	virtual void SetServiceID_0081F4A0(uint32_t id);
-	virtual int32_t GetServicePriority_0081F4A0();
-	virtual bool IsServiceRunning_0081F4A0();
-	virtual void SetServiceRunning_0081F4A0(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick_0081F4A0(int32_t totalTickFrames);
-	virtual bool OnIdle_0081F4A0(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_0081F4A0();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
 
 // The Winsock start-up data (WSAStartup gets its address in Init, 0x0081F5E0).
 struct sWinsockData_0081F4A0
@@ -87,7 +44,7 @@ struct sRASLibrary_0081F4A0
 	void *hangUp;
 };
 
-class cNet_0081F4A0 : public cRZSystemService_0081F4A0
+class cNet_0081F4A0 : public cRZSystemService
 {
 public:
 	cNet_0081F4A0();
@@ -115,7 +72,7 @@ private:
 
 #pragma code_seg(".text$0081F4A0")
 cNet_0081F4A0::cNet_0081F4A0()
-	: cRZSystemService_0081F4A0(0x654383c9, 0),
+	: cRZSystemService(0x654383c9, 0),
 	  field_0x1c_0081F4A0(0),
 	  winsockStarted_0081F4A0(false),
 	  lastError(0),
