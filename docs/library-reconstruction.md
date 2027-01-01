@@ -143,7 +143,7 @@ sources with their target and evidence; the move itself follows the rules above.
 
 | Task | What | Evidence | Status |
 |---|---|---|---|
-| LR00 | Decide the target layout: a library folder inside each set (`src/<set>/<Library>/`, as EA MAD did) or one tree per library | owner's decision | open |
+| LR00 | Layout: the original tree (`src/SC4000/SC4Sim/...`), compiler flags kept per file. First change `tools/layout.py`, the build scripts and the tools that read the set folders, so that both layouts build during the move. Moves are mostly the integrator's job | owner's decision, 1 Jan 2027 | decided; tooling open |
 | **Intel region** | | | |
 | LR01 | `png\`: group its sources out of `src/icl/_unsorted`, anchored modules only | compile records | open |
 | LR02 | `jpeg\`: the same | compile records | open |
