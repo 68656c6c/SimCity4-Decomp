@@ -268,7 +268,7 @@ public:
 	virtual void a64() = 0;
 	virtual void a65() = 0;
 	virtual void a66() = 0;
-	virtual void a67() = 0;
+	virtual void OnCanvasShutdown() = 0;
 	virtual void a68() = 0;
 };
 class cIGfxB : public cIGZUnknown
@@ -535,7 +535,7 @@ bool cGfxMsgTarget::DoMessage(cGfxMsgInfo *m)
 		case 1:
 			{
 				cIGfxA *o = owner;
-				o->a67();
+				o->OnCanvasShutdown();
 			}
 			break;
 		case 7:

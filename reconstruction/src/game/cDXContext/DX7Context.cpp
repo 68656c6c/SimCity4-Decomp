@@ -126,8 +126,8 @@ public:
 	virtual IDDSurface7 *GetFrontSurface() = 0;
 	virtual IDDSurface7 *GetDepthSurface() = 0;
 	virtual long CreateSurfaces() = 0;
-	virtual void ReleaseSurfaces() = 0;
-	virtual long Present(long flags) = 0;
+	virtual void ShutdownDevice() = 0;
+	virtual long UpdateFrame(long flags) = 0;
 	virtual long RestoreAll() = 0;
 };
 
@@ -145,8 +145,8 @@ public:
 	virtual IDDSurface7 *GetFrontSurface();
 	virtual IDDSurface7 *GetDepthSurface();
 	virtual long CreateSurfaces();
-	virtual void ReleaseSurfaces();
-	virtual long Present(long flags);
+	virtual void ShutdownDevice();
+	virtual long UpdateFrame(long flags);
 	virtual long RestoreAll();
 	long Init();                                  // 0x0088BEC0
 	long Setup(int32_t deviceChoice, bool fullscreen, bool unknown, HWND hwnd, int32_t a5, int32_t a6, int32_t w, int32_t h);   // 0x0088BF50
@@ -193,7 +193,7 @@ cDXContext::cDXContext()
 #pragma code_seg(".text$0088C540")
 cDXContext::~cDXContext()
 {
-	static_cast<cIDXContext *>(this)->ReleaseSurfaces();
+	static_cast<cIDXContext *>(this)->ShutdownDevice();
 	if (d3d)
 	{
 		d3d->Release();
@@ -238,7 +238,7 @@ long __stdcall CopyZBufferFormat(const sDDPixelFormat *format, sDDPixelFormat *o
 }
 
 #pragma code_seg(".text$0088C3A0")
-void cDXContext::ReleaseSurfaces()
+void cDXContext::ShutdownDevice()
 {
 	if (device)
 	{
@@ -271,7 +271,7 @@ long cDXContext::RestoreAll()
 }
 
 #pragma code_seg(".text$0088C400")
-long cDXContext::Present(long flags)
+long cDXContext::UpdateFrame(long flags)
 {
 	if (unknown2C)
 		return front->Flip(NULL, flags);
@@ -383,7 +383,7 @@ long CreateDXContextEx(int32_t choice, bool fullscreen, bool flag, HWND hwnd, in
 #pragma code_seg(".text$0088BFC0")
 long cDXContext::CreateSurfaces()
 {
-	ReleaseSurfaces();
+	ShutdownDevice();
 	long hr;
 	if (isHardware)
 		hr = dd->SetCooperativeLevel(window, 0x11);

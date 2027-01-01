@@ -232,8 +232,8 @@ public:
 	virtual IDDSurface7 *GetFrontSurface();
 	virtual IDDSurface7 *GetDepthSurface();
 	virtual long CreateSurfaces();
-	virtual void ReleaseSurfaces();
-	virtual long Present(long flags);   // slot 10, 0x0088C400 pops 4
+	virtual void ShutdownDevice();
+	virtual long UpdateFrame(long flags);   // slot 10, 0x0088C400 pops 4
 	virtual long RestoreAll();
 };
 typedef const void *voidcp;
@@ -288,8 +288,8 @@ public:
 	virtual void LightModelAmbient(float r, float g, float b, float a);
 	virtual void Light(uint32_t light, uint32_t gdLightParam, const float *params);
 	virtual void Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular);
-	virtual void Material(uint32_t gdMaterialParam, const float *params);
-	virtual void Material(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess);
+	virtual void MaterialColor(uint32_t gdMaterialParam, const float *params);
+	virtual void MaterialColor(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess);
 	virtual void Unused08(uint32_t, uint32_t);
 	virtual void Unused09(uint32_t, uint32_t);
 	virtual void DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count);

@@ -125,8 +125,8 @@ public:
     bool Unproject(const Vec3 &screenPoint, Vec3 *worldPoint);
     void UpdateViewTransform();
     void UpdateProjection();
-    cS3DTransform &GetViewTransform();
-    const Matrix4 &GetProjection();
+    cS3DTransform &ViewXform();
+    const Matrix4 &ProjectionMatrix();
 
     void *vtable;               // +0x0, TODO(layout): vtable 00ABD2C4, its slots are not declared here
     int field_0x4;
@@ -244,7 +244,7 @@ bool cS3DCamera::Project(const Vec3 &worldPoint, Vec3 *screenPoint)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007FFED0")
-cS3DTransform &cS3DCamera::GetViewTransform()
+cS3DTransform &cS3DCamera::ViewXform()
 {
     if (viewSerial != world.serial)
         UpdateViewTransform();
@@ -252,7 +252,7 @@ cS3DTransform &cS3DCamera::GetViewTransform()
 }
 #pragma code_seg()
 #pragma code_seg(".text$007FFEF0")
-const Matrix4 &cS3DCamera::GetProjection()
+const Matrix4 &cS3DCamera::ProjectionMatrix()
 {
     if (projectionSerial != projectionChanges)
         UpdateProjection();

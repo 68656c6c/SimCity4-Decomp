@@ -70,7 +70,7 @@ struct Obj7
 	Obj7 *fn8AF100(uint32_t f);
 	void fn8AF840();
 	void fn8AF8A0();
-	void fn8AF930();
+	void DoRequestClose();
 	char unknown_0x00[0x12c]; cI12c *field_0x12c; char unknown_0x130[0x8]; uint32_t field_0x138; char unknown_0x13c[0x18]; int field_0x154;
 	char unknown_0x158[0x9]; uint8_t field_0x161;
 };
@@ -85,7 +85,7 @@ Obj7 *Obj7::fn8AF100(uint32_t f)
 }
 
 #pragma code_seg(".text$008AF640")
-cWinV *__cdecl Find8AF640(uint32_t id)
+cWinV *__cdecl FindLuaScriptViewWindow(uint32_t id)
 {
 	Ctx8AEA10 c;
 	c.id = id;
@@ -128,7 +128,7 @@ void Obj7::fn8AF8A0()
 }
 
 #pragma code_seg(".text$008AF930")
-void Obj7::fn8AF930()
+void Obj7::DoRequestClose()
 {
 	cSvc5P s;
 	if (s.p)

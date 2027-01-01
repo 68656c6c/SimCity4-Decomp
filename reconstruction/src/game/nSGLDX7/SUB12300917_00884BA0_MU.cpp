@@ -65,7 +65,7 @@ void cGDriver::Flush()
 		else
 		{
 			EndScene();
-			thisPtr->ReleaseSurfaces();
+			thisPtr->ShutdownDevice();
 		}
 	}
 	else if (deviceState >= 0)
@@ -74,7 +74,7 @@ void cGDriver::Flush()
 		if (hr < 0)
 			lastError = MapHR(hr);
 		EndScene();
-		thisPtr->Present(0);
+		thisPtr->UpdateFrame(0);
 		presented = true;
 	}
 	else if (!notReady)
@@ -97,7 +97,7 @@ void cGDriver::Flush()
 		surfB.Clear();
 		frontSurface.Clear();
 		surfA.Clear();
-		thisPtr->ReleaseSurfaces();
+		thisPtr->ShutdownDevice();
 	}
 
 	// the frame is out: get ready for the next one

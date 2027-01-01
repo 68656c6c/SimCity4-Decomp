@@ -21,11 +21,11 @@ struct TextA
 	char unknown_0x00[0xe8];
 	const char *begin;
 	const char *end;
-	void f994B08(Cnt *c);
+	void SetCompositionCaretPosition(Cnt *c);
 };
 
 #pragma code_seg(".text$00994B08")
-void TextA::f994B08(Cnt *c)
+void TextA::SetCompositionCaretPosition(Cnt *c)
 {
 	unsigned i = 0;
 	if (c)
@@ -43,11 +43,11 @@ struct Src { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 	virtual void v4(); virtual void v5(); virtual uint32_t g18(); virtual uint32_t g1c(); };
 struct WinB : S0C4
 {
-	void f994E8C(Src *s, uint32_t x);
+	void SetText(Src *s, uint32_t x);
 	void SetCaption(uint32_t a);
 };
 #pragma code_seg(".text$00994E8C")
-void WinB::f994E8C(Src *s, uint32_t x)
+void WinB::SetText(Src *s, uint32_t x)
 {
 	m(s->g18(), s->g1c(), x);
 }

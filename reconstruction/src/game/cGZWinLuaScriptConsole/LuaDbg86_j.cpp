@@ -47,10 +47,10 @@ struct cIMsg4 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual uint32_t GetType() = 0; };
 struct B0y { virtual void v0(); char unknown_0x04[0x124]; };
-struct SecY { virtual void s0(); virtual bool OnMsg(cIMsg4 *m); };
+struct SecY { virtual void s0(); virtual bool DoMessage(cIMsg4 *m); };
 struct DbgWin2 : B0y, SecY
 {
-	virtual bool OnMsg(cIMsg4 *m);
+	virtual bool DoMessage(cIMsg4 *m);
 	void B8b3550();
 };
 struct WinYB : Fill<155> { virtual void s155() = 0; };
@@ -62,7 +62,7 @@ struct WinY : WinYB
 	int pad130;
 	int f134;
 	bool DoMessageBase8aea60(cGZMessage *m);
-	bool DoMsg8B5960(cGZMessage *m);
+	bool DoMessage(cGZMessage *m);
 };
 struct Obj2c
 {
@@ -74,7 +74,7 @@ struct Obj2c
 struct ZZ { void Body8B61C0(); ZZ *Del8B6530(uint32_t f); };
 struct WinW { void Fn8b66e0(int a, const Obj2c &o); void F8B69A0(int a); };
 #pragma code_seg(".text$008B4580")
-bool DbgWin2::OnMsg(cIMsg4 *m)
+bool DbgWin2::DoMessage(cIMsg4 *m)
 {
 	uint32_t t = m->GetType();
 	if (t == 0x6ba990d8 || t == 0xcba990d3 || t == 0xebaaf9be)
@@ -82,7 +82,7 @@ bool DbgWin2::OnMsg(cIMsg4 *m)
 	return true;
 }
 #pragma code_seg(".text$008B5960")
-bool WinY::DoMsg8B5960(cGZMessage *m)
+bool WinY::DoMessage(cGZMessage *m)
 {
 	if (m->type != 0x9a1552d4)
 		return DoMessageBase8aea60(m);

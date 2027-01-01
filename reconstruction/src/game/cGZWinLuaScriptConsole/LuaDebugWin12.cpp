@@ -17,8 +17,8 @@ struct Obj13
 	int Get8B09E0();
 	void Tail8B3550();
 	void *Create8B10D0_dummy;
-	void fn8B10F0();
-	void fn8B3750();
+	void DoRequestViewLuaScript();
+	void DoRequestCloseLuaScript();
 	Obj13 *Body8B2BD0();
 	Obj13 *fn8B37A0(uint32_t f);
 	void *AsIGZCommandGenerator();
@@ -32,7 +32,7 @@ struct Obj13
 cNew4c *Create8B10D0() { return new cNew4c; }
 
 #pragma code_seg(".text$008B10F0")
-void Obj13::fn8B10F0()
+void Obj13::DoRequestViewLuaScript()
 {
 	int r = Get8B09E0();
 	if (r != -1)
@@ -40,7 +40,7 @@ void Obj13::fn8B10F0()
 }
 
 #pragma code_seg(".text$008B3750")
-void Obj13::fn8B3750()
+void Obj13::DoRequestCloseLuaScript()
 {
 	int r = Get8B09E0();
 	if (r != -1)

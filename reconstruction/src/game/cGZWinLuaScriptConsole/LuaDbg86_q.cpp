@@ -286,16 +286,16 @@ struct WinR : cWinV
 	char unknown_0x0c[0x124];
 	cRZAutoRefCount<cIWC5> f130;
 	void B8b3550();
-	void Init8B43E0();
+	void PostInit();
 	bool B99a276(cGZMessage *m);
 	void F8b2960(int a, int b);
 	void F8b1110();
 	void F8b3750();
 	void F8b10f0();
-	bool DoMsg8B44A0(cGZMessage *m);
+	bool DoMessage(cGZMessage *m);
 };
 #pragma code_seg(".text$008B43E0")
-void WinR::Init8B43E0()
+void WinR::PostInit()
 {
 	if (!f130) {
 		GetChildAs(0x4ba2b021, 0xdaa6b9be, f130.AsPPVoid());
@@ -311,7 +311,7 @@ void WinR::Init8B43E0()
 	}
 }
 #pragma code_seg(".text$008B44A0")
-bool WinR::DoMsg8B44A0(cGZMessage *m)
+bool WinR::DoMessage(cGZMessage *m)
 {
 	switch (m->type) {
 	case 0x8ba2bc62:

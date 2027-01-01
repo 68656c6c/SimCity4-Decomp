@@ -160,8 +160,8 @@ public:
 	virtual bool Slot97(int32_t x, int32_t y, int32_t w, int32_t h) = 0;   // 97
 	virtual bool Slot98() = 0;   // 98
 	virtual void Slot99() = 0;   // 99
-	virtual bool Slot100(int32_t first, int32_t count, int32_t mode) = 0;   // 100
-	virtual bool Slot101(int32_t first, int32_t count, int32_t mode) = 0;   // 101
+	virtual bool DeleteColumns(int32_t first, int32_t count, int32_t mode) = 0;   // 100
+	virtual bool DeleteRows(int32_t first, int32_t count, int32_t mode) = 0;   // 101
 	virtual void Slot102() = 0;   // 102
 	virtual void Slot103() = 0;   // 103
 	virtual bool IsCellVisible(int32_t column, int32_t row) = 0;   // 104
@@ -324,8 +324,8 @@ public:
 	virtual bool Slot97(int32_t x, int32_t y, int32_t w, int32_t h);   // 97
 	virtual bool Slot98();   // 98
 	virtual void Slot99();   // 99
-	virtual bool Slot100(int32_t first, int32_t count, int32_t mode);   // 100
-	virtual bool Slot101(int32_t first, int32_t count, int32_t mode);   // 101
+	virtual bool DeleteColumns(int32_t first, int32_t count, int32_t mode);   // 100
+	virtual bool DeleteRows(int32_t first, int32_t count, int32_t mode);   // 101
 	virtual void Slot102();   // 102
 	virtual void Slot103();   // 103
 	virtual bool IsCellVisible(int32_t column, int32_t row);   // 104
@@ -654,7 +654,7 @@ bool cGZWinGrid::Slot84(int32_t a, int32_t b, cCellFormat *outFmt)
 }
 #pragma code_seg()
 #pragma code_seg(".text$009AE5AC")
-bool cGZWinGrid::Slot100(int32_t first, int32_t count, int32_t mode)
+bool cGZWinGrid::DeleteColumns(int32_t first, int32_t count, int32_t mode)
 {
 	if (mode == 0)
 		mode = 2;
@@ -697,7 +697,7 @@ bool cGZWinGrid::Slot100(int32_t first, int32_t count, int32_t mode)
 	return false;
 }
 #pragma code_seg(".text$009AE6DF")
-bool cGZWinGrid::Slot101(int32_t first, int32_t count, int32_t mode)
+bool cGZWinGrid::DeleteRows(int32_t first, int32_t count, int32_t mode)
 {
 	if (mode == 0)
 		mode = 3;
