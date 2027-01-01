@@ -1,62 +1,40 @@
-#include <vector>
-struct NetSegment_006274B0 { unsigned long first; unsigned long last; int kind; };
-struct NetTile_006274B0 { unsigned long x; unsigned long z; };
-struct HeightRange_006274B0 { float lo; float hi; };
-struct cSC4NetworkCellInfo_006274B0 {
-    char pad_0x00[0x58];
-    float heights[4];       // 0x58
-    HeightRange_006274B0 ranges[4];  // 0x68
-};
-struct BridgeSpan_006274B0 { float startHeight; float endHeight; int startSegment; int endSegment; };
-struct BridgeEnd_006274B0 { int startSegment; int endSegment; float startHeight; float endHeight; };
-class cSC4NetworkTool_006274B0 {
-public:
-    char pad_0x00[0x54];
-    NetSegment_006274B0* segments;           // 0x54
-    char pad_0x58[0x60 - 0x58];
-    NetTile_006274B0* tiles;                 // 0x60
-    char pad_0x64[0x78 - 0x64];
-    int segmentCount;               // 0x78
-    char pad_0x7c[0xe4 - 0x7c];
-    std::vector<BridgeSpan_006274B0> spans;  // 0xe4
-    cSC4NetworkCellInfo_006274B0* GetCellInfo_006274B0(unsigned long key);
-    void FlattenSpans(std::vector<BridgeEnd_006274B0>* out);
-};
+#include "cSC4NetworkTool.h"
+
 #pragma code_seg(".text$006274B0")
-void cSC4NetworkTool_006274B0::FlattenSpans(std::vector<BridgeEnd_006274B0>* out)
+void cSC4NetworkTool::CopyTunnelElevationConstraintsIntoCellInfo(std::vector<tImmovablePortion> &portions)
 {
-    for (std::vector<BridgeSpan_006274B0>::iterator it = spans.begin(), e = spans.end(); it != e; ++it)
+    for (std::vector<tTunnel>::iterator it = tunnels.begin(), e = tunnels.end(); it != e; ++it)
     {
-        if (it->endSegment >= segmentCount)
+        if (it->lastStep >= validStepCount)
             break;
-        BridgeEnd_006274B0 be;
-        be.startSegment = it->startSegment;
-        be.endSegment = it->endSegment;
-        be.startHeight = it->startHeight;
-        be.endHeight = it->endHeight;
-        out->push_back(be);
+        tImmovablePortion portion;
+        portion.firstStep = it->firstStep;
+        portion.lastStep = it->lastStep;
+        portion.startHeight = it->startAltitude;
+        portion.endHeight = it->endAltitude;
+        portions.push_back(portion);
         unsigned long t;
-        for (t = segments[it->startSegment].first; t <= segments[it->startSegment].last; t++)
+        for (t = steps[it->firstStep].first; t <= steps[it->firstStep].last; t++)
         {
-            unsigned long key = (tiles[t].z << 16) + tiles[t].x;
-            float h = it->startHeight;
-            cSC4NetworkCellInfo_006274B0* cell = GetCellInfo_006274B0(key);
+            unsigned long key = (draggedCells[t].y << 16) + draggedCells[t].x;
+            float h = it->startAltitude;
+            cSC4NetworkCellInfo* cell = GetCellInfo(key);
             for (int i = 0; i < 4; i++)
             {
-                cell->ranges[i].hi = h;
-                cell->ranges[i].lo = h;
+                cell->allowedHeights[i].high = h;
+                cell->allowedHeights[i].low = h;
                 cell->heights[i] = h;
             }
         }
-        for (t = segments[it->endSegment].first; t <= segments[it->endSegment].last; t++)
+        for (t = steps[it->lastStep].first; t <= steps[it->lastStep].last; t++)
         {
-            unsigned long key = (tiles[t].z << 16) + tiles[t].x;
-            float h = it->endHeight;
-            cSC4NetworkCellInfo_006274B0* cell = GetCellInfo_006274B0(key);
+            unsigned long key = (draggedCells[t].y << 16) + draggedCells[t].x;
+            float h = it->endAltitude;
+            cSC4NetworkCellInfo* cell = GetCellInfo(key);
             for (int i = 0; i < 4; i++)
             {
-                cell->ranges[i].hi = h;
-                cell->ranges[i].lo = h;
+                cell->allowedHeights[i].high = h;
+                cell->allowedHeights[i].low = h;
                 cell->heights[i] = h;
             }
         }

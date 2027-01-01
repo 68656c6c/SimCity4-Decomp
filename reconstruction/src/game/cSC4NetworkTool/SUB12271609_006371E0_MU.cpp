@@ -1,17 +1,7 @@
 // Puts the cells of the placed network pieces (intersections) into the list of solved cells.
 // The function name and the names tTileInfo_006371E0, baseTile, tileCodes and flipped are inferred.
-#include <vector>
-#include <hash_map>
 #include "tCellPoint.h"
-#include "tSolvedCell.h"
-
-struct tNetworkCellInfo_006371E0
-{
-	int x, z;
-	uint32_t networkFlags;       // +0x08
-	char pad_0x0c[0x52 - 0x0c];
-	bool field_0x52;
-};
+#include "cSC4NetworkTool.h"
 
 struct tTileInfo_006371E0
 {
@@ -67,46 +57,22 @@ inline cSC4NetworkPieceInfo_006371E0 *GetPieceInfo_006371E0(uint32_t pieceId)
 	return &(*it).second;
 }
 
-struct tPlacedPiece_006371E0
-{
-	uint32_t pieceId;
-	tCellPoint cell;                              // +0x04
-	int field_0x0c, field_0x10, field_0x14;
-	bool field_0x18;
-	std::vector<int> values;                      // +0x1c
-};
-
-class cSC4NetworkTool_006371E0
-{
-public:
-	void PlacePieces();
-	tNetworkCellInfo_006371E0 *GetCellInfo_006371E0(int cellKey);                          // 0x633220
-	tNetworkCellInfo_006371E0 *CreatePlaceholderCellInfo_006371E0(int x, int z, int networkType);     // 0x632EF0
-
-	char pad_0x00[0x98];
-	std::vector<tSolvedCell> solvedCells;         // +0x98
-	char pad_0xa4[0xcc - 0xa4];
-	std::vector<tPlacedPiece_006371E0> pieces;             // +0xcc
-	char pad_0xd8[0x35c - 0xd8];
-	int defaultNetworkType;                       // +0x35c
-};
-
 #pragma code_seg(".text$006371E0")
-void cSC4NetworkTool_006371E0::PlacePieces()
+void cSC4NetworkTool::InsertIntersectionCellsIntoSolvedSet()
 {
-	for (std::vector<tPlacedPiece_006371E0>::iterator piece = pieces.begin(), end = pieces.end(); piece != end; ++piece)
+	for (std::vector<tIntersection>::iterator intersection = intersections.begin(), end = intersections.end(); intersection != end; ++intersection)
 	{
-		cSC4NetworkPieceInfo_006371E0 *info = GetPieceInfo_006371E0(piece->pieceId);
+		cSC4NetworkPieceInfo_006371E0 *info = GetPieceInfo_006371E0(intersection->ruleId);
 		if (info)
 		{
-			const tCellPoint &origin = piece->cell;
-			uint32_t key = (origin.z << 16) + origin.x;
-			GetCellInfo_006371E0(key);
+			const int32_t *origin = &intersection->x;
+			uint32_t key = (origin[1] << 16) + origin[0];
+			GetCellInfo(key);
 			tTileInfo_006371E0 *baseTile = info->baseTile;
 			for (std::vector<tCellPoint>::iterator it = info->cells.begin(), last = info->cells.end(); it != last; ++it)
 			{
-				tNetworkCellInfo_006371E0 *cell = CreatePlaceholderCellInfo_006371E0(origin.x + it->x, origin.z + it->z, defaultNetworkType);
-				cell->field_0x52 = true;
+				cSC4NetworkCellInfo *cell = CreatePlaceholderCellInfo(origin[0] + it->x, origin[1] + it->z, networkType);
+				cell->isIntersection = true;
 				if (info->GetTile(it->x, it->z)->flipped)
 					cell->networkFlags = info->networkFlags;
 				tSolvedCell solved;

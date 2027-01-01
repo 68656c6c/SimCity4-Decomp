@@ -1,13 +1,11 @@
 
 #include <hash_map>
-#include <vector>
-typedef unsigned char uint8_t;
+#include "cSC4NetworkTool.h"
 
 struct cCell_0062C3A0
 {
 	int x, z;
 };
-struct cNetworkTileInfo_0062C3A0;
 struct cIntersectionPiece_0062C3A0
 {
 	int id;              // 0x00
@@ -33,41 +31,28 @@ public:
 
 extern std::hash_map<unsigned long, IntersectionRule_0062C3A0> gIntersectionRules_0062C3A0;   // 0x00B452B0
 
-class cSC4NetworkTool_0062C3A0
-{
-public:
-	void PlaceIntersection(int x, int z, unsigned long ruleID, int orientation, bool preview, int flags);
-
-private:
-	cNetworkTileInfo_0062C3A0 *GetTileInfo_0062C3A0(unsigned int packedCell);   // 0x00633220
-	void PlacePiece_0062C3A0(cNetworkTileInfo_0062C3A0 *tile, int orientation, int flags, int pieceID, int rotation, int x, int z, int modelID);   // 0x006276D0
-
-	char pad_0x00[0x50];
-	bool isPreview;                               // 0x50
-};
-
 #pragma code_seg(".text$0062C3A0")
-void cSC4NetworkTool_0062C3A0::PlaceIntersection(int x, int z, unsigned long ruleID, int orientation, bool preview, int flags)
+void cSC4NetworkTool::InsertHighwayIntersection(int32_t x, int32_t z, unsigned long ruleId, std::list<cISC4NetworkOccupant *> *occupants, bool build, bool commit)
 {
-	IntersectionRule_0062C3A0 &rule = gIntersectionRules_0062C3A0[ruleID];
-	bool wasPreview = isPreview;
-	isPreview = preview;
-	if (preview)
+	IntersectionRule_0062C3A0 &rule = gIntersectionRules_0062C3A0[ruleId];
+	bool wasPlacing = isPlacing;
+	isPlacing = build;
+	if (build)
 	{
 		for (std::vector<cCell_0062C3A0>::iterator it = rule.cells.begin(), end = rule.cells.end(); it != end; ++it)
 		{
 			int cellX = it->x + x;
 			int cellZ = it->z + z;
-			cNetworkTileInfo_0062C3A0 *tile = GetTileInfo_0062C3A0((cellZ << 16) + cellX);
-			if (tile)
+			cSC4NetworkCellInfo *cell = GetCellInfo((cellZ << 16) + cellX);
+			if (cell)
 			{
 				cIntersectionPiece_0062C3A0 *piece = rule.GetPiece(cellX - x, cellZ - z);
 				if (piece)
-					PlacePiece_0062C3A0(tile, orientation, flags, rule.firstPieceID + piece->id, piece->rotation, x, z,
+					InsertHighwayIntersectionPiece(cell, occupants, commit, rule.firstPieceID + piece->id, piece->rotation, x, z,
 					           rule.firstModelID ? piece->id + rule.firstModelID : 0);
 			}
 		}
 	}
-	isPreview = wasPreview;
+	isPlacing = wasPlacing;
 }
 #pragma code_seg()

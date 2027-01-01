@@ -1,24 +1,8 @@
-#include <vector>
-#include <map>
-#include <hash_set>
 #include "cISC4NetworkOccupant.h"
-#include "tSolvedCell.h"
+#include "cSC4NetworkTool.h"
 
 bool PiecesAreCompatible_006340D0(uint32_t first, uint32_t second);            // 0x00729EC0
 extern const uint32_t gNetworkFlags_006340D0[13];                              // 0x00AA89C4
-
-struct tCellInfo_006340D0
-{
-	int x, z;
-	uint32_t networkFlags;            // +0x08
-	cISC4NetworkOccupant *occupant;   // +0x0c
-	char pad_0x10[8];
-	uint32_t edgeFlags[13];           // +0x18
-	char pad_0x4c[0x56 - 0x4c];
-	bool raised;                      // +0x56
-	char pad_0x57[0xb8 - 0x57];
-	uint32_t solvedIndex;             // +0xb8
-};
 
 struct tTileInfo_006340D0
 {
@@ -29,40 +13,29 @@ struct tTileInfo_006340D0
 	void GetCell(int x, int z, int *cellX, int *cellZ);               // 0x00620DA0
 };
 
-class cSC4NetworkTool_006340D0;
-
 struct tCellPattern_006340D0                   // vtable 0x00AA8700
 {
-	tCellPattern_006340D0(int x, int z, cSC4NetworkTool_006340D0 *tool, int network, bool anyNetwork);   // 0x00627080
+	tCellPattern_006340D0(int x, int z, cSC4NetworkTool *tool, int network, bool anyNetwork);   // 0x00627080
 	virtual void vfn_0x00_006340D0();
 
 	uint32_t edgeFlags;               // +0x04
 	std::vector<uint32_t> matches;    // +0x08
 	int x, z;                         // +0x14
-	cSC4NetworkTool_006340D0 *tool;
+	cSC4NetworkTool *tool;
 	int network;
 	uint32_t mask;
 };
 
-struct tSolutionTable_006340D0
+class cSC4TileEvaluator
 {
+public:
 	bool Find(const tCellPattern_006340D0 &pattern, std::vector<tTileInfo_006340D0> **tiles);   // 0x006220D0
 };
 
 typedef std::hash_set<unsigned long> CellSet_006340D0;
 
-class cSC4NetworkTool_006340D0
-{
-public:
-	tCellInfo_006340D0 *GetCell(uint32_t cellKey);                             // 0x00633220
-	void SolveCells(CellSet_006340D0 &open, CellSet_006340D0 &targets, CellSet_006340D0 &closed, tSolutionTable_006340D0 &solutions, int unused, int network);
-
-	char pad_0x00[0x98];
-	std::vector<tSolvedCell> solvedCells;                             // +0x98
-};
-
 #pragma code_seg(".text$006340D0")
-void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340D0 &targets, CellSet_006340D0 &closed, tSolutionTable_006340D0 &solutions, int unused, int network)
+void cSC4NetworkTool::ApplyNetworkRules(CellSet_006340D0 &open, CellSet_006340D0 &targets, CellSet_006340D0 &closed, cSC4TileEvaluator *evaluator, cISC4OccupantManager *occupantManager, int32_t networkType)
 {
 	while (targets.size() && open.size())
 	{
@@ -72,26 +45,26 @@ void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340
 		int z = key >> 16;
 		std::vector<tTileInfo_006340D0> *tiles;
 		bool solved = false;
-		tCellInfo_006340D0 *info = GetCell(key);
+		cSC4NetworkCellInfo *info = GetCellInfo(key);
 		if (info)
 		{
-			tCellPattern_006340D0 pattern(x, z, this, network, false);
-			if ((info->networkFlags & 0x1fff) == gNetworkFlags_006340D0[network])
+			tCellPattern_006340D0 pattern(x, z, this, networkType, false);
+			if ((info->networkFlags & 0x1fff) == gNetworkFlags_006340D0[networkType])
 			{
 				bool fits = true;
-				if (info->raised)
+				if (info->isRaised)
 				{
 					uint32_t firstPiece, secondPiece;
 					if ((info->occupant->GetNetworkFlag() & 0x1fff) != info->networkFlags)
 						fits = false;
 					else if (info->occupant->GetConnectionNodeEdgeTypes(firstPiece, secondPiece))
 					{
-						uint32_t edges = info->edgeFlags[network];
+						uint32_t edges = info->edges[networkType].edges;
 						if ((edges & 0xf8f8f8f8) || !PiecesAreCompatible_006340D0(firstPiece, edges) || !PiecesAreCompatible_006340D0(edges, secondPiece))
 							fits = false;
 					}
 				}
-				solved = fits && solutions.Find(pattern, &tiles);
+				solved = fits && evaluator->Find(pattern, &tiles);
 			}
 		}
 		if (!solved)
@@ -132,7 +105,7 @@ void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340
 				{
 					cell.pieceId = tile->pieceId;
 					cell.rotation = tile->rotation;
-					tCellInfo_006340D0 *solvedInfo = GetCell(cell.cellKey);
+					cSC4NetworkCellInfo *solvedInfo = GetCellInfo(cell.cellKey);
 					if (solvedInfo)
 						solvedInfo->solvedIndex = solvedCells.size();
 					solvedCells.push_back(cell);

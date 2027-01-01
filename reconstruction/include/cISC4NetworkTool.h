@@ -31,7 +31,7 @@ public:
 	virtual void GetFailureReasonString(cIGZString &outStr) const = 0;
 	virtual void ClearCellPreviews() = 0;
 	virtual void ClearOccupantHighlights() = 0;
-	virtual bool DrawNetworkLine(const SC4Point<uint32_t> &start, const SC4Point<uint32_t> &end, bool useWorldCache, int32_t networkType) = 0;
+	virtual bool DrawNetworkLine(SC4Point<uint32_t> &start, SC4Point<uint32_t> &end, bool snap, int32_t networkType) = 0;
 	virtual void PlaceAllSegments(bool commit, bool previewOnly, bool allowDemolition, int32_t networkType) = 0;
 	virtual int32_t GetCostOfSolution() const = 0;   // slot 20
 	virtual void EnablePreviewUpdate(bool enable) = 0;
