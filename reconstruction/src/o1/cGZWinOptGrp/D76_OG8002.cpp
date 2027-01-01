@@ -27,7 +27,7 @@ bool cGZWinOptGrp::on_layout(int32_t width, int32_t height)
 		int32_t x = gutterX;
 		y = firstY;
 		int32_t limit = height - gutterY;
-		cGZWinChildList *list = LockChildren();
+		cGZWinChildList *list = lock_child_list_read();
 		std::list<cIGZWin *>::reverse_iterator it = list->children.rbegin();
 		std::list<cIGZWin *>::reverse_iterator last = list->children.rend();
 		cIGZWinBtn *button;
@@ -51,7 +51,7 @@ bool cGZWinOptGrp::on_layout(int32_t width, int32_t height)
 			}
 			++it;
 		}
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 	}
 	return true;
 }

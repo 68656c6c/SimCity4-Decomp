@@ -1,5 +1,5 @@
 // flags: o1
-// Icon lookup of a window object (names inferred).
+// Icon lookup of a window object (cGZWinIMEProxy in the Mac editions, which name the three methods).
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -68,13 +68,13 @@ struct IconObj
 	char unknown_0x5d[3];
 	RefSeg r60;
 	unsigned f64;
-	__declspec(noinline) void f99530B();
-	void f9953C3();
-	void f9954A6();
+	__declspec(noinline) void SetupDefaultFonts();
+	void StartComposition();
+	void StartCandidateList();
 };
 
 #pragma code_seg(".text$0099530B")
-void IconObj::f99530B()
+void IconObj::SetupDefaultFonts()
 {
 	if (f58 == 0 || f64 == 0)
 	{
@@ -97,7 +97,7 @@ void IconObj::f99530B()
 }
 
 #pragma code_seg(".text$009953C3")
-void IconObj::f9953C3()
+void IconObj::StartComposition()
 {
 	if (b50)
 	{
@@ -110,7 +110,7 @@ void IconObj::f9953C3()
 				r54.Assign94909A((cISegA *)new cClass2AC45170);
 			if (r54.p)
 			{
-				f99530B();
+				SetupDefaultFonts();
 				r54.p->m1c(f58);
 				cISegB *seg = (cISegB *)r54.p->m0c();
 				host->m38(seg);
@@ -124,7 +124,7 @@ void IconObj::f9953C3()
 }
 
 #pragma code_seg(".text$009954A6")
-void IconObj::f9954A6()
+void IconObj::StartCandidateList()
 {
 	if (b5c)
 	{
@@ -137,7 +137,7 @@ void IconObj::f9954A6()
 				r60.Assign94909A((cISegA *)new cClass2AC45173);
 			if (r60.p)
 			{
-				f99530B();
+				SetupDefaultFonts();
 				r60.p->m1c(f64);
 				cISegB *seg = (cISegB *)r60.p->m0c();
 				host->m38(seg);

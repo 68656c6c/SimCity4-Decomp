@@ -6,8 +6,8 @@
 struct cIFA1 : public cIGZUnknown
 {
 public:
-	virtual bool Init(uint32_t arg) = 0;
-	virtual bool SetRef58(cIGZUnknown *p) = 0;
+	virtual bool SetLegacyParent(uint32_t arg) = 0;
+	virtual bool SetLegacyWinProc(cIGZUnknown *p) = 0;
 };
 
 #endif

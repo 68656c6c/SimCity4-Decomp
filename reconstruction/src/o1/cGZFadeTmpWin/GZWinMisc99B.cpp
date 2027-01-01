@@ -22,7 +22,7 @@ public:
 
 struct Obj
 {
-	bool fn99C20D();
+	bool fade_in_progress();
 	bool Plot();
 	int fn99C1E1(const cRZRect *o);
 	void SetCaption(const void *s);
@@ -45,7 +45,7 @@ struct W23 {
     virtual void s23(void *) = 0; };
 
 #pragma code_seg(".text$0099C20D")
-bool Obj::fn99C20D()
+bool Obj::fade_in_progress()
 {
 	bool r = false;
 	uint32_t fl = FLD(uint32_t, 0xc8);
@@ -66,7 +66,7 @@ bool Obj::fn99C20D()
 #pragma code_seg(".text$0099C291")
 bool Obj::Plot()
 {
-	if (fn99C20D())
+	if (fade_in_progress())
 	{
 		bool b = PlotD();
 		((V92 *)this)->s92();

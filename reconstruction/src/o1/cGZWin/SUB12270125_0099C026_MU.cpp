@@ -46,7 +46,7 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 // advances a running fade: the surface's alpha follows the time since the start
 #pragma code_seg(".text$0099C026")
-void cGZWin::FadeStep()
+void cGZWin::fade_advance()
 {
 	if ((flags & 0x20) && (flags & 0x10000))
 	{

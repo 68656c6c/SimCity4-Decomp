@@ -15,7 +15,7 @@
 class cIGZCursorManager;
 
 // the children, with a count of walks in progress: a list replaced while it
-// is being walked is freed by the last UnlockChildren()
+// is being walked is freed by the last unlock_child_list_read()
 struct cGZWinChildList
 {
 	cGZWinChildList();                              // 0x0099D2E7
@@ -189,13 +189,13 @@ public:
 	virtual bool SetSurfaceSize(int32_t width, int32_t height);    // slot 150, 0x0099D0ED, our name
 
 	bool UpdateDrawArea();   // 0x0099C7BA
-	void Fade(uint32_t target, int32_t period);   // 0x0099CAAD
-	bool SetSurfaceEffect(bool enable);   // 0x0099BA92
-	bool UpdateChildVisibility(bool visible);   // 0x0099D645
+	void set_fade_state(uint32_t target, int32_t period);   // 0x0099CAAD
+	bool set_private_buffer_transparency(bool enable);   // 0x0099BA92
+	bool child_private_buffers(bool visible);   // 0x0099D645
 	cGZWinChildList *DetachChildList();   // 0x0099E08F
 	bool AddChild(cIGZWin *win);   // 0x0099E207
 	bool RemoveChild(cIGZWin *win);   // 0x0099E2BD
-	cGZWinChildList *LockChildren();   // 0x0099B94A
+	cGZWinChildList *lock_child_list_read();   // 0x0099B94A
 	static bool CompareIDs(cIGZWin *a, cIGZWin *b, void *context);   // 0x0099BC0E
 	bool IsInitialized();   // 0x0099BC31
 	uint32_t SetInitialized(bool value);   // 0x0099BC3F
@@ -207,12 +207,12 @@ public:
 	bool ReleaseMouse();   // 0x0099BE1E, cIGZWinMgr::GZReleaseCapture; our name, perhaps GZReleaseCapture
 	bool IsWindowValid(cIGZWin *win);   // 0x0099BE32
 	cIGZCursorManager *GetCursorManager();   // 0x0099BF14
-	void UnlockChildren(cGZWinChildList *list);   // 0x0099D3D2
-	void InvalidateParentChain();   // 0x0099B7BD
-	bool FocusWindow(cIGZWin *win);   // 0x0099C9DF
-	void FadeStep();             // 0x0099C026, one step of Fade
-	bool SurfaceNeedsUpdate();   // 0x0099C20D
-	bool RefreshSurface();       // 0x0099BA3E
+	void unlock_child_list_read(cGZWinChildList *list);   // 0x0099D3D2
+	void InvalidateAllParents();    // 0x0099B7BD
+	bool SetFocusTo(cIGZWin *win);    // 0x0099C9DF
+	void fade_advance();         // 0x0099C026, one step of set_fade_state
+	bool fade_in_progress();     // 0x0099C20D
+	bool fill_private_buffer_with_transparent_color();   // 0x0099BA3E
 
 protected:
 	cIGZWinMgr *winMgr;                       // +0x04

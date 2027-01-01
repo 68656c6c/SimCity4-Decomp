@@ -288,7 +288,7 @@ public:
 	V4 V2 V1
 	virtual cISC4CoverageHelper *GetCoverageHelper();   // +0xc4
 };
-bool nsGZWinUtils_GetButtonToggleState(cIGZWin *window, uint32_t buttonId);   // 0x9AFEBC
+namespace nsGZWinUtils { bool GetButtonToggleState(cIGZWin *window, uint32_t buttonId); }   // 0x9AFEBC
 class cSC4PathView { public: void ClearPaths(); };   // 0x7DDC30
 class cIGZMessageServer
 {
@@ -704,7 +704,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTrafficInfo(cRZStrin
 	{
 		tipKind = 3;
 		icon = 0x14416209;
-		bool showDetails = nsGZWinUtils_GetButtonToggleState(window, 0xebb0f666);
+		bool showDetails = nsGZWinUtils::GetButtonToggleState(window, 0xebb0f666);
 		if (HasWord_004D5E30(groups, count, 0x1301) || HasWord_004D5E30(groups, count, 0x1302) || HasWord_004D5E30(groups, count, 0x1303)
 			|| HasWord_004D5E30(groups, count, 0x1307) || HasWord_004D5E30(groups, count, 0x1304))
 		{

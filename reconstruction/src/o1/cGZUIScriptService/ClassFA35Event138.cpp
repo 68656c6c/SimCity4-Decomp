@@ -1,8 +1,9 @@
 // flags: o1
 // cClassFA3562FB (class ID 0xFA3562FB, constructor 0x0094B400, 0x60 bytes;
-// name not known): a framework object with five small interfaces (+0 .. +0x10)
+// cGZUIScriptService in the Mac editions): a framework object with five small interfaces (+0 .. +0x10)
 // and a cRZSystemService base (+0x14). It binds to a DOM-like object (class
-// 0xBA2E7953) and keeps a queue of targets. All names are inferred.
+// 0xBA2E7953) and keeps a queue of targets. The methods of the interfaces have their
+// original names, except Call, GetRef5C and S5; the rest is inferred.
 #include <string>
 #include "gzcom.h"
 #include "cRZUnknown.h"
@@ -79,26 +80,26 @@ public:
 
 	// cIFA0
 	virtual bool Call(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);   // 0x0094B08B
-	virtual cIGZUnknown *Get(const cKey3 *key, uint32_t x, uint32_t y);              // 0x0094B210
-	virtual cIGZUnknown *M5(const cKey3 *k);   // 0x0094BA22
-	virtual cIGZUnknown *M6(const cKey3 *k);   // 0x0094BA51
-	virtual cIGZUnknown *M7(const cKey3 *k);   // 0x0094BA80
-	virtual cIDom *GetDom();                   // 0x0094BAAF
+	virtual cIGZUnknown *CreateWindowFromScript(const cKey3 *key, uint32_t x, uint32_t y);   // 0x0094B210
+	virtual cIGZUnknown *ExecuteScriptString(const cKey3 *k);   // 0x0094BA22
+	virtual cIGZUnknown *ExecuteScriptFile(const cKey3 *k);   // 0x0094BA51
+	virtual cIGZUnknown *ExecuteScriptResource(const cKey3 *k);   // 0x0094BA80
+	virtual cIDom *GetScriptInterpreter();     // 0x0094BAAF
 	virtual cIGZUnknown *GetRef5C();           // 0x009D41AD
-	virtual void SetRef5C(cIGZUnknown *p);     // 0x0094B0C7
+	virtual void SetResourceFactory(cIGZUnknown *p);   // 0x0094B0C7
 	// cIFA1
-	virtual bool Init(uint32_t arg);           // 0x0094B676
-	virtual bool SetRef58(cIGZUnknown *p);     // 0x0094B0F3
+	virtual bool SetLegacyParent(uint32_t arg);   // 0x0094B676
+	virtual bool SetLegacyWinProc(cIGZUnknown *p);   // 0x0094B0F3
 	// cIFA2
-	virtual bool Attach(cIGZUnknown *p);                  // 0x0094B19D
-	virtual bool Detach2(cIGZUnknown *p, bool flag);      // 0x0094B55D
+	virtual bool ScriptBegin(cIGZUnknown *p);             // 0x0094B19D
+	virtual bool ScriptEnd(cIGZUnknown *p, bool flag);    // 0x0094B55D
 	virtual bool S5(uint32_t a, uint32_t b);              // 0x0092B33A
 	// cIFA3
-	virtual bool Bind(cIGZUnknown *p, uint32_t clsid);    // 0x0094B364
-	virtual bool Detach(cIGZUnknown *p, void *unused);    // 0x0094B1F4
+	virtual bool BeginExecuteTag(cIGZUnknown *p, uint32_t clsid);   // 0x0094B364
+	virtual bool EndExecuteTag(cIGZUnknown *p, void *unused);   // 0x0094B1F4
 	virtual bool S5(uint32_t a, uint32_t b, uint32_t c);  // 0x0092973B
 	// cIFA4
-	virtual bool Event(cIGZUnknown *target, uint32_t op, cPropBag *bag);   // 0x0094BABC
+	virtual bool ScriptTag(cIGZUnknown *target, uint32_t op, cPropBag *bag);   // 0x0094BABC
 
 	bool EnsureDom();          // 0x0094B73A
 	cIGZUnknown *Front();      // 0x0094B354
@@ -130,7 +131,7 @@ struct cIRun
 };
 
 #pragma code_seg(".text$0094BABC")
-bool cClassFA3562FB::Event(cIGZUnknown *target, uint32_t op, cPropBag *bag)
+bool cClassFA3562FB::ScriptTag(cIGZUnknown *target, uint32_t op, cPropBag *bag)
 {
 	if (r54 && r50)
 	{
