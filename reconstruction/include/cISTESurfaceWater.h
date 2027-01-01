@@ -19,7 +19,7 @@ public:
 	virtual bool IsNavigable(cS3DVector3 position, int32_t radius, cISC4Lot *lot) const = 0;   // slot 7
 	virtual cISC4SimGrid<uint16_t> *GetBodyOfWaterMap() const = 0;
 	virtual float AltitudeAtWhichFloodingWillOccur(int32_t x, int32_t z) = 0;   // slot 10
-	virtual float GetWaterVelocity(int32_t x, int32_t z) = 0;   // open: 0x0073D7C0 returns an address, of what is not known
+	virtual const cS3DVector3 &GetWaterVelocity(int32_t x, int32_t z) = 0;   // 0x0073D7C0
 	virtual int32_t GetWaterType(int32_t x, int32_t z) = 0;
 	virtual bool HasDraftClearance(int32_t x, int32_t z) = 0;
 };

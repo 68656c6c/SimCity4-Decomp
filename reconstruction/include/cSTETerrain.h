@@ -208,6 +208,7 @@ public:
 	bool IsUnmarkedLandVertex(int32_t index) const;   // 0x00740570, our name
 	bool IsLandAndNotMark3(int32_t index) const;   // 0x007405A0, name not certain
 	void AddLandTypeAtVertex(uint32_t index, uint16_t landType, float amount);   // 0x007405E0
+	bool BrushFnRain(int32_t index, const tBrushContext &context);   // 0x0073D490, name not certain; in the source file of cSTESurfaceWater
 	bool BrushFnVolcanoAsh(int32_t index, const tBrushContext &context);   // 0x00740820
 	void ClearVertexCliffFlipTriangulationFlags(const SC4Rect<int32_t> &area);   // 0x00740900
 	void ClearVertexPropertyFlags(uint16_t flags);   // 0x00740980

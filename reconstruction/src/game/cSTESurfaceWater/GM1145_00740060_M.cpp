@@ -1,47 +1,38 @@
-struct St{
-virtual void d0(){}
-virtual void d1(){}
-virtual void d2(){}
-virtual void d3(){}
-virtual void d4(){}
-virtual void d5(){}
-virtual void d6(){}
-virtual void d7(){}
-virtual void d8(){}
-virtual void s9(unsigned *);
-virtual void d10(){}
-virtual void d11(){}
-virtual void s12(void *);
-};
-struct Rdr { int a, b; St *st; unsigned short ver; Rdr(void *, unsigned, unsigned, int); bool Ok(); ~Rdr(); };
-struct Arr { char *data; void Resize(unsigned); };
-struct O { char pad_u1[0x18]; Arr arr; int F(void *); bool FUN_00740060(void *strm); };
-void FUN_005da550(St *, void *);
-#pragma code_seg(".text$00740060")
-bool O::FUN_00740060(void *strm)
+#include "cIGZIStream.h"
+#include "cSTESurfaceWater.h"
+
+class cSC4AutoLoadStream
 {
-    Rdr r(strm, 0x8a91e7ef, 0xe98f9525, 4);
-    if (r.Ok() && r.ver <= 1)
+public:
+    cSC4AutoLoadStream(cIGZPersistDBSegment *segment, uint32_t type, uint32_t group, uint32_t instance);   // 0x005D9AC0
+    ~cSC4AutoLoadStream();
+    bool IsOpen();   // 0x005D9670
+    char pad_0x00[8];
+    cIGZIStream *stream;   // +0x08
+    uint16_t version;
+};
+cIGZIStream &operator>>(cIGZIStream &stream, cS3DVector3 &vector);   // 0x005DA550
+
+#pragma code_seg(".text$00740060")
+bool cSTESurfaceWater::LoadWaterInfo(cIGZPersistDBSegment *segment)
+{
+    cSC4AutoLoadStream record(segment, 0x8a91e7ef, 0xe98f9525, 4);
+    if (record.IsOpen() && record.version <= 1)
     {
-        unsigned n;
-        r.st->s9(&n);
-        arr.Resize(n);
-        for (unsigned i = 0; i < n; i++)
+        uint32_t count;
+        record.stream->GetUint32(count);
+        vertices.resize(count);
+        for (uint32_t i = 0; i < count; i++)
         {
-            unsigned o = i * 0x24;
-            r.st->s12(arr.data + o);
-            r.st->s12(arr.data + o + 4);
-            r.st->s12(arr.data + o + 8);
-            r.st->s12(arr.data + o + 0xc);
-            FUN_005da550(r.st, arr.data + o + 0x10);
-            r.st->s12(arr.data + o + 0x1c);
+            record.stream->GetFloat32(vertices[i].depth);
+            record.stream->GetFloat32(vertices[i].source);
+            record.stream->GetFloat32(vertices[i].stepDepth[0]);
+            record.stream->GetFloat32(vertices[i].stepDepth[1]);
+            *record.stream >> vertices[i].velocity;
+            record.stream->GetFloat32(vertices[i].sediment);
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 #pragma code_seg()
-
-
-
-

@@ -1,24 +1,36 @@
-struct G134U_0073DD40 { virtual void v0(); virtual void v1(); virtual void v2(); virtual unsigned S0C(); };
-struct G134T_0073DD40 { virtual void v0(); virtual void v1(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual G134U_0073DD40 *S64(); };
-struct G134S_0073DD40 { virtual bool QI(unsigned id, void **o); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void S1C(int a); };
-void __cdecl G134_Wr_005D99A0(G134S_0073DD40 *s, void *p);
-struct G134P_0073DD40 { void B_0073D090(unsigned x); };
-struct G134C_0073DD40 {
-    char unknown_0x00[0x10];
-    char *f10;
-    void Write(G134S_0073DD40 *s);
-};
-#pragma code_seg(".text$0073DD40")
-void G134C_0073DD40::Write(G134S_0073DD40 *s)
+#include "cIGZOStream.h"
+#include "cSTESurfaceWater.h"
+
+class cRecord_0073DD40
 {
-    s->S1C(1);
-    G134_Wr_005D99A0(s, f10 ? f10 + 8 : 0);
-    G134T_0073DD40 *t = 0;
-    s->QI(0x6999a8fb, (void **)&t);
-    G134T_0073DD40 *q = t;
-    G134U_0073DD40 *u = 0;
-    if (q) { q->Release(); u = q->S64(); }
-    unsigned r = u ? u->S0C() : 0;
-    ((G134P_0073DD40 *)((char *)this - 4))->B_0073D090(r);
+public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
+    virtual cIGZPersistDBSegment *GetSegment();
+};
+class cRecordStream_0073DD40 : public cIGZUnknown           // interface 0x6999a8fb, its name is not known
+{
+public:
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual cRecord_0073DD40 *GetRecord();                  // +0x64
+};
+void SC4WriteGZSerializable(cIGZOStream &stream, const cIGZUnknown *object);   // 0x005D99A0
+
+#pragma code_seg(".text$0073DD40")
+bool cSTESurfaceWater::Write(cIGZOStream &stream)
+{
+    stream.SetUint16(1);
+    SC4WriteGZSerializable(stream, static_cast<cIGZSerializable *>(terrain.p));
+    cRecordStream_0073DD40 *result = 0;
+    stream.QueryInterface(0x6999a8fb, reinterpret_cast<void **>(&result));
+    cRecordStream_0073DD40 *recordStream = result;
+    cRecord_0073DD40 *record = 0;
+    if (recordStream) {
+        recordStream->Release();
+        record = recordStream->GetRecord();
+    }
+    return SaveWaterInfo(record ? record->GetSegment() : 0);
 }
 #pragma code_seg()

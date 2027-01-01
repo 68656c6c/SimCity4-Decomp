@@ -1,13 +1,11 @@
-struct Z73D_0073D490 { char unknown_0x00[0x18]; float *data; char pad_0x1c[0x38 - 0x1c]; int base; };
-struct Q73D_0073D490 { char unknown_0x00[0x28]; char c28; };
-struct Y73D_0073D490 { char unknown_0x00[0x14]; char c14; char pad_0x15[3]; float f18; char pad_0x1c[4]; Q73D_0073D490 *m20; };
-struct C73D_0073D490 { char unknown_0x00[0x24]; Z73D_0073D490 *m24; bool F(int idx, Y73D_0073D490 *y); };
+#include "cSTESurfaceWater.h"
+
 #pragma code_seg(".text$0073D490")
-bool C73D_0073D490::F(int idx, Y73D_0073D490 *y)
+bool cSTETerrain::BrushFnRain(int32_t index, const tBrushContext &context)
 {
-    if (y->c14 != y->m20->c28) {
-        Z73D_0073D490 *z = m24;
-        z->data[z->base + idx * 9 + 2] += y->f18 * 0.1f;
+    if (context.value != context.component->emptyValue) {
+        cSTESurfaceWater *water = surfaceWater;
+        water->vertices[index].stepDepth[water->currentStep] += context.strength * 0.1f;
     }
     return false;
 }
