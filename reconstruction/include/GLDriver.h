@@ -12,6 +12,7 @@
 #include <windows.h>
 #include <GL/gl.h>
 #include "cIGZGDriver.h"
+#include "cIGZGBufferRegionExtension.h"
 #include "cRZRefCount.h"
 
 class cIGZBuffer;
@@ -93,27 +94,6 @@ struct sTexStage
 };
 
 uint32_t GDVertexFormatElementOffset(uint32_t format, uint32_t elementType, uint32_t index);  // 0x008D04A0
-
-// GL_KTX_buffer_region (interface ID 0x669565FE; name inferred)
-class cIGZGBufferRegionExtension : public cIGZUnknown
-{
-public:
-	virtual bool BufferRegionEnabled() = 0;
-	virtual uint32_t NewBufferRegion(uint32_t gdRegionType) = 0;
-	virtual bool DeleteBufferRegion(uint32_t region) = 0;
-	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t) = 0;
-	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest) = 0;
-	virtual bool Unknown08(uint32_t) = 0;
-	virtual bool CanDoPartialRegionWrites() = 0;
-	virtual bool Unknown10() = 0;
-};
-
-// interface ID 0xE69BFE2A
-class cIGZGSnapshotExtension : public cIGZUnknown
-{
-public:
-	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *out) = 0;
-};
 
 // fixed-function lighting (interface ID 0x87E2B87D; name inferred)
 class cIGZGLightingExtension : public cIGZUnknown
@@ -235,9 +215,9 @@ public:
 	virtual bool DeleteBufferRegion(uint32_t region);
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t);
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest);
-	virtual bool Unknown08(uint32_t);
+	virtual bool IsBufferRegion(uint32_t region);
 	virtual bool CanDoPartialRegionWrites();
-	virtual bool Unknown10();
+	virtual bool CanDoOffsetReads();
 
 	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *out);
 

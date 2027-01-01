@@ -25,8 +25,8 @@ bool cGDriver::ResetDevice()
 	texMgr->InitFormats(dd, dev, &list);
 	devState->Init(this, dd, d3d, dev);
 	InitRenderStates();
-	GetClientRect((HWND)unknown10C, (RECT *)colorB);
-	MapWindowPoints((HWND)unknown10C, NULL, (POINT *)colorB, 2);
+	GetClientRect((HWND)unknown10C, &windowRect);
+	MapWindowPoints((HWND)unknown10C, NULL, (POINT *)&windowRect, 2);
 	texturesEnabled = true;
 	return ok;
 }

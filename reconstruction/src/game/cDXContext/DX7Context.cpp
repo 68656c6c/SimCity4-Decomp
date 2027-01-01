@@ -13,8 +13,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGSnapshotExtension;
-using nSGLGL::cIGZGLightingExtension;
 
 typedef long (__stdcall *PFNDIRECTDRAWCREATEEX)(void *guid, void **dd, const void *iid, void *outer);
 extern const char kIIDDirectDraw7[16];   // 0x00AED0C0

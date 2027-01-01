@@ -13,8 +13,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGSnapshotExtension;
-using nSGLGL::cIGZGLightingExtension;
 
 struct sTexParams { uint32_t wrapS, wrapT, minFilter, magFilter; };
 

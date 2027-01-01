@@ -18,8 +18,8 @@ cGDriver::cGDriver()
 	  b27C(false), b27D(false), lightingOn(false), vertexColorAmbient(true), vertexColorDiffuse(true)
 {
 	mode.index = (uint32_t)-1;
-	RZMemSet(colorA, 0, sizeof(colorA));
-	RZMemSet(colorB, 0, sizeof(colorB));
+	RZMemSet(&viewportRect, 0, sizeof(viewportRect));
+	RZMemSet(&windowRect, 0, sizeof(windowRect));
 	RZMemSet(colorC, 0, sizeof(colorC));
 	texMgr = new cTexMgr;
 	devState = new cPrimitiveManager;
