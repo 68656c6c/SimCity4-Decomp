@@ -33,15 +33,15 @@ public:
 	virtual void C11() = 0; virtual void C12() = 0; virtual void C13() = 0; virtual void C14() = 0;
 	virtual void C15() = 0; virtual void C16() = 0; virtual void C17() = 0; virtual void C18() = 0;
 	virtual void C19() = 0; virtual void C20() = 0; virtual void C21() = 0; virtual void C22() = 0;
-	virtual void C23() = 0; virtual void C24() = 0; virtual void C25() = 0; virtual void C26() = 0;
-	virtual void C27() = 0; virtual void C28() = 0;
+	virtual void C23() = 0; virtual void GetLeftOfBar() = 0; virtual void C25() = 0; virtual void C26() = 0;
+	virtual void C27() = 0; virtual void GetRectOfBarsInCategory() = 0;
 	virtual bool DoHitTest(cRZPoint &point, uint32_t &resultSize) = 0;   // 29
 	virtual void CompleteRedraw(cIGZBuffer *buffer) = 0;   // 30
 	virtual void DrawGraphData(cIGZBuffer *buffer) = 0;   // 31
 	virtual void C32() = 0; virtual void C33() = 0;
 	virtual float GetHighestAxisValue(int32_t axis) = 0;   // 34
 	virtual float GetLowestAxisValue(int32_t axis) = 0;   // 35
-	virtual void C36() = 0; virtual void C37() = 0;
+	virtual void CalculateBarWidthAndSpacing() = 0; virtual void CalculateMaximumBarWidth() = 0;
 	virtual cIGZWin *AsIGZWin() = 0;   // 38
 	virtual cIGZGraph *AsIGZGraph() = 0;   // 39
 };
@@ -69,10 +69,10 @@ public:
 	virtual void C11(); virtual void C12(); virtual void C13(); virtual void C14();
 	virtual void C15(); virtual void C16(); virtual void C17(); virtual void C18();
 	virtual void C19(); virtual void C20(); virtual void C21(); virtual void C22();
-	virtual void C23(); virtual void C24(); virtual void C25(); virtual void C26();
-	virtual void C27(); virtual void C28();
+	virtual void C23(); virtual void GetLeftOfBar(); virtual void C25(); virtual void C26();
+	virtual void C27(); virtual void GetRectOfBarsInCategory();
 	virtual void C32(); virtual void C33();
-	virtual void C36(); virtual void C37();
+	virtual void CalculateBarWidthAndSpacing(); virtual void CalculateMaximumBarWidth();
 	virtual cIGZGraph *AsIGZGraph() { return this; }
 	int32_t mode;
 	int32_t orientation;

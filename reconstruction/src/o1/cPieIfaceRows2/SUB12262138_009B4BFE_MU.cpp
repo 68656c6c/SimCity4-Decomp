@@ -202,10 +202,10 @@ public:
 	virtual void vfn_0x54_009B4BFE();
 	virtual void vfn_0x58_009B4BFE();
 	virtual void vfn_0x5c_009B4BFE();
-	virtual int32_t GetPosition_009B4BFE(uint32_t column, uint32_t row);   // 0x60
+	virtual int32_t GetLeftOfBar(uint32_t column, uint32_t row);   // 0x60
 	virtual void vfn_0x64_009B4BFE();
 	virtual void vfn_0x68_009B4BFE();
-	virtual bool GetBarRect(uint32_t column, uint32_t row, cRZRect *bar);   // 0x6c
+	virtual bool GetRectOfBar(uint32_t column, uint32_t row, cRZRect *bar);   // 0x6c
 
 	int32_t mMode;                                       // +0x04: 0 = the values of a row are stacked
 	int32_t mOrientation;                                // +0x08: 0 = vertical bars
@@ -216,16 +216,16 @@ public:
 class cPieBarWindow_009B4BFE : public cPieWindow_009B4BFE, public cPieBarRows_009B4BFE
 {
 public:
-	virtual bool GetBarRect(uint32_t column, uint32_t row, cRZRect *bar);
+	virtual bool GetRectOfBar(uint32_t column, uint32_t row, cRZRect *bar);
 };
 
 #pragma code_seg(".text$009B4BFE")
-bool cPieBarWindow_009B4BFE::GetBarRect(uint32_t column, uint32_t row, cRZRect *bar)
+bool cPieBarWindow_009B4BFE::GetRectOfBar(uint32_t column, uint32_t row, cRZRect *bar)
 {
 	if (row < mRows.size() && column < mRows[row].size())
 	{
 		int32_t axis = mOrientation == 0;
-		int32_t start = GetPosition_009B4BFE(column, row);
+		int32_t start = GetLeftOfBar(column, row);
 		int32_t end = (int32_t)(start + mBarWidth);
 		int32_t low, high;                                  // not set for any other mode: the binary reads them from their slots
 		if (mMode == 0)

@@ -18,7 +18,7 @@ public:
 class cPieLineRows_009B43C6
 {
 public:
-	virtual int32_t GetPosition(uint32_t index);
+	virtual int32_t GetCenterOfDataPoint(uint32_t index);
 
 	int32_t mOrientation;                                // +0x04: 0 = the index runs along the x axis
 	std::vector<std::vector<float> > mRows;              // +0x08
@@ -27,11 +27,11 @@ public:
 class cPieLineWindow_009B43C6 : public cPieWindow_009B43C6, public cPieLineRows_009B43C6
 {
 public:
-	virtual int32_t GetPosition(uint32_t index);
+	virtual int32_t GetCenterOfDataPoint(uint32_t index);
 };
 
 #pragma code_seg(".text$009B43C6")
-int32_t cPieLineWindow_009B43C6::GetPosition(uint32_t index)
+int32_t cPieLineWindow_009B43C6::GetCenterOfDataPoint(uint32_t index)
 {
 	uint32_t count;
 	if (mRows.empty() || (count = mRows[0].size()) <= 1)

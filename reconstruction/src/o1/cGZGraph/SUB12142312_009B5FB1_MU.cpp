@@ -52,7 +52,7 @@ public:
 	virtual void CompleteRedraw(cIGZBuffer *buffer) = 0;   // 27
 	virtual void DrawGraphData(cIGZBuffer *buffer) = 0;   // 28
 	virtual void LoadDefaultFonts() = 0;   // 29
-	virtual int32_t C30(int32_t i) = 0; virtual void C31(cIGZBuffer *c, int32_t *pts, int32_t i) = 0; virtual void C32(cIGZBuffer *c, int32_t *pts, int32_t i) = 0;
+	virtual int32_t GetCenterOfDataPoint(int32_t i) = 0; virtual void DrawSymbol(cIGZBuffer *c, int32_t *pts, int32_t i) = 0; virtual void DrawLine(cIGZBuffer *c, int32_t *pts, int32_t i) = 0;
 	virtual cIGZWin *AsIGZWin() = 0;   // 33
 	virtual cIGZGraph *AsIGZGraph() = 0;   // 34
 };
@@ -97,7 +97,7 @@ public:
 	virtual void C22();
 	virtual void C23();
 	virtual void C24();
-	virtual int32_t C30(int32_t i); virtual void C31(cIGZBuffer *c, int32_t *pts, int32_t i); virtual void C32(cIGZBuffer *c, int32_t *pts, int32_t i);
+	virtual int32_t GetCenterOfDataPoint(int32_t i); virtual void DrawSymbol(cIGZBuffer *c, int32_t *pts, int32_t i); virtual void DrawLine(cIGZBuffer *c, int32_t *pts, int32_t i);
 	virtual cIGZWin *AsIGZWin() { return this; }
 	virtual cIGZGraph *AsIGZGraph() { return this; }
 	int32_t mode;   // +0x230
@@ -135,9 +135,9 @@ void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)
 				{
 					float a = row[j];
 					float b = row[j + 1];
-					line[0] = C30(j);
+					line[0] = GetCenterOfDataPoint(j);
 					line[1] = ValueToPixel(vertical, a, 1);
-					line[2] = C30(j + 1);
+					line[2] = GetCenterOfDataPoint(j + 1);
 					line[3] = ValueToPixel(vertical, b, 1);
 					if (mode == 1)
 					{
@@ -147,7 +147,7 @@ void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)
 						line[2] = line[1];
 						line[1] = t;
 					}
-					C32(buffer, line, i);
+					DrawLine(buffer, line, i);
 				}
 			}
 		}
@@ -163,7 +163,7 @@ void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)
 				for (j = 0; j < (int32_t)n; j++)
 				{
 					float a = row[j];
-					pt[0] = C30(j);
+					pt[0] = GetCenterOfDataPoint(j);
 					pt[1] = ValueToPixel(vertical, a, 1);
 					if (mode == 1)
 					{
@@ -171,7 +171,7 @@ void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)
 						pt[0] = pt[1];
 						pt[1] = t;
 					}
-					C31(buffer, pt, i);
+					DrawSymbol(buffer, pt, i);
 				}
 			}
 		}

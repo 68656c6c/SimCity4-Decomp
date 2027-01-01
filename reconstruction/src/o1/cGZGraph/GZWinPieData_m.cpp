@@ -21,7 +21,7 @@ class cPieDataText
 {
 public:
 	virtual void S0();
-	void SetText(const cRZString &text, uint32_t idx);   // 0x009B9FA0
+	void SetSeriesName(const cRZString &text, uint32_t idx);   // 0x009B9FA0
 	void SetElem(const cElemE &e, uint32_t idx);   // 0x009BA008
 	uint32_t m4, m8;
 	std::vector<std::vector<float> > rows;   // +0xC
@@ -80,7 +80,7 @@ class cPieDataText40
 {
 public:
 	virtual void S0();
-	void SetText(const cRZString &text, uint32_t idx);   // 0x009BAABC
+	void SetSeriesName(const cRZString &text, uint32_t idx);   // 0x009BAABC
 	void SetElem(const cElemH &e, uint32_t idx);   // 0x009BAB24
 	uint32_t m4;
 	uint8_t rows[12];   // +8
@@ -88,7 +88,7 @@ public:
 };
 
 #pragma code_seg(".text$009B9FA0")
-void cPieDataText::SetText(const cRZString &text, uint32_t idx)
+void cPieDataText::SetSeriesName(const cRZString &text, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -145,7 +145,7 @@ void cPieDataText28::SetElem(const cElemG &e, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BAABC")
-void cPieDataText40::SetText(const cRZString &text, uint32_t idx)
+void cPieDataText40::SetSeriesName(const cRZString &text, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{

@@ -114,9 +114,9 @@ public:
 	cRowsVec rows;   // +8
 	cVecA elems;   // +0x14
 	cStrVec strs;   // +0x20
-	void SetCount(uint32_t n);   // 0x009BC01A
-	void SetString(const cRZString &s, uint32_t idx);   // 0x009BBE63
-	void ClearStrings();   // 0x009BBCB7
+	void SetSeriesCount(uint32_t n);   // 0x009BC01A
+	void InsertCategoryName(const cRZString &s, uint32_t idx);   // 0x009BBE63
+	void RemoveCategoryNames();   // 0x009BBCB7
 };
 
 class cDataB2
@@ -160,7 +160,7 @@ void cDataBar::SetString(const cRZString &s, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BBE63")
-void cDataD4::SetString(const cRZString &s, uint32_t idx)
+void cDataD4::InsertCategoryName(const cRZString &s, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 		idx = strs.size();
@@ -170,7 +170,7 @@ void cDataD4::SetString(const cRZString &s, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BC01A")
-void cDataD4::SetCount(uint32_t n)
+void cDataD4::SetSeriesCount(uint32_t n)
 {
 	rows.Resize(n);
 	elems.resize(n);

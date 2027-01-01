@@ -88,13 +88,13 @@ class cRowsFloat8
 {
 public:
 	virtual void S0();
-	void RemoveAt(uint32_t col, uint32_t row);   // 0x009B5F66
+	void RemoveData(uint32_t col, uint32_t row);   // 0x009B5F66
 	uint32_t m4;
 	std::vector<std::vector<float> > rows;   // +8
 };
 
 #pragma code_seg(".text$009B5F66")
-void cRowsFloat8::RemoveAt(uint32_t col, uint32_t row)
+void cRowsFloat8::RemoveData(uint32_t col, uint32_t row)
 {
 	if (row == (uint32_t)-1 && rows.size() == 1)
 		row = 0;
@@ -113,7 +113,7 @@ class cPieStrsA
 {
 public:
 	virtual void S0();
-	void ClearStr(uint32_t idx);   // 0x009B66CB
+	void RemoveCategoryName(uint32_t idx);   // 0x009B66CB
 	uint8_t pad04[0x20 - 4];
 	std::vector<cPieStrRow> rows;   // +0x20
 };
@@ -122,13 +122,13 @@ class cPieStrsB
 {
 public:
 	virtual void S0();
-	void ClearStr(uint32_t idx);   // 0x009B670D
+	void RemoveCategoryName(uint32_t idx);   // 0x009B670D
 	uint8_t pad04[0x24 - 4];
 	std::vector<cPieStrRow> rows;   // +0x24
 };
 
 #pragma code_seg(".text$009B66CB")
-void cPieStrsA::ClearStr(uint32_t idx)
+void cPieStrsA::RemoveCategoryName(uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 		idx = rows.size() - 1;
@@ -137,7 +137,7 @@ void cPieStrsA::ClearStr(uint32_t idx)
 }
 
 #pragma code_seg(".text$009B670D")
-void cPieStrsB::ClearStr(uint32_t idx)
+void cPieStrsB::RemoveCategoryName(uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 		idx = rows.size() - 1;

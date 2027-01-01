@@ -51,7 +51,7 @@ public:
 	virtual void CompleteRedraw(cIGZBuffer *buffer) = 0;   // 27
 	virtual void DrawGraphData(cIGZBuffer *buffer) = 0;   // 28
 	virtual void LoadDefaultFonts() = 0;   // 29
-	virtual int32_t C30(int32_t i) = 0; virtual void C31() = 0; virtual void C32() = 0;
+	virtual int32_t GetCenterOfDataPoint(int32_t i) = 0; virtual void DrawSymbol() = 0; virtual void DrawLine() = 0;
 	virtual cIGZWin *AsIGZWin() = 0;   // 33
 	virtual cIGZGraph *AsIGZGraph() = 0;   // 34
 };
@@ -96,7 +96,7 @@ public:
 	virtual void C22();
 	virtual void C23();
 	virtual void C24();
-	virtual int32_t C30(int32_t i); virtual void C31(); virtual void C32();
+	virtual int32_t GetCenterOfDataPoint(int32_t i); virtual void DrawSymbol(); virtual void DrawLine();
 	virtual cIGZWin *AsIGZWin() { return this; }
 	virtual cIGZGraph *AsIGZGraph() { return this; }
 	int32_t mode;   // +0x230
@@ -139,7 +139,7 @@ void cGZLineGraph::DrawTicks(cIGZBuffer *buffer, int32_t axes)
 		}
 		for (i = 0, count = rows[0].size(); i < count; i++)
 		{
-			position = C30(i);
+			position = GetCenterOfDataPoint(i);
 			if (minorTicks[0])
 			{
 				if (i == 0)
@@ -152,7 +152,7 @@ void cGZLineGraph::DrawTicks(cIGZBuffer *buffer, int32_t axes)
 			}
 			if (majorTicks[0] && i + 1 < count)
 			{
-				majorLine.left = majorLine.right = (C30(i + 1) + position) / 2;
+				majorLine.left = majorLine.right = (GetCenterOfDataPoint(i + 1) + position) / 2;
 				DrawLine(buffer, majorLine.left, majorLine.top, majorLine.right, majorLine.bottom, tickColor, 1);
 			}
 		}
@@ -171,7 +171,7 @@ void cGZLineGraph::DrawTicks(cIGZBuffer *buffer, int32_t axes)
 		}
 		for (i = 0, count = rows[0].size(); i < count; i++)
 		{
-			int32_t y = C30(i);
+			int32_t y = GetCenterOfDataPoint(i);
 			if (minorTicks[1])
 			{
 				if (i == 0)
@@ -184,7 +184,7 @@ void cGZLineGraph::DrawTicks(cIGZBuffer *buffer, int32_t axes)
 			}
 			if (majorTicks[1] && i + 1 < count)
 			{
-				majorLine.top = majorLine.bottom = (C30(i + 1) + position) / 2;
+				majorLine.top = majorLine.bottom = (GetCenterOfDataPoint(i + 1) + position) / 2;
 				DrawLine(buffer, majorLine.left, majorLine.top, majorLine.right, majorLine.bottom, tickColor, 1);
 			}
 		}

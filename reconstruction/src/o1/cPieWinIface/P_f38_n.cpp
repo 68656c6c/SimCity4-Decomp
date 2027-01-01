@@ -19,7 +19,7 @@ public:
 	virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
 	virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34();
 	virtual void S35();
-	virtual void Update();   // 36
+	virtual void CalculateBarWidthAndSpacing();   // 36
 };
 
 // the interface at +0xD8
@@ -28,11 +28,11 @@ class cPieWinIface
 public:
 	virtual void S0();
 	void Refresh(cIGZPieCanvas *c);   // 0x009B2431 (the base)
-	void RefreshD1(cIGZPieCanvas *c);   // 0x009B2A0A
+	void CompleteRedraw(cIGZPieCanvas *c);   // 0x009B2A0A
 };
 
 #pragma code_seg(".text$009B2A0A")
-void cPieWinIface::RefreshD1(cIGZPieCanvas *c)
+void cPieWinIface::CompleteRedraw(cIGZPieCanvas *c)
 {
 	if (c == 0)
 	{
@@ -40,7 +40,7 @@ void cPieWinIface::RefreshD1(cIGZPieCanvas *c)
 		if (c == 0)
 			return;
 	}
-	((cPieDataSub *)((char *)this + 0x154))->Update();
+	((cPieDataSub *)((char *)this + 0x154))->CalculateBarWidthAndSpacing();
 	Refresh(c);
 }
 #pragma code_seg()
