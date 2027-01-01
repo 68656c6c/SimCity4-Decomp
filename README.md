@@ -43,11 +43,11 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | Functions | Share |
 | --- | ---: |
 | No issue found | 42.92% |
-| Issues only in the types and declarations they use | 42.73% |
-| Issues in their own code | 14.35% |
+| Issues only in the types and declarations they use | 42.70% |
+| Issues in their own code | 14.38% |
 
-- **Counted by scripts:** 41,182 issues in 26,002 functions, 1,584 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,247 came with new functions, 12,064 appeared in existing ones, 59,360 were resolved.
+- **Counted by scripts:** 41,083 issues in 25,900 functions, 1,586 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,247 came with new functions, 12,064 appeared in existing ones, 59,459 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 8,147 | 27.59% |
-| Probably original | some evidence for it, but weaker or not measured | 1,714 | 5.80% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,431 | 31.94% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,532 | 8.57% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,707 | 26.10% |
+| Original, 90%+ sure | the original name, at least 90% likely | 8,147 | 27.72% |
+| Probably original | some evidence for it, but weaker or not measured | 1,714 | 5.83% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,312 | 31.68% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,532 | 8.61% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,688 | 26.16% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,28 +69,28 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,786 | 1,726 | 17,471 | 73% |
-| Types | 24,873 | 1,905 | 15,397 | 37% |
-| Members | 20,902 | 15,388 | 31,663 | 47% |
-| Virtual methods | 11,754 | 1,906 | 22,442 | 62% |
-| Parameters | 4,322 | 17,521 | 27,118 | 55% |
-| Locals | 3,685 | 29,184 | 52,738 | 62% |
-| Globals | 3,767 | 12 | 1,344 | 26% |
-| Other | 437 | 154 | 5,221 | 90% |
-| **All** | 74,526 | 67,796 | 173,394 | 55% |
+| Functions | 4,777 | 1,725 | 17,406 | 73% |
+| Types | 24,856 | 1,903 | 15,323 | 36% |
+| Members | 20,900 | 15,383 | 31,588 | 47% |
+| Virtual methods | 11,754 | 1,906 | 22,429 | 62% |
+| Parameters | 4,322 | 17,491 | 26,901 | 55% |
+| Locals | 3,678 | 29,168 | 52,612 | 62% |
+| Globals | 3,757 | 12 | 1,289 | 25% |
+| Other | 437 | 154 | 5,184 | 90% |
+| **All** | 74,481 | 67,742 | 172,732 | 55% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
-**Original names.** For 14,802 of the 34,337 functions in the executable (43.11%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+**Original names.** For 14,880 of the 34,337 functions in the executable (43.34%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 8,147 | 55.04% |
-| Our source has another name | 2,441 | 16.49% |
-| Our source has a generated name | 935 | 6.32% |
-| Our source has a weak name | 544 | 3.68% |
-| Only passes a call on, made by a tool, gets no name | 1,078 | 7.28% |
-| Not integrated yet | 1,657 | 11.19% |
+| Our source uses it | 8,147 | 54.75% |
+| Our source has another name | 2,441 | 16.40% |
+| Our source has a generated name | 935 | 6.28% |
+| Our source has a weak name | 544 | 3.66% |
+| Only passes a call on, made by a tool, gets no name | 1,078 | 7.24% |
+| Not integrated yet | 1,735 | 11.66% |
 
 For another 2,949 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 

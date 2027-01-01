@@ -916,7 +916,8 @@ codecvt                  ok 0/590 sections placed
     ?do_length@?$codecvt@GDH@_STL@@MBEHABHPB supplied by stlport453_vc70
     ?do_out@?$codecvt@GDH@_STL@@MBE?AW4resul supplied by stlport453_vc70
     ?do_in@?$codecvt@GDH@_STL@@MBE?AW4result supplied by stlport453_vc70
-collate                  ok 6/650 sections placed
+collate                  ok 5/650 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?do_hash@?$collate@D@_STL@@MBEJPBD0@Z    supplied by stlport453_vc70
     ?do_hash@?$collate@G@_STL@@MBEJPBG0@Z    supplied by stlport453_vc70
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
@@ -963,7 +964,7 @@ ctype                    ok 1/609 sections placed
     ??$__find_if@PBGV?$unary_negate@U_Ctype_ supplied by stlport453_vc70
     ?do_scan_is@?$ctype@G@_STL@@MBEPBGW4mask supplied by stlport453_vc70
     ?do_scan_not@?$ctype@G@_STL@@MBEPBGW4mas supplied by stlport453_vc70
-dll_main                 ok 34/1224 sections placed
+dll_main                 ok 6/1224 sections placed
     ?_S_heap_size@?$__node_alloc@$00$0A@@_ST not reachable from an external placed function
     ?_S_end_free@?$__node_alloc@$00$0A@@_STL not reachable from an external placed function
     ?_S_start_free@?$__node_alloc@$00$0A@@_S not reachable from an external placed function
@@ -981,12 +982,17 @@ dll_main                 ok 34/1224 sections placed
     ??_R0?AVbad_alloc@std@@@8                data at 0xB17E1C does not match
     ??_R4bad_alloc@std@@6B@                  not reachable from an external placed function
     ??_7bad_alloc@std@@6B@                   not reachable from an external placed function
+    ?_M_release_lock@_STLP_mutex_base@_STL@@ supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
+    ?what@__Named_exception@_STL@@UBEPBDXZ   supplied by stlport453_vc70
+    ??1__Named_exception@_STL@@UAE@XZ        supplied by stlport453_vc70
     ??_R1A@?0A@A@__Named_exception@_STL@@8   supplied by stlport453_vc70
     ??_R2__Named_exception@_STL@@8           supplied by stlport453_vc70
     ??_R3__Named_exception@_STL@@8           supplied by stlport453_vc70
     ??_R0?AV__Named_exception@_STL@@@8       supplied by stlport453_vc70
     ??_R4__Named_exception@_STL@@6B@         supplied by stlport453_vc70
     ??_7__Named_exception@_STL@@6B@          supplied by stlport453_vc70
+    ??1logic_error@_STL@@UAE@XZ              supplied by stlport453_vc70
     ??_R1A@?0A@A@logic_error@_STL@@8         supplied by stlport453_vc70
     ??_R2logic_error@_STL@@8                 supplied by stlport453_vc70
     ??_R3logic_error@_STL@@8                 supplied by stlport453_vc70
@@ -999,20 +1005,48 @@ dll_main                 ok 34/1224 sections placed
     ??_R0?AVruntime_error@_STL@@@8           data at 0xB17C94 does not match
     ??_R4runtime_error@_STL@@6B@             external ??_R0?AVruntime_error@_STL@@@8 has several addresses
     ??_7runtime_error@_STL@@6B@              external ??_Eruntime_error@_STL@@UAEPAXI@Z has several addresses
+    ??1length_error@_STL@@UAE@XZ             supplied by stlport453_vc70
     ??_R1A@?0A@A@length_error@_STL@@8        supplied by stlport453_vc70
     ??_R2length_error@_STL@@8                supplied by stlport453_vc70
     ??_R3length_error@_STL@@8                supplied by stlport453_vc70
     ??_R0?AVlength_error@_STL@@@8            supplied by stlport453_vc70
     ??_R4length_error@_STL@@6B@              supplied by stlport453_vc70
     ??_7length_error@_STL@@6B@               supplied by stlport453_vc70
+    ??1out_of_range@_STL@@UAE@XZ             supplied by stlport453_vc70
+    ??_R1A@?0A@A@out_of_range@_STL@@8        supplied by stlport453_vc70
+    ??_R2out_of_range@_STL@@8                supplied by stlport453_vc70
+    ??_R3out_of_range@_STL@@8                supplied by stlport453_vc70
+    ??_R0?AVout_of_range@_STL@@@8            supplied by stlport453_vc70
+    ??_R4out_of_range@_STL@@6B@              supplied by stlport453_vc70
+    ??_7out_of_range@_STL@@6B@               supplied by stlport453_vc70
     ?_S_chunk_alloc@?$__node_alloc@$0A@$0A@@ overlaps another placement
     ?_S_chunk_alloc@?$__node_alloc@$00$0A@@_ overlaps another placement
     __CT??_R0?AVexception@@@8??0exception@@Q not reachable from an external placed function
+    ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@ supplied by stlport453_vc70
     ?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL supplied by stlport453_vc70
+    ?_S_nsec_sleep@?$_STLP_mutex_spin@$0A@@_ supplied by stlport453_vc70
+    ?__get_c_string@_STL@@YAPBDABV?$basic_st supplied by stlport453_vc70
+    ??0__Named_exception@_STL@@QAE@ABV?$basi supplied by stlport453_vc70
+    __ehhandler$??0__Named_exception@_STL@@Q supplied by stlport453_vc70
+    .xdata$x                                 supplied by stlport453_vc70
+    ?_M_do_lock@?$_STLP_mutex_spin@$0A@@_STL supplied by stlport453_vc70
+    ?__last@?$_STLP_mutex_spin@$0A@@_STL@@2I supplied by stlport453_vc70
+    ?__max@?$_STLP_mutex_spin@$0A@@_STL@@2IA supplied by stlport453_vc70
     ?_S_refill@?$__node_alloc@$0A@$0A@@_STL@ overlaps another placement
     ?_S_refill@?$__node_alloc@$00$0A@@_STL@@ overlaps another placement
+    ?_M_acquire_lock@_STLP_mutex_base@_STL@@ supplied by stlport453_vc70
+    ??0length_error@_STL@@QAE@ABV?$basic_str supplied by stlport453_vc70
+    ??0out_of_range@_STL@@QAE@ABV?$basic_str supplied by stlport453_vc70
     __ehhandler$?_M_allocate@?$__node_alloc@ not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
+    ?_M_allocate@?$__node_alloc@$00$0A@@_STL supplied by stlport453_vc70
+    __ehhandler$?_M_allocate@?$__node_alloc@ supplied by stlport453_vc70
+    .xdata$x                                 supplied by stlport453_vc70
+    ?_M_deallocate@?$__node_alloc@$00$0A@@_S supplied by stlport453_vc70
+    ?allocate@?$__node_alloc@$0A@$0A@@_STL@@ overlaps another placement
+    ?deallocate@?$__node_alloc@$0A@$0A@@_STL overlaps another placement
+    ?allocate@?$__node_alloc@$00$0A@@_STL@@S supplied by stlport453_vc70
+    ?deallocate@?$__node_alloc@$00$0A@@_STL@ supplied by stlport453_vc70
     __CT??_R0?AV__Named_exception@_STL@@@8?? not reachable from an external placed function
     __ehhandler$?__stl_throw_range_error@_ST external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
     .xdata$x                                 references unplaced static $L31385
@@ -1026,6 +1060,7 @@ dll_main                 ok 34/1224 sections placed
     __TI4?AVout_of_range@_STL@@              not reachable from an external placed function
     .xdata$x                                 references unplaced static $L31487
     ??0logic_error@_STL@@QAE@ABV01@@Z        supplied by stlport453_vc70
+    ??0out_of_range@_STL@@QAE@ABV01@@Z       supplied by stlport453_vc70
     ?__stl_throw_length_error@_STL@@YAXPBD@Z external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z placed elsewhere
     __CT??_R0?AVlength_error@_STL@@@8??0leng not reachable from an external placed function
     __CTA4?AVlength_error@_STL@@             not reachable from an external placed function
@@ -1037,7 +1072,8 @@ dll_main                 ok 34/1224 sections placed
     .xdata$x                                 references unplaced static $L31681
     __ehhandler$?__stl_throw_overflow_error@ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
     .xdata$x                                 references unplaced static $L31775
-facets_byname            ok 40/1258 sections placed
+facets_byname            ok 39/1258 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?do_length@?$codecvt_byname@GDH@_STL@@MB supplied by stlport453_vc70
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
     .xdata$x                                 references unplaced static $L25049
@@ -1045,8 +1081,9 @@ facets_byname            ok 40/1258 sections placed
     .xdata$x                                 not reachable from an external placed function
     __ehhandler$?do_transform@?$collate_byna not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
-fstream                  ok 17/1103 sections placed
+fstream                  ok 16/1103 sections placed
     ?_M_page_size@_Filebuf_base@_STL@@1IA    supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ?in@?$codecvt@GDH@_STL@@QBE?AW4result@co supplied by stlport453_vc70
     ?__is_regular_file@_SgI@@YA_NPAX@Z       supplied by stlport453_vc70
@@ -1177,7 +1214,8 @@ fstream                  ok 17/1103 sections placed
     ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
     ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
     ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
-ios                      ok 28/775 sections placed
+ios                      ok 27/775 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?narrow@?$basic_ios@DV?$char_traits@D@_S supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ??_R0?AVexception@@@8                    supplied by stlport453_vc70
@@ -1234,9 +1272,11 @@ ios                      ok 28/775 sections placed
     ?init@?$basic_ios@GV?$char_traits@G@_STL supplied by stlport453_vc70
     __ehhandler$?init@?$basic_ios@GV?$char_t supplied by stlport453_vc70
     .xdata$x                                 supplied by stlport453_vc70
-iostream                 ok 15/912 sections placed
+iostream                 ok 14/912 sections placed
     ?_S_was_synced@ios_base@_STL@@1_NA       supplied by stlport453_vc70
     ?_S_count@Init@ios_base@_STL@@0JA        supplied by stlport453_vc70
+    ??3@YAXPAX0@Z                            supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ??_R1A@?0A@A@?$basic_streambuf@DV?$char_ supplied by stlport453_vc70
     ??_R0?AV?$basic_streambuf@DV?$char_trait supplied by stlport453_vc70
@@ -1369,7 +1409,8 @@ iostream                 ok 15/912 sections placed
     __ehhandler$?_S_initialize@ios_base@_STL supplied by stlport453_vc70
     .xdata$x                                 supplied by stlport453_vc70
     ??0Init@ios_base@_STL@@QAE@XZ            supplied by stlport453_vc70
-istream                  ok 16/1229 sections placed
+istream                  ok 15/1229 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
@@ -1437,12 +1478,14 @@ istream                  ok 16/1229 sections placed
     ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
     ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
     ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
-locale                   ok 23/714 sections placed
+locale                   ok 22/714 sections placed
     ?_M_incr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
     ?_M_decr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
     .xdata$x                                 references unplaced static $L18993
-locale_catalog           ok 34/1334 sections placed
+locale_catalog           ok 33/1334 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     __ehhandler$?do_put@?$num_put@DV?$ostrea not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
     __ehhandler$?do_put@?$num_put@GV?$ostrea not reachable from an external placed function
@@ -1560,9 +1603,11 @@ locale_catalog           ok 34/1334 sections placed
     ??$mismatch@V?$istreambuf_iterator@DV?$c supplied by stlport453_vc70
     ??$mismatch@V?$istreambuf_iterator@GV?$c supplied by stlport453_vc70
     ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
-locale_impl              ok 14/1192 sections placed
+locale_impl              ok 13/1192 sections placed
     ?_S_count@_Loc_init@ios_base@_STL@@0JA   supplied by stlport453_vc70
     ?id@?$messages@G@_STL@@2V0locale@2@A     supplied by stlport453_vc70
+    ??3@YAXPAX0@Z                            supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ??_R0?AVexception@@@8                    not reachable from an external placed function
     ??_R1A@?0A@A@exception@@8                not reachable from an external placed function
     ??_R0?AV__Named_exception@_STL@@@8       not reachable from an external placed function
@@ -1573,12 +1618,45 @@ locale_impl              ok 14/1192 sections placed
     ??_R0?AVruntime_error@_STL@@@8           data at 0xB183C0 does not match
     ??_R4runtime_error@_STL@@6B@             external ??_R0?AVruntime_error@_STL@@@8 has several addresses
     ??_7runtime_error@_STL@@6B@              external ??_Eruntime_error@_STL@@UAEPAXI@Z has several addresses
-    ??_R0?AU_Refcount_Base@_STL@@@8          not reachable from an external placed function
-    ??_R13?0A@8_Refcount_Base@_STL@@8        not reachable from an external placed function
-    ??_R1A@?0A@A@facet@locale@_STL@@8        not reachable from an external placed function
-    ??_R0?AVfacet@locale@_STL@@@8            not reachable from an external placed function
+    ??_R0?AU_Refcount_Base@_STL@@@8          supplied by stlport453_vc70
+    ??_R13?0A@8_Refcount_Base@_STL@@8        supplied by stlport453_vc70
+    ??_R1A@?0A@A@facet@locale@_STL@@8        supplied by stlport453_vc70
+    ??_R2facet@locale@_STL@@8                supplied by stlport453_vc70
+    ??_R3facet@locale@_STL@@8                supplied by stlport453_vc70
+    ??_R0?AVfacet@locale@_STL@@@8            supplied by stlport453_vc70
+    ??_R4facet@locale@_STL@@6B@              supplied by stlport453_vc70
+    ??_7facet@locale@_STL@@6B@               supplied by stlport453_vc70
+    ?incr@_Locale_impl@_STL@@UAEXXZ          supplied by stlport453_vc70
+    ?decr@_Locale_impl@_STL@@UAEXXZ          supplied by stlport453_vc70
+    ?_Stl_loc_assign_ids@_STL@@YAXXZ         supplied by stlport453_vc70
+    ?id@?$time_put@GPAG@_STL@@2V0locale@2@A  supplied by stlport453_vc70
+    ?id@?$time_put@GV?$ostreambuf_iterator@G supplied by stlport453_vc70
+    ?id@?$time_get@GPBG@_STL@@2V0locale@2@A  supplied by stlport453_vc70
+    ?id@?$time_get@GV?$istreambuf_iterator@G supplied by stlport453_vc70
+    ?id@?$num_put@GPAG@_STL@@2V0locale@2@A   supplied by stlport453_vc70
+    ?id@?$num_put@GV?$ostreambuf_iterator@GV supplied by stlport453_vc70
+    ?id@?$num_get@GPBG@_STL@@2V0locale@2@A   supplied by stlport453_vc70
+    ?id@?$num_get@GV?$istreambuf_iterator@GV supplied by stlport453_vc70
+    ?id@?$money_put@GPAG@_STL@@2V0locale@2@A supplied by stlport453_vc70
+    ?id@?$money_put@GV?$ostreambuf_iterator@ supplied by stlport453_vc70
+    ?id@?$money_get@GPBG@_STL@@2V0locale@2@A supplied by stlport453_vc70
+    ?id@?$money_get@GV?$istreambuf_iterator@ supplied by stlport453_vc70
+    ?id@?$time_put@DPAD@_STL@@2V0locale@2@A  supplied by stlport453_vc70
+    ?id@?$time_put@DV?$ostreambuf_iterator@D supplied by stlport453_vc70
+    ?id@?$time_get@DPBD@_STL@@2V0locale@2@A  supplied by stlport453_vc70
+    ?id@?$time_get@DV?$istreambuf_iterator@D supplied by stlport453_vc70
+    ?id@?$num_put@DPAD@_STL@@2V0locale@2@A   supplied by stlport453_vc70
+    ?id@?$num_put@DV?$ostreambuf_iterator@DV supplied by stlport453_vc70
+    ?id@?$num_get@DPBD@_STL@@2V0locale@2@A   supplied by stlport453_vc70
+    ?id@?$num_get@DV?$istreambuf_iterator@DV supplied by stlport453_vc70
+    ?id@?$money_put@DPAD@_STL@@2V0locale@2@A supplied by stlport453_vc70
+    ?id@?$money_put@DV?$ostreambuf_iterator@ supplied by stlport453_vc70
+    ?id@?$money_get@DPBD@_STL@@2V0locale@2@A supplied by stlport453_vc70
+    ?id@?$money_get@DV?$istreambuf_iterator@ supplied by stlport453_vc70
+    ??1facet@locale@_STL@@MAE@XZ             supplied by stlport453_vc70
     ??0locale@_STL@@QAE@XZ                   supplied by stlport453_vc70
     ??0locale@_STL@@QAE@ABV01@@Z             supplied by stlport453_vc70
+    ??1locale@_STL@@QAE@XZ                   supplied by stlport453_vc70
     ??4locale@_STL@@QAEABV01@ABV01@@Z        supplied by stlport453_vc70
     ?_M_get_facet@locale@_STL@@QBEPAVfacet@1 supplied by stlport453_vc70
     ??_R1A@?0A@A@?$money_get@DV?$istreambuf_ not reachable from an external placed function
@@ -1849,7 +1927,7 @@ locale_impl              ok 14/1192 sections placed
     __ehhandler$?make_classic_locale@_Locale not reachable from an external placed function
     ??_C@_01GFHCPBMG@C?$AA@                  not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
-    ?_S_initialize@locale@_STL@@SAXXZ        references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
+    ?_S_initialize@locale@_STL@@SAXXZ        supplied by stlport453_vc70
     __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
     .xdata$x                                 references unplaced static $L55607
     ??$__find@PADD@_STL@@YAPADPAD0ABDABUrand supplied by stlport453_vc70
@@ -1860,19 +1938,32 @@ locale_impl              ok 14/1192 sections placed
     ??$__find@PAGG@_STL@@YAPAGPAG0ABGABUrand supplied by stlport453_vc70
     ??$__copy_float_and_fill@GV?$ostreambuf_ supplied by stlport453_vc70
     ?do_get_time@?$time_get@GV?$istreambuf_i supplied by stlport453_vc70
-    ??0_Loc_init@ios_base@_STL@@QAE@XZ       references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
+    ??0_Loc_init@ios_base@_STL@@QAE@XZ       supplied by stlport453_vc70
     ??$mismatch@V?$istreambuf_iterator@DV?$c supplied by stlport453_vc70
     ??$mismatch@V?$istreambuf_iterator@GV?$c supplied by stlport453_vc70
     ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
-    _$E1                                     references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
-messages                 ok 12/688 sections placed
+    _$E1                                     references unplaced static _$E2
+messages                 ok 11/688 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?do_close@?$messages@D@_STL@@MBEXH@Z     supplied by stlport453_vc70
+    ??_R1A@?0A@A@_Messages@_STL@@8           supplied by stlport453_vc70
+    ??_R2_Messages@_STL@@8                   supplied by stlport453_vc70
+    ??_R3_Messages@_STL@@8                   supplied by stlport453_vc70
+    ??_R0?AV_Messages@_STL@@@8               supplied by stlport453_vc70
+    ??_R4_Messages@_STL@@6B@                 supplied by stlport453_vc70
+    ??_7_Messages@_STL@@6B@                  supplied by stlport453_vc70
+    ??1_Messages@_STL@@UAE@XZ                supplied by stlport453_vc70
+    ?do_open@_Messages@_STL@@UBEHABV?$basic_ supplied by stlport453_vc70
+    ?do_close@_Messages@_STL@@UBEXH@Z        supplied by stlport453_vc70
     ?do_close@?$messages@G@_STL@@MBEXH@Z     supplied by stlport453_vc70
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
     .xdata$x                                 references unplaced static $L17158
     ?do_get@?$messages@D@_STL@@MBE?AV?$basic supplied by stlport453_vc70
+    ?do_get@_Messages@_STL@@UBE?AV?$basic_st supplied by stlport453_vc70
     ?do_get@?$messages@G@_STL@@MBE?AV?$basic supplied by stlport453_vc70
-monetary                 ok 21/1036 sections placed
+    ?do_get@_Messages@_STL@@UBE?AV?$basic_st supplied by stlport453_vc70
+monetary                 ok 20/1036 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ?do_decimal_point@?$moneypunct@D$00@_STL supplied by stlport453_vc70
     ?do_thousands_sep@?$moneypunct@D$00@_STL supplied by stlport453_vc70
@@ -1929,8 +2020,9 @@ monetary                 ok 21/1036 sections placed
     __ehhandler$?do_get@?$money_get@GV?$istr not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
     ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
-num_get                  ok 13/819 sections placed
+num_get                  ok 12/819 sections placed
     ?__narrow_atoms@_STL@@3QBDB              supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?eof@?$__char_traits_base@GG@_STL@@SAGXZ supplied by stlport453_vc70
     ??$__find@PBGG@_STL@@YAPBGPBG0ABGABUrand supplied by stlport453_vc70
     ?max@?$_Integer_limits@G$0A@$0PPPP@$0?0$ supplied by stlport453_vc70
@@ -1972,8 +2064,9 @@ num_get_float            ok 0/562 sections placed
     ?_Stl_atod@_STL@@YANPADHH@Z              supplied by stlport453_vc70
     __real@0000000000000000                  not reachable from an external placed function
     ?__string_to_float@_STL@@YAXABV?$basic_s supplied by stlport453_vc70
-num_put                  ok 26/824 sections placed
+num_put                  ok 25/824 sections placed
     ?__hex_char_table_hi@_STL@@3QBDB         supplied by stlport453_vc70
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ?eof@?$__char_traits_base@GG@_STL@@SAGXZ supplied by stlport453_vc70
     __ehhandler$?do_put@?$num_put@DV?$ostrea not reachable from an external placed function
@@ -2004,7 +2097,8 @@ num_put_float            ok 0/568 sections placed
     ?__format_float_fixed@_STL@@YAXPADPBDHH_ supplied by stlport453_vc70
     ?__convert_float_buffer@_STL@@YAPAGPBD0P supplied by stlport453_vc70
     ?__adjust_float_buffer@_STL@@YAXPAD0D@Z  supplied by stlport453_vc70
-numpunct                 ok 15/709 sections placed
+numpunct                 ok 14/709 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?do_decimal_point@?$numpunct@D@_STL@@MBE supplied by stlport453_vc70
     ?do_thousands_sep@?$numpunct@D@_STL@@MBE supplied by stlport453_vc70
     ?do_decimal_point@?$numpunct@G@_STL@@MBE supplied by stlport453_vc70
@@ -2013,7 +2107,8 @@ numpunct                 ok 15/709 sections placed
     .xdata$x                                 references unplaced static $L14418
     ?do_grouping@?$numpunct@D@_STL@@MBE?AV?$ external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
     ?do_grouping@?$numpunct@G@_STL@@MBE?AV?$ external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
-ostream                  ok 18/933 sections placed
+ostream                  ok 17/933 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
@@ -2082,7 +2177,8 @@ ostream                  ok 18/933 sections placed
     .xdata$x                                 supplied by stlport453_vc70
     ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
     ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
-sstream                  ok 28/1113 sections placed
+sstream                  ok 27/1113 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?widen@?$basic_ios@DV?$char_traits@D@_ST supplied by stlport453_vc70
     ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
     ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
@@ -2226,7 +2322,8 @@ streambuf                ok 2/652 sections placed
     ?seekpos@?$basic_streambuf@GV?$char_trai supplied by stlport453_vc70
     ?seekoff@?$basic_streambuf@DV?$char_trai supplied by stlport453_vc70
     ?seekpos@?$basic_streambuf@DV?$char_trai supplied by stlport453_vc70
-string_w                 ok 15/820 sections placed
+string_w                 ok 14/820 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            supplied by stlport453_vc70
     ?max_size@?$allocator@G@_STL@@QBEIXZ     overlaps another placement
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
     .xdata$x                                 references unplaced static $L18441
@@ -2267,7 +2364,8 @@ strstream                ok 13/820 sections placed
     ?grouping@?$numpunct@D@_STL@@QBE?AV?$bas supplied by stlport453_vc70
     __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
-time_facets              ok 13/833 sections placed
+time_facets              ok 12/833 sections placed
+    _default_monthname                       supplied by stlport453_vc70
     ?_Atomic_swap@_STL@@YAJPCJJ@Z            overlaps another placement
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ?eof@?$__char_traits_base@GG@_STL@@SAGXZ supplied by stlport453_vc70
@@ -2307,7 +2405,7 @@ cGZCOM                   ok 7/211 sections placed
     ??_7cIGZString@@6B@                      external __purecall has several addresses
     ??0cIGZCOMLibrary@@QAE@ABV0@@Z           overlaps another placement
     ??_7cIGZCOMLibrary@@6B@                  external __purecall has several addresses
-    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB overlaps another placement
+    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB external ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z placed elsewhere
 cGZCOMDirector           ok 1/9 sections placed
     ??0cGZCOMDirector@@QAE@XZ                external ?GZCOM@cRZCOMDllDirector@@UAEPAVcIGZCOM@@XZ used as both code and data
     ??_7cGZCOMDirector@@6BcIGZFrameworkHooks not reachable from an external placed function
@@ -2391,7 +2489,7 @@ cGZDBSegmentPackedFile   ok 46/640 sections placed
     ??0?$pair@UcGZPersistResourceKey@@URecor overlaps another placement
     ??E?$_Deque_iterator@UcGZPersistResource external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
     ??0?$_String_base@DV?$allocator@D@_STL@@ external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
-    ?_M_new_node@?$hashtable@U?$pair@$$CBIH@ overlaps another placement
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIH@ external ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z placed elsewhere
     ?_M_create_node@?$_Rb_tree@UcGZPersistRe conflicting addresses 0x96EEE1/0x9346AC
     ??$_M_range_initialize@PBD@?$basic_strin external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
     ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
@@ -2441,7 +2539,7 @@ cGZMessageServer         ok 22/313 sections placed
     ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
     ??F?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
     ??E?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
-    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA overlaps another placement
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA external ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z placed elsewhere
     ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
 cGZMessageServer2        ok 40/348 sections placed
     ??0?$cRZAutoRefCount@VcIGZMessageTarget2 conflicting addresses 0x966956/0x4E4BB0
@@ -2452,7 +2550,7 @@ cGZMessageServer2        ok 40/348 sections placed
     ??F?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
     ??E?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
     ??$_Destroy@UDelayedAddOrRemove@cGZMessa overlaps another placement
-    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA overlaps another placement
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA external ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z placed elsewhere
     ??1?$vector@V?$cRZAutoRefCount@VcIGZMess overlaps another placement
     ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
 cGZMouseMessage          ok 4/22 sections placed
@@ -2503,7 +2601,7 @@ cGZPersistResourceManager ok 0/0 sections placed
 cGZPersistSurveyorWriter ok 0/0 sections placed
 cRZAutoMsg2Notification  ok 1/42 sections placed
 cRZCOMDllDirector        ok 10/126 sections placed
-    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB overlaps another placement
+    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB external ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z placed elsewhere
 cRZCmdLine               ok 11/134 sections placed
     ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
     ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
@@ -2654,35 +2752,38 @@ pgopti_mt                ok 0/53 sections placed
 psa_mt                   ok 0/67 sections placed
 vecmem                   ok 11/15 sections placed
 xmm_malloc_mt            ok 0/2 sections placed
+vc70_c_locale            ok 0/277 sections placed
 vc70_c_locale_stub       ok 0/0 sections placed
-vc70_codecvt             ok 7/58 sections placed
-vc70_collate             ok 2/114 sections placed
+vc70_codecvt             ok 9/58 sections placed
+vc70_collate             ok 10/116 sections placed
 vc70_complex             ok 0/35 sections placed
 vc70_complex_exp         ok 0/61 sections placed
 vc70_complex_io          ok 0/129 sections placed
 vc70_complex_io_w        ok 0/0 sections placed
 vc70_complex_trig        ok 0/40 sections placed
-vc70_ctype               ok 29/74 sections placed
-vc70_dll_main            ok 19/680 sections placed
+vc70_ctype               ok 32/74 sections placed
+vc70_dll_main            ok 73/680 sections placed
 vc70_facets_byname       ok 0/724 sections placed
-vc70_fstream             ok 110/570 sections placed
-vc70_ios                 ok 24/281 sections placed
+vc70_fstream             ok 117/613 sections placed
+vc70_ios                 ok 29/281 sections placed
 vc70_iostream            ok 31/379 sections placed
 vc70_istream             ok 0/693 sections placed
 vc70_locale              ok 0/182 sections placed
+    ?_M_incr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
+    ?_M_decr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
 vc70_locale_catalog      ok 0/804 sections placed
-vc70_locale_impl         ok 277/669 sections placed
-vc70_messages            ok 26/161 sections placed
-vc70_monetary            ok 33/518 sections placed
+vc70_locale_impl         ok 401/669 sections placed
+vc70_messages            ok 38/161 sections placed
+vc70_monetary            ok 51/518 sections placed
 vc70_num_get             ok 4/287 sections placed
-vc70_num_get_float       ok 12/24 sections placed
-vc70_num_put             ok 1/298 sections placed
+vc70_num_get_float       ok 14/24 sections placed
+vc70_num_put             ok 6/298 sections placed
 vc70_num_put_float       ok 14/29 sections placed
-vc70_numpunct            ok 8/187 sections placed
+vc70_numpunct            ok 13/187 sections placed
 vc70_ostream             ok 0/394 sections placed
 vc70_sstream             ok 0/586 sections placed
 vc70_stdio_streambuf     ok 15/41 sections placed
-vc70_streambuf           ok 13/114 sections placed
+vc70_streambuf           ok 15/114 sections placed
 vc70_string_w            ok 0/288 sections placed
 vc70_strstream           ok 0/287 sections placed
-vc70_time_facets         ok 9/304 sections placed
+vc70_time_facets         ok 11/304 sections placed

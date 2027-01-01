@@ -150,7 +150,6 @@
 /INCLUDE:??0RecordDataInfo@cGZDBSegmentPackedFile@@QAE@XZ
 /INCLUDE:??0_Catalog_locale_map@_STL@@QAE@XZ
 /INCLUDE:??0_STLP_mutex@_STL@@QAE@XZ
-/INCLUDE:??0__Named_exception@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
 /INCLUDE:??0bad_cast@@QAE@ABV0@@Z
 /INCLUDE:??0bad_cast@@QAE@PBD@Z
 /INCLUDE:??0cGZDBSerialRecordAsIGZFile@@QAE@PAVcIGZPersistDBSerialRecord@@@Z
@@ -170,13 +169,9 @@
 /INCLUDE:??0exception@@QAE@ABQBD@Z
 /INCLUDE:??0exception@@QAE@ABV0@@Z
 /INCLUDE:??0exception@@QAE@XZ
-/INCLUDE:??0length_error@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
-/INCLUDE:??0out_of_range@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0out_of_range@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
 /INCLUDE:??0sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@AAE@ABV012@@Z
 /INCLUDE:??0sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@AAV12@@Z
 /INCLUDE:??0sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@AAE@ABV012@@Z
-/INCLUDE:??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ
 /INCLUDE:??1?$allocator@G@_STL@@QAE@XZ
 /INCLUDE:??1?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@QAE@XZ
 /INCLUDE:??1?$cRZAutoRefCount@VcIGZIStream@@@@QAE@XZ
@@ -187,15 +182,11 @@
 /INCLUDE:??1?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@XZ
 /INCLUDE:??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
 /INCLUDE:??1?$cRZSysServPtr@VcIGZMessageServer2@@$0GFCCJEMH@$0EPKIEFL@@@QAE@XZ
-/INCLUDE:??1__Named_exception@_STL@@UAE@XZ
 /INCLUDE:??1bad_cast@@UAE@XZ
 /INCLUDE:??1cGZDate@@UAE@XZ
 /INCLUDE:??1cGZPersistDBRecord@@UAE@XZ
 /INCLUDE:??1cGZPersistDBSerialRecord@@UAE@XZ
 /INCLUDE:??1exception@@UAE@XZ
-/INCLUDE:??1length_error@_STL@@UAE@XZ
-/INCLUDE:??1logic_error@_STL@@UAE@XZ
-/INCLUDE:??1out_of_range@_STL@@UAE@XZ
 /INCLUDE:??1type_info@@UAE@XZ
 /INCLUDE:??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
@@ -430,7 +421,6 @@
 /INCLUDE:?Write@cGZPersistResourceFactory@@UAE_NABVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z
 /INCLUDE:?WriteRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@PAXI@Z
 /INCLUDE:?Year@cRZDate@@QBEIXZ
-/INCLUDE:?_Atomic_swap@_STL@@YAJPCJJ@Z
 /INCLUDE:?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
 /INCLUDE:?_CallMemberFunction0@@YGXPAX0@Z
 /INCLUDE:?_CallMemberFunction1@@YGXPAX00@Z
@@ -443,12 +433,9 @@
 /INCLUDE:?_M_advance@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@QAEXH@Z
 /INCLUDE:?_M_advance@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAEXH@Z
 /INCLUDE:?_M_advance@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXH@Z
-/INCLUDE:?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z
 /INCLUDE:?_M_allocate_buffers@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAE_NPADH@Z
 /INCLUDE:?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
-/INCLUDE:?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z
 /INCLUDE:?_M_deallocate_buffers@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXXZ
-/INCLUDE:?_M_do_lock@?$_STLP_mutex_spin@$0A@@_STL@@SAXPCJ@Z
 /INCLUDE:?_M_exit_input_mode@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXXZ
 /INCLUDE:?_M_exit_putback_mode@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXXZ
 /INCLUDE:?_M_fill_insert@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXPAPAXIABQAX@Z
@@ -475,7 +462,6 @@
 /INCLUDE:?_M_next_size@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@@_STL@@ABEII@Z
 /INCLUDE:?_M_output_error@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEHXZ
 /INCLUDE:?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z
-/INCLUDE:?_M_release_lock@_STLP_mutex_base@_STL@@QAEXXZ
 /INCLUDE:?_M_seek_init@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAE_N_N@Z
 /INCLUDE:?_M_seek_return@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAE?AV?$fpos@H@2@JH@Z
 /INCLUDE:?_M_setup_codecvt@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXABVlocale@2@@Z
@@ -490,7 +476,6 @@
 /INCLUDE:?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
 /INCLUDE:?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 /INCLUDE:?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
-/INCLUDE:?__get_c_string@_STL@@YAPBDABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
 /INCLUDE:?_inconsistency@@YAXXZ
 /INCLUDE:?argc@cRZCmdLine@@UBEHXZ
 /INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z
@@ -548,7 +533,6 @@
 /INCLUDE:?terminate@@YAXXZ
 /INCLUDE:?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 /INCLUDE:?uninitialized_copy@_STL@@YAPAGPBG0PAG@Z
-/INCLUDE:?what@__Named_exception@_STL@@UBEPBDXZ
 /INCLUDE:?what@exception@@UBEPBDXZ
 /INCLUDE:?write@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@PBDH@Z
 /INCLUDE:@__security_check_cookie@4
