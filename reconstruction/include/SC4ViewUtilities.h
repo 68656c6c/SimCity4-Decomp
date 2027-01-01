@@ -7,6 +7,7 @@
 // functions named at a member.
 #include <stddef.h>
 #include "gzcom.h"
+#include "cS3DVector2.h"
 #include "cS3DVector3.h"
 
 class cISC43DRender;
@@ -70,13 +71,20 @@ public:
 	float viewFar;
 	cS3DVector3 groundCorners[4];   // +0x120, where the edges of the view meet the ground
 	float pixelSize;                // +0x150
-	char unknown_0x154[0xD4];
+	char unknown_0x154[0x2C];
+	float lowerPlane[4];            // +0x180, lower side of the whole view: its normal, the up vector, then the distance (0x007F83F0)
+	char unknown_0x190[0x98];
 	bool drawsPart;                 // +0x228, only the next rectangle of the viewport is drawn
 	int32_t drawLeft;               // +0x22C
 	int32_t drawTop;
 	int32_t drawRight;
 	int32_t drawBottom;
-	char unknown_0x23C[0x1A0];
+	char unknown_0x23C[0xF8];
+	float drawLowerPlane[4];        // +0x334, the same for the part that is drawn: 0x00751EE0 uses it as 0x00751FF0 the other
+	char unknown_0x344[0x78];
+	// +0x3BC, where the left and the right side of the view meet the ground: a place and a direction each (0x00753E00, 0x007551C0)
+	cS3DVector2 leftEdgeStart, leftEdgeDelta;
+	cS3DVector2 rightEdgeStart, rightEdgeDelta;
 	cS3DVector3 terrainCentre;      // +0x3DC, of the terrain that the window shows (0x007C4910)
 	float terrainRadius;            // +0x3E8
 	float terrainMinX;              // +0x3EC
@@ -101,7 +109,10 @@ struct SC4ViewUtilitiesLayout
 	typedef char AtPosition[offsetof(SC4ViewUtilities, position) == 0x3C ? 1 : -1];
 	typedef char AtViewLeft[offsetof(SC4ViewUtilities, viewLeft) == 0x108 ? 1 : -1];
 	typedef char AtGroundCorners[offsetof(SC4ViewUtilities, groundCorners) == 0x120 ? 1 : -1];
+	typedef char AtLowerPlane[offsetof(SC4ViewUtilities, lowerPlane) == 0x180 ? 1 : -1];
+	typedef char AtDrawLowerPlane[offsetof(SC4ViewUtilities, drawLowerPlane) == 0x334 ? 1 : -1];
 	typedef char AtDrawsPart[offsetof(SC4ViewUtilities, drawsPart) == 0x228 ? 1 : -1];
+	typedef char AtLeftEdgeStart[offsetof(SC4ViewUtilities, leftEdgeStart) == 0x3BC ? 1 : -1];
 	typedef char AtTerrainCentre[offsetof(SC4ViewUtilities, terrainCentre) == 0x3DC ? 1 : -1];
 	typedef char AtSinYaw[offsetof(SC4ViewUtilities, sinYaw) == 0x448 ? 1 : -1];
 	typedef char Size[sizeof(SC4ViewUtilities) == 0x470 ? 1 : -1];

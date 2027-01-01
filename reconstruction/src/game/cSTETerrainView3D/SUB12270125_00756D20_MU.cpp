@@ -1,19 +1,8 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cIGZBuffer.h"
-
-struct cWaterVertex_00756D20
-{
-    float depth;
-    char pad_0x04[0x20];
-};
-
-class cSTESurfaceWater_00756D20
-{
-public:
-    char pad_0x00[0x18];
-    std::vector<cWaterVertex_00756D20> vertices;   // +0x18
-};
+#include "cSTESurfaceWater.h"
+#include "cSTETerrainView3D.h"
 
 struct cWaterSurfaceVertex_00756D20
 {
@@ -60,33 +49,19 @@ inline unsigned char FloatToByte_00756D20(float value)
 // the binary stores these constants at run time behind the guard bits, so the initialisers were not constant expressions
 inline float RunTimeFloat_00756D20(float value) { return value; }
 
-class cSTETerrainView3D_00756D20
-{
-public:
-    char pad_0x00[0x24];
-    cSTESurfaceWater_00756D20 *water;      // +0x24
-    char pad_0x28[0x1c];
-    float blend;                  // +0x44
-    bool surfaceDirty;            // +0x48
-    bool glareEnabled;            // +0x49
-    char pad_0x4a[2];
-    int left, top, right, bottom;   // +0x4c
-
-    void SetColorOfWaterSurface();
-};
 #pragma code_seg(".text$00756D20")
-void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
+void cSTETerrainView3D::SetColorOfWaterSurface()
 {
     bool blended;
-    if (blend > 0.0f)
+    if (waterColorBlend > 0.0f)
         blended = true;
     else
         blended = false;
     bool opaque = gAppView_00756D20->settings->opaqueWater;
-    bool glare = glareEnabled && !blended && !opaque;
-    std::vector<cWaterVertex_00756D20> &vertices = water->vertices;
+    bool glare = isWaterGlareEnabled && !blended && !opaque;
+    std::vector<cSTEWaterVertex> &vertices = surfaceWater->vertices;
 
-    // only their initialisation is left in the binary
+    // only their initialisation remains in the binary
     static float sFarLimit = RunTimeFloat_00756D20(38.0f);
     static float sNearLimit = RunTimeFloat_00756D20(7.6f);
     static float sLimitRange = sFarLimit - sNearLimit;
@@ -94,9 +69,9 @@ void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
     cS3DVector3 tint;
     if (blended)
     {
-        tint[0] = 1.0f - (1.0f - gBlendTint_00756D20[0]) * blend;
-        tint[1] = 1.0f - (1.0f - gBlendTint_00756D20[1]) * blend;
-        tint[2] = 1.0f - (1.0f - gBlendTint_00756D20[2]) * blend;
+        tint[0] = 1.0f - (1.0f - gBlendTint_00756D20[0]) * waterColorBlend;
+        tint[1] = 1.0f - (1.0f - gBlendTint_00756D20[1]) * waterColorBlend;
+        tint[2] = 1.0f - (1.0f - gBlendTint_00756D20[2]) * waterColorBlend;
     }
     if (!gGlareMap_00756D20)
         return;
@@ -110,10 +85,10 @@ void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
     int lastRow = gGlareMap_00756D20->Width() - 1;
     int lastColumn = gGlareMap_00756D20->Height() - 1;
     int u, v;
-    for (int z = top; z <= bottom; z++)
+    for (int z = waterColorUpdateRect.top; z <= waterColorUpdateRect.bottom; z++)
     {
-        int idx = gVertexCountX_00756D20 * z + left;
-        for (int x = left; x <= right; x++, idx++)
+        int idx = gVertexCountX_00756D20 * z + waterColorUpdateRect.left;
+        for (int x = waterColorUpdateRect.left; x <= waterColorUpdateRect.right; x++, idx++)
         {
             float depth = vertices[idx].depth;
             int entry = (int)(gPaletteScale_00756D20 * depth);
@@ -184,16 +159,16 @@ void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
 
     if (opaque)
     {
-        for (int z = top; z <= bottom; z++)
+        for (int z = waterColorUpdateRect.top; z <= waterColorUpdateRect.bottom; z++)
         {
             int rowStart = gVertexCountX_00756D20 * z;
-            for (int i = rowStart + left, last = rowStart + right; i <= last; i++)
+            for (int i = rowStart + waterColorUpdateRect.left, last = rowStart + waterColorUpdateRect.right; i <= last; i++)
             {
-                for (int x = left; x <= right; x++, i++)
+                for (int x = waterColorUpdateRect.left; x <= waterColorUpdateRect.right; x++, i++)
                     gSurfaceVertices_00756D20[i].alpha = 0xff;
             }
         }
     }
-    surfaceDirty = true;
+    isWaterColorUpdateRectEmpty = true;
 }
 #pragma code_seg()

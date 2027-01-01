@@ -1,15 +1,12 @@
-#include <stddef.h>
+#include "SC4DrawContext.h"
+#include "SC4ViewUtilities.h"
+#include "cSTETerrainView3D.h"
 // Row culling of the terrain view: which cell rows show terrain and which show water.
 template<class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 template<class T> inline const T &Min(const T &a, const T &b) { return b < a ? b : a; }
 #define SC4_ASSERT(c) typedef char sc4_assert_[(c) ? 1 : -1]
 struct sTerrainVertex_00751FF0 { float x, height, z; char pad_0x0C[0x14]; };
 SC4_ASSERT(sizeof(sTerrainVertex_00751FF0) == 0x20);
-struct cFrustum_00751FF0 {            // TODO(layout): only the plane used here is known
-    char pad_0x000[0x180];
-    float planeX, planeY, planeZ, planeD;   // +0x180
-};
-struct cDrawContext_00751FF0 { char pad_0x00[0x24]; cFrustum_00751FF0 *frustum; };   // +0x24
 extern int *DAT_00b4c6c4;             // end column of each row
 extern int *DAT_00b4c6c8;             // first column of each row
 extern bool *DAT_00b4c6c0;            // row shows terrain
@@ -18,24 +15,15 @@ extern int DAT_00b4c74c;               // vertices per row
 extern sTerrainVertex_00751FF0 *DAT_00b4c758;   // terrain
 extern sTerrainVertex_00751FF0 *DAT_00b4c75c;   // water
 extern float DAT_00ab4324;             // cell size
-struct cSTETerrainView3D_00751FF0 {
-    char pad_0x00[0xbc];
-    int firstRow, endRow, lastRow;                               // +0xbc
-    int firstTerrainRow, endTerrainRow, lastTerrainRow;
-    int firstWaterRow, endWaterRow, lastWaterRow;
-    void ComputeMinimumVisibleHtAtViewRows(const cDrawContext_00751FF0 *context, float *heights);   // 0x00751FF0
-    void ComputeViewFrustumOptimizationInfo(const cDrawContext_00751FF0 *context);                   // 0x007539D0
-};
-SC4_ASSERT(offsetof(cSTETerrainView3D_00751FF0, firstRow) == 0xbc);
 #pragma code_seg(".text$00751FF0")
-void cSTETerrainView3D_00751FF0::ComputeMinimumVisibleHtAtViewRows(const cDrawContext_00751FF0 *context, float *heights)
+void cSTETerrainView3D::ComputeMinimumVisibleHtAtViewRows(SC4DrawContext *context, float *heights)
 {
-    const cFrustum_00751FF0 *frustum = context->frustum;
-    float planeX = frustum->planeX;
-    float planeZ = frustum->planeZ;
-    float planeD = frustum->planeD;
-    float scale = -1.0f / frustum->planeY;
-    for (int row = firstRow; row < endRow; ++row)
+    const SC4ViewUtilities *viewUtilities = context->viewUtilities;
+    float planeX = viewUtilities->lowerPlane[0];
+    float planeZ = viewUtilities->lowerPlane[2];
+    float planeD = viewUtilities->lowerPlane[3];
+    float scale = -1.0f / viewUtilities->lowerPlane[1];
+    for (int row = firstViewRow; row < endViewRow; ++row)
     {
         heights[row] = 3.4028235e38f;
         int first = DAT_00b4c6c8[row];
@@ -56,18 +44,18 @@ void cSTETerrainView3D_00751FF0::ComputeMinimumVisibleHtAtViewRows(const cDrawCo
 }
 #pragma code_seg()
 #pragma code_seg(".text$007539D0")
-void cSTETerrainView3D_00751FF0::ComputeViewFrustumOptimizationInfo(const cDrawContext_00751FF0 *context)
+void cSTETerrainView3D::ComputeHeightBasedCullingInfoForViewFrustum(SC4DrawContext *context)
 {
     float minimumHeights[257];
     ComputeMinimumVisibleHtAtViewRows(context, minimumHeights);
     bool seen = false, seenTerrain = false, seenWater = false;
-    int newFirstRow = endRow;
-    int newLastRow = lastRow;
-    firstTerrainRow = endRow;
-    endTerrainRow = endRow;
-    firstWaterRow = endRow;
-    endWaterRow = endRow;
-    for (int row = firstRow; row < endRow; ++row)
+    int newFirstRow = endViewRow;
+    int newLastRow = lastViewRow;
+    firstTerrainViewRow = endViewRow;
+    endTerrainViewRow = endViewRow;
+    firstWaterViewRow = endViewRow;
+    endWaterViewRow = endViewRow;
+    for (int row = firstViewRow; row < endViewRow; ++row)
     {
         int endColumn = DAT_00b4c6c4[row];
         int firstColumn = DAT_00b4c6c8[row];
@@ -106,32 +94,32 @@ void cSTETerrainView3D_00751FF0::ComputeViewFrustumOptimizationInfo(const cDrawC
                     if (!seenTerrain)
                     {
                         seenTerrain = true;
-                        firstTerrainRow = row > 0 ? previousRow : 0;
+                        firstTerrainViewRow = row > 0 ? previousRow : 0;
                     }
-                    endTerrainRow = previousRow + 3;
+                    endTerrainViewRow = previousRow + 3;
                 }
                 if (DAT_00b4c6bc[row])
                 {
                     if (!seenWater)
                     {
                         seenWater = true;
-                        firstWaterRow = row > 0 ? previousRow : 0;
+                        firstWaterViewRow = row > 0 ? previousRow : 0;
                     }
-                    endWaterRow = previousRow + 3;
+                    endWaterViewRow = previousRow + 3;
                 }
-                if (row < lastRow)
+                if (row < lastViewRow)
                     newLastRow = previousRow + 2;
             }
         }
     }
-    firstRow = Max(newFirstRow, firstRow);
-    lastRow = Min(newLastRow, lastRow);
-    endRow = lastRow + 1;
-    firstTerrainRow = Max(firstTerrainRow, firstRow);
-    endTerrainRow = Min(endTerrainRow, endRow);
-    firstWaterRow = Max(firstWaterRow, firstRow);
-    endWaterRow = Min(endWaterRow, endRow);
-    lastTerrainRow = endTerrainRow - 1;
-    lastWaterRow = endWaterRow - 1;
+    firstViewRow = Max(newFirstRow, firstViewRow);
+    lastViewRow = Min(newLastRow, lastViewRow);
+    endViewRow = lastViewRow + 1;
+    firstTerrainViewRow = Max(firstTerrainViewRow, firstViewRow);
+    endTerrainViewRow = Min(endTerrainViewRow, endViewRow);
+    firstWaterViewRow = Max(firstWaterViewRow, firstViewRow);
+    endWaterViewRow = Min(endWaterViewRow, endViewRow);
+    lastTerrainViewRow = endTerrainViewRow - 1;
+    lastWaterViewRow = endWaterViewRow - 1;
 }
 #pragma code_seg()

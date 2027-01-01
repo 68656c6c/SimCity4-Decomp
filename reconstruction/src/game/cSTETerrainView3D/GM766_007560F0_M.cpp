@@ -1,90 +1,86 @@
-#include "gzcom.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Base2 { void* vt2; };
-struct OverlayMgr : cIGZUnknown, Base2 { void FUN_0073ac90(); };
-struct WaterWave : cIGZUnknown { char FUN_00762300(); };
-struct WaterRipple : cIGZUnknown { char FUN_0075fbb0(); };
-struct SelArea : cIGZUnknown { char FUN_007505c0(); };
-struct Tail88 { void FUN_008090e0(); };
-struct IView { V16 V16 V1 virtual void Remove(void*); };
-struct IMsgSrv {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Unsub(void*, unsigned); };
-struct Flags { char b0; char b1; };
-extern IView* DAT_00b43dd0;
-extern IMsgSrv* DAT_00b43ccc;
-extern Flags* DAT_00b43cd8;
-extern char DAT_00b4c741;
-struct cSTETerrainView3D {
-    char pad_u1[0x10];
-    char m10[8];
-    char m18;
-    char pad_0x19[3];
-    cIGZUnknown* m1c;
-    cIGZUnknown* m20;
-    cIGZUnknown* m24;
-    cIGZUnknown* m28;
-    cIGZUnknown* m2c;
-    char pad_0x30[0x6c - 0x30];
-    SelArea* m6c;
-    WaterRipple* m70;
-    WaterWave* m74;
-    OverlayMgr* m78;
-    OverlayMgr* m7c;
-    OverlayMgr* m80;
-    OverlayMgr* m84;
-    Tail88* m88;
-    void Shutdown();
+#include "cIGZMessageServer2.h"
+#include "cISC43DRender.h"
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4ZoneManager.h"
+#include "cSTESurfaceWater.h"
+#include "cSTETerrain.h"
+#include "cSTETerrainView3D.h"
+
+class cISTEOverlayManager : public cIGZUnknown {};       // without its own functions, they are not needed here
+class cSTEOverlayManager : public cISTEOverlayManager, public cISC4ViewObject3D
+{
+public:
+    virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
+    virtual bool Update(SC4DrawContext *context);
+    virtual bool Pick(const cS3DVector3 &origin, const cS3DVector3 &direction, SC4DrawContext *context, float *hit);
+    void Shutdown();   // 0x0073AC90
 };
+class cSTEWaterWave : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x00762300
+class cSTEWaterRipple : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x0075FBB0
+class cSTESelectedTerrainArea : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x007505C0
+class cS3DTextureBinding
+{
+public:
+    uint32_t AddRef() { return ++refCount; }   // 0x004664A0
+    uint32_t Release();   // 0x008090E0
+    char pad_0x00[0xc];
+    uint32_t refCount;   // +0x0c
+};
+struct cPreferences_007560F0 { char pad_0x00; bool isGridShown; };
+extern cISC43DRender *DAT_00b43dd0;
+extern cIGZMessageServer2 *DAT_00b43ccc;
+extern cPreferences_007560F0 *DAT_00b43cd8;
+extern char DAT_00b4c741;                           // shows the grid
 #pragma code_seg(".text$007560F0")
-void cSTETerrainView3D::Shutdown() {
-    if (m18) {
-        m18 = 0;
-        IView* v = DAT_00b43dd0;
-        if (v) {
-            v->Remove((Base2*)m78);
-            v->Remove((Base2*)m7c);
-            v->Remove((Base2*)m80);
-            v->Remove((Base2*)m84);
-            if (m74) v->Remove(m74);
-            if (m70) v->Remove(m70);
-            v->Remove(m6c);
-            v->Remove(this);
+void cSTETerrainView3D::Shutdown()
+{
+    if (isInitialized) {
+        isInitialized = false;
+        cISC43DRender *render = DAT_00b43dd0;
+        if (render) {
+            render->RemoveViewObject(overlayManagers[0]);
+            render->RemoveViewObject(overlayManagers[1]);
+            render->RemoveViewObject(overlayManagers[2]);
+            render->RemoveViewObject(overlayManagers[3]);
+            if (cSTEWaterWave *wave = waterWave) render->RemoveViewObject(wave);
+            if (cSTEWaterRipple *ripple = waterRipple) render->RemoveViewObject(ripple);
+            cSTESelectedTerrainArea *area = selectedArea;
+            render->RemoveViewObject(area);
+            render->RemoveViewObject(this);
         }
-        IMsgSrv* ms = DAT_00b43ccc;
-        if (ms) {
-            ms->Unsub(m10, 0x678e6e3a);
-            ms->Unsub(m10, 0x278e6003);
-            ms->Unsub(m10, 0x277a9364);
-            ms->Unsub(m10, 0xa6b79601);
-            ms->Unsub(m10, 0xa6b79611);
-            ms->Unsub(m10, 0xc9da96ea);
+        cIGZMessageServer2 *messageServer = DAT_00b43ccc;
+        if (messageServer) {
+            messageServer->RemoveNotification(this, 0x678e6e3a);
+            messageServer->RemoveNotification(this, 0x278e6003);
+            messageServer->RemoveNotification(this, 0x277a9364);
+            messageServer->RemoveNotification(this, 0xa6b79601);
+            messageServer->RemoveNotification(this, 0xa6b79611);
+            messageServer->RemoveNotification(this, 0xc9da96ea);
         }
-        if (m78) {
-            m78->FUN_0073ac90();
-            m7c->FUN_0073ac90();
-            m80->FUN_0073ac90();
-            m84->FUN_0073ac90();
-            if (m78) { OverlayMgr* t = m78; m78 = 0; t->Release(); }
-            if (m7c) { OverlayMgr* t = m7c; m7c = 0; t->Release(); }
-            if (m80) { OverlayMgr* t = m80; m80 = 0; t->Release(); }
-            if (m84) { OverlayMgr* t = m84; m84 = 0; t->Release(); }
+        if (cSTEOverlayManager *firstManager = overlayManagers[0]) {
+            firstManager->Shutdown();
+            overlayManagers[1]->Shutdown();
+            overlayManagers[2]->Shutdown();
+            overlayManagers[3]->Shutdown();
+            overlayManagers[0] = 0;
+            overlayManagers[1] = 0;
+            overlayManagers[2] = 0;
+            overlayManagers[3] = 0;
         }
-        if (m74) { m74->FUN_00762300(); m74->Release(); m74 = 0; }
-        if (m70) { m70->FUN_0075fbb0(); m70->Release(); m70 = 0; }
-        if (m6c) { m6c->FUN_007505c0(); m6c->Release(); m6c = 0; }
-        if (m28) { m28->Release(); m28 = 0; }
-        if (m2c) { m2c->Release(); m2c = 0; }
-        if (m24) { m24->Release(); m24 = 0; }
-        if (m20) { m20->Release(); m20 = 0; }
-        if (m1c) { m1c->Release(); m1c = 0; }
-        if (DAT_00b43cd8) DAT_00b43cd8->b1 = DAT_00b4c741 != 0;
-        if (m88) { Tail88* t = m88; m88 = 0; t->FUN_008090e0(); }
+        if (waterWave) { waterWave->Shutdown(); waterWave->Release(); waterWave = 0; }
+        if (waterRipple) { waterRipple->Shutdown(); waterRipple->Release(); waterRipple = 0; }
+        if (selectedArea) { selectedArea->Shutdown(); selectedArea->Release(); selectedArea = 0; }
+        if (zoneManager) { zoneManager->Release(); zoneManager = 0; }
+        if (lotManager) { lotManager->Release(); lotManager = 0; }
+        if (surfaceWater) { surfaceWater->Release(); surfaceWater = 0; }
+        if (terrain) { terrain->Release(); terrain = 0; }
+        if (city) { city->Release(); city = 0; }
+        if (DAT_00b43cd8) DAT_00b43cd8->isGridShown = DAT_00b4c741 != 0;
+        cRZAutoRefCount<cS3DTextureBinding> &texture = gridTexture;
+        texture = 0;
     }
 }
 #pragma code_seg()

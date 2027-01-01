@@ -5,6 +5,7 @@
 #include <hash_map>
 #include "cISC4WeatherSimulator.h"
 #include "cSC4ResponseCurve.h"
+#include "cSTETerrainView3D.h"
 // cl keeps the changed rectangle in registers in 0x749850 only when it can see that no callee holds on to its
 // address, so all of those bodies are here. They do what the functions at those addresses do, but not all of
 // them are byte-exact in this file (0x7440C0 is still open).
@@ -78,13 +79,6 @@ extern std::vector<uint32_t> gPatternCellSize_00749850;          // 0xB4BC90
 extern std::vector<uint16_t> gPattern_00749850[];                // 0xB4BC9C
 extern std::hash_map<unsigned long, tSurfaceCoverInfo_00749850> gSurfaceCovers_00749850;   // by texture, 0xB4BCDC
 extern tTextureFamily_00749850 **gTextureFamilies_00749850[];             // 0xB4C670
-
-class cSTETerrainView3D_00749850
-{
-public:
-	static void ChangeTerrainType(int terrainType);                          // 0x7574A0
-	static void SetUpTexturesForCurrentTerrainTypeAndZoom(int zoom);         // 0x7571D0
-};
 
 inline int FloorToInt_00749850(float value)
 {
@@ -315,8 +309,8 @@ inline void cSTETerrain_00749850::DecideSurfaceCover(const cRZRect &cells)
 	cRZRect padded = cells;
 	cRZRect original = cells;
 	uint32_t (*heightTextures)[16] = gHeightTextures[terrainType];
-	cSTETerrainView3D_00749850::ChangeTerrainType(terrainType);
-	cSTETerrainView3D_00749850::SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
+	cSTETerrainView3D::ChangeTerrainType(terrainType);
+	cSTETerrainView3D::SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
 	PadRectangle(padded, gBorderCells_00749850[zoom]);
 
 	for (int z = padded.top; z <= padded.bottom; ++z)
