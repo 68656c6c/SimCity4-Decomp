@@ -14,7 +14,7 @@ R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@38d1b717
 R ??1?$allocator@G@_STL@@QAE@XZ
 R ??$__find@U?$_List_iterator@UcS3DVector3@@U?$_Nonconst_traits@UcS3DVector3@@@_STL@@@_STL@@UcS3DVector3@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3@@U?$_Nonconst_traits@UcS3DVector3@@@_STL@@@0@U10@0ABUcS3DVector3@@ABUinput_iterator_tag@0@@Z
-R ?GetNext@cRandomCellIterator_0053BBA0@@QAE_NPAH0@Z
+R ?GetNext@RandomIterator@@QAE_NPAH0@Z
 R ?remove@?$list@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXABUcS3DVector3@@@Z
 R ?push_back@?$list@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXABUcS3DVector3@@@Z
 R __real@41c00000

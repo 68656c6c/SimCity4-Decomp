@@ -4836,3 +4836,40 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	006FE0F0	cSC4ResidentialSimulator_006FE0F0::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	unique text or constant	likely	0.953	4.cf51.3
 2027-01-01	006FEAD0	cSC4ResidentialSimulator_006FEAD0::Init	cSC4ResidentialSimulator::Init	cSC4ResidentialSimulator::Init	one Mac pairing and header	likely	0.957	4.cf51.3
 2027-01-01	00630F70	G7Line_00630F70	AddSupportLines	cSC4NetworkTool::PlotBridgeCables	plain function, 64-bit Mac pair	none		4.cf51.3
+2027-01-01	004543B0	cSC4App_004543B0::RequestGoToRegionView	cSC4App::RequestGoToRegionView	cSC4App::RequestGoToRegionView	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00454A60	G150T_00454A60::F	cSC4App::PartialCloseCity	cSC4App::PartialCloseCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00454B20	G129_C_00454B20_00454B20::F	cSC4App::RegisterCityDBSegment	cSC4App::RegisterCityDBSegment	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	0049D1C0	RI_0049D1C0::FUN_0049d1c0	RandomIterator::Reset	RandomIterator::Reset	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004E0BB0	G82_004E0BB0::Cmd	cWinSC4App::ProcessCommand	cWinSC4App::ProcessCommand	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004E0C20	G169_004E0C20::F	cWinSC4App::CreateIntroVideoScreen	cWinSC4App::CreateSplashScreen	weak Mac pairing, other name proposed	doubtful		4.cf51.3
+2027-01-01	004E0CB0	G168_004E0CB0::F	cWinSC4App::CreateSplashScreen	cWinSC4App::CreateSplashScreen	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	004E0D40	G169_004E0D40::F	cWinSC4App::CreateRegionScreen	cWinSC4App::CreateRegionScreen	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004E0DD0	G173_T_004E0DD0::Do	cWinSC4App::CreateCityScreen	cWinSC4App::CreateCityScreen	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004E0E70	G76W_004E0E70::Run	cWinSC4App::DestroyCurrentScreen	cWinSC4App::DestroyCurrentScreen	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	005DB280	F5DB280_005DB280	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006C5CF0	G153_006C5CF0_006C5CF0::GetAltitudeRange	cSC4LotDeveloper::GetAreaAltitudeRange	cSC4LotDeveloper::GetAreaAltitudeRange	archive pair	likely	0.927	4.cf51.3
+2027-01-01	006C5D90	L111_006C5D90::Get	cSC4LotDeveloper::GetLotAltitudeRange	cSC4LotDeveloper::GetLotAltitudeRange	archive pair	likely	0.927	4.cf51.3
+2027-01-01	006C5F80	G128L_006C5F80::Cost	cSC4LotDeveloper::GetLotDevelopmentCost	cSC4LotDeveloper::GetLotDevelopmentCost	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006C77D0	G1519T_006C77D0_006C77D0::SetHidden	cSC4LotDeveloper::SetForceEmptyLotBaseTextures	cSC4LotDeveloper::SetForceEmptyLotBaseTextures	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00751EE0	cSTETerrainView3D_00751EE0::ComputeMinimumVisibleHtAtDrawRows	cSTETerrainView3D::ComputeMinimumVisibleHtAtDrawRows	cSTETerrainView3D::ComputeMinimumVisibleHtAtDrawRows	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00751FF0	cSTETerrainView3D_00751FF0::ComputeMinimumVisibleHtAtViewRows	cSTETerrainView3D::ComputeMinimumVisibleHtAtViewRows	cSTETerrainView3D::ComputeMinimumVisibleHtAtViewRows	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007535A0	cSTETerrainView3D_00751EE0::ComputeHeightBasedCullingInfoForDrawFrustum	cSTETerrainView3D::ComputeHeightBasedCullingInfoForDrawFrustum	cSTETerrainView3D::ComputeHeightBasedCullingInfoForDrawFrustum	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007539D0	cSTETerrainView3D_00751FF0::ComputeViewFrustumOptimizationInfo	cSTETerrainView3D::ComputeHeightBasedCullingInfoForViewFrustum	cSTETerrainView3D::ComputeHeightBasedCullingInfoForViewFrustum	second 64-bit table, other name proposed	disputed		4.cf51.3
+2027-01-01	00753E00	cSTETerrainView3D_00753E00::DrawSideCliffs	cSTETerrainView3D::DrawSideCliffs	cSTETerrainView3D::DrawSideCliffs	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007541C0	cSTETerrainView3D_007541C0::DrawTerrainMeshSubsetInDrawFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetInDrawFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetInDrawFrustum	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007543C0	cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetInViewFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetInViewFrustum	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-01	007545C0	cSTETerrainView3D_007545C0::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00754910	cSTETerrainView3D_00754910::DrawTerrainLayer	cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInViewFrustum	cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInViewFrustum	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00755560	TV_5560_00755560::DrawOverlayWaterRect	cSTETerrainView3D::DrawWaterSurfaceSubsetInDrawFrustum		nothing	none		4.cf51.3
+2027-01-01	00755700	TV_5700_00755700::DrawOverlayRect2	cSTETerrainView3D::DrawWaterSurfaceSubsetInViewFrustum	cSTETerrainView3D::DrawWaterSurfaceSubsetInViewFrustum	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-01	00756080	cSTETerrainView3D_00756080::SetWaterGlareStatus	cSTETerrainView3D::SetWaterGlareStatus	cSTETerrainView3D::SetWaterGlareStatus	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00756350	cSTETerrainView3D_00756350::UpdateLevelCellsFromTerrain	cSTETerrainView3D::UpdateLevelCellsFromTerrain	cSTETerrainView3D::UpdateLevelCellsFromTerrain	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007568E0	cSTETerrainView3D_007568E0::IsWaterGlareEnabled	cSTETerrainView3D::IsWaterGlareEnabled	cSTETerrainView3D::IsWaterGlareEnabled	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00756B00	cSTETerrainView3D_00756B00::ObtainWaterSurfaceInfo	cSTETerrainView3D::ObtainWaterSurfaceInfo	cSTETerrainView3D::ObtainWaterSurfaceInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00756D20	cSTETerrainView3D_00756D20::SetColorOfWaterSurface	cSTETerrainView3D::SetColorOfWaterSurface	cSTETerrainView3D::SetColorOfWaterSurface	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0075AA60	cSTETerrainView3D_0075AA60::AddTextureSpan	cSTETerrainView3D::AddTextureSpan		nothing	none		4.cf51.3
+2027-01-01	0075B460	cSTETerrainView3D_0075B460::DrawTerrainSurfaceRows	cSTETerrainView3D::DrawTerrainSurfaceRows	cSTETerrainView3D::DrawTerrainSurfaceRows	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	0075B790	cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension	cSTETerrainView3D::DrawTerrainSurfaceRowsWithVertBufExtension	cSTETerrainView3D::DrawTerrainSurfaceRowsWithVertBufExtension	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	0075BEE0	cSTETerrainView3D_0075BEE0::DrawTerrainLayers	cSTETerrainView3D::DrawTerrainLayers	cSTETerrainView3D::DrawTerrainLayers	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0075BFD0	cSTETerrainView3D_0075BFD0::Update	cSTETerrainView3D::Update	cSTETerrainView3D::Update	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0075C0C0	cSTETerrainView3D_0075C0C0::StaticInit	cSTETerrainView3D::StaticInit	cSTETerrainView3D::StaticInit	unique text or constant	likely	0.953	4.cf51.3

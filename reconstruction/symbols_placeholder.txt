@@ -4034,7 +4034,6 @@
 00000000 D ?vfn_0x00_0071E7E0@cSC4SimGridBase_0071E7E0@@UAEXXZ
 00000000 D ?gVisibleRowEnd_0075B790@@3PAHA
 00000000 D ?gVisibleRowStart_0075B790@@3PAHA
-00000000 D ?gTextureSpansOfRow_0075B790@@3PAV?$list@UcTextureSpans_0075B790@@V?$allocator@UcTextureSpans_0075B790@@@_STL@@@_STL@@A
 00000000 D ??RcGraphicFileLess_007BBD70_007BBD70@@QBE_NABVcRZString@@0@Z
 00000000 D ?vfn_0x00_p04_007F0A70@cIWinPart_0x04_007F0A70@@UAEXXZ
 00000000 D ?vfn_0x00_p08_007F0A70@cIWinPart_0x08_007F0A70@@UAEXXZ
@@ -4734,8 +4733,6 @@
 00000000 D ?AddLandTypeAtVertex@cSTETerrain_00749850@@QAEXIIM@Z
 00000000 D ?gMaxCoveredDepth_00749850@@3MA
 00000000 D ?gBorderCells_00749850@@3PAIA
-00000000 D ?SetUpTexturesForCurrentTerrainTypeAndZoom@cSTETerrainView3D_00749850@@SAXH@Z
-00000000 D ?ChangeTerrainType@cSTETerrainView3D_00749850@@SAXH@Z
 00000000 D ?gHeightRangeScale_00749850@@3MA
 00000000 D ?gFlaggedTexture_00749850@@3PAIA
 00000000 D ?gBeachHeight_00749850@@3MA
@@ -4753,7 +4750,6 @@
 00000000 D ?SetFillColor@cGZWinGrid_009ABC95@@UAEXI@Z
 00000000 D ?gVisibleRowEnd_0075B460@@3PAHA
 00000000 D ?gVisibleRowStart_0075B460@@3PAHA
-00000000 D ?gTextureSpansOfRow_0075B460@@3PAV?$list@UcTextureSpans_0075B460@@V?$allocator@UcTextureSpans_0075B460@@@_STL@@@_STL@@A
 00000000 D ??_GcRZFastCompression3@@UAEPAXI@Z
 00000000 D ?GetCompressionVersionString@cRZFastCompression3@@UAEXAAVcIGZString@@@Z
 00000000 D ?GetLengthOfDecompressedData@cRZFastCompression3@@UAEIPBE@Z
@@ -5180,3 +5176,6 @@
 00000000 D ?Load@cSC4LotConfiguration@@UAE_NABUcGZPersistResourceKey@@E@Z
 00000000 D ?Release@cSC4LotConfiguration@@UAEIXZ
 00000000 D ?Save@cSC4LotConfiguration@@UAE_NABUcGZPersistResourceKey@@PAVcIGZPersistDBSegment@@@Z
+00000000 D ?ChangeTerrainType@cSTETerrainView3D@@SAXH@Z
+00000000 D ?gTextureSpansOfRow_0075B460@@3PAV?$list@UtTextureSpans@cSTETerrainView3D@@V?$allocator@UtTextureSpans@cSTETerrainView3D@@@_STL@@@_STL@@A
+00000000 D ?gTextureSpansOfRow_0075B790@@3PAV?$list@UtTextureSpans@cSTETerrainView3D@@V?$allocator@UtTextureSpans@cSTETerrainView3D@@@_STL@@@_STL@@A

@@ -2,6 +2,6 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@4b400000
-R ?GetNext@RandomIterator_006AF8D0@@QAE_NPAH0@Z
+R ?GetNext@RandomIterator@@QAE_NPAH0@Z
 R ?_M_insert_overflow@?$vector@UsFireCell_006AF8D0@@V?$allocator@UsFireCell_006AF8D0@@@_STL@@@_STL@@IAEXPAUsFireCell_006AF8D0@@ABU3@ABU__false_type@2@I_N@Z
 N __real@4b400000 __real@4b400000$00AB11D0

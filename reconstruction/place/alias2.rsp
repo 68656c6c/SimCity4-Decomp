@@ -1,4 +1,3 @@
-"/alternatename:??$__uninitialized_copy@PAUtPoleConnection_0064D510@@PAU1@@_STL@@YAPAUtPoleConnection_0064D510@@PAU1@00ABU__false_type@0@@Z=?G61G_0064D270@@YAPAUG61B_0064D270@@PBU1@0PAU1@@Z"
 "/alternatename:??$__uninitialized_copy@PAUtResourceViewType_006866E0@@PAU1@@_STL@@YAPAUtResourceViewType_006866E0@@PAU1@00ABU__false_type@0@@Z=?G61H_00686260@@YAPAUG61C_00686260@@PBU1@0PAU1@@Z"
 "/alternatename:??$__uninitialized_copy@PAUtShoreObject_00761A00@@PAU1@@_STL@@YAPAUtShoreObject_00761A00@@PAU1@00ABU__false_type@0@@Z=?F_0058B2D0_007616E0@@YAPAUE_0058B2D0_007616E0@@PBU1@0PAU1@@Z"
 "/alternatename:??$__uninitialized_copy@PAUtTriangle_005A9150@@PAU1@@_STL@@YAPAUtTriangle_005A9150@@PAU1@00ABU__false_type@0@@Z=?F005A63F0@@YAPAUG58E_005A63F0@@PAU1@00@Z"
@@ -286,6 +285,7 @@
 "/alternatename:??$mismatch@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@_STL@@YA?AU?$pair@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@0@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@0@0PAD@Z=?mismatch@_STL@@YA?AU?$pair@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@1@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@1@0PAD@Z"
 "/alternatename:??$mismatch@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@_STL@@YA?AU?$pair@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@0@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@0@0PAG@Z=?mismatch@_STL@@YA?AU?$pair@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@1@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@1@0PAG@Z"
 "/alternatename:??$partial_sort@PAKUG14c_Cmp@@@_STL@@YAXPAK00UG14c_Cmp@@@Z=?Fn_006A8710@@YAXPAH00UCmp_8710@@@Z"
+"/alternatename:??$random_shuffle@PAG@_STL@@YAXPAG0@Z=?F0049CBE0@@YAXPAG0@Z"
 "/alternatename:??$random_shuffle@PAPAUPwPole_006EC3F0@@@_STL@@YAXPAPAUPwPole_006EC3F0@@0@Z=?F006DB010@@YAXPAI0@Z"
 "/alternatename:??$random_shuffle@PAPAVcISC4NetworkOccupant@@@_STL@@YAXPAPAVcISC4NetworkOccupant@@0@Z=?F006DB010@@YAXPAI0@Z"
 "/alternatename:??$random_shuffle@U?$_Deque_iterator@PAVcISC4BuildingOccupant@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAVcISC4BuildingOccupant@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant@@@_STL@@@0@0@Z=??$random_shuffle@U?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@0@0@Z"

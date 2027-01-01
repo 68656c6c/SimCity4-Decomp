@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4PollutionSimulator/SUB12271510_006E63C0_MU.cpp placed at their original addresses (tools/check.py)
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ?GetNext@cRandomCellIterator_006E63C0@@QAE_NPAH0@Z
+R ?GetNext@RandomIterator@@QAE_NPAH0@Z
 R __real@40400000
 R __real@3d4ccccd
 R __real@38000100
