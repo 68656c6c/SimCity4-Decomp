@@ -1,5 +1,5 @@
 // flags: o1
-// Methods of a browser-side manager class (vtable 0x00ACCF68; names inferred,
+// Methods of a browser-side manager class (vtable 0x00ACCF68; names inferred except the methods that the Mac editions name,
 // layout: +8 refcount, +0xC flag, +0x14 lock, +0x1C vector<sEntry94>, +0x28 path).
 #include <string>
 #include <vector>
@@ -59,28 +59,28 @@ class cB
 public:
 	cB();
 	virtual ~cB();                                     // 0
-	virtual bool s1();
+	virtual bool Init();
 	virtual bool Shutdown();                           // 2
 	virtual uint32_t AddRef();                         // 3
 	virtual uint32_t Release();                        // 4
-	virtual void SetFlagC(bool b);                     // 5
-	virtual bool GetPath(cRZString *out);              // 6
-	virtual bool SetPath(const cRZString *p);          // 7
+	virtual void SetShouldEncryptCookieDataFile(bool b);   // 5
+	virtual bool GetCookieDataFilePath(cRZString *out);   // 6
+	virtual bool SetCookieDataFilePath(const cRZString *p);   // 7
 	virtual void s8();
 	virtual void s9();
-	virtual bool ClearEntries();                       // 10
+	virtual bool RemoveAllCookies();                   // 10
 	virtual bool s11(cURL *u, int b);
 	virtual bool GetCookieTextForURL(int a, int b);
-	virtual int GetEntries(sEntry94 *out, uint32_t *count);   // 13
-	virtual void s14();
+	virtual int EnumCookies(sEntry94 *out, uint32_t *count);   // 13
+	virtual bool ParseCookieText(sEntry94 *out, cURL *url);   // 14
 	virtual bool GetCookieDataForURL_008F8947(cURL *u, sEntry94 *out, sEntry94 *p);
 	virtual bool GetCookieDataForURL_008F7240(int a, sEntry94 *out, sEntry94 *p);
-	virtual bool RemoveFile();                         // 17
-	virtual void s18();
-	virtual void s19();
+	virtual bool ClearCookieDataFile();                // 17
+	virtual void ReadCookieDataFile();
+	virtual void WriteCookieDataFile();
 
 	uint32_t RemoveExpired();   // 0x008F9A07
-	bool FindEntry(cURL *u, sEntry94 **pp, sEntry94 *p);   // 0x008F6E9A
+	bool GetCookieDataForURL(cURL *u, sEntry94 **pp, sEntry94 *p);   // 0x008F6E9A
 
 	bool inited;
 	char unknown_0x05[3];
@@ -120,13 +120,13 @@ uint32_t cB::Release()
 }
 
 #pragma code_seg(".text$008F6809")
-void cB::SetFlagC(bool b)
+void cB::SetShouldEncryptCookieDataFile(bool b)
 {
 	flagC = b;
 }
 
 #pragma code_seg(".text$008F683F")
-bool cB::RemoveFile()
+bool cB::ClearCookieDataFile()
 {
 	cRZCriticalSectionHolder lock(cs);
 	if (RZFileExists(*(cRZString *)&path))
@@ -135,7 +135,7 @@ bool cB::RemoveFile()
 }
 
 #pragma code_seg(".text$008F807B")
-bool cB::GetPath(cRZString *out)
+bool cB::GetCookieDataFilePath(cRZString *out)
 {
 	cRZCriticalSectionHolder lock(cs);
 	*out = *(cRZString *)&path;
@@ -143,19 +143,19 @@ bool cB::GetPath(cRZString *out)
 }
 
 #pragma code_seg(".text$008F80AA")
-bool cB::SetPath(const cRZString *p)
+bool cB::SetCookieDataFilePath(const cRZString *p)
 {
 	cRZCriticalSectionHolder lock(cs);
 	if (RZStringsDiffer(p, (cRZString *)&path))
 	{
 		*(cRZString *)&path = *p;
-		s18();
+		ReadCookieDataFile();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$008F8BC7")
-int cB::GetEntries(sEntry94 *out, uint32_t *count)
+int cB::EnumCookies(sEntry94 *out, uint32_t *count)
 {
 	cRZCriticalSectionHolder lock(cs);
 	uint32_t n = entries.size();
@@ -170,7 +170,7 @@ int cB::GetEntries(sEntry94 *out, uint32_t *count)
 bool cB::GetCookieDataForURL_008F8947(cURL *u, sEntry94 *out, sEntry94 *p)
 {
 	cRZCriticalSectionHolder lock(cs);
-	if (FindEntry(u, &p, p))
+	if (GetCookieDataForURL(u, &p, p))
 	{
 		*out = *p;
 		return true;
@@ -193,12 +193,12 @@ bool cB::GetCookieDataForURL_008F7240(int a, sEntry94 *out, sEntry94 *p)
 }
 
 #pragma code_seg(".text$008F6A7C")
-bool cB::s1()
+bool cB::Init()
 {
 	if (!inited)
 	{
 		if (entries.empty())
-			s18();
+			ReadCookieDataFile();
 		inited = true;
 	}
 	return true;
@@ -208,7 +208,7 @@ bool cB::Shutdown()
 {
 	if (inited)
 	{
-		s19();
+		WriteCookieDataFile();
 		entries.clear();
 		inited = false;
 	}
@@ -216,7 +216,7 @@ bool cB::Shutdown()
 }
 
 #pragma code_seg(".text$008F9DFD")
-bool cB::ClearEntries()
+bool cB::RemoveAllCookies()
 {
 	cRZCriticalSectionHolder lock(cs);
 	entries.clear();

@@ -85,11 +85,11 @@ public:
 	bool Close();                                              // 0x008982E1
 	bool ReadAll(WBuf *buf, uint32_t maxLen);                  // 0x00898C6B
 	bool ReadAt(uint8_t *dst, uint32_t a, uint32_t n);         // 0x00896DDD
-	void *Convert(const uint16_t *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
-	bool CanDraw(const uint16_t *s, uint32_t len);             // 0x00899CA7
-	bool DrawText(const uint16_t *s, uint32_t len);            // 0x00899D2A
+	void *GetTextAsUnicode(const uint16_t *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
+	bool IsCharAvailable(const uint16_t *s, uint32_t len);     // 0x00899CA7
+	bool PreloadChars(const uint16_t *s, uint32_t len);        // 0x00899D2A
 	int TextWidth(const uint16_t *s, uint32_t len);            // 0x00899F71
-	int Layout2(const uint16_t *s, uint32_t len, uint32_t *outLen);   // 0x00899FF4
+	int GetStringVisibleWidth(const uint16_t *s, uint32_t len, uint32_t *outLen);   // 0x00899FF4
 	bool openFlag;        // +4 (byte)
 	char pad_0x5[0x7c - 5];
 	int codepage;            // +0x7c
@@ -106,13 +106,13 @@ public:
 
 #pragma code_seg(".text$00899D2A")
 // NM 00899D2A draw a string: orig 87 B
-bool cFontX::DrawText(const uint16_t *s, uint32_t len)
+bool cFontX::PreloadChars(const uint16_t *s, uint32_t len)
 {
 	bool ok = openFlag;
 	if (openFlag && len)
 	{
 		uint32_t i;
-		Convert(s, len, &s, &len, 0, false);
+		GetTextAsUnicode(s, len, &s, &len, 0, false);
 		for (i = 0; i < len; i++)
 			PutChar(s[i]);
 	}

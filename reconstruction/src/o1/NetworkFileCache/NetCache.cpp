@@ -26,14 +26,14 @@ uint32_t NetworkFileCache::Release()
 }
 
 #pragma code_seg(".text$008FCC18")
-bool NetworkFileCache::GetCacheDir(cRZString &out)
+bool NetworkFileCache::GetCacheDirectory(cRZString &out)
 {
 	out = dir;
 	return true;
 }
 
 #pragma code_seg(".text$008FCC2A")
-bool NetworkFileCache::SetCacheDir(const cRZString &d)
+bool NetworkFileCache::SetCacheDirectory(const cRZString &d)
 {
 	dir = d;
 	if (dir.size() != 0)
@@ -49,14 +49,14 @@ bool NetworkFileCache::SetCacheDir(const cRZString &d)
 }
 
 #pragma code_seg(".text$008FCC87")
-bool NetworkFileCache::GetCacheName(cRZString &out)
+bool NetworkFileCache::GetCacheIniFileName(cRZString &out)
 {
 	out = name;
 	return true;
 }
 
 #pragma code_seg(".text$008FCC99")
-bool NetworkFileCache::SetCacheName(const cRZString &n)
+bool NetworkFileCache::SetCacheIniFileName(const cRZString &n)
 {
 	cRZString path(dir);
 	path.append(name);
@@ -109,7 +109,7 @@ unsigned sCacheHash::operator()(const cRZString &s) const
 }
 
 #pragma code_seg(".text$008FD227")
-bool NetworkFileCache::Lookup(const cRZString &key, sCacheEntry *out)
+bool NetworkFileCache::GetCachedFileInfo(const cRZString &key, sCacheEntry *out)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -132,7 +132,7 @@ void NetworkFileCache::ClearAll()
 }
 
 #pragma code_seg(".text$008FC5B3")
-bool NetworkFileCache::GetEntryPtr(const cRZString &key, sCacheEntry **out)
+bool NetworkFileCache::GetCachedFileInfo(const cRZString &key, sCacheEntry **out)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -157,7 +157,7 @@ bool NetworkFileCache::RemoveCachedFile(const sCacheEntry &e)
 }
 
 #pragma code_seg(".text$008FD0DC")
-bool NetworkFileCache::IsFresh(const cRZString &key)
+bool NetworkFileCache::IsCachedDataPresent(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -177,7 +177,7 @@ bool NetworkFileCache::IsFresh(const cRZString &key)
 }
 
 #pragma code_seg(".text$008FD145")
-bool NetworkFileCache::HasData(const cRZString &key)
+bool NetworkFileCache::IsCachedDataPresentAsRAMData(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -197,7 +197,7 @@ bool NetworkFileCache::HasData(const cRZString &key)
 }
 
 #pragma code_seg(".text$008FD1B4")
-bool NetworkFileCache::HasName(const cRZString &key)
+bool NetworkFileCache::IsCachedDataPresentAsFileData(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())

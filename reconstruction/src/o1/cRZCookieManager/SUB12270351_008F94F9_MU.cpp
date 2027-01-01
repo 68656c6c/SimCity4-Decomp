@@ -49,11 +49,11 @@ extern const char gKwPath[], gKwDomain[], gKwName[], gKwValue[], gKwSecure[], gK
 struct cBd18_008F94F9 {
 	char pad[0x14];
 	cRZCriticalSection cs;
-	bool Parse(sEntry94_008F94F9 *e, cURLd18_008F94F9 *url);   // 0x8F94F9
+	bool ParseCookieText(sEntry94_008F94F9 *e, cURLd18_008F94F9 *url);   // 0x8F94F9
 };
 
 #pragma code_seg(".text$008F94F9")
-bool cBd18_008F94F9::Parse(sEntry94_008F94F9 *e, cURLd18_008F94F9 *url)
+bool cBd18_008F94F9::ParseCookieText(sEntry94_008F94F9 *e, cURLd18_008F94F9 *url)
 {
 	cRZCriticalSectionHolder hold(cs);
 	std::string parts[40];

@@ -30,11 +30,11 @@ struct cScaledFont
 	char pad_0x74[0x104 - 0x74];
 	cGlyphCache cacheA;                // +0x104
 	cGlyphCache cacheB;                // +0x130
-	void SetScale(float v, int unused);
+	void SetAdvanceScaling(float v, int unused);
 };
 
 #pragma code_seg(".text$0089865F")
-void cScaledFont::SetScale(float v, int unused)
+void cScaledFont::SetAdvanceScaling(float v, int unused)
 {
 	if (v < 0.1f)
 		v = 0.1f;

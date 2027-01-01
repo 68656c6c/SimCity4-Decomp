@@ -31,8 +31,8 @@ public:
 	virtual int GetStringWidth_00896254(const uint16_t *s, uint32_t len);   // +0xc0
 	virtual uint32_t MeasureString_00896254(const uint16_t *s, uint32_t len, int *extra);   // +0xc4
 
-	void *Convert(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
-	int Layout2(const void *s, uint32_t len, uint32_t *outLen);
+	void *GetTextAsUnicode(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
+	int GetStringVisibleWidth(const void *s, uint32_t len, uint32_t *outLen);
 	uint32_t CalculateWordsToFitInWidth(const void *s, uint32_t len, uint32_t maxWidth, uint32_t *outWidth, int mode);
 
 	char pad_0x04[0x7c - 4];
@@ -49,14 +49,14 @@ static __declspec(noinline) bool IsWideSpace_00896254(unsigned c)
 #pragma code_seg()
 
 #pragma code_seg(".text$00899FF4")
-int cFontX_00896254::Layout2(const void *s, uint32_t len, uint32_t *outLen)
+int cFontX_00896254::GetStringVisibleWidth(const void *s, uint32_t len, uint32_t *outLen)
 {
 	int width = 0;
 	*outLen = 0;
 	if (len)
 	{
 		const uint16_t *text;
-		Convert(s, len, &text, &len, 3, false);
+		GetTextAsUnicode(s, len, &text, &len, 3, false);
 		for (const uint16_t *p = text + len - 1; p >= text; p--)
 		{
 			if (!IsWideSpace_00896254(*p))
@@ -90,7 +90,7 @@ uint32_t cFontX_00896254::CalculateWordsToFitInWidth(const void *s, uint32_t len
 		return 0;
 	}
 	const uint16_t *text;
-	Convert(s, len, &text, &len, 2, true);
+	GetTextAsUnicode(s, len, &text, &len, 2, true);
 	int saved = codepage;
 	codepage = 0x10;
 	uint32_t width = 0;

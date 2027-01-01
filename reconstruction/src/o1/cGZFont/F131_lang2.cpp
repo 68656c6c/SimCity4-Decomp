@@ -11,9 +11,9 @@ class cLayout1AA4
 {
 public:
 	void Update();                              // 0x008993BB
-	void SetScale(float v);                     // 0x00899987
-	void SetShift(float v);                     // 0x008999CE
-	uint32_t Convert(const void *src, uint32_t n, sU16Vec *out);   // 0x00899A15
+	void SetAntialiasingGammaCorrection(float v);   // 0x00899987
+	void SetAntialiasingSharpness(float v);     // 0x008999CE
+	uint32_t ConvertStringToUnicode(const void *src, uint32_t n, sU16Vec *out);   // 0x00899A15
 
 	char unknown_0x00[0x54];
 	float scale;    // +0x54
@@ -23,7 +23,7 @@ public:
 };
 
 #pragma code_seg(".text$00899987")
-void cLayout1AA4::SetScale(float v)
+void cLayout1AA4::SetAntialiasingGammaCorrection(float v)
 {
 	if (v < 0.0f)
 		v = 0.0f;
@@ -37,7 +37,7 @@ void cLayout1AA4::SetScale(float v)
 }
 
 #pragma code_seg(".text$008999CE")
-void cLayout1AA4::SetShift(float v)
+void cLayout1AA4::SetAntialiasingSharpness(float v)
 {
 	if (v < -1.0f)
 		v = -1.0f;
@@ -51,7 +51,7 @@ void cLayout1AA4::SetShift(float v)
 }
 
 #pragma code_seg(".text$00899A15")
-uint32_t cLayout1AA4::Convert(const void *src, uint32_t n, sU16Vec *out)
+uint32_t cLayout1AA4::ConvertStringToUnicode(const void *src, uint32_t n, sU16Vec *out)
 {
 	if (encoding == 0x10)
 	{

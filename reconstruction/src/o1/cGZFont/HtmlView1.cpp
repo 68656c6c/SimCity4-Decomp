@@ -1,5 +1,5 @@
 // flags: o1
-// Small methods of the HTML/text view class (inferred; offsets only).
+// Small methods of the font class (cGZFont, see cIGZFont.h; offsets only).
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
@@ -81,41 +81,41 @@ public:
 	int m44;
 	int m48;
 
-	bool HasFlags(uint32_t f);
-	void SetPair(int a, int b);
-	void GetName0c(cIGZString *out);
-	void GetName20(cIGZString *out);
-	void SetName0c(cIGZString *in);
+	bool GetStyle(uint32_t f);
+	void SetFontColor(int a, int b);
+	void GetFilePath(cIGZString *out);
+	void GetName(cIGZString *out);
+	void SetFilePath(cIGZString *in);
 	void *GetCached(uint32_t key);
 };
 
 #pragma code_seg(".text$00898A00")
-bool cHtmlView::HasFlags(uint32_t f)
+bool cHtmlView::GetStyle(uint32_t f)
 {
 	return (flags40 & f) == f;
 }
 
 #pragma code_seg(".text$00898A13")
-void cHtmlView::SetPair(int a, int b)
+void cHtmlView::SetFontColor(int a, int b)
 {
 	m44 = a;
 	m48 = b;
 }
 
 #pragma code_seg(".text$008989E5")
-void cHtmlView::GetName20(cIGZString *out)
+void cHtmlView::GetName(cIGZString *out)
 {
 	out->FromChar(((cIGZString &)m20).ToChar());
 }
 
 #pragma code_seg(".text$00898A24")
-void cHtmlView::GetName0c(cIGZString *out)
+void cHtmlView::GetFilePath(cIGZString *out)
 {
 	out->FromChar(((cIGZString &)m0c).ToChar());
 }
 
 #pragma code_seg(".text$00898A3F")
-void cHtmlView::SetName0c(cIGZString *in)
+void cHtmlView::SetFilePath(cIGZString *in)
 {
 	((cIGZString &)m0c).FromChar(in->ToChar());
 }

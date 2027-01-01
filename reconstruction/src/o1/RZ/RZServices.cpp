@@ -1,8 +1,9 @@
 // flags: o1
 // Cached accessors of framework and game system services: each looks the
 // service up once (through a game-code cRZSysServPtr instantiation, bound
-// by address) and keeps the pointer in a global. Service and function
-// names are not known; they are named after the service interface IID.
+// by address) and keeps the pointer in a global. The functions
+// have their original names where those are known (namespace RZ), the others
+// and the services are named after the service interface IID.
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -45,8 +46,24 @@ extern cIGZServiceE0203660 *gRZServiceE0203660;   // 0x00B628D8
 extern cIGZService0054B7D5 *gRZService0054B7D5;   // 0x00B628DC
 
 // (the service pointer's constructor is 0x004D7BB0, its destructor 0x004D7B60)
+namespace RZ
+{
+	cIGZServiceC1085722 *MS();
+	cIGZService652294C7 *MS2();
+	cIGZService0073283C *GS();
+	cIGZService22C2EB1F *WCM();
+	cIGZService106077D2 *SS();
+	cIGZService3AF85BB7 *SM();
+	cIGZServiceBB1BD9A8 *HM();
+	cIGZService00673960 *FO();
+	cIGZServiceE0203660 *FS();
+	cIGZService0054B7D5 *LM();
+	void ADir(cRZString &out);
+	void DDir(cRZString &out);
+}
+
 #pragma code_seg(".text$00913B97")
-cIGZServiceC1085722 *RZGetServiceC1085722()
+cIGZServiceC1085722 *RZ::MS()
 {
 	if (!gRZServiceC1085722)
 	{
@@ -58,7 +75,7 @@ cIGZServiceC1085722 *RZGetServiceC1085722()
 
 // (the service pointer's constructor is 0x00449690, its destructor 0x004495C0)
 #pragma code_seg(".text$00913BC3")
-cIGZService652294C7 *RZGetService652294C7()
+cIGZService652294C7 *RZ::MS2()
 {
 	if (!gRZService652294C7)
 		gRZService652294C7 = cRZSysServPtrGame<cIGZService652294C7, 0x652294C7, 0x04FA845B>();
@@ -79,7 +96,7 @@ cIGZService6054A2FB *RZGetService6054A2FB()
 
 // (the service pointer's constructor is 0x00449560, its destructor 0x004495C0)
 #pragma code_seg(".text$00913C1A")
-cIGZService0073283C *RZGetService0073283C()
+cIGZService0073283C *RZ::GS()
 {
 	if (!gRZService0073283C)
 	{
@@ -103,7 +120,7 @@ cIGZService000005A4 *RZGetService000005A4()
 
 // (the service pointer's constructor is 0x007B2480, its destructor 0x007B24B0)
 #pragma code_seg(".text$00913C72")
-cIGZService22C2EB1F *RZGetService22C2EB1F()
+cIGZService22C2EB1F *RZ::WCM()
 {
 	if (!gRZService22C2EB1F)
 	{
@@ -115,7 +132,7 @@ cIGZService22C2EB1F *RZGetService22C2EB1F()
 
 // (the service pointer's constructor is 0x004302E0, its destructor 0x00430310)
 #pragma code_seg(".text$00913C9E")
-cIGZService106077D2 *RZGetService106077D2()
+cIGZService106077D2 *RZ::SS()
 {
 	if (!gRZService106077D2)
 	{
@@ -127,7 +144,7 @@ cIGZService106077D2 *RZGetService106077D2()
 
 // (the service pointer's constructor is 0x004EDFD0, its destructor 0x004EDF00)
 #pragma code_seg(".text$00913CCA")
-cIGZService3AF85BB7 *RZGetService3AF85BB7()
+cIGZService3AF85BB7 *RZ::SM()
 {
 	if (!gRZService3AF85BB7)
 	{
@@ -139,7 +156,7 @@ cIGZService3AF85BB7 *RZGetService3AF85BB7()
 
 // (the service pointer's constructor is 0x004ED100, its destructor 0x004ED130)
 #pragma code_seg(".text$00913CF6")
-cIGZServiceBB1BD9A8 *RZGetServiceBB1BD9A8()
+cIGZServiceBB1BD9A8 *RZ::HM()
 {
 	if (!gRZServiceBB1BD9A8)
 	{
@@ -151,7 +168,7 @@ cIGZServiceBB1BD9A8 *RZGetServiceBB1BD9A8()
 
 // (the service pointer's constructor is 0x005D4920, its destructor 0x005D4950)
 #pragma code_seg(".text$00913D22")
-cIGZService00673960 *RZGetService00673960()
+cIGZService00673960 *RZ::FO()
 {
 	if (!gRZService00673960)
 	{
@@ -163,7 +180,7 @@ cIGZService00673960 *RZGetService00673960()
 
 // (the service pointer's constructor is 0x004DE430, its destructor 0x004DE460)
 #pragma code_seg(".text$00913D4E")
-cIGZServiceE0203660 *RZGetServiceE0203660()
+cIGZServiceE0203660 *RZ::FS()
 {
 	if (!gRZServiceE0203660)
 	{
@@ -175,7 +192,7 @@ cIGZServiceE0203660 *RZGetServiceE0203660()
 
 // (the service pointer's constructor is 0x00610800, its destructor 0x00610830)
 #pragma code_seg(".text$00913D7A")
-cIGZService0054B7D5 *RZGetService0054B7D5()
+cIGZService0054B7D5 *RZ::LM()
 {
 	if (!gRZService0054B7D5)
 	{
@@ -186,15 +203,15 @@ cIGZService0054B7D5 *RZGetService0054B7D5()
 }
 
 #pragma code_seg(".text$00913DA6")
-void RZGetServiceE0203660String04(cRZString &out)
+void RZ::ADir(cRZString &out)
 {
-	out = RZGetServiceE0203660()->GetString04();
+	out = RZ::FS()->GetString04();
 }
 
 #pragma code_seg(".text$00913DDE")
-void RZGetServiceE0203660String07(cRZString &out)
+void RZ::DDir(cRZString &out)
 {
-	out = RZGetServiceE0203660()->GetString07();
+	out = RZ::FS()->GetString07();
 }
 
 #pragma code_seg()

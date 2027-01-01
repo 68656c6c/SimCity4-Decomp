@@ -5,7 +5,7 @@
 // (+0x40), a type (+0x5C) and a list of linked cells (+0x64), with a getter
 // and a setter for each field. Most getters and some setters are shared with
 // other classes (identical code folding) and are defined there. Names are
-// inferred.
+// inferred, except the ten methods that the 64-bit Mac edition names.
 #include <list>
 #include "cRZString.h"
 #include "cBDDA72DDPos.h"
@@ -31,7 +31,7 @@ uint32_t cFreshCell::Release()
 }
 
 #pragma code_seg(".text$00945E3B")
-cRZString &cFreshCell::GetName()
+cRZString &cFreshCell::GetFilename()
 {
 	return name;
 }
@@ -65,14 +65,14 @@ bool cFreshCell::SetValue24(uint32_t value)
 }
 
 #pragma code_seg(".text$00945E7C")
-bool cFreshCell::SetValue2C(uint32_t value)
+bool cFreshCell::SetPanZ(uint32_t value)
 {
 	value2C = value;
 	return true;
 }
 
 #pragma code_seg(".text$00945E3F")
-bool cFreshCell::GetFlag30()
+bool cFreshCell::GetVolIsRandom()
 {
 	return flag30;
 }
@@ -85,7 +85,7 @@ bool cFreshCell::SetFlag30(bool value)
 }
 
 #pragma code_seg(".text$00945E43")
-bool cFreshCell::GetFlag31()
+bool cFreshCell::GetPanIsRandom()
 {
 	return flag31;
 }
@@ -98,7 +98,7 @@ bool cFreshCell::SetFlag31(bool value)
 }
 
 #pragma code_seg(".text$00945EA0")
-bool cFreshCell::SetValue34(uint32_t value)
+bool cFreshCell::SetFadeInTime(uint32_t value)
 {
 	value34 = value;
 	return true;
@@ -112,7 +112,7 @@ bool cFreshCell::SetValue38(uint32_t value)
 }
 
 #pragma code_seg(".text$00945EB8")
-bool cFreshCell::SetValue3C(uint32_t value)
+bool cFreshCell::SetStartDelay(uint32_t value)
 {
 	value3C = value;
 	return true;
@@ -147,28 +147,28 @@ bool cFreshCell::SetFlag50(bool value)
 }
 
 #pragma code_seg(".text$00945EF4")
-bool cFreshCell::SetValue54(uint32_t value)
+bool cFreshCell::SetRandPitchShiftLow(uint32_t value)
 {
 	value54 = value;
 	return true;
 }
 
 #pragma code_seg(".text$00945F00")
-bool cFreshCell::SetValue58(uint32_t value)
+bool cFreshCell::SetRandPitchShiftHigh(uint32_t value)
 {
 	value58 = value;
 	return true;
 }
 
 #pragma code_seg(".text$00945F0C")
-bool cFreshCell::SetType(int32_t value)
+bool cFreshCell::SetGroupId(int32_t value)
 {
 	type = value;
 	return true;
 }
 
 #pragma code_seg(".text$00945F18")
-bool cFreshCell::SetFlag60(bool value)
+bool cFreshCell::SetStereoSample(bool value)
 {
 	flag60 = value;
 	return true;

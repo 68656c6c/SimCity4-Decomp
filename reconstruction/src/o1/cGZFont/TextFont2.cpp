@@ -132,7 +132,7 @@ public:
 	void SetRenderer(cListener *p);
 	bool LockSurfaceForFontUse(uint32_t x);
 	bool UnlockSurfaceForFontUse(uint32_t x);
-	void Convert(const void *text, uint32_t length, const uint16_t **outText, uint32_t *outLength, int bufferIndex, bool clear);   // 0x00899BCA
+	void GetTextAsUnicode(const void *text, uint32_t length, const uint16_t **outText, uint32_t *outLength, int bufferIndex, bool clear);   // 0x00899BCA
 	void SetCurrentPalette(uint32_t color1, uint32_t color2);   // 0x0089838C
 	bool DrawTextParagraph(uint32_t surface, const sRect &rect, const uint16_t *text, uint32_t length, int align,
 	                       uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);
@@ -330,7 +330,7 @@ bool cTextFont::DrawTextLine(uint32_t surface, int x, int y, const uint16_t *tex
 	if (result && length)
 	{
 		const uint16_t *chars;
-		Convert(text, length, &chars, &length, 1, false);
+		GetTextAsUnicode(text, length, &chars, &length, 1, false);
 		const uint16_t *p = chars;
 		int penX = x;
 		int penY = y;
@@ -465,7 +465,7 @@ bool cTextFont::DrawTextParagraph(uint32_t surface, const sRect &rect, const uin
 	if (ok && length)
 	{
 		uint32_t count;
-		Convert(text, length, &text, &count, 0, false);
+		GetTextAsUnicode(text, length, &text, &count, 0, false);
 		int savedEncoding = encoding;
 		encoding = 0x10;                                    // the converted text is UTF-16
 		bool begun = false;

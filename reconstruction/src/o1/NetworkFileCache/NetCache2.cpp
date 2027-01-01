@@ -1,5 +1,5 @@
 // flags: o1
-// More methods of the browser disk cache (see src/o1/NetCache.cpp; names inferred).
+// More methods of the browser disk cache (see src/o1/NetCache.cpp; names inferred except the methods that the Mac editions name).
 #include <string.h>
 #include <string>
 #include <list>
@@ -20,19 +20,19 @@ struct cBrowserStr
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 
 #pragma code_seg(".text$008FC405")
-int NetworkFileCache::GetA18(const cRZString *key)
+int NetworkFileCache::GetCachedDataSize(const cRZString *key)
 {
 	sCacheEntry *e;
-	if (GetEntryPtr(*key, &e))
+	if (GetCachedFileInfo(*key, &e))
 		return e->a18;
 	return 0;
 }
 
 #pragma code_seg(".text$008FC426")
-int NetworkFileCache::GetA24(const cRZString *key)
+int NetworkFileCache::GetTimeCreated(const cRZString *key)
 {
 	sCacheEntry *e;
-	if (GetEntryPtr(*key, &e))
+	if (GetCachedFileInfo(*key, &e))
 		return e->a24;
 	return 0;
 }

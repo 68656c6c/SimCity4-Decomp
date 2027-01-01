@@ -1,5 +1,5 @@
 // flags: o1
-// NetworkFileCache::AddNewCachedDataFromBuffer (class tables): keeps a block of memory under a key
+// NetworkFileCache::AddNewCachedData (class tables): keeps a block of memory under a key
 // in the browser's cache, as a copy when asked to; ttl -1 takes the default life time (names inferred).
 #include <string.h>
 #include <string>
@@ -42,25 +42,25 @@ public:
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3_008FD998();
 	virtual unsigned Release();                         // slot 4   0x008FC3EF
-	virtual bool GetCacheDir_008FD998(cRZString &out);           // slot 5   0x008FCC18
-	virtual bool SetCacheDir_008FD998(const cRZString &dir);     // slot 6   0x008FCC2A
-	virtual bool GetCacheName_008FD998(cRZString &out);          // slot 7   0x008FCC87
-	virtual bool SetCacheName_008FD998(const cRZString &name);   // slot 8   0x008FCC99
+	virtual bool GetCacheDirectory_008FD998(cRZString &out);     // slot 5   0x008FCC18
+	virtual bool SetCacheDirectory_008FD998(const cRZString &dir);   // slot 6   0x008FCC2A
+	virtual bool GetCacheIniFileName_008FD998(cRZString &out);   // slot 7   0x008FCC87
+	virtual bool SetCacheIniFileName_008FD998(const cRZString &name);   // slot 8   0x008FCC99
 	virtual void V9_008FD998();
 	virtual void V10_008FD998();
 	virtual void V11_008FD998();
-	virtual bool IsFresh_008FD998(const cRZString &key);         // slot 12  0x008FD0DC
-	virtual bool HasData_008FD998(const cRZString &key);         // slot 13  0x008FD145
-	virtual bool HasName_008FD998(const cRZString &key);         // slot 14  0x008FD1B4
+	virtual bool IsCachedDataPresent_008FD998(const cRZString &key);   // slot 12  0x008FD0DC
+	virtual bool IsCachedDataPresentAsRAMData_008FD998(const cRZString &key);   // slot 13  0x008FD145
+	virtual bool IsCachedDataPresentAsFileData_008FD998(const cRZString &key);   // slot 14  0x008FD1B4
 	virtual void V15_008FD998();
 	virtual void V16_008FD998();
-	virtual bool GetEntryPtr_008FD998(const cRZString &key, sCacheEntry_008FD998 **out);   // slot 17  0x008FC5B3
-	virtual bool Lookup(const cRZString &key, sCacheEntry_008FD998 *out);         // slot 18  0x008FD227
+	virtual bool GetCachedFileInfo_008FD998(const cRZString &key, sCacheEntry_008FD998 **out);   // slot 17  0x008FC5B3
+	virtual bool GetCachedFileInfo(const cRZString &key, sCacheEntry_008FD998 *out);   // slot 18  0x008FD227
 	virtual void V19_008FD998();
-	virtual void GetA18_008FD998();
-	virtual void GetA24_008FD998();
+	virtual void GetCachedDataSize_008FD998();
+	virtual void GetTimeCreated_008FD998();
 	virtual void GetTimeNow_008FD998();                                           // slot 22
-	virtual bool AddNewCachedDataFromBuffer(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl);   // slot 23  0x008FD998
+	virtual bool AddNewCachedData(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl);             // slot 23  0x008FD998
 	virtual bool AddNewCachedData_008FD998(const cRZString &key, const cRZString &path, bool copyIntoCache, bool flag, long ttl);   // slot 24
 	virtual bool RemoveCachedData_008FD998(const cRZString &key);                             // slot 25  0x008FD69C
 	virtual bool GetNewCacheFileName_008FD998(const cRZString &key, cRZString &outName);    // slot 26  0x008FCD49
@@ -79,7 +79,7 @@ public:
 };
 
 #pragma code_seg(".text$008FD998")
-bool NetworkFileCache_008FD998::AddNewCachedDataFromBuffer(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl)
+bool NetworkFileCache_008FD998::AddNewCachedData(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl)
 {
 	bool ok = false;
 	if (key.size() == 0)

@@ -12,7 +12,7 @@ struct sCacheBuf;
 
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 
-// the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
+// the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred except the methods that the Mac editions name)
 // Its name in the 64-bit Mac edition (names/mac64_pairs.tsv): NetworkFileCache.
 class NetworkFileCache
 {
@@ -22,23 +22,23 @@ public:
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3();
 	virtual unsigned Release();                         // slot 4   0x008FC3EF
-	virtual bool GetCacheDir(cRZString &out);           // slot 5   0x008FCC18
-	virtual bool SetCacheDir(const cRZString &dir);     // slot 6   0x008FCC2A
-	virtual bool GetCacheName(cRZString &out);          // slot 7   0x008FCC87
-	virtual bool SetCacheName(const cRZString &name);   // slot 8   0x008FCC99
+	virtual bool GetCacheDirectory(cRZString &out);     // slot 5   0x008FCC18
+	virtual bool SetCacheDirectory(const cRZString &dir);   // slot 6   0x008FCC2A
+	virtual bool GetCacheIniFileName(cRZString &out);   // slot 7   0x008FCC87
+	virtual bool SetCacheIniFileName(const cRZString &name);   // slot 8   0x008FCC99
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual bool IsFresh(const cRZString &key);         // slot 12  0x008FD0DC
-	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
-	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
+	virtual bool IsCachedDataPresent(const cRZString &key);   // slot 12  0x008FD0DC
+	virtual bool IsCachedDataPresentAsRAMData(const cRZString &key);   // slot 13  0x008FD145
+	virtual bool IsCachedDataPresentAsFileData(const cRZString &key);   // slot 14  0x008FD1B4
 	virtual void V15();
 	virtual bool GetCachedDataAsFile(int key, cBrowserStr *out);
-	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
-	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
+	virtual bool GetCachedFileInfo(const cRZString &key, sCacheEntry *out);   // slot 18  0x008FD227
+	virtual bool GetCachedFileInfo(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
 	virtual bool ForceCachedDataIntoFile(int key);
-	virtual int GetA18(const cRZString *key);
-	virtual int GetA24(const cRZString *key);
+	virtual int GetCachedDataSize(const cRZString *key);
+	virtual int GetTimeCreated(const cRZString *key);
 	virtual void V22(); virtual void V23(); virtual void V24(); virtual void V25();
 	virtual bool V26(int key, sCacheEntry *e);
 

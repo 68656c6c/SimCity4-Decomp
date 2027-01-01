@@ -55,16 +55,16 @@ public:
 	virtual void s47();
 	virtual int Width(const char *text, uint32_t n);                                    // slot 48 (+0xC0)
 
-	int DecodeChar(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
+	int ConvertCharToUnicode(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
 	int IndexOf(const char *text, uint32_t length, int code);               // 0x0089738F
-	bool FitRect(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH);   // 0x008973D4
+	bool CalculateTextArea(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH);   // 0x008973D4
 
 	char pad_0x4[0x7c - 4];
 	int encoding;   // +0x7C
 };
 
 #pragma code_seg(".text$008973D4")
-bool cTextFontB::FitRect(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH)
+bool cTextFontB::CalculateTextArea(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH)
 {
 	int w = 1;
 	int lh = LineHeight();

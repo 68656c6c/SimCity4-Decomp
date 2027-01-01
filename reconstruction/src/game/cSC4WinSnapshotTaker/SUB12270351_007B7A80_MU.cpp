@@ -23,7 +23,7 @@ public:
 	virtual cIGZFont *GetFont(uint32_t id);   // 0x14
 };
 
-// (names after their use; integrated as RZGetService22C2EB1F and RZGetService00673960)
+// (names after their use; integrated as RZ::WCM and RZ::FO)
 cIGZFontManager_007B7A80 *RZGetFontManager_007B7A80();   // 0x00913C72
 cIGZFontSystem_007B7A80 *RZGetFontSystem_007B7A80();     // 0x00913D22
 bool LoadLocalizedString_007B7A80(cRZString *text, uint32_t group, uint32_t instance, int flags);   // 0x00603040
