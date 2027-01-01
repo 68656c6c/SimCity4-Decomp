@@ -16,20 +16,6 @@
 
 namespace nSGLDX7
 {
-// the buffer-region extension as the DX7 driver sees it (Unknown08 returns a word)
-class cIGZGBufferRegionExtension : public cIGZUnknown
-{
-public:
-	virtual bool BufferRegionEnabled() = 0;
-	virtual uint32_t NewBufferRegion(uint32_t gdRegionType) = 0;
-	virtual bool DeleteBufferRegion(uint32_t region) = 0;
-	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t) = 0;
-	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest) = 0;
-	virtual uint32_t Unknown08(uint32_t) = 0;
-	virtual bool CanDoPartialRegionWrites() = 0;
-	virtual bool Unknown10() = 0;
-};
-using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
 
 struct D3DMATERIAL7 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
@@ -43,13 +29,37 @@ public:
 	~cComPtr() { if (p) p->Release(); }
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
-	cComPtr &operator=(T *q) { p = q; return *this; }
+	cComPtr &operator=(T *q)   // out of line: 0x00886EF0
+	{
+		T *old = p;
+		if (q != old)
+		{
+			if (q)
+				q->AddRef();
+			p = q;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	void Clear()
+	{
+		if (p)
+		{
+			T *old = p;
+			p = 0;
+			old->Release();
+		}
+	}
+	// for functions that return an interface: releases the current object first
+	T **Out() { Clear(); return &p; }
 	T *p;
 };
 
 // helper objects owned by the driver
 class cGDriver;
 class IDirect3D7;
+// queues draws into the driver's vertex buffers
 class cPrimitiveManager
 {
 public:
@@ -69,8 +79,16 @@ public:
 	long Prepare();                                  // 0x00889DE0
 	void Reset();   // 0x0088A1A0
 	void Init(cGDriver *driver, IDirectDraw7 *dd, IDirect3D7 *d3d, IDirect3DDevice7 *dev);   // 0x0088A2B0
+	void SetDevices(cGDriver *driver, IDirect3D7 *d3d, IDirect3DDevice7 *dev);   // 0x00889260
+	void Release2();   // 0x00889B60
+	long QueueVersionA(uint32_t format, uint32_t d3dPrimType, uint32_t stride, uint32_t firstVertex, uint32_t vertexCount,
+		const void *vertices, uint32_t indexCount, const uint16_t *indices);   // 0x0088A230 (jumps to 0x00889E00)
+	uint16_t *IndexSpace(uint32_t count);   // 0x0088A240
+	bool HasDirect3D() const { return d3d != 0; }
 private:
-	char body[0x3C];
+	char unknown_0x04[0xC];
+	IDirect3D7 *d3d;   // +0x10
+	char unknown_0x14[0x2C];
 };
 struct sTexInfo { char pad_0x00[0x18]; uint32_t flags; };
 class cTexMgr : public cRZRefCount
@@ -79,6 +97,8 @@ public:
 	cTexMgr();                                       // 0x0088AF30
 	uint32_t Create();                               // 0x0088B160
 	void Reset();   // 0x0088B0D0
+	void ReleaseAll();   // 0x0088A400
+	void SetDevice(IDirect3DDevice7 *dev);   // 0x0088AC40
 	void InitFormats(IDirectDraw7 *dd, IDirect3DDevice7 *dev, void *list);   // 0x0088B2C0
 	void Delete(uint32_t texture);                   // 0x0088ADF0
 	bool SetParameter(uint32_t texture, uint32_t paramType, int32_t param);   // 0x0088A610
@@ -199,20 +219,28 @@ public:
 	}
 };
 
+// The DirectDraw and Direct3D objects of the driver: the interface cIDXContext of cDXContext (DX7Context.cpp, vtable 0x00AC5060).
 class IUnkT
 {
 public:
 	virtual uint32_t QueryInterfaceT(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t V3(); virtual uint32_t V4(); virtual uint32_t V5(); virtual uint32_t V6();
-	virtual uint32_t V7(); virtual uint32_t V8(); virtual uint32_t V9(); virtual uint32_t V10(uint32_t);   // slot 10, 0x0088C400 pops 4
-	virtual long Method11();
+	virtual IDirectDraw7 *GetDirectDraw();
+	virtual IDirect3D7 *GetDirect3D();
+	virtual IDirect3DDevice7 *GetDevice();
+	virtual IDDSurface7 *GetFrontSurface();
+	virtual IDDSurface7 *GetDepthSurface();
+	virtual long CreateSurfaces();
+	virtual void ReleaseSurfaces();
+	virtual long Present(long flags);   // slot 10, 0x0088C400 pops 4
+	virtual long RestoreAll();
 };
 typedef const void *voidcp;
 
 extern const uint32_t kEnable[];         // 0x00AC45DC
 
+// 0x887601C2 is DDERR_SURFACELOST, which is not an error for the caller
 inline uint32_t MapHR(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 #define CHECK(expr) do { long hr_ = (expr); if (hr_) lastError = MapHR(hr_); } while (0)
 
@@ -223,7 +251,8 @@ inline void SetRect4(sRect4 *p, int32_t l, int32_t t, int32_t r, int32_t b) { p-
 // D3DDEVICEDESC7 (0xEC bytes), only as far as used here
 struct sDevCaps
 {
-	char pad_0x00[0x48];
+	uint32_t devCaps;                 // +0x00
+	char pad_0x04[0x44];
 	uint32_t zCmpCaps;                // +0x48, of the triangles (as the next two)
 	char pad_0x4C[0x14];
 	uint32_t texFilterCaps;           // +0x60
@@ -237,6 +266,7 @@ struct sDevCaps
 	char pad_0xDC[0x10];
 };
 class cStageVector : public std::vector<sStage> { public: void resize(size_type n); };   // 0x00888670
+long __stdcall EnumModesCallback(void *desc, void *context);   // 0x008882F0
 class cGDriver : public cIGZGBufferRegionExtension, public cIGZGSnapshotExtension,
 	public cIGZGLightingExtension, public cIGZGDriver, public cRZRefCount
 {
@@ -249,9 +279,9 @@ public:
 	virtual bool DeleteBufferRegion(uint32_t region);
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t);
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest);
-	virtual uint32_t Unknown08(uint32_t);
+	virtual bool IsBufferRegion(uint32_t region);
 	virtual bool CanDoPartialRegionWrites();
-	virtual bool Unknown10();
+	virtual bool CanDoOffsetReads();
 	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *out);
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
@@ -347,7 +377,7 @@ public:
 	virtual ~cGDriver();
 	virtual uint32_t Destroy();
 	virtual bool ClearBufferRegions();
-	bool InitViewport();       // 0x00888A30
+	void InitViewport();       // 0x00888A30
 	void ShutdownDriver();   // 0x008880F0
 	void SetClientRect(const sRect4 *r);   // 0x00886DB0
 	void ReleaseAll();   // 0x008870B0
@@ -365,8 +395,11 @@ public:
 	static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);   // 0x008877A0
 	long CreateContext();   // 0x008876C0
 	void FlushStages();   // 0x00885DD0
+	friend long __stdcall EnumModesCallback(void *desc, void *context);
 
 protected:
+	// EndScene (0x00887260) as SetVideoMode has it inline
+	void EndSceneInl() { if (b254 && dev) { long hr = dev->EndScene(); if (hr) lastError = MapHR(hr); b254 = false; } }
 	void SetRS(uint32_t state, uint32_t value) { long hr = dev->SetRenderState(state, value); if (hr) lastError = MapHR(hr); }
 	__forceinline void SetRSF(uint32_t state, uint32_t value) { long hr = dev->SetRenderState(state, value); if (hr) lastError = MapHR(hr); }
 	__forceinline void SetEn(uint32_t state, uint32_t value) { long hr = dev->SetRenderState(kEnable[state], value); lastError = MapHR(hr); }
@@ -393,8 +426,8 @@ protected:
 	uint32_t clearColor;   // +0x184
 	float clearDepth;   // +0x188
 	uint32_t clearStencil;   // +0x18C
-	uint32_t colorA[4];   // +0x190
-	uint32_t colorB[4];   // +0x1A0
+	RECT viewportRect;   // +0x190
+	RECT windowRect;   // +0x1A0, the client area on the screen (0x00888E10)
 	uint32_t vertexFormat;   // +0x1B0
 	uint32_t vertexStride;   // +0x1B4
 	uint32_t vertexFormatSize;   // +0x1B8
@@ -414,7 +447,7 @@ protected:
 	cComPtr<IDirectDraw7> dd;   // +0x210
 	cComPtr<IDirect3D7> d3d;   // +0x214
 	cComPtr<IDirect3DDevice7> dev;   // +0x218
-	cComPtr<IDirect3DDevice7> dev2;   // +0x21C
+	cComPtr<IDDSurface7> frontSurface;   // +0x21C (0x00884BA0 stores slot 6 of thisPtr)
 	cComPtr<IDDSurface7> surfA;   // +0x220
 	cComPtr<IDDSurface7> surfB;   // +0x224
 	cComPtr<IDDSurface7> surfC;   // +0x228

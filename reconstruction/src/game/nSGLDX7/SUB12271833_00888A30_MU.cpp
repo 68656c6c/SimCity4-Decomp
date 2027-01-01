@@ -1,27 +1,13 @@
 // The Direct3D 7 driver's InitViewport (0x00888A30): registers the driver's
 // window class, creates the DirectX context and logs the DirectDraw device
-// identifier into the driver info string. The full cGDriver class lives in
-// reconstruction/src/game/std/DX7Driver69.cpp; only the members used here are
-// laid out below.
-#include <windows.h>
-#include "GLDriver.h"
+// identifier into the driver info string.
+#include "DX7Driver.h"
 #include "cRZString.h"
-#include "cRZAutoRefCount.h"
-#include <vector>
-#include <stddef.h>
 
 namespace nSGLDX7
 {
-
-// one video mode as the driver lists it (sGDMode plus a pixel-format word)
-struct sDXMode_00888A30
-{
-	sGDMode mode;
-	uint32_t unknown34;
-};
-
 // DDDEVICEIDENTIFIER2
-struct sDDDeviceIdentifier_00888A30
+struct sDDDeviceIdentifier
 {
 	char driver[0x200];
 	char description[0x200];
@@ -36,68 +22,12 @@ struct sDDDeviceIdentifier_00888A30
 	                              // the SDK structure needs, directly behind it)
 };
 
-class IDirectDraw7_00888A30
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall Compact() = 0;
-	virtual long __stdcall CreateClipper(uint32_t, void **, void *) = 0;
-	virtual long __stdcall CreatePalette(uint32_t, void *, void **, void *) = 0;
-	virtual long __stdcall CreateSurface(void *, void **, void *) = 0;
-	virtual long __stdcall DuplicateSurface(void *, void **) = 0;
-	virtual long __stdcall EnumDisplayModes(uint32_t flags, void *desc, void *context, long (__stdcall *callback)(void *, void *)) = 0;
-	virtual long __stdcall EnumSurfaces(uint32_t, void *, void *, void *) = 0;
-	virtual long __stdcall FlipToGDISurface() = 0;
-	virtual long __stdcall GetCaps(void *, void *) = 0;
-	virtual long __stdcall GetDisplayMode(void *) = 0;
-	virtual long __stdcall GetFourCCCodes(uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetGDISurface(void **) = 0;
-	virtual long __stdcall GetMonitorFrequency(uint32_t *) = 0;
-	virtual long __stdcall GetScanLine(uint32_t *) = 0;
-	virtual long __stdcall GetVerticalBlankStatus(int *) = 0;
-	virtual long __stdcall Initialize(void *) = 0;
-	virtual long __stdcall RestoreDisplayMode() = 0;
-	virtual long __stdcall SetCooperativeLevel(void *, uint32_t) = 0;
-	virtual long __stdcall SetDisplayMode(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall WaitForVerticalBlank(uint32_t, void *) = 0;
-	virtual long __stdcall GetAvailableVidMem(void *, uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetSurfaceFromDC(void *, void **) = 0;
-	virtual long __stdcall RestoreAllSurfaces() = 0;
-	virtual long __stdcall TestCooperativeLevel() = 0;
-	virtual long __stdcall GetDeviceIdentifier(sDDDeviceIdentifier_00888A30 *id, uint32_t flags) = 0;
-};
-
-class cDXContext_00888A30
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual IDirectDraw7_00888A30 *GetDirectDraw();
-};
-
-long CreateDXContext_00888A30(cDXContext_00888A30 **out);   // 0x0088C5A0
-bool FindDriverVersion_00888A30(sDDDeviceIdentifier_00888A30 *id);   // 0x00888820
+long CreateDXContext(IUnkT **out);   // 0x0088C5A0
+bool FindDriverVersion(sDDDeviceIdentifier *id);   // 0x00888820
 
 extern const char *gDriverClassName;   // 0x00B12288
 extern const char *gDriverName;        // 0x00B12290
 extern std::string gDriverInfoLog;     // 0x00B54340
-
-class cGDriver
-{
-public:
-	void InitViewport();   // 0x00888A30
-	static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);   // 0x008877A0
-
-	char pad_0x0[0x10C];
-	std::vector<sDXMode_00888A30> videoModes;   // +0x10C
-	uint32_t window;                   // +0x118
-	uint32_t lastError;                // +0x11C
-	char pad_0x120[0xB4];
-	uint32_t modeCount;                // +0x1D4
-};
 
 #pragma code_seg(".text$00888A30")
 void cGDriver::InitViewport()
@@ -125,14 +55,14 @@ void cGDriver::InitViewport()
 			return;
 		}
 	}
-	cRZAutoRefCount<cDXContext_00888A30> context;
-	if (CreateDXContext_00888A30(&context.p) >= 0)
+	cRZAutoRefCount<IUnkT> context;
+	if (CreateDXContext(&context.p) >= 0)
 	{
 		{
 			cRZString name(gDriverName);
 			gDriverInfoLog = name;
 		}
-		sDDDeviceIdentifier_00888A30 id;
+		sDDDeviceIdentifier id;
 		if (context->GetDirectDraw()->GetDeviceIdentifier(&id, 0) == 0)
 		{
 			cRZString line;
@@ -140,7 +70,7 @@ void cGDriver::InitViewport()
 			line += '\n';
 			gDriverInfoLog += line;
 			if (id.driverVersion.HighPart == 0 && id.driverVersion.LowPart == 0)
-				FindDriverVersion_00888A30(&id);
+				FindDriverVersion(&id);
 			line.Sprintf("%u.%u.%u.%u, GUID: %X-%X-%X-%02X%02X-%02X%02X%02X%02X%02X%02X\n",
 				HIWORD(id.driverVersion.HighPart), LOWORD(id.driverVersion.HighPart),
 				HIWORD(id.driverVersion.LowPart), LOWORD(id.driverVersion.LowPart),

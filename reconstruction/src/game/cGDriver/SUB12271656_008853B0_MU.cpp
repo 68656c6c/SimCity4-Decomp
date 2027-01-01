@@ -15,8 +15,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGSnapshotExtension;
-using nSGLGL::cIGZGLightingExtension;
 
 template <class T> class cComPtr_008853B0
 {
@@ -81,7 +79,7 @@ bool cGDriver::ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t w
 		if (hr != (long)0x887601C2)
 			return false;
 		bool intact = r->surface->IsLost() == 0;
-		if (thisPtr->Method11() < 0)
+		if (thisPtr->RestoreAll() < 0)
 			return false;
 		devState->RecreateAll();
 		if (intact && (x > 0 || y > 0 || width != r->width || height != r->height))

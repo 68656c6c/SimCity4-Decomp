@@ -1,24 +1,14 @@
-struct tagRECT_00886E90 { long left, top, right, bottom; };
-extern "C" __declspec(dllimport) int __stdcall SetRect_00886E90(tagRECT_00886E90 *r, int l, int t, int ri, int b);
+#include "DX7Driver.h"
 namespace nSGLDX7 {
-class cGDriver {
-public:
-	void MoveWindowRect(int x, int y);
-	char unknown_0x00[0x1a4];
-	int width, height;
-	tagRECT_00886E90 rc;
-	char pad_0x1bc[0x25e - 0x1bc];
-	bool windowed;
-};
 #pragma code_seg(".text$00886E90")
 void cGDriver::MoveWindowRect(int x, int y)
 {
-	if (windowed) {
-		int w = rc.right - rc.left;
-		int h = rc.bottom - rc.top;
-		SetRect_00886E90(&rc, x, y, x + w, y + h);
-		width = w;
-		height = h;
+	if (b252) {
+		int w = windowRect.right - windowRect.left;
+		int h = windowRect.bottom - windowRect.top;
+		SetRect(&windowRect, x, y, x + w, y + h);
+		viewportRect.right = w;
+		viewportRect.bottom = h;
 	}
 }
 #pragma code_seg()

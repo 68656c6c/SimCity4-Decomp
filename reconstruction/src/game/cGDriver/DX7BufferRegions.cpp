@@ -32,12 +32,10 @@ bool cGDriver::DeleteBufferRegion(uint32_t region)
 }
 
 #pragma code_seg(".text$00885790")
-uint32_t cGDriver::Unknown08(uint32_t region)
+bool cGDriver::IsBufferRegion(uint32_t region)
 {
 	uint32_t index = region - 1;
-	if (index <= regions.size() && regions[index].id == (int32_t)index)
-		return 1;
-	return 0;
+	return index <= regions.size() && regions[index].id == (int32_t)index;
 }
 
 #pragma code_seg(".text$00886A10")

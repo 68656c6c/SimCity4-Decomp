@@ -19,7 +19,7 @@ void cGDriver::ReleaseAll()
 	}
 	ClearBufferRegions();
 	DEVREL(surfA);
-	DEVREL(dev2);
+	DEVREL(frontSurface);
 	DEVREL(surfB);
 	DEVREL(surfC);
 	DEVREL(dev);
@@ -257,7 +257,7 @@ void cGDriver::ShutdownDriver()
 	DEVREL(dd);
 	DEVREL(d3d);
 	DEVREL(dev);
-	DEVREL(dev2);
+	DEVREL(frontSurface);
 	DEVREL(surfA);
 	DEVREL(surfB);
 }
@@ -288,7 +288,7 @@ void cGDriver::ReleaseDeviceResources()
 #pragma code_seg(".text$008886E0")
 bool cGDriver::EnumModeCaps(void *list)
 {
-	IDirect3DDevice7 *d3dDev = (IDirect3DDevice7 *)thisPtr->V5();
+	IDirect3DDevice7 *d3dDev = thisPtr->GetDevice();
 	d3dDev->GetCaps(&deviceCaps);
 	stageCount = deviceCaps.textureBlendStages;
 	stages.resize(stageCount);
@@ -408,7 +408,7 @@ long cGDriver::CreateContext()
 	if (hr)
 		return hr;
 	b250 = b251 = true;
-	cRZAutoRefCount<IDirect3DDevice7> d3dDev((IDirect3DDevice7 *)thisPtr->V5());
+	cRZAutoRefCount<IDirect3DDevice7> d3dDev(thisPtr->GetDevice());
 	d3dDev->GetCaps(&deviceCaps);
 	return 0;
 }

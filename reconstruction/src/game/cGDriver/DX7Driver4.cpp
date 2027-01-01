@@ -5,6 +5,8 @@ namespace nSGLDX7
 
 uint32_t PackColor(float r, float g, float b, float a);                  // 0x00881AB0
 
+// No result is set on purpose on either path: InitViewport returns none, and the other path leaves the 0 of lastError in eax.
+#pragma warning(disable : 4716)
 #pragma code_seg(".text$00881DF0")
 bool cGDriver::Init()
 {
@@ -16,12 +18,11 @@ bool cGDriver::Init()
 		stageCount = 0;
 		unknown12C = 7;
 		mode.index = (uint32_t)-1;
-		return InitViewport();
+		InitViewport();
 	}
 }
 
 // The original returns no value on either path (ShutdownDriver returns none itself).
-#pragma warning(disable : 4716)
 #pragma code_seg(".text$00881E40")
 bool cGDriver::Shutdown()
 {
