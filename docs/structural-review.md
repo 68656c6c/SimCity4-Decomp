@@ -98,6 +98,54 @@ the audit of ten packets 245 of 265 claims were right (92%), and the reader had 
 About one reader finding in six quotes the same code as a script issue, so the two kinds overlap somewhat. The rule
 `gen-function-by-hand` was added afterwards: nobody was asked about it yet, so no function counts as fully reviewed.
 
+## Writing good source
+
+For whoever writes or fixes source: new matches, fixes and clean-ups. **This list is not a rule list**: a reviewer reports only what the
+packet's rules cover. It adds to the [requirements](decompilation-levels.md#structural-requirements-for-c-and-c) and does not repeat them.
+The match comes first: where an entry changes the bytes, it gives way. The original's flaws stay.
+
+"Tested" below means compared on small scratch functions with cl 13.10, `/O2` and `/O1`, as objects. That is not proof for your function:
+check it (`./sc4 check`, `./sc4 struct check`).
+
+**Constants**
+
+- [ ] **Name a number whose meaning the code or the binary shows**, also when it is used once: message and interface ids, flag bits, states, limits,
+  timeouts, file tags. (`type-magic-number` reports only some of these.) If the meaning is unknown, keep the number: an invented name is worse.
+  About 4,300 lines compare or `case` on a hex number of four digits or more.
+- [ ] **Spell it** `kName`, as an enumerator (several that belong together), a `const int` at namespace scope or a `#define`: tested, the same
+  object. Capitals are for macros.
+- [ ] **Not as a `static const` class member** with its value in the class: tested, the code is the same but the object gains a data item.
+  Use an enum inside the class.
+- [ ] **A float stays a literal or a `#define`.** Tested: `const float` and `static const float` give the same instruction bytes but refer to a
+  symbol of their own instead of the pooled `__real@` constant.
+- [ ] **`sizeof` is unsigned.** In a comparison with an `int`, write `i < (int)(sizeof(a) / sizeof(a[0]))`. Tested: without the cast, `/O1`
+  turned a signed jump into an unsigned one.
+
+**Types and declarations**
+
+- [ ] **Add `const`** to member functions, pointer and reference parameters and locals that are never changed. Tested: the same code, but the
+  linker name changes, so every declaration of the function must change with it, including overrides. The original name, where known, decides.
+  About 850 inline `Get`, `Is` and `Has` definitions have no `const` (a rough count; some rightly).
+- [ ] **An enum as a parameter or member type** is a second step after naming the values: tested against `int`, the same code but another linker
+  name. An enum compares as signed, so check fields that the original compares as unsigned. An enum constant compared with an `unsigned`
+  field was the same code.
+- [ ] **A cast that must stay says which kind it is:** `static_cast` or `reinterpret_cast`, not `(T*)x`. Tested: the same object. `const_cast`
+  only where a declaration you cannot change forces it.
+- [ ] **Declare at first use, initialised, in the narrowest scope.** Tested on a loop: the same object as declarations at the top. This compiler
+  can move stack slots, so check. cl 13.10 by default keeps a `for` variable alive after the loop; do not rely on that.
+
+**Reading**
+
+- [ ] **Comments say why, not what:** above all where the code looks wrong and is the original's behaviour, or where an odd form is needed for
+  the match. State the evidence for a meaning that is not obvious from the name.
+- [ ] **Explain a bare `true`, `false`, `0` or `NULL` argument** whose meaning the call does not show: `Draw(rect, /*redraw*/ true)`.
+- [ ] **Extracting a helper** (`inline-not-extracted`): tested, the caller's code stayed the same, but the object also got an out-of-line copy of
+  the member, even with `__forceinline`. Check that the build accepts the file.
+
+Where these come from: the C++ Core Guidelines ([ES.5, ES.22, ES.31, ES.45, ES.48, Con.1-2, Enum.1-2, NL.1-2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)),
+the Google C++ Style Guide ([casting, constant names, comments](https://google.github.io/styleguide/cppguide.html)) and the item titles of
+Sutter and Alexandrescu, *C++ Coding Standards* (15-19, 95). The text and the compiler facts are ours.
+
 ## Changing many files
 
 `./sc4 struct` (`tools/struct_work.py`) is for edits of existing sources that must not change the program.
