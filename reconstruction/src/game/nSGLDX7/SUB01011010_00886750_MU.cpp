@@ -11,7 +11,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGDriver;
 // the buffer-region extension as the DX7 driver sees it (Unknown08 returns a word)
 class cIGZGBufferRegionExtension : public cIGZUnknown
 {
@@ -27,16 +26,6 @@ public:
 };
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
-using nSGLGL::sGDMode;
-using nSGLGL::cGDCombiner;
-using nSGLGL::eGDTextureStageCombineScaleParamType;
-using nSGLGL::eGDTextureStageCombineScaleParam;
-using nSGLGL::eGDTextureStageCombineOperandType;
-using nSGLGL::eGDBlend;
-using nSGLGL::eGDTextureStageCombineSourceParamType;
-using nSGLGL::eGDTextureStageCombineSourceParam;
-using nSGLGL::eGDTextureStageCombineParamType;
-using nSGLGL::eGDTextureStageCombineModeParam;
 
 struct D3DMATERIAL7 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
 struct D3DVIEWPORT7 { uint32_t x, y, width, height; float minZ, maxZ; };
