@@ -31,12 +31,12 @@ struct cRect2
 class cHtmlLayout
 {
 public:
-	void PlaceInCtx(cHTMLDrawContext *ctx);     // 0x009094DF
-	void Sub089(cHTMLDrawContext *ctx);         // 0x00909089
+	void Layout(cHTMLDrawContext *ctx);         // 0x009094DF
+	void ExpandDrawRect(cHTMLDrawContext *ctx);   // 0x00909089
 };
 
 #pragma code_seg(".text$00909089")
-void cHtmlLayout::Sub089(cHTMLDrawContext *c)
+void cHtmlLayout::ExpandDrawRect(cHTMLDrawContext *c)
 {
 	if (!FLD(int, 0x2c))
 	{
@@ -58,7 +58,7 @@ void cHtmlLayout::Sub089(cHTMLDrawContext *c)
 }
 
 #pragma code_seg(".text$009094DF")
-void cHtmlLayout::PlaceInCtx(cHTMLDrawContext *ctx)
+void cHtmlLayout::Layout(cHTMLDrawContext *ctx)
 {
 	if (FLD(int, 0x2c) && FLD(int, 0x30))
 	{

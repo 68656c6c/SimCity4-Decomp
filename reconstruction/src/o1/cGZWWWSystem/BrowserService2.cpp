@@ -170,11 +170,11 @@ struct cEPrimary
 	virtual uint32_t AddRef();                               // 0x008F68C6
 	virtual uint32_t Release();
 	virtual bool DoMessage(cIGZMessage2Std *msg);            // 0x008F698B
-	virtual void v4(); virtual void v5(); virtual int v6(cURL *url, int a, int b, int c); virtual void v7(); virtual void v8(); virtual bool v9(cObjP *o, int *out);
-	virtual bool v10(cObjQ *o);
+	virtual void v4(); virtual void v5(); virtual int LoadFTPDocument(cURL *url, int a, int b, int c); virtual void v7(); virtual void v8(); virtual bool v9(cObjP *o, int *out);
+	virtual bool RetrieveAnyPresentCookies(cObjQ *o);
 	virtual bool v11(cIGZMessage2Std *m); virtual bool v12(cIGZMessage2Std *m); virtual bool v13(cIGZMessage2Std *m); virtual bool v14(cIGZMessage2Std *m);
-	virtual void v15(cIGZMessageServer2 *srv, sElem *e);     // 0x008F6A9A
-	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
+	virtual void SendJobResultNotification(cIGZMessageServer2 *srv, sElem *e);   // 0x008F6A9A
+	virtual void SendJobUpdateNotification(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
 struct cObjC2 { char unknown_0x04[0x48]; cObjC2(); int F817600(cRZString *s, int a, int b); virtual void c0(); virtual void c1(); virtual void c2(); void F8120b0(int a); };
 struct cNetCacheX { cNetCacheX(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); char unknown_0x04[0x58]; };   // 0x008FD389
@@ -186,13 +186,13 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual bool DoMessage(cIGZMessage2Std *msg);
-	virtual void v15(cIGZMessageServer2 *srv, sElem *e);
-	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);
+	virtual void SendJobResultNotification(cIGZMessageServer2 *srv, sElem *e);
+	virtual void SendJobUpdateNotification(cIGZMessageServer2 *srv, void *a, void *b);
 	virtual bool v11(cIGZMessage2Std *m);
 	virtual bool v13(cIGZMessage2Std *m);
-	virtual bool v10(cObjQ *o);
+	virtual bool RetrieveAnyPresentCookies(cObjQ *o);
 	virtual bool v9(cObjP *o, int *out);
-	virtual int v6(cURL *url, int a, int b, int c);
+	virtual int LoadFTPDocument(cURL *url, int a, int b, int c);
 	char pad_0xc[0x2c - 0xc];
 	int cnt;
 	cRZCriticalSection cs;
@@ -275,7 +275,7 @@ bool cA::s25(cIGZWin *w)
 }
 
 #pragma code_seg(".text$008F70C3")
-bool cE::v10(cObjQ *o)
+bool cE::RetrieveAnyPresentCookies(cObjQ *o)
 {
 	if (b48)
 	{
@@ -374,7 +374,7 @@ bool cA::s11(const cRZString &path)
 }
 
 #pragma code_seg(".text$008F93DA")
-int cE::v6(cURL *url, int a, int b, int c)
+int cE::LoadFTPDocument(cURL *url, int a, int b, int c)
 {
 	int id = 0;
 	long t = time(0);

@@ -55,18 +55,18 @@ struct cTarget
 };
 struct cSlotCaller
 {
-	uint32_t CallSlot6(uint32_t a, cTarget *t, uint32_t c);
-	uint32_t CallSlot7(uint32_t a, cTarget *t, uint32_t c);
+	uint32_t DrawBegin(uint32_t a, cTarget *t, uint32_t c);
+	uint32_t DrawEnd(uint32_t a, cTarget *t, uint32_t c);
 };
 
 #pragma code_seg(".text$00896232")
-uint32_t cSlotCaller::CallSlot6(uint32_t a, cTarget *t, uint32_t c)
+uint32_t cSlotCaller::DrawBegin(uint32_t a, cTarget *t, uint32_t c)
 {
 	return t->Slot6(0x8080);
 }
 
 #pragma code_seg(".text$00896243")
-uint32_t cSlotCaller::CallSlot7(uint32_t a, cTarget *t, uint32_t c)
+uint32_t cSlotCaller::DrawEnd(uint32_t a, cTarget *t, uint32_t c)
 {
 	return t->Slot7(0x8080);
 }

@@ -25,24 +25,24 @@ public:
 	void SetCandidateListWinEnabled(uint8_t v);
 	uint32_t Get993785();
 	uint32_t Get993797();
-	bool Test993858(uint32_t mask);
+	bool IsCompositionFlagSet(uint32_t mask);
 	uint32_t Get99386B();
-	bool Test993933(uint32_t mask);
+	bool IsCandidateListFlagSet(uint32_t mask);
 	uint32_t Get993946();
 	uint32_t Release9939AC();
 	void Refresh9935B6();
 	uint32_t Release();
 	uint32_t Get9944F2();
-	uint32_t Get9949E4();
+	uint32_t GetFont();
 	int Width994A39();
-	uint32_t Get994E6A();
+	uint32_t GetMaximumTextToAllow();
 	void Set994E71(uint32_t v);
-	uint32_t Get994E7E();
+	uint32_t GetFirstVisibleLine();
 	uint32_t Get994E85();
-	void *Addr994EB9();
-	void Set994ED7(uint32_t v);
+	void *GetCaption();
+	void SetMaxUndoLevelCount(uint32_t v);
 	uint32_t Get994EE4();
-	int Count994FF2();
+	int GetLineCount();
 	uint8_t Get995E67();
 	void SetDoubleClickTimeMilliseconds(uint32_t v);
 	char unknown_0x04[0x4]; int field_0x08; int field_0x0c; char unknown_0x10[0x10]; uint32_t field_0x20; uint32_t field_0x24;
@@ -82,11 +82,11 @@ uint32_t Tiny::Get993785() { return field_0x160; }
 #pragma code_seg(".text$00993797")
 uint32_t Tiny::Get993797() { return field_0x164; }
 #pragma code_seg(".text$00993858")
-bool Tiny::Test993858(uint32_t mask) { return (field_0x298 & mask) != 0; }
+bool Tiny::IsCompositionFlagSet(uint32_t mask) { return (field_0x298 & mask) != 0; }
 #pragma code_seg(".text$0099386B")
 uint32_t Tiny::Get99386B() { return field_0x298; }
 #pragma code_seg(".text$00993933")
-bool Tiny::Test993933(uint32_t mask) { return (field_0x12c & mask) != 0; }
+bool Tiny::IsCandidateListFlagSet(uint32_t mask) { return (field_0x12c & mask) != 0; }
 #pragma code_seg(".text$00993946")
 uint32_t Tiny::Get993946() { return field_0x12c; }
 #pragma code_seg(".text$009939AC")
@@ -108,25 +108,25 @@ uint32_t Tiny::Release()
 #pragma code_seg(".text$009944F2")
 uint32_t Tiny::Get9944F2() { return field_0xe8; }
 #pragma code_seg(".text$009949E4")
-uint32_t Tiny::Get9949E4() { return field_0x150; }
+uint32_t Tiny::GetFont() { return field_0x150; }
 #pragma code_seg(".text$00994A39")
 int Tiny::Width994A39() { return field_0x0c - field_0x08; }
 #pragma code_seg(".text$00994E6A")
-uint32_t Tiny::Get994E6A() { return field_0xf8; }
+uint32_t Tiny::GetMaximumTextToAllow() { return field_0xf8; }
 #pragma code_seg(".text$00994E71")
 void Tiny::Set994E71(uint32_t v) { field_0xf8 = v; }
 #pragma code_seg(".text$00994E7E")
-uint32_t Tiny::Get994E7E() { return field_0x94; }
+uint32_t Tiny::GetFirstVisibleLine() { return field_0x94; }
 #pragma code_seg(".text$00994E85")
 uint32_t Tiny::Get994E85() { return field_0xf4; }
 #pragma code_seg(".text$00994EB9")
-void *Tiny::Addr994EB9() { return (char *)this + 0xdc; }
+void *Tiny::GetCaption() { return (char *)this + 0xdc; }
 #pragma code_seg(".text$00994ED7")
-void Tiny::Set994ED7(uint32_t v) { field_0xac = v; }
+void Tiny::SetMaxUndoLevelCount(uint32_t v) { field_0xac = v; }
 #pragma code_seg(".text$00994EE4")
 uint32_t Tiny::Get994EE4() { return field_0xac; }
 #pragma code_seg(".text$00994FF2")
-int Tiny::Count994FF2() { return (field_0x34 - field_0x30) >> 2; }
+int Tiny::GetLineCount() { return (field_0x34 - field_0x30) >> 2; }
 #pragma code_seg(".text$00995E67")
 uint8_t Tiny::Get995E67() { return field_0x29; }
 #pragma code_seg(".text$00996D48")

@@ -89,14 +89,14 @@ __forceinline cMsgStd *AddReference_008AF6C0(cMsgStd *object)
 	return reference.p;
 }
 
-cWinV *__cdecl Find8AF640(uint32_t id);
+cWinV *__cdecl FindLuaScriptViewWindow(uint32_t id);
 
 __forceinline void Body(cSvc5P &sp, uint32_t id, bool show)
 {
 		cIWinMgr5 *m = sp.p->GetMgr();
 		if (m)
 		{
-			cWinV *w = Find8AF640(id);
+			cWinV *w = FindLuaScriptViewWindow(id);
 			if (show)
 			{
 				if (w)

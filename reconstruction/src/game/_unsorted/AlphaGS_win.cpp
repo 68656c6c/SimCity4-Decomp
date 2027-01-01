@@ -19,8 +19,8 @@ public:
 	void OffsetPoint991930(WPoint *p);
 	bool ClearFlag991810();
 	uint32_t Dec9917F0();
-	bool Set991870(uint32_t flags);
-	bool Add991830(uint32_t flags);
+	bool Unlock(uint32_t flags);
+	bool Lock(uint32_t flags);
 	bool Set826490(uint32_t flags);
 	void Clear826640();
 	virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
@@ -88,14 +88,14 @@ bool GZWinPart::ClearFlag991810()
 	return true;
 }
 #pragma code_seg(".text$00991870")
-bool GZWinPart::Set991870(uint32_t flags)
+bool GZWinPart::Unlock(uint32_t flags)
 {
 	if (flags & 0xFE0)
 		return false;
 	return Set826490(flags);
 }
 #pragma code_seg(".text$00991830")
-bool GZWinPart::Add991830(uint32_t flags)
+bool GZWinPart::Lock(uint32_t flags)
 {
 	if (flags & 0xFE0)
 		return false;

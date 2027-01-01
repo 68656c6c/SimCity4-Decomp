@@ -329,7 +329,7 @@ public:
 	virtual void a64() = 0;
 	virtual void a65() = 0;
 	virtual void a66() = 0;
-	virtual void a67() = 0;
+	virtual void OnCanvasShutdown() = 0;
 	virtual void a68() = 0;
 };
 class cIGfxB : public cIGZUnknown
@@ -598,7 +598,7 @@ public:
 	virtual uint32_t a24(bool wantFree, int unused);
 	virtual bool a33(int *x, int *y);
 	virtual void a66();
-	virtual void a67();
+	virtual void OnCanvasShutdown();
 	virtual void a68();
 	virtual cIGfxA * f03();
 	virtual void f04();
@@ -630,7 +630,7 @@ cGfxDriverDD::cGfxDriverDD() : m178(0)
 }
 
 #pragma code_seg(".text$0098B440")
-void cGfxDriverDD::a67()
+void cGfxDriverDD::OnCanvasShutdown()
 {
 	m34 = 2;
 	cRZAutoRefCount<cIGfxSvcP> p;

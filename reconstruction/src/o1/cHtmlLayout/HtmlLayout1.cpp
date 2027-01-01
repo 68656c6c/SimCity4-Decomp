@@ -53,7 +53,7 @@ public:
 	void DrawChildren(cHTMLDrawContext *ctx);   // 0x00909263
 	void Sub299(cHTMLDrawContext *ctx);         // 0x00909299
 	void Sub2BE();                      // 0x009092BE
-	void Sub089(cHTMLDrawContext *ctx);         // 0x00909089
+	void ExpandDrawRect(cHTMLDrawContext *ctx);   // 0x00909089
 	int SetOwner(cOwnerV *o);          // 0x009082FB
 	void GetRange(int *out0, int *out1);   // 0x00908641
 };
@@ -94,7 +94,7 @@ void cHtmlLayout::Layout(cHTMLDrawContext *ctx, const cRZRect *r)
 	Sub2BE();
 	FLD(bool, 8) = true;
 	ctx->ScreenRectToDocumentRect(r, &FLD(cRZRect, 0xc));
-	Sub089(ctx);
+	ExpandDrawRect(ctx);
 	FLD(bool, 9) = true;
 }
 

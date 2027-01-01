@@ -772,7 +772,7 @@ void cGDriver::Light(uint32_t light, const float *ambient, const float *diffuse,
 }
 
 #pragma code_seg(".text$0087D490")
-void cGDriver::Material(uint32_t gdMaterialParam, const float *params)
+void cGDriver::MaterialColor(uint32_t gdMaterialParam, const float *params)
 {
 	switch (gdMaterialParam)
 	{
@@ -795,7 +795,7 @@ void cGDriver::Material(uint32_t gdMaterialParam, const float *params)
 }
 
 #pragma code_seg(".text$0087D530")
-void cGDriver::Material(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess)
+void cGDriver::MaterialColor(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess)
 {
 	if (ambient)
 		glMaterialfv(GL_FRONT, GL_AMBIENT, ambient);

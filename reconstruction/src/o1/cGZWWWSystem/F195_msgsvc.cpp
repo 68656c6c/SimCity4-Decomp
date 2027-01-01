@@ -87,10 +87,10 @@ struct cEPrimary
 	virtual uint32_t Release();
 	virtual bool DoMessage(cIGZMessage2 *msg);            // 0x008F698B
 	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual bool v9(cObjP *o, int *out);
-	virtual bool v10(cObjQ *o);
+	virtual bool RetrieveAnyPresentCookies(cObjQ *o);
 	virtual bool v11(cIGZMessage2 *m); virtual bool v12(cIGZMessage2 *m); virtual bool v13(cIGZMessage2 *m); virtual bool v14(cIGZMessage2 *m);
-	virtual void v15(cIGZMessageServer2 *srv, sElem *e);     // 0x008F6A9A
-	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
+	virtual void SendJobResultNotification(cIGZMessageServer2 *srv, sElem *e);   // 0x008F6A9A
+	virtual void SendJobUpdateNotification(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
 struct cObjC2 { char unknown_0x04[0x48]; cObjC2(); virtual void c0(); virtual void c1(); virtual void c2(); void F8120b0(int a); };
 struct cNetCacheX { cNetCacheX(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); char unknown_0x04[0x58]; };   // 0x008FD389
@@ -101,11 +101,11 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual bool DoMessage(cIGZMessage2 *msg);
-	virtual void v15(cIGZMessageServer2 *srv, sElem *e);
-	virtual void v16(cIGZMessageServer2 *srv, void *a, void *b);
+	virtual void SendJobResultNotification(cIGZMessageServer2 *srv, sElem *e);
+	virtual void SendJobUpdateNotification(cIGZMessageServer2 *srv, void *a, void *b);
 	virtual bool v11(cIGZMessage2 *m);
 	virtual bool v13(cIGZMessage2 *m);
-	virtual bool v10(cObjQ *o);
+	virtual bool RetrieveAnyPresentCookies(cObjQ *o);
 	virtual bool v9(cObjP *o, int *out);
 	char pad_0xc[0x30 - 0xc];
 	cRZCriticalSection cs;
@@ -126,7 +126,7 @@ public:
 };
 
 #pragma code_seg(".text$008F6A9A")
-void cE::v15(cIGZMessageServer2 *srv, sElem *e)
+void cE::SendJobResultNotification(cIGZMessageServer2 *srv, sElem *e)
 {
 	cRefB<cIGZMessage2> ref(new cRZMessage2Standard);
 	cIGZMessage2 *msg;
@@ -140,7 +140,7 @@ void cE::v15(cIGZMessageServer2 *srv, sElem *e)
 }
 
 #pragma code_seg(".text$008F6B15")
-void cE::v16(cIGZMessageServer2 *srv, void *a, void *b)
+void cE::SendJobUpdateNotification(cIGZMessageServer2 *srv, void *a, void *b)
 {
 	cRefB<cIGZMessage2> ref(new cRZMessage2Standard);
 	cIGZMessage2 *msg;

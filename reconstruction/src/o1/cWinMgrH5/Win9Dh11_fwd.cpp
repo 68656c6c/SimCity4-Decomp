@@ -98,8 +98,8 @@ extern "C" __declspec(dllimport) int __stdcall ShowCursor(int show);   // __imp_
 class cWinMgrH5
 {
 public:
-	void Show9DA82A(uint32_t show);   // 0x009DA82A
-	uint32_t Get1D4();               // 0x009DA848
+	void GZShowCursor(uint32_t show);   // 0x009DA82A
+	uint32_t GetCanvas();            // 0x009DA848
 	uint32_t Fwd9DA98D();            // 0x009DA98D
 protected:
 	void Sub9DB72D(uint32_t v);      // 0x009DB72D
@@ -114,13 +114,13 @@ void cGZWin::SetArea(const cRZRect &p)
 	reinterpret_cast<IH11Pad55 *>(this)->Call(a[0], a[1], a[2], a[3]);
 }
 #pragma code_seg(".text$009DA82A")
-void cWinMgrH5::Show9DA82A(uint32_t show)
+void cWinMgrH5::GZShowCursor(uint32_t show)
 {
 	ShowCursor((int)(unsigned char)show);
 	Sub9DB72D(show);
 }
 #pragma code_seg(".text$009DA848")
-uint32_t cWinMgrH5::Get1D4()
+uint32_t cWinMgrH5::GetCanvas()
 {
 	return server1D4;
 }
