@@ -1,5 +1,5 @@
 // flags: o1
-// GZWin class registration functions (names inferred): each registers a window class
+// GZWin class registration functions (static members of cGZLegacyControl in the Mac builds, original names): each registers a window class
 // name and its property names with a global name service, then enters the class id into two maps.
 #include <string.h>
 #include <string>
@@ -44,7 +44,7 @@ void Fac0095A250();
 void Fac00A6D837();
 
 #pragma code_seg(".text$00951269")
-void Register_GZWinTextTicker()
+void ControlVocabularyGZWinTextTicker()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinTextTicker"), 0xE32F0B31);
@@ -59,7 +59,7 @@ void Register_GZWinTextTicker()
 }
 
 #pragma code_seg(".text$009518A8")
-void Register_GZWinFolders()
+void ControlVocabularyGZWinFolders()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinFolders"), 0x78E8055);
@@ -71,7 +71,7 @@ void Register_GZWinFolders()
 }
 
 #pragma code_seg(".text$0095195E")
-void Register_GZWinCustom()
+void ControlVocabularyGZWinCustom()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinCustom"), 0x478D1E6F);
@@ -83,7 +83,7 @@ void Register_GZWinCustom()
 }
 
 #pragma code_seg(".text$00951A14")
-void Register_GZWinFlatRect()
+void ControlVocabularyGZWinFlatRect()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinFlatRect"), 0xC2AFA76E);
@@ -104,7 +104,7 @@ void Register_GZWinFlatRect()
 }
 
 #pragma code_seg(".text$00951C9F")
-void Register_GZWinText()
+void ControlVocabularyGZWinText()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinText"), 0x592);
@@ -131,7 +131,7 @@ void Register_GZWinText()
 }
 
 #pragma code_seg(".text$00952046")
-void Register_GZWinTextEdit()
+void ControlVocabularyGZWinTextEdit()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinTextEdit"), 0x231A1C58);
@@ -169,7 +169,7 @@ void Register_GZWinTextEdit()
 }
 
 #pragma code_seg(".text$00952645")
-void Register_GZWinListBox()
+void ControlVocabularyGZWinListBox()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinListBox"), 0x598);
@@ -188,7 +188,7 @@ void Register_GZWinListBox()
 }
 
 #pragma code_seg(".text$00952868")
-void Register_GZWinCombo()
+void ControlVocabularyGZWinCombo()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinCombo"), 0x59B);
@@ -204,7 +204,7 @@ void Register_GZWinCombo()
 }
 
 #pragma code_seg(".text$009529EF")
-void Register_GZWinBtn()
+void ControlVocabularyGZWinBtn()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinBtn"), 0x22ECFC47);
@@ -244,7 +244,7 @@ void Register_GZWinBtn()
 }
 
 #pragma code_seg(".text$00953056")
-void Register_GZWinBMP()
+void ControlVocabularyGZWinBMP()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinBMP"), 0x82FE68C4);
@@ -259,7 +259,7 @@ void Register_GZWinBMP()
 }
 
 #pragma code_seg(".text$009531A9")
-void Register_GZWinSlider()
+void ControlVocabularyGZWinSlider()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinSlider"), 0x21325208);
@@ -275,7 +275,7 @@ void Register_GZWinSlider()
 }
 
 #pragma code_seg(".text$00953330")
-void Register_GZWinScrollbar()
+void ControlVocabularyGZWinScrollbar()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinScrollbar"), 0x61325A2E);
@@ -290,7 +290,7 @@ void Register_GZWinScrollbar()
 }
 
 #pragma code_seg(".text$00953483")
-void Register_GZWinLineInput()
+void ControlVocabularyGZWinLineInput()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinLineInput"), 0x21335C5A);
@@ -314,7 +314,7 @@ void Register_GZWinLineInput()
 }
 
 #pragma code_seg(".text$009537AA")
-void Register_GZWinSpinner()
+void ControlVocabularyGZWinSpinner()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinSpinner"), 0x612CE0C4);
@@ -337,7 +337,7 @@ void Register_GZWinSpinner()
 }
 
 #pragma code_seg(".text$00953A9D")
-void Register_GZWinOutline()
+void ControlVocabularyGZWinOutline()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinOutline"), 0x4303E5B6);
@@ -352,7 +352,7 @@ void Register_GZWinOutline()
 }
 
 #pragma code_seg(".text$00953BF0")
-void Register_SC3WinGen()
+void ControlVocabularySC3WinGen()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("SC3WinGen"), 0x4386D516);
@@ -383,7 +383,7 @@ void Register_SC3WinGen()
 }
 
 #pragma code_seg(".text$009552BE")
-void Register_GZWinFileBrowser()
+void ControlVocabularyGZWinFileBrowser()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinFileBrowser"), 0x1AA52EA4);
@@ -461,7 +461,7 @@ void Register_GZWinFileBrowser()
 }
 
 #pragma code_seg(".text$00957C88")
-void Register_GZWinOptGrp()
+void ControlVocabularyGZWinOptGrp()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinOptGrp"), 0xA1336CC1);
@@ -492,7 +492,7 @@ void Register_GZWinOptGrp()
 }
 
 #pragma code_seg(".text$009599D2")
-void Register_GZWinTreeView()
+void ControlVocabularyGZWinTreeView()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinTreeView"), 0x3AE8BAE1);
@@ -522,7 +522,7 @@ void Register_GZWinTreeView()
 }
 
 #pragma code_seg(".text$0095B021")
-void Register_GZWinGrid()
+void ControlVocabularyGZWinGrid()
 {
 	tIdPair p; tIdPairRet r;
 	gNameService->Register(cRZString("GZWinGrid"), 0xDAA6B9BF);

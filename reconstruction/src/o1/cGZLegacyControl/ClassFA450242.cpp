@@ -14,26 +14,26 @@ public:
 cICOMLib *GZCOM();   // 0x0090DDF1
 
 void Register_GZWinBase();
-void Register_GZWinFlatRect();
-void Register_GZWinText();
-void Register_GZWinTextEdit();
-void Register_GZWinListBox();
-void Register_GZWinCombo();
-void Register_GZWinBtn();
-void Register_GZWinBMP();
-void Register_GZWinSlider();
-void Register_GZWinScrollbar();
-void Register_GZWinLineInput();
-void Register_GZWinOptGrp();
-void Register_GZWinSpinner();
-void Register_GZWinOutline();
-void Register_GZWinTextTicker();
-void Register_GZWinFileBrowser();
-void Register_GZWinTreeView();
-void Register_GZWinFolders();
-void Register_GZWinGrid();
-void Register_GZWinCustom();
-void Register_SC3WinGen();
+void ControlVocabularyGZWinFlatRect();
+void ControlVocabularyGZWinText();
+void ControlVocabularyGZWinTextEdit();
+void ControlVocabularyGZWinListBox();
+void ControlVocabularyGZWinCombo();
+void ControlVocabularyGZWinBtn();
+void ControlVocabularyGZWinBMP();
+void ControlVocabularyGZWinSlider();
+void ControlVocabularyGZWinScrollbar();
+void ControlVocabularyGZWinLineInput();
+void ControlVocabularyGZWinOptGrp();
+void ControlVocabularyGZWinSpinner();
+void ControlVocabularyGZWinOutline();
+void ControlVocabularyGZWinTextTicker();
+void ControlVocabularyGZWinFileBrowser();
+void ControlVocabularyGZWinTreeView();
+void ControlVocabularyGZWinFolders();
+void ControlVocabularyGZWinGrid();
+void ControlVocabularyGZWinCustom();
+void ControlVocabularySC3WinGen();
 
 class __declspec(novtable) cInterfaceA_0095B8C4
 {
@@ -85,26 +85,26 @@ cClassFA450242::cClassFA450242()
 		if (gNameService)
 		{
 			Register_GZWinBase();
-			Register_GZWinFlatRect();
-			Register_GZWinText();
-			Register_GZWinTextEdit();
-			Register_GZWinListBox();
-			Register_GZWinCombo();
-			Register_GZWinBtn();
-			Register_GZWinBMP();
-			Register_GZWinSlider();
-			Register_GZWinScrollbar();
-			Register_GZWinLineInput();
-			Register_GZWinOptGrp();
-			Register_GZWinSpinner();
-			Register_GZWinOutline();
-			Register_GZWinTextTicker();
-			Register_GZWinFileBrowser();
-			Register_GZWinTreeView();
-			Register_GZWinFolders();
-			Register_GZWinGrid();
-			Register_GZWinCustom();
-			Register_SC3WinGen();
+			ControlVocabularyGZWinFlatRect();
+			ControlVocabularyGZWinText();
+			ControlVocabularyGZWinTextEdit();
+			ControlVocabularyGZWinListBox();
+			ControlVocabularyGZWinCombo();
+			ControlVocabularyGZWinBtn();
+			ControlVocabularyGZWinBMP();
+			ControlVocabularyGZWinSlider();
+			ControlVocabularyGZWinScrollbar();
+			ControlVocabularyGZWinLineInput();
+			ControlVocabularyGZWinOptGrp();
+			ControlVocabularyGZWinSpinner();
+			ControlVocabularyGZWinOutline();
+			ControlVocabularyGZWinTextTicker();
+			ControlVocabularyGZWinFileBrowser();
+			ControlVocabularyGZWinTreeView();
+			ControlVocabularyGZWinFolders();
+			ControlVocabularyGZWinGrid();
+			ControlVocabularyGZWinCustom();
+			ControlVocabularySC3WinGen();
 		}
 	}
 	else

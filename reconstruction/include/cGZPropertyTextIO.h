@@ -14,29 +14,29 @@ class cGZPropertyTextIO : public cGZPropertyRecordIO
 public:
 	cGZPropertyTextIO(cIGZPersistDBSerialRecord *record) : cGZPropertyRecordIO(record) {}   // 0x0097EE84
 
-	virtual bool ReadGuid(cGZGuid *value);
-	virtual bool ReadKey(cGZPersistResourceKey *value);
-	virtual bool ReadString(cIGZString *value);
-	virtual bool ReadFloat64(double *value);
-	virtual bool ReadFloat32(float *value);
-	virtual bool ReadSint64(int64_t *value);
-	virtual bool ReadSint32(int32_t *value);
-	virtual bool ReadUint32(uint32_t *value);
-	virtual bool ReadUint16(uint16_t *value);
-	virtual bool ReadUint8(uint8_t *value);
-	virtual bool WriteGuid(cIGZString *name, cGZGuid *value);
-	virtual bool WriteKey(cGZPersistResourceKey *value);
-	virtual bool WriteString(cIGZString *value);
-	virtual bool WriteFloat64(double *value);
-	virtual bool WriteFloat32(float *value);
-	virtual bool WriteSint64(int64_t *value);
-	virtual bool WriteUint64(uint64_t *value);
-	virtual bool WriteSint32(int32_t *value);
-	virtual bool WriteUint32(uint32_t *value);
-	virtual bool WriteSint16(int16_t *value);
-	virtual bool WriteUint16(uint16_t *value);
-	virtual bool WriteSint8(int8_t *value);
-	virtual bool WriteUint8(uint8_t *value);
+	virtual bool ReadTokenDef(cGZGuid *value);
+	virtual bool Read(uint8_t *value);
+	virtual bool Read(uint16_t *value);
+	virtual bool Read(uint32_t *value);
+	virtual bool Read(int32_t *value);
+	virtual bool Read(int64_t *value);
+	virtual bool Read(float *value);
+	virtual bool Read(double *value);
+	virtual bool Read(cIGZString *value);
+	virtual bool Read(cGZPersistResourceKey *value);
+	virtual bool WriteTokenDef(cIGZString *name, cGZGuid *value);
+	virtual bool Write(uint8_t *value);
+	virtual bool Write(int8_t *value);
+	virtual bool Write(uint16_t *value);
+	virtual bool Write(int16_t *value);
+	virtual bool Write(uint32_t *value);
+	virtual bool Write(int32_t *value);
+	virtual bool Write(uint64_t *value);
+	virtual bool Write(int64_t *value);
+	virtual bool Write(float *value);
+	virtual bool Write(double *value);
+	virtual bool Write(cIGZString *value);
+	virtual bool Write(cGZPersistResourceKey *value);
 
 	bool WriteText(cRZString const &text);
 	bool ReadByte(char *value);

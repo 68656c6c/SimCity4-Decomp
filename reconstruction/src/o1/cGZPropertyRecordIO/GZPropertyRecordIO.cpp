@@ -4,7 +4,8 @@
 // cIGZPersistDBSerialRecord at +4, keeps the running read position (+8, starting
 // after the 4-byte header) and the record's size (+0xC), and fails a read that
 // would run past the end. Writes go straight to the record. The interface
-// (cIGZPropertyIO, inferred) has one read and one write method per value type.
+// (cIGZPropertyIO, inferred) has one read and one write method per value type,
+// with the method names of cSLTokenSerialRecordIO_Text (Mac builds), the text flavour.
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cIGZVariant.h"
@@ -30,7 +31,7 @@ cGZPropertyRecordIO::cGZPropertyRecordIO(cIGZPersistDBSerialRecord *source)
 }
 
 #pragma code_seg(".text$0097EBA0")
-bool cGZPropertyRecordIO::ReadGuid(cGZGuid *value)
+bool cGZPropertyRecordIO::ReadTokenDef(cGZGuid *value)
 {
 	position += 8;
 	if (position >= size)
@@ -46,7 +47,7 @@ bool cGZPropertyRecordIO::ReadGuid(cGZGuid *value)
 }
 
 #pragma code_seg(".text$0097ED17")
-bool cGZPropertyRecordIO::ReadKey(cGZPersistResourceKey *value)
+bool cGZPropertyRecordIO::Read(cGZPersistResourceKey *value)
 {
 	position += 12;
 	if (position >= size)
@@ -55,7 +56,7 @@ bool cGZPropertyRecordIO::ReadKey(cGZPersistResourceKey *value)
 }
 
 #pragma code_seg(".text$0097ECDE")
-bool cGZPropertyRecordIO::ReadString(cIGZString *value)
+bool cGZPropertyRecordIO::Read(cIGZString *value)
 {
 	bool ok = record->GetFieldString(*value);
 	if (ok)
@@ -68,7 +69,7 @@ bool cGZPropertyRecordIO::ReadString(cIGZString *value)
 }
 
 #pragma code_seg(".text$0097ECC5")
-bool cGZPropertyRecordIO::ReadFloat64(double *value)
+bool cGZPropertyRecordIO::Read(double *value)
 {
 	position += 8;
 	if (position >= size)
@@ -77,7 +78,7 @@ bool cGZPropertyRecordIO::ReadFloat64(double *value)
 }
 
 #pragma code_seg(".text$0097ECAC")
-bool cGZPropertyRecordIO::ReadFloat32(float *value)
+bool cGZPropertyRecordIO::Read(float *value)
 {
 	position += 4;
 	if (position >= size)
@@ -86,7 +87,7 @@ bool cGZPropertyRecordIO::ReadFloat32(float *value)
 }
 
 #pragma code_seg(".text$0097EC93")
-bool cGZPropertyRecordIO::ReadSint64(int64_t *value)
+bool cGZPropertyRecordIO::Read(int64_t *value)
 {
 	position += 8;
 	if (position >= size)
@@ -95,7 +96,7 @@ bool cGZPropertyRecordIO::ReadSint64(int64_t *value)
 }
 
 #pragma code_seg(".text$0097EC7A")
-bool cGZPropertyRecordIO::ReadUint64(uint64_t *value)
+bool cGZPropertyRecordIO::Read(uint64_t *value)
 {
 	position += 8;
 	if (position >= size)
@@ -104,7 +105,7 @@ bool cGZPropertyRecordIO::ReadUint64(uint64_t *value)
 }
 
 #pragma code_seg(".text$0097EC61")
-bool cGZPropertyRecordIO::ReadSint32(int32_t *value)
+bool cGZPropertyRecordIO::Read(int32_t *value)
 {
 	position += 4;
 	if (position >= size)
@@ -113,7 +114,7 @@ bool cGZPropertyRecordIO::ReadSint32(int32_t *value)
 }
 
 #pragma code_seg(".text$0097EC48")
-bool cGZPropertyRecordIO::ReadUint32(uint32_t *value)
+bool cGZPropertyRecordIO::Read(uint32_t *value)
 {
 	position += 4;
 	if (position >= size)
@@ -122,7 +123,7 @@ bool cGZPropertyRecordIO::ReadUint32(uint32_t *value)
 }
 
 #pragma code_seg(".text$0097EC2F")
-bool cGZPropertyRecordIO::ReadSint16(int16_t *value)
+bool cGZPropertyRecordIO::Read(int16_t *value)
 {
 	position += 2;
 	if (position >= size)
@@ -131,7 +132,7 @@ bool cGZPropertyRecordIO::ReadSint16(int16_t *value)
 }
 
 #pragma code_seg(".text$0097EC16")
-bool cGZPropertyRecordIO::ReadUint16(uint16_t *value)
+bool cGZPropertyRecordIO::Read(uint16_t *value)
 {
 	position += 2;
 	if (position >= size)
@@ -140,7 +141,7 @@ bool cGZPropertyRecordIO::ReadUint16(uint16_t *value)
 }
 
 #pragma code_seg(".text$0097EBFE")
-bool cGZPropertyRecordIO::ReadSint8(int8_t *value)
+bool cGZPropertyRecordIO::Read(int8_t *value)
 {
 	position++;
 	if (position >= size)
@@ -149,7 +150,7 @@ bool cGZPropertyRecordIO::ReadSint8(int8_t *value)
 }
 
 #pragma code_seg(".text$0097EBE6")
-bool cGZPropertyRecordIO::ReadUint8(uint8_t *value)
+bool cGZPropertyRecordIO::Read(uint8_t *value)
 {
 	position++;
 	if (position >= size)
@@ -158,7 +159,7 @@ bool cGZPropertyRecordIO::ReadUint8(uint8_t *value)
 }
 
 #pragma code_seg(".text$0097ED30")
-bool cGZPropertyRecordIO::WriteGuid(char const *name, cGZGuid *value)
+bool cGZPropertyRecordIO::WriteTokenDef(char const *name, cGZGuid *value)
 {
 	bool ok = record->SetFieldUint32(value->a);
 	if (ok)
@@ -170,73 +171,73 @@ bool cGZPropertyRecordIO::WriteGuid(char const *name, cGZGuid *value)
 }
 
 #pragma code_seg(".text$0097EE5C")
-bool cGZPropertyRecordIO::WriteKey(cGZPersistResourceKey *value)
+bool cGZPropertyRecordIO::Write(cGZPersistResourceKey *value)
 {
 	return record->SetFieldResKey(*value);
 }
 
 #pragma code_seg(".text$0097EE51")
-bool cGZPropertyRecordIO::WriteString(cIGZString *value)
+bool cGZPropertyRecordIO::Write(cIGZString *value)
 {
 	return record->SetFieldString(*value);
 }
 
 #pragma code_seg(".text$0097EE38")
-bool cGZPropertyRecordIO::WriteFloat64(double *value)
+bool cGZPropertyRecordIO::Write(double *value)
 {
 	return record->SetFieldFloat64(*value);
 }
 
 #pragma code_seg(".text$0097EE20")
-bool cGZPropertyRecordIO::WriteFloat32(float *value)
+bool cGZPropertyRecordIO::Write(float *value)
 {
 	return record->SetFieldFloat32(*value);
 }
 
 #pragma code_seg(".text$0097EE09")
-bool cGZPropertyRecordIO::WriteSint64(int64_t *value)
+bool cGZPropertyRecordIO::Write(int64_t *value)
 {
 	return record->SetFieldSint64(*value);
 }
 
 #pragma code_seg(".text$0097EDF2")
-bool cGZPropertyRecordIO::WriteUint64(uint64_t *value)
+bool cGZPropertyRecordIO::Write(uint64_t *value)
 {
 	return record->SetFieldUint64(*value);
 }
 
 #pragma code_seg(".text$0097EDDE")
-bool cGZPropertyRecordIO::WriteSint32(int32_t *value)
+bool cGZPropertyRecordIO::Write(int32_t *value)
 {
 	return record->SetFieldSint32(*value);
 }
 
 #pragma code_seg(".text$0097EDCA")
-bool cGZPropertyRecordIO::WriteUint32(uint32_t *value)
+bool cGZPropertyRecordIO::Write(uint32_t *value)
 {
 	return record->SetFieldUint32(*value);
 }
 
 #pragma code_seg(".text$0097EDB4")
-bool cGZPropertyRecordIO::WriteSint16(int16_t *value)
+bool cGZPropertyRecordIO::Write(int16_t *value)
 {
 	return record->SetFieldSint16(*value);
 }
 
 #pragma code_seg(".text$0097ED9E")
-bool cGZPropertyRecordIO::WriteUint16(uint16_t *value)
+bool cGZPropertyRecordIO::Write(uint16_t *value)
 {
 	return record->SetFieldUint16(*value);
 }
 
 #pragma code_seg(".text$0097ED8B")
-bool cGZPropertyRecordIO::WriteSint8(int8_t *value)
+bool cGZPropertyRecordIO::Write(int8_t *value)
 {
 	return record->SetFieldSint8(*value);
 }
 
 #pragma code_seg(".text$0097ED78")
-bool cGZPropertyRecordIO::WriteUint8(uint8_t *value)
+bool cGZPropertyRecordIO::Write(uint8_t *value)
 {
 	return record->SetFieldUint8(*value);
 }

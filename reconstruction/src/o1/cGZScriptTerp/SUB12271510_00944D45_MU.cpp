@@ -4,8 +4,8 @@
 // scopes. It keeps a stack of scope objects (cClassBA2E7954, vtable
 // 0x00AD4764) and a pending value (flag +0x38, number +0x3C, variable object
 // +0x40) plus a list of collected (number, variable) pairs at +0x44. Source
-// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. All
-// names are inferred.
+// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. In
+// the Mac builds it is cGZScriptTerp, from which ExecuteScript is taken; the other names are inferred.
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -82,7 +82,7 @@ public:
 	virtual bool PopScope_00944D45();                                  // 0x009448E4
 	virtual ~cClassBA2E7953_00944D45();                                // 0x00944C2F (deleting)
 
-	bool Parse_00944D45();                                 // 0x00944FB6
+	bool ExecuteScript();                                  // 0x00944FB6
 	bool NextToken(cIGZString **out, int32_t *kind, bool textMode);   // 0x00944D45
 	bool FindVar_00944D45(const cIName_00944D45 *name, cIGZUnknown **out);   // 0x0094490C
 	bool ParseUInt_00944D45(const cIName_00944D45 *s, uint32_t *out);        // 0x00944940
@@ -224,7 +224,7 @@ bool cClassBA2E7953_00944D45::NextToken(cIGZString **out, int32_t *kind, bool te
 
 // runs the tokenizer over the text buffer; false if it stops in the error state (10)
 #pragma code_seg(".text$00944FB6")
-bool cClassBA2E7953_00944D45::Parse_00944D45()
+bool cClassBA2E7953_00944D45::ExecuteScript()
 {
 	cIGZString *tok;
 	int32_t kind;
