@@ -13,6 +13,9 @@ import bisect, collections, csv, io, json, os, re, sys, zipfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DB = 'work/libmap/filetree_mac.tsv'
+# Rows of pairs_without_position.tsv that turned out wrong when they were compared with their code (work/libmap/more_pairs.tsv)
+WRONG_PAIRS = frozenset('''00557290 00602190 006D5AE0 00700E60 007C2EB0 0084BD40 00876894 0087C4C0 0087D670
+    0088FF4E 00892EA0 008DBBE0 008DBF70 008FBDBD 0090AE54 0090B9E7 0090FD90 0094309C'''.split())
 EAMAD = (0x823F78, 0x825B58)      # the doc's range: no original path is known
 RANK = ('high', 'medium', 'low', 'none')
 
@@ -77,7 +80,7 @@ def build(source):
         out.write('# Names of the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1) by source file, by alfrothull (issue #169). Names and paths only.\n'
                   '# Written by `python tools/filetree.py build`; used by tools/filetree.py. Not verified against the Mac binary.\n'
                   '# "@F path": functions of that file; "@V path": variables; a trailing tab and s = static.\n'
-                  '# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold).\n')
+                  '# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold). 18 wrong rows of the list are taken out; they are named in more_pairs.tsv.\n')
         for tag, group in (('@F', funcs), ('@V', data)):
             for path in sorted(group):
                 out.write('%s %s\n' % (tag, path))
@@ -85,7 +88,7 @@ def build(source):
         out.write('@I\n')
         count = 0
         for r in rows('pairs_without_position.tsv'):
-            if re.fullmatch(r'[0-9A-F]{8}', r['va']) and safe(r['source_file']):
+            if re.fullmatch(r'[0-9A-F]{8}', r['va']) and r['va'] not in WRONG_PAIRS and safe(r['source_file']):
                 out.write('%s\t%s\n' % (r['va'], r['source_file']))
                 count += 1
     print('%s: %d functions, %d variables, %d independent pairs'
