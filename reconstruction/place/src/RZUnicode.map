@@ -20,10 +20,10 @@ S ??_C@_01BJJEKLCA@?$CC?$AA@ .rdata$00AA1AF8
 S ??_C@_0O@MOHFGHHE@ShellExecuteA?$AA@ .rdata$00ACE744
 S ??_C@_0M@KFDNOLCO@shell32?4dll?$AA@ .rdata$00ACE754
 S ??_C@_0BD@OHLLLJLK@GetModuleFileNameW?$AA@ .rdata$00ACE9A4
-S ?sClasses@?3??RZThaiCharClass@@YAHI@Z@4V?$hash_map@GDU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@A .bss$00B6273C
-S ?$S1@?3??RZThaiCharClass@@YAHI@Z@4IA .bss$00B62750
-S ?sCombining@?3??RZIsThaiCombiningChar@@YA_NI@Z@4V?$hash_set@GU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@A .bss$00B62754
-S ?$S3@?3??RZIsThaiCombiningChar@@YA_NI@Z@4IA .bss$00B62768
+S ?sClasses@?3??UTF16GetThaiCharType@@YAHI@Z@4V?$hash_map@GDU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@A .bss$00B6273C
+S ?$S1@?3??UTF16GetThaiCharType@@YAHI@Z@4IA .bss$00B62750
+S ?sCombining@?3??UTF16IsThaiDecorationChar@@YA_NI@Z@4V?$hash_set@GU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@A .bss$00B62754
+S ?$S3@?3??UTF16IsThaiDecorationChar@@YA_NI@Z@4IA .bss$00B62768
 S ?sInitialized@?1??RZCanStartLine@@YA_NI@Z@4_NA .bss$00B6276C
 S ?sChars@?1??RZCanStartLine@@YA_NI@Z@4V?$hash_set@GU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@A .bss$00B62770
 S ?$S5@?1??RZCanStartLine@@YA_NI@Z@4IA .bss$00B62784

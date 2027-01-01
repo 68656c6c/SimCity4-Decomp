@@ -1,15 +1,11 @@
 # COMDATs of src/o1/cHTMLContainerElement/HtmlContainer2.cpp placed at their original addresses (tools/check.py)
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cHTMLElement@@6B@
-R ?Slot1@cHTMLElement@@UAEXPAV1@@Z
 R ?Slot2@cHTMLElement@@UAE_NXZ
-R ?Slot3@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
 R ?Slot4@cHTMLElement@@UAEXXZ
-R ?Slot5@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
 R ?IsLeaf@cHTMLElement@@UAE_NXZ
 R ?Slot8@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
 R ?Slot9@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
-R ?Slot10@cHTMLElement@@UAEXH@Z
 R ??_GcHTMLElement@@UAEPAXI@Z
 R ??_7cHTMLContainerElement@@6B@
 R ?Slot2@cHTMLContainerElement@@UAE_NXZ

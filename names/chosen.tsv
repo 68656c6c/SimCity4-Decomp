@@ -3873,3 +3873,257 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	009D853D	cTickerH5::Set20	cTickerH5::SetContainerImage	cGZWinScrollbar2::SetContainerImage	archive pair	likely	0.927	4.cf51.3
 2027-01-01	009D8568	cTickerH5::Set24	cTickerH5::SetThumbImage	cGZWinScrollbar2::SetThumbImage	archive pair	likely	0.927	4.cf51.3
 2027-01-01	009D8593	cTickerH5::GetPair3C	cTickerH5::GetMinimumSize	cGZWinScrollbar2::GetMinimumSize	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0040D4B0	GetAdvisorInterfaceID	GZCOM_cSC4AdvisorBaseCLSID	GZCOM_cSC4AdvisorBaseCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0040DA10	SendNotification	sNotify	sNotify	similar body	likely	0.946	4.cf51.3
+2027-01-01	00426000	M::Fn426000	M::RemoveHomeSound	cSC4MySim::RemoveHomeSound	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00426BA0	M::Fn426BA0	M::MoveOut	cSC4MySim::MoveOut	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00426FA0	M::Fn426FA0	M::LeaveCity	cSC4MySim::LeaveCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0042C050	MQ::Fn42C050	MQ::QuitJob	cSC4MySim::QuitJob	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0042CA60	MQ::Fn42CA60	MQ::Spawn	cSC4MySim::Spawn	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0043FD20	d26G_0043FD20	GetWhichFunction	cSC4TutorialTask::GetWhichFunction	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0043FD30	d26L_0043FD30	GetTryAgainMsg	cSC4TutorialTask::GetTryAgainMsg	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	004CDF80	GetOutcomeText_004CDF80	OutcomeString	OutcomeString	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	004CE320	PrintCapEffects_004CDF80	WriteOutcomeStats	cSC4ViewInputControlQuery::WriteOutcomeStats	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004CE440	PrintDevelopmentAttempts_004CDF80	WriteBuildInfo	cSC4ViewInputControlQuery::WriteBuildInfo	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	004DC2E0	d26G_004DC2E0	GetUndevelopedTileCount	cSC4ZoneManager::GetUndevelopedTileCount	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	004F1330	G21Q007CB940_004F1330_005FFE60::QI_004F1330	G21Q007CB940_004F1330_005FFE60::QueryInterface	cSC4AudioListener::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004FACF0	d26F_004FACF0	GetActualSpeed	cSC4Automaton::GetActualSpeed	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00505000	d26L_00505000	GetPrevOrient	cSC4Vehicle::GetPrevOrient	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00505050	d26L_00505050	GetDispatchDestination	cSC4EmergencyVehicle::GetDispatchDestination	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0053C860	d26G_0053C860	GetDispatchState	cSC4Helicopter::GetDispatchState	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00544750	Cls_00544750_005FFE60::QI_00544750	Cls_00544750_005FFE60::QueryInterface	cSC4Pedestrian::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00546020	d26L_00546020	GetPathPos	cSC4TrafficAutomaton::GetPathPos	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	005468D0	d26G_005468D0	GetAnimCount	cSC4PedestrianOneShot::GetAnimCount	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00557040	Cls_00557040_005FFE60::QI_00557040	Cls_00557040_005FFE60::QueryInterface	cSC4TrainCar::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00575620	d26C_00575620	GZCOM_cSC4DisasterInstanceEarthquakeCLSID	GZCOM_cSC4DisasterInstanceEarthquakeCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00579180	d26C_00579180	GZCOM_cSC4DisasterInstanceFireCLSID	GZCOM_cSC4DisasterInstanceFireCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0057C030	d26C_0057C030	GZCOM_cSC4DisasterInstancePipeBurstCLSID	GZCOM_cSC4DisasterInstancePipeBurstCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0057F2F0	d26C_0057F2F0	GZCOM_cSC4DisasterManagerVolcanoCLSID	GZCOM_cSC4DisasterManagerVolcanoCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0057F350	d26C_0057F350	GZCOM_cSC4DisasterInstanceVolcanoCLSID	GZCOM_cSC4DisasterInstanceVolcanoCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00581940	d26G_00581940	IsStarted	cSC4CameraEffect::IsStarted	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	005FFE60	G22Q_005FFE60::QI_005FFE60	G22Q_005FFE60::QueryInterface	cSCStringDetokenizer::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00602710	FUN_00602710	SetResKey	cSLBuffer::SetResKey	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00602F70	FUN_00602f70	GetKey	cSLString::GetKey	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00603650	G21Q007CB940_00603650_005FFE60::QI_00603650	G21Q007CB940_00603650_005FFE60::QueryInterface	cSLWinLocationSaver::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00603DA0	FUN_00603da0	Bit1_PixelSet	Bit1_PixelSet	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006046B0	FUN_006046b0	GetNearestPowerOfTwo	nsTexUtil::GetNearestPowerOfTwo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00604D10	FUN_00604d10	HasNetworkFlag	cSC4NetworkOccupant::HasNetworkFlag	interface header only	likely		4.cf51.3
+2027-01-01	00604D30	FUN_00604d30	HasAnyNetworkFlag	cSC4NetworkOccupant::HasAnyNetworkFlag	interface header only	likely		4.cf51.3
+2027-01-01	00604DE0	FUN_00604de0	GetRotationAndFlip	cSC4NetworkOccupant::GetRotationAndFlip	interface header only	likely		4.cf51.3
+2027-01-01	00604E20	FUN_00604e20	SetCostOfDemolition	cSC4NetworkOccupant::SetCostOfDemolition	interface header only	likely		4.cf51.3
+2027-01-01	006194C0	FUN_006194c0	GetVertexHeight	cSC4NetworkOccupant::GetVertexHeight	interface header only	likely		4.cf51.3
+2027-01-01	00619650	FUN_00619650	SetVertexHeights	cSC4NetworkOccupant::SetVertexHeights	interface header only	likely		4.cf51.3
+2027-01-01	00619880	FUN_00619880	GetVariation	cSC4NetworkOccupant::GetVariation	interface header only	likely		4.cf51.3
+2027-01-01	006577D0	FUN_006577d0	GZCOM_cSC4PipeCustomViewCLSID	GZCOM_cSC4PipeCustomViewCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006577E0	FUN_006577e0	GZCOM_cSC4SubwayCustomViewCLSID	GZCOM_cSC4SubwayCustomViewCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0065A6C0	FUN_0065a6c0	GetVertexHeights	cSC4NetworkOccupant::GetVertexHeights	interface header only	likely		4.cf51.3
+2027-01-01	0067C2B0	TrimTrailingZeros	RemoveUnnecessaryFloatingPointDigits	RemoveUnnecessaryFloatingPointDigits	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0067C590	WriteKeyText	WriteEntry	WriteEntry	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0067C5E0	WriteUint32Text	WriteEntry	WriteEntry	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0067CDD0	WritePropertyText	WriteEntry	WriteEntry	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0068B3E0	G19W_0068B3E0_005FFE60::W5_0068B3E0	G19W_0068B3E0_005FFE60::Write	cSC4AirportDeveloper::Write	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00698D00	FUN_00698d00	CheatIgnorePower	cSC4BuildingDevelopmentSimulator::CheatIgnorePower	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00698D10	FUN_00698d10	CheatIgnoreCaps	cSC4BuildingDevelopmentSimulator::CheatIgnoreCaps	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00698D20	FUN_00698d20	CheatCoffeeBar	cSC4BuildingDevelopmentSimulator::CheatCoffeeBar	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00734B60	G22Q_00734B60_005FFE60::QI_00734B60	G22Q_00734B60_005FFE60::QueryInterface	cSTEChangeTerrainUI::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00741AB0	G191_00741AB0::OddE	G191_00741AB0::IsEvenTriangleHidden	cSTETerrain::IsEvenTriangleHidden	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00741AF0	G191_00741AB0::OddO	G191_00741AB0::IsOddTriangleHidden	cSTETerrain::IsOddTriangleHidden	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00741B30	G191_00741AB0::Sea	G191_00741AB0::IsSeaVertex	cSTETerrain::IsSeaVertex	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00762490	Cls_00762490_007616E0::QI_00762490	Cls_00762490_007616E0::QueryInterface	cGZWinKnob::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00793070	FUN_00793070	GZCOM_cSC4WinAdviceListCLSID	GZCOM_cSC4WinAdviceListCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00793EA0	FUN_00793ea0	GZCOM_cSC4WinAlertBorderCLSID	GZCOM_cSC4WinAlertBorderCLSID	similar body	likely	0.946	4.cf51.3
+2027-01-01	00797BB0	FUN_00797bb0	GZCOM_cSC4WinAuraBarCLSID	GZCOM_cSC4WinAuraBarCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00797FD0	FUN_00797fd0	GetTitle	cSC4WinCalloutBox::GetTitle	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	00798050	FUN_00798050	GetAvoidanceRect	cSC4WinCalloutBox::GetAvoidanceRect	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	00798060	FUN_00798060	GetConstraintRect	cSC4WinCalloutBox::GetConstraintRect	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0079A080	Cls_0079A080_007616E0::QI_0079A080	Cls_0079A080_007616E0::QueryInterface	cSC4WinCatalogView::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0079E5A0	SetControls_0079E5A0	EnableChildWinSequence	EnableChildWinSequence	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007A0F30	View_007A0F30_0079E540::OnViewMode	View_007A0F30_0079E540::OnViewModeButtonSelected	cSC4WinMapView::OnViewModeButtonSelected	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007A0FA0	View_007A0F30_0079E540::OnDesirability	View_007A0F30_0079E540::OnDesirabilityModeButtonSelected	cSC4WinMapView::OnDesirabilityModeButtonSelected	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007A0FE0	View_007A0F30_0079E540::OnTraffic	View_007A0F30_0079E540::OnTrafficModeButtonSelected	cSC4WinMapView::OnTrafficModeButtonSelected	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007B23E0	Cls_007B23E0_007616E0::QI_007B23E0	Cls_007B23E0_007616E0::QueryInterface	cSC4TiledScrollingCanvas::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007FF040	G22Q_007FF040_005FFE60::QI_007FF040	G22Q_007FF040_005FFE60::QueryInterface	cS3DCamera::QueryInterface	archive pair	likely	0.927	4.cf51.3
+2027-01-01	008085C0	Cls_008085C0_007616E0::QI_008085C0	Cls_008085C0_007616E0::QueryInterface	cS3DResSpriteAnim::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00808630	Cls_00808630_007616E0::QI_00808630	Cls_00808630_007616E0::QueryInterface	cS3DResSpriteAnimTable::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00821010	G211_Sock_00821010::F_00821010	G211_Sock_00821010::Read	cRZNetStreamSocket::Read	archive pair	likely	0.927	4.cf51.3
+2027-01-01	008210A0	SKT_Sock_008210A0::F_008210A0	SKT_Sock_008210A0::Peek	cRZNetStreamSocket::Peek	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821130	SKT_Sock_0081FED0::F_00821130	SKT_Sock_0081FED0::Write	cRZNetStreamSocket::Write	archive pair	likely	0.927	4.cf51.3
+2027-01-01	008211A0	SKT_Sock_008211A0::F_008211A0	SKT_Sock_008211A0::ReadOOB	cRZNetStreamSocket::ReadOOB	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821230	SKT_Sock_0081FED0::F_00821230	SKT_Sock_0081FED0::WriteOOB	cRZNetStreamSocket::WriteOOB	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821370	SKT_Sock_0081FED0::F_00821370	SKT_Sock_0081FED0::ShutDownSocket	cRZNetStreamSocket::ShutDownSocket	archive pair	likely	0.927	4.cf51.3
+2027-01-01	008213C0	SKT_Sock_0081FED0::F_008213C0	SKT_Sock_0081FED0::StartListen	cRZNetStreamSocket::StartListen	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821400	SKT_Sock_00821400::Close	SKT_Sock_00821400::StopListen	cRZNetStreamSocket::StopListen	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821500	G226_Sock2::F_00821500	G226_Sock2::Accept	cRZNetStreamSocket::Accept	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00821570	cSocketConnection::OnSocketEvent	cSocketConnection::DoMessage	cRZNetStreamSocket::DoMessage	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00908459	cHTMLContainerElement::Slot10	cHTMLContainerElement::SetLinkColor	cHTMLContainerElement::SetLinkColor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0090888C	cHTMLContainerElement::Slot1	cHTMLContainerElement::Insert	cHTMLContainerElement::Insert	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00908FD5	cItemJ::DrawX	cItemJ::DrawGivenScreenRect	cHTMLIMG::DrawGivenScreenRect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00909216	cHtmlItem16::Slot3	cHtmlItem16::Layout	cHTMLBR::Layout	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090931F	cHtmlItem05::Slot3	cHtmlItem05::Layout	cHTMLHR::Layout	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009093CD	cHtmlItem05::Slot5	cHtmlItem05::Draw	cHTMLHR::Draw	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009095E1	cItemJ::Slot5	cItemJ::Draw	cHTMLIMG::Draw	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00909757	cItemK::Slot5	cItemK::Draw	cHTMLTextSegment::Draw	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	00909879	cHTMLContainerElement::Slot5	cHTMLContainerElement::Draw	cRZLanguageManager::Shutdown	weak Mac pairing, class does not fit neighbours	none		4.cf51.3
+2027-01-01	00909A07	cHTMLContainerElement::Slot3	cHTMLContainerElement::Layout		nothing	none		4.cf51.3
+2027-01-01	00909F59	cHtmlItem10::Slot5	cHtmlItem10::Draw	cHTMLTD::Draw	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0090A34F	cHtmlItem10::Slot3	cHtmlItem10::Layout	cHTMLTD::Layout	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0090A448	cHtmlTable_0090A448::Slot3	cHtmlTable_0090A448::Layout	cHTMLTABLE::Layout	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0090A8F5	FindSkip	HTMLBackspace	HTMLBackspace	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090A915	ParseInt	SetPixels	cHTMLShared::SetPixels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090A929	ParseFrom	HTMLIsSpace	HTMLIsSpace	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090A947	FindFrom	HTMLAdvance	HTMLAdvance	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090A9AA	StartsWithChar	StringLeftEquals	cHTMLShared::StringLeftEquals	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090A9EE	ParseSizeSpec_0090A9EE	SetLength	cHTMLShared::SetLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090AA54	ParseHtmlColor	SetColor	cHTMLShared::SetColor	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090B31E	cClassA2FFB5D3::Unknown10	cClassA2FFB5D3::SerialRead	cGZGimexFactory::SerialRead	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090B378	cClassA2FFB5D3::Unknown11	cClassA2FFB5D3::SerialWrite	cGZGimexFactory::SerialWrite	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090B9E7	cClassA2FFB5D3::Unknown04	cClassA2FFB5D3::CreateInstance	cGZGimexFactory::CreateInstance	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0090C669	cClass2A316C02::Destroy	cClass2A316C02::FinalRelease	cGZGimexReader::FinalRelease	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090C724	cClass2A316C02::Close	cClass2A316C02::EndRead	cGZGimexReader::EndRead	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090C772	cClass2A316C02::Query	cClass2A316C02::GetFrameInfo	cGZGimexReader::GetFrameInfo	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090C82A	cClassCA316C55::Destroy	cClassCA316C55::FinalRelease	cGZGimexWriter::FinalRelease	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090C85B	cClassCA316C55::SetImage	cClassCA316C55::SetOutput	cGZGimexWriter::SetOutput	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0090C960	cClassCA316C55::Close	cClassCA316C55::EndWrite	cGZGimexWriter::EndWrite	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0090CAB2	cClassCA316C55::Attach	cClassCA316C55::BeginWrite	cGZGimexWriter::BeginWrite	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0090CD3D	Gimex_Alloc	galloc	galloc	similar body	likely	0.946	4.cf51.3
+2027-01-01	0090CDB3	Gimex_Seek	gseek	gseek	similar body	likely	0.946	4.cf51.3
+2027-01-01	0090CDCC	Gimex_Tell	glen	glen	similar body	likely	0.946	4.cf51.3
+2027-01-01	0090CDEA	Gimex_NewInfo	NULL_about	NULL_about	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0090CE99	cZeroStubs::Zero16	cZeroStubs::LoadNNTPDocument	cGZWWWSystem::LoadNNTPDocument	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0090FC5B	RZStringToDoubleA	RZAtofA	RZAtofA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0090FC6F	RZStringToInt64	RZAtoi64A	RZAtoi64A	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00910014	RZGetSystemCodePage	GetCurrentSystemCodePage	GetCurrentSystemCodePage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091016F	RZIsValidUTF8	UTF8IsStringValid	UTF8IsStringValid	similar body	likely	0.946	4.cf51.3
+2027-01-01	009106A9	RZCharLength	GetCharLength	GetCharLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091073C	RZPreviousCharLength	GetPreviousCharLength	GetPreviousCharLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009107D8	RZCountChars	GetGlyphCountFromString	GetGlyphCountFromString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00910928	RZIsValidText	IsStringValid	IsStringValid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00910991	RZStringToDouble	RZAtofEnglishA	RZAtofEnglishA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00911358	RZTextToString	ConvertStringEncoding	ConvertStringEncoding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009113EF	RZStringToText	ConvertStringEncoding	ConvertStringEncoding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00911466	RZStringFromEncoding	ConvertStringEncoding	ConvertStringEncoding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091152F	RZStringToEncoding	ConvertStringEncoding	ConvertStringEncoding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009115F0	RZDecodeChar	GetUTF16Character	GetUTF16Character	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091163F	RZDecodePreviousChar	GetPreviousUTF16Character	GetPreviousUTF16Character	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091169F	RZThaiCharClass	UTF16GetThaiCharType	UTF16GetThaiCharType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00911A40	RZThaiBreakType	UTF16GetThaiCharLevel	UTF16GetThaiCharLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00911B3E	RZIsThaiCombiningChar	UTF16IsThaiDecorationChar	UTF16IsThaiDecorationChar	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00911CDE	RZThaiClusterLength	UTF16ThaiCharGroupLength	UTF16ThaiCharGroupLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091227B	RZGetUnbreakableLength_0091227B	UTF16GetWord	UTF16GetWord	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00912588	RZClusterCharLength	GetComposedCharLength	GetComposedCharLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009139B9	cRZRandomMT::RandInt	cRZRandomMT::RandomUint32Uniform	cRZRandomSuper::RandomUint32Uniform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913A06	cRZRandomMT::RandInt	cRZRandomMT::RandomUint32Uniform	cRZRandomSuper::RandomUint32Uniform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913A14	cRZRandomMT::RandRange	cRZRandomMT::RandomSint32RangeUniform	cRZRandomSuper::RandomSint32RangeUniform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913A29	cRZRandomMT::Rand	cRZRandomMT::RandomDoubleUniform	cRZRandomSuper::RandomDoubleUniform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00913A46	cRZRandomMT::Rand	cRZRandomMT::RandomDoubleRangeUniform	cRZRandomSuper::RandomDoubleRangeUniform	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00918103	RZWildcardMatch	MatchPattern	MatchPattern	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00918417	RZGetFileExtension	GetPathExtension	cRZFile::GetPathExtension	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009186E7	RZIsFullPathString	IsFullPath	IsFullPath	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091917D	RZMakeValidFileName	MakeFileNameValid	MakeFileNameValid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009194A0	RZSplitPathString	Splitpath	Splitpath	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00919672	RZGetFullPath	Fullpath	Fullpath	similar body	likely	0.946	4.cf51.3
+2027-01-01	009196CC	RZCombinePaths	Fullpath	Fullpath	similar body	likely	0.946	4.cf51.3
+2027-01-01	00919738	RZMakeFullPath	ResolvePath	ResolvePath	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091977C	RZIsValidFileName	IsFileNameValid	IsFileNameValid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00919B00	cRZFile::OpenFile	cRZFile::Open	cRZFile::Open	interface header only	likely		4.cf51.3
+2027-01-01	00919CD8	cRZFile::RemoveFile	cRZFile::Remove	cRZFile::Remove	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0091A035	cRZFile::SetAttributes	cRZFile::SetAttribute	cRZFile::SetAttribute	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091A1A6	cRZFile::DeleteFileByName	cRZFile::Remove	cRZFile::Remove	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091A3E2	RZGetFileSizeByName	GetLength	cRZFile::GetLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091BF93	cRZDirectory::RemoveDirectoryTree	cRZDirectory::RemoveDirectoryA	cRZDirectory::RemoveDirectoryA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091C298	cRZPathParts::GetName	cRZPathParts::FileName	cRZPath::FileName	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0091C507	cRZPathParts::GetFullPath	cRZPathParts::GetPath	cRZPath::GetPath	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-01	009224DC	cClip78::m16	cClip78::GetClipboardText	cGZClipboardManagerClipboard::GetClipboardText	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	00922908	cClip78::GetAvailableTypes	cClip78::GetAvailableClipboardDataTypes	cGZClipboardManagerClipboard::GetAvailableClipboardDataTypes	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	00922CA6	cMgr78::m18	cMgr78::GetClipboardText	cGZClipboardManager::GetClipboardText	interface header only	likely		4.cf51.3
+2027-01-01	00922D8A	cMgr78::m17	cMgr78::GetClipboardText	cGZClipboardManager::GetClipboardText	interface header only	likely		4.cf51.3
+2027-01-01	00922E09	cMgr78::m19	cMgr78::SetClipboardText	cGZClipboardManager::SetClipboardText	interface header only	likely		4.cf51.3
+2027-01-01	00922EE8	cClip78::IsDataTypeAvailable	cClip78::IsClipboardDataTypeAvailable	cGZClipboardManagerClipboard::IsClipboardDataTypeAvailable	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00922F5C	cClip78::GetData	cClip78::GetClipboardData	cGZClipboardManagerClipboard::GetClipboardData	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009296A5	cSetF83::SetIt	cSetF83::SetStatusParameterValue	cGZCommandParameterSet::SetStatusParameterValue	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009296D5	cChkF83::Check	cChkF83::ValidateParameter	cGZCommandParameterSet::ValidateParameter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00929994	cOutF83::Forward	cOutF83::ExecuteCommand	cGZStringCommandGenerator::ExecuteCommand	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00929E19	cSetCF83::Grow	cSetCF83::AppendParameter	cGZCommandParameterSet::AppendParameter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0092A186	cMapAF83::Lookup	cMapAF83::GetParameter	cGZCommandParameterSet::GetParameter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0092A1A5	cMapAF83::Remove	cMapAF83::RemoveParameter	cGZCommandParameterSet::RemoveParameter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0092A1C9	cMapAF83::NextKey	cMapAF83::GetNextParameterID	cGZCommandParameterSet::GetNextParameterID	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0092A720	cJoinF83::Build	cJoinF83::ConvertCommandToString	cGZStringCommandGenerator::ConvertCommandToString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0092A810	cJoinF83::Join	cJoinF83::ConvertCommandOutputToString	cGZStringCommandGenerator::ConvertCommandOutputToString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0092D02D	GetClassID92D02D	GZCOM_cGZMessageQueueManager2CLSID	GZCOM_cGZMessageQueueManager2CLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0092E2E3	cQM158::CreateQueue	cQM158::AddQueue	cGZMessageQueueManager2::AddQueue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0092EA44	Create92EA44	GZCOM_CreatecGZMessageQueueManager2	GZCOM_CreatecGZMessageQueueManager2	similar body	likely	0.946	4.cf51.3
+2027-01-01	00935535	cAdBase::Slot3	cAdBase::ShouldOutputLevel	cOutputBackEnd::ShouldOutputLevel	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00935585	cAdBase::Slot5	cAdBase::GetOutputLevel	cOutputBackEnd::GetOutputLevel	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00935717	cAdBase::Slot8	cAdBase::SetName	cOutputBackEnd::SetName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009362C9	cSndConfig::RegisterFactory	cSndConfig::ProcessDBSegmentsEntryCreate	cHitIniFile::ProcessDBSegmentsEntryCreate	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009364FA	ApplyEntry	IniFileCallbackSndDataSourceEntry	IniFileCallbackSndDataSourceEntry	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009368ED	CollectSndCreator	IniFileCallbackSndDataSourceCreators	IniFileCallbackSndDataSourceCreators	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009369F6	cSndConfig::LoadHitManTypeGroups	cSndConfig::InitHitManTypeGroups	cHitIniFile::InitHitManTypeGroups	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00936D7B	cSndConfig::LoadTrackDataBlocks	cSndConfig::InitTrackDataBlocks	cHitIniFile::InitTrackDataBlocks	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00936E6D	cSndConfig::AddPackedDbSegment	cSndConfig::ProcessPackedDBSegmentEntry	cHitIniFile::ProcessPackedDBSegmentEntry	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009373D6	cSndConfig::LoadResourceFactories	cSndConfig::InitResourceFactories	cHitIniFile::InitResourceFactories	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	009374A4	cSndConfig::LoadPackedDbSegments	cSndConfig::InitPackedDBSegments	cHitIniFile::InitPackedDBSegments	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00938527	cF99Strm::Insert	cF99Strm::AddTrack	cHitControlGroup::AddTrack	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0093862F	cF99Exp8::Export8	cF99Exp8::GetName	cHitSem::GetName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00938798	cF99Strm2::CopyName	cF99Strm2::SetName	cHitControlGroup::SetName	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0093ADDD	cHitTrackPlayer::GetFloatProperty	cHitTrackPlayer::GetRegisterFloat	cHitTrackPlayer::GetRegisterFloat	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093AE2D	cHitTrackPlayer::Get06	cHitTrackPlayer::HasRegisterVal		nothing	none		4.cf51.3
+2027-01-01	0093AEB1	cHitTrackPlayer::Slot26	cHitTrackPlayer::SetTrackDataEntryPoint	cHitTrackPlayer::SetTrackDataEntryPoint	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	0093B200	cHitTrackPlayer::GetProperty	cHitTrackPlayer::GetRegisterVal		nothing	none		4.cf51.3
+2027-01-01	0093B268	cHitTrackPlayer::SetProperty	cHitTrackPlayer::SetRegisterVal	cHitTrackPlayer::SetRegisterVal	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093B36F	cHitTrackPlayer::SetFloatProperty	cHitTrackPlayer::SetRegisterFloat	cHitTrackPlayer::SetRegisterFloat	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0093B481	cHitTrackPlayer::Set05	cHitTrackPlayer::ClearRegisterVal	cHitTrackPlayer::ClearRegisterVal	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093E303	cHitTrackPlayer::RemoveId	cHitTrackPlayer::RemoveSource	cHitTrackPlayer::RemoveSource	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0093F6BA	cHitChannel::GetProperty	cHitChannel::GetRegisterVal	cHitChannel::GetRegisterVal	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0093F71B	cHitChannel::GetFloatProperty	cHitChannel::GetRegisterFloat	cHitChannel::GetRegisterFloat	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093F781	cHitChannel::Set05	cHitChannel::ClearRegisterVal	cHitChannel::ClearRegisterVal	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093F7B4	cHitChannel::Get06	cHitChannel::HasRegisterVal	cHitChannel::HasRegisterVal	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093FD3C	cHitChannel::SetProperty	cHitChannel::SetRegisterVal	cHitChannel::SetRegisterVal	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0093FD99	cHitChannel::SetFloatProperty	cHitChannel::SetRegisterFloat	cHitChannel::SetRegisterFloat	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00944088	cPropOpsF138::Rescale	cPropOpsF138::UpdateVolPan	cHitSem2dDefault::UpdateVolPan	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00944117	cPropOpsF138::CopyMain	cPropOpsF138::ConfigureChannel	cHitSem2dDefault::ConfigureChannel	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009476C3	cFreshPlayer::UpdateCounts	cFreshPlayer::UpdatePlayerInfo	cFreshPlayer::UpdatePlayerInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0094776D	cFreshPlayer::SetValue34	cFreshPlayer::SetZoom	cFreshPlayer::SetZoom	weak Mac pairing, class does not fit neighbours	open		4.cf51.3
+2027-01-01	0094777F	cFreshPlayer::SetValue4088	cFreshPlayer::SetPlayPercent	cFreshPlayer::SetPlayPercent	weak Mac pairing, class does not fit neighbours	open		4.cf51.3
+2027-01-01	009479D4	cFreshPlayer::SetSeed	cFreshPlayer::Reseed	cFreshPlayer::Reseed	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00947A55	cFreshPlayer::SetGridValues	cFreshPlayer::SetDivision3DPosition	cFreshPlayer::SetDivision3DPosition	weak Mac pairing, class does not fit neighbours	open		4.cf51.3
+2027-01-01	00947AD9	cFreshPlayer::CanStart	cFreshPlayer::CalculateCellplayer3DPosition	cFreshPlayer::CalculateCellplayer3DPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00947C38	cFreshPlayer::LoadFromId	cFreshPlayer::Init	cFreshPlayer::Init	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00947DB8	cFreshPlayer::Start	cFreshPlayer::Play	cFreshPlayer::Play	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00947E90	cFreshPlayer::StopUnlocked	cFreshPlayer::StopNoLock	cFreshPlayer::StopNoLock	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009482C5	cFreshPlayer::StartCell	cFreshPlayer::ToggleCell	cFreshPlayer::ToggleCell	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0094832A	cFreshPlayer::FadeTo	cFreshPlayer::FadeVolume	cFreshPlayer::FadeVolume	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00948420	cFreshPlayer::SetValue24	cFreshPlayer::SetTempo	cFreshPlayer::SetTempo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009484A0	cFreshPlayer::SetY	cFreshPlayer::SetXPos	cFreshPlayer::SetXPos	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00948504	cFreshPlayer::SetX	cFreshPlayer::SetYPos	cFreshPlayer::SetYPos	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00948B7F	cFreshPlayer::GetData	cFreshPlayer::GetScore	cFreshPlayer::GetScore	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00948B89	cFreshPlayer::GetCell	cFreshPlayer::GetCellPlayer	cFreshPlayer::GetCellPlayer	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00948BDD	cFreshPlayer::SetTriple	cFreshPlayer::SetKey	cFreshPlayer::SetKey	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00948BFA	cFreshPlayer::GetTriple	cFreshPlayer::GetKey	cFreshPlayer::GetKey	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00948C11	cFreshPlayer::Load	cFreshPlayer::LoadScore	cFreshPlayer::LoadScore	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00948E0B	cFreshPlayer::SetDataAndName	cFreshPlayer::Init	cFreshPlayer::Init	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00948EBB	cClassBDDA72DD::FadeTo	cClassBDDA72DD::FadeVolume		nothing	none		4.cf51.3
+2027-01-01	00948EFB	cClassBDDA72DD::SetGridValues	cClassBDDA72DD::SetDivision3DPosition	cFreshDimensionPlayer::SetDivision3DPosition	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	00948F62	cClassBDDA72DD::PickCell	cClassBDDA72DD::CalculateCellplayer3DPosition	cFreshDimensionPlayer::CalculateCellplayer3DPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00949100	cClassBDDA72DD::Start	cClassBDDA72DD::Play	cFreshDimensionPlayer::Play	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00949348	cClassBDDA72DD::GetData	cClassBDDA72DD::GetScore	cFreshDimensionPlayer::GetScore	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00949B4A	cClassBDDA72DD::GetCell	cClassBDDA72DD::GetCellPlayer		nothing	none		4.cf51.3
+2027-01-01	00949B4F	cClassBDDA72DD::SetTriple	cClassBDDA72DD::SetKey		nothing	none		4.cf51.3
+2027-01-01	00949B6C	cClassBDDA72DD::GetTriple	cClassBDDA72DD::GetKey		nothing	none		4.cf51.3
+2027-01-01	00949C27	cClassBDDA72DD::Load	cClassBDDA72DD::LoadScore	cFreshDimensionPlayer::LoadScore	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	00949D19	cClassBDDA72DD::Recompute	cClassBDDA72DD::UpdateCellPlayerMap	cFreshDimensionPlayer::UpdateCellPlayerMap	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00949E8D	cClassBDDA72DD::SetValue4088	cClassBDDA72DD::SetPlayPercent	cFreshDimensionPlayer::SetPlayPercent	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	00949EA4	cClassBDDA72DD::SetChildEnabled	cClassBDDA72DD::SetScoreEnabled	cFreshDimensionPlayer::SetScoreEnabled	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	00949F6F	cClassBDDA72DD::SetSeed	cClassBDDA72DD::Reseed	cFreshDimensionPlayer::Reseed	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00949FB9	cClassBDDA72DD::SetY	cClassBDDA72DD::SetXPos	cFreshDimensionPlayer::SetXPos	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	00949FF9	cClassBDDA72DD::SetX	cClassBDDA72DD::SetYPos	cFreshDimensionPlayer::SetYPos	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0094A039	cClassBDDA72DD::SetValue34	cClassBDDA72DD::SetZoom	cFreshDimensionPlayer::SetZoom	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0096BEF8	cStmA::SetFlag	cStmA::SetDataIsValid	cGZSndSegmentDataSourceUTalk::SetDataIsValid	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096C024	cStmA::SetTriple	cStmA::SetKey	cGZSndSegmentDataSourceUTalk::SetKey	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096C03E	cStmA::GetTriple	cStmA::GetKey	cGZSndSegmentDataSourceUTalk::GetKey	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096C058	cStmA::HasBuffer	cStmA::IsOpen	cGZSndSegmentDataSourceUTalk::IsOpen	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096C0EF	cStmC::Reset	cStmC::CloseRecords	cGZSndSegmentDataSourceUTalk::CloseRecords	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0096C122	cStmC::Free	cStmC::Close	cGZSndSegmentDataSourceUTalk::Close	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0096C345	cStmC::Ready	cStmC::DataIsValid	cGZSndSegmentDataSourceUTalk::DataIsValid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0096C43C	cStmC::SetTriple	cStmC::SetKey	cGZSndSegmentWavDataSource::SetKey	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0096C474	cStmC::GetValue70	cStmC::GetDataSize	cGZSndSegmentDataSourceUTalk::GetDataSize	calls or slot order, class fits neighbours	likely		4.cf51.3

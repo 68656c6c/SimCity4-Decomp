@@ -756,7 +756,7 @@
 "/alternatename:?AddStaticOverlay@cSTEOverlayManager_0073C0D0@@QAEHPAVcOverlayTexture@@ABUcRZRect@@ABUcS3DMatrix4_0073C0D0@@UtOverlayFlags_0073C0D0@@@Z=?AddStaticOverlay@cSTEOverlayManager_0073B8A0@@QAEHPAVcOverlayTexture@@ABUcRZRect@@ABUcS3DMatrix4_0073B8A0@@UtOverlayFlags_0073B8A0@@@Z"
 "/alternatename:?AddSteamEffect_0075F090@cSTEVolcanoLava_0075F090@@AAEXHH@Z=?AddSteamEffect@Lava_0075EF10@@QAEXHH@Z"
 "/alternatename:?AddStop@cSC4PathInfo@@QAEXPBUcS3DVector3@@IEEE_N@Z=?AddStop@cSC4PathInfo@@QAE_NABUcS3DVector3@@HEEE_N@Z"
-"/alternatename:?AddStrokeSegment_004D9B90@cSC4ViewInputControlTerrainScrubber_004D9B90@@AAEXPAUcS3DVector2_004D9B90@@0@Z=?AddStrokeSegment@cSC4ViewInputControlTerrainScrubber_004D9A30@@QAEXABUcS3DVector2@@0@Z"
+"/alternatename:?AddStrokeSegment_004D9B90@cSC4ViewInputControlTerrainScrubber_004D9B90@@AAEXPAUcS3DVector2@@0@Z=?AddStrokeSegment@cSC4ViewInputControlTerrainScrubber_004D9A30@@QAEXABUcS3DVector2@@0@Z"
 "/alternatename:?AddStyle@GridP733_005F9F10@@UAEXH@Z=?SetFlag@cGZWinGrid@@UAEXH@Z"
 "/alternatename:?AddSum_0065F930@cSC4VertexHtConstraintSatisfier_0065F930@@QAE_NPBUtPairConstraint_0065F930@1@@Z=?F@C19_0065E9E0@@QAE_NPBUSg19_0065E9E0@@@Z"
 "/alternatename:?AddSum_0065FA10@cSC4VertexHtConstraintSatisfier_0065FA10@@QAE_NPBUVertexPair_0065FA10@@@Z=?F@C19_0065E9E0@@QAE_NPBUSg19_0065E9E0@@@Z"
