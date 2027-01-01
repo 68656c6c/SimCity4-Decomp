@@ -7,8 +7,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZFramework.h"
 #include "cIGZAllocatorService.h"
-#include "tCellRect.h"
 #include "cISC4NetworkTool.h"
+#include "SC4Rect.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -78,14 +78,14 @@ public:
 class cSC4CellRegion
 {
 public:
-	cSC4CellRegion(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
+	cSC4CellRegion(const SC4Rect<int32_t> &bounds, bool fill) : mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
 	void SetCell(int x, int z, bool value)
 	{
 		uint32_t column = x - mBounds.left, row = z - mBounds.top;
 		mCells.SetValue(column, row, value);
 	}
 
-	tCellRect mBounds;
+	SC4Rect<int32_t> mBounds;
 	cRZCellMapBool mCells;
 };
 
@@ -344,7 +344,7 @@ __forceinline bool DrawConnection(const sConnectionChange &change, int index, in
 		if (drawsNetwork[index])
 		{
 			cISC4TrafficNetwork *trafficNetwork = gCity->GetTrafficNetwork();
-			tCellRect area;
+			SC4Rect<int32_t> area;
 			area.left = startX;
 			area.top = startZ;
 			area.right = endX;

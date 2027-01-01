@@ -4,7 +4,7 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
-#include "tCellRect.h"
+#include "SC4Rect.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -72,7 +72,7 @@ private:
     std::hash_set<uint32_t> mLotIDs;               // +0x54
     cIGZUnknown_004C0430 *mpBuildings;    // +0x68
     std::vector<uint32_t> mBuildingIDs;           // +0x6c
-    tCellRect mHoverCells;                         // +0x78
+    SC4Rect<int32_t> mHoverCells;                         // +0x78
     cS3DVector3 mShownPosition;                    // +0x88
     bool mShownPlaceable, mShownState;             // +0x94
     cRZString mToolTip;                            // +0x98

@@ -1,5 +1,6 @@
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
-#include "cCellRect.h"
 class cGridObject_0072F8E0;
 void RZSTLFree_0072B990(void *p);   // 0x0090CF63
 
@@ -63,7 +64,7 @@ public:
 	virtual void Remove();                                      // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(cCellRect *bounds);         // +0x38
+	virtual void GetBounds(SC4Rect<int32_t> *bounds);         // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual int GetType();                                      // +0x5c
@@ -125,7 +126,7 @@ class cCellIterator_0072F8E0
 {
 public:
 	// codegen-only: __forceinline, the binary has it expanded; plain tested, the constructor becomes a call (0.452)
-	__forceinline cCellIterator_0072F8E0(const cCellRect &area) : bounds(area)
+	__forceinline cCellIterator_0072F8E0(const SC4Rect<int32_t> &area) : bounds(area)
 	{
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
@@ -158,7 +159,7 @@ public:
 	unsigned char state;                                        // 0 = before the first cell, 2 = finished
 	int x, z;
 	int field_0x0c;                                             // not touched here; the rectangle starts at +0x10
-	cCellRect bounds;
+	SC4Rect<int32_t> bounds;
 };
 class cCellGrid_0072F8E0   // TODO(layout): only the members used here are known
 {
@@ -184,7 +185,7 @@ private:
 // Takes an object off the grid; while the grid is not live its cells are only recorded.
 void cCellGrid_0072F8E0::RemoveObject(cGridObject_0072F8E0 *object)
 {
-	cCellRect bounds;
+	SC4Rect<int32_t> bounds;
 	object->GetBounds(&bounds);
 	cCellIterator_0072F8E0 it(bounds);
 	if (!live)

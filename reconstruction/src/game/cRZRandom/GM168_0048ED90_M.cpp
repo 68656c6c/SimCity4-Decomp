@@ -1,23 +1,24 @@
 // cSC4EffectMaps (vtable 0x00A9F008, slot 11): clears a cell rectangle of one map and marks the maps as changed
 #include <vector>
 #include "cS3DVector3.h"
-#include "cCellRect.h"
+#include "gzcom.h"
+#include "SC4Rect.h"
 
 class cSC4EffectMaps
 {
 public:
-	void ClearRect(unsigned int map, const cCellRect &rect);
+	void ClearRect(unsigned int map, const SC4Rect<int32_t> &rect);
 	int pad_0x00[5];
 	std::vector<std::vector<unsigned int> > mMaps;             // +0x14
 	int pad_0x20[2];
 	int mWidth;                                                // +0x28
 	int pad_0x2c[3];
-	cCellRect mBounds;                                           // +0x38
+	SC4Rect<int32_t> mBounds;                                           // +0x38
 	bool mDirty;                                               // +0x48
 };
 struct cCellBits
 {
-    cCellRect bounds;
+    SC4Rect<int32_t> bounds;
     int pad_0x10;
     unsigned int width, height;
     int pad_0x1c;
@@ -34,32 +35,36 @@ public:
     char pad_0x00[0xc];
     cCellBits *cells;
     void HandleCellTerrainChange(int x, int z);   // 0x6BCBC0
-    void HandleTerrainChange(const cCellRect &area);
+    void HandleTerrainChange(const SC4Rect<int32_t> &area);
 };
 #pragma code_seg()
 struct tOverlay                                      // 0xB4 bytes
 {
 	char pad_0x00[0xc];
-	cCellRect cells;                                   // +0x0c
+	SC4Rect<int32_t> cells;                                   // +0x0c
 	char pad_0x1c[0xb4 - 0x1c];
 };
+inline bool operator!=(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
+{
+	return a.left != b.left || a.top != b.top || a.right != b.right || a.bottom != b.bottom;
+}
 class cSTEOverlayManager
 {
 public:
-	void UpdateStaticOverlayRect(int index, const cCellRect &cells);
-	void AddOverlayToCells(int index, const cCellRect &cells);        // 0x00738230
-	void RemoveOverlayFromCells(int index, const cCellRect &cells);   // 0x007382E0
+	void UpdateStaticOverlayRect(int index, const SC4Rect<int32_t> &cells);
+	void AddOverlayToCells(int index, const SC4Rect<int32_t> &cells);        // 0x00738230
+	void RemoveOverlayFromCells(int index, const SC4Rect<int32_t> &cells);   // 0x007382E0
 	void RedisplayStaticOverlay(int index);          // 0x00737D40
 
 	char pad_0x00[0x78];
-	cCellRect cellBounds;                              // +0x78
+	SC4Rect<int32_t> cellBounds;                              // +0x78
 	char pad_0x88[0x10];
 	std::vector<tOverlay> overlays;                  // +0x98
 };
 #pragma code_seg()
 #pragma code_seg(".text$0048ED90")
 // Body from the integrated source (GM168_0048ED90_M.cpp); visible, so that the fields of the rectangle stay known.
-bool cCellRect::Intersect(const cCellRect &a, const cCellRect &b)
+template <> bool SC4Rect<int32_t>::Intersect(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 	{
@@ -76,9 +81,9 @@ bool cCellRect::Intersect(const cCellRect &a, const cCellRect &b)
 	return true;
 }
 #pragma code_seg(".text$00586640")
-void cSC4EffectMaps::ClearRect(unsigned int map, const cCellRect &rect)
+void cSC4EffectMaps::ClearRect(unsigned int map, const SC4Rect<int32_t> &rect)
 {
-	cCellRect area = rect;
+	SC4Rect<int32_t> area = rect;
 	map--;
 	if (map < mMaps.size())
 	{
@@ -133,18 +138,18 @@ public:
 	int firstHeight;                     // +0x1d0
 
 	float Height(int x, int z) const { return heights[strideX * x + strideZ * z + firstHeight]; }
-	bool CalcShadowTerrainRect(int, int, const cS3DBox_007D6CC0 &box, cCellRect &result);
+	bool CalcShadowTerrainRect(int, int, const cS3DBox_007D6CC0 &box, SC4Rect<int32_t> &result);
 };
 #pragma code_seg(".text$007D6CC0")
 // Grows the cell rectangle under a box along the sun direction until the terrain is above the shadow ray.
-bool cSC4LightingManager_007D6CC0::CalcShadowTerrainRect(int, int, const cS3DBox_007D6CC0 &box, cCellRect &result)
+bool cSC4LightingManager_007D6CC0::CalcShadowTerrainRect(int, int, const cS3DBox_007D6CC0 &box, SC4Rect<int32_t> &result)
 {
-	cCellRect rect;
+	SC4Rect<int32_t> rect;
 	rect.left = FloorToInt_007D6CC0(box.low[0] * inverseCellSize);
 	rect.right = CeilToInt_007D6CC0(box.high[0] * inverseCellSize);
 	rect.top = FloorToInt_007D6CC0(box.low[2] * inverseCellSize);
 	rect.bottom = CeilToInt_007D6CC0(box.high[2] * inverseCellSize);
-	rect.Intersect(cCellRect(0, 0, static_cast<int>(cellCountX), static_cast<int>(cellCountZ)), rect);
+	rect.Intersect(SC4Rect<int32_t>(0, 0, static_cast<int>(cellCountX), static_cast<int>(cellCountZ)), rect);
 	float slopeX = sunDirection.y / sunDirection.x;
 	float slopeZ = sunDirection.y / sunDirection.z;
 	float height;
@@ -240,9 +245,9 @@ bool cSC4LightingManager_007D6CC0::CalcShadowTerrainRect(int, int, const cS3DBox
 #pragma code_seg()
 #pragma code_seg(".text$006BCF20")
 // Passes a terrain change on to every cell of the zone inside the changed area.
-void cSC4LandfillZone::HandleTerrainChange(const cCellRect &area)
+void cSC4LandfillZone::HandleTerrainChange(const SC4Rect<int32_t> &area)
 {
-	cCellRect changed;
+	SC4Rect<int32_t> changed;
 	if (changed.Intersect(area, cells->bounds))
 	{
 		for (int x = changed.left; x <= changed.right; x++)
@@ -253,10 +258,10 @@ void cSC4LandfillZone::HandleTerrainChange(const cCellRect &area)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007393B0")
-void cSTEOverlayManager::UpdateStaticOverlayRect(int index, const cCellRect &cells)
+void cSTEOverlayManager::UpdateStaticOverlayRect(int index, const SC4Rect<int32_t> &cells)
 {
 	tOverlay &overlay = overlays[index];
-	cCellRect clipped;
+	SC4Rect<int32_t> clipped;
 	clipped.Intersect(cells, cellBounds);
 	if (clipped != overlay.cells)
 	{

@@ -2,7 +2,7 @@
 #include <map>
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
-#include "tCellRect.h"
+#include "SC4Rect.h"
 
 struct tZoneInfo_00707A60
 {
@@ -143,8 +143,8 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot *lot, bool useCache)
 	}
 	if (result == 0x1b)
 	{
-		tCellRect bounds;
-		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+		SC4Rect<int32_t> bounds;
+		lot->GetBoundingRect(bounds);
 		int test = lotPlacement->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 		if (test != 8 && test != 7)
 		{

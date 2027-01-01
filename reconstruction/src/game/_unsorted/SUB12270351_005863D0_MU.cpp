@@ -1,22 +1,23 @@
 // flags:
 // cSC4EffectMaps_005863D0 (vtable 0x00A9F008, slot 9): spreads an amount over a cell rectangle of one map, a part for every step of a growing border
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
-#include "cCellRect.h"
 class cSC4EffectMaps_005863D0
 {
 public:
-	void AddRect(unsigned int map, const cCellRect &rect, float amount, unsigned int border);
+	void AddRect(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border);
 	int pad_0x00[5];
 	std::vector<std::vector<float> > mMaps;                    // +0x14
 	int pad_0x20[2];
 	int mWidth;                                                // +0x28
 	int pad_0x2c[3];
-	cCellRect mBounds;                                           // +0x38
+	SC4Rect<int32_t> mBounds;                                           // +0x38
 	bool mDirty;                                               // +0x48
 };
 // codegen-only: body from the integrated source (GM168_0048ED90_M.cpp); visible, so that the fields of the rectangle stay known.
 // It has to be an inline function: with the plain definition cl keeps the float parameters on the x87 stack over the call.
-inline bool cCellRect::Intersect(const cCellRect &a, const cCellRect &b)
+inline bool SC4Rect<int32_t>::Intersect(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 	{
@@ -33,9 +34,9 @@ inline bool cCellRect::Intersect(const cCellRect &a, const cCellRect &b)
 	return true;
 }
 #pragma code_seg(".text$005863D0")
-void cSC4EffectMaps_005863D0::AddRect(unsigned int map, const cCellRect &rect, float amount, unsigned int border)
+void cSC4EffectMaps_005863D0::AddRect(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border)
 {
-	cCellRect area = rect;
+	SC4Rect<int32_t> area = rect;
 	map--;
 	if (map < mMaps.size())
 	{

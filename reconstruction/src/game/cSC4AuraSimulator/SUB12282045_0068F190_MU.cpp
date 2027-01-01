@@ -3,8 +3,8 @@
 #include <vector>
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Lot.h"
-#include "cCellRect.h"
 #include "cISC4Simulator.h"
+#include "SC4Rect.h"
 
 template <class T> class cISC4SimGrid_0068F190
 {
@@ -365,8 +365,8 @@ void cSC4AuraSimulator_0068F190::DoIdle(uint32_t microseconds)
 				break;
 			}
 			char aura = GetLotAura(lot);
-			cCellRect bounds;
-			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+			SC4Rect<int32_t> bounds;
+			lot->GetBoundingRect(bounds);
 			bounds.left >>= shift;
 			bounds.top >>= shift;
 			bounds.right >>= shift;

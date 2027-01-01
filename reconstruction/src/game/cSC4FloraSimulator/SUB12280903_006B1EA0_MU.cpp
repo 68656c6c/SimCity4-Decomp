@@ -5,10 +5,10 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4FloraOccupant.h"
-#include "cCellRect.h"
 #include "cISC4Simulator.h"
 #include "cISTETerrain.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 struct cSC4StaticFloraData;
 
@@ -26,7 +26,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void SetPosition(const cS3DVector3 *position);
 	virtual void GetBoundingBox(cS3DVector3 *low, cS3DVector3 *high);
-	virtual void GetBoundingCityCells(cCellRect *cells);
+	virtual void GetBoundingCityCells(SC4Rect<int32_t> *cells);
 };
 
 class cSC4FloraOccupant_006B1EA0 : public cISC4FloraOccupant, public cISC4Occupant
@@ -277,7 +277,7 @@ cISC4Occupant *cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant(uint32_t type, c
 			result = flora->AsOccupant();
 			if (result)
 			{
-				cCellRect cells;
+				SC4Rect<int32_t> cells;
 				result->GetBoundingCityCells(&cells);
 			}
 		}

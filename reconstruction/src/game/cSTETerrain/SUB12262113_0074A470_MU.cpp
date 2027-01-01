@@ -1,7 +1,7 @@
 #include "cRZRect.h"
 #include "cRZVariant.h"
 #include "cIGZMessage2Standard.h"
-#include "cCellRect.h"
+#include "SC4Rect.h"
 
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
@@ -75,7 +75,7 @@ public:
 	SLOT_0074A470(a4) SLOT_0074A470(a8) SLOT_0074A470(ac) SLOT_0074A470(b0)
 	virtual bool SetSeaLevel_0074A470(float altitude);           // +0xb4
 	SLOT_0074A470(b8) SLOT_0074A470(bc) SLOT_0074A470(c0)
-	virtual void vfn_0xc4_0074A470(const cCellRect &span, float altitude, int a, int b);
+	virtual void vfn_0xc4_0074A470(const SC4Rect<int32_t> &span, float altitude, int a, int b);
 	SLOT_0074A470(c8)
 	virtual void vfn_0xcc_0074A470(int x, int z, float altitude);
 	SLOT4_0074A470(d) SLOT_0074A470(e0)
@@ -105,7 +105,7 @@ private:
 bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 {
 	cRZRect erodedArea;
-	cCellRect span;
+	SC4Rect<int32_t> span;
 	unsigned int type = message->GetType();
 	switch (type)
 	{

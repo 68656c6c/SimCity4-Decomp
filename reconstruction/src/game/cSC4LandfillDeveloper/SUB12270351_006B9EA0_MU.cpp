@@ -2,9 +2,9 @@
 #include <list>
 #include "cIGZMessage2Standard.h"
 #include "cISC4City.h"
-#include "cCellRect.h"
 #include "cISC4VisualEffect.h"
 #include "cISC4View3DWin.h"
+#include "SC4Rect.h"
 
 class cFunds_006B9EA0
 {
@@ -132,7 +132,7 @@ private:
 	void FUN_006b8fb0_006B9EA0();
 	void FUN_006b8f20_006B9EA0();
 	void FUN_006b9ac0_006B9EA0(int data1, int data2);
-	void FUN_006b99f0_006B9EA0(cCellRect *cells);
+	void FUN_006b99f0_006B9EA0(SC4Rect<int32_t> *cells);
 	void FUN_006b91d0_006B9EA0();
 
 	char pad_0x08[0xc];
@@ -188,7 +188,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			{
 				uint32_t corner1 = message->GetData1();
 				uint32_t corner2 = message->GetData2();
-				cCellRect cells;
+				SC4Rect<int32_t> cells;
 				cells.left = (corner1 >> 16) - 1;
 				cells.top = (corner2 >> 16) - 1;
 				cells.right = (unsigned short)corner1;

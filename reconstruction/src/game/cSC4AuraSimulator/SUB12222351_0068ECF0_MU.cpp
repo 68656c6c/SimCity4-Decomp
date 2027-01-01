@@ -6,9 +6,9 @@
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
-#include "cCellRect.h"
 #include "cISC4Occupant.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
 class cISCProperty_0068ECF0
 {
@@ -107,8 +107,8 @@ void cSC4AuraSimulator_0068ECF0::DoOccupantChanged(cISC4Occupant *occupant, bool
 		if (lot)
 		{
 			// the middle of the lot; of two middle cells the one nearer to the occupant
-			cCellRect bounds;
-			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+			SC4Rect<int32_t> bounds;
+			lot->GetBoundingRect(bounds);
 			int width = bounds.right - bounds.left + 1;
 			if (width % 2 == 1)
 				cellX = width / 2 + bounds.left;
