@@ -1,19 +1,15 @@
-struct G130V_007F9160 {
-    char unknown_0x00[4];
-    int dummy;
-    bool Ray_007F9080(int x, int y, float *pt, float *dir);
-    bool Ground_007F9160(int x, int y, float *out);
-};
+#include "SC4ViewUtilities.h"
+
 #pragma code_seg(".text$007F9160")
-bool G130V_007F9160::Ground_007F9160(int x, int y, float *out)
+bool SC4ViewUtilities::GetViewportPointIntersectionWithGroundPlane(int32_t x, int32_t y, float *point)
 {
-    float dir[3];
-    float pt[3];
-    Ray_007F9080(x, y, pt, dir);
-    float t = -(pt[1] / dir[1]);
-    out[0] = dir[0] * t + pt[0];
-    out[1] = dir[1] * t + pt[1];
-    out[2] = dir[2] * t + pt[2];
+    float direction[3];
+    float origin[3];
+    ViewportPositionToRay(x, y, origin, direction);
+    float t = -(origin[1] / direction[1]);
+    point[0] = direction[0] * t + origin[0];
+    point[1] = direction[1] * t + origin[1];
+    point[2] = direction[2] * t + origin[2];
     return true;
 }
 #pragma code_seg()

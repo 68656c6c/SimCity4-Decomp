@@ -1,10 +1,11 @@
+#include "SC4ViewUtilities.h"
+
 struct G269Cfg_005450A0 { char unknown_0x00[0x224]; float scale; };
 struct G269Inner_005450A0 { char unknown_0x00[0x24c]; unsigned char cnt; };
 struct G269Obj_005450A0 { char unknown_0x00[0x18]; G269Inner_005450A0 *in; char unknown_0x1c[8]; G269Cfg_005450A0 *cfg; };
-struct G269Mgr_005450A0 { void Q_007F66A0(int *out, int *in); };
 extern G269Obj_005450A0 *DAT_00b43cc4;
 extern unsigned DAT_00b21bdc;
-extern G269Mgr_005450A0 *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 struct G269T_005450A0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
@@ -32,7 +33,7 @@ bool G269T_005450A0::M()
         S23(i);
         b = o->in->cnt - 1;
         int x, y;
-        DAT_00b43dd8->Q_007F66A0(&x, &y);
+        DAT_00b43dd8->GetZoomAndRotation(x, y);
         S49(x, -1);
     }
     return true;

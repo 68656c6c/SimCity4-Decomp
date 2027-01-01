@@ -3,6 +3,7 @@
 #include <math.h>
 #include <set>
 #include <map>
+#include "SC4ViewUtilities.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
@@ -85,16 +86,6 @@ class cISC4AnimatedModel_0046C8B0 : public virtual cIGZUnknown
 {
 };
 class cS3DModelProcessor_0046C8B0;
-class SC4ViewUtilities_0046C8B0
-{
-public:
-    void GetZoomAndRotation(int &zoom, int &rotation);          // 0x007F66A0
-    float ViewportUnitsToWorldUnits(float units);               // 0x007F6690
-    char pad_0x00[0x18];
-    float pitch;                            // +0x18
-    char pad_0x1c[0x38];
-    cS3DVector3_0046C8B0 direction;                  // +0x54
-};
 struct cGZPixelFormat
 {
     int type;
@@ -153,7 +144,7 @@ int GetNearestPowerOfTwo_0046C8B0(int size);                 // 0x006046B0
 extern cIGZGraphicSystem *DAT_00b43c9c_0046C8B0;
 extern cIGZGDriver *DAT_00b43ca4_0046C8B0;
 extern cIGZPersistResourceManager *DAT_00b43ca8_0046C8B0;
-extern SC4ViewUtilities_0046C8B0 *DAT_00b43dd8_0046C8B0;
+extern SC4ViewUtilities *DAT_00b43dd8_0046C8B0;
 extern float DAT_00a88170_0046C8B0[];                // height of the rectangle above the ground for each zoom
 
 struct sIconVertex_0046C8B0
@@ -210,7 +201,7 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
     float imageZ, iconZ;
     cIGZBuffer *image;
     cIGZGraphicSystem *graphics = DAT_00b43c9c_0046C8B0;
-    SC4ViewUtilities_0046C8B0 *camera = DAT_00b43dd8_0046C8B0;
+    SC4ViewUtilities *camera = DAT_00b43dd8_0046C8B0;
     if (vehicle.HasFlag(0x40))
         return;
     if (vehicle.texture != 0)

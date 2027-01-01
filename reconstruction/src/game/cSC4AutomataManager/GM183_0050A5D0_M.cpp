@@ -1,3 +1,5 @@
+#include "SC4ViewUtilities.h"
+
 struct G183_D_0050A5D0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual int Get();
@@ -9,8 +11,7 @@ struct G183_T_0050A5D0 {
     virtual bool Test(int v);
 };
 struct G183_N_0050A5D0 { G183_N_0050A5D0 *next; int pad; G183_D_0050A5D0 *d; };
-struct G183_S_0050A5D0 { void Query_007F66A0(int *a, int *b); };
-extern G183_S_0050A5D0 *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 struct G183_C_0050A5D0 {
     char unknown_0x00[0x44];
     G183_N_0050A5D0 *head;
@@ -24,7 +25,7 @@ struct G183_C_0050A5D0 {
 bool G183_C_0050A5D0::F(G183_T_0050A5D0 **t, int unused)
 {
     int a, b;
-    DAT_00b43dd8->Query_007F66A0(&a, &b);
+    DAT_00b43dd8->GetZoomAndRotation(a, b);
     if (a >= lim)
         flag = true;
     else
