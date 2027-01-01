@@ -3,6 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
 #include "cISC4LightingManager.h"
+#include "cISTETerrain.h"
 #include "SC4Rect.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D6540(n) SLOT_(n)
@@ -19,14 +20,8 @@ public:
 };
 
 
-class cISTETerrain_007D6540 : public cIGZUnknown    // 0x00B43CF8
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float GetCellSize();                                                 // +0x18
-	virtual int CellCountX();                                                 // +0x1c
-	virtual int CellCountZ();                                                 // +0x20
-};
+// A second copy of cISTETerrain, not the terrain view: 0x00601C20 stores one object in 0x00B43CF4 and 0x00B43CF8. IsReady is IsInitialized, GetVertexColors
+// is GetAltitudes, InvalidateArea is DoLighting and UpdateArea is RedisplayTerrain.
 class cISTETerrainView_007D6540 : public cIGZUnknown // 0x00B43CF4
 {
 public:
@@ -95,7 +90,7 @@ public:
 
 extern cViewState_007D6540 *gViewState_007D6540;                                                       // 0x00B43DD8
 extern cISTETerrainView_007D6540 *gTerrainView_007D6540;                                               // 0x00B43CF4
-extern cISTETerrain_007D6540 *gTerrain_007D6540;                                                       // 0x00B43CF8
+extern cISTETerrain *gTerrain_007D6540;                                                       // 0x00B43CF8
 extern cGraphicsOptions_007D6540 *gGraphicsOptions_007D6540;                                           // 0x00B43CC4
 extern float gLightChangeThreshold_007D6540;                                                      // 0x00B0DC6C
 extern cIGZMessageServer2 *gMessageServer_007D6540;                                           // 0x00B43CCC
@@ -118,7 +113,7 @@ public:
 	void ReadProperties_007D6540();                                                       // 0x007DA7E0
 
 	char pad_0x08[0x14 - 8];
-	cRZAutoRefCount<cISTETerrain_007D6540> terrain;         // +0x14
+	cRZAutoRefCount<cISTETerrain> terrain;         // +0x14
 	cRZAutoRefCount<cISTETerrainView_007D6540> terrainView; // +0x18
 	char pad_0x1c[0xbc - 0x1c];
 	float dayFactor, nightFactor;                  // +0xbc
@@ -182,7 +177,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		if (terrainView)
 			deferUpdates = false;
 		terrain = gTerrain_007D6540;
-		cellSize = terrain->GetCellSize();
+		cellSize = terrain->CellWidth();
 		inverseCellSize = 1.0 / cellSize;
 		cellCountX = (float)terrain->CellCountX();
 		cellCountZ = (float)terrain->CellCountZ();

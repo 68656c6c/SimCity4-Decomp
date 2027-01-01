@@ -18,29 +18,11 @@
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
 #include "cSC4CompressedRouteReader.h"
+#include "cISTETerrain.h"
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
 
 struct cPathColor_004C38D0 { uint8_t blue, green, red, alpha; };
-
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_004C38D0(); virtual void vfn_0x14_004C38D0();
-	virtual float CellWidth();                          // +0x18
-	virtual int CellCountX();                          // +0x1c
-	virtual int CellCountZ();                          // +0x20
-	virtual void vfn_0x24_004C38D0(); virtual void vfn_0x28_004C38D0(); virtual void vfn_0x2c_004C38D0();
-	virtual void vfn_0x30_004C38D0();
-	virtual float GetAltitude(float x, float z);          // +0x34
-	virtual void vfn_0x38_004C38D0(); virtual void vfn_0x3c_004C38D0();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70_004C38D0();
-	virtual float GetSeaLevel();                          // +0x74
-};
 
 extern cISC4City *gCity_004C38D0;                                  // 0x00B43CEC
 

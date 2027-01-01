@@ -3,6 +3,7 @@
 #include <algorithm>
 #pragma intrinsic(sqrt, fabs)
 #include "cS3DTransform.h"
+#include "cISTETerrain.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -59,21 +60,7 @@ inline void SetAxes(cS3DTransform &transform, const cS3DVector3 &right, const cS
 	++transform.changeCount;
 }
 
-struct cISTETerrain_00585520
-{
-	virtual void vfn_0x00_00585520(); virtual void vfn_0x04_00585520(); virtual void vfn_0x08_00585520(); virtual void vfn_0x0c_00585520(); virtual void vfn_0x10_00585520();
-	virtual void vfn_0x14_00585520();
-	virtual float CellWidth();                                 // +0x18
-	virtual int CellCountX();                                 // +0x1c
-	virtual int CellCountZ();                                 // +0x20
-	virtual void vfn_0x24_00585520(); virtual void vfn_0x28_00585520(); virtual void vfn_0x2c_00585520(); virtual void vfn_0x30_00585520();
-	virtual float GetAltitude(float x, float z);                 // +0x34
-	virtual void vfn_0x38_00585520(); virtual void vfn_0x3c_00585520(); virtual void vfn_0x40_00585520(); virtual void vfn_0x44_00585520(); virtual void vfn_0x48_00585520();
-	virtual void vfn_0x4c_00585520(); virtual void vfn_0x50_00585520(); virtual void vfn_0x54_00585520(); virtual void vfn_0x58_00585520(); virtual void vfn_0x5c_00585520();
-	virtual void vfn_0x60_00585520(); virtual void vfn_0x64_00585520(); virtual void vfn_0x68_00585520();
-	virtual void GetLerpedNormal(float x, float z, cS3DVector3 &normal);      // +0x6c
-};
-extern cISTETerrain_00585520 *gTerrain_00585520;       // 0x00B43CF8
+extern cISTETerrain *gTerrain_00585520;       // 0x00B43CF8
 
 struct cRigidBody2D_00585520
 {
@@ -137,7 +124,7 @@ public:
 void cSC4DynamicParticleSystem_00585520::Simulate(uint32_t microseconds)
 {
 	float elapsed = (float)microseconds * 1e-06f;
-	cISTETerrain_00585520 *terrain = gTerrain_00585520;
+	cISTETerrain *terrain = gTerrain_00585520;
 	float width = (float)terrain->CellCountX() * terrain->CellWidth();
 	float depth = (float)terrain->CellCountZ() * terrain->CellWidth();
 	if (elapsed > 0.1f)

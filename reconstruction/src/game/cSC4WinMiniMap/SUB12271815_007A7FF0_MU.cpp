@@ -104,8 +104,8 @@ void cSC4WinMiniMap_007A7FF0::UpdateTerrainAndZoneMap()
 	cISTETerrain *terrain = gTerrain_007A7FF0;
 	if (terrain)
 	{
-		int blockCountX = terrain->CellCountX() >> 4;
-		int blockCountZ = terrain->CellCountZ() >> 4;
+		int blockCountX = static_cast<uint32_t>(terrain->CellCountX()) >> 4;
+		int blockCountZ = static_cast<uint32_t>(terrain->CellCountZ()) >> 4;
 		float seaLevel = terrain->GetSeaLevel();
 		cS3DVector3 light(-0.57735026f, 0.57735026f, -0.57735026f);
 		uint32_t rotation = g3DRender_007A7FF0->GetCameraControl()->GetRotation();

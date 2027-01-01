@@ -9,6 +9,7 @@
 #include "cISC4ZoneManager.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4RegionalCity.h"
+#include "cISTETerrain.h"
 
 class cIGZCityLocation_00412530 : public cIGZUnknown
 {
@@ -142,20 +143,6 @@ public:
 	virtual float SizeX();   // +0x164
 	virtual float SizeZ();   // +0x168
 };
-class cISTETerrain_00412530 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530(); virtual void vfn_0x18_00412530(); virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
-	virtual void vfn_0x24_00412530(); virtual void vfn_0x28_00412530(); virtual void vfn_0x2C_00412530(); virtual void vfn_0x30_00412530(); virtual void vfn_0x34_00412530(); virtual void vfn_0x38_00412530();
-	virtual void vfn_0x3C_00412530(); virtual void vfn_0x40_00412530(); virtual void vfn_0x44_00412530(); virtual void vfn_0x48_00412530(); virtual void vfn_0x4C_00412530(); virtual void vfn_0x50_00412530();
-	virtual void vfn_0x54_00412530(); virtual void vfn_0x58_00412530(); virtual void vfn_0x5C_00412530(); virtual void vfn_0x60_00412530(); virtual void vfn_0x64_00412530(); virtual void vfn_0x68_00412530();
-	virtual void vfn_0x6C_00412530(); virtual void vfn_0x70_00412530(); virtual void vfn_0x74_00412530(); virtual void vfn_0x78_00412530(); virtual void vfn_0x7C_00412530(); virtual void vfn_0x80_00412530();
-	virtual void vfn_0x84_00412530(); virtual void vfn_0x88_00412530(); virtual void vfn_0x8C_00412530(); virtual void vfn_0x90_00412530(); virtual void vfn_0x94_00412530(); virtual void vfn_0x98_00412530();
-	virtual void vfn_0x9C_00412530(); virtual void vfn_0xA0_00412530(); virtual void vfn_0xA4_00412530(); virtual void vfn_0xA8_00412530(); virtual void vfn_0xAC_00412530(); virtual void vfn_0xB0_00412530();
-	virtual void vfn_0xB4_00412530(); virtual void vfn_0xB8_00412530(); virtual void vfn_0xBC_00412530(); virtual void vfn_0xC0_00412530(); virtual void vfn_0xC4_00412530(); virtual void vfn_0xC8_00412530();
-	virtual void vfn_0xCC_00412530(); virtual void vfn_0xD0_00412530(); virtual void vfn_0xD4_00412530();
-	virtual int NumberOfWaterVertices();   // +0xD8
-};
 extern cISC4City_00412530 *gCity_00412530;                                 // 0x00B43CEC
 extern cISC4ZoneManager *gZoneManager_00412530;                   // 0x00B43D14
 extern cISC4AdvisorScript_00412530 *gAdvisorScript_00412530;               // 0x00B207C0
@@ -163,7 +150,7 @@ extern cISC4ResidentialSimulator_00412530 *gResidentialSimulator_00412530; // 0x
 extern cISC4DemandSimulator_00412530 *gDemandSimulator_00412530;           // 0x00B43D74
 extern cISC4NetworkManager_00412530 *gNetworkManager_00412530;             // 0x00B43D8C
 extern cISC4App *gSC4App_00412530;                                // 0x00B43C94
-extern cISTETerrain_00412530 *gTerrain_00412530;                           // 0x00B43CF4
+extern cISTETerrain *gTerrain_00412530;                           // 0x00B43CF4
 
 class cSC4AdvisorCityPlanning_00412530
 {

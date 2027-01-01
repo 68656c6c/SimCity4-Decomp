@@ -29,7 +29,7 @@ public:
 	virtual void SetAltitudeAtVertex(int32_t x, int32_t z, float unknown3) = 0;
 	virtual void SetAltitude(const SC4Rect<int32_t> &unknown1, float unknown2, bool unknown3, uint32_t unknown4) = 0;   // slot 49
 	virtual void LockAltitude(const SC4Rect<int32_t> &unknown1, bool unknown2) = 0;
-	virtual uint32_t NumberOfWaterVertices() const = 0;   // slot 54
+	virtual int32_t NumberOfWaterVertices() const = 0;   // slot 54
 	virtual uint32_t NumberOfWaterVertices(const SC4Rect<int32_t> &unknown1) = 0;   // slot 53
 	virtual float GetSedimentValue(float x, float z) = 0;
 	virtual void StartFlood() = 0;

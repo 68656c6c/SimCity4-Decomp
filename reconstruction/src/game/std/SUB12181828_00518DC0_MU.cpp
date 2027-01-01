@@ -10,6 +10,7 @@
 #include "cS3DVector3.h"
 #include "cISC4TrafficNetworkMap.h"
 #include "cGZPersistResourceKey.h"
+#include "cISTETerrain.h"
 #include "SC4Rect.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -77,7 +78,6 @@ public:
 };
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
 
-
 struct cISC4AutomataControllerManager { char pad_0x00[8]; int owner; };
 
 class cISC4City
@@ -96,15 +96,6 @@ public:
 };
 extern cISC4City *gpCity;   // 0x00B43CEC
 
-class cISTETerrain
-{
-public:
-	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
-	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
-	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
-	virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);   // +0x34
-};
 extern cISTETerrain *gpTerrain;   // 0x00B43CF4
 
 class cSC4AutomataGenerator;

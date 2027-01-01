@@ -5,6 +5,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
 #include "cCellRect.h"
+#include "cISTETerrain.h"
 
 struct tFloatRect
 {
@@ -41,15 +42,6 @@ extern cISC4City *DAT_00b43cec;
 extern cISC4EffectsManager *gEffectsManager;                   // 0xB43D1C
 inline cISC4EffectsManager *GetEffectsManager() { return gEffectsManager; }
 void RotateLotRect(unsigned int orientation, int width, int depth, cCellRect *source, cCellRect *result);   // 0x4BDFD0
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float CellWidth();                               // +0x18
-	virtual int CellCountX();                               // +0x1c
-	virtual int CellCountZ();                               // +0x20
-};
 extern cISTETerrain *DAT_00b43cf4;
 typedef std::vector<cRZAutoRefCount<cISC4VisualEffect> > EffectVector;
 // Layout and member names as in SetVisualUserFeedback (0x4C2660).

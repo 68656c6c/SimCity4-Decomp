@@ -7,6 +7,7 @@
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sin, cos, fabs)
 
 // default fill value of an unset vector component
@@ -214,16 +215,6 @@ inline uint32_t GetNextIntRuleID_00661260(uint32_t id)
 	return id;
 }
 
-class cISTETerrain_00661260
-{
-public:
-	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
-	virtual void vfn_0x18_00661260();
-	virtual int CellCountX();                                       // +0x1c
-	virtual int CellCountZ();                                       // +0x20
-	virtual void vfn_0x24_00661260(); virtual void vfn_0x28_00661260(); virtual void vfn_0x2c_00661260(); virtual void vfn_0x30_00661260();
-	virtual float GetAltitude(float x, float z);                       // +0x34
-};
 class cIS3DRenderer_00661260
 {
 public:
@@ -241,7 +232,7 @@ public:
 	virtual cIS3DRenderer_00661260 *GetRenderer();                              // +0x38
 };
 extern cISC4City *DAT_00b43cec_00661260;
-extern cISTETerrain_00661260 *DAT_00b43cf4_00661260;
+extern cISTETerrain *DAT_00b43cf4_00661260;
 extern cISC4EffectsManager *DAT_00b43d1c_00661260;
 extern cISC4App_00661260 *DAT_00b43c9c_00661260;
 
@@ -454,7 +445,7 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 			if (rule && !rule->models.empty() && !rule->effectName.empty())
 			{
 				const cIntRuleModel_00661260 &model = rule->models[0];
-				cISTETerrain_00661260 *terrain = DAT_00b43cf4_00661260;
+				cISTETerrain *terrain = DAT_00b43cf4_00661260;
 				cS3DVector3_00661260 effectPosition;
 				effectPosition.x = (mCellX + 0.5f) * 16.0f + model.x;
 				effectPosition.z = (mCellZ + 0.5f) * 16.0f + model.z;

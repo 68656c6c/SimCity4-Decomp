@@ -10,6 +10,7 @@
 #include "cISC4App.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4WeatherSimulator.h"
+#include "cISTETerrain.h"
 
 cIGZCOM *RZGetGZCOM_00594A30();                              // 0x0090DDF1
 cIGZFramework *RZGetFramework();                    // 0x008793EC
@@ -34,19 +35,6 @@ typedef cRZSysServPtrGame<cIGZLua5_00594A30, 0xe898ed03, 0xebe0e860> cLuaService
 
 class cISC4DrawContributor_00594A30 : public cIGZUnknown {};
 
-class cISTETerrain_00594A30
-{
-public:
-	virtual void vfn_0x00_00594A30();
-	virtual void vfn_0x04_00594A30();
-	virtual void vfn_0x08_00594A30();
-	virtual void vfn_0x0c_00594A30();
-	virtual void vfn_0x10_00594A30();
-	virtual void vfn_0x14_00594A30();
-	virtual float GetCellSize();   // 0x18
-	virtual int CellCountX();   // 0x1c
-	virtual int CellCountZ();   // 0x20
-};
 class cISC4DrawDevice_00594A30 : public cIGZUnknown {};
 class cSC4RenderWindow_00594A30
 {
@@ -208,7 +196,7 @@ private:
 extern cISC4App *gApp_00594A30;                              // 0xB43C94
 extern cIGZCheatCodeManager_00594A30 *gCheatCodeManager_00594A30;     // 0xB43CAC
 extern cIGZMessageServer *gMessageServer_00594A30;           // 0xB43CCC
-extern cISTETerrain_00594A30 *gTerrainGrid_00594A30;                            // 0xB43CF8
+extern cISTETerrain *gTerrainGrid_00594A30;                            // 0xB43CF8
 extern cISC4WeatherSimulator *gWeatherSimulator_00594A30;                      // 0xB43DAC
 extern cISC4Renderer_00594A30 *gRenderer_00594A30;                    // 0xB43DD0
 extern const char *kEffectsCheat_00594A30;                   // 0xB0A260
@@ -237,8 +225,8 @@ bool cSC4EffectsManager_00594A30::Init()
 		effectCount = 0;
 		activeCount = 0;
 
-		cISTETerrain_00594A30 *terrainGrid = gTerrainGrid_00594A30;
-		float cellSize = terrainGrid->GetCellSize();
+		cISTETerrain *terrainGrid = gTerrainGrid_00594A30;
+		float cellSize = terrainGrid->CellWidth();
 		float centerZ = terrainGrid->CellCountZ() * cellSize * 0.5;
 		cityCenterX = terrainGrid->CellCountX() * cellSize * 0.5;
 		cityCenterZ = centerZ;

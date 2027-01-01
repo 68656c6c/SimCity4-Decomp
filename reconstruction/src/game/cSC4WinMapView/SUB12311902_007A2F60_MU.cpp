@@ -6,6 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cISC4City.h"
+#include "cISTETerrain.h"
 
 struct cGZBufferColorType
 {
@@ -152,15 +153,6 @@ public:
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void AddViewObject(SC4MarkedCellView *view, int layer, int order);   // 0x80
-};
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float CellWidth();   // 0x18
-	virtual int CellCountX();   // 0x1c
-	virtual int CellCountZ();   // 0x20
 };
 class cISC4LandValueSimulator
 {
