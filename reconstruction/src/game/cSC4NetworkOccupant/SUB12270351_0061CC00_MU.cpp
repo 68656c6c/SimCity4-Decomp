@@ -3,10 +3,9 @@
 // constructor 0x0061BDD0; member, material and helper names, and SetComplexPieceOrigin_0061CC00, are inferred from their use here.
 #include <vector>
 #include "cIGZIStream.h"
-#include "cIGZSerializable.h"
 #include "cISC4NetworkOccupant.h"
-#include "cISC4Occupant.h"
 #include "cS3DTransform.h"
+#include "cSC4Occupant.h"
 
 // The game's resize takes the fill value by reference (0x0061CAF0, two arguments, pointer to the value).
 template <class T> class cGameVector_0061CC00 : public std::vector<T>
@@ -46,13 +45,6 @@ void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform &transfo
 uint32_t ConvertNetworkFlags_006191A0_0061CC00(uint32_t flags);
 bool ReadObject_005D9820_0061CC00(cIGZIStream &stream, uint32_t riid, void **object);
 
-class cSC4Occupant_0061CC00 : public cISC4Occupant, public cIGZSerializable
-{
-public:
-	virtual bool Read(cIGZIStream &stream);	// 0x005E8D60
-private:
-	char pad_0x08[0x2c];
-};
 class cS3DModelInstance_0061CC00
 {
 public:
@@ -93,7 +85,7 @@ inline int FloorToInt_0061CC00(float value)
 	return low;
 }
 
-class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant, public cSC4Occupant_0061CC00, public cS3DModelInstanceBasic_0061CC00
+class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant, public cSC4Occupant, public cS3DModelInstanceBasic_0061CC00
 {
 public:
 	virtual bool Read(cIGZIStream &stream);
@@ -123,7 +115,7 @@ bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
 	stream.GetUint16(version);
 	if (version < 4)
 		return false;
-	if (cSC4Occupant_0061CC00::Read(stream))
+	if (cSC4Occupant::Read(stream))
 	{
 		if (version < 5)
 			ReadTransformOld_005DA930_0061CC00(stream, mTransform);

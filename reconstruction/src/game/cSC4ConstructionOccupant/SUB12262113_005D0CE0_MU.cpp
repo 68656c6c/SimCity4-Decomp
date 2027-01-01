@@ -1,6 +1,5 @@
 #include <vector>
 #include <list>
-#include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
@@ -9,6 +8,7 @@
 #include "cISC4City.h"
 #include "cISC4AutomataManager.h"
 #include "cISC4Automaton.h"
+#include "cSC4Occupant.h"
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
@@ -51,8 +51,6 @@ public:
 };
 cSC4Timer_005D0CE0 *GetTimer_005D0CE0();   // 0x00602600
 
-
-
 extern cISC4City *DAT_00b43cec_005D0CE0;
 
 class cSharedTexture_005D0CE0
@@ -68,23 +66,11 @@ struct ScaffoldEffect_005D0CE0
 	cISC4Automaton *effect;
 };
 
-// TODO(layout): includes the model instance base of the integrated constructor 0x005D00F0
-class cSC4Occupant_005D0CE0
+class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant, public cIGZMessageTarget2, public cSC4Occupant
 {
 public:
-	virtual bool QueryInterface(uint32_t iid, void **object);   // 0x00
-	virtual uint32_t AddRef();                                  // 0x04
-	virtual uint32_t Release();                                 // 0x08
-	virtual bool Init();                                        // 0x0c
-	virtual bool Shutdown();                                    // 0x10, 0x005E8980
-	virtual bool IsInitialized();                               // 0x14
-private:
-	char pad_0x04[0x60 - 4];
-};
+	char pad_0x3c[0x68 - 0x3c];   // the model instance base of the integrated constructor 0x005D00F0
 
-class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant, public cIGZMessageTarget2, public cSC4Occupant_005D0CE0
-{
-public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual bool Shutdown();
 	void SetVisibility_005D0CE0(uint32_t id, int value);   // 0x005CBD20
@@ -115,7 +101,7 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 	if (IsInitialized())
 	{
 		SetVisibility_005D0CE0(0xc9e7b1e8, 0);
-		cSC4Occupant_005D0CE0::Shutdown();
+		cSC4Occupant::Shutdown();
 		object_0x68.AsPPVoid();
 		object_0x6c.AsPPVoid();
 		DAT_00b43ccc_005D0CE0->RemoveNotification(this, 0x66956814);

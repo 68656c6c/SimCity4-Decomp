@@ -5,7 +5,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cIS3DModelInstance.h"
 #include "cISC43DRender.h"
-#include "cISC4Occupant.h"
+#include "cSC4Occupant.h"
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
@@ -124,18 +124,17 @@ struct tPieceDescription_00655850
 	float depth;                                       // +0x2c
 };
 extern cISC43DRender *g3DRender_00655850;                    // 0xB43DD0
-class cSC4Occupant_00655850
+// the part of the connection in front of its model, with the vtables of two more bases at +0x34 and +0x38
+class cUndergroundOccupant_00655850 : public cSC4Occupant
 {
 public:
-	V32 V8 V2
-	virtual void vfn_0xA8_00655850(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
-	char pad_0x04[0x2b];
-	unsigned char flags;                               // +0x2f
-	char pad_0x30[0xc];
+	V4 V4                                              // slots 34 to 41
+	virtual void vfn_0xA8_00655850(cS3DVector3 *low, cS3DVector3 *high);
+	int pad_0x34[2];
 };
 struct cRenderPart_00655850 : virtual cIS3DModelInstance {};
 
-class cSC4UndergroundConnectionOccupant_00655850 : public cSC4Occupant_00655850, public cRenderPart_00655850
+class cSC4UndergroundConnectionOccupant_00655850 : public cUndergroundOccupant_00655850, public cRenderPart_00655850
 {
 public:
 	char pad_0x40[0x24];
@@ -289,7 +288,7 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 	{
 		boundsSet = true;
 		vfn_0xA8_00655850(&low, &high);
-		if (flags & 2)
+		if (occupantFlags & 2)
 			g3DRender_00655850->ChangeModel(this, 3);
 	}
 }

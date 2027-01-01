@@ -2,13 +2,11 @@
 #include <algorithm>
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZSerializable.h"
-#include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
-#include "gzcom.h"
+#include "cIGZMessageTarget2.h"
 #include "cS3DVector2.h"
 #include "cISTETerrain.h"
-#include "cISCPropertyHolder.h"
+#include "cSC4Occupant.h"
 
 struct cTextureSize { unsigned int width, height; };
 
@@ -41,20 +39,16 @@ extern cISC4OccupantManager *gOccupantManager;
 extern float gDecalHeights[][4];
 
 class cISC4TextDecalOccupant : public cIGZUnknown {};
-class cSC4Occupant : public cISCPropertyHolder, public cIGZSerializable, public cISC4Occupant
-{
-public:
-	char pad_0x0c[0x3c - 0x0c];
-	cS3DVector3 boundsMin;                     // +0x3c, +0x40 in the text decal
-	cS3DVector3 boundsMax;
-	char pad_0x54[0x7c - 0x54];
-};
+class cTextDecalPart : public cIGZUnknown {};      // 24 slots, class table 0x00AA5620
 
-class cSC4TextDecalOccupant : public cISC4TextDecalOccupant, public cSC4Occupant
+class cSC4TextDecalOccupant : public cISC4TextDecalOccupant, public cTextDecalPart, public cIGZMessageTarget2, public cSC4Occupant
 {
 public:
 	void UpdateDecal();
 
+	cS3DVector3 boundsMin;                     // +0x40
+	cS3DVector3 boundsMax;
+	char pad_0x58[0x80 - 0x58];
 	float size;                                // +0x80
 	int decalId;
 	int shadowId;
