@@ -6,6 +6,7 @@
 #include "cISC4DemandSimulator.h"
 #include "cISCPropertyHolder.h"
 #include "SC4Percentage.h"
+#include "cSC4ResponseCurve.h"
 
 // The game's STLport takes the fill value of resize by reference (0x5BE170 and 0x5ABD50 receive a pointer).
 template <class T> struct cGameVector_006B78B0 : std::vector<T>
@@ -24,19 +25,6 @@ void *operator new(size_t size);                                      // 0x005E5
 void operator delete(void *memory);                                   // 0x005E5620
 
 typedef std::vector<SC4Point<float> > tCurvePoints_006B78B0;
-
-class cISCProperty;
-
-class cSC4ResponseCurve_006B78B0
-{
-public:
-	cSC4ResponseCurve_006B78B0();                                              // 0x007D0410
-	uint32_t SetResponseCurveData(const tCurvePoints_006B78B0 &newPoints);     // 0x005F4480
-	uint32_t SetResponseCurveData(cISCProperty *property);            // 0x005F4620
-private:
-	tCurvePoints_006B78B0 points;
-	int i0x0c;
-};
 
 class cISCProperty
 {
@@ -71,27 +59,27 @@ private:
 	uint8_t m0x45;
 	uint8_t m0x46;
 	bool m0x47;
-	cSC4ResponseCurve_006B78B0 *mCurve0x48;
-	cSC4ResponseCurve_006B78B0 *mCurve0x4c;
-	std::vector<cSC4ResponseCurve_006B78B0 *> mCurves0x50;
-	cSC4ResponseCurve_006B78B0 *mCurve0x5c;
-	cSC4ResponseCurve_006B78B0 *mCurve0x60;
-	cSC4ResponseCurve_006B78B0 *mCurve0x64;
-	cSC4ResponseCurve_006B78B0 *mCurve0x68;
-	cSC4ResponseCurve_006B78B0 *mCurve0x6c;
-	cSC4ResponseCurve_006B78B0 *mCurve0x70;
-	cSC4ResponseCurve_006B78B0 *mCurve0x74;
-	cSC4ResponseCurve_006B78B0 *mCurve0x78;
-	cSC4ResponseCurve_006B78B0 *mCurve0x7c;
-	cSC4ResponseCurve_006B78B0 *mCurve0x80;
-	cSC4ResponseCurve_006B78B0 *mCurve0x84;
-	cSC4ResponseCurve_006B78B0 *mCurve0x88;
-	cSC4ResponseCurve_006B78B0 *mCurve0x8c;
+	cSC4ResponseCurve *mCurve0x48;
+	cSC4ResponseCurve *mCurve0x4c;
+	std::vector<cSC4ResponseCurve *> mCurves0x50;
+	cSC4ResponseCurve *mCurve0x5c;
+	cSC4ResponseCurve *mCurve0x60;
+	cSC4ResponseCurve *mCurve0x64;
+	cSC4ResponseCurve *mCurve0x68;
+	cSC4ResponseCurve *mCurve0x6c;
+	cSC4ResponseCurve *mCurve0x70;
+	cSC4ResponseCurve *mCurve0x74;
+	cSC4ResponseCurve *mCurve0x78;
+	cSC4ResponseCurve *mCurve0x7c;
+	cSC4ResponseCurve *mCurve0x80;
+	cSC4ResponseCurve *mCurve0x84;
+	cSC4ResponseCurve *mCurve0x88;
+	cSC4ResponseCurve *mCurve0x8c;
 	int m0x90;
 	int m0x94;
 	int m0x98;
 	bool m0x9c;
-	cGameVector_006B78B0<cSC4ResponseCurve_006B78B0> mCurves0xa0;
+	cGameVector_006B78B0<cSC4ResponseCurve> mCurves0xa0;
 	uint8_t m0xac;
 	uint8_t m0xad;
 	uint8_t m0xae;
@@ -113,7 +101,7 @@ private:
 		if (property) \
 		{ \
 			if (!curve) \
-				curve = new cSC4ResponseCurve_006B78B0; \
+				curve = new cSC4ResponseCurve; \
 			curve->SetResponseCurveData(property); \
 		} \
 		else if (curve) \

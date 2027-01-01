@@ -4,6 +4,7 @@
 #include <list>
 #include <hash_map>
 #include "cISC4WeatherSimulator.h"
+#include "cSC4ResponseCurve.h"
 // cl keeps the changed rectangle in registers in 0x749850 only when it can see that no callee holds on to its
 // address, so all of those bodies are here. They do what the functions at those addresses do, but not all of
 // them are byte-exact in this file (0x7440C0 is still open).
@@ -48,17 +49,10 @@ inline void cRZRect::SetUnion(const cRZRect &a, const cRZRect &b)
 	bottom = a.bottom > b.bottom ? a.bottom : b.bottom;
 }
 
-class cSC4ResponseCurve_00749850
-{
-public:
-	float GetOutputValue(float input);                  // 0x5F4250
-private:
-	char pad_0x00[0x10];
-};
 struct tSurfaceCoverInfo_00749850                                       // how one land texture spreads, per zoom level
 {
 	float strength;
-	cSC4ResponseCurve_00749850 falloff[5];
+	cSC4ResponseCurve falloff[5];
 	int cellRadius[5];
 	float radius[5];
 };
@@ -104,7 +98,7 @@ inline int FloorToInt_00749850(float value)
 struct tBrushSet_00749850
 {
 	float strength;
-	cSC4ResponseCurve_00749850 falloff[5];            // +0x04, one per brush size
+	cSC4ResponseCurve falloff[5];            // +0x04, one per brush size
 	int radii[5];                            // +0x54
 };
 typedef std::hash_map<uint32_t, tBrushSet_00749850> BrushMap_00749850;

@@ -2,11 +2,11 @@
 #include <set>
 #include "cRZRandom.h"
 #include "cRZTimer.h"
+#include "cSC4ResponseCurve.h"
 struct cRZUnknown { cRZUnknown(); virtual ~cRZUnknown(); virtual void u1_0057AD90(); int rc; };
 struct FireI0_0057AD90 { virtual void a0_0057AD90(); };
 struct FireI1_0057AD90 { virtual void b0_0057AD90(); };
 struct FireI2_0057AD90 { virtual void c0_0057AD90(); };
-struct cSC4ResponseCurve_0057AD90 { cSC4ResponseCurve_0057AD90(); char d[0x10]; };
 template <class T> struct AlC_0057AD90_0057AD90 : std::allocator<T> {
     template <class U> struct rebind { typedef AlC_0057AD90_0057AD90<U> other; };
     AlC_0057AD90_0057AD90() {}
@@ -21,8 +21,8 @@ struct cSC4DisasterInstanceFire_0057AD90 : cRZUnknown, FireI0_0057AD90, FireI1_0
     bool f54;
     int f58, f5c_0057AD90, f60_0057AD90, f64_0057AD90, f68_0057AD90, f6c_0057AD90, f70_0057AD90, f74_0057AD90, f78_0057AD90;
     int pad_0x7c;
-    struct RC_0057AD90 { int n; cSC4ResponseCurve_0057AD90 c; RC_0057AD90() : n(0) {} } rc80;
-    cSC4ResponseCurve_0057AD90 curve94, curvea4, curveb4;
+    struct RC_0057AD90 { int n; cSC4ResponseCurve c; RC_0057AD90() : n(0) {} } rc80;
+    cSC4ResponseCurve curve94, curvea4, curveb4;
     char pad_0xc4;
     bool fc5_0057AD90;
     int fc8_0057AD90, fcc_0057AD90, fd0_0057AD90, fd4_0057AD90, fd8_0057AD90, fdc_0057AD90;

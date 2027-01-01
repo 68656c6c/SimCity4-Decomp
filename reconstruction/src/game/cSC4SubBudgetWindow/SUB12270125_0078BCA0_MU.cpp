@@ -6,6 +6,7 @@
 #include "cISC4DepartmentBudget.h"
 #include "cIGZWinCombo.h"
 #include "cSLString.h"
+#include "SC4Percentage.h"
 
 class cISC4BudgetItem_0078BCA0
 {
@@ -50,11 +51,6 @@ public:
 	virtual void End(int a, int b);   // 0x94
 	virtual void vfn_0x98_0078BCA0();
 	virtual bool TestFlag(uint32_t f);   // 0x9c
-};
-struct SC4Percentage
-{
-	SC4Percentage(float v) : value(v) {}
-	float value;
 };
 #include <vector>
 struct cSC4BudgetSliderItem_0078BCA0

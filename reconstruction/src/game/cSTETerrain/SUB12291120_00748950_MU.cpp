@@ -4,10 +4,7 @@
 #include <list>
 #include <hash_map>
 #include "cSTETerrainVertex.h"
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+#include "cSC4ResponseCurve.h"
 
 struct cCellRect_00748950
 {
@@ -32,17 +29,10 @@ struct cCellRect_00748950
 	}
 };
 
-struct cSC4ResponseCurve_00748950
-{
-	std::vector<float> points;
-	int field_0xc;
-	float GetOutputValue(float value);             // 0x005F4250
-};
-
 struct tBrushSet_00748950
 {
 	float strength;
-	cSC4ResponseCurve_00748950 falloff[5];            // +0x04, one per brush size
+	cSC4ResponseCurve falloff[5];            // +0x04, one per brush size
 	int radii[5];                            // +0x54
 };
 typedef std::hash_map<uint32_t, tBrushSet_00748950> BrushMap_00748950;

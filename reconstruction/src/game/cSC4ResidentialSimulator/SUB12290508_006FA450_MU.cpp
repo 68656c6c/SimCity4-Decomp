@@ -10,6 +10,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
+#include "cSC4ResponseCurve.h"
 extern const float gVectorZero_00B4AF94_006FA450;                       // 0xB4AF94
 struct cS3DVector3_006FA450
 {
@@ -47,11 +48,6 @@ struct cS3DTransform
 		serial = 1;
 	}
 };
-struct cSC4ResponseCurve_006FA450
-{
-	char data[0x10];
-	float GetOutputValue(float x) const;                                // 0x5F4250
-};
 // TODO(layout): names follow the use in this function
 struct sResidentTuning_006FA450
 {
@@ -67,7 +63,7 @@ struct sResidentTuning_006FA450
 	float buzzardHeight;                                       // +0x34
 	float buzzardHeightJitter;                                 // +0x38
 	float buzzardChance;                                       // +0x3c, percent
-	cSC4ResponseCurve_006FA450 pollutionEffect[3];                      // +0x40
+	cSC4ResponseCurve pollutionEffect[3];                      // +0x40
 };
 template <class T> class cSC4SimGrid_006FA450
 {
