@@ -17,7 +17,7 @@ __forceinline void SendNote_0040F710(cIGZUnknown *target, uint32_t type, uint32_
 		msg->AddRef();
 	msg->SetType(type);
 	msg->SetIGZUnknown(self);
-	msg->SetData1((void *)data);
+	msg->SetData1(data);
 	gMessageServer_0040F710->MessagePost(msg, false);
 	msg->Release();
 }

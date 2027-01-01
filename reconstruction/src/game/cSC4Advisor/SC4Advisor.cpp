@@ -260,8 +260,8 @@ void cSC4AdvisorBase::post_self_update(uint32_t a, uint32_t b)
 	if (msg)
 		msg->AddRef();
 	msg->SetType(0xCA8F3DB6);
-	msg->SetData1(reinterpret_cast<void *>(a));
-	msg->SetData2(reinterpret_cast<void *>(b));
+	msg->SetData1(a);
+	msg->SetData2(b);
 	gMessageServer->GeneralMessagePostToTarget(msg, static_cast<cIGZMessageTarget2 *>(this));
 	msg->Release();
 }
@@ -278,7 +278,7 @@ static void sNotify(bool post, cIGZUnknown *target, uint32_t type, uint32_t data
 		msg->AddRef();
 	msg->SetType(type);
 	msg->SetIGZUnknown(self);
-	msg->SetData1(reinterpret_cast<void *>(data));
+	msg->SetData1(data);
 	if (post)
 		gMessageServer->MessagePost(msg, false);
 	else
@@ -697,7 +697,7 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	{
 	case 0x4A92ECEF:
 	{
-		uint32_t guid = reinterpret_cast<uint32_t>(static_cast<cIGZMessage2Standard *>(msg)->GetData1());
+		uint32_t guid = static_cast<cIGZMessage2Standard *>(msg)->GetData1();
 		cISC4Advice *advice = 0;
 		std::vector<cAdviceInfo>::iterator it = mAdvices.begin();
 		if (it != mAdvices.end())
@@ -730,7 +730,7 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	}
 	case 0x4A91DD6E:
 	{
-		uint32_t guid = reinterpret_cast<uint32_t>(static_cast<cIGZMessage2Standard *>(msg)->GetData1());
+		uint32_t guid = static_cast<cIGZMessage2Standard *>(msg)->GetData1();
 		std::vector<cAdviceInfo>::iterator it = mAdvices.begin();
 		int32_t index;
 		if (guid != mID)
@@ -791,7 +791,7 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	}
 	case 0xEA917750:
 	{
-		bool on = reinterpret_cast<uint32_t>(static_cast<cIGZMessage2Standard *>(msg)->GetData1()) != 0;
+		bool on = static_cast<cIGZMessage2Standard *>(msg)->GetData1() != 0;
 		for (std::vector<cAdviceInfo>::iterator it = mAdvices.begin(); it != mAdvices.end(); ++it)
 			it->advice->SetFlags(0x200, on);
 	}

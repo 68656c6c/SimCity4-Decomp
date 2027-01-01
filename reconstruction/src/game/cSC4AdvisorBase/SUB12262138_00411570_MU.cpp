@@ -5,49 +5,7 @@
 #include "cISC4Occupant.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
-
-class cRZMessage2Standard_00411570 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_00411570();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType_00411570(uint32_t type);                 // +0x14
-	virtual bool OpEq_00411570(const cRZMessage2Standard_00411570 &other) const;
-	virtual bool OpLess_00411570(const cRZMessage2Standard_00411570 &other) const;
-	virtual bool GetHasData1_00411570() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1_00411570(uint32_t data);                // +0x2C
-	virtual void SetVoid1_00411570(void *data);
-	virtual bool GetHasData2_00411570() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2_00411570() const;
-	virtual void SetData2_00411570(uint32_t data);                // +0x40
-	virtual void SetVoid2_00411570(void *data);
-	virtual bool GetHasData3_00411570() const;
-	virtual uint32_t GetData3_00411570() const;
-	virtual void *GetVoid3_00411570() const;
-	virtual void SetData3_00411570(uint32_t data);
-	virtual void SetVoid3_00411570(void *data);
-	virtual bool GetHasData4_00411570() const;
-	virtual uint32_t GetData4_00411570() const;
-	virtual void *GetVoid4_00411570() const;
-	virtual void SetData4_00411570(uint32_t data);
-	virtual void SetVoid4_00411570(void *data);
-	virtual bool GetHasString_00411570() const;
-	virtual bool GetString_00411570(uint32_t iid, void **outPtr);
-	virtual void SetString_00411570(cIGZString *str);
-	virtual bool GetHasIGZUnknown_00411570() const;
-	virtual cIGZUnknown *GetIGZUnknown_00411570();
-	virtual void SetIGZUnknown_00411570(cIGZUnknown *unknown);    // +0x84
-};
+#include "cIGZMessage2Standard.h"
 
 // ---- the interfaces used here (slots not used are placeholders)
 class cISCPropertyHolder;
@@ -104,7 +62,7 @@ public:
 #pragma code_seg(".text$00411570")
 bool cSC4AdvisorBase::DoMessage(cIGZMessage2 *message)
 {
-	cRZMessage2Standard_00411570 *standardMessage = (cRZMessage2Standard_00411570 *)message;
+	cIGZMessage2Standard *standardMessage = static_cast<cIGZMessage2Standard *>(message);
 	switch ((int32_t)standardMessage->GetType())
 	{
 	case 0xC2C09554:

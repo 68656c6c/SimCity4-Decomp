@@ -71,7 +71,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 	{
 		SetLightingUpdateRect_00757560(0);
 		AddDirtyRect_00757560(0);
-		uint32_t value = reinterpret_cast<uint32_t>(message->GetData2());
+		uint32_t value = message->GetData2();
 		field_0x44 = *reinterpret_cast<float *>(&value);
 		break;
 	}

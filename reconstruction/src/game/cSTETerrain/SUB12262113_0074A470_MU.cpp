@@ -110,7 +110,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 	switch (type)
 	{
 	case 0x470bd214:
-		DoErosion_0074A470(reinterpret_cast<int>(message->GetData1()), false);
+		DoErosion_0074A470(message->GetData1(), false);
 		GetCityVertRect_0074A470(&erodedArea);
 		RedisplayTerrain_0074A470(1, 1, &erodedArea, 1);
 		return true;
@@ -273,7 +273,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 		break;
 	}
 	case 0x86ad10ee:
-		DoAnimationTick_0074A470(reinterpret_cast<int>(message->GetData2()));
+		DoAnimationTick_0074A470(message->GetData2());
 		break;
 	case 0x66956816:
 	case 0x6716a4e6:

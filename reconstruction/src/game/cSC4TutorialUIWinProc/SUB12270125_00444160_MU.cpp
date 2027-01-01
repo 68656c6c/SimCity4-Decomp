@@ -8,6 +8,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4App.h"
 #include "cIGZWin.h"
+#include "cRZMessage2Standard.h"
 
 struct cGZWinMessage_00444160
 {
@@ -16,21 +17,6 @@ struct cGZWinMessage_00444160
 	uint32_t data;
 };
 
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                         // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0C_00444160(); virtual void vfn_0x10_00444160();
-	virtual void SetType(uint32_t type);   // +0x14
-	virtual void vfn_0x18_00444160(); virtual void vfn_0x1C_00444160(); virtual void vfn_0x20_00444160(); virtual void vfn_0x24(); virtual void vfn_0x28_00444160();
-	virtual void SetData1(uint32_t data);   // +0x2C
-private:
-	char pad_0x04[0x2C - 4];
-};
 extern cIGZMessageServer2 *gMessageServer2_00444160;   // 0x00B43CCC
 extern cISC4Simulator *gService_00B43D5C_00444160;
 extern cISC4App *gSC4App_00444160;   // 0x00B43C94
@@ -146,7 +132,7 @@ bool cSC4TutorialUIWinProc_00444160::DoWinProcMessage(cIGZWin *window, cGZWinMes
 							if (message->data == 0x6AAEEC41)
 							{
 								task->vfn_0x40();
-								cRZAutoRefCount<cIGZMessage2> notification_00444160(new cIGZMessage2);
+								cRZAutoRefCount<cRZMessage2Standard> notification_00444160(new cRZMessage2Standard);
 								notification_00444160->SetType(0xAA3840E6);
 								notification_00444160->SetData1(!mFlag_0x3B);
 								gMessageServer2_00444160->MessageSend(notification_00444160);

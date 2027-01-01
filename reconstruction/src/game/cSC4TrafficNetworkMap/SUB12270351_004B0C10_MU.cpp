@@ -78,8 +78,8 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 		break;
 	case 0x86ad10ee:
 	{
-		uint32_t first = reinterpret_cast<uint32_t>(message->GetData2());
-		uint32_t second = reinterpret_cast<uint32_t>(message->GetData3());
+		uint32_t first = message->GetData2();
+		uint32_t second = message->GetData3();
 		UpdateRegion_004B0C10(first, second);
 		break;
 	}

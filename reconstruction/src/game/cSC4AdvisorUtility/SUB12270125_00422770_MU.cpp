@@ -6,51 +6,9 @@
 #include "cISC4AdvisorSystem.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "cIGZMessage2Standard.h"
 
 cIGZCOM *GZCOM();
-
-class cRZMessage2Standard_00422770 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_00422770();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType_00422770(uint32_t type);                 // +0x14
-	virtual bool OpEq_00422770(const cRZMessage2Standard_00422770 &other) const;
-	virtual bool OpLess_00422770(const cRZMessage2Standard_00422770 &other) const;
-	virtual bool GetHasData1_00422770() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1_00422770(uint32_t data);                // +0x2C
-	virtual void SetVoid1_00422770(void *data);
-	virtual bool GetHasData2_00422770() const;
-	virtual uint32_t GetData2_00422770() const;
-	virtual void *GetVoid2_00422770() const;
-	virtual void SetData2_00422770(uint32_t data);                // +0x40
-	virtual void SetVoid2_00422770(void *data);
-	virtual bool GetHasData3_00422770() const;
-	virtual uint32_t GetData3_00422770() const;
-	virtual void *GetVoid3_00422770() const;
-	virtual void SetData3_00422770(uint32_t data);
-	virtual void SetVoid3_00422770(void *data);
-	virtual bool GetHasData4_00422770() const;
-	virtual uint32_t GetData4_00422770() const;
-	virtual void *GetVoid4_00422770() const;
-	virtual void SetData4_00422770(uint32_t data);
-	virtual void SetVoid4_00422770(void *data);
-	virtual bool GetHasString_00422770() const;
-	virtual bool GetString_00422770(uint32_t iid, void **outPtr);
-	virtual void SetString_00422770(cIGZString *str);
-	virtual bool GetHasIGZUnknown_00422770() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown_00422770(cIGZUnknown *unknown);    // +0x84
-};
 
 extern cISC4AdvisorSystem *gAdvisorSys;   // 0x00B207C0
 
@@ -91,7 +49,7 @@ protected:
 #pragma code_seg(".text$00422770")
 bool cSC4AdvisorUtility_00422770::DoMessage(cIGZMessage2 *message)
 {
-	cRZMessage2Standard_00422770 *standardMessage = reinterpret_cast<cRZMessage2Standard_00422770 *>(message);
+	cIGZMessage2Standard *standardMessage = static_cast<cIGZMessage2Standard *>(message);
 	cISC4AdvisorSystem *advisorSystem = gAdvisorSys;
 	switch (standardMessage->GetType())
 	{

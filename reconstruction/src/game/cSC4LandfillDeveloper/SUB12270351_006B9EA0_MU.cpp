@@ -179,21 +179,21 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 		case 0x07699455:
 		{
 			int data1 = reinterpret_cast<int>(message->GetVoid2());
-			FUN_006b9ac0_006B9EA0(data1, reinterpret_cast<int>(message->GetData3()));
+			FUN_006b9ac0_006B9EA0(data1, message->GetData3());
 			return true;
 		}
 
 		case 0x278e6003:
 			if (!mZones.empty())
 			{
-				uint32_t corner1 = reinterpret_cast<uint32_t>(message->GetData1());
-				uint32_t corner2 = reinterpret_cast<uint32_t>(message->GetData2());
+				uint32_t corner1 = message->GetData1();
+				uint32_t corner2 = message->GetData2();
 				cCellRect cells;
 				cells.left = (corner1 >> 16) - 1;
 				cells.top = (corner2 >> 16) - 1;
 				cells.right = (unsigned short)corner1;
 				cells.bottom = (unsigned short)corner2;
-				int kind = reinterpret_cast<int>(message->GetData4());
+				int kind = message->GetData4();
 				int lastX = mCity->CellCountX() - 1;
 				int lastZ = mCity->CellCountZ() - 1;
 				if (cells.left < 0)

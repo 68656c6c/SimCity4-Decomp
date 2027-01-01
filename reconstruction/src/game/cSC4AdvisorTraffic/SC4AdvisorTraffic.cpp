@@ -5,49 +5,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
-
-class cRZMessage2Standard : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);                // +0x40
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
+#include "cIGZMessage2Standard.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -133,7 +91,7 @@ bool cSC4AdvisorTraffic::Shutdown()
 #pragma code_seg(".text$0041D250")
 bool cSC4AdvisorTraffic::DoMessage(cIGZMessage2 *pmsg)
 {
-	cRZMessage2Standard *msg = (cRZMessage2Standard *)pmsg;
+	cIGZMessage2Standard *msg = static_cast<cIGZMessage2Standard *>(pmsg);
 	switch (msg->GetType())
 	{
 	case 0x4C04DE69:

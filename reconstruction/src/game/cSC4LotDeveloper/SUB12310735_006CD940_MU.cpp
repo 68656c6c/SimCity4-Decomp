@@ -61,13 +61,13 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	{
 	case 0x8a07ae00:   // the power of the cells of a rectangle has changed
 	{
-		cRZRect cells(reinterpret_cast<int>(msg->GetData1()), reinterpret_cast<int>(msg->GetData2()),
-			reinterpret_cast<int>(msg->GetData3()), reinterpret_cast<int>(msg->GetData4()));
+		cRZRect cells(msg->GetData1(), msg->GetData2(),
+			msg->GetData3(), msg->GetData4());
 		UpdateRegion(cells);
 		break;
 	}
 	case 0x44778234:   // day or night
-		switch (reinterpret_cast<int>(msg->GetData2()))
+		switch (msg->GetData2())
 		{
 		case 1:
 			if (DAT_00b43dbc_006CD940->GetVisualTimeMode() == 1)
@@ -127,7 +127,7 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 		break;
 	case 0x99ef1142:
 	{
-		uint32_t occupantType = reinterpret_cast<uint32_t>(msg->GetData3());
+		uint32_t occupantType = msg->GetData3();
 		if (occupantType == 0x278128a0)
 			DoOccupantInserted(msg->GetVoid1());
 		else if (occupantType == 0xc772bf98)
@@ -140,11 +140,11 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	case 0x86ad10ee:
 		if (mNightMode == 0)
 			return false;
-		DoAnimationTick(reinterpret_cast<uint32_t>(msg->GetData2()) / 1000);
+		DoAnimationTick(msg->GetData2() / 1000);
 		break;
 	case 0x99ef1143:
 	{
-		uint32_t occupantType = reinterpret_cast<uint32_t>(msg->GetData3());
+		uint32_t occupantType = msg->GetData3();
 		if (occupantType != 0x278128a0)
 		{
 			if (occupantType == 0xc772bf98)
@@ -177,8 +177,8 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	}
 	case 0xe8bda2e7:   // the state of a lot has changed
 	{
-		int what = reinterpret_cast<int>(msg->GetData1());
-		int state = reinterpret_cast<int>(msg->GetData2());
+		int what = msg->GetData1();
+		int state = msg->GetData2();
 		bool updateTexture = state == 3 || state == 4;
 		bool addObjects = what == 2 && state == 3;
 		if (!updateTexture && !addObjects)
