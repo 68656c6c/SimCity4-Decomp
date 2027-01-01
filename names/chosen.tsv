@@ -4567,3 +4567,40 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	00825688	FUN_00825688_00825688	nEAMad::SkipBits		nothing	none		4.cf51.3
 2027-01-01	008256E8	FUN_008256e8_008256E8	nEAMad::DecodeBlock		nothing	none		4.cf51.3
 2027-01-01	00825888	FUN_00825888_00825888	nEAMad::PackPixels		nothing	none		4.cf51.3
+2027-01-01	00740BB0	cSTETerrain::ComputeSpans	cSTETerrain::ComputeSpansForRectangle	cSTETerrain::ComputeSpansForRectangle	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00741CB0	cSTETerrain_00741CB0::IsPointHidden	cSTETerrain::IsPointHidden	cSTETerrain::IsPointHidden	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00742440	cSTETerrain::ApplyToCells	cSTETerrain::ApplySquareBrush	cSTETerrain::ApplyBrushAtLocation	plain function, similar body, class fits neighbours	none		4.cf51.3
+2027-01-01	00742F60	cSTETerrain_00742F60::GetTextureFamilyMember	cSTETerrain::GetTextureFamilyMember	cSTETerrain::GetTextureFamilyMember	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00743460	cSTETerrain_00743460::vfn_0x114	cSTETerrain::RedisplayTerrain	cSTETerrain::RedisplayTerrain	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00743550	cSTETerrain_00743550::SetSeaLevel	cSTETerrain::SetSeaLevel	cSTETerrain::SetSeaLevel	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00743FA0	cSTETerrain_00743FA0::CellHasWater	cSTETerrain::CellHasWater	cSTETerrain::CellHasWater	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00744760	cSTETerrain_00744760::GetNeighborWithLowestWaterLevel	cSTETerrain::GetNeighborWithLowestWaterLevel	cSTETerrain::GetNeighborWithLowestWaterLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00745DE0	cSTETerrain_00745DE0::BrushFnSmoothen	cSTETerrain::BrushFnSmoothen		nothing	none		4.cf51.3
+2027-01-01	00746440	cSTETerrain_00746440::ChangeTerrainLevel	cSTETerrain::ChangeTerrainLevel	cSTETerrain::ChangeTerrainLevel	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007467F0	cSTETerrain_00744760::DoFloodFlowStep	cSTETerrain::DoFloodFlowStep	cSTETerrain::DoFloodFlowStep	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00746AD0	cSTETerrain_00746AD0::DoWaterErosion	cSTETerrain::DoWaterErosion	cSTETerrain::DoWaterErosion	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00747510	cSTETerrain_00747510::StartFlood	cSTETerrain::IsGoodWaveProducerLocation	cSTETerrain::IsGoodWaveProducerLocation	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007482C0	cSTETerrain_00742F60::DecideSurfaceCover	cSTETerrain::DecideSurfaceCover	cSTETerrain::DecideSurfaceCover	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0074A220	cSTETerrain_0074A220::CreateFlatAreas	cSTETerrain::CreateFlatAreas	cSTETerrain::CreateFlatAreas	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0074B0D0	cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation	cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation	cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	0074D010	cSTETerrain_0074D010::GetNeighborEdgeHeights	cSTETerrain::ComputeEdgeVerticesToReconcile	cSTETerrain::ComputeEdgeVerticesToReconcile	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	0074D730	cSTETerrain_0074D730::ApplyBrushComponents	cSTETerrain::ApplyBrushComponents	cSTETerrain::ApplyBrushComponents	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0074F0E0	cSTETerrain_0074F0E0::ApplyBrush	cSTETerrain::ApplyBrush	cSTETerrain::ApplyBrush	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E6A00	cSC4View3DWin_007E6A00_007E6A00::GZOnMouseDownR	cSC4View3DWin::GZOnMouseDownR	cSC4View3DWin::GZOnMouseDownR	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007E6B50	G287_W_007E6B50::Run	cSC4View3DWin::GZOnMouseWheel	cSC4View3DWin::GZOnMouseWheel	archive pair	likely	0.927	4.cf51.3
+2027-01-01	007E70C0	G164W_007E70C0::DoDayNight	cSC4View3DWin::DoDayNightMenu	cSC4View3DWin::DoDayNightMenu	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007E97A0	G11D5::Obliterated	cSC4View3DWin::DoCityObliterated	cSC4View3DWin::DoCityObliterated	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007E9DB0	View_007E9DB0::Invoke	cSC4View3DWin::InvokeDisaster	cSC4View3DWin::InvokeDisaster	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EA6E0	cSC4View3DWin_007EA6E0::UpdateSimulationClock	cSC4View3DWin::UpdateSimulationClock	cSC4View3DWin::UpdateSimulationClock	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007EA810	cSC4View3DWin_007EA810::Update24HourClockHover	cSC4View3DWin::Update24HourClockHover	cSC4View3DWin::Update24HourClockHover	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EAEB0	cSC4View3DWin_007EAEB0::InvokeTertiaryMenu	cSC4View3DWin::InvokeTertiaryMenu	cSC4View3DWin::InvokeTertiaryMenu	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EB320	cSC4View3DWin_007EB320::DoEstablishCityDialog	cSC4View3DWin::DoEstablishCityDialog	cSC4View3DWin::DoEstablishCityDialog	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EBB20	View_007EBB20::Update	cSC4View3DWin::UpdateMissionProgress	cSC4View3DWin::UpdateMissionProgress	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007EC2D0	View_007EC2D0_007EC2D0::Cmd	cSC4View3DWin::DoPanelCommandGUI	cSC4View3DWin::DoPanelCommandGUI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007EC740	G171_T_007EC740::On	cSC4View3DWin::DoZoningMenu	cSC4View3DWin::DoZoningMenu	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007ECDA0	SetRenderProperty	cSC4View3DWin::SetRenderProperties	cSC4View3DWin::SetRenderProperties	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F1640	cSC4View3DWin_007F1640::AddBackgroundImageToRenderer	cSC4View3DWin::AddBackgroundImageToRenderer	cSC4View3DWin::AddBackgroundImageToRenderer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007F3510	cSC4View3DWin_007F3510::ProcessCheatCode	cSC4View3DWin::ProcessCheatCode	cSC4View3DWin::ProcessCheatCode	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	007F3E50	cSC4View3DWin_007F3E50::DoMessage	cSC4View3DWin::DoMessage	cSC4View3DWin::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F53C0	cSC4View3DWin_007F53C0::DoMessage	cSC4View3DWin::DoMessage	cSC4View3DWin::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	007F58E0	cSC4View3DWin_007F58E0::DoMessage	cSC4View3DWin::DoMessage	cSC4View3DWin::DoMessage	archive pair	likely	0.927	4.cf51.3

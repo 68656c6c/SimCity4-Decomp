@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSTETerrain/SUB12271609_00746AD0_MU.cpp placed at their original addresses (tools/check.py)
-S ?diagonalScale@?1??DoWaterErosion@cSTETerrain_00746AD0@@QAEXPBUcRZRect@@H@Z@4MA .bss$00B4BD84
-S ?$S1@?1??DoWaterErosion@cSTETerrain_00746AD0@@QAEXPBUcRZRect@@H@Z@4IA .bss$00B4BD88
+S ?diagonalScale@?1??DoWaterErosion@cSTETerrain@@QAEXABU?$SC4Rect@H@@H@Z@4MA .bss$00B4BD84
+S ?$S1@?1??DoWaterErosion@cSTETerrain@@QAEXABU?$SC4Rect@H@@H@Z@4IA .bss$00B4BD88
 R __real@3f000000
 R __real@00000000
 R __real@3ff0000000000000

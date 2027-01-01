@@ -4,7 +4,6 @@ R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_bump_up@_Bit_iterator_base@_STL@@QAEXXZ
 R ?_M_bump_down@_Bit_iterator_base@_STL@@QAEXXZ
 R ??_7cRZCellMapBool@@6B@
-R ??0cSC4CellRegion@@QAE@ABUtCellRect@@_N@Z
 R ??_7cSC4ViewLevelOccupantFilter@@6BcIGZSerializable@@@
 R ??_7cSC4ViewLevelOccupantFilter@@6BcISC4OccupantFilter@@@
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
