@@ -13981,7 +13981,7 @@
 00000000 X ?F@G47_00667B70@@QAE_NPAUG47A_00667B70@@PAUG47B_00667B70@@@Z  # src/game/_unsorted/GM47_00667B70_M.cpp
 00000000 X ?F@G47_00721950@@QAEXPAX@Z  # src/game/cSC4TrafficSimulator/GM47_00721950_M.cpp
 00000000 X ?Get@G47A_007413C0@@QAEMI@Z  # src/game/cSTETerrain/GM47_007413C0_M.cpp
-00000000 X ?F@G47B_007526A0@@QAE_NHHH@Z  # src/game/cSTETerrainView3D/GM47_007526A0_M.cpp
+00000000 X ?MarkSelected@cSTETerrainView3D@@UAE_NABU?$SC4Point@H@@H_N@Z  # src/game/cSTETerrainView3D/GM47_007526A0_M.cpp
 00000000 X ?Set@G47O_007A7080@@QAEXPAUG47R_007A7080@@@Z  # src/game/_unsorted/GM47_007A7080_M.cpp
 00000000 X ?G47_0080A700@@YAHH@Z  # src/game/_unsorted/GM47_0080A700_M.cpp
 00000000 X ?IsOrdinanceAvailable@G47P_0080D440@@QAE_NH@Z  # src/game/_unsorted/GM47_0080D440_M.cpp
@@ -14007,8 +14007,8 @@
 00000000 X ?Write@G46Y_006D5170@@QAE_NPAUG46Y_006D5170_Obj@@@Z  # src/game/_unsorted/GM46_006D5170_M.cpp
 00000000 X ?M@G46A_00739490@@QAE_NH@Z  # src/game/cSTEOverlayManager/GM46_00739490_M.cpp
 00000000 X ?Get@G46N_00744A80@@QAEMI@Z  # src/game/cSTETerrain/GM46_00744A80_M.cpp
-00000000 X ?M@G46B_00752680@@QAE_NHHH@Z  # src/game/cSTETerrainView3D/GM46_00752680_M.cpp
-00000000 X ?M@G46C_007526E0@@QAE_NHHHHHHH@Z  # src/game/cSTETerrainView3D/GM46_007526E0_M.cpp
+00000000 X ?MarkSelected@cSTETerrainView3D@@UAE_NAAU?$SC4Rect@H@@H_N@Z  # src/game/cSTETerrainView3D/GM46_00752680_M.cpp
+00000000 X ?MarkSelected@cSTETerrainView3D@@UAE_NABU?$SC4Point@H@@ABVcGZPersistResourceKey@@E_NIH2@Z  # src/game/cSTETerrainView3D/GM46_007526E0_M.cpp
 00000000 X ?Find@G46Z_0079A3F0@@QAEPAUG46Z_0079A3F0_Item@@H@Z  # src/game/cSC4WinCalloutBox/GM46_0079A3F0_M.cpp
 00000000 X ?IsOrdinanceEnabled@G46O_0080D3E0@@QAEHH@Z  # src/game/_unsorted/GM46_0080D3E0_M.cpp
 00000000 X ?G46D_00818DA0@@YAHHH@Z  # src/game/_unsorted/GM46_00818DA0_M.cpp
@@ -14029,8 +14029,8 @@
 00000000 X ?M@Vc_006312C0@@QAEXPBUEl_006312C0@@@Z  # src/game/cSC4NetworkTool/GM48_006312C0_M.cpp
 00000000 X ?M@C_00648BC0@@QAE_NXZ  # src/game/_unsorted/GM48_00648BC0_M.cpp
 00000000 X ?GetWaterLevel@C_00744980@@QAEMI@Z  # src/game/cSTETerrain/GM48_00744980_M.cpp
-00000000 X ?M@Ou_00752660@@QAE_NHHH@Z  # src/game/cSTETerrainView3D/GM48_00752660_M.cpp
-00000000 X ?M@Ou_007526C0@@QAE_NHHHHHHH@Z  # src/game/cSTETerrainView3D/GM48_007526C0_M.cpp
+00000000 X ?MarkSelected@cSTETerrainView3D@@UAE_NAAV?$vector@U?$SC4Point@H@@V?$allocator@U?$SC4Point@H@@@_STL@@@_STL@@H_N@Z  # src/game/cSTETerrainView3D/GM48_00752660_M.cpp
+00000000 X ?MarkSelected@cSTETerrainView3D@@UAE_NABU?$SC4Point@H@@ABVcGZPersistResourceKey@@E_NHE2@Z  # src/game/cSTETerrainView3D/GM48_007526C0_M.cpp
 00000000 X ?M@C_0077C380@@QAEXXZ  # src/game/_unsorted/GM48_0077C380_M.cpp
 00000000 X ?M@Vc_007C6FE0@@QAEXPBUEl_007C6FE0@@@Z  # src/game/cSC43DRender/GM48_007C6FE0_M.cpp
 00000000 X ?M@C_00802B30@@QAEXXZ  # src/game/_unsorted/GM48_00802B30_M.cpp
@@ -14702,7 +14702,7 @@
 00000000 X ?G75_005DBC10@@YA_NPAUG75_005DBC10_S_005DBC10@@@Z  # src/game/_unsorted/GM75_005DBC10_M.cpp
 00000000 X ?Fn@G75_006E8F50@@QAEHPAUG75_006E8F50_M_006E8F50@@@Z  # src/game/cSC4PortDeveloper/GM75_006E8F50_M.cpp
 00000000 X ?Shutdown@G75_007505C0@@QAE_NXZ  # src/game/cSTESelectedTerrainArea/GM75_007505C0_M.cpp
-00000000 X ?G75_007574A0@@YAXH@Z  # src/game/cSTETerrainView3D/GM75_007574A0_M.cpp
+00000000 X ?ChangeTerrainType@cSTETerrainView3D@@SAXH@Z  # src/game/cSTETerrainView3D/GM75_007574A0_M.cpp
 00000000 X ?Init@G75_0080C9B0@@QAE_NXZ  # src/game/cSC4OrdinanceSimple/GM75_0080C9B0_M.cpp
 00000000 X ?G78Inc_0040D4C0@@YAPAUG78N_0040D4C0@@PAU1@@Z  # src/game/std/GM78_0040D4C0_M.cpp
 00000000 X ?Remove@G78_0041D9B0@@QAEXPAUG78V_0041D9B0@@@Z  # src/game/cSC4AdvisorUIAdvisorWinProc/GM78_0041D9B0_M.cpp
@@ -14791,7 +14791,7 @@
 00000000 X ?Cv79_00687A70@@YG_NPAUSs79_00687A70@@@Z  # src/game/cSCBoolTextEntryView/GM79_00687A70_M.cpp
 00000000 X ?Daily@Bd79_0069B6D0@@QAEXH@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM79_0069B6D0_M.cpp
 00000000 X ?GetStaticFloraData@Fl79_006B1040@@QAEHH@Z  # src/game/cSC4FloraSimulator/GM79_006B1040_M.cpp
-00000000 X ?Read@Tv79_007527D0@@QAE_NPAURd79_007527D0@@@Z  # src/game/cSTETerrainView3D/GM79_007527D0_M.cpp
+00000000 X ?Read@cSTETerrainView3D@@UAE_NAAVcIGZIStream@@@Z  # src/game/cSTETerrainView3D/GM79_007527D0_M.cpp
 00000000 X ?GZOnMouseDownR@Wn79_007BFB60@@QAE_NHHI@Z  # src/game/cWinBMPView/GM79_007BFB60_M.cpp
 00000000 X ?Parse@Bl79_007E3B10@@QAEXPAXPAUAr79_007E3B10@@@Z  # src/game/nSCRes/GM79_007E3B10_M.cpp
 00000000 X ?C@Mb79_00800F60@@QAEPAU1@PBUV4_00800F60@@@Z  # src/game/cS3DMeshBuilder/GM79_00800F60_M.cpp
@@ -14867,7 +14867,7 @@
 00000000 X ?M@C86_005FB770@@QAE_NXZ  # src/game/SCLuaTableRef/GM86_005FB770_M.cpp
 00000000 X ?DoMessage@C86_00701F20@@QAE_NPAUM86_00701F20@@@Z  # src/game/cSC4SeaportDeveloper/GM86_00701F20_M.cpp
 00000000 X ?Read@C86_00745380@@QAE_NPAUI86_00745380@@@Z  # src/game/cSTETerrain/GM86_00745380_M.cpp
-00000000 X ?Write@C86_00752CD0@@QAE_NPAUI86_00752CD0@@@Z  # src/game/cSTETerrainView3D/GM86_00752CD0_M.cpp
+00000000 X ?Write@cSTETerrainView3D@@UAE_NAAVcIGZOStream@@@Z  # src/game/cSTETerrainView3D/GM86_00752CD0_M.cpp
 00000000 X ?M@C86_00774620@@QAEXXZ  # src/game/cSC4PickSimWinProc/GM86_00774620_M.cpp
 00000000 X ?M@C86_00775410@@QAEX_N@Z  # src/game/cSC4PickSimWinProc/GM86_00775410_M.cpp
 00000000 X ?QueryInterface@cSC4WinMiniMap_007A6650@@QAE_NIPAPAX@Z  # src/game/cSC4WinMiniMap/GM86_007A6650_M.cpp
@@ -14905,7 +14905,7 @@
 00000000 X ?DoMessage@G85_006AE070@@QAE_NPAUG85M_006AE070@@@Z  # src/game/cSC4FireProtectionSimulator/GM85_006AE070_M.cpp
 00000000 X ?SetAltitude@cSC4Lot_006BF5C0@@QAEXM@Z  # src/game/cSC4Lot/GM85_006BF5C0_M.cpp
 00000000 X ?M@G85_00740980@@QAEXI@Z  # src/game/cSTETerrain/GM85_00740980_M.cpp
-00000000 X ?M@G85_007572A0@@QAEXHH@Z  # src/game/cSTETerrainView3D/GM85_007572A0_M.cpp
+00000000 X ?DrawWaterLayers@cSTETerrainView3D@@QAEXPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z  # src/game/cSTETerrainView3D/GM85_007572A0_M.cpp
 00000000 X ?QueryInterface@G85_0079BAB0@@QAE_NIPAPAX@Z  # src/game/cSC4CheatCodeEntryDialog/GM85_0079BAB0_M.cpp
 00000000 X ?QueryInterface@G85_0079CF20@@QAE_NIPAPAX@Z  # src/game/cSC4WinIntroVideoScreen/GM85_0079CF20_M.cpp
 00000000 X ?M@G85_007B29E0@@QAEXXZ  # src/game/cSC4WinRegionView/GM85_007B29E0_M.cpp
@@ -15143,7 +15143,7 @@
 00000000 X ?GetProximityMap@G98_006F6F90@@QAEHH@Z  # src/game/cSC4ResidentialSimulator/GM98_006F6F90_M.cpp
 00000000 X ?HasDraftClearance@G98_0073CDB0@@QAE_NHH@Z  # src/game/_unsorted/GM98_0073CDB0_M.cpp
 00000000 X ?GetBrushExemplarID_007415D0@@YG_NIPAI@Z  # src/game/cSTETerrain/GM98_007415D0_M.cpp
-00000000 X ?GetDrawRows@G98_00752820@@QAEXPAH000@Z  # src/game/cSTETerrainView3D/GM98_00752820_M.cpp
+00000000 X ?GetDrawRows@cSTETerrainView3D@@QAEXPAH0PAPAH1@Z  # src/game/cSTETerrainView3D/GM98_00752820_M.cpp
 00000000 X ?ClipRectToViewport@G98_007C2C70@@QAE_NPAUG98_007C2C70R_007C2C70@@@Z  # src/game/cSC43DRender/GM98_007C2C70_M.cpp
 00000000 X ?BuildFrame@G98_007FC2E0@@QAEHI@Z  # src/game/_unsorted/GM98_007FC2E0_M.cpp
 00000000 X ??0G98_008090C0@@QAE@HHH@Z  # src/game/_unsorted/GM98_008090C0_M.cpp
@@ -15440,7 +15440,7 @@
 00000000 X ?PlopBuilding@G106S_00695570@@QAEHPAUG106A_00695570@@@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM106_00695570_M.cpp
 00000000 X ?GetDrawState@G106V_007366C0@@QAEIH@Z  # src/game/cSTEOverlayManager/GM106_007366C0_M.cpp
 00000000 X ?ClearCurrentSelections@G106S_00750CA0@@QAEXXZ  # src/game/cSTESelectedTerrainArea/GM106_00750CA0_M.cpp
-00000000 X ?Pick@G106T_00752700@@QAEXHHHH@Z  # src/game/cSTETerrainView3D/GM106_00752700_M.cpp
+00000000 X ?Pick@cSTETerrainView3D@@UAE_NABUcS3DVector3@@0PAVSC4DrawContext@@PAM@Z  # src/game/cSTETerrainView3D/GM106_00752700_M.cpp
 00000000 X ?SetColour@G106B_00800F30@@QAEPAU1@PBM@Z  # src/game/_unsorted/GM106_00800F30_M.cpp
 00000000 X ?G106_OpNew_00801B00@@YAPAXI@Z  # src/game/_unsorted/GM106_00801B00_M.cpp
 00000000 X ?MoveTo@G106R_0082AE40@@QAEXPBUG106Pt_0082AE40@@@Z  # src/game/_unsorted/GM106_0082AE40_M.cpp
@@ -15944,7 +15944,7 @@
 00000000 X ?Write@G124_006CFB60@@QAE_NPAUG124St_006CFB60@@@Z  # src/game/_unsorted/GM124_006CFB60_M.cpp
 00000000 X ?GetCellHQByWealth@G124_006F7AB0@@QAEXIIE@Z  # src/game/cSC4ResidentialSimulator/GM124_006F7AB0_M.cpp
 00000000 X ?GetHospitalBuildings@cSC4ResidentialSimulator@@UAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PAV?$vector@IV?$allocator@I@_STL@@@3@@Z  # src/game/cSC4ResidentialSimulator/GM124_006FAE50_M.cpp
-00000000 X ?Draw@G124_007521C0@@QAE_NPAUG124T_007521C0@@@Z  # src/game/cSTETerrainView3D/GM124_007521C0_M.cpp
+00000000 X ?DrawTextureLessTerrainSurfaceWithVertBufExtension@cSTETerrainView3D@@QAE_NPAVcSTEVertBufExtn@@@Z  # src/game/cSTETerrainView3D/GM124_007521C0_M.cpp
 00000000 X ?Draw@G124_0075D930@@QAEXPAUG124C_0075D930@@H@Z  # src/game/cSTEVolcanoLava/GM124_0075D930_M.cpp
 00000000 X ?GZOnMouseMove@cSC4WinAnimationRecorder_007946A0@@QAE_NHHH@Z  # src/game/cSC4WinAnimationRecorder/GM124_007946A0_M.cpp
 00000000 X ?DoMessage@G124_007BF490@@QAE_NPAUG124Msg_007BF490@@@Z  # src/game/cSC4WinTrendBar/GM124_007BF490_M.cpp
@@ -16381,7 +16381,7 @@
 00000000 X __real@3d800000  # src/game/cSC4LotDeveloper/GM145_006C54E0_M.cpp
 00000000 X ?Get@G145H_006D7730@@QAEPAUG145Nd_006D7730@@I@Z  # src/game/cSC4PathFinder/GM145_006D7730_M.cpp
 00000000 X ?InitDrawStates@G145_0073BA10@@QAEXXZ  # src/game/cSTEOverlayManager/GM145_0073BA10_M.cpp
-00000000 X ?Draw@G145_00752100@@QAE_NPAUG145D_00752100@@@Z  # src/game/cSTETerrainView3D/GM145_00752100_M.cpp
+00000000 X ?DrawTextureLessTerrainSurface@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/GM145_00752100_M.cpp
 00000000 X ?SetCurrent@G145_00771940@@QAEXH_N0@Z  # src/game/cSC4MySimWinProc/GM145_00771940_M.cpp
 00000000 X ?G145_0080E430@@YAXIPAUG145T_0080E430@@@Z  # src/game/cSC4OrdinanceSimulator/GM145_0080E430_M.cpp
 00000000 X ?endTutorial@G149Tut_0043F110@@QAEX_N@Z  # src/game/cSC4TutorialSystem/GM149_0043F110_M.cpp
@@ -16579,7 +16579,7 @@
 00000000 X ?Write@G165_W_006BD8D0@@QAE_NPAUG165_S_006BD8D0@@@Z  # src/game/_unsorted/GM165_006BD8D0_M.cpp
 00000000 X ?Write@G165_W_006E9850@@QAE_NPAUG165_S_006E9850@@@Z  # src/game/cSC4PortDeveloper/GM165_006E9850_M.cpp
 00000000 X ?FromImage@G165_T_00742860@@QAE_NH@Z  # src/game/cSTETerrain/GM165_00742860_M.cpp
-00000000 X ?Compute@G165_V_00756750@@QAEXPAUG165_P_00756750@@@Z  # src/game/cSTETerrainView3D/GM165_00756750_M.cpp
+00000000 X ?ComputeDrawFrustumOptimizationInfo@cSTETerrainView3D@@QAEXPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/GM165_00756750_M.cpp
 00000000 X ?Update@cSTETerrainView3D@@UAE_NPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/GM165_0075BFD0_M.cpp
 00000000 X ?OnTick@G165_T_0082B8E0@@QAE_NI@Z  # src/game/_unsorted/GM165_0082B8E0_M.cpp
 00000000 X ?G162Op_00469790@@YAPAUG162In_00469790@@PAU1@PAD@Z  # src/game/_unsorted/GM162_00469790_M.cpp
@@ -16704,7 +16704,7 @@
 00000000 X ?Init@G172T_006210B0@@QAE_NPBX@Z  # src/game/cSC4FileTokenizer/GM172_006210B0_M.cpp
 00000000 X ?F@G172S_006EB490@@QAE_NXZ  # src/game/cSC4PowerSimulator/GM172_006EB490_M.cpp
 00000000 X ?Write@G172Sim_00702290@@QAE_NPAUG172St_00702290@@@Z  # src/game/cSC4Simulator/GM172_00702290_M.cpp
-00000000 X ?QueryInterface@G172D_00752730@@QAE_NIPAPAX@Z  # src/game/cSTETerrainView3D/GM172_00752730_M.cpp
+00000000 X ?QueryInterface@cSTETerrainView3D@@UAE_NIPAPAX@Z  # src/game/cSTETerrainView3D/GM172_00752730_M.cpp
 00000000 X ?F@G172M_007A7840@@QAEXXZ  # src/game/cSC4WinMiniMap/GM172_007A7840_M.cpp
 00000000 X ?GetCurrentMonthlyIncome@cSC4OrdinanceFreeClinics@@QAE_JXZ  # src/game/cSC4OrdinanceFreeClinics/GM172_0080BE90_M.cpp
 00000000 X ?F@G175_T_00418C80@@QAEXH@Z  # src/game/cSC4AdvisorSystem/GM175_00418C80_M.cpp
@@ -17297,8 +17297,8 @@
 00000000 X ?SetGlobalAutoBudgetForHospitals@cThing_006FEA80@@QAEXE@Z  # src/game/cSC4ResidentialSimulator/GXM_006FEA80.CPP
 00000000 X ?GetWindAtCell@cTarget_00725710@@QAEIIII@Z  # src/game/cSC4WeatherSimulator/GXM_00725710.CPP
 00000000 X ?setByte_00741FF0@@YGXE@Z  # src/game/cSTETerrain/GXM_00741FF0.CPP
-00000000 X ?ClearCurrentSelections@cOuter_00751ED0@@QAEXXZ  # src/game/cSTETerrainView3D/GXM_00751ED0.CPP
-00000000 X ?SetValue24@cClass7DD9C9F2_00752860@@QAE_N_N@Z  # src/game/cSTETerrainView3D/GXM_00752860.CPP
+00000000 X ?ClearCurrentSelections@cSTETerrainView3D@@UAEXXZ  # src/game/cSTETerrainView3D/GXM_00751ED0.CPP
+00000000 X ?SetAutomaticCellCursorUpdateStatus@cSTETerrainView3D@@UAE_N_N@Z  # src/game/cSTETerrainView3D/GXM_00752860.CPP
 00000000 X ?DrawLine@cSC4LineGraph_0076B660@@QAEXHHHHHHH@Z  # src/game/cSC4LineGraph/GXM_0076B660.CPP
 00000000 X @FUN_00778430@4  # src/game/cSC4NewRegionDialog/GXM_00778430.C
 00000000 X _FUN_0079dde0_0079DDE0  # src/game/cSC4WinMapView/GXM_0079DDE0.CPP
@@ -20933,7 +20933,7 @@
 00000000 X ?UpdatePoliceStationCrimeStats@@YGXPAUcIOcc@@H@Z  # src/game/cSC4PoliceSimulator/GM852_006E2610_M.cpp
 00000000 X ?ChooseNewDestination@Tr_53c@@QAE_NXZ  # src/game/cSC4MassTransitTrain/GM851_0053CA20_M.cpp
 00000000 X ?Sim@H@@QAEXXZ  # src/game/cSC4BuildingDevelopmentSimulator/GM851_00696130_M.cpp
-00000000 X ?F@X_756@@QAEXPAURc_756@@@Z  # src/game/cSTETerrainView3D/GM851_007569F0_M.cpp
+00000000 X ?ObtainHeightFieldInfo@cSTETerrainView3D@@QAEXABU?$SC4Rect@H@@@Z  # src/game/cSTETerrainView3D/GM851_007569F0_M.cpp
 00000000 X ?GetCumulativeFactor@H@@QAEMII@Z  # src/game/cSC4OrdinanceSimulator/GM851_0080DEB0_M.cpp
 00000000 X ?F@X_810@@QAEXXZ  # src/game/cSC4MadCowPlayerWin/GM851_008102D0_M.cpp
 00000000 X ?Copy@Q79O@@QAEPAU1@PBU1@@Z  # src/game/_unsorted/GM857_00793710_M.cpp
@@ -21247,7 +21247,7 @@
 00000000 X ?DoLoad@View3D@@QAEXPAX@Z  # src/game/cSC4View3DWin/GM976_007EBFA0_M.cpp
 00000000 X ?FUN_00442b30@@YA_NHHPAUOcc4@@H@Z  # src/game/_unsorted/GM977_00442B30_M.cpp
 00000000 X ?SavePreferences@App@@QAEXXZ  # src/game/cSC4App/GM977_0044BDB0_M.cpp
-00000000 X ?FUN_0075bd10@TV@@QAE_NPAUDC@@PAUExt@@@Z  # src/game/cSTETerrainView3D/GM977_0075BD10_M.cpp
+00000000 X ?DrawTerrainSurface@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z  # src/game/cSTETerrainView3D/GM977_0075BD10_M.cpp
 00000000 X ?DoMessage@H490@@QAE_NPAUIMsg490@@@Z  # src/game/cSC4AudioEventHandler/GM978_004EF490_M.cpp
 00000000 X ?InvokeSecondaryMenu@cSC4View3DWin@@QAEXIIPAVcIGZWin@@I@Z  # src/game/cSC4View3DWin/GM978_007E5C10_M.cpp
 00000000 X ?InvokeTertiaryMenu@View_D80@@QAEXIIIII@Z  # src/game/cSC4View3DWin/GM978_007E5D80_M.cpp
@@ -21660,7 +21660,7 @@
 00000000 X ?Init@Dlg745@@QAEDXZ  # src/game/cSC4CheatCodeEntryDialog/GM1150_0079BDC0_M.cpp
 00000000 X ?Update@cSC4NetworkPreview_00620500@@QAE_NPAUO_620500@@@Z  # src/game/cSC4NetworkPreview/GM1151_00620500_M.cpp
 00000000 X ?F@AE_S@@QAEEPAUAE_Occ@@@Z  # src/game/cSC4FlammabilitySimulator/GM1151_006AE4D0_M.cpp
-00000000 X ?DrawTerrainQuad@G232_00752870@@QAEXPAUG232Tgt_00752870@@II@Z  # src/game/cSTETerrainView3D/GM1151_00752870_M.cpp
+00000000 X ?DrawTerrainQuad@cSTETerrainView3D@@UAEXPAVSC4DrawContext@@II@Z  # src/game/cSTETerrainView3D/GM1151_00752870_M.cpp
 00000000 X ?Tick@C5089@@QAEDM@Z  # src/game/cSC4Automaton/GM1152_005089F0_M.cpp
 00000000 X ??_C@_0CG@JPAKIPAD@?5?$CF64?$FL?$FO?0?5?$FN?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFd@  # src/game/anonymous_namespace/GM1152_00613030_M.cpp
 00000000 X ?AddShadowRemap613@@YAXPAXPAULine613@@PAUMgr613@@@Z  # src/game/anonymous_namespace/GM1152_00613030_M.cpp
@@ -23409,7 +23409,7 @@
 00000000 X ??1D_645E90_00645E90@@UAE@XZ  # src/game/cSC4NetworkToolUI/GM1338_00645E90_MU.cpp
 00000000 X ??0T_BDA0_0070BDA0@@QAE@ABU0@@Z  # src/game/_unsorted/GM1338_0070BDA0_MU.cpp
 00000000 X ?Run@O@@QAEHHHHHH@Z  # src/game/cSTEOverlayManager/GM1338_00735480_MU.cpp
-00000000 X ?ChangeZoomLevel@G94V_007574D0_007574D0@@QAEXPAUG94Z_007574D0_007574D0@@@Z  # src/game/cSTETerrainView3D/GM1338_007574D0_MU.cpp
+00000000 X ?ChangeZoomLevel@cSTETerrainView3D@@QAEXPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/GM1338_007574D0_MU.cpp
 00000000 X ?D@G1338S_81DC_0081DC60@@QAE_NXZ  # src/game/_unsorted/GM1338_0081DC60_MU.cpp
 00000000 X ?Run@O_424F30_00424F30@@QAEEPAUQ_424F30_00424F30@@@Z  # src/game/_unsorted/GM1340_00424F30_MU.cpp
 00000000 X ?M@S_00517150_00517150@@QAEDHHH@Z  # src/game/_unsorted/GM1340_00517150_MU.cpp
@@ -26174,7 +26174,7 @@
 00000000 X ?Init@G1735_A270_0064A270@@QAEPAU1@XZ  # src/game/cSC4PowerLineOccupant/GM1735_0064A270_MU.cpp
 00000000 X ?DoOccupantChanged@cSC4PoliceSub1735_0B80_006E0B80@@QAEXPAX@Z  # src/game/cSC4PoliceSimulator/GM1735_006E0B80_MU.cpp
 00000000 X ?Set@G1735_5F30_00755F30@@QAEXPBUG229D_Rect_00755F30@@@Z  # src/game/_unsorted/GM1735_00755F30_MU.cpp
-00000000 X ?Set@G1735_6000_00756000@@QAEXPBUG229D_Rect_00756000@@@Z  # src/game/cSTETerrainView3D/GM1735_00756000_MU.cpp
+00000000 X ?SetWaterColorUpdateRect@cSTETerrainView3D@@QAEXPBU?$SC4Rect@H@@@Z  # src/game/cSTETerrainView3D/GM1735_00756000_MU.cpp
 00000000 X ??1S1735_6980_00756980@@QAE@XZ  # src/game/cSTETerrainView3D/GM1735_00756980_MU.cpp
 00000000 X ?IsGood@C1735_D540_0075D540@@QAE_NH@Z  # src/game/cSTEVolcanoLava/GM1735_0075D540_MU.cpp
 00000000 X ?FUN_00777FF0_00777FF0@@YAHH@Z  # src/game/cSC4NewRegionDialog/GM1735_00777FF0_MU.cpp
@@ -26204,7 +26204,7 @@
 00000000 X ?ProtectionGetDispatchEffect@PS_6E0720_006E0CB0@@QAE_NPAUObj6E0_006E0CB0@@PAUR6E0_006E0CB0@@@Z  # src/game/cSC4PoliceSimulator/GM1737_006E0CB0_MU.cpp
 00000000 X ??$_M_insert_dispatch@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$A6E4_006E4270@H@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z  # src/game/std/GM1737_006E4270_MU.cpp
 00000000 X ?GetPowerPlants@cSC4PowerSimulator_006ED120@@QAEXAAV?$list@PAUG158O_006ED120_006ED120@@V?$A158_006ED120@PAUG158O_006ED120_006ED120@@@@@_STL@@@Z  # src/game/cSC4PowerSimulator/GM1737_006ED120_MU.cpp
-00000000 X ?Do@G173_007566C0_007566C0@@QAEXPAD@Z  # src/game/cSTETerrainView3D/GM1737_007566C0_MU.cpp
+00000000 X ?ChangeRotation@cSTETerrainView3D@@QAEXPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/GM1737_007566C0_MU.cpp
 00000000 X ?F@W383b_007639D0@@QAEXHHH@Z  # src/game/_unsorted/GM1737_007639D0_MU.cpp
 00000000 X ?F@W383c_00764150@@QAEXHHH@Z  # src/game/_unsorted/GM1737_00764150_MU.cpp
 00000000 X ??0S7D0500_007D0500@@QAE@XZ  # src/game/cSC4ConfigRuleManager/GM1737_007D0500_MU.cpp
@@ -36543,7 +36543,7 @@
 00000000 X ?AddRoofProps@cSC4ConstructionOccupant@@QAEXABUcS3DBox3@@@Z  # src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
 00000000 X ?PlaceAutomata@cSC4ConstructionOccupant@@QAEXPAUcS3DBox3@@0@Z  # src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
 00000000 X ?PlaceProps@cSC4ConstructionOccupant@@QAEXPAUcS3DBox3@@@Z  # src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
-00000000 X ?Reset@cRandomSequence@@QAEX_N@Z  # src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
+00000000 X ?Reset@LinearRandomIterator@@QAEX_N@Z  # src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
 00000000 X ?FillBasin@cSTESurfaceWater_0073E350@@QAEXJPAUtBrushContext_0073E350@@PAUcVertexRect_0073E350@@M@Z  # src/game/std/SUB12270125_0073DFF0_MU.cpp
 00000000 X ?Flood@cSTESurfaceWater_0073E350@@QAEXJMMAAV?$list@JV?$allocator@J@_STL@@@_STL@@00@Z  # src/game/std/SUB12270125_0073DFF0_MU.cpp
 00000000 X ?DoPlayerDriveOffRoadTick@cSC4Vehicle_0055ED10@@QAE_NMPAUtAutomataStatePlayerDrive_0055ED10@@MPAUtAutomataPlayerDriveParams_0055ED10@@PAVcISC4NetworkOccupant@@@Z  # src/game/cSC4Vehicle/SUB12271609_0055C030_MU.cpp

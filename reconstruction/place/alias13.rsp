@@ -1,5 +1,3 @@
-"/alternatename:?ConvertConnectionCellToNeighborCell_004A8DF0@@YADHHPAH0PAPAUNCell_4A8_004A8DF0@@00@Z=?GetNeighborCityTile_006CE920@@YA_NHHPAH0PAPAUICity_006CE920@@00@Z"
-"/alternatename:?ConvertKeyStringToValue_005C7180@cGZWinCommandSystemSupport_005C7180@@QAEHAAVcRZString@@@Z=?ConvertKeyStringToValue_005C66B0@@YGHAAVcRZString@@@Z"
 "/alternatename:?ConvertMoneyFromLocaleToLocale@cRZLanguageManager@@UAE_NHIPAHI@Z=?ConvertMoneyFromLocaleToLocale@cRZLanguageManager@@UAE_NHIAAHI@Z"
 "/alternatename:?ConvertNativeToPackedRGB@cGZWin_007BE4E0@@UAEII@Z=?ConvertNativeToPackedRGB@cGZWin@@UAEII@Z"
 "/alternatename:?ConvertNetworkFlags_006191A0_0061CC00@@YAII@Z=?G77_Conv_006191A0@@YAII@Z"
@@ -849,3 +847,5 @@
 "/alternatename:?Ctor_00408a20@G334E_0059FD80@@QAEXPAUG334Src_0059FD80@@@Z=?ctor@H8@@QAEPAU1@PAURng@@@Z"
 "/alternatename:?Ctor_00408be0@SubE@@QAEXPADHH@Z=??0cRZString_ToChar@@QAE@PAUQ@@HH@Z"
 "/alternatename:?Ctor_0040AE00@G146X_005F9A20@@QAEPAUG146B_005F9A20@@H@Z=??0cRZString@@QAE@ABVcIGZString@@@Z"
+"/alternatename:?Ctor_0040F0C0@G189T_0041DC20@@QAEXPAU1@@Z=??0?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Advice@@@@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@@_STL@@QAE@ABV01@@Z"
+"/alternatename:?Ctor_0040ae00@Str3_00443970@@QAEXI@Z=??0cRZString@@QAE@ABVcIGZString@@@Z"

@@ -1036,3 +1036,13 @@ date	functions	old	new	original	grade	version
 2027-01-01	006474F0	G99U_006474F0	cSC4NetworkTunnelOccupant	cSC4NetworkTunnelOccupant	certain	4.cf51.3
 2027-01-01	00647580	G194_00647580	cSC4NetworkTunnelOccupant	cSC4NetworkTunnelOccupant	certain	4.cf51.3
 2027-01-01	00647610	G126T_00647610	cSC4NetworkTunnelOccupant	cSC4NetworkTunnelOccupant	certain	4.cf51.3
+2027-01-01	00751ED0	cOuter_00751ED0	cSTETerrainView3D	cSTETerrainView3D	likely	4.cf51.3
+2027-01-01	00752700	G106T_00752700	cSTETerrainView3D	cSTETerrainView3D	likely	4.cf51.3
+2027-01-01	00752730	G172D_00752730	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	007527D0	Tv79_007527D0	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	00752860	cClass7DD9C9F2_00752860	cSTETerrainView3D	cSTETerrainView3D	likely	4.cf51.3
+2027-01-01	00752870	G232_00752870	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	00752CD0	C86_00752CD0	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	00756750	G165_V_00756750	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	007572A0	G85_007572A0	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3
+2027-01-01	0075BD10	TV	cSTETerrainView3D	cSTETerrainView3D	certain	4.cf51.3

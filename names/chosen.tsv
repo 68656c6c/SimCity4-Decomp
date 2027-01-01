@@ -4920,3 +4920,18 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	0061E8A0	cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances	cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances	cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-01	0061F480	cSC4NetworkOccupantWithPreBuiltModel_0061F480::UpdateLighting	cSC4NetworkOccupantWithPreBuiltModel::UpdateLighting	cSC4NetworkOccupantWithPreBuiltModel::UpdateLighting	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-01	00647530	G46X_00647530::Set	cSC4NetworkTunnelOccupant::SetOtherEndOccupant	cSC4NetworkTunnelOccupant::SetOtherEndOccupant	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-01	00752100	G145_00752100::Draw	cSTETerrainView3D::DrawTextureLessTerrainSurface	cSTETerrainView3D::DrawTextureLessTerrainSurface	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007521C0	G124_007521C0::Draw	cSTETerrainView3D::DrawTextureLessTerrainSurfaceWithVertBufExtension	cSTETerrainView3D::DrawTextureLessTerrainSurfaceWithVertBufExtension	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00752660	Ou_00752660::M	cSTETerrainView3D::MarkSelected	cSTETerrainView3D::MarkSelected	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-01	00752680	G46B_00752680::M	cSTETerrainView3D::MarkSelected	cSTETerrainView3D::MarkSelected	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-01	007526A0	G47B_007526A0::F	cSTETerrainView3D::MarkSelected	cSTETerrainView3D::MarkSelected	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-01	007526C0	Ou_007526C0::M	cSTETerrainView3D::MarkSelected	cSTETerrainView3D::MarkSelected	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-01	007526E0	G46C_007526E0::M	cSTETerrainView3D::MarkSelected	cSTETerrainView3D::MarkSelected	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-01	00752860	cClass7DD9C9F2_00752860::SetValue24	cSTETerrainView3D::SetAutomaticCellCursorUpdateStatus	cSTETerrainView3D::SetAutomaticCellCursorUpdateStatus	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00756000	G1735_6000_00756000::Set	cSTETerrainView3D::SetWaterColorUpdateRect	cSTETerrainView3D::SetWaterColorUpdateRect	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	007566C0	G173_007566C0_007566C0::Do	cSTETerrainView3D::ChangeRotation	cSTETerrainView3D::ChangeRotation	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	00756750	G165_V_00756750::Compute	cSTETerrainView3D::ComputeDrawFrustumOptimizationInfo	cSTETerrainView3D::ComputeDrawFrustumOptimizationInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007569F0	X_756::F	cSTETerrainView3D::ObtainHeightFieldInfo	cSTETerrainView3D::ObtainHeightFieldInfo	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	007572A0	G85_007572A0::M	cSTETerrainView3D::DrawWaterLayers	cSTETerrainView3D::DrawWaterLayers	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	007574A0	G75_007574A0	cSTETerrainView3D::ChangeTerrainType	cSTETerrainView3D::ChangeTerrainType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0075BD10	TV::FUN_0075bd10	cSTETerrainView3D::DrawTerrainSurface	cSTETerrainView3D::DrawTerrainSurface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

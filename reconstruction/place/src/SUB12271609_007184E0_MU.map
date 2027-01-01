@@ -12,3 +12,4 @@ R __real@3d800000
 N __real@3d800000 __real@3d800000$00A8E174
 N __real@447a0000 __real@447a0000$00A8FAF0
 N __real@4b400000 __real@4b400000$00AB32D8
+R ?GetNext@LinearRandomIterator@@QAE_NAAH@Z
