@@ -29,10 +29,10 @@ public:
 	virtual void S4(); virtual void S5(); virtual void S6();
 	virtual void Reset7(int32_t idx);
 	void ResetAll();                               // 0x009B41F1
-	void SetBools(int32_t a, int32_t b, uint32_t idx);   // 0x009B4216
-	void SetByte1(uint8_t v, uint32_t idx);        // 0x009B42B2
-	void SetInt4(int32_t v, uint32_t idx);         // 0x009B430E
-	void SetIntC(int32_t v, uint32_t idx);         // 0x009B436A
+	void SetSymbolUse(int32_t a, int32_t b, uint32_t idx);   // 0x009B4216
+	void SetSymbolCharacter(uint8_t v, uint32_t idx);        // 0x009B42B2
+	void SetSymbolSize(int32_t v, uint32_t idx);         // 0x009B430E
+	void SetSeriesColor(int32_t v, uint32_t idx);         // 0x009B436A
 	uint32_t m4;
 	std::vector<cPieElem12> v2;
 	std::vector<cPieElem> elems;
@@ -46,7 +46,7 @@ void cPieDataA::ResetAll()
 }
 
 #pragma code_seg(".text$009B4216")
-void cPieDataA::SetBools(int32_t a, int32_t b, uint32_t idx)
+void cPieDataA::SetSymbolUse(int32_t a, int32_t b, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -76,7 +76,7 @@ void cPieDataA::SetBools(int32_t a, int32_t b, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B42B2")
-void cPieDataA::SetByte1(uint8_t v, uint32_t idx)
+void cPieDataA::SetSymbolCharacter(uint8_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -88,7 +88,7 @@ void cPieDataA::SetByte1(uint8_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B430E")
-void cPieDataA::SetInt4(int32_t v, uint32_t idx)
+void cPieDataA::SetSymbolSize(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -100,7 +100,7 @@ void cPieDataA::SetInt4(int32_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B436A")
-void cPieDataA::SetIntC(int32_t v, uint32_t idx)
+void cPieDataA::SetSeriesColor(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -115,16 +115,16 @@ class cPieDataB
 {
 public:
 	virtual void S0();
-	void SetBools(int32_t a, int32_t b, uint32_t idx);   // 0x009B4975
-	void SetInt4(int32_t v, uint32_t idx);         // 0x009B4A11
-	void SetIntC(int32_t v, uint32_t idx);         // 0x009B4919
-	void SetObject10(cIGZUnknown *obj, uint32_t idx);   // 0x009B4A6D
+	void SetBarColorUse(int32_t a, int32_t b, uint32_t idx);   // 0x009B4975
+	void SetBarOutlineColor(int32_t v, uint32_t idx);         // 0x009B4A11
+	void SetBarFillColor(int32_t v, uint32_t idx);         // 0x009B4919
+	void SetBarPattern(cIGZUnknown *obj, uint32_t idx);   // 0x009B4A6D
 	uint32_t m4, m8, mC, m10, m14;
 	std::vector<cPieElem> elems;
 };
 
 #pragma code_seg(".text$009B4919")
-void cPieDataB::SetIntC(int32_t v, uint32_t idx)
+void cPieDataB::SetBarFillColor(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -136,7 +136,7 @@ void cPieDataB::SetIntC(int32_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B4975")
-void cPieDataB::SetBools(int32_t a, int32_t b, uint32_t idx)
+void cPieDataB::SetBarColorUse(int32_t a, int32_t b, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -166,7 +166,7 @@ void cPieDataB::SetBools(int32_t a, int32_t b, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B4A11")
-void cPieDataB::SetInt4(int32_t v, uint32_t idx)
+void cPieDataB::SetBarOutlineColor(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -178,7 +178,7 @@ void cPieDataB::SetInt4(int32_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B4A6D")
-void cPieDataB::SetObject10(cIGZUnknown *obj, uint32_t idx)
+void cPieDataB::SetBarPattern(cIGZUnknown *obj, uint32_t idx)
 {
 	if (idx < elems.size())
 	{
@@ -323,14 +323,14 @@ class cPieWinRows
 {
 public:
 	virtual void S0();
-	float GetMax(int32_t unused);   // 0x009B5EAC
-	float GetMin(int32_t unused);   // 0x009B5F09
+	float GetHighestAxisValue(int32_t unused);   // 0x009B5EAC
+	float GetLowestAxisValue(int32_t unused);   // 0x009B5F09
 	uint8_t pad[0x234 - 4];
 	std::vector<std::vector<float> > rows;
 };
 
 #pragma code_seg(".text$009B5EAC")
-float cPieWinRows::GetMax(int32_t unused)
+float cPieWinRows::GetHighestAxisValue(int32_t unused)
 {
 	float m = -FLT_MAX;
 	for (uint32_t n = rows.size(), i = 0; i < n; i++)
@@ -347,7 +347,7 @@ float cPieWinRows::GetMax(int32_t unused)
 }
 
 #pragma code_seg(".text$009B5F09")
-float cPieWinRows::GetMin(int32_t unused)
+float cPieWinRows::GetLowestAxisValue(int32_t unused)
 {
 	float m = FLT_MAX;
 	for (uint32_t n = rows.size(), i = 0; i < n; i++)

@@ -37,10 +37,10 @@ public:
 	virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
 	virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
 	virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
-	virtual int32_t S24(int32_t a, int32_t b);
+	virtual int32_t GetLeftOfBar(int32_t a, int32_t b);
 	virtual int32_t SetInt04(int32_t v);
 
-	void SetFloat38(float v);
+	void SetBarWidthPercentage(float v);
 	int32_t Scale30(int32_t a, int32_t b);
 	int32_t Scale30Half(int32_t a, int32_t b);
 
@@ -52,7 +52,7 @@ public:
 };
 
 #pragma code_seg(".text$009B297A")
-void cPieIfaceB::SetFloat38(float v)
+void cPieIfaceB::SetBarWidthPercentage(float v)
 {
 	if (v < 0.1f)
 		v = 0.1f;
@@ -64,13 +64,13 @@ void cPieIfaceB::SetFloat38(float v)
 #pragma code_seg(".text$009B29AC")
 int32_t cPieIfaceB::Scale30(int32_t a, int32_t b)
 {
-	return (int32_t)(S24(a, b) + f30);
+	return (int32_t)(GetLeftOfBar(a, b) + f30);
 }
 
 #pragma code_seg(".text$009B29D0")
 int32_t cPieIfaceB::Scale30Half(int32_t a, int32_t b)
 {
-	return (int32_t)(S24(a, b) + f30 * 0.5f);
+	return (int32_t)(GetLeftOfBar(a, b) + f30 * 0.5f);
 }
 
 // (more interfaces of the family: each has such small setters)

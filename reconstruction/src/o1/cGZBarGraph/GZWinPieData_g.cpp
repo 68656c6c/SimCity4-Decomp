@@ -49,13 +49,13 @@ class cPieDataD
 {
 public:
 	virtual void S0();
-	void DrawElem(cIGZPieCanvas *c, const cRZRect *r, uint32_t idx, int32_t unused);   // 0x009B54C5
+	void DrawBar(cIGZPieCanvas *c, const cRZRect *r, uint32_t idx, int32_t unused);   // 0x009B54C5
 	uint8_t pad04[0x14];
 	cPieElemD *elems;   // +0x18
 };
 
 #pragma code_seg(".text$009B54C5")
-void cPieDataD::DrawElem(cIGZPieCanvas *c, const cRZRect *r, uint32_t idx, int32_t unused)
+void cPieDataD::DrawBar(cIGZPieCanvas *c, const cRZRect *r, uint32_t idx, int32_t unused)
 {
 	cPieElemD *e = &elems[idx];
 	if (e->o10)

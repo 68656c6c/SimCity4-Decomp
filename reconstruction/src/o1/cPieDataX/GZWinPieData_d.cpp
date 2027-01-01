@@ -106,8 +106,8 @@ class cPieDataX
 {
 public:
 	virtual void S0();
-	void DrawElem(int32_t c, const cRZRect *r, uint32_t idx);   // 0x009B4585
-	void DrawChar(int32_t dc, const cRZPoint *pt, uint32_t idx);   // 0x009B447C
+	void DrawLine(int32_t c, const cRZRect *r, uint32_t idx);   // 0x009B4585
+	void DrawSymbol(int32_t dc, const cRZPoint *pt, uint32_t idx);   // 0x009B447C
 	uint8_t pad04[0x10];
 	std::vector<cPieElemX> elems;   // +0x14
 	uint8_t pad20[0x0C];
@@ -123,8 +123,8 @@ public:
 	virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
 	virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
 	virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
-	virtual int32_t S24(int32_t a, int32_t b);
-	bool BarRect(uint32_t col, uint32_t row, cRZRect *out);   // 0x009B4BFE
+	virtual int32_t GetLeftOfBar(int32_t a, int32_t b);
+	bool GetRectOfBar(uint32_t col, uint32_t row, cRZRect *out);   // 0x009B4BFE
 	int32_t mode;   // +4
 	int32_t flag;   // +8
 	std::vector<std::vector<float> > rows;   // +0xC
@@ -144,8 +144,8 @@ public:
 	virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
 	virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
 	virtual void S25(); virtual void S26();
-	virtual bool ItemRect(uint32_t col, uint32_t row, cRZRect *out);   // 27
-	bool ColumnBounds(uint32_t col, cRZRect *out);   // 0x009B4D9E
+	virtual bool GetRectOfBar(uint32_t col, uint32_t row, cRZRect *out);   // 27
+	bool GetRectOfBarsInCategory(uint32_t col, cRZRect *out);   // 0x009B4D9E
 	int32_t mode;   // +4
 	int32_t flag;   // +8
 	std::vector<std::vector<float> > rows;   // +0xC
@@ -167,7 +167,7 @@ public:
 	virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39();
 	virtual void S40();
 	virtual void V41(int32_t v);
-	bool HitTest(const cRZPoint *pt, int32_t *outId);   // 0x009B4E24
+	bool DoHitTest(const cRZPoint *pt, int32_t *outId);   // 0x009B4E24
 	uint8_t gap04[0x148 - 4];
 	cPieSelection *selection;   // +0x148
 	uint8_t gap14C[8];
@@ -181,20 +181,20 @@ class cPieIfaceRows
 {
 public:
 	virtual void S0();
-	int32_t PositionX(uint32_t index);   // 0x009B43C6
+	int32_t GetCenterOfDataPoint(uint32_t index);   // 0x009B43C6
 	int32_t mode;   // +4
 	std::vector<std::vector<float> > rows;   // +8
 };
 
 #pragma code_seg(".text$009B4585")
-void cPieDataX::DrawElem(int32_t c, const cRZRect *r, uint32_t idx)
+void cPieDataX::DrawLine(int32_t c, const cRZRect *r, uint32_t idx)
 {
 	if (idx < elems.size())
 		((cPieWinX *)((char *)this - 0x154))->Slot43(c, r->left, r->top, r->right, r->bottom, elems[idx].iC, elems[idx].i10);
 }
 
 #pragma code_seg(".text$009B447C")
-void cPieDataX::DrawChar(int32_t dc, const cRZPoint *pt, uint32_t idx)
+void cPieDataX::DrawSymbol(int32_t dc, const cRZPoint *pt, uint32_t idx)
 {
 	if (idx < elems.size() && text)
 	{
@@ -216,7 +216,7 @@ void cPieDataX::DrawChar(int32_t dc, const cRZPoint *pt, uint32_t idx)
 
 
 #pragma code_seg(".text$009B4D9E")
-bool cPieIfaceRows3::ColumnBounds(uint32_t col, cRZRect *out)
+bool cPieIfaceRows3::GetRectOfBarsInCategory(uint32_t col, cRZRect *out)
 {
 	if (rows.begin() != rows.end() && col < rows[0].size())
 	{
@@ -224,11 +224,11 @@ bool cPieIfaceRows3::ColumnBounds(uint32_t col, cRZRect *out)
 		for (uint32_t i = 0; i < n; i++)
 		{
 			if (i == 0)
-				ItemRect(col, i, out);
+				GetRectOfBar(col, i, out);
 			else
 			{
 				cRZRect t;
-				ItemRect(col, i, &t);
+				GetRectOfBar(col, i, &t);
 				out->Unite(out, &t);
 			}
 		}
@@ -242,7 +242,7 @@ bool cPieIfaceRows3::ColumnBounds(uint32_t col, cRZRect *out)
 }
 
 #pragma code_seg(".text$009B4E24")
-bool cPieWinHit::HitTest(const cRZPoint *pt, int32_t *outId)
+bool cPieWinHit::DoHitTest(const cRZPoint *pt, int32_t *outId)
 {
 	uint32_t n = data.rows.size();
 	for (uint32_t i = 0; i < n; i++)
@@ -250,7 +250,7 @@ bool cPieWinHit::HitTest(const cRZPoint *pt, int32_t *outId)
 		for (uint32_t j = 0, m = data.rows[i].size(); j < m; j++)
 		{
 			cRZRect r;
-			data.ItemRect(j, i, &r);
+			data.GetRectOfBar(j, i, &r);
 			if (r.ContainsInclusive(pt))
 			{
 				V41(0xC);

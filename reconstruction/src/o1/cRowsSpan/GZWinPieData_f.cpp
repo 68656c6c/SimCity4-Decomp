@@ -12,11 +12,11 @@ class cRowsFloatC
 {
 public:
 	virtual void S0();
-	void RemoveAt(uint32_t col, uint32_t row);   // 0x009B6222
-	void SetRow(const std::vector<float> &v, uint32_t idx);   // 0x009B6AAE
-	void InsertValue(float v, uint32_t row, uint32_t col);   // 0x009B8775
-	void SetValue(float v, uint32_t col, uint32_t row);   // 0x009B87C8
-	void AppendValues(const std::vector<float> &src, uint32_t row);   // 0x009B8814
+	void RemoveData(uint32_t col, uint32_t row);   // 0x009B6222
+	void SetData(const std::vector<float> &v, uint32_t idx);   // 0x009B6AAE
+	void InsertData(float v, uint32_t row, uint32_t col);   // 0x009B8775
+	void SetData(float v, uint32_t col, uint32_t row);   // 0x009B87C8
+	void AppendData(const std::vector<float> &src, uint32_t row);   // 0x009B8814
 	uint8_t pad04[8];
 	std::vector<std::vector<float> > rows;   // +0xC
 };
@@ -25,10 +25,10 @@ class cRowsFloat8
 {
 public:
 	virtual void S0();
-	void SetRow(const std::vector<float> &v, uint32_t idx);   // 0x009B6A77
-	void SetValue(float v, uint32_t col, uint32_t row);   // 0x009B82CE
-	void InsertValue(float v, uint32_t row, uint32_t col);   // 0x009B830E
-	void AppendValues(const std::vector<float> &src, uint32_t row);   // 0x009B836F
+	void SetData(const std::vector<float> &v, uint32_t idx);   // 0x009B6A77
+	void SetData(float v, uint32_t col, uint32_t row);   // 0x009B82CE
+	void InsertData(float v, uint32_t row, uint32_t col);   // 0x009B830E
+	void AppendData(const std::vector<float> &src, uint32_t row);   // 0x009B836F
 	uint32_t m4;
 	std::vector<std::vector<float> > rows;   // +8
 };
@@ -58,7 +58,7 @@ public:
 };
 
 #pragma code_seg(".text$009B6222")
-void cRowsFloatC::RemoveAt(uint32_t col, uint32_t row)
+void cRowsFloatC::RemoveData(uint32_t col, uint32_t row)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)
@@ -96,7 +96,7 @@ void cRowsSpan::SetRow(const std::vector<cPieSpan> &v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B6A77")
-void cRowsFloat8::SetRow(const std::vector<float> &v, uint32_t idx)
+void cRowsFloat8::SetData(const std::vector<float> &v, uint32_t idx)
 {
 	uint32_t n = rows.size();
 	if (idx == (uint32_t)-1 && n == 1)
@@ -106,7 +106,7 @@ void cRowsFloat8::SetRow(const std::vector<float> &v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B6AAE")
-void cRowsFloatC::SetRow(const std::vector<float> &v, uint32_t idx)
+void cRowsFloatC::SetData(const std::vector<float> &v, uint32_t idx)
 {
 	uint32_t n = rows.size();
 	if (idx == (uint32_t)-1 && n == 1)
@@ -116,7 +116,7 @@ void cRowsFloatC::SetRow(const std::vector<float> &v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B82CE")
-void cRowsFloat8::SetValue(float v, uint32_t col, uint32_t row)
+void cRowsFloat8::SetData(float v, uint32_t col, uint32_t row)
 {
 	if (row < rows.size())
 	{
@@ -129,7 +129,7 @@ void cRowsFloat8::SetValue(float v, uint32_t col, uint32_t row)
 }
 
 #pragma code_seg(".text$009B830E")
-void cRowsFloat8::InsertValue(float v, uint32_t row, uint32_t col)
+void cRowsFloat8::InsertData(float v, uint32_t row, uint32_t col)
 {
 	if (row == (uint32_t)-1 && rows.size() == 1)
 		row = 0;
@@ -144,7 +144,7 @@ void cRowsFloat8::InsertValue(float v, uint32_t row, uint32_t col)
 }
 
 #pragma code_seg(".text$009B836F")
-void cRowsFloat8::AppendValues(const std::vector<float> &src, uint32_t row)
+void cRowsFloat8::AppendData(const std::vector<float> &src, uint32_t row)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)
@@ -158,7 +158,7 @@ void cRowsFloat8::AppendValues(const std::vector<float> &src, uint32_t row)
 }
 
 #pragma code_seg(".text$009B8775")
-void cRowsFloatC::InsertValue(float v, uint32_t row, uint32_t col)
+void cRowsFloatC::InsertData(float v, uint32_t row, uint32_t col)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)
@@ -174,7 +174,7 @@ void cRowsFloatC::InsertValue(float v, uint32_t row, uint32_t col)
 }
 
 #pragma code_seg(".text$009B87C8")
-void cRowsFloatC::SetValue(float v, uint32_t col, uint32_t row)
+void cRowsFloatC::SetData(float v, uint32_t col, uint32_t row)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)
@@ -190,7 +190,7 @@ void cRowsFloatC::SetValue(float v, uint32_t col, uint32_t row)
 }
 
 #pragma code_seg(".text$009B8814")
-void cRowsFloatC::AppendValues(const std::vector<float> &src, uint32_t row)
+void cRowsFloatC::AppendData(const std::vector<float> &src, uint32_t row)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)
