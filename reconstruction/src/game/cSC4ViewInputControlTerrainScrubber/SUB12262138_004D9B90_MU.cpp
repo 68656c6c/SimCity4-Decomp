@@ -5,11 +5,8 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4BudgetSimulator.h"
+#include "cS3DVector2.h"
 
-struct cS3DVector2_004D9B90
-{
-	float x, z;
-};
 extern float DAT_00b21928_004D9B90;   // 0x00B21928
 
 class cIGZWin
@@ -87,7 +84,7 @@ private:
 	void Apply(uint32_t modifiers);                                // 0x004D8AC0
 	bool UpdateStroke_004D9B90(bool start);                                 // 0x004D8F50
 	void UpdateMarker_004D9B90(cS3DVector3 *position, bool visible);        // 0x004D9160
-	void AddStrokeSegment_004D9B90(cS3DVector2_004D9B90 *from, cS3DVector2_004D9B90 *to);     // 0x004D9A30
+	void AddStrokeSegment_004D9B90(cS3DVector2 *from, cS3DVector2 *to);     // 0x004D9A30
 	void UpdateSound_004D9B90(int state);                                   // 0x004D9740
 
 	int mTool;                            // +0x2c
@@ -95,7 +92,7 @@ private:
 	cISC4TerrainTool_004D9B90 *mTerrainTool;       // +0x5c
 	cISC4ToolHelper_004D9B90 *mHelper;             // +0x60
 	bool field_0x64, field_0x65;
-	cS3DVector2_004D9B90 mLastPosition;            // +0x68
+	cS3DVector2 mLastPosition;            // +0x68, x and z of the map
 	char pad_0x70[0x14];
 	int field_0x84;
 	bool field_0x88;
@@ -145,7 +142,7 @@ bool cSC4ViewInputControlTerrainScrubber_004D9B90::OnMouseDownL(int x, int z, ui
 			Apply(modifiers);
 			mTerrainTool->SetStroke(mTool, mStroke);
 			mLastPosition.x = position.x;
-			mLastPosition.z = position.z;
+			mLastPosition.y = position.z;
 			mWindow->SetFocus();
 			SetCapture_004D9B90();
 			field_0x24 = mHelper->vfn_0x28(0);

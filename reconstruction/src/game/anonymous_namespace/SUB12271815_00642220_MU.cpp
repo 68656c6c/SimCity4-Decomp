@@ -12,8 +12,7 @@
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
 #include "cSLString.h"
-
-struct cS3DVector2_00642220 { float x, y; };
+#include "cS3DVector2.h"
 
 class cISCProperty : public cIGZUnknown
 {
@@ -29,7 +28,7 @@ bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, float
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t propertyID, std::vector<float> &values); // 0x005FFCC0
 uint32_t RZConvertToUint32A_00642220(const char *text);                                                                       // 0x0090FE93
 bool RZParseDelimitedText_00642220(const char *text, uint32_t length, char delimiter, cRZString *parts, uint32_t *partCount);    // 0x00910BD3
-void RotatePoint2D_00642220(const cS3DVector2_00642220 &center, const cS3DVector2_00642220 &point, float angle, cS3DVector2_00642220 &result); // 0x005D77A0
+void RotatePoint2D_00642220(const cS3DVector2 &center, const cS3DVector2 &point, float angle, cS3DVector2 &result); // 0x005D77A0
 
 // The game's vector takes the fill value of resize by reference (as the calls of 0x00464130 show); the build's STLport takes it by value.
 // resize for float is not byte-verified: 0x00464130 calls erase (0x00464180), here cl expands it, as the original does at 0x00642727.
@@ -266,8 +265,8 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 
 	// the exemplar holds the outline of one quadrant, the other three are rotated copies
 	int quadrant;
-	cS3DVector2_00642220 center = { 0.0f, 0.0f };
-	cS3DVector2_00642220 corners[4];
+	cS3DVector2 center(0.0f, 0.0f);
+	cS3DVector2 corners[4];
 	for (int i = 0; i < 4; ++i)
 	{
 		corners[i].x = info.mOutline[i * 2];
@@ -278,7 +277,7 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 		float angle = quadrant * 1.5707964f;   // the binary keeps it in its own slot over the inner loop
 		for (int i = 0; i < 4; ++i)
 		{
-			cS3DVector2_00642220 rotated;
+			cS3DVector2 rotated;
 			RotatePoint2D_00642220(center, corners[i], angle, rotated);
 			info.mOutline.push_back(rotated.x);
 			info.mOutline.push_back(rotated.y);
@@ -294,7 +293,7 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 		float angle = quadrant * 1.5707964f;   // the binary keeps it in its own slot over the inner loop
 		for (int i = 0; i < 4; ++i)
 		{
-			cS3DVector2_00642220 rotated;
+			cS3DVector2 rotated;
 			RotatePoint2D_00642220(center, corners[i], angle, rotated);
 			info.mSecondOutline.push_back(rotated.x);
 			info.mSecondOutline.push_back(rotated.y);

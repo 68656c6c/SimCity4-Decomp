@@ -1,39 +1,9 @@
 #include "cIGZWinMgr.h"
+#include "cS3DVector2.h"
 
-struct cS3DVector2_007AB130
+inline cS3DVector2 operator*(float scale, const cS3DVector2 &v)
 {
-	float m[2];
-
-	cS3DVector2_007AB130() {}
-	cS3DVector2_007AB130(float x, float y) { m[0] = x; m[1] = y; }
-	cS3DVector2_007AB130(const cS3DVector2_007AB130 &other) { m[0] = other.m[0]; m[1] = other.m[1]; }
-	cS3DVector2_007AB130 &operator=(const cS3DVector2_007AB130 &other)
-	{
-		m[0] = other.m[0];
-		m[1] = other.m[1];
-		return *this;
-	}
-	float &operator[](int index) { return m[index]; }
-	const float &operator[](int index) const { return m[index]; }
-	cS3DVector2_007AB130 operator+(const cS3DVector2_007AB130 &other) const { return cS3DVector2_007AB130(m[0] + other.m[0], m[1] + other.m[1]); }
-	cS3DVector2_007AB130 operator*(float scale) const { return cS3DVector2_007AB130(m[0] * scale, m[1] * scale); }
-	cS3DVector2_007AB130 &operator*=(float scale)
-	{
-		m[0] *= scale;
-		m[1] *= scale;
-		return *this;
-	}
-	cS3DVector2_007AB130 &operator-=(const cS3DVector2_007AB130 &other)
-	{
-		m[0] -= other.m[0];
-		m[1] -= other.m[1];
-		return *this;
-	}
-};
-
-inline cS3DVector2_007AB130 operator*(float scale, const cS3DVector2_007AB130 &v)
-{
-	return cS3DVector2_007AB130(scale * v.m[0], scale * v.m[1]);
+	return cS3DVector2(scale * v[0], scale * v[1]);
 }
 
 // codegen-only: __forceinline because the original expands all four uses; plain inline tested (cl calls it)
@@ -152,10 +122,10 @@ public:
 	uint8_t pad_0x08[0x44];
 	int mNotificationTarget;      // +0x4C
 	uint8_t pad_0x50[0x94];
-	cS3DVector2_007AB130 mScroll;          // +0xE4, the direction that is fading out
-	cS3DVector2_007AB130 mDeceleration;    // +0xEC
-	cS3DVector2_007AB130 mKeyScroll;       // +0xF4
-	cS3DVector2_007AB130 mMouseScroll;     // +0xFC
+	cS3DVector2 mScroll;          // +0xE4, the direction that is fading out
+	cS3DVector2 mDeceleration;    // +0xEC
+	cS3DVector2 mKeyScroll;       // +0xF4
+	cS3DVector2 mMouseScroll;     // +0xFC
 	float mEdgeScroll;            // +0x104
 	bool mIsScrolling;            // +0x108
 	uint8_t pad_0x109[0xF];
@@ -175,7 +145,7 @@ bool cIGZWin::GZPaint()
 	uint32_t elapsed = mTimer.GetElapsedTime();
 	mTimer.Start();
 
-	cS3DVector2_007AB130 scroll = mMouseScroll + mKeyScroll;
+	cS3DVector2 scroll = mMouseScroll + mKeyScroll;
 	if (DAT_00b43cd8_007AB130->mScrollAtScreenEdge && cServicePtrC416025C_007AB130()->vfn_0x30())
 	{
 		int cursorX;
@@ -204,7 +174,7 @@ bool cIGZWin::GZPaint()
 		int signY = Sign_007AB130(scroll[1]);
 		if (Sign_007AB130(mScroll[0]) != signX || Sign_007AB130(mScroll[1]) != signY)
 		{
-			mScroll = mDeceleration = cS3DVector2_007AB130(0.0f, 0.0f);
+			mScroll = mDeceleration = cS3DVector2(0.0f, 0.0f);
 		}
 	}
 

@@ -5,14 +5,14 @@
 #include "cISC4AutomataControllerManager.h"
 #include "cISC4City.h"
 #include "cISTETerrain.h"
-struct cS3DVector2_00576580 { float x, y; cS3DVector2_00576580() : x(0.0f), y(0.0f) {} };
+#include "cS3DVector2.h"
 extern cISC4City *DAT_00b43cec_00576580;
 extern float DAT_00b0a1ac_00576580;
 extern float DAT_00a9e050_00576580;
 extern float DAT_00a85074_00576580;
 extern float DAT_00b22ae0_00576580;
 extern const char *DAT_00b0a198_00576580;
-struct tFaultFront_00576580 { bool active; cS3DVector2_00576580 point; };
+struct tFaultFront_00576580 { tFaultFront_00576580() : point(0.0f, 0.0f) {} bool active; cS3DVector2 point; };
 class cSC4DisasterInstanceEarthquake_00576580
 {
 public:
@@ -20,7 +20,7 @@ public:
 
 private:
     // 0x00575A30
-    static void __cdecl GetPointOnCurve_00576580(const std::vector<cS3DVector2_00576580> &curve, float t, cS3DVector2_00576580 &point)
+    static void __cdecl GetPointOnCurve_00576580(const std::vector<cS3DVector2> &curve, float t, cS3DVector2 &point)
     {
         float u = DAT_00a9e050_00576580 - t;
         float uu = u * u;
@@ -58,7 +58,7 @@ private:
         return true;
     }
     // 0x00576490
-    void PlaceAutomataRepulsor_00576580(cS3DVector2_00576580 *point)
+    void PlaceAutomataRepulsor_00576580(cS3DVector2 *point)
     {
         cS3DVector3 position;
         position.y = DAT_00b22ae0_00576580;
@@ -89,8 +89,8 @@ private:
     char pad_0x00[0x1c];
     cISTETerrain *terrain;               // +0x1c
     char pad_0x20[0x28];
-    std::vector<cS3DVector2_00576580> firstLine;  // +0x48
-    std::vector<cS3DVector2_00576580> secondLine; // +0x54
+    std::vector<cS3DVector2> firstLine;  // +0x48
+    std::vector<cS3DVector2> secondLine; // +0x54
     bool firstDone;                      // +0x60
     bool secondDone;                     // +0x61
     float step;                          // +0x64

@@ -1,27 +1,19 @@
 #include <vector>
-#include <math.h>
 #include "cGZPersistResourceKey.h"
 #include "cISC4PropManager.h"
+#include "cS3DVector2.h"
 
-struct cS3DVector2_0048B3B0
-{
-	float x, z;
-	cS3DVector2_0048B3B0() {}
-	cS3DVector2_0048B3B0(float x_, float z_) : x(x_), z(z_) {}
-	cS3DVector2_0048B3B0(const cS3DVector2_0048B3B0 &other) { x = other.x; z = other.z; }
-	cS3DVector2_0048B3B0 &operator=(const cS3DVector2_0048B3B0 &other) { x = other.x; z = other.z; return *this; }
-};
-
+// y of the vectors is z of the map
 struct cBounds2_0048B3B0
 {
-	cS3DVector2_0048B3B0 max;
-	cS3DVector2_0048B3B0 min;
+	cS3DVector2 max;
+	cS3DVector2 min;
 	void Set(float minX, float minZ, float maxX, float maxZ)
 	{
 		min.x = minX;
-		min.z = minZ;
+		min.y = minZ;
 		max.x = maxX;
-		max.z = maxZ;
+		max.y = maxZ;
 	}
 };
 // Four floats kept as one array: the original reserves all 16 bytes for each of these locals and only uses the
@@ -154,11 +146,11 @@ int cSC4LotConfigurationManager_0048B3B0::FixLotConfiguration(cISC4LotConfigurat
 				cBounds2_0048B3B0 modelBounds;
 				modelBounds.Set(0.0f, 0.0f, 1.0f, 1.0f);
 				cExtents2_0048B3B0 size;
-				cS3DVector2_0048B3B0 corner(object.bounds.max);
-				cS3DVector2_0048B3B0 lower(object.bounds.min);
-				cS3DVector2_0048B3B0 offset(-lower.x, -lower.z);
+				cS3DVector2 corner(object.bounds.max);
+				cS3DVector2 lower(object.bounds.min);
+				cS3DVector2 offset(-lower.x, -lower.y);
 				size.values[0] = corner.x + offset.x;
-				size.values[1] = corner.z + offset.z;
+				size.values[1] = corner.y + offset.y;
 				switch (object.type)
 				{
 				case 0:
@@ -172,29 +164,29 @@ int cSC4LotConfigurationManager_0048B3B0::FixLotConfiguration(cISC4LotConfigurat
 					break;
 				}
 				if (object.rotation == 1 || object.rotation == 3)
-					std::swap(modelBounds.max.x, modelBounds.max.z);
-				cS3DVector2_0048B3B0 difference;
+					std::swap(modelBounds.max.x, modelBounds.max.y);
+				cS3DVector2 difference;
 				difference.x = fabsf(size.values[0] - modelBounds.max.x);
-				difference.z = fabsf(size.values[1] - modelBounds.max.z);
-				if (difference.x > 0.0f || difference.z > 0.0f)
+				difference.y = fabsf(size.values[1] - modelBounds.max.y);
+				if (difference.x > 0.0f || difference.y > 0.0f)
 				{
-					object.bounds.Set(object.x - modelBounds.max.x * 0.5f, object.z - modelBounds.max.z * 0.5f,
-						object.x + modelBounds.max.x * 0.5f, object.z + modelBounds.max.z * 0.5f);
+					object.bounds.Set(object.x - modelBounds.max.x * 0.5f, object.z - modelBounds.max.y * 0.5f,
+						object.x + modelBounds.max.x * 0.5f, object.z + modelBounds.max.y * 0.5f);
 					if (result == 0)
 						result = 3;
 				}
 				cExtents2_0048B3B0 limit(width - 0.05f, depth - 0.05f);
-				if (object.bounds.min.x < 0.05f - 0.001f || object.bounds.min.z < 0.05f - 0.001f
-					|| limit.values[0] + 0.001f < object.bounds.max.x || limit.values[1] + 0.001f < object.bounds.max.z)
+				if (object.bounds.min.x < 0.05f - 0.001f || object.bounds.min.y < 0.05f - 0.001f
+					|| limit.values[0] + 0.001f < object.bounds.max.x || limit.values[1] + 0.001f < object.bounds.max.y)
 				{
 					if (result == 0)
 						result = 4;
 				}
 				if (object.x < object.bounds.min.x || object.x > object.bounds.max.x
-					|| object.z < object.bounds.min.z || object.z > object.bounds.max.z)
+					|| object.z < object.bounds.min.y || object.z > object.bounds.max.y)
 				{
 					object.x = (object.bounds.max.x + object.bounds.min.x) * 0.5f;
-					object.z = (object.bounds.min.z + object.bounds.max.z) * 0.5f;
+					object.z = (object.bounds.min.y + object.bounds.max.y) * 0.5f;
 					if (result == 0)
 						result = 5;
 				}
