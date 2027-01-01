@@ -1,5 +1,6 @@
 // flags: o1
-// cGZPropertyFile (inferred name; vtable 0x00AD9A88): a property collection kept as
+// cGZPropertyFile (inferred name; in the Mac builds cSLTokenRecord, from which the method names are taken where known;
+// vtable 0x00AD9A88): a property collection kept as
 // a tree (id -> cGZPropertyArray*) and loaded from / saved to a DB serial record, in
 // the binary (cGZPropertyRecordIO) or text (cGZPropertyTextIO) format.
 // Fields: +8 record, +0xC format id, +0x10 loaded ok, +0x11 text format, +0x12 dirty,
@@ -112,45 +113,45 @@ public:
 	bool Create(cGZPropertyHeader const *h, cGZPropertyArray **out);   // 0x009805F8
 	uint32_t GetFormat(cIGZPropertyRecord *record);                    // 0x0097F074
 	bool ReadAll(cIGZPropertyIO *io);                                  // 0x00980AC9
-	bool WriteAll(cIGZPropertyIO *io);                                 // 0x00980E3C
+	bool WriteTokensToSerialRecord(cIGZPropertyIO *io);                // 0x00980E3C
 	void Close();                                                      // 0x00980F87
 
 	virtual bool Vf0();
 	virtual bool Vf1();
 	virtual bool Vf2();
-	virtual bool Open(cIGZPropertyRecord *record);                     // 0x009810CD
-	virtual bool OpenAs(cIGZPropertyRecord *record, uint32_t format);  // 0x00981052
+	virtual bool InitRead(cIGZPropertyRecord *record, uint32_t format);  // 0x00981052
+	virtual bool InitRead(cIGZPropertyRecord *record);                 // 0x009810CD
 	virtual bool Vf5();
 	virtual bool Vf6();
 	virtual bool Vf7();
 	virtual bool Vf8();
 	virtual bool Vf9();
 	virtual bool Vf10();
-	virtual bool SetName(cGZPropertyHeader const *h, cIGZString const *name);   // 0x00980F3A
+	virtual bool SetTokenString(cGZPropertyHeader const *h, cIGZString const *name);   // 0x00980F3A
 	virtual bool GetU8(cGZPropertyHeader const *h, uint8_t *v, uint32_t i);
 	virtual bool GetS8(cGZPropertyHeader const *h, int8_t *v, uint32_t i);
 	virtual bool GetU16(cGZPropertyHeader const *h, uint16_t *v, uint32_t i);
 	virtual bool GetS16(cGZPropertyHeader const *h, int16_t *v, uint32_t i);
-	virtual bool GetU32(cGZPropertyHeader const *h, uint32_t *v, uint32_t i);
-	virtual bool GetS32(cGZPropertyHeader const *h, int32_t *v, uint32_t i);
+	virtual bool GetFieldUint32(cGZPropertyHeader const *h, uint32_t *v, uint32_t i);
+	virtual bool GetFieldSint32(cGZPropertyHeader const *h, int32_t *v, uint32_t i);
 	virtual bool GetU64(cGZPropertyHeader const *h, uint64_t *v, uint32_t i);
 	virtual bool GetS64(cGZPropertyHeader const *h, int64_t *v, uint32_t i);
-	virtual bool GetF32(cGZPropertyHeader const *h, float *v, uint32_t i);
-	virtual bool GetF64(cGZPropertyHeader const *h, double *v, uint32_t i);
-	virtual bool GetStr(cGZPropertyHeader const *h, cIGZString *v, uint32_t i);
-	virtual bool GetKey(cGZPropertyHeader const *h, cGZPersistResourceKey *v, uint32_t i);
+	virtual bool GetFieldFloat32(cGZPropertyHeader const *h, float *v, uint32_t i);
+	virtual bool GetFieldFloat64(cGZPropertyHeader const *h, double *v, uint32_t i);
+	virtual bool GetFieldString(cGZPropertyHeader const *h, cIGZString *v, uint32_t i);
+	virtual bool GetFieldResKey(cGZPropertyHeader const *h, cGZPersistResourceKey *v, uint32_t i);
 	virtual bool SetU8(cGZPropertyHeader const *h, uint8_t const *v, uint32_t i);
 	virtual bool SetS8(cGZPropertyHeader const *h, int8_t const *v, uint32_t i);
 	virtual bool SetU16(cGZPropertyHeader const *h, uint16_t const *v, uint32_t i);
 	virtual bool SetS16(cGZPropertyHeader const *h, int16_t const *v, uint32_t i);
-	virtual bool SetU32(cGZPropertyHeader const *h, uint32_t const *v, uint32_t i);
-	virtual bool SetS32(cGZPropertyHeader const *h, int32_t const *v, uint32_t i);
+	virtual bool SetFieldUint32(cGZPropertyHeader const *h, uint32_t const *v, uint32_t i);
+	virtual bool SetFieldSint32(cGZPropertyHeader const *h, int32_t const *v, uint32_t i);
 	virtual bool SetU64(cGZPropertyHeader const *h, uint64_t const *v, uint32_t i);
 	virtual bool SetS64(cGZPropertyHeader const *h, int64_t const *v, uint32_t i);
-	virtual bool SetF32(cGZPropertyHeader const *h, float const *v, uint32_t i);
-	virtual bool SetF64(cGZPropertyHeader const *h, double const *v, uint32_t i);
-	virtual bool SetStr(cGZPropertyHeader const *h, cIGZString const *v, uint32_t i);
-	virtual bool SetKey(cGZPropertyHeader const *h, cGZPersistResourceKey const *v, uint32_t i);
+	virtual bool SetFieldFloat32(cGZPropertyHeader const *h, float const *v, uint32_t i);
+	virtual bool SetFieldFloat64(cGZPropertyHeader const *h, double const *v, uint32_t i);
+	virtual bool SetFieldString(cGZPropertyHeader const *h, cIGZString const *v, uint32_t i);
+	virtual bool SetFieldResKey(cGZPropertyHeader const *h, cGZPersistResourceKey const *v, uint32_t i);
 
 	virtual ~cGZPropertyFile();   // (last slot)
 
@@ -214,7 +215,7 @@ bool cGZPropertyFile::Create(cGZPropertyHeader const *h, cGZPropertyArray **out)
 #pragma code_seg()
 
 #pragma code_seg(".text$00980F3A")
-bool cGZPropertyFile::SetName(cGZPropertyHeader const *h, cIGZString const *name)
+bool cGZPropertyFile::SetTokenString(cGZPropertyHeader const *h, cIGZString const *name)
 {
 	cGZPropertyArray *a = 0;
 	if (Find(h, &a))

@@ -4,7 +4,8 @@
 // written as text ("%u, ", "%f, ", ...) into the record with SetFieldVoid; the
 // object also has a number of further virtual methods (a map of registered
 // handlers keyed by a GUID, text parsing for the reads) that are not matched
-// here, so only the write side is declared. Names are inferred.
+// here, so only the write side is declared. Names are inferred, except
+// the virtual functions (Mac builds, where the class is cSLTokenSerialRecordIO_Text).
 #include <string.h>
 #include <string>
 #include <stdio.h>
@@ -35,16 +36,16 @@ bool cGZPropertyTextIO::WriteText(cRZString const &text)
 }
 
 #pragma code_seg(".text$0097EE9C")
-bool cGZPropertyTextIO::ReadKey(cGZPersistResourceKey *key)
+bool cGZPropertyTextIO::Read(cGZPersistResourceKey *key)
 {
 	uint32_t type, group, instance;
-	bool ok = ReadUint32(&type);
+	bool ok = Read(&type);
 	if (ok)
 	{
-		ok = ReadUint32(&group);
+		ok = Read(&group);
 		if (ok)
 		{
-			ok = ReadUint32(&instance);
+			ok = Read(&instance);
 			if (ok)
 			{
 				key->type = type;
@@ -57,21 +58,21 @@ bool cGZPropertyTextIO::ReadKey(cGZPersistResourceKey *key)
 }
 
 #pragma code_seg(".text$0097EEEB")
-bool cGZPropertyTextIO::WriteKey(cGZPersistResourceKey *key)
+bool cGZPropertyTextIO::Write(cGZPersistResourceKey *key)
 {
 	uint32_t value = key->type;
-	bool ok = WriteUint32(&value);
+	bool ok = Write(&value);
 	value = key->group;
 	if (ok)
-		ok = WriteUint32(&value);
+		ok = Write(&value);
 	value = key->instance;
 	if (ok)
-		ok = WriteUint32(&value);
+		ok = Write(&value);
 	return ok;
 }
 
 #pragma code_seg(".text$0097F54D")
-bool cGZPropertyTextIO::WriteGuid(cIGZString *name, cGZGuid *guid)
+bool cGZPropertyTextIO::WriteTokenDef(cIGZString *name, cGZGuid *guid)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%c%c%s[ %d, %d, %d ]= ", 13, 10, name->ToChar(), guid->a, guid->b, guid->c);
@@ -79,7 +80,7 @@ bool cGZPropertyTextIO::WriteGuid(cIGZString *name, cGZGuid *guid)
 }
 
 #pragma code_seg(".text$0097F5E4")
-bool cGZPropertyTextIO::WriteUint8(uint8_t *value)
+bool cGZPropertyTextIO::Write(uint8_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%u, ", *value);
@@ -87,7 +88,7 @@ bool cGZPropertyTextIO::WriteUint8(uint8_t *value)
 }
 
 #pragma code_seg(".text$0097F639")
-bool cGZPropertyTextIO::WriteSint8(int8_t *value)
+bool cGZPropertyTextIO::Write(int8_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%d, ", *value);
@@ -95,7 +96,7 @@ bool cGZPropertyTextIO::WriteSint8(int8_t *value)
 }
 
 #pragma code_seg(".text$0097F68E")
-bool cGZPropertyTextIO::WriteUint16(uint16_t *value)
+bool cGZPropertyTextIO::Write(uint16_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%u, ", *value);
@@ -103,7 +104,7 @@ bool cGZPropertyTextIO::WriteUint16(uint16_t *value)
 }
 
 #pragma code_seg(".text$0097F6E3")
-bool cGZPropertyTextIO::WriteSint16(int16_t *value)
+bool cGZPropertyTextIO::Write(int16_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%d, ", *value);
@@ -111,7 +112,7 @@ bool cGZPropertyTextIO::WriteSint16(int16_t *value)
 }
 
 #pragma code_seg(".text$0097F738")
-bool cGZPropertyTextIO::WriteUint32(uint32_t *value)
+bool cGZPropertyTextIO::Write(uint32_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%u, ", *value);
@@ -119,7 +120,7 @@ bool cGZPropertyTextIO::WriteUint32(uint32_t *value)
 }
 
 #pragma code_seg(".text$0097F78B")
-bool cGZPropertyTextIO::WriteSint32(int32_t *value)
+bool cGZPropertyTextIO::Write(int32_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%d, ", *value);
@@ -127,7 +128,7 @@ bool cGZPropertyTextIO::WriteSint32(int32_t *value)
 }
 
 #pragma code_seg(".text$0097F7DE")
-bool cGZPropertyTextIO::WriteUint64(uint64_t *value)
+bool cGZPropertyTextIO::Write(uint64_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%I64u, ", *value);
@@ -135,7 +136,7 @@ bool cGZPropertyTextIO::WriteUint64(uint64_t *value)
 }
 
 #pragma code_seg(".text$0097F834")
-bool cGZPropertyTextIO::WriteSint64(int64_t *value)
+bool cGZPropertyTextIO::Write(int64_t *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%I64d, ", *value);
@@ -143,7 +144,7 @@ bool cGZPropertyTextIO::WriteSint64(int64_t *value)
 }
 
 #pragma code_seg(".text$0097F88A")
-bool cGZPropertyTextIO::WriteFloat32(float *value)
+bool cGZPropertyTextIO::Write(float *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%f, ", *value);
@@ -151,7 +152,7 @@ bool cGZPropertyTextIO::WriteFloat32(float *value)
 }
 
 #pragma code_seg(".text$0097F8E2")
-bool cGZPropertyTextIO::WriteFloat64(double *value)
+bool cGZPropertyTextIO::Write(double *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%g, ", *value);
@@ -159,7 +160,7 @@ bool cGZPropertyTextIO::WriteFloat64(double *value)
 }
 
 #pragma code_seg(".text$0097F93A")
-bool cGZPropertyTextIO::WriteString(cIGZString *value)
+bool cGZPropertyTextIO::Write(cIGZString *value)
 {
 	cRZString text;
 	RZStringSprintf(&text, "%s, ", value->ToChar());
@@ -248,7 +249,7 @@ bool cGZPropertyTextIO::ReadSigned(int32_t *value, char delimiter)
 }
 
 #pragma code_seg(".text$00980B80")
-bool cGZPropertyTextIO::ReadSint64(int64_t *value)
+bool cGZPropertyTextIO::Read(int64_t *value)
 {
 	cRZString token;
 	bool ok = ReadToken(&token, ',');
@@ -265,7 +266,7 @@ bool cGZPropertyTextIO::ReadSint64(int64_t *value)
 }
 
 #pragma code_seg(".text$00980BEA")
-bool cGZPropertyTextIO::ReadFloat32(float *value)
+bool cGZPropertyTextIO::Read(float *value)
 {
 	cRZString token;
 	bool ok = ReadToken(&token, ',');
@@ -284,7 +285,7 @@ bool cGZPropertyTextIO::ReadFloat32(float *value)
 }
 
 #pragma code_seg(".text$00980C59")
-bool cGZPropertyTextIO::ReadFloat64(double *value)
+bool cGZPropertyTextIO::Read(double *value)
 {
 	cRZString token;
 	bool ok = ReadToken(&token, ',');
@@ -301,13 +302,13 @@ bool cGZPropertyTextIO::ReadFloat64(double *value)
 }
 
 #pragma code_seg(".text$00980CC0")
-bool cGZPropertyTextIO::ReadString(cIGZString *value)
+bool cGZPropertyTextIO::Read(cIGZString *value)
 {
 	return ReadToken(static_cast<cRZString *>(value), ',');
 }
 
 #pragma code_seg(".text$00980CCE")
-bool cGZPropertyTextIO::ReadGuid(cGZGuid *guid)
+bool cGZPropertyTextIO::ReadTokenDef(cGZGuid *guid)
 {
 	cRZString token;
 	bool ok = ReadToken(&token, '[');
@@ -335,9 +336,9 @@ bool cGZPropertyTextIO::ReadGuid(cGZGuid *guid)
 	return ok;
 }
 
-// (ReadSint8() is the same function)
+// (Read(int8_t *) is the same function)
 #pragma code_seg(".text$00980D81")
-bool cGZPropertyTextIO::ReadUint8(uint8_t *value)
+bool cGZPropertyTextIO::Read(uint8_t *value)
 {
 	uint32_t number;
 	bool ok = ReadUnsigned(&number, ',');
@@ -345,9 +346,9 @@ bool cGZPropertyTextIO::ReadUint8(uint8_t *value)
 	return ok;
 }
 
-// (ReadSint16() is the same function)
+// (Read(int16_t *) is the same function)
 #pragma code_seg(".text$00980D9C")
-bool cGZPropertyTextIO::ReadUint16(uint16_t *value)
+bool cGZPropertyTextIO::Read(uint16_t *value)
 {
 	uint32_t number;
 	bool ok = ReadUnsigned(&number, ',');
@@ -356,13 +357,13 @@ bool cGZPropertyTextIO::ReadUint16(uint16_t *value)
 }
 
 #pragma code_seg(".text$00980DB9")
-bool cGZPropertyTextIO::ReadUint32(uint32_t *value)
+bool cGZPropertyTextIO::Read(uint32_t *value)
 {
 	return ReadUnsigned(value, ',');
 }
 
 #pragma code_seg(".text$00980DC7")
-bool cGZPropertyTextIO::ReadSint32(int32_t *value)
+bool cGZPropertyTextIO::Read(int32_t *value)
 {
 	return ReadSigned(value, ',');
 }

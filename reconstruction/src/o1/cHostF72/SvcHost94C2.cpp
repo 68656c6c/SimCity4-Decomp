@@ -1,5 +1,6 @@
 // flags: o1
-// The service-host class around 0x0094C288 (three vtables at 0xAD5360/5344/5324; names inferred): its destructor
+// The service-host class around 0x0094C288 (three vtables at 0xAD5360/5344/5324; names inferred,
+// except DoExceptions, in the Mac builds of cGZLegacyControl): its destructor
 // body, the deleting destructor and the helper that clears the pending object on a release request.
 // (The vtables themselves are not written out here, the code stores their addresses as constants.)
 #include "gzcom.h"
@@ -42,7 +43,7 @@ struct cHostF72
 	bool flag1c;
 	__declspec(noinline) void Dtor();
 	void *Deleting(unsigned flags);
-	void ReleaseRequest(cIGZUnknown *obj, bool request);
+	void DoExceptions(cIGZUnknown *obj, bool request);
 };
 
 #pragma code_seg(".text$0094C288")
@@ -90,7 +91,7 @@ void *cHostF72::Deleting(unsigned flags)
 }
 
 #pragma code_seg(".text$0094C77D")
-void cHostF72::ReleaseRequest(cIGZUnknown *obj, bool request)
+void cHostF72::DoExceptions(cIGZUnknown *obj, bool request)
 {
 	if (request)
 	{

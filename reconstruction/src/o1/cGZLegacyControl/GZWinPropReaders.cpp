@@ -1,5 +1,5 @@
 // flags: o1
-// GZWin script-property readers (names inferred): one per window class, each applies a property bag (id -> value) to the window; they share file-static helpers that take the bag in edi and the output string in ebx (register arguments).
+// GZWin script-property readers (members of cGZLegacyControl in the Mac builds; InterpretProperties..., SetParameters and DoExceptions are original names): one per window class, each applies a property bag (id -> value) to the window; they share file-static helpers that take the bag in edi and the output string in ebx (register arguments).
 #include <string.h>
 #include <string>
 #include <list>
@@ -751,7 +751,7 @@ static __declspec(noinline) bool GetPropInt4(PropBag *bag, uint32_t id, int *out
 }
 #pragma code_seg()
 #pragma code_seg(".text$0094E33B")
-void ApplyColorProps_0094C1A4(cWinObj *obj, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinFlatRect(cWinObj *obj, PropBag *bag, bool apply)
 {
 	cTgtD *target = 0;
 	if (obj->QueryInterface(0xC2AFA76F, (void **)&target) && apply)
@@ -795,7 +795,7 @@ void ApplyColorProps_0094C1A4(cWinObj *obj, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0094D17E")
-void ApplyButtonProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinFolders(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtC> t;
 	if (win->QueryInterface(0xA13351B8, t.AsPPVoid()))
@@ -864,7 +864,7 @@ static __declspec(noinline) bool HasProp(PropBag *bag, uint32_t id)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0094E516")
-void ApplyTextProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinText(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtE> t;
 	if (win->QueryInterface(0x212CDC1F, t.AsPPVoid()))
@@ -932,7 +932,7 @@ void ApplyTextProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$00951084")
-void ApplyBarProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinOutline(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtF> t;
 	if (win->QueryInterface(0xE303E5AE, t.AsPPVoid()) && apply)
@@ -998,7 +998,7 @@ static __declspec(noinline) void SetParamKey(cWinObj *win, uint32_t key, const c
 }
 static __declspec(noinline) bool SetParamPair(cWinObj *win, uint32_t a, uint32_t b, uint32_t index);
 #pragma code_seg(".text$0095002C")
-void ApplyImageProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtG> t;
 	if (win->QueryInterface(0xC12CEA13, t.AsPPVoid()))
@@ -1087,7 +1087,7 @@ static __declspec(noinline) bool GetPropSInt(PropBag *bag, uint32_t id, int *out
 	return false;
 }
 #pragma code_seg(".text$00950218")
-void ApplySliderProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtH> t;
 	if (win->QueryInterface(0x21325207, t.AsPPVoid()))
@@ -1154,7 +1154,7 @@ void ApplySliderProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$009503AB")
-void ApplyScrollProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinScrollbar(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtI> t;
 	if (win->QueryInterface(0x61325A2D, t.AsPPVoid()))
@@ -1341,7 +1341,7 @@ public:
 	virtual void SetG(int a, int b) = 0;   // 39
 };
 #pragma code_seg(".text$0094F36D")
-void ApplyMProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinCombo(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtM_0094C1A4> t;
 	if (win->QueryInterface(0x412CE496, t.AsPPVoid()))
@@ -1483,8 +1483,8 @@ struct cHostF72_0094C1A4
 	cIGZUnknown *p14;
 	cIGZUnknown *p18;
 	bool flag1c;
-	bool Create(PropBag *bag);   // 0x00957A9B
-	void ReleaseRequest(cIGZUnknown *obj, bool request);   // 0x0094C77D
+	bool SetParameters(PropBag *bag);   // 0x00957A9B
+	void DoExceptions(cIGZUnknown *obj, bool request);     // 0x0094C77D
 };
 class cIGZImgCacheB_0094C1A4 { public: virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0;
 	virtual bool GetName(const cResKey3 *key, cRZString *out) = 0; };   // 4
@@ -1540,7 +1540,7 @@ static __declspec(noinline) bool NameOfImage(uint32_t group, uint32_t instance, 
 }
 #pragma code_seg()
 #pragma code_seg(".text$0095660D")
-void __cdecl ApplyProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void __cdecl InterpretPropertiesGZWinCommon(cWinObj *win, PropBag *bag, bool apply)
 {
 	if (apply)
 	{
@@ -1667,7 +1667,7 @@ void __cdecl ApplyProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$00957A9B")
-bool cHostF72_0094C1A4::Create(PropBag *bag)
+bool cHostF72_0094C1A4::SetParameters(PropBag *bag)
 {
 	uint32_t clsid = 0;
 	tApplyFn fn;
@@ -1711,8 +1711,8 @@ created:
 			if (fn)
 				fn(*pw, bag, true);
 		}
-		ApplyProps_0094C1A4((cWinObj *)*pw, bag, true);
-		ReleaseRequest(*pw, true);
+		InterpretPropertiesGZWinCommon((cWinObj *)*pw, bag, true);
+		DoExceptions(*pw, true);
 		((cWSlot4 *)*pw)->m();
 		if (p14)
 		{
@@ -1725,7 +1725,7 @@ created:
 		((cWSlot23 *)*pw)->m();
 		if (fn)
 			fn(*pw, bag, false);
-		ApplyProps_0094C1A4((cWinObj *)*pw, bag, false);
+		InterpretPropertiesGZWinCommon((cWinObj *)*pw, bag, false);
 	}
 	return false;
 }
@@ -1886,7 +1886,7 @@ public:
 	virtual void SetPair2(int a, int b) = 0;   // 30
 };
 #pragma code_seg(".text$009513BC")
-void ApplyFlagProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesSC3WinGen(cWinObj *win, PropBag *bag, bool apply)
 {
 	cTgtN_0094C1A4 *target = 0;
 	uint32_t v;
@@ -2172,7 +2172,7 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0094EE39")
-void ApplyLProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinListBox(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtL_0094C1A4> t;
 	if (win->QueryInterface(0x4132242B, t.AsPPVoid()))
@@ -2579,7 +2579,7 @@ template<int N> struct cF168Anchor_0094C1A4
 	}
 };
 template struct cF168Anchor_0094C1A4<0>;
-/// Anchor: keeps the register-convention statics referenced (their real callers ApplyProps_0094C1A4 and the 0x94E7C8 reader are not matched yet).
+/// Anchor: keeps the register-convention statics referenced (their real callers InterpretPropertiesGZWinCommon and the 0x94E7C8 reader are not matched yet).
 template<int N> struct cF162Anchor_0094C1A4
 {
 	static __declspec(noinline) bool Run(PropBag *bag, cRZString *s)
@@ -2592,7 +2592,7 @@ template<int N> struct cF162Anchor_0094C1A4
 template struct cF162Anchor_0094C1A4<0>;
 #pragma code_seg(".text$0094CE28")
 // (reads a label's properties: position 0x1200 / 0x1201, caption 0xF000, two "(r,g,b)" colours and an image name)
-void ApplyLabelProps_0094CE28(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinTextTicker(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtB> label;
 	if (win->QueryInterface(0x032F0B3C, label.AsPPVoid()) && apply)
@@ -3477,7 +3477,7 @@ public:
 };
 #pragma code_seg(".text$00956C46")
 // (reads an option group's properties; without `apply` it reads only the list of options)
-void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cIGZWinOptGrp> group;
 	if (win->QueryInterface(0xA1336CC0, group.AsPPVoid()))
@@ -3659,7 +3659,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 // earlier draft of 00954212: draft skipped sort mode 3 (0x1311 fell into 0x1310), swapped style codes 0xF007/0xF008 (4 and 3) and tested a null property value that the binary does not test
 // text edit window (interface 0x231A1C57)
 #pragma code_seg(".text$0094E7C8")
-void ApplyKProps(cWinObj *win, PropBag *bag, bool apply)
+void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 {
 	cRZAutoRefCount<cTgtK_0094C1A4> t;
 	if (win->QueryInterface(0x231A1C57, t.AsPPVoid()))

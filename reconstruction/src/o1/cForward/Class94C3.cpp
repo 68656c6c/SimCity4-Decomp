@@ -1,6 +1,7 @@
 // flags: o1
 // Small accessors of the classes around 0x0094C300-0x0094C4B0 (class names
-// unknown; all names inferred).
+// inferred; in the Mac builds they are parts of cGZLegacyControl, from which the
+// method names are taken where known).
 #include "gzcom.h"
 
 template <int N> struct Idx {};
@@ -20,10 +21,10 @@ struct cHost
 	cIGZUnknown *r14;
 	uint32_t pad18;
 	bool flag1c;
-	cIGZNameService *GetNameService();    // 0x0094C30E
-	void SetFlag(bool v);                 // 0x0094C314
-	void SetR10(cIGZUnknown *p);          // 0x0094C375
-	void SetR8(cIGZUnknown *p);           // 0x0094C3A1
+	cIGZNameService *GetControlVocabulary();   // 0x0094C30E
+	void SetOwnControl(bool v);           // 0x0094C314
+	void UseWinProc(cIGZUnknown *p);      // 0x0094C375
+	void ForceControl(cIGZUnknown *p);    // 0x0094C3A1
 };
 __forceinline void **ZeroOut(cIGZUnknown **pp) { *pp = 0; return (void **)pp; }
 
@@ -36,8 +37,8 @@ struct cForward
 	char unknown_0x00[0xc];
 	cIGZUnknown *rC;
 	cIGZUnknown *r10;
-	uint32_t Fwd63();           // 0x0094C3CD
-	void Fwd64(uint32_t a);     // 0x0094C3E1
+	uint32_t GetID();           // 0x0094C3CD
+	void SetID(uint32_t a);     // 0x0094C3E1
 	bool Fwd54(uint32_t a);     // 0x0094C3F5
 	bool Fwd47(uint32_t a);     // 0x0094C413
 };
@@ -56,9 +57,9 @@ class cSib : public cSibBase, public cB4, public cB8
 public:
 	virtual void b4();
 	virtual void b8();
-	bool QueryInterfaceX(uint32_t iid, void **out);   // 0x0094C431
+	bool QueryInterface(uint32_t iid, void **out);    // 0x0094C431
 	uint32_t AddRef();         // 0x0094C47C
-	uint32_t ReleaseX();        // 0x0094C483
+	uint32_t Release();         // 0x0094C483
 	uint32_t refs;
 };
 struct cFour
@@ -68,17 +69,17 @@ struct cFour
 };
 
 #pragma code_seg(".text$0094C30E")
-cIGZNameService *cHost::GetNameService()
+cIGZNameService *cHost::GetControlVocabulary()
 {
 	return gNameService;
 }
 #pragma code_seg(".text$0094C314")
-void cHost::SetFlag(bool v)
+void cHost::SetOwnControl(bool v)
 {
 	flag1c = v;
 }
 #pragma code_seg(".text$0094C375")
-void cHost::SetR10(cIGZUnknown *p)
+void cHost::UseWinProc(cIGZUnknown *p)
 {
 	if (p != r10)
 	{
@@ -90,7 +91,7 @@ void cHost::SetR10(cIGZUnknown *p)
 	}
 }
 #pragma code_seg(".text$0094C3A1")
-void cHost::SetR8(cIGZUnknown *p)
+void cHost::ForceControl(cIGZUnknown *p)
 {
 	if (p != r8)
 	{
@@ -102,14 +103,14 @@ void cHost::SetR8(cIGZUnknown *p)
 	}
 }
 #pragma code_seg(".text$0094C3CD")
-uint32_t cForward::Fwd63()
+uint32_t cForward::GetID()
 {
 	if (r10)
 		return ((cIFwd63 *)r10)->m();
 	return 0;
 }
 #pragma code_seg(".text$0094C3E1")
-void cForward::Fwd64(uint32_t a)
+void cForward::SetID(uint32_t a)
 {
 	if (r10)
 		((cIFwd64 *)r10)->m(a);
@@ -135,7 +136,7 @@ bool cForward::Fwd47(uint32_t a)
 	return false;
 }
 #pragma code_seg(".text$0094C431")
-bool cSib::QueryInterfaceX(uint32_t iid, void **out)
+bool cSib::QueryInterface(uint32_t iid, void **out)
 {
 	switch (iid)
 	{
@@ -163,7 +164,7 @@ uint32_t cSib::AddRef()
 	return ++refs;
 }
 #pragma code_seg(".text$0094C483")
-uint32_t cSib::ReleaseX()
+uint32_t cSib::Release()
 {
 	if (refs > 1)
 		return --refs;

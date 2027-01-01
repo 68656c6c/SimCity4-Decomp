@@ -2430,9 +2430,9 @@ static __declspec(noinline) bool DumpWindow(cWinObj *obj, cTextBuf *dst)
 }
 #pragma code_seg()
 
-struct cDumpHost { virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual cWinObj *GetWindow() = 0; bool CreateDump(cRZString **out); };
+struct cDumpHost { virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual cWinObj *GetWindow() = 0; bool GetScriptFragment(cRZString **out); };
 #pragma code_seg(".text$0096638D")
-bool cDumpHost::CreateDump(cRZString **out)
+bool cDumpHost::GetScriptFragment(cRZString **out)
 {
 	cWinObj *win = GetWindow();
 	if (win)

@@ -4,8 +4,8 @@
 // scopes. It keeps a stack of scope objects (cClassBA2E7954, vtable
 // 0x00AD4764) and a pending value (flag +0x38, number +0x3C, variable object
 // +0x40) plus a list of collected (number, variable) pairs at +0x44. Source
-// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. All
-// names are inferred.
+// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. In
+// the Mac builds it is cGZScriptTerp, from which the method names are taken where known; the others are inferred.
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -78,26 +78,26 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);   // 0x00944650
 	virtual uint32_t AddRef();                                // 0x00968B60 (shared)
 	virtual uint32_t Release();                               // 0x008D29B9 (shared)
-	virtual bool SetSource(cIGZUnknown *obj);                 // 0x0094451C
-	virtual bool SetTarget(cIGZUnknown *p);                   // 0x00944589
+	virtual bool SetScriptTarget(cIGZUnknown *obj);           // 0x0094451C
+	virtual bool SetContext(cIGZUnknown *p);                  // 0x00944589
 	virtual bool S5(uint32_t v);                              // 0x009D8564 (shared)
-	virtual bool SetBuffer(const cIName *s);                  // 0x00945229
-	virtual bool LoadFile(const cIName *path);                // 0x00945198
-	virtual bool LoadResource(uint32_t id);                   // 0x00944C72
-	virtual bool AddUInt(uint32_t key, uint32_t value);       // 0x0094489C
-	virtual bool Top4(uint32_t key, cIGZUnknown *v);          // 0x00944891
-	virtual bool Top5();                                      // 0x009448CE
-	virtual bool Top7();                                      // 0x009448D9
-	virtual bool AddScope(cIScope *scope);                    // 0x00944C4B
-	virtual bool PopScope();                                  // 0x009448E4
+	virtual bool ExecuteScriptString(const cIName *s);        // 0x00945229
+	virtual bool ExecuteScriptFile(const cIName *path);       // 0x00945198
+	virtual bool ExecuteScriptResource(uint32_t id);          // 0x00944C72
+	virtual bool AddToken(uint32_t key, cIGZUnknown *v);      // 0x00944891
+	virtual bool AddToken(uint32_t key, uint32_t value);      // 0x0094489C
+	virtual bool RemoveToken();                               // 0x009448CE
+	virtual bool RemoveAllTokens();                           // 0x009448D9
+	virtual bool PushVocabulary(cIScope *scope);              // 0x00944C4B
+	virtual bool PopVocabulary();                             // 0x009448E4
 	virtual ~cClassBA2E7953();                                // 0x00944C2F (deleting)
 
 	bool Parse();                                 // 0x00944FB6
 	bool NextToken(cIGZString **out, int32_t *kind, bool textMode);   // 0x00944D45
-	bool FindVar(const cIName *name, cIGZUnknown **out);   // 0x0094490C
-	bool ParseUInt(const cIName *s, uint32_t *out);        // 0x00944940
+	bool GetLocalTranslation(const cIName *name, cIGZUnknown **out);   // 0x0094490C
+	bool GetUint32(const cIName *s, uint32_t *out);        // 0x00944940
 	bool SetNumber(const cIName *s);              // 0x009449BB
-	bool EnsureVar(const cIName *name);           // 0x009449DD
+	bool parseParmValue(const cIName *name);      // 0x009449DD
 	bool FlushPending();                          // 0x00944AC8
 	bool NotifyToken(uint32_t arg);               // 0x00944636
 	bool ResetDirty();                            // 0x009445B2

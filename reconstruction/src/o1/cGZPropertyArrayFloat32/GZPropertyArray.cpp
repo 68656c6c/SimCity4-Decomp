@@ -5,7 +5,7 @@
 // subclass per value type (vtables 0x00AD9BC8-0x00AD9F90); they read and write
 // themselves through a stream-like interface (cIGZPropertyIO, inferred) with
 // one method per type and Get/Set one value by index. Method names are
-// inferred: the Read/Write slots follow the cIGZIStream/cIGZOStream type order.
+// inferred, except those of the stream (Mac builds): its Read/Write slots follow the cIGZIStream/cIGZOStream type order.
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -142,7 +142,7 @@ bool cGZPropertyArrayUint8::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadUint8(&((uint8_t *)data)[i]);
+		ok = io->Read(&((uint8_t *)data)[i]);
 	}
 	return ok;
 }
@@ -155,7 +155,7 @@ bool cGZPropertyArrayUint8::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteUint8(&((uint8_t *)data)[i]);
+		ok = io->Write(&((uint8_t *)data)[i]);
 	}
 	return ok;
 }
@@ -209,7 +209,7 @@ bool cGZPropertyArrayUint16::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadUint16(&((uint16_t *)data)[i]);
+		ok = io->Read(&((uint16_t *)data)[i]);
 	}
 	return ok;
 }
@@ -222,7 +222,7 @@ bool cGZPropertyArrayUint16::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteUint16(&((uint16_t *)data)[i]);
+		ok = io->Write(&((uint16_t *)data)[i]);
 	}
 	return ok;
 }
@@ -276,7 +276,7 @@ bool cGZPropertyArrayUint32::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadUint32(&((uint32_t *)data)[i]);
+		ok = io->Read(&((uint32_t *)data)[i]);
 	}
 	return ok;
 }
@@ -289,7 +289,7 @@ bool cGZPropertyArrayUint32::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteUint32(&((uint32_t *)data)[i]);
+		ok = io->Write(&((uint32_t *)data)[i]);
 	}
 	return ok;
 }
@@ -343,7 +343,7 @@ bool cGZPropertyArraySint32::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadSint32(&((int32_t *)data)[i]);
+		ok = io->Read(&((int32_t *)data)[i]);
 	}
 	return ok;
 }
@@ -356,7 +356,7 @@ bool cGZPropertyArraySint32::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteSint32(&((int32_t *)data)[i]);
+		ok = io->Write(&((int32_t *)data)[i]);
 	}
 	return ok;
 }
@@ -382,7 +382,7 @@ bool cGZPropertyArraySint64::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadSint64(&((int64_t *)data)[i]);
+		ok = io->Read(&((int64_t *)data)[i]);
 	}
 	return ok;
 }
@@ -395,7 +395,7 @@ bool cGZPropertyArraySint64::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteSint64(&((int64_t *)data)[i]);
+		ok = io->Write(&((int64_t *)data)[i]);
 	}
 	return ok;
 }
@@ -449,7 +449,7 @@ bool cGZPropertyArrayFloat32::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadFloat32(&((float *)data)[i]);
+		ok = io->Read(&((float *)data)[i]);
 	}
 	return ok;
 }
@@ -462,7 +462,7 @@ bool cGZPropertyArrayFloat32::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteFloat32(&((float *)data)[i]);
+		ok = io->Write(&((float *)data)[i]);
 	}
 	return ok;
 }
@@ -516,7 +516,7 @@ bool cGZPropertyArraySint8::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadSint8(&((int8_t *)data)[i]);
+		ok = io->Read(&((int8_t *)data)[i]);
 	}
 	return ok;
 }
@@ -529,7 +529,7 @@ bool cGZPropertyArraySint8::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteSint8(&((int8_t *)data)[i]);
+		ok = io->Write(&((int8_t *)data)[i]);
 	}
 	return ok;
 }
@@ -555,7 +555,7 @@ bool cGZPropertyArraySint16::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadSint16(&((int16_t *)data)[i]);
+		ok = io->Read(&((int16_t *)data)[i]);
 	}
 	return ok;
 }
@@ -568,7 +568,7 @@ bool cGZPropertyArraySint16::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteSint16(&((int16_t *)data)[i]);
+		ok = io->Write(&((int16_t *)data)[i]);
 	}
 	return ok;
 }
@@ -594,7 +594,7 @@ bool cGZPropertyArrayUint64::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadUint64(&((uint64_t *)data)[i]);
+		ok = io->Read(&((uint64_t *)data)[i]);
 	}
 	return ok;
 }
@@ -607,7 +607,7 @@ bool cGZPropertyArrayUint64::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteUint64(&((uint64_t *)data)[i]);
+		ok = io->Write(&((uint64_t *)data)[i]);
 	}
 	return ok;
 }
@@ -633,7 +633,7 @@ bool cGZPropertyArrayFloat64::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadFloat64(&((double *)data)[i]);
+		ok = io->Read(&((double *)data)[i]);
 	}
 	return ok;
 }
@@ -646,7 +646,7 @@ bool cGZPropertyArrayFloat64::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteFloat64(&((double *)data)[i]);
+		ok = io->Write(&((double *)data)[i]);
 	}
 	return ok;
 }
@@ -701,7 +701,7 @@ bool cGZPropertyArrayKey::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadKey(&((cGZPersistResourceKey *)data)[i]);
+		ok = io->Read(&((cGZPersistResourceKey *)data)[i]);
 	}
 	return ok;
 }
@@ -714,7 +714,7 @@ bool cGZPropertyArrayKey::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteKey(&((cGZPersistResourceKey *)data)[i]);
+		ok = io->Write(&((cGZPersistResourceKey *)data)[i]);
 	}
 	return ok;
 }
@@ -785,7 +785,7 @@ bool cGZPropertyArrayString::Read(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->ReadString(&((cRZString *)data)[i]);
+		ok = io->Read(&((cRZString *)data)[i]);
 	}
 	return ok;
 }
@@ -798,7 +798,7 @@ bool cGZPropertyArrayString::Write(cIGZPropertyIO *io)
 	{
 		if (!ok)
 			break;
-		ok = io->WriteString(&((cRZString *)data)[i]);
+		ok = io->Write(&((cRZString *)data)[i]);
 	}
 	return ok;
 }

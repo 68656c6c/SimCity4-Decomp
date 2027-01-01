@@ -4,8 +4,8 @@
 // scopes. It keeps a stack of scope objects (cClassBA2E7954, vtable
 // 0x00AD4764) and a pending value (flag +0x38, number +0x3C, variable object
 // +0x40) plus a list of collected (number, variable) pairs at +0x44. Source
-// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. All
-// names are inferred.
+// views at +8/+0xC/+0x10, a target at +0x20 and the text buffer at +0x28. In
+// the Mac builds it is cGZScriptTerp, from which the method names are taken where known; the others are inferred.
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -125,25 +125,25 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);   // 0x00944650
 	virtual uint32_t AddRef();                                // 0x00968B60 (shared)
 	virtual uint32_t Release();                               // 0x008D29B9 (shared)
-	virtual bool SetSource(cIGZUnknown *obj);                 // 0x0094451C
-	virtual bool SetTarget(cIGZUnknown *p);                   // 0x00944589
+	virtual bool SetScriptTarget(cIGZUnknown *obj);           // 0x0094451C
+	virtual bool SetContext(cIGZUnknown *p);                  // 0x00944589
 	virtual bool S5(uint32_t v);                              // 0x009D8564 (shared)
-	virtual bool SetBuffer(const cIName *s);                  // 0x00945229
-	virtual bool LoadFile(const cIName *path);                // 0x00945198
-	virtual bool LoadResource(uint32_t id);                   // 0x00944C72
-	virtual bool AddUInt(uint32_t key, uint32_t value);       // 0x0094489C
-	virtual bool Top4(uint32_t key, cIGZUnknown *v);          // 0x00944891
-	virtual bool Top5();                                      // 0x009448CE
-	virtual bool Top7();                                      // 0x009448D9
-	virtual bool AddScope(cIScope *scope);                    // 0x00944C4B
-	virtual bool PopScope();                                  // 0x009448E4
+	virtual bool ExecuteScriptString(const cIName *s);        // 0x00945229
+	virtual bool ExecuteScriptFile(const cIName *path);       // 0x00945198
+	virtual bool ExecuteScriptResource(uint32_t id);          // 0x00944C72
+	virtual bool AddToken(uint32_t key, cIGZUnknown *v);      // 0x00944891
+	virtual bool AddToken(uint32_t key, uint32_t value);      // 0x0094489C
+	virtual bool RemoveToken();                               // 0x009448CE
+	virtual bool RemoveAllTokens();                           // 0x009448D9
+	virtual bool PushVocabulary(cIScope *scope);              // 0x00944C4B
+	virtual bool PopVocabulary();                             // 0x009448E4
 	virtual ~cClassBA2E7953();                                // 0x00944C2F (deleting)
 
 	bool Parse();                                 // 0x00944FB6
-	bool FindVar(const cIName *name, cIGZUnknown **out);   // 0x0094490C
-	bool ParseUInt(const cIName *s, uint32_t *out);        // 0x00944940
+	bool GetLocalTranslation(const cIName *name, cIGZUnknown **out);   // 0x0094490C
+	bool GetUint32(const cIName *s, uint32_t *out);        // 0x00944940
 	bool SetNumber(const cIName *s);              // 0x009449BB
-	bool EnsureVar(const cIName *name);           // 0x009449DD
+	bool parseParmValue(const cIName *name);      // 0x009449DD
 	bool FlushPending();                          // 0x00944AC8
 	bool NotifyToken(uint32_t arg);               // 0x00944636
 	bool ResetDirty();                            // 0x009445B2
@@ -188,7 +188,7 @@ bool cClassBA2E7953::QueryInterface(uint32_t iid, void **out)
 	return false;
 }
 #pragma code_seg(".text$0094451C")
-bool cClassBA2E7953::SetSource(cIGZUnknown *obj)
+bool cClassBA2E7953::SetScriptTarget(cIGZUnknown *obj)
 {
 	if (source)
 	{
@@ -215,7 +215,7 @@ bool cClassBA2E7953::SetSource(cIGZUnknown *obj)
 	return true;
 }
 #pragma code_seg(".text$00944589")
-bool cClassBA2E7953::SetTarget(cIGZUnknown *p)
+bool cClassBA2E7953::SetContext(cIGZUnknown *p)
 {
 	if (target)
 	{
@@ -228,28 +228,28 @@ bool cClassBA2E7953::SetTarget(cIGZUnknown *p)
 	return true;
 }
 #pragma code_seg(".text$00944891")
-bool cClassBA2E7953::Top4(uint32_t key, cIGZUnknown *v)
+bool cClassBA2E7953::AddToken(uint32_t key, cIGZUnknown *v)
 {
 	return stack.back()->S4(key, v);
 }
 #pragma code_seg(".text$0094489C")
-bool cClassBA2E7953::AddUInt(uint32_t key, uint32_t value)
+bool cClassBA2E7953::AddToken(uint32_t key, uint32_t value)
 {
 	cIGZUnknown *v = (cIGZUnknown *)new cVarUIntRaw(value);
 	return stack.back()->S4(key, v);
 }
 #pragma code_seg(".text$009448CE")
-bool cClassBA2E7953::Top5()
+bool cClassBA2E7953::RemoveToken()
 {
 	return stack.back()->S5();
 }
 #pragma code_seg(".text$009448D9")
-bool cClassBA2E7953::Top7()
+bool cClassBA2E7953::RemoveAllTokens()
 {
 	return stack.back()->S7();
 }
 #pragma code_seg(".text$009448E4")
-bool cClassBA2E7953::PopScope()
+bool cClassBA2E7953::PopVocabulary()
 {
 	if (stack.size() > 1)
 	{
@@ -260,7 +260,7 @@ bool cClassBA2E7953::PopScope()
 	return false;
 }
 #pragma code_seg(".text$0094490C")
-bool cClassBA2E7953::FindVar(const cIName *name, cIGZUnknown **out)
+bool cClassBA2E7953::GetLocalTranslation(const cIName *name, cIGZUnknown **out)
 {
 	for (int i = stack.size(); --i >= 0;)
 	{
@@ -270,10 +270,10 @@ bool cClassBA2E7953::FindVar(const cIName *name, cIGZUnknown **out)
 	return false;
 }
 #pragma code_seg(".text$00944940")
-bool cClassBA2E7953::ParseUInt(const cIName *s, uint32_t *out)
+bool cClassBA2E7953::GetUint32(const cIName *s, uint32_t *out)
 {
 	cIVarVal *f;
-	if (FindVar(s, (cIGZUnknown **)&f))
+	if (GetLocalTranslation(s, (cIGZUnknown **)&f))
 	{
 		bool r;
 		if (f->GetType() == 6)
@@ -296,7 +296,7 @@ bool cClassBA2E7953::ParseUInt(const cIName *s, uint32_t *out)
 #pragma code_seg(".text$009449BB")
 bool cClassBA2E7953::SetNumber(const cIName *s)
 {
-	if (ParseUInt(s, &number))
+	if (GetUint32(s, &number))
 	{
 		pending = true;
 		return true;
@@ -304,13 +304,13 @@ bool cClassBA2E7953::SetNumber(const cIName *s)
 	return false;
 }
 #pragma code_seg(".text$009449DD")
-bool cClassBA2E7953::EnsureVar(const cIName *name)
+bool cClassBA2E7953::parseParmValue(const cIName *name)
 {
-	if (!FindVar(name, &var))
+	if (!GetLocalTranslation(name, &var))
 	{
 		uint32_t n;
 		cIGZUnknown *o;
-		if (ParseUInt(name, &n))
+		if (GetUint32(name, &n))
 			o = (cIGZUnknown *)new cVarUIntRaw(n);
 		else
 			o = (cIGZUnknown *)new cVarStrRaw(name);
@@ -384,7 +384,7 @@ bool cClassBA2E7953::SetVar(uint32_t v)
 #pragma optimize("y", off)
 bool cClassBA2E7953::BeginNumber(const cIName *s)
 {
-	if (ParseUInt(s, (uint32_t *)&s))
+	if (GetUint32(s, (uint32_t *)&s))
 	{
 		value = (uint32_t)s;
 		dirty = true;
@@ -413,7 +413,7 @@ bool cClassBA2E7953::EndScope1()
 	return true;
 }
 #pragma code_seg(".text$00945198")
-bool cClassBA2E7953::LoadFile(const cIName *path)
+bool cClassBA2E7953::ExecuteScriptFile(const cIName *path)
 {
 	cRZFileLocal f(path);
 	bool ok;
@@ -437,7 +437,7 @@ bool cClassBA2E7953::LoadFile(const cIName *path)
 	return ok;
 }
 #pragma code_seg(".text$00944C72")
-bool cClassBA2E7953::LoadResource(uint32_t id)
+bool cClassBA2E7953::ExecuteScriptResource(uint32_t id)
 {
 	cResPtr48 res;
 	cIGZUnknown *obj = 0;
@@ -455,7 +455,7 @@ bool cClassBA2E7953::LoadResource(uint32_t id)
 			data = 0;
 			cRZString str(buf, n);
 			delete[] buf;
-			ok = SetBuffer((const cIName *)(cIGZString *)&str);
+			ok = ExecuteScriptString((const cIName *)(cIGZString *)&str);
 		}
 		res->ReleaseResource(id, &obj);
 	}
@@ -464,7 +464,7 @@ bool cClassBA2E7953::LoadResource(uint32_t id)
 	return ok;
 }
 #pragma code_seg(".text$00944C4B")
-bool cClassBA2E7953::AddScope(cIScope *scope)
+bool cClassBA2E7953::PushVocabulary(cIScope *scope)
 {
 	if (scope)
 	{
@@ -475,7 +475,7 @@ bool cClassBA2E7953::AddScope(cIScope *scope)
 	return false;
 }
 #pragma code_seg(".text$00945229")
-bool cClassBA2E7953::SetBuffer(const cIName *s)
+bool cClassBA2E7953::ExecuteScriptString(const cIName *s)
 {
 	buffer = s->Data();
 	return Parse();
@@ -488,8 +488,8 @@ cClassBA2E7953::~cClassBA2E7953()
 		var->Release();
 		var = 0;
 	}
-	SetSource(0);
-	while (PopScope())
+	SetScriptTarget(0);
+	while (PopVocabulary())
 		;
 	stack.back()->Release();
 	cScopeVec *v = &stack;

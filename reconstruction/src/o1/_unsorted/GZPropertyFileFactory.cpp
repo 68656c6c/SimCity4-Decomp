@@ -50,10 +50,10 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Open(cIGZPersistDBSerialRecord *record);
-	virtual bool OpenAs(cIGZPersistDBSerialRecord *record, uint32_t format);
-	virtual bool OpenNewText(cIGZPersistDBSerialRecord *record);
-	virtual bool OpenNewBinary(cIGZPersistDBSerialRecord *record);
+	virtual bool InitRead(cIGZPersistDBSerialRecord *record, uint32_t format);
+	virtual bool InitRead(cIGZPersistDBSerialRecord *record);
+	virtual bool InitWriteText(cIGZPersistDBSerialRecord *record);
+	virtual bool InitWriteBinary(cIGZPersistDBSerialRecord *record);
 	char unknown_0x04[0x1c];
 };
 
@@ -63,7 +63,7 @@ public:
 	virtual bool SetFromRead(cGZPropertyFile *file) = 0;
 	virtual bool SetFromWrite(cGZPropertyFile *file) = 0;
 	virtual bool Slot5() = 0;
-	virtual bool IsText() = 0;
+	virtual bool IsRecordFormatText() = 0;
 };
 
 class cClass02AE197F : public cGZPersistResourceFactory
@@ -105,7 +105,7 @@ bool cClass02AE197F::SerialRead(cIGZPersistResource &resource, cIGZPersistDBSeri
 		{
 			cGZPropertyFile *file = new cGZPropertyFile;
 			file->AddRef();
-			result = file->OpenAs(&record, format);
+			result = file->InitRead(&record, format);
 			if (result)
 				result = holder->SetFromRead(file);
 			file->Release();
@@ -123,13 +123,13 @@ bool cClass02AE197F::SerialWrite(cIGZPersistResource &resource, cIGZPersistDBSer
 	bool result = resource.QueryInterface(0xA2ACE668, reinterpret_cast<void **>(&holder));
 	if (result)
 	{
-		bool text = holder->IsText();
+		bool text = holder->IsRecordFormatText();
 		cGZPropertyFile *file = new cGZPropertyFile;
 		file->AddRef();
 		if (text)
-			result = file->OpenNewText(&record);
+			result = file->InitWriteText(&record);
 		else
-			result = file->OpenNewBinary(&record);
+			result = file->InitWriteBinary(&record);
 		if (result)
 			result = holder->SetFromWrite(file);
 		file->Release();
