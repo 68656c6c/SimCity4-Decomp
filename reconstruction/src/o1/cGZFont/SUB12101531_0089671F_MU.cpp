@@ -58,7 +58,7 @@ public:
 	virtual void s47_0089671F();
 	virtual uint32_t Width(const char *text, uint32_t n);                                // slot 48 (+0xC0)
 
-	int DecodeChar(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
+	int ConvertCharToUnicode(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
 	int IndexOf_0089671F(const char *text, uint32_t length, int code);               // 0x0089738F
 
 	char pad_0x4[0x7c - 4];
@@ -70,7 +70,7 @@ public:
 #define DECODE_0089671F(E) { int n = Fn009106A9_0089671F(text, length, E); length = 1; \
     uint32_t used = Fn00910E18_0089671F(text, n, encoding, &wc, &length, 0x10); \
     int ch = wc; if (advance) *advance = used; return ch; }
-int cTextFontB_0089671F::DecodeChar(const char *text, uint32_t length, uint32_t *advance)
+int cTextFontB_0089671F::ConvertCharToUnicode(const char *text, uint32_t length, uint32_t *advance)
 {
     unsigned short wc;
     if (length != 0)

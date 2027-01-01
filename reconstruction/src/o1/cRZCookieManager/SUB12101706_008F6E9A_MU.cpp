@@ -35,23 +35,23 @@ class cJar_008F6E9A
 {
 public:
 	virtual void j0_008F6E9A(); virtual void j1_008F6E9A(); virtual void j2_008F6E9A(); virtual void j3_008F6E9A(); virtual void j4_008F6E9A(); virtual void j5_008F6E9A(); virtual void j6_008F6E9A();
-	virtual void j7_008F6E9A(); virtual void j8_008F6E9A(); virtual void AddCookie_008F6E9A(std::string *s, int a); virtual void j10_008F6E9A(); virtual bool BuildHeader_008F6E9A(cURL_008F6E9A *url, std::string &out); virtual void j12_008F6E9A(); virtual void j13_008F6E9A();
+	virtual void j7_008F6E9A(); virtual void j8_008F6E9A(); virtual void AddCookie_008F6E9A(std::string *s, int a); virtual void j10_008F6E9A(); virtual bool GetCookieTextForURL_008F6E9A(cURL_008F6E9A *url, std::string &out); virtual void j12_008F6E9A(); virtual void j13_008F6E9A();
 	virtual void j14_008F6E9A(); virtual void j15_008F6E9A(); virtual void j16_008F6E9A();
-	virtual void Expire_008F6E9A();     // slot 17 (+0x44)
+	virtual void ClearCookieDataFile_008F6E9A();   // slot 17 (+0x44)
 	char pad4[0xc - 4];
 	bool binary;               // +0xc
 	char pad_0xd[0x14 - 0xd];
 	cRZCriticalSection cs;     // +0x14
 	std::vector<sJarRec_008F6E9A> items;   // +0x1c
 	cRZString path;            // +0x28
-	bool FindEntry(cURL_008F6E9A *url, sJarRec_008F6E9A **e, unsigned pass);   // 0x008F6E9A
+	bool GetCookieDataForURL(cURL_008F6E9A *url, sJarRec_008F6E9A **e, unsigned pass);   // 0x008F6E9A
 	bool Pack_008F6E9A(const void *rec, std::string *out);   // 0x008F7752
-	bool Load();               // 0x008F9E2B
-	bool Save();               // 0x008F7784
+	bool ReadCookieDataFile();   // 0x008F9E2B
+	bool WriteCookieDataFile();   // 0x008F7784
 };
 
 #pragma code_seg(".text$008F6E9A")
-bool cJar_008F6E9A::FindEntry(cURL_008F6E9A *url, sJarRec_008F6E9A **outRec, unsigned nth)
+bool cJar_008F6E9A::GetCookieDataForURL(cURL_008F6E9A *url, sJarRec_008F6E9A **outRec, unsigned nth)
 {
     unsigned now = time(0);
     unsigned count = 0;

@@ -32,7 +32,7 @@ public:
 	virtual void j0_008F9E2B(); virtual void j1_008F9E2B(); virtual void j2_008F9E2B(); virtual void j3_008F9E2B(); virtual void j4_008F9E2B(); virtual void j5_008F9E2B(); virtual void j6_008F9E2B();
 	virtual void j7_008F9E2B(); virtual void j8_008F9E2B(); virtual void AddCookie_008F9E2B(std::string *s, int a); virtual void j10_008F9E2B(); virtual void j11_008F9E2B(); virtual void j12_008F9E2B(); virtual void j13_008F9E2B();
 	virtual void j14_008F9E2B(); virtual void j15_008F9E2B(); virtual void j16_008F9E2B();
-	virtual void Expire_008F9E2B();     // slot 17 (+0x44)
+	virtual void ClearCookieDataFile_008F9E2B();   // slot 17 (+0x44)
 	char pad4[0xc - 4];
 	bool binary;               // +0xc
 	char pad_0xd[0x14 - 0xd];
@@ -40,12 +40,12 @@ public:
 	std::vector<sJarRec_008F9E2B> items;   // +0x1c
 	cRZString path;            // +0x28
 	bool Pack_008F9E2B(const void *rec, std::string *out);   // 0x008F7752
-	bool Load();               // 0x008F9E2B
-	bool Save();               // 0x008F7784
+	bool ReadCookieDataFile();   // 0x008F9E2B
+	bool WriteCookieDataFile();   // 0x008F7784
 };
 
 #pragma code_seg(".text$008F9E2B")
-bool cJar_008F9E2B::Load()
+bool cJar_008F9E2B::ReadCookieDataFile()
 {
     cRZCriticalSectionHolder lock(cs);
     items.clear();

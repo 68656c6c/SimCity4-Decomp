@@ -55,9 +55,9 @@ public:
 	virtual void s47();
 	virtual int Width(const char *text, uint32_t n);                                    // slot 48 (+0xC0)
 
-	int DecodeChar(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
+	int ConvertCharToUnicode(const char *text, uint32_t length, uint32_t *advance);   // 0x0089671F
 	int IndexOf(const char *text, uint32_t length, int code);               // 0x0089738F
-	bool FitRect(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH);   // 0x008973D4
+	bool CalculateTextArea(const char *text, uint32_t length, int *r, int minW, int maxW, int maxH);   // 0x008973D4
 
 	char pad_0x4[0x7c - 4];
 	int encoding;   // +0x7C
@@ -70,7 +70,7 @@ int cTextFontB::IndexOf(const char *text, uint32_t length, int code)
 	const char *end = text + length;
 	for (const char *p = text; p < end; p += adv)
 	{
-		if (DecodeChar(p, length, &adv) == code)
+		if (ConvertCharToUnicode(p, length, &adv) == code)
 			return p - text;
 	}
 	return -1;

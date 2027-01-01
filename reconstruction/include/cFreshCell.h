@@ -13,13 +13,13 @@ class cI1DD9C9DE : public cIGZUnknown
 {
 public:
 	virtual uint32_t GetValue08() = 0;
-	virtual cRZString &GetName() = 0;
+	virtual cRZString &GetFilename() = 0;
 	virtual bool GetFlag20() = 0;
 	virtual uint32_t GetValue24() = 0;
 	virtual uint32_t GetValue28() = 0;
 	virtual uint32_t GetValue2C() = 0;
-	virtual bool GetFlag30() = 0;
-	virtual bool GetFlag31() = 0;
+	virtual bool GetVolIsRandom() = 0;
+	virtual bool GetPanIsRandom() = 0;
 	virtual uint32_t GetValue34() = 0;
 	virtual uint32_t GetValue38() = 0;
 	virtual uint32_t GetValue3C() = 0;
@@ -37,21 +37,21 @@ public:
 	virtual bool SetFlag20(bool value) = 0;
 	virtual bool SetValue24(uint32_t value) = 0;
 	virtual bool SetValue28(uint32_t value) = 0;
-	virtual bool SetValue2C(uint32_t value) = 0;
+	virtual bool SetPanZ(uint32_t value) = 0;
 	virtual bool SetFlag30(bool value) = 0;
 	virtual bool SetFlag31(bool value) = 0;
-	virtual bool SetValue34(uint32_t value) = 0;
+	virtual bool SetFadeInTime(uint32_t value) = 0;
 	virtual bool SetValue38(uint32_t value) = 0;
-	virtual bool SetValue3C(uint32_t value) = 0;
+	virtual bool SetStartDelay(uint32_t value) = 0;
 	virtual bool SetChance(int32_t value) = 0;
 	virtual bool SetFlag44(bool value) = 0;
 	virtual bool SetValue48(uint32_t value) = 0;
 	virtual bool SetValue4C(uint32_t value) = 0;
 	virtual bool SetFlag50(bool value) = 0;
-	virtual bool SetValue54(uint32_t value) = 0;
-	virtual bool SetValue58(uint32_t value) = 0;
-	virtual bool SetType(int32_t value) = 0;
-	virtual bool SetFlag60(bool value) = 0;
+	virtual bool SetRandPitchShiftLow(uint32_t value) = 0;
+	virtual bool SetRandPitchShiftHigh(uint32_t value) = 0;
+	virtual bool SetGroupId(int32_t value) = 0;
+	virtual bool SetStereoSample(bool value) = 0;
 };
 
 // (its destructor is implicit and not virtual)
@@ -64,13 +64,13 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual uint32_t GetValue08();
-	virtual cRZString &GetName();
+	virtual cRZString &GetFilename();
 	virtual bool GetFlag20();
 	virtual uint32_t GetValue24();
 	virtual uint32_t GetValue28();
 	virtual uint32_t GetValue2C();
-	virtual bool GetFlag30();
-	virtual bool GetFlag31();
+	virtual bool GetVolIsRandom();
+	virtual bool GetPanIsRandom();
 	virtual uint32_t GetValue34();
 	virtual uint32_t GetValue38();
 	virtual uint32_t GetValue3C();
@@ -88,21 +88,21 @@ public:
 	virtual bool SetFlag20(bool value);
 	virtual bool SetValue24(uint32_t value);
 	virtual bool SetValue28(uint32_t value);
-	virtual bool SetValue2C(uint32_t value);
+	virtual bool SetPanZ(uint32_t value);
 	virtual bool SetFlag30(bool value);
 	virtual bool SetFlag31(bool value);
-	virtual bool SetValue34(uint32_t value);
+	virtual bool SetFadeInTime(uint32_t value);
 	virtual bool SetValue38(uint32_t value);
-	virtual bool SetValue3C(uint32_t value);
+	virtual bool SetStartDelay(uint32_t value);
 	virtual bool SetChance(int32_t value);
 	virtual bool SetFlag44(bool value);
 	virtual bool SetValue48(uint32_t value);
 	virtual bool SetValue4C(uint32_t value);
 	virtual bool SetFlag50(bool value);
-	virtual bool SetValue54(uint32_t value);
-	virtual bool SetValue58(uint32_t value);
-	virtual bool SetType(int32_t value);
-	virtual bool SetFlag60(bool value);
+	virtual bool SetRandPitchShiftLow(uint32_t value);
+	virtual bool SetRandPitchShiftHigh(uint32_t value);
+	virtual bool SetGroupId(int32_t value);
+	virtual bool SetStereoSample(bool value);
 
 protected:
 	uint32_t refCount;                    // +0x04

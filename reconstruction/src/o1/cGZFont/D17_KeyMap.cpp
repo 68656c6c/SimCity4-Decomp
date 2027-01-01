@@ -2,7 +2,7 @@
 // MATCH 0089645A key code remap: (code, modifier-count) -> 0xF7xx virtual code; draft, control flow complete
 typedef unsigned short uint16_t;
 #pragma code_seg(".text$0089645A")
-uint16_t __stdcall d17KeyMap(uint16_t code, int n)
+uint16_t __stdcall GetSubstitutionChar(uint16_t code, int n)
 {
 	switch (code) {
 	case 0xe37: if (n == 1) return 0xf704; break;

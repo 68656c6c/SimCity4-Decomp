@@ -24,7 +24,7 @@ public:
 	bool ContainsThai_00899BCA(const uint16_t *text, uint32_t count);   // 0x00896425
 	void Shape_00899BCA(const uint16_t *text, uint32_t count, const uint16_t **outPtr, uint32_t *outLen, bool clear);   // 0x00899665
 	uint32_t Widen_00899BCA(const void *src, uint32_t len, WideBuf_00899BCA *dst);   // 0x00899A15
-	void Convert(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);
+	void GetTextAsUnicode(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);
 
 	char pad_0x04[0x7c - 4];
 	int codepage;            // +0x7c
@@ -35,7 +35,7 @@ public:
 };
 
 #pragma code_seg(".text$00899BCA")
-void cFontX_00899BCA::Convert(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear)
+void cFontX_00899BCA::GetTextAsUnicode(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear)
 {
 	WideBuf_00899BCA *buf = &bufs[idx];
 	if (clear)

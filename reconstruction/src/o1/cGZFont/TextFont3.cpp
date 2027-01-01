@@ -79,7 +79,7 @@ public:
 	virtual void s59();
 	virtual sGlyph *GetGlyph(uint32_t ch);                                   // slot 60 (+0xF0)
 
-	int DecodeChar(const char *p, uint32_t n, uint32_t *outLen);            // 0x0089671F
+	int ConvertCharToUnicode(const char *p, uint32_t n, uint32_t *outLen);   // 0x0089671F
 	void Shutdown();                                                         // 0x00896293
 
 	uint32_t Release();
@@ -114,7 +114,7 @@ int cTextFont::CharWidth(const char *p, uint32_t n)
 		if (encoding == 0x10)
 			ch = *(const unsigned short *)p;
 		else
-			ch = DecodeChar(p, n, 0);
+			ch = ConvertCharToUnicode(p, n, 0);
 		sGlyph *g = GetGlyph(ch);
 		if (g)
 			return g->right - g->left;
@@ -131,7 +131,7 @@ int cTextFont::GlyphBearing(const char *p, uint32_t n)
 		if (encoding == 0x10)
 			ch = *(const unsigned short *)p;
 		else
-			ch = DecodeChar(p, n, 0);
+			ch = ConvertCharToUnicode(p, n, 0);
 		sGlyph *g = GetGlyph(ch);
 		if (g)
 			return g->s10;
@@ -148,7 +148,7 @@ int cTextFont::GetAdvanceWidth(const char *p, uint32_t n)
 		if (encoding == 0x10)
 			ch = *(const unsigned short *)p;
 		else
-			ch = DecodeChar(p, n, 0);
+			ch = ConvertCharToUnicode(p, n, 0);
 		sGlyph *g = GetGlyph(ch);
 		if (g)
 			return g->s14 + m74;

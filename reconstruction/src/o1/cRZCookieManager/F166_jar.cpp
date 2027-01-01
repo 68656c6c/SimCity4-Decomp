@@ -29,23 +29,23 @@ class cJar
 {
 public:
 	virtual void j0(); virtual void j1(); virtual void j2(); virtual void j3(); virtual void j4(); virtual void j5(); virtual void j6();
-	virtual void j7(); virtual void j8(); virtual void AddCookie(std::string *s, int a); virtual void j10(); virtual bool BuildHeader(cURL *url, std::string &out); virtual void j12(); virtual void j13();
+	virtual void j7(); virtual void j8(); virtual void AddCookie(std::string *s, int a); virtual void j10(); virtual bool GetCookieTextForURL(cURL *url, std::string &out); virtual void j12(); virtual void j13();
 	virtual void j14(); virtual void j15(); virtual void j16();
-	virtual void Expire();     // slot 17 (+0x44)
+	virtual void ClearCookieDataFile();   // slot 17 (+0x44)
 	char pad4[0xc - 4];
 	bool binary;               // +0xc
 	char pad_0xd[0x14 - 0xd];
 	cRZCriticalSection cs;     // +0x14
 	std::vector<sJarRec> items;   // +0x1c
 	cRZString path;            // +0x28
-	bool FindEntry(cURL *url, sJarRec **e, unsigned pass);   // 0x008F6E9A
+	bool GetCookieDataForURL(cURL *url, sJarRec **e, unsigned pass);   // 0x008F6E9A
 	bool Pack(const void *rec, std::string *out);   // 0x008F7752
-	bool Load();               // 0x008F9E2B
-	bool Save();               // 0x008F7784
+	bool ReadCookieDataFile();   // 0x008F9E2B
+	bool WriteCookieDataFile();   // 0x008F7784
 };
 
 #pragma code_seg(".text$008F7507")
-bool cJar::BuildHeader(cURL *url, std::string &out)
+bool cJar::GetCookieTextForURL(cURL *url, std::string &out)
 {
 	cRZCriticalSectionHolder lock(cs);
 	bool versionDone = false;
@@ -53,7 +53,7 @@ bool cJar::BuildHeader(cURL *url, std::string &out)
 	for (unsigned pass = 0; pass < 1000; pass++)
 	{
 		sJarRec *e;
-		if (!FindEntry(url, &e, pass))
+		if (!GetCookieDataForURL(url, &e, pass))
 			break;
 		unsigned n = e->v.size();
 		for (unsigned i = 0; i < n; i++)
