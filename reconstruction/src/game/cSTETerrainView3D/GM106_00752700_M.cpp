@@ -1,8 +1,8 @@
-struct G106I_00752700 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void Pick(int,int,int,int,int); };
-struct G106T_00752700 {
-	int pad[3];
-	void Pick(int a, int b, int c, int d);
-};
+#include "cSTETerrainView3D.h"
+
 #pragma code_seg(".text$00752700")
-void G106T_00752700::Pick(int a, int b, int c, int d) { ((G106I_00752700*)((char*)this + 0xc))->Pick(a,b,c,d,0); }
+bool cSTETerrainView3D::Pick(const cS3DVector3 &origin, const cS3DVector3 &direction, SC4DrawContext *context, float *hit)
+{
+    return Pick(origin, direction, context, hit, false);
+}
 #pragma code_seg()

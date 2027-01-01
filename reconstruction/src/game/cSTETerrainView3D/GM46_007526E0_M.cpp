@@ -1,8 +1,12 @@
-struct G46C_00751A70 { bool M(int a, int b, int c, int d, int e, int f, int g); };
-struct G46C_007526E0 { char unknown_0x00[0x60]; G46C_00751A70 *p; bool M(int a, int b, int c, int d, int e, int f, int g); };
+#include "cSTESelectedTerrainArea.h"
+#include "cSTETerrainView3D.h"
+
 #pragma code_seg(".text$007526E0")
-bool G46C_007526E0::M(int a, int b, int c, int d, int e, int f, int g) {
-  if (p) return p->M(a, b, c, d, e, f, g);
-  return false;
+bool cSTETerrainView3D::MarkSelected(const SC4Point<int32_t> &cell, const cGZPersistResourceKey &textureKey, uint8_t orientation, bool isFlipped,
+    uint32_t color, int32_t combinerOperation, bool clearPreviousSelections)
+{
+    if (selectedArea)
+        return selectedArea->MarkSelected(cell, textureKey, orientation, isFlipped, color, combinerOperation, clearPreviousSelections);
+    return false;
 }
 #pragma code_seg()

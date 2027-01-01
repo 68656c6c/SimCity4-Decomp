@@ -1,9 +1,11 @@
-struct In_00752660 { bool F007516d0(int a, int b, int c); };
-struct Ou_00752660 { int p0[24]; In_00752660 *in; bool M(int a, int b, int c); };
+#include "cSTESelectedTerrainArea.h"
+#include "cSTETerrainView3D.h"
+
 #pragma code_seg(".text$00752660")
-bool Ou_00752660::M(int a, int b, int c)
+bool cSTETerrainView3D::MarkSelected(std::vector<SC4Point<int32_t> > &cells, int32_t color, bool clearPreviousSelections)
 {
-    if (in) return in->F007516d0(a, b, c);
+    if (selectedArea)
+        return selectedArea->MarkSelected(cells, color, clearPreviousSelections);
     return false;
 }
 #pragma code_seg()
