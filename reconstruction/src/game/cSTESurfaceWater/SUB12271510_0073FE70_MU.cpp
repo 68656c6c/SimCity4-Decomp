@@ -1,25 +1,14 @@
 // cSTESurfaceWater_0073FE70::Init (class and function name from the Mac class tables)
-#include <vector>
-#include "gzcom.h"
 #include "cRZString.h"
-#include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget2.h"
-#include "cIGZSerializable.h"
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
-#include "cISTESurfaceWater.h"
 #include "SC4CellRegion.h"
+#include "cSTETerrain.h"
+#include "cSTESurfaceWater.h"
 
-struct cWaterVertex_0073FE70
-{
-	float depth;
-	float field_0x04, field_0x08, field_0x0c, field_0x10, field_0x14, field_0x18;
-	int field_0x1c;
-	bool field_0x20;
-};
 // the game's vectors take the fill value of resize by reference
-class cWaterVertexVector_0073FE70 : public std::vector<cWaterVertex_0073FE70>
+class cWaterVertexVector_0073FE70 : public std::vector<cSTEWaterVertex>
 {
 public:
 	void resize(uint32_t count);                               // 0x73FE20
@@ -30,15 +19,6 @@ public:
 	void resize(uint32_t count, const float &value = 0.0f);    // 0x464130
 };
 
-class cSTETerrain_0073FE70 : public cIGZUnknown
-{
-public:
-	char pad_0x04[0x34];
-	uint32_t verticesX, verticesZ;                             // +0x38
-	SC4Rect<int32_t> vertexBounds;                                    // +0x40
-	char pad_0x50[0xc];
-	uint32_t vertexCount;                                      // +0x5c
-};
 class cSC4SimGridFloat_0073FE70                                         // the class name is a guess
 {
 public:
@@ -53,7 +33,7 @@ public:
 	virtual void vfn_0x24(int value);
 	char pad_0x04[0x40];
 };
-extern cSTETerrain_0073FE70 *DAT_00b43cf4_0073FE70;
+extern cSTETerrain *DAT_00b43cf4_0073FE70;
 extern cIGZMessageServer2 *DAT_00b43ccc_0073FE70;
 extern cISC4Simulator *DAT_00b43d5c_0073FE70;
 extern cISC4City *DAT_00b43cec_0073FE70;
@@ -67,7 +47,7 @@ public:
 
 	bool initialized;                                          // +0x0c
 	uint32_t refCount;                                         // +0x10
-	cRZAutoRefCount<cSTETerrain_0073FE70> terrain;                      // +0x14
+	cRZAutoRefCount<cSTETerrain> terrain;                      // +0x14
 	cWaterVertexVector_0073FE70 vertices;                               // +0x18
 	char pad_0x24[0x10];
 	bool field_0x34;
@@ -89,7 +69,7 @@ bool cSTESurfaceWater_0073FE70::Init()
 		field_0x40.resize(count);
 		if (!region)
 		{
-			SC4Rect<int32_t> vertexArea_0073FE70(0, 0, terrain->verticesX - 1, terrain->verticesZ - 1);
+			SC4Rect<int32_t> vertexArea_0073FE70(0, 0, terrain->vertexCountX - 1, terrain->vertexCountZ - 1);
 			region = new SC4CellRegion<int32_t>(vertexArea_0073FE70, false);
 		}
 		field_0x34 = false;
@@ -121,7 +101,7 @@ bool cSTESurfaceWater_0073FE70::Init()
 		cIGZMessageServer2 *systemMessageServer = FUN_00602600_0073FE70();
 		if (systemMessageServer)
 			systemMessageServer->AddNotification(this, 0xc0);
-		ResetWaterToSeaLevel_0073FE70(terrain->vertexBounds);
+		ResetWaterToSeaLevel_0073FE70(terrain->bounds);
 		DAT_00b43cec_0073FE70->GetEstablished();
 		initialized = true;
 	}

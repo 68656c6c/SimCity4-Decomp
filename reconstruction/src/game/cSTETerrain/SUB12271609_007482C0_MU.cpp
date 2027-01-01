@@ -1,17 +1,13 @@
-// cSTETerrain_00742F60::DecideSurfaceCover: chooses the land texture of every vertex of a rectangle (flagged, covered by water, beach,
+// cSTETerrain::DecideSurfaceCover: chooses the land texture of every vertex of a rectangle (flagged, covered by water, beach,
 // or by height and moisture) and spreads it over the vertices around it.
-#include <vector>
 #include <hash_map>
 #include <math.h>
 #include "cSC4ResponseCurve.h"
 #pragma intrinsic(sqrt)
 #include "cISC4WeatherSimulator.h"
+#include "cSTETerrain.h"
+#include "cSTESurfaceWater.h"
 
-struct cSC4CellRect_00742F60
-{
-	int left, top, right, bottom;
-	bool Intersect(const cSC4CellRect_00742F60 &first, const cSC4CellRect_00742F60 &second);   // 0x48ED90
-};
 struct tSurfaceCoverInfo_00742F60                                       // how one land texture spreads, per zoom level
 {
 	float strength;
@@ -20,16 +16,13 @@ struct tSurfaceCoverInfo_00742F60                                       // how o
 	float radius[5];
 };
 struct tTextureFamily_00742F60 { int id; uint32_t memberCount; };
-struct tWaterCell_00742F60 { float depth; char pad_0x04[0x20]; };
-struct tTerrainVertex_00742F60 { float height; char pad_0x04[0x1e]; uint8_t flags; char pad_0x23; };
-class cSTESurfaceWater_00742F60 { public: char pad_0x00[0x18]; tWaterCell_00742F60 *cells; };   // +0x18
 
 extern float gBeachHeight_00742F60;                              // 0xB0D590
 extern float gSnowHeight_00742F60;                               // 0xB0D5DC
 extern float gHeightRangeScale_00742F60;                         // 0xB4B400
 extern float gMaxCoveredDepth_00742F60;                          // 0xB0D5D8
 extern float gDeepWaterDepth_00742F60;                           // 0xB0D5D4
-extern uint8_t gMaxBeachSlope_00742F60;                          // 0xB0D58C
+extern uint8_t gMaxBeachSlope_00742F60;                          // 0xB0D58C, a distance from the water (see 0x007440C0)
 extern float gCellsPerMeter_007482C0_00742F60;                            // 0xB0D688
 extern uint32_t gBeachTexture_00742F60[];                        // 0xB4B410
 extern uint32_t gFlaggedTexture_00742F60[];                      // 0xB4B414
@@ -57,36 +50,9 @@ inline int FloorToInt_00742F60(float value)
 	return whole;
 }
 
-class cSTETerrain_00742F60
-{
-public:
-	void AddLandTypeAtVertex_00742F60(uint32_t cell, uint32_t landType, float amount);   // 0x7405E0
-	void PadRectangle_00742F60(cSC4CellRect_00742F60 *cells, int border);                        // 0x741E30
-	uint32_t GetTextureFamilyMember(uint32_t cell, uint32_t texture);          // 0x742F60
-	void DecideSurfaceCover(const cSC4CellRect_00742F60 &cells);
-
-	char pad_0x00[0x18];
-	int terrainType;                                    // +0x18
-	char pad_0x1c[0x24 - 0x1c];
-	cSTESurfaceWater_00742F60 *surfaceWater;                     // +0x24
-	uint32_t width, depth;                              // +0x28
-	char pad_0x30[0x38 - 0x30];
-	uint32_t vertexCountX;                              // +0x38
-	char pad_0x3c[0x6c - 0x3c];
-	tTerrainVertex_00742F60 *vertices;                           // +0x6c
-	char pad_0x70[0x7c - 0x70];
-	float seaLevel;                                     // +0x7c
-	char pad_0x80[0xbc - 0x80];
-	int zoom;                                           // +0xbc
-	char pad_0xc0[0x100 - 0xc0];
-	cISC4WeatherSimulator *weather;                     // +0x100
-	char pad_0x104[0x190 - 0x104];
-	std::vector<std::vector<uint8_t> > slopes;          // +0x190
-};
-
 #pragma code_seg(".text$00742F60")
 // two of the three uses below have it expanded
-uint32_t cSTETerrain_00742F60::GetTextureFamilyMember(uint32_t cell, uint32_t texture)
+uint32_t cSTETerrain::GetTextureFamilyMember(uint32_t cell, uint32_t texture)
 {
 	uint32_t row = cell / vertexCountX;
 	uint32_t column = cell % vertexCountX;
@@ -96,17 +62,17 @@ uint32_t cSTETerrain_00742F60::GetTextureFamilyMember(uint32_t cell, uint32_t te
 #pragma code_seg()
 
 #pragma code_seg(".text$007482C0")
-void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells)
+void cSTETerrain::DecideSurfaceCover(const SC4Rect<int32_t> &area)
 {
 	float beachTop = gBeachHeight_00742F60 + seaLevel;
 	uint32_t flaggedTexture = gFlaggedTexture_00742F60[terrainType];
 	float heightRange = (gSnowHeight_00742F60 - beachTop) * gHeightRangeScale_00742F60;
-	cSC4CellRect_00742F60 padded = cells;
-	cSC4CellRect_00742F60 original = cells;
+	SC4Rect<int32_t> padded = area;
+	SC4Rect<int32_t> original = area;
 	uint32_t (*heightTextures)[16] = gHeightTextures[terrainType];
 	cSTETerrainView3D_00742F60::ChangeTerrainType(terrainType);
 	cSTETerrainView3D_00742F60::SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
-	PadRectangle_00742F60(&padded, gBorderCells_00742F60[zoom]);
+	PadRectangle(padded, gBorderCells_00742F60[zoom]);
 
 	for (int z = padded.top; z <= padded.bottom; ++z)
 	{
@@ -114,11 +80,11 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 		float worldZ = z * 16.0f;
 		for (int x = padded.left; x <= padded.right; ++x, ++cell)
 		{
-			if (surfaceWater->cells[cell].depth > gMaxCoveredDepth_00742F60)
+			if (surfaceWater->vertices[cell].depth > gMaxCoveredDepth_00742F60)
 				continue;
 			if (vertices[cell].flags & 8)
 			{
-				AddLandTypeAtVertex_00742F60(cell, flaggedTexture, 50.0f);
+				AddLandTypeAtVertex(cell, flaggedTexture, 50.0f);
 				continue;
 			}
 
@@ -126,18 +92,18 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 			bool onLand = false;
 			uint32_t texture;
 			uint32_t landType;
-			if (surfaceWater->cells[cell].depth > 0.0f)
+			if (surfaceWater->vertices[cell].depth > 0.0f)
 			{
-				texture = surfaceWater->cells[cell].depth >= gDeepWaterDepth_00742F60 ? 0x13 : 0x14;
+				texture = surfaceWater->vertices[cell].depth >= gDeepWaterDepth_00742F60 ? 0x13 : 0x14;
 				underWater = true;
 				landType = (GetTextureFamilyMember(cell, texture) << 12) + texture;
 			}
-			else if (slopes[z][x] <= gMaxBeachSlope_00742F60 && vertices[cell].height <= beachTop)
+			else if (waterProximity[z][x] <= gMaxBeachSlope_00742F60 && vertices[cell].height <= beachTop)
 			{
 				texture = gBeachTexture_00742F60[terrainType];
 				landType = (GetTextureFamilyMember(cell, texture) << 12) + texture;
 				if (x >= original.left && z >= original.top && x <= original.right && z <= original.bottom)
-					AddLandTypeAtVertex_00742F60(cell, landType, 1.0f);
+					AddLandTypeAtVertex(cell, landType, 1.0f);
 			}
 			else
 			{
@@ -168,21 +134,21 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 			float radius = gCellsPerMeter_007482C0_00742F60 * brush->second.radius[zoom];
 			float radius2 = radius * radius;
 			int cellRadius = brush->second.cellRadius[zoom];
-			cSC4CellRect_00742F60 reach;
+			SC4Rect<int32_t> reach;
 			reach.left = x - cellRadius;
 			if (reach.left < 0)
 				reach.left = 0;
 			reach.right = x + cellRadius;
-			if (static_cast<uint32_t>(reach.right) > width)
-				reach.right = width;
+			if (static_cast<uint32_t>(reach.right) > cellCountX)
+				reach.right = cellCountX;
 			reach.top = z - cellRadius;
 			if (reach.top < 0)
 				reach.top = 0;
 			reach.bottom = z + cellRadius;
-			if (static_cast<uint32_t>(reach.bottom) > depth)
-				reach.bottom = depth;
+			if (static_cast<uint32_t>(reach.bottom) > cellCountZ)
+				reach.bottom = cellCountZ;
 
-			cSC4CellRect_00742F60 target;
+			SC4Rect<int32_t> target;
 			if (!target.Intersect(reach, original))
 				continue;
 			for (int targetZ = target.top; targetZ <= target.bottom; ++targetZ)
@@ -190,12 +156,12 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 				uint32_t targetCell = vertexCountX * targetZ + target.left;
 				for (int targetX = target.left; targetX <= target.right; ++targetX, ++targetCell)
 				{
-					if (onLand && surfaceWater->cells[targetCell].depth > 0.0f)
+					if (onLand && surfaceWater->vertices[targetCell].depth > 0.0f)
 						continue;
-					if (underWater && surfaceWater->cells[targetCell].depth <= 0.0f)
+					if (underWater && surfaceWater->vertices[targetCell].depth <= 0.0f)
 						continue;
-					if (vertices[targetCell].height <= beachTop && slopes[targetZ][targetX] <= gMaxBeachSlope_00742F60
-						&& surfaceWater->cells[targetCell].depth <= 0.0f)
+					if (vertices[targetCell].height <= beachTop && waterProximity[targetZ][targetX] <= gMaxBeachSlope_00742F60
+						&& surfaceWater->vertices[targetCell].depth <= 0.0f)
 						continue;
 					int deltaZ = targetZ - z;
 					int deltaX = targetX - x;
@@ -204,7 +170,7 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 					{
 						float amount = brush->second.falloff[zoom].GetOutputValue(sqrt(distance2) * 16.0) * brush->second.strength;
 						if (amount > 0.0f)
-							AddLandTypeAtVertex_00742F60(targetCell, landType, amount);
+							AddLandTypeAtVertex(targetCell, landType, amount);
 					}
 				}
 			}

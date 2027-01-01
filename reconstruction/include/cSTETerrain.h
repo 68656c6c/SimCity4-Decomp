@@ -4,6 +4,7 @@
 // cSTETerrain: the terrain of the city (0x1e0 bytes). Class name, bases and functions are names of the Mac build unless marked; virtual functions: class
 // table 0x00AB3D18 (98 slots), then 0x00AB3D08 (cIGZMessageTarget2) and 0x00AB3CF0 (cIGZSerializable). Names of the fields are ours. They are
 // shown by Init() (0x0074FEA0), Shutdown() (0x007435C0), DoPostCityInit() (0x00749540), the destructor (0x0074C740) and the functions named beside them.
+#include <hash_set>
 #include <list>
 #include <map>
 #include <vector>
@@ -224,7 +225,7 @@ public:
 	void PadRectangle(SC4Rect<int32_t> &area, int32_t margin);   // 0x00741E30
 	bool QuadIsInBounds(const SC4Point<float> *corners) const;   // 0x00741F10, our name
 	void ApplyBrushAtLocation(const cS3DTextureBufferInfo *image, int32_t x, int32_t z, float size, float angle, tBrushFunction function, tBrushContext &context, SC4Rect<int32_t> &area);   // 0x00742180
-	void ApplyRoundBrush(int32_t x, int32_t z, float size, float angle, tBrushFunction function, uint32_t passes, tBrushContext &context, SC4Rect<int32_t> &area);   // 0x00742440, our name
+	void ApplySquareBrush(int32_t x, int32_t z, float size, float angle, tBrushFunction function, uint32_t passes, tBrushContext &context, SC4Rect<int32_t> &area);   // 0x00742440, our name
 	void ComputeMinAndMaxAltitudeForTerrainRedisplay(const SC4Rect<int32_t> &area, float &minimum, float &maximum);   // 0x00742660
 	bool ComputeBooleanFnForRect(SC4Point<float> *corners, tVertexTest test, float fraction) const;   // 0x00742590
 	void DetectShoreVertices();   // 0x007428E0
@@ -265,6 +266,7 @@ public:
 	bool LevelAreaStartingAt(int32_t index, float tolerance, uint16_t mark);   // 0x00749660
 	void DoAnimationTick(uint32_t tickCount);   // 0x0074A390
 	void UpdateMaxHeightsForEdgeVerticesAssumingDefaultNeighborHt(int32_t side, int32_t cityX, int32_t cityZ, int32_t x, int32_t z, float height, std::map<int32_t, float> &heights);   // 0x0074B000
+	void ComputeCellsAndVertsAffectedByReconcilliation(const std::map<int32_t, float> &heights, std::hash_set<int32_t> &affectedCells, std::hash_set<int32_t> &affectedVertices);   // 0x0074B0D0
 	void InitFloraBrushInfo();   // 0x0074B5E0
 	void ComputeMaxHeightsForEdgeVertices(int32_t side, const SC4Rect<int32_t> &vertexArea, const cISC4RegionalCity *neighbor, std::map<int32_t, float> &heights);   // 0x0074BE80
 	void ComputeEdgeVerticesToReconcile(std::map<int32_t, float> &heights, bool useDefaultHeight);   // 0x0074D010

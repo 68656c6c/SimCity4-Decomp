@@ -1,12 +1,9 @@
 #include <math.h>
-#include <map>
 #include <set>
-#include <vector>
-#include "gzcom.h"
 #include "cISC4App.h"
 #include "cISC4Region.h"
 #include "cISC4RegionalCity.h"
-#include "SC4Rect.h"
+#include "cSTETerrain.h"
 
 #pragma intrinsic(fabs)
 
@@ -20,29 +17,10 @@ extern float kMaxHeightDifference_00B0D680_0074D010;
 extern const int32_t kEdgeStepX_00AB3EE0_0074D010[4];
 extern const int32_t kEdgeStepZ_00AB3ED0_0074D010[4];
 
-struct sTerrainVertex_0074D010                    // 0x24 bytes
-{
-	float height;
-	char pad_0x04[0x20];
-};
-typedef std::map<int32_t, float> tVertexHeights_0074D010;
-
-class cSTETerrain_0074D010
-{
-public:
-	void GetNeighborEdgeHeights(tVertexHeights_0074D010 &heights, bool useDefault);
-
-private:
-	void ComputeMaxHeightsForEdgeVertices_0074D010(int32_t side, const SC4Rect<int32_t> &vertexRect, cISC4RegionalCity *city, tVertexHeights_0074D010 &heights);   // 0x0074BE80
-	void SetDefaultEdgeHeights_0074D010(int32_t side, int32_t cityX, int32_t cityZ, int32_t x, int32_t z, float height, tVertexHeights_0074D010 &heights);   // 0x0074B000
-
-	char pad_0x00[0x6C];
-	sTerrainVertex_0074D010 *mVertices;           // +0x6C
-};
 
 #pragma code_seg(".text$0074D010")
 // Collects the heights the neighbour cities want at the edges of this city, then drops the vertices that have them already.
-void cSTETerrain_0074D010::GetNeighborEdgeHeights(tVertexHeights_0074D010 &heights, bool useDefault)
+void cSTETerrain::ComputeEdgeVerticesToReconcile(std::map<int32_t, float> &heights, bool useDefault)
 {
 	std::set<cISC4RegionalCity *> visited;
 	cISC4Region *region = DAT_00b43c94_0074D010->GetRegion();
@@ -91,11 +69,11 @@ void cSTETerrain_0074D010::GetNeighborEdgeHeights(tVertexHeights_0074D010 &heigh
 					if (it == visited.end() || neighborCity < *it)
 					{
 						visited.insert(neighborCity);
-						ComputeMaxHeightsForEdgeVertices_0074D010(side, vertexRect, neighborCity, heights);
+						ComputeMaxHeightsForEdgeVertices(side, vertexRect, neighborCity, heights);
 					}
 				}
 				else if (useDefault)
-					SetDefaultEdgeHeights_0074D010(side, cityX, cityZ, x, z, defaultHeight, heights);
+					UpdateMaxHeightsForEdgeVerticesAssumingDefaultNeighborHt(side, cityX, cityZ, x, z, defaultHeight, heights);
 				x += kEdgeStepX_00AB3EE0_0074D010[side];
 				z += kEdgeStepZ_00AB3ED0_0074D010[side];
 			}
@@ -104,15 +82,15 @@ void cSTETerrain_0074D010::GetNeighborEdgeHeights(tVertexHeights_0074D010 &heigh
 	std::vector<uint32_t> closeVertices;
 	std::vector<uint32_t> equalVertices;
 	// the end is read once and kept
-	for (tVertexHeights_0074D010::iterator it = heights.begin(), last = heights.end(); it != last; ++it)
+	for (std::map<int32_t, float>::iterator it = heights.begin(), last = heights.end(); it != last; ++it)
 	{
 		int32_t vertex = it->first;
-		if (mVertices[vertex].height == it->second)
+		if (vertices[vertex].height == it->second)
 		{
 			equalVertices.push_back(vertex);
 			closeVertices.push_back(vertex);
 		}
-		else if (fabs(mVertices[vertex].height - it->second) <= kMaxHeightDifference_00B0D680_0074D010)
+		else if (fabs(vertices[vertex].height - it->second) <= kMaxHeightDifference_00B0D680_0074D010)
 			closeVertices.push_back(vertex);
 	}
 	if (closeVertices.size() == heights.size())

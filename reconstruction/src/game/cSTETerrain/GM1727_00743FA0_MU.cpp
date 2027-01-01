@@ -1,23 +1,13 @@
-struct G158C_00743FA0_00743FA0 { float f; char unknown_0x04[32]; };
-struct G158G_00743FA0_00743FA0 { char unknown_0x00[0x18]; G158C_00743FA0_00743FA0 *cells; };
-struct cSTETerrain_00743FA0 {
-    char unknown_0x00[0x24];
-    G158G_00743FA0_00743FA0 *g;
-    unsigned w, h;
-    char unknown_0x30[8];
-    unsigned stride;
-    __forceinline bool In(unsigned x, unsigned y) { return x < w && y < h; }
-    bool CellHasWater(unsigned x, unsigned y);
-};
+#include "cSTETerrain.h"
+#include "cSTESurfaceWater.h"
 #pragma code_seg(".text$00743FA0")
-bool cSTETerrain_00743FA0::CellHasWater(unsigned x, unsigned y)
+__forceinline bool IsCell_00743FA0(uint32_t x, uint32_t z, uint32_t cellCountX, uint32_t cellCountZ) { return x < cellCountX && z < cellCountZ; }
+
+bool cSTETerrain::CellHasWater(uint32_t x, uint32_t z) const
 {
-    if (!In(x, y)) return false;
-    unsigned i = stride * y + x;
-    G158C_00743FA0_00743FA0 *c = g->cells;
-    return c[i].f > 0.0f || c[i + 1].f > 0.0f || c[i + stride].f > 0.0f || c[i + stride + 1].f > 0.0f;
+    if (!IsCell_00743FA0(x, z, cellCountX, cellCountZ)) return false;
+    unsigned i = vertexCountX * z + x;
+    const cSTEWaterVertex *c = &surfaceWater->vertices[0];
+    return c[i].depth > 0.0f || c[i + 1].depth > 0.0f || c[i + vertexCountX].depth > 0.0f || c[i + vertexCountX + 1].depth > 0.0f;
 }
 #pragma code_seg()
-
-
-

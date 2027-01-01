@@ -1,78 +1,53 @@
-#include "cS3DVector2.h"
-#include "cISTETerrain.h"
+#include "cSTETerrain.h"
+#include "SC4Point.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 #pragma intrinsic(sin, cos)
-
-struct cQuad_00747510
-{
-	cS3DVector2 corners[4];
-};
-
-class cIGZTerrainPersist_00747510
-{
-public:
-	virtual void vfn_0x00_00747510();
-};
-
-// two bases with virtual functions: a pointer to member has eight bytes (the class of 0x00742590)
-class cSTETerrain_00747510 : public cIGZTerrainPersist_00747510, public cISTETerrain
-{
-public:
-	bool QuadIsInBounds_00747510(const cQuad_00747510 &quad);                                                     // 0x00741F10
-	bool CountSpans_00747510(const cQuad_00747510 &quad, bool (cSTETerrain_00747510::*test)(int), float fraction);         // 0x00742590
-	bool TestVertex_00740500(int index);
-	bool TestVertex_00745920(int index);
-	bool StartFlood(float x, float y, float angle);
-
-	char pad_0x08[0xec];
-	int field_0xf4;
-};
 
 extern float DAT_00b4d5e8_00747510;   // second length
 extern float DAT_00b4d5ec_00747510;   // first length
 extern float DAT_00b0d800_00747510;   // width
 
 #pragma code_seg(".text$00747510")
-bool cSTETerrain_00747510::StartFlood(float x, float y, float angle)
+bool cSTETerrain::IsGoodWaveProducerLocation(float x, float y, float angle) const
 {
 	if (!field_0xf4)
 		return false;
 
-	cQuad_00747510 quad;
+	SC4Point<float> corners[4];
 	float length = DAT_00b4d5ec_00747510;
 	float halfWidth = DAT_00b0d800_00747510 * 0.5f;
 	float normalAngle = angle + 1.5707964f;
 	float sideX = (float)cos(normalAngle) * halfWidth;
 	float sideY = (float)sin(normalAngle) * halfWidth;
-	quad.corners[0].x = sideX + x;
-	quad.corners[0].y = sideY + y;
-	quad.corners[3].x = x - sideX;
-	quad.corners[3].y = y - sideY;
+	corners[0].x = sideX + x;
+	corners[0].y = sideY + y;
+	corners[3].x = x - sideX;
+	corners[3].y = y - sideY;
 	double heading = angle;   // one load serves both calls (0x00747589)
 	float dirX = (float)cos(heading);
 	float endX = dirX * length + x;
 	float dirY = (float)sin(heading);
 	float endY = dirY * length + y;
-	quad.corners[1].x = endX + sideX;
-	quad.corners[1].y = sideY + endY;
-	quad.corners[2].x = endX - sideX;
-	quad.corners[2].y = endY - sideY;
-	if (!QuadIsInBounds_00747510(quad))
+	corners[1].x = endX + sideX;
+	corners[1].y = sideY + endY;
+	corners[2].x = endX - sideX;
+	corners[2].y = endY - sideY;
+	if (!QuadIsInBounds(corners))
 		return false;
-	if (!CountSpans_00747510(quad, &cSTETerrain_00747510::TestVertex_00740500, 0.8f))
+	if (!ComputeBooleanFnForRect(corners, &cSTETerrain::IsSeaVertex, 0.8f))
 		return false;
 
 	length = DAT_00b4d5e8_00747510;
 	float x2 = dirX * length + x;
 	float y2 = dirY * length + y;
-	quad.corners[0].x = sideX + x2;
-	quad.corners[0].y = y2 + sideY;
-	quad.corners[3].x = x2 - sideX;
-	quad.corners[3].y = y2 - sideY;
-	if (!QuadIsInBounds_00747510(quad))
+	corners[0].x = sideX + x2;
+	corners[0].y = y2 + sideY;
+	corners[3].x = x2 - sideX;
+	corners[3].y = y2 - sideY;
+	if (!QuadIsInBounds(corners))
 		return false;
-	return CountSpans_00747510(quad, &cSTETerrain_00747510::TestVertex_00745920, 0.1f);
+	return ComputeBooleanFnForRect(corners, &cSTETerrain::IsLandVertex, 0.1f);
 }
 #pragma code_seg()

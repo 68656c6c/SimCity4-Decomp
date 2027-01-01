@@ -1,60 +1,33 @@
-#include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
+#include "cSTETerrain.h"
+#include "cSTESurfaceWater.h"
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	void Union(const cRZRect &o)
-	{
-		left = left < o.left ? left : o.left;
-		top = top < o.top ? top : o.top;
-		right = right > o.right ? right : o.right;
-		bottom = bottom > o.bottom ? bottom : o.bottom;
-	}
-	int Area() const { return (bottom - top) * (right - left); }
-};
 typedef std::vector<std::vector<uint8_t> > tProximityMap_007440C0;
 class cSC4MapUtilities_007440C0
 {
 public:
 	static uint8_t FloodFillDistance(tProximityMap_007440C0 &map, uint8_t start, uint8_t range); // 0x005E5180
 };
-extern const cRZRect DAT_00b0d698_007440C0;                                          // the empty rectangle
+extern const SC4Rect<int32_t> DAT_00b0d698_007440C0;                                          // the empty rectangle
 extern uint8_t DAT_00b0d58c_007440C0;                                            // greatest distance from water that matters
 
-struct tWaterVertex_007440C0 { float depth; char pad_0x04[0x20]; };
-struct cSTESurfaceWater_007440C0
-{
-	char pad_0x00[0x18];
-	tWaterVertex_007440C0 *vertices; // +0x18
-};
-class cSTETerrain
-{
-public:
-	void ComputeWaterProximityValues(const cRZRect &changedArea);
-	bool IsWaterVertex(uint32_t vertex) const { return surfaceWater->vertices[vertex].depth > 0.0f; } // 0x00745950
+inline bool IsWaterVertex_007440C0(uint32_t vertex, const cSTESurfaceWater &water) { return water.vertices[vertex].depth > 0.0f; }   // 0x00745950
 
-	char pad_0x00[0x24];
-	cSTESurfaceWater_007440C0 *surfaceWater;       // +0x24
-	char pad_0x28[0x10];
-	uint32_t vertexCountX, vertexCountZ;  // +0x38
-	char pad_0x40[0x68];
-	int field_0xa8;
-	cRZRect pendingArea;                  // +0xac
-	char pad_0xbc[0x28];
-	int waterVertexCount;                 // +0xe4
-	char pad_0xe8[0xa8];
-	tProximityMap_007440C0 waterProximity;         // +0x190
-};
+// inline in the original, unlike SC4Rect::UnionRect()
+inline void UnionRect_007440C0(SC4Rect<int32_t> &rect, const SC4Rect<int32_t> &other)
+{
+	rect.left = rect.left < other.left ? rect.left : other.left;
+	rect.top = rect.top < other.top ? rect.top : other.top;
+	rect.right = rect.right > other.right ? rect.right : other.right;
+	rect.bottom = rect.bottom > other.bottom ? rect.bottom : other.bottom;
+}
 
+#pragma code_seg(".text$007440C0")
 // Collects the changed areas. Once they cover 100 cells or more, marks every vertex of the terrain 0 (water) or `farthest`
 // (land) and lets the distances grow from the water.
-#pragma code_seg(".text$007440C0")
-void cSTETerrain::ComputeWaterProximityValues(const cRZRect &changedArea)
+void cSTETerrain::ComputeWaterProximityValues(const SC4Rect<int32_t> &changedArea)
 {
-	pendingArea.Union(changedArea);
-	if (pendingArea.Area() >= 100)
+	UnionRect_007440C0(pendingArea, changedArea);
+	if ((pendingArea.bottom - pendingArea.top) * (pendingArea.right - pendingArea.left) >= 100)
 	{
 		field_0xa8 = 0;
 		pendingArea = DAT_00b0d698_007440C0;
@@ -66,7 +39,7 @@ void cSTETerrain::ComputeWaterProximityValues(const cRZRect &changedArea)
 			uint32_t rowStart = z * vertexCountX; // multiplied once per row in the binary, although the bound is reloaded
 			for (uint32_t x = 0; x < vertexCountX; ++x)
 			{
-				if (IsWaterVertex(rowStart + x))
+				if (IsWaterVertex_007440C0(rowStart + x, *surfaceWater))
 				{
 					waterProximity[z][x] = 0;
 					++waterVertexCount;

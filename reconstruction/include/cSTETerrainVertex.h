@@ -12,7 +12,8 @@ struct cSTETerrainVertex
 	char pad_0x10[6];
 	cTextureWeights textures;                        // +0x16, 0x0075B460
 	// 8: touches a cliff (0x00742FC0), 0x10: shore (0x007428E0), 0x20 and 0x40: even and odd triangle hidden (0x007418F0), 0x400: volcanic ash
-	// (0x00748950), 0x800: triangulation flipped (0x00742FC0), 0x4000: height locked (0x00744AF0)
+	// (0x00748950), 0x800: triangulation flipped (0x00742FC0), 0x4000: height locked (0x00744AF0),
+	// 1 and 2: marks of CreateFlatAreas() (0x0074A220)
 	unsigned short flags;                            // +0x22
 };
 
