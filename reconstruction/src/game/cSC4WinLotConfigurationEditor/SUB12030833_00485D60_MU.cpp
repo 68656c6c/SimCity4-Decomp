@@ -1,149 +1,87 @@
-typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void *RZSTLAlloc(unsigned size);
-void RZSTLFree(void *block);
-extern char PTR_FUN_00a80810_00485D60;
-struct Str_00485D60 {
-  void* vt; char* first; char* last; char* eos; int rc;
-  void FUN_00578390();
-  __forceinline void init() {
-    first = 0; last = 0; eos = 0;
-    char* p = (char*)RZSTLAlloc(8);
-    first = p; last = p; eos = p + 8;
-    *p = 0;
-    vt = &PTR_FUN_00a80810_00485D60; rc = 0;
-  }
-  __forceinline void fini() {
-    char* f = first;
-    vt = &PTR_FUN_00a80810_00485D60;
-    if (f) RZSTLFree(f);
-  }
-};
-void __cdecl FUN_0090f574_00485D60(Str_00485D60*, const char*, ...);
-uint __cdecl FUN_0090fcef_00485D60(const char*);
-struct Key { uint a, b, c; };
-struct UVec_00485D60 { uint* first; uint* last; uint* eos; };
-struct ListW_00485D60 {
-  V1 V1 virtual void Release();
-  V16 V4 V4 V1 V1 V1
-  virtual void Style(int, int, int);
-  V4 V4 V1
-  virtual int HasSel();
-  V1
-  virtual void GetSel(int*, int*);
-  virtual void SetSel(int, int);
-  V1 V1
-  virtual void Clear();
-  V64
-  virtual void GetText(int, int, Str_00485D60*);
-  virtual void SetText(int, int, const char*, int, int, int);
-};
-struct Win {
-  V1 V1 virtual void Release();
-  V1 V1 virtual void Close();
-  V16 V4 V4 V4 V1 V1
-  virtual char GetChild(uint, uint, ListW_00485D60**);
-};
-struct Mgr_00485D60 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50();
-    virtual void GetList(UVec_00485D60*); };
-struct Modal_00485D60 {
-  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-  virtual void vfn_0x10(); virtual void vfn_0x14();
-  virtual void End(Win*);
-  virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Begin(Win*, int);
-};
-struct Editor_00485D60;
-struct Parent_00485D60 {
-  V16 V16 V4 V1 virtual void Add(Editor_00485D60*);
-  V1 V1 V1 virtual uint Run(Win*);
-};
-struct Found_00485D60 { char unknown_0x00[0x20]; uint id; };
-Win* __cdecl ABI_005f9390_00485D60(Key*, void*, uint);
-extern void* DAT_00b43dc8_00485D60;
-extern Mgr_00485D60* DAT_00b43d68_00485D60;
-extern Modal_00485D60* DAT_00b43ce0_00485D60;
-struct Editor_00485D60 {
-  V64 V16 V4 V4 V4 virtual void Refresh_00485D60();
-  Parent_00485D60* parent; char unknown_0x08[0x124]; char dirty;
-  void FUN_0047ff30_00485D60(uint, Str_00485D60*, Mgr_00485D60*);
-  void FUN_00484530_00485D60(uint, int);
-  void FUN_0047f0b0_00485D60();
-  void FUN_0047e060_00485D60();
-  char FUN_00485d60(uint id, Found_00485D60* f);
-};
-#pragma code_seg(".text$00485D60")
-char Editor_00485D60::FUN_00485d60(uint id, Found_00485D60* f)
+#include <string>
+#include "cGZWinGrid.h"
+#include "cIGZWinMgr.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cSC4LotConfigurationObject.h"
+#include "cSC4WinLotConfigurationEditor.h"
+
+class cModalWindowHost_00485D60   // the object at 0x00B43CE0, the names are ours
 {
-  void* g = DAT_00b43dc8_00485D60;
-  char result = 0;
-  Key key;
-  key.a = 0; key.b = 0x96a006b0; key.c = 0xe9263d4e;
-  Win* w = ABI_005f9390_00485D60(&key, g, 0xa9264c0e);
-  if (w) {
-    ListW_00485D60* list;
-    if (w->GetChild(0xe9264e71, 0xdaa6b9be, &list)) {
-      list->Style(2, 1, 0);
-      list->Clear();
-      UVec_00485D60 v;
-      v.first = 0; v.last = 0; v.eos = 0;
-      Mgr_00485D60* m = DAT_00b43d68_00485D60;
-      m->GetList(&v);
-      if (v.first != v.last) {
-        int row = 0;
-        for (uint i = 0; i < (uint)(v.last - v.first); ++i) {
-          Str_00485D60 s1, s2;
-          s1.init();
-          s2.init();
-          FUN_0090f574_00485D60(&s1, "0x%08x", v.first[i]);
-          FUN_0047ff30_00485D60(v.first[i], &s2, m);
-          list->SetText(0, row, s1.first, s1.last - s1.first, 1, 0);
-          list->SetText(1, row, s2.first, s2.last - s2.first, 1, 0);
-          if (id == v.first[i]) list->SetSel(0, row);
-          row++;
-          s2.fini();
-          s1.fini();
-        }
-      }
-      DAT_00b43ce0_00485D60->Begin(w, 1);
-      uint r = parent->Run(w);
-      DAT_00b43ce0_00485D60->End(w);
-      parent->Add(this);
-      if (r == 0x42b7c356) {
-        result = 1;
-        uint val = 0;
-        if (list->HasSel()) {
-          int sel[2];
-          list->GetSel(&sel[0], &sel[1]);
-          Str_00485D60 s;
-          s.FUN_00578390();
-          list->GetText(0, sel[1], &s);
-          val = FUN_0090fcef_00485D60(s.first);
-          s.fini();
-        }
-        if (f) f->id = val;
-        else FUN_00484530_00485D60(val, 1);
-        dirty = 1;
-        FUN_0047f0b0_00485D60();
-        FUN_0047e060_00485D60();
-        Refresh_00485D60();
-      }
-      list->Release();
-      if (v.first) RZSTLFree(v.first);
-    }
-    w->Close();
-    w->Release();
-  }
-  return result;
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void EndModal(cIGZWin *window);                  // +0x18
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void StartModal(cIGZWin *window, bool value);    // +0x28
+};
+extern cModalWindowHost_00485D60 *DAT_00b43ce0_00485D60;
+extern cIGZWin *DAT_00b43dc8_00485D60;
+
+cIGZWin *SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
+uint32_t RZAtoUint32HexA(const char *text);   // 0x0090FCEF
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_00485D60;
+
+#pragma code_seg(".text$00485D60")
+bool cSC4WinLotConfigurationEditor::DoSetFoundationUI(uint32_t foundation, cSC4LotConfigurationObject *object)
+{
+	bool result = false;
+	cIGZWin *parent = DAT_00b43dc8_00485D60;
+	cGZPersistResourceKey key(0, 0x96a006b0, 0xe9263d4e);
+	cIGZWin *window = SC4CreateWindowFromScript(key, parent, 0xa9264c0e);
+	if (window)
+	{
+		cIGZWinGrid *grid;
+		if (window->GetChildAs(0xe9264e71, 0xdaa6b9be, (void **)&grid))
+		{
+			grid->ActLikeAListbox(2, 1, false);
+			grid->ClearSelection();
+			std::vector<uint32_t> ids;
+			cISC4BuildingDevelopmentSimulator *buildings = DAT_00b43d68_00485D60;
+			buildings->GetAllFoundationTypes(ids);
+			if (!ids.empty())
+			{
+				int32_t row = 0;
+				for (uint32_t i = 0; i < ids.size(); ++i)
+				{
+					cRZString idText, name;
+					idText.Sprintf("0x%08x", ids[i]);
+					GetFoundationNameAndImplementationType(ids[i], name, buildings);
+					grid->SetCellTextValue(0, row, idText.data(), idText.size(), 1, false);
+					grid->SetCellTextValue(1, row, name.data(), name.size(), 1, false);
+					if (foundation == ids[i])
+						grid->SetSelection(0, row);
+					row++;
+				}
+			}
+			DAT_00b43ce0_00485D60->StartModal(window, true);
+			int32_t button = winMgr->DoModalWin(window);
+			DAT_00b43ce0_00485D60->EndModal(window);
+			winMgr->GZSetFocus(this);
+			if (button == 0x42b7c356)
+			{
+				result = true;
+				uint32_t chosen = 0;
+				if (grid->GetSelectionCount())
+				{
+					cIGZWinGrid::CellCoordinates cell;
+					grid->GetSelection(cell.column, cell.row);
+					cRZString text;
+					grid->GetCellTextValue(0, cell.row, text);
+					chosen = RZAtoUint32HexA(text.c_str());
+				}
+				if (object)
+					object->id = chosen;
+				else
+					AddLotFoundation(chosen, true);
+				dataHasChanged = true;
+				SetTitle();
+				DrawCurrentLotConfiguration();
+				InvalidateSelfAndParents();
+			}
+			grid->Release();
+		}
+		window->Shutdown();
+		window->Release();
+	}
+	return result;
 }
 #pragma code_seg()

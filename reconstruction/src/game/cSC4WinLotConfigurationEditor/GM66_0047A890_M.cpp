@@ -1,16 +1,14 @@
-bool __cdecl gm66_99be0a_0047A890();
-struct G66E_0047A890 {
-    char unknown_0x00[0x1b8];
-    char f;
-    bool F(int a, int b, int c);
-    void G();
-};
+#include "cSC4WinLotConfigurationEditor.h"
+
 #pragma code_seg(".text$0047A890")
-bool G66E_0047A890::F(int a, int b, int c) {
-    if (f) {
-        f = 0;
-        if (gm66_99be0a_0047A890()) G();
-    }
-    return true;
+bool cSC4WinLotConfigurationEditor::DoEditMouseUpL(int32_t x, int32_t y, uint32_t flags)
+{
+	if (dragging)
+	{
+		dragging = false;
+		if (IsMouseCaptured())
+			ReleaseMouse();
+	}
+	return true;
 }
 #pragma code_seg()

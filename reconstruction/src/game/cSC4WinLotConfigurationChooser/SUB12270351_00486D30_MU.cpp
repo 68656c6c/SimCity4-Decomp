@@ -1,72 +1,55 @@
 #include <set>
-#include "cRZString.h"
-#include "cIGZWin.h"
+#include <string>
 #include "cIGZWinMgr.h"
-#include "cGZPersistResourceKey.h"
-
-// Virtual slots without a known role are named after their vtable offset.
+#include "cSC4WinLotConfigurationEditor.h"
 
 extern cIGZWin *DAT_00b43dc8_00486D30;
-cIGZWin *FUN_005f9390_00486D30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // creates a window from a UI resource
 
-class cUnknownRef_00486D30                                                        // smart pointer, target type not known
+cIGZWin *SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
+
+class cSC4WinLotConfigurationChooser   // TODO(layout): only what this function uses
 {
 public:
-	cUnknownRef_00486D30 &operator=(const cUnknownRef_00486D30 &other);                 // 0x54DB10
-	void *p;
-};
-class cSC4WinLotConfigurationChooser_00486D30;
-class cSC4WinLotConfigurationEditor_00486D30 : public cIGZWin
-{
-public:
-	void SetChooser(cSC4WinLotConfigurationChooser_00486D30 *newChooser);              // 0x47AB30
-	bool Load(const cGZPersistResourceKey &key);                              // 0x486530
-	char pad_0x004[0x130];
-	cUnknownRef_00486D30 field_0x134;                                              // +0x134
-};
-class cSC4WinLotConfigurationChooser_00486D30
-{
-public:
-	uint32_t GetSelectedLot_00486D30();                                                // 0x49A7F0
-	bool IsLotOpen_00486D30();                                                         // 0x47D940
-	bool GetSelectedKey_00486D30(cGZPersistResourceKey &key);                          // 0x47E580
+	uint32_t GetSelectedLot();                                                // 0x49A7F0
+	bool IsLotOpen();                                                         // 0x47D940
+	bool GetSelectedKey(cGZPersistResourceKey &key);                          // 0x47E580
 	void OpenEditor(bool newLot);
 
 	void *vtable;
 	cIGZWinMgr *windowManager;                                                // +0x004
 	char pad_0x008[0x120];
-	cUnknownRef_00486D30 field_0x128;                                              // +0x128
+	cRZAutoRefCount<cIGZUnknown> field_0x128;                                              // +0x128
 	char pad_0x12c[0x14];
-	std::set<cSC4WinLotConfigurationEditor_00486D30 *> editors;                        // +0x140
+	std::set<cSC4WinLotConfigurationEditor *> editors;                        // +0x140
 };
 extern const char DAT_00a8dc98_00486D30[];
 extern const char DAT_00a8e358_00486D30[];
 extern const char DAT_00a8e334_00486D30[];
 
 #pragma code_seg(".text$00486D30")
-void cSC4WinLotConfigurationChooser_00486D30::OpenEditor(bool newLot)
+void cSC4WinLotConfigurationChooser::OpenEditor(bool newLot)
 {
-	if (GetSelectedLot_00486D30())
+	if (GetSelectedLot())
 	{
-		if (IsLotOpen_00486D30())
+		if (IsLotOpen())
 		{
 			windowManager->GZMsgBox(cRZString(DAT_00a8e358_00486D30), cRZString(DAT_00a8dc98_00486D30), 0x10000, true, 0);
 		}
 		else
 		{
 			cGZPersistResourceKey lotKey;
-			if (newLot || GetSelectedKey_00486D30(lotKey))
+			if (newLot || GetSelectedKey(lotKey))
 			{
 				cIGZWin *mainWindow = DAT_00b43dc8_00486D30;
-				cGZPersistResourceKey windowKey_00486D30(0, 0x96a006b0, 0x09234182);
-				cIGZWin *created = FUN_005f9390_00486D30(windowKey_00486D30, mainWindow, 0xc9235387);
+				cGZPersistResourceKey windowKey(0, 0x96a006b0, 0x09234182);
+				cIGZWin *created = SC4CreateWindowFromScript(windowKey, mainWindow, 0xc9235387);
 				if (created)
 				{
-					cSC4WinLotConfigurationEditor_00486D30 *editor = static_cast<cSC4WinLotConfigurationEditor_00486D30 *>(created);
+					cSC4WinLotConfigurationEditor *editor = static_cast<cSC4WinLotConfigurationEditor *>(created);
 					editor->SetChooser(this);
 					editor->field_0x134 = field_0x128;
 					windowManager->GZSetFocus(editor);
-					if (editor->Load(lotKey))
+					if (editor->Open(lotKey))
 					{
 						editor->AddRef();
 						editors.insert(editor);

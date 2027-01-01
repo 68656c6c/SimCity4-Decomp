@@ -1,150 +1,91 @@
-#include <vector>
-#include <string>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-typedef std::vector<unsigned long> ULVec_00480910;
-extern void* const vt_a80810_00480910[];
-void *RZSTLAlloc(unsigned size);
-void RZSTLFree(void *block);
-struct RZStrBuf_00480910 {
-    char* b; char* e; char* c;
-    __forceinline RZStrBuf_00480910() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
-    __forceinline ~RZStrBuf_00480910() { if (b) RZSTLFree(b); }
-    __forceinline const char* data() const { return b; }
-    __forceinline int size() const { return e - b; }
-};
-struct RZStr_00480910 {
-    const void* vt; RZStrBuf_00480910 s; int rc;
-    __forceinline RZStr_00480910() { vt = vt_a80810_00480910; rc = 0; }
-    __forceinline ~RZStr_00480910() { vt = vt_a80810_00480910; }
-};
-struct Pair646_00480910 { int a, b; };
-struct LV646_00480910;
-struct Dlg646_00480910 {
-    V1 V1 virtual void Release(); V1 V1 virtual void Close();
-    V16 V4 V4 V4 V1 V1 virtual bool QueryWin(unsigned, unsigned, LV646_00480910**);
-};
-struct LV646_00480910 {
-    V1 V1 virtual void Release();
-    V16 V4 V4 V1 V1 V1 virtual void SetStyle(int, int, int);
-    V4 V4 V1 virtual int GetSelCount();
-    virtual void GetSel(Pair646_00480910*, int*);
-    V1 V1 virtual void SetCheck(int, long, int);
-    V1 virtual void Clear();
-    V64 virtual void GetText(int, int, RZStr_00480910*);
-    virtual void SetText(int, long, const char*, int, int, int);
-};
-struct G2646_00480910 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Pop(Dlg646_00480910*);
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Push(Dlg646_00480910*, int);
-};
-struct Mgr646_00480910 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-    virtual void GetIDs(ULVec_00480910*); };
-struct Win646_00480910 {
-    V16 V16 V4 V1 virtual void Focus(void*);
-    V1 V1 V1 virtual unsigned DoModal(Dlg646_00480910*);
-};
-struct Cfg646_00480910 { char unknown_0x00[0x9c]; ULVec_00480910 walls; };
-extern void* g_parent646_00480910;
-extern Mgr646_00480910* g_mgr646_00480910;
-extern G2646_00480910* g_g2646_00480910;
-Dlg646_00480910* __cdecl Create646_00480910(unsigned*, void*, unsigned);
-void __cdecl Sprintf646_00480910(RZStr_00480910*, const char*, ...);
-unsigned long __cdecl Atou646_00480910(const char*);
-struct Ed646_00480910 {
-    V64 V16 V4 V4 V4 virtual void Refresh_00480910();
-    Win646_00480910* win;
-    char pad_0x8[0x12c - 8];
-    bool dirty;
-    char pad_0x12d[0x190 - 0x12d];
-    Cfg646_00480910* cfg;
-    void GetName_00480910(unsigned long, RZStr_00480910*, Mgr646_00480910*);
-    void SetTitle_00480910();
-    void Redraw_00480910();
-    bool DoSet();
-};
-#pragma code_seg(".text$00480910")
-bool Ed646_00480910::DoSet()
+#include <string>
+#include "cGZWinGrid.h"
+#include "cIGZWinMgr.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cSC4LotConfiguration.h"
+#include "cSC4WinLotConfigurationEditor.h"
+
+class cModalWindowHost_00480910   // the object at 0x00B43CE0, the names are ours
 {
-    bool result = false;
-    unsigned key[3];
-    key[0] = 0;
-    key[1] = 0x96a006b0;
-    key[2] = 0xe9263d4e;
-    void* parent = g_parent646_00480910;
-    Dlg646_00480910* dlg = Create646_00480910(key, parent, 0xa9264c0e);
-    if (dlg)
-    {
-        LV646_00480910* lv;
-        if (dlg->QueryWin(0xe9264e71, 0xdaa6b9be, &lv))
-        {
-            lv->SetStyle(2, 0x20, 0);
-            lv->Clear();
-            ULVec_00480910 v;
-            Mgr646_00480910* mgr = g_mgr646_00480910;
-            mgr->GetIDs(&v);
-            if (v.begin() != v.end())
-            {
-                long row = 0;
-                for (unsigned i = 0; i < v.size(); i++)
-                {
-                    RZStr_00480910 s1, s2;
-                    Sprintf646_00480910(&s1, "0x%08x", v[i]);
-                    GetName_00480910(v[i], &s2, mgr);
-                    lv->SetText(0, row, s1.s.data(), s1.s.size(), 1, 0);
-                    lv->SetText(1, row, s2.s.data(), s2.s.size(), 1, 0);
-                    ULVec_00480910::iterator we = cfg->walls.end();
-                    if (std::find(cfg->walls.begin(), we, v[i]) != we)
-                        lv->SetCheck(0, row, 1);
-                    row++;
-                }
-            }
-            g_g2646_00480910->Push(dlg, 1);
-            unsigned r = win->DoModal(dlg);
-            g_g2646_00480910->Pop(dlg);
-            win->Focus(this);
-            if (r == 0x42b7c356)
-            {
-                result = true;
-                ULVec_00480910 v2;
-                if (lv->GetSelCount())
-                {
-                    int count = 0x20;
-                    Pair646_00480910 items[32];
-                    lv->GetSel(items, &count);
-                    for (int k = 0; k < count; k++)
-                    {
-                        RZStr_00480910 s;
-                        lv->GetText(0, items[k].b, &s);
-                        unsigned long val = Atou646_00480910(s.s.data());
-                        if (val)
-                            v2.push_back(val);
-                    }
-                }
-                cfg->walls = v2;
-                dirty = true;
-                SetTitle_00480910();
-                Redraw_00480910();
-                Refresh_00480910();
-            }
-            lv->Release();
-        }
-        dlg->Close();
-        dlg->Release();
-    }
-    return result;
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void EndModal(cIGZWin *window);                  // +0x18
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void StartModal(cIGZWin *window, bool value);    // +0x28
+};
+extern cModalWindowHost_00480910 *DAT_00b43ce0_00480910;
+extern cIGZWin *DAT_00b43dc8_00480910;
+
+cIGZWin *SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
+uint32_t RZAtoUint32HexA(const char *text);   // 0x0090FCEF
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_00480910;
+
+#pragma code_seg(".text$00480910")
+bool cSC4WinLotConfigurationEditor::DoSetRetainingWallUI()
+{
+	bool result = false;
+	cIGZWin *parent = DAT_00b43dc8_00480910;
+	cGZPersistResourceKey key(0, 0x96a006b0, 0xe9263d4e);
+	cIGZWin *window = SC4CreateWindowFromScript(key, parent, 0xa9264c0e);
+	if (window)
+	{
+		cIGZWinGrid *grid;
+		if (window->GetChildAs(0xe9264e71, 0xdaa6b9be, (void **)&grid))
+		{
+			grid->ActLikeAListbox(2, 32, false);
+			grid->ClearSelection();
+			std::vector<uint32_t> ids;
+			cISC4BuildingDevelopmentSimulator *buildings = DAT_00b43d68_00480910;
+			buildings->GetAllLotRetainingWallTypes(ids);
+			if (!ids.empty())
+			{
+				int32_t row = 0;
+				for (uint32_t i = 0; i < ids.size(); i++)
+				{
+					cRZString idText, name;
+					idText.Sprintf("0x%08x", ids[i]);
+					GetRetainingWallName(ids[i], name, buildings);
+					grid->SetCellTextValue(0, row, idText.data(), idText.size(), 1, false);
+					grid->SetCellTextValue(1, row, name.data(), name.size(), 1, false);
+					std::vector<uint32_t>::iterator end = lotConfiguration->retainingWallIDs.end();
+					if (std::find(lotConfiguration->retainingWallIDs.begin(), end, ids[i]) != end)
+						grid->AddCellToSelection(0, row, true);
+					row++;
+				}
+			}
+			DAT_00b43ce0_00480910->StartModal(window, true);
+			int32_t button = winMgr->DoModalWin(window);
+			DAT_00b43ce0_00480910->EndModal(window);
+			winMgr->GZSetFocus(this);
+			if (button == 0x42b7c356)
+			{
+				result = true;
+				std::vector<uint32_t> chosen;
+				if (grid->GetSelectionCount())
+				{
+					int32_t count = 32;
+					cIGZWinGrid::CellCoordinates cells[32];
+					grid->GetSelections(cells, count);
+					for (int32_t i = 0; i < count; i++)
+					{
+						cRZString text;
+						grid->GetCellTextValue(0, cells[i].row, text);
+						uint32_t id = RZAtoUint32HexA(text.c_str());
+						if (id)
+							chosen.push_back(id);
+					}
+				}
+				lotConfiguration->retainingWallIDs = chosen;
+				dataHasChanged = true;
+				SetTitle();
+				DrawCurrentLotConfiguration();
+				InvalidateSelfAndParents();
+			}
+			grid->Release();
+		}
+		window->Shutdown();
+		window->Release();
+	}
+	return result;
 }
