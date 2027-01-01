@@ -11,6 +11,7 @@
     ./sc4 packet <VA> [VA ...] [--notes]  packet + start file for any function (a caller, a sibling);
                                         --notes prints every recorded note in full
     ./sc4 status-of <VA ...|FILE|->     status, size, rel, best file, integrated source of many VAs at once
+    ./sc4 filetree where|tree|file   original source path of a function (tools/filetree.py)
     ./sc4 note <VA> "<text>"            leave what you learned for the next contributor (shown in packets)
     ./sc4 claims [status|list|busy|check|claim|done|abandon|prune]  optional advisory work claims (see AGENTS.md)
     ./sc4 claims [area|area-done|area-abandon|areas] <NAME ...>  the same for clean-ups: a class, header, folder or file (CONTRIBUTING.md)
@@ -2266,7 +2267,13 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+def cmd_filetree(a):
+    """Original path of a function or file (tools/filetree.py): where <VA or name> | tree [prefix] | file <path>"""
+    import filetree
+    return filetree.main(a)
+
+
+COMMANDS = {'filetree': cmd_filetree, 'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

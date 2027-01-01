@@ -140,6 +140,20 @@ Both tables hold only addresses, counts and file names. They change when the pai
 `work/libmap/mac64_tree.tsv` is the Mac source tree (paths, and the static library of each object), kept as received; the script does
 not write it. The full function lists are attached to issue #169.
 
+## Looking up a path
+
+`tools/filetree.py` (also `./sc4 filetree`) answers where code should go when it is moved. Targets are layout A (`src/` and the
+original path). Every answer says how it is known and with what confidence (high, medium, low); none is proof.
+
+    ./sc4 filetree where 00407AD0 cSC4App::Init     # by address or name; all matches are listed
+    ./sc4 filetree tree SC4000/SC4Sim --counts      # all known source and header paths; --mac adds the Mac port
+    ./sc4 filetree file SC4Advice.cpp               # what belongs in one file, with unpaired Mac names
+
+Each takes `--json`. Addresses are worked out on each call from the tracked tables above. The Mac names by file, with the
+independent pairs, are in `work/libmap/filetree_mac.tsv` (alfrothull, issue #169), written by
+`python tools/filetree.py build <mac64_symbols.zip>`. `[lib]/object` entries are object names of placed libraries and `EAMad/`
+is our own folder; neither is an original path.
+
 ## Rules for moving files
 
 1. **Evidence first.** A move says what shows it: compile record, placed object, or Mac pairs with content clues.
