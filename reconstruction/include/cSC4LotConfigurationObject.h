@@ -8,7 +8,6 @@ struct cSC4LotConfigurationObject
 {
 	cSC4LotConfigurationObject() {}
 	cSC4LotConfigurationObject(const cSC4LotConfigurationObject &other);   // 0x004788D0
-	~cSC4LotConfigurationObject();
 	cSC4LotConfigurationObject &operator=(const cSC4LotConfigurationObject &);
 	uint8_t type;
 	uint8_t levelOfDetail;

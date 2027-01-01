@@ -1,17 +1,16 @@
-struct cSC4LotConfiguration {
-    virtual void v0(); virtual void AddRef();
-    bool QueryInterface(unsigned iid, void **pp);
-};
+#include "cSC4LotConfiguration.h"
+
 #pragma code_seg(".text$004777B0")
-bool cSC4LotConfiguration::QueryInterface(unsigned iid, void **pp)
+bool cSC4LotConfiguration::QueryInterface(uint32_t iid, void **outPtr)
 {
-    switch (iid) {
-    case 1:
-    case 0x68edbebc:
-        *pp = this;
-        AddRef();
-        return true;
-    }
-    return false;
+	switch (iid)
+	{
+	case 1:
+	case 0x68edbebc:
+		*outPtr = this;
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()
