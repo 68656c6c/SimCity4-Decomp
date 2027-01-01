@@ -1,37 +1,24 @@
-struct G177_Strm_006F7B00 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void M14(unsigned char a);
-    virtual void v6(); virtual void v7();
-    virtual void M20(int a);
-    virtual void M24(int a);
-    virtual void v10(); virtual void v11();
-    virtual void M30(int a);
-};
-struct G177_D_006F7B00 {
-    int a, b, c, d, e;
-    char pad_0x14[0x44 - 0x14];
-    unsigned char f44;
-    int f48, f4c, f50, f54, f58, f5c;
-};
-struct G177_X_006F7B00 {
-    bool Write(G177_Strm_006F7B00 *s, G177_D_006F7B00 *d);
-};
-void __cdecl G177_Sub_005D99A0(G177_Strm_006F7B00 *s, int v);
+#include "cIGZOStream.h"
+#include "cISC4DepartmentBudget.h"
+#include "cSC4ResidentialSimulator.h"
+
+void __cdecl G177_Sub_005D99A0(cIGZOStream &stream, const cIGZUnknown *object);   // SC4WriteGZSerializable (Mac name)
+
 #pragma code_seg(".text$006F7B00")
-bool G177_X_006F7B00::Write(G177_Strm_006F7B00 *s, G177_D_006F7B00 *d)
+bool cSC4ResidentialSimulator::WriteDepartmentData(cIGZOStream &stream, const tDepartmentData &data) const
 {
-    s->M30(d->a);
-    s->M30(d->b);
-    s->M30(d->c);
-    s->M20(d->d);
-    s->M30(d->e);
-    s->M14(d->f44);
-    s->M20(d->f48);
-    G177_Sub_005D99A0(s, d->f4c);
-    G177_Sub_005D99A0(s, d->f50);
-    s->M30(d->f54);
-    s->M30(d->f58);
-    s->M24(d->f5c);
-    return true;
+	stream.SetFloat32(data.defaultFunding);
+	stream.SetFloat32(data.maximumFunding);
+	stream.SetFloat32(data.strikeEfficiency);
+	stream.SetSint32(data.strikeLength);
+	stream.SetFloat32(data.minimumStaffGrade);
+	stream.SetUint8(data.isOnStrike);
+	stream.SetSint32(data.strikeStart);
+	G177_Sub_005D99A0(stream, data.budgets[0]);
+	G177_Sub_005D99A0(stream, data.budgets[1]);
+	stream.SetFloat32(data.minimumFunding);
+	stream.SetFloat32(data.field_0x58);
+	stream.SetUint32(data.messageType);
+	return true;
 }
 #pragma code_seg()

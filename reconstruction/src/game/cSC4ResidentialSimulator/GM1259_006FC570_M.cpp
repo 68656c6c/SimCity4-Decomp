@@ -1,45 +1,29 @@
-#define D1(n) virtual void n();
-#define D2(n) D1(n##0) D1(n##1)
-#define D4(n) D2(n##0) D2(n##1)
-#define D8(n) D4(n##0) D4(n##1)
-#define D16(n) D8(n##0) D8(n##1)
-#define D32(n) D16(n##0) D16(n##1)
 #include <vector>
-struct Pair { float a, b; Pair(float x, float y) { a = x; b = y; } Pair(const Pair &o) : a(o.a), b(o.b) {} };
-typedef std::vector<Pair> VP;
-struct Obj { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
-struct Svc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void b(); virtual char q(const unsigned *, unsigned, Obj **, int, int); };
-void RZSTLFree(void *block);
-struct M {
-    int a; int b; int c; int d;
-    void FUN_007d0410(); void FUN_005f4480(VP *); char FUN_005f4700(unsigned *, unsigned); float FUN_005f4250(float);
-    ~M() { if (a) RZSTLFree((void *)a); }
-};
-extern Svc *DAT_00b43ca8;
+#include "SC4Point.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResource.h"
+#include "cIGZPersistResourceManager.h"
+#include "cSC4ResidentialSimulator.h"
+
+extern cIGZPersistResourceManager *DAT_00b43ca8;
+
 #pragma code_seg(".text$006FC570")
-struct cSC4ResidentialSimulator_006FC570 { D32(a) D4(b) virtual float f(int, int); char GetCellLifeExpectancy(int a, int b); };
-char cSC4ResidentialSimulator_006FC570::GetCellLifeExpectancy(int a, int b) {
-    Obj *o;
-    unsigned g[3];
-    g[0] = 0x6534284a; g[1] = 0xe7e2c2db; g[2] = 0x69189c84;
-    if (DAT_00b43ca8->q(g, 0xa52160f5, &o, 0, 0)) {
-        M m;
-        m.FUN_007d0410();
-        VP vp;
-        vp.push_back(Pair(0, 0));
-        vp.push_back(Pair(200.0f, 200.0f));
-        m.FUN_005f4480(&vp);
-        m.FUN_005f4700(g, 0x6941a67f);
-        float r = f(a, b);
-        o->rel();
-        return (char)m.FUN_005f4250(r);
-    }
-    return 0;
+uint8_t cSC4ResidentialSimulator::GetCellLifeExpectancy(uint32_t cellX, uint32_t cellZ)
+{
+	cIGZPersistResource *exemplar;
+	cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0x69189c84);
+	if (DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
+	{
+		cSC4ResponseCurve curve;
+		std::vector<SC4Point<float> > points;
+		points.push_back(SC4Point<float>(0.0f, 0.0f));
+		points.push_back(SC4Point<float>(200.0f, 200.0f));
+		curve.SetResponseCurveData(points);
+		curve.SetResponseCurveData(key, 0x6941a67f);
+		float hq = GetCellHQ(cellX, cellZ);
+		exemplar->Release();
+		return (uint8_t)curve.GetOutputValue(hq);
+	}
+	return 0;
 }
 #pragma code_seg()
-
-
-
-
-
-

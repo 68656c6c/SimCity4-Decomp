@@ -1,125 +1,200 @@
-#include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Obj_006F97F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Shutdown(); };
-struct Tgt_006F97F0 { char d[8]; };
-struct Notif_006F97F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Remove(Tgt_006F97F0 *, unsigned); };
-struct Node_006F97F0 { Node_006F97F0 *next, *prev; };
-struct GLst_006F97F0 { Node_006F97F0 *h; void Clear(); };
-struct Glyph_006F97F0 { V16 V16 V16 virtual void Unregister(GLst_006F97F0 *); };
-struct Reg_006F97F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void Unregister(Tgt_006F97F0 *); };
-struct Grid_006F97F0 { V16 V16 V1 V1 virtual Glyph_006F97F0 *GetGlyph(); V4 V4 V4 V1 V1 V1 virtual Reg_006F97F0 *GetReg(); };
-extern Grid_006F97F0 *g_b43cec_006F97F0;
-struct ResSim2_006F97F0 {
-    void *vt;
-    Tgt_006F97F0 m4;
-    char mc;
-    char pad_u1[7];
-    Notif_006F97F0 *m14;
-    Obj_006F97F0 *m18, *m1c, *m20, *m24, *m28, *m2c, *m30;
-    int p34;
-    Obj_006F97F0 *m38, *m3c, *m40;
-    int p44;
-    Obj_006F97F0 *m48[3];
-    Obj_006F97F0 *m54;
-    std::vector<Obj_006F97F0 *> v58;
-    std::vector<Obj_006F97F0 *> v64;
-    Obj_006F97F0 *m70, *m74;
-    int p78;
-    Obj_006F97F0 *m7c[3];
-    Obj_006F97F0 *m88[3];
-    char pad_0x94[0xd0 - 0x94];
-    Obj_006F97F0 *md0;
-    char pad_0xd4[0x120 - 0xd4];
-    Obj_006F97F0 *m120, *m124;
-    char pad_0x128[0x180 - 0x128];
-    Obj_006F97F0 *m180, *m184;
-    char pad_0x188[0x19c - 0x188];
-    GLst_006F97F0 l19c, l1a0, l1a4;
-    std::vector<GLst_006F97F0> v1a8;
-    std::vector<GLst_006F97F0> v1b4;
-    GLst_006F97F0 l1c0;
-    char pad_0x1c4[0x3c4 - 0x1c4];
-    Obj_006F97F0 *m3c4;
-    bool Shutdown();
-};
-#define REL_006F97F0(p) if (p) { p->Release(); p = 0; }
-#define SREL_006F97F0(p) if (p) { p->Shutdown(); p->Release(); p = 0; }
+#include "cIGZMessageServer2.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Demand.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISC4GrowthDeveloper.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4Simulator.h"
+#include "cSC4ResidentialSimulator.h"
+
+extern cISC4City *g_b43cec_006F97F0;
+
 #pragma code_seg(".text$006F97F0")
-bool ResSim2_006F97F0::Shutdown()
+bool cSC4ResidentialSimulator::Shutdown()
 {
-    if (mc) {
-        mc = 0;
-        Reg_006F97F0 *r = g_b43cec_006F97F0->GetReg();
-        if (r)
-            r->Unregister(&m4);
-        if (m14) {
-            m14->Remove(&m4, 0x99ef1142);
-            m14->Remove(&m4, 0x99ef1143);
-            m14->Release();
-            m14 = 0;
-        }
-        REL_006F97F0(md0);
-        REL_006F97F0(m120);
-        REL_006F97F0(m124);
-        REL_006F97F0(m180);
-        REL_006F97F0(m184);
-        SREL_006F97F0(m40);
-        SREL_006F97F0(m3c);
-        SREL_006F97F0(m38);
-        int i;
-        if (m48[0])
-            for (i = 0; i < 3; i++)
-                { m48[i]->Shutdown(); m48[i]->Release(); m48[i] = 0; }
-        SREL_006F97F0(m54);
-        unsigned j;
-        for (j = 0; j < v58.size(); j++)
-            SREL_006F97F0(v58[j]);
-        for (j = 0; j < v64.size(); j++)
-            SREL_006F97F0(v64[j]);
-        SREL_006F97F0(m70);
-        SREL_006F97F0(m74);
-        if (m7c[0])
-            for (i = 0; i < 3; i++)
-                { m7c[i]->Shutdown(); m7c[i]->Release(); m7c[i] = 0; }
-        if (m88[0])
-            for (i = 0; i < 3; i++)
-                { m88[i]->Shutdown(); m88[i]->Release(); m88[i] = 0; }
-        REL_006F97F0(m24);
-        REL_006F97F0(m3c4);
-        REL_006F97F0(m18);
-        REL_006F97F0(m20);
-        REL_006F97F0(m1c);
-        REL_006F97F0(m28);
-        REL_006F97F0(m2c);
-        REL_006F97F0(m30);
-        Glyph_006F97F0 *g = g_b43cec_006F97F0->GetGlyph();
-        for (j = 0; j < v1a8.size(); j++) {
-            g->Unregister(&v1a8[j]);
-            v1a8[j].Clear();
-        }
-        g->Unregister(&l19c);
-        l19c.Clear();
-        for (j = 0; j < v1b4.size(); j++) {
-            g->Unregister(&v1b4[j]);
-            v1b4[j].Clear();
-        }
-        g->Unregister(&l1a0);
-        l1a0.Clear();
-        g->Unregister(&l1a4);
-        l1a4.Clear();
-        g->Unregister(&l1c0);
-        l1c0.Clear();
-    }
-    return true;
+	if (isInitialized)
+	{
+		isInitialized = false;
+		cISC4Simulator *simulator = g_b43cec_006F97F0->GetSimulator();
+		if (simulator)
+			simulator->RemoveAgent(this);
+		if (messageServer)
+		{
+			messageServer->RemoveNotification(this, 0x99ef1142);
+			messageServer->RemoveNotification(this, 0x99ef1143);
+			messageServer->Release();
+			messageServer = 0;
+		}
+		if (budgetSimulator)
+		{
+			budgetSimulator->Release();
+			budgetSimulator = 0;
+		}
+		if (health.budgets[0])
+		{
+			health.budgets[0]->Release();
+			health.budgets[0] = 0;
+		}
+		if (health.budgets[1])
+		{
+			health.budgets[1]->Release();
+			health.budgets[1] = 0;
+		}
+		if (education.budgets[0])
+		{
+			education.budgets[0]->Release();
+			education.budgets[0] = 0;
+		}
+		if (education.budgets[1])
+		{
+			education.budgets[1]->Release();
+			education.budgets[1] = 0;
+		}
+		if (proximityMaps[2])
+		{
+			proximityMaps[2]->Shutdown();
+			proximityMaps[2]->Release();
+			proximityMaps[2] = 0;
+		}
+		if (proximityMaps[1])
+		{
+			proximityMaps[1]->Shutdown();
+			proximityMaps[1]->Release();
+			proximityMaps[1] = 0;
+		}
+		if (proximityMaps[0])
+		{
+			proximityMaps[0]->Shutdown();
+			proximityMaps[0]->Release();
+			proximityMaps[0] = 0;
+		}
+		int i;
+		if (populationGrids[0])
+		{
+			for (i = 0; i < 3; i++)
+			{
+				populationGrids[i]->Shutdown();
+				populationGrids[i]->Release();
+				populationGrids[i] = 0;
+			}
+		}
+		if (averageAgeMap)
+		{
+			averageAgeMap->Shutdown();
+			averageAgeMap->Release();
+			averageAgeMap = 0;
+		}
+		unsigned j;
+		for (j = 0; j < schoolCoverage.size(); j++)
+		{
+			if (schoolCoverage[j])
+			{
+				schoolCoverage[j]->Shutdown();
+				schoolCoverage[j]->Release();
+				schoolCoverage[j] = 0;
+			}
+		}
+		for (j = 0; j < hospitalCoverage.size(); j++)
+		{
+			if (hospitalCoverage[j])
+			{
+				hospitalCoverage[j]->Shutdown();
+				hospitalCoverage[j]->Release();
+				hospitalCoverage[j] = 0;
+			}
+		}
+		if (schoolGrades)
+		{
+			schoolGrades->Shutdown();
+			schoolGrades->Release();
+			schoolGrades = 0;
+		}
+		if (hospitalGrades)
+		{
+			hospitalGrades->Shutdown();
+			hospitalGrades->Release();
+			hospitalGrades = 0;
+		}
+		if (eqGrids[0])
+		{
+			for (i = 0; i < 3; i++)
+			{
+				eqGrids[i]->Shutdown();
+				eqGrids[i]->Release();
+				eqGrids[i] = 0;
+			}
+		}
+		if (hqGrids[0])
+		{
+			for (i = 0; i < 3; i++)
+			{
+				hqGrids[i]->Shutdown();
+				hqGrids[i]->Release();
+				hqGrids[i] = 0;
+			}
+		}
+		if (demand)
+		{
+			demand->Release();
+			demand = 0;
+		}
+		if (workGrid)
+		{
+			workGrid->Release();
+			workGrid = 0;
+		}
+		if (city)
+		{
+			city->Release();
+			city = 0;
+		}
+		if (buildingDevelopmentSimulator)
+		{
+			buildingDevelopmentSimulator->Release();
+			buildingDevelopmentSimulator = 0;
+		}
+		if (occupantManager)
+		{
+			occupantManager->Release();
+			occupantManager = 0;
+		}
+		if (developers[0])
+		{
+			developers[0]->Release();
+			developers[0] = 0;
+		}
+		if (developers[1])
+		{
+			developers[1]->Release();
+			developers[1] = 0;
+		}
+		if (developers[2])
+		{
+			developers[2]->Release();
+			developers[2] = 0;
+		}
+		cISC4OccupantManager *manager = g_b43cec_006F97F0->GetOccupantManager();
+		for (j = 0; j < schools.size(); j++)
+		{
+			manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(schools[j]));
+			schools[j].clear();
+		}
+		manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(newSchools));
+		newSchools.clear();
+		for (j = 0; j < hospitals.size(); j++)
+		{
+			manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(hospitals[j]));
+			hospitals[j].clear();
+		}
+		manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(newHospitals));
+		newHospitals.clear();
+		manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(newOtherBuildings));
+		newOtherBuildings.clear();
+		manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(otherBuildings));
+		otherBuildings.clear();
+	}
+	return true;
 }
 #pragma code_seg()

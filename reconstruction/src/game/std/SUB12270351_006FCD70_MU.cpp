@@ -1,39 +1,17 @@
-#include <list>
-#include <vector>
-#include "cSC4ResponseCurve.h"
-
-struct OrdinanceEffect_006FCD70
-{
-	float radiusFactor;                 // +0x00
-	cSC4ResponseCurve distanceCurve;    // +0x04
-	float strengthFactor;               // +0x14
-	float capacityFactor;               // +0x18
-	cSC4ResponseCurve gradeCurve;       // +0x1c
-	int field_0x2c[2];
-};
-typedef std::list<OrdinanceEffect_006FCD70> OrdinanceEffectList_006FCD70;
-typedef std::list<cSC4ResponseCurve> ResponseCurveList_006FCD70;
-class cISC4Occupant_006FCD70;
-
-class cSC4ResidentialSimulator_006FCD70
-{
-public:
-	void GetOrdinanceCurves(cISC4Occupant_006FCD70 *occupant, uint32_t id, OrdinanceEffectList_006FCD70 *effects,
-		ResponseCurveList_006FCD70 *distanceCurves, ResponseCurveList_006FCD70 *gradeCurves);
-};
+#include "cSC4ResidentialSimulator.h"
 
 #pragma code_seg(".text$006FCD70")
-void cSC4ResidentialSimulator_006FCD70::GetOrdinanceCurves(cISC4Occupant_006FCD70 *occupant, uint32_t id, OrdinanceEffectList_006FCD70 *effects,
-	ResponseCurveList_006FCD70 *distanceCurves, ResponseCurveList_006FCD70 *gradeCurves)
+void cSC4ResidentialSimulator::GetOrdinanceCurveListsForOccupant(cISC4Occupant *occupant, uint32_t effectProperty, std::list<tOrdinanceEffects> &effects,
+	std::list<cSC4ResponseCurve> &distanceCurves, std::list<cSC4ResponseCurve> &ageCurves)
 {
-	OrdinanceEffectList_006FCD70::iterator end = effects->end();
-	OrdinanceEffectList_006FCD70::iterator i = effects->begin();
-	distanceCurves->clear();
-	gradeCurves->clear();
+	std::list<tOrdinanceEffects>::iterator end = effects.end();
+	std::list<tOrdinanceEffects>::iterator i = effects.begin();
+	distanceCurves.clear();
+	ageCurves.clear();
 	for (; i != end; ++i)
 	{
-		distanceCurves->push_back((*i).distanceCurve);
-		gradeCurves->push_back((*i).gradeCurve);
+		distanceCurves.push_back((*i).distanceCurve);
+		ageCurves.push_back((*i).ageCurve);
 	}
 }
 #pragma code_seg()
