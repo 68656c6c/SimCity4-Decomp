@@ -1,36 +1,26 @@
-struct G94R_007574D0_007574D0 { int l, t, r, b; };
-struct G94S_007574D0_007574D0 { virtual void d0_007574D0(); virtual void d1_007574D0(); virtual void d2_007574D0(); virtual void d3_007574D0(); virtual void d4_007574D0(); virtual void d5_007574D0(); virtual void d6_007574D0(); virtual void d7_007574D0(); virtual void d8_007574D0(); virtual void d9_007574D0(); virtual void d10_007574D0(); virtual void d11_007574D0(); virtual void d12_007574D0(); virtual void m13(G94R_007574D0_007574D0 *); };
-struct G94Z_007574D0_007574D0 { char pad_u1[0x14]; int zoom; };
-extern int DAT_00b4c70c_007574D0;
-extern int DAT_00b4c744_007574D0;
-extern int DAT_00b4c748_007574D0;
-void F007571D0_007574D0_007574D0(int z);
-struct G94V_007574D0_007574D0 {
-  char pad_u2[0xc]; G94S_007574D0_007574D0 s;
-  void F756000_007574D0(G94R_007574D0_007574D0 *r);
-  void F751C80_007574D0(G94Z_007574D0_007574D0 *z);
-  void ChangeZoomLevel(G94Z_007574D0_007574D0 *z);
-};
+#include "SC4DrawContext.h"
+#include "cSTETerrainView3D.h"
+
+extern int DAT_00b4c70c_007574D0;                       // zoom
+extern int DAT_00b4c744_007574D0;                       // cells along x
+extern int DAT_00b4c748_007574D0;                       // cells along z
+
 #pragma code_seg(".text$007574D0")
-void G94V_007574D0_007574D0::ChangeZoomLevel(G94Z_007574D0_007574D0 *z)
+void cSTETerrainView3D::ChangeZoomLevel(SC4DrawContext *context)
 {
-    int zm = z->zoom;
-    if (zm != DAT_00b4c70c_007574D0)
+    int zoom = context->zoom;
+    if (zoom != DAT_00b4c70c_007574D0)
     {
-        DAT_00b4c70c_007574D0 = zm;
-        F007571D0_007574D0_007574D0(zm);
-        G94R_007574D0_007574D0 r;
-        r.t = 0;
-        r.l = 0;
-        r.r = DAT_00b4c744_007574D0;
-        r.b = DAT_00b4c748_007574D0;
-        s.m13((&r));
-        F756000_007574D0(&r);
-        F751C80_007574D0(z);
+        DAT_00b4c70c_007574D0 = zoom;
+        SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
+        SC4Rect<int32_t> city;
+        city.top = 0;
+        city.left = 0;
+        city.right = DAT_00b4c744_007574D0;
+        city.bottom = DAT_00b4c748_007574D0;
+        SetLightingUpdateRect(&city);
+        SetWaterColorUpdateRect(&city);
+        AssignTerrainAndWaterTextureCoordinates(context);
     }
 }
 #pragma code_seg()
-
-
-
-

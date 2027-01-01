@@ -1,11 +1,11 @@
-struct G47B_007526A0_in { bool F(int,int,int); };
-struct G47B_007526A0 {
-  char unknown_0x00[0x60]; G47B_007526A0_in* p;
-  bool F(int a,int b,int c);
-};
+#include "cSTESelectedTerrainArea.h"
+#include "cSTETerrainView3D.h"
+
 #pragma code_seg(".text$007526A0")
-bool G47B_007526A0::F(int a,int b,int c) {
-  if (p) return p->F(a,b,c);
-  return false;
+bool cSTETerrainView3D::MarkSelected(const SC4Point<int32_t> &cell, int32_t color, bool clearPreviousSelections)
+{
+    if (selectedArea)
+        return selectedArea->MarkSelected(cell, color, clearPreviousSelections);
+    return false;
 }
 #pragma code_seg()
