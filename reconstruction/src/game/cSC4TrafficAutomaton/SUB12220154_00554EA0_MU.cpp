@@ -1,28 +1,25 @@
 #include <deque>
 #include <list>
 #include <new>
-#include <stddef.h>
-#include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
-#include "SC4Rect.h"
+#include "cSC4TrafficAutomaton.h"
 
-struct RouteStep_00554EA0 { char data[3]; };
-typedef std::deque<RouteStep_00554EA0> Route_00554EA0;
+typedef std::deque<cSC4TrafficAutomaton::tRouteStep> Route_00554EA0;
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00554EA0;
 struct cISC4PathFinder_00554EA0
 {
 	virtual void vfn_0x00_00554EA0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c_00554EA0(); virtual void vfn_0x10_00554EA0();
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(int value);
-	virtual void vfn_0x18_00554EA0(); virtual void vfn_0x1c_00554EA0();
+	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetRouteInfo(Route_00554EA0 *route);        // +0x20
 	virtual void vfn_0x24(int value);
-	virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30_00554EA0();
+	virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30();
 	virtual void vfn_0x34(int a, int b);
-	virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c_00554EA0(); virtual void vfn_0x40_00554EA0(); virtual void vfn_0x44_00554EA0();
+	virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(int value);
 	virtual void SetStartRect(SC4Rect<int32_t> area);       // +0x4c
 	virtual void SetEndRect(SC4Rect<int32_t> area);        // +0x50
@@ -32,15 +29,15 @@ struct cISC4PathFinder_00554EA0
 };
 struct cISC4ConnectionManager_00554EA0
 {
-	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04_00554EA0(); virtual void vfn_0x08_00554EA0(); virtual void vfn_0x0c_00554EA0(); virtual void vfn_0x10_00554EA0(); virtual void vfn_0x14(); virtual void vfn_0x18_00554EA0(); virtual void vfn_0x1c_00554EA0();
-	virtual void vfn_0x20_00554EA0(); virtual void vfn_0x24(); virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30_00554EA0(); virtual void vfn_0x34(); virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c_00554EA0();
-	virtual void vfn_0x40_00554EA0();
+	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c();
+	virtual void vfn_0x40();
 	virtual void GetConnections(int networkType, ConnectionList_00554EA0 *list);   // +0x44
 };
 struct cISC4ConnectionMap_00554EA0
 {
-	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04_00554EA0(); virtual void vfn_0x08_00554EA0(); virtual void vfn_0x0c_00554EA0(); virtual void vfn_0x10_00554EA0(); virtual void vfn_0x14(); virtual void vfn_0x18_00554EA0(); virtual void vfn_0x1c_00554EA0();
-	virtual void vfn_0x20_00554EA0(); virtual void vfn_0x24(); virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30_00554EA0(); virtual void vfn_0x34();
+	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cISC4NeighborConnection **GetConnectionAt(int x, int z);     // +0x38
 };
 extern cISC4ConnectionManager_00554EA0 *gConnectionManager_00554EA0;   // 0xB43D8C
@@ -48,14 +45,8 @@ extern cISC4City *gCity_00554EA0;                             // 0xB43CEC
 extern cISC4TrafficSimulator *gTrafficSimulator_00554EA0;     // 0xB43DA8
 extern cISC4ConnectionMap_00554EA0 *gConnectionMap_00554EA0;           // 0xB43D54
 
-struct cSC4TrafficAutomaton_00554EA0
-{
-	char pad_0x00[0x40];
-	float positionX, positionY, positionZ;   // +0x40
-	cISC4NeighborConnection *FindBestNeighborConnection();
-};
 #pragma code_seg(".text$00554EA0")
-cISC4NeighborConnection *cSC4TrafficAutomaton_00554EA0::FindBestNeighborConnection()
+cISC4NeighborConnection *cSC4TrafficAutomaton::FindBestNeighborConnection()
 {
 	cRZAutoRefCount<cISC4NeighborConnection> result;
 	cISC4City *city = gCity_00554EA0;
@@ -72,7 +63,7 @@ cISC4NeighborConnection *cSC4TrafficAutomaton_00554EA0::FindBestNeighborConnecti
 	int cellCountX = city->CellCountX();
 	int cellCountZ = city->CellCountZ();
 	int startX, startZ;
-	city->PositionToCell(positionX, positionZ, startX, startZ);
+	city->PositionToCell(position.x, position.z, startX, startZ);
 	SC4Rect<int32_t> start;
 	start.left = startX;
 	start.right = startX;

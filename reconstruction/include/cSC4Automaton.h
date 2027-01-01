@@ -123,7 +123,8 @@ struct tBehaviorTemplate
 	bool setsFlag0x4000;         // +0x47
 	bool setsFlag0x400000;       // +0x48
 	bool setsFlag0x800000;       // +0x49
-	char pad_0x4a[6];
+	char pad_0x4a[2];
+	float pathOffset;            // +0x4c, added to the one of the automaton, cSC4TrafficAutomaton::OffsetPathPoint()
 	float turnTimeMin;           // +0x50, this one and the next ones: DoRandomWalkTick()
 	float turnTimeMax;           // +0x54
 	float turnRange;             // +0x58, in turns
@@ -420,7 +421,7 @@ public:
 	float actualSpeed;                            // +0x94, GetActualSpeed()
 	cRZAutoRefCount<cISC4AutomataController> attractionController;   // +0x98, this one and the next three: UpdateAttraction()
 	float field_0x9c;
-	float field_0xa0;
+	float attractionStrength;                     // +0xa0, in percent, cSC4TrafficAutomaton::ApplyAttractionWeight()
 	cS3DVector3 attraction;                       // +0xa4, added to the walking direction, UpdateAttraction()
 	cRZAutoRefCount<cISC4Automaton> leader;       // +0xb0, GetLeader()
 	std::vector<tAutomataState *> states;         // +0xb4, the last one is the state now, GetState()

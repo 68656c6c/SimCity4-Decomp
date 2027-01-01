@@ -1,13 +1,14 @@
-struct cSC4TrafficAutomaton_0054D7F0 { virtual void q0(); virtual void AddRef(); bool Base(unsigned, void **); bool QueryInterface(unsigned iid, void **out); };
+#include "cSC4TrafficAutomaton.h"
+
 #pragma code_seg(".text$0054D7F0")
-bool cSC4TrafficAutomaton_0054D7F0::QueryInterface(unsigned iid, void **out)
+bool cSC4TrafficAutomaton::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    *out = 0;
-    if (iid == 0x8b99ee7c) {
-        *out = this;
+    *ppvObj = 0;
+    if (riid == 0x8b99ee7c) {
+        *ppvObj = this;
         AddRef();
         return true;
     }
-    return Base(iid, out);
+    return cSC4Automaton::QueryInterface(riid, ppvObj);
 }
 #pragma code_seg()
