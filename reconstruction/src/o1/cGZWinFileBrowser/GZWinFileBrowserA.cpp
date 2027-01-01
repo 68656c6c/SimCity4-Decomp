@@ -41,7 +41,7 @@ bool cGZWinFileBrowser::LoadIconSlot(uint32_t index)
 				surf->SetTransparency(MakeFillColor(0xFF, 0, 0xFF));
 			}
 			else
-				PaintIconPlaceholder(index, surf, &dst);
+				CreateDefaultIcon(index, surf, &dst);
 			SetIconBuffer(index, surf);
 			result = true;
 		}

@@ -1,47 +1,17 @@
 // flags: o1
-// cGZWinFileBrowser_0099EF11::CreateDefaultIcon (0x0099EF11): paints one of the seven
+// cGZWinFileBrowser::CreateDefaultIcon (0x0099EF11): paints one of the seven
 // built-in 16x16 file browser icons (folders, files, drives) into a buffer
 // with lines, filled rectangles and ellipses in a small palette, on a
 // magenta colour-keyed background.
 #include "gzcom.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZWinFileBrowser.h"
+#include "cGZWinFileBrowser.h"
+#include "cIGZBuffer.h"
 
-template <int N> struct Idx_0099EF11 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099EF11<N>); };
-template <> struct Fill<0> {};
-
-// the drawing surface (slots by offset)
-class cISurface_0099EF11
-{
-public:
-	virtual void vfn_0x0_0099EF11(); virtual void vfn_0x4_0099EF11(); virtual void vfn_0x8_0099EF11();
-	virtual void vfn_0xc_0099EF11(); virtual void vfn_0x10_0099EF11(); virtual void vfn_0x14_0099EF11();
-	virtual bool Lock(uint32_t flags);     // +0x18
-	virtual void Unlock(uint32_t flags);   // +0x1C
-	virtual void vfn_0x20_0099EF11(); virtual void vfn_0x24_0099EF11(); virtual void vfn_0x28_0099EF11(); virtual void vfn_0x2c_0099EF11();
-	virtual void vfn_0x30_0099EF11(); virtual void vfn_0x34_0099EF11(); virtual void vfn_0x38_0099EF11(); virtual void vfn_0x3c_0099EF11();
-	virtual void vfn_0x40_0099EF11(); virtual void vfn_0x44_0099EF11();
-	virtual void Fill(uint32_t color, const cRZRect *rect);   // +0x48
-	virtual void FillRect(uint32_t color, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t flags);   // +0x4C
-	virtual void vfn_0x50_0099EF11(); virtual void vfn_0x54_0099EF11(); virtual void vfn_0x58_0099EF11();
-	virtual void SetColorKey(uint32_t color);   // +0x5C
-	virtual void vfn_0x60_0099EF11(); virtual void vfn_0x64_0099EF11(); virtual void vfn_0x68_0099EF11(); virtual void vfn_0x6c_0099EF11();
-	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, int32_t width);   // +0x70
-};
-
-bool DrawCircleRing_0099EF11(cISurface_0099EF11 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t color, uint32_t width);   // 0x008D6CF0
-void DrawFilledEllipse_0099EF11(cISurface_0099EF11 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t color);   // 0x00932670
-
-class cGZWinFileBrowser_0099EF11 : public cIGZWinFileBrowser, public cGZWin
-{
-public:
-	bool CreateDefaultIcon(uint32_t icon, cISurface_0099EF11 *buffer, const cRZRect *rect);   // 0x0099EF11
-};
+bool RZDrawDrawCircle(cIGZBuffer *buffer, int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t color, uint32_t width);   // 0x008D6CF0
+void FillEllipse(cIGZBuffer *buffer, int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t color);   // 0x00932670
 
 #pragma code_seg(".text$0099EF11")
-bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099EF11 *buffer, const cRZRect *rect)
+bool cGZWinFileBrowser::CreateDefaultIcon(uint32_t icon, cIGZBuffer *buffer, cRZRect *rect)
 {
 	if (buffer)
 	{
@@ -58,7 +28,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			buffer->Fill(magenta, rect);
 			buffer->Unlock(0x8001);
 		}
-		buffer->SetColorKey(magenta);
+		buffer->SetTransparency(magenta);
 		switch (icon)
 		{
 			case 6:
@@ -119,12 +89,12 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 				}
 				if (buffer->Lock(0x8200))
 				{
-					DrawCircleRing_0099EF11(buffer, 4, 1, 16, 13, black, 1);
+					RZDrawDrawCircle(buffer, 4, 1, 16, 13, black, 1);
 					buffer->Unlock(0x8200);
 				}
 				if (buffer->Lock(0x8100))
 				{
-					DrawFilledEllipse_0099EF11(buffer, 5, 2, 15, 12, MakeFillColor(191, 191, 191));
+					FillEllipse(buffer, 5, 2, 15, 12, MakeFillColor(191, 191, 191));
 					buffer->Unlock(0x8100);
 				}
 				if (buffer->Lock(0x8004))
@@ -140,7 +110,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			case 4:
 				if (buffer->Lock(0x8001))
 				{
-					buffer->FillRect(midGray, 3, 3, 15, 9, 0);
+					buffer->Fill(midGray, 3, 3, 15, 9, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8004))
@@ -178,7 +148,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			case 3:
 				if (buffer->Lock(0x8001))
 				{
-					buffer->FillRect(midGray, 3, 5, 15, 11, 0);
+					buffer->Fill(midGray, 3, 5, 15, 11, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8004))
@@ -204,7 +174,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			case 2:
 				if (buffer->Lock(0x8001))
 				{
-					buffer->FillRect(white, 4, 2, 14, 15, 0);
+					buffer->Fill(white, 4, 2, 14, 15, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8004))
@@ -224,7 +194,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			case 1:
 				if (buffer->Lock(0x8001))
 				{
-					buffer->FillRect(cream, 1, 4, 16, 15, 0);
+					buffer->Fill(cream, 1, 4, 16, 15, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8004))
@@ -243,7 +213,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 			case 0:
 				if (buffer->Lock(0x8001))
 				{
-					buffer->FillRect(cream, 1, 4, 16, 15, 0);
+					buffer->Fill(cream, 1, 4, 16, 15, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8004))

@@ -13,6 +13,8 @@ public:
 	bool ChangeDirectory(const cRZString &path, bool readDirEntriesImmediately);               // 0x0091BCAD
 	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);  // 0x0091BCD7
 	bool ReadDirectoryFileEntriesIntoStringList(std::list<cRZString> &list);                   // 0x0091B9C7
+	bool ReadDirectoryDirectoryEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags);   // 0x0091B9D5
+	static void AlphabetizeEntryList(std::list<cRZString> &list);                              // 0x0091AE1E
 	cRZString GetDirectoryPath() const { return path; }   // (expanded: copies the string at +0x08)
 
 	static bool DoesDirectoryExist(const cRZString &path);   // 0x0091B6CA

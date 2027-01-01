@@ -692,8 +692,8 @@ bool cGZWinFileBrowser::Slot95()
 	msg.type = 0x7ABE7205;
 	msg.data2 = (uint32_t)&currentDirectory;
 	SendMsg(notificationTarget, msg);
-	Slot97();
-	Slot96();
+	UpdateDirectoryList();
+	UpdateFileList();
 	return true;
 }
 
