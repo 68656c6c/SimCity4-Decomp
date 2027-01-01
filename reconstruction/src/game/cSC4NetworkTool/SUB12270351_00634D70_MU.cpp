@@ -1,58 +1,12 @@
 #include <algorithm>
-#include <hash_set>
-#include <map>
 #include <vector>
-#include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
-#include "tSolvedCell.h"
+#include "cSC4NetworkTool.h"
 
-struct tCellInfo_00634D70
-{
-	char pad_0x00[0x0C];
-	cISC4NetworkOccupant *occupant;       // +0x0C
-	char pad_0x10[0x53 - 0x10];
-	bool field_0x53;
-	char pad_0x54[2];
-	bool raised;                          // +0x56
-	char pad_0x57[0xB8 - 0x57];
-	int32_t solvedIndex;                  // +0xB8, below 0: not in the solved cells
-};
-class cNetworkWorldCache_00634D70
-{
-public:
-	tCellInfo_00634D70 *GetCell(uint32_t cellKey);   // 0x00647A20
-	char pad_0x00[0x68];
-};
-struct tPiece_00634D70
-{
-	uint32_t id;
-	uint8_t rotation;                     // bits 0-1 quarter turns, bit 7 mirrored
-};
-struct tOverrideRule_00634D70
-{
-	tPiece_00634D70 from[2];                       // the piece of the cell (its id is the key) and the piece of the neighbour
-	tPiece_00634D70 to[2];                         // to[0].id 0: the pair is not allowed
-};
-typedef std::multimap<uint32_t, tOverrideRule_00634D70> tOverrideRules_00634D70;
-typedef std::pair<tOverrideRules_00634D70::iterator, tOverrideRules_00634D70::iterator> tRuleRange_00634D70;
-extern tOverrideRules_00634D70 gOverrideRules_00B466D0_00634D70;
+extern tConflictRules gOverrideRules_00B466D0_00634D70;
 
 extern const int32_t kEdgeStepX_00AA89F8_00634D70[4];
 extern const int32_t kEdgeStepZ_00AA8A08_00634D70[4];
-
-class cSC4NetworkTool_00634D70
-{
-public:
-	bool ApplyOverrideRules(std::vector<tSolvedCell> &cells, bool dropBlockedCells);
-
-private:
-	enum { kNoRule, kReplaced, kBlocked };
-	int32_t ApplyRules(const tRuleRange_00634D70 &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t edge);   // 0x006337E0
-
-	char pad_0x00[0x1C];
-	cNetworkWorldCache_00634D70 mCells;            // +0x1C
-	std::hash_set<unsigned long> mBlockedCells;   // +0x84
-};
 
 // Turns an orientation; a mirrored one turns the other way.
 inline uint8_t TurnRotation_00634D70(uint8_t rotation, uint8_t turns)
@@ -61,16 +15,16 @@ inline uint8_t TurnRotation_00634D70(uint8_t rotation, uint8_t turns)
 }
 // Applies the first override rule in the range that fits the two neighbouring pieces, seen from this edge.
 // (not byte-verified here; 0x006337E0, the function just ahead of the caller in the binary)
-inline int32_t cSC4NetworkTool_00634D70::ApplyRules(const tRuleRange_00634D70 &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t edge)
+inline int32_t cSC4NetworkTool::PatchTilePair(const tConflictRuleRange &rules, tSolvedCell &cell, tSolvedCell &neighbor, int32_t edge)
 {
 	uint8_t turns = static_cast<uint8_t>(edge + 2);
 	uint8_t cellRotation = cell.rotation;
 	uint8_t neighborRotation = neighbor.rotation;
 	cellRotation = TurnRotation_00634D70(cellRotation, 8 - turns);
 	neighborRotation = TurnRotation_00634D70(neighborRotation, 8 - turns);
-	for (tOverrideRules_00634D70::iterator it = rules.first; it != rules.second; ++it)
+	for (tConflictRules::iterator it = rules.first; it != rules.second; ++it)
 	{
-		const tOverrideRule_00634D70 &rule = it->second;
+		const cSC4NetworkTileConflictRule &rule = it->second;
 		if (neighbor.pieceId == rule.from[1].id)
 		{
 			bool mirrored = false;
@@ -105,7 +59,7 @@ inline int32_t cSC4NetworkTool_00634D70::ApplyRules(const tRuleRange_00634D70 &r
 }
 #pragma code_seg(".text$00634D70")
 // Replaces the pieces of neighbouring cells by the override rules until nothing changes.
-bool cSC4NetworkTool_00634D70::ApplyOverrideRules(std::vector<tSolvedCell> &cells, bool dropBlockedCells)
+bool cSC4NetworkTool::AdjustTileSubsets(std::vector<tSolvedCell> &cells, bool dropBlockedCells)
 {
 	if (gOverrideRules_00B466D0_00634D70.empty())
 		return true;
@@ -118,7 +72,7 @@ bool cSC4NetworkTool_00634D70::ApplyOverrideRules(std::vector<tSolvedCell> &cell
 		{
 			int32_t replacements = 0;
 nextRound:
-			tRuleRange_00634D70 rules = gOverrideRules_00B466D0_00634D70.equal_range(cell->pieceId);
+			tConflictRuleRange rules = gOverrideRules_00B466D0_00634D70.equal_range(cell->pieceId);
 			uint32_t x = cell->cellKey & 0xFFFF;
 			uint32_t z = cell->cellKey >> 16;
 			if (replacements > 100)
@@ -127,7 +81,7 @@ nextRound:
 			{
 				uint32_t neighborKey = ((kEdgeStepZ_00AA8A08_00634D70[edge] + z) << 16) + kEdgeStepX_00AA89F8_00634D70[edge] + x;
 				bool isCopy = false;
-				tCellInfo_00634D70 *info = mCells.GetCell(neighborKey);
+				cSC4NetworkCellInfo *info = worldCache.GetCell(neighborKey);
 				if (info)
 				{
 					tSolvedCell copy;
@@ -142,7 +96,7 @@ nextRound:
 						copy.rotation = info->occupant->GetRotationAndFlip();
 						isCopy = true;
 					}
-					if (neighbor && (info->field_0x53 || info->raised))
+					if (neighbor && (info->isImmovable || info->isRaised))
 					{
 						if (!isCopy)
 						{
@@ -154,7 +108,7 @@ nextRound:
 					}
 					if (neighbor)
 					{
-						int32_t result = ApplyRules(rules, *cell, *neighbor, edge);
+						int32_t result = PatchTilePair(rules, *cell, *neighbor, edge);
 						bool reversed = false;
 						for (;;)
 						{
@@ -162,10 +116,10 @@ nextRound:
 							{
 								if (!dropBlockedCells)
 									return false;
-								mBlockedCells.insert(cell->cellKey);
+								rejectedCells.insert(cell->cellKey);
 								for (std::vector<tSolvedCell>::iterator later = cell + 1, end = cells.end(); later != end; ++later)
 								{
-									tCellInfo_00634D70 *laterInfo = mCells.GetCell(later->cellKey);
+									cSC4NetworkCellInfo *laterInfo = worldCache.GetCell(later->cellKey);
 									if (laterInfo)
 										--laterInfo->solvedIndex;
 								}
@@ -191,7 +145,7 @@ nextRound:
 							if (reversed || !isCopy)
 								break;
 							// the neighbour is not in the list, so its own rules are tried from here
-							result = ApplyRules(gOverrideRules_00B466D0_00634D70.equal_range(neighbor->pieceId), *neighbor, *cell, (edge - 2) & 3);
+							result = PatchTilePair(gOverrideRules_00B466D0_00634D70.equal_range(neighbor->pieceId), *neighbor, *cell, (edge - 2) & 3);
 							reversed = true;
 						}
 					}

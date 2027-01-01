@@ -1,14 +1,12 @@
 #include <algorithm>
 #include <list>
-#include <vector>
 #include <math.h>
 #include "cGZPersistResourceKey.h"
 #include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISC4NetworkOccupant.h"
-#include "tSolvedCell.h"
-
-#define SLOT_006278A0(n) virtual void vfn_##n();
+#include "cISC4OccupantManager.h"
+#include "cSC4NetworkTool.h"
 
 extern float DAT_00b452ac_006278A0;                                       // start value of a vector's parts
 struct cSC4WorldPoint_006278A0 { float x, y, z; };                         // no initial value: the corners and the position are not set before they are filled
@@ -24,29 +22,7 @@ public:
 	int SideMask() const { return ((((edges & 0x7070707) + 0x7070707) & 0x8080808) * 0x1020408) >> 27; }
 	uint32_t edges;
 };
-class cSC4NetworkCellInfo_006278A0
-{
-public:
-	int x, z;
-	uint32_t networkFlags;                                       // +0x08
-	char pad_0x0c[0xc];
-	cSC4TileEdges_006278A0 networkEdges[13];                              // +0x18
-	cSC4TileEdges_006278A0 combinedEdges;                                 // +0x4c
-	char pad_0x50[4];
-	bool field_0x54;
-	char pad_0x55[3];
-	float cornerAltitudes[4];                                    // +0x58
-};
-struct cSupportModels_006278A0 { char pad_0x00[0xa0]; std::vector<uint32_t> ids; };   // TODO(layout): part of the network type at +0x50
-struct sNetworkTypeInfo_006278A0                                          // 0x114 bytes each
-{
-	char pad_0x00[0xc];
-	uint32_t resourceGroup;                                      // +0x0c
-	char pad_0x10[0x50 - 0x10];
-	cSupportModels_006278A0 supports;                                     // +0x50
-	char pad_0xfc[0x114 - 0xfc];
-};
-extern sNetworkTypeInfo_006278A0 gNetworkTypes_006278A0[13];                       // 0x00B452C8
+extern cSC4NetworkTypeInfo gNetworkTypes_006278A0[13];                       // 0x00B452C8
 extern const uint32_t kNetworkFlags_006278A0[13];                         // 0x00AA835C
 
 extern cIGZPersistResourceManager *DAT_00b43ca8_006278A0;
@@ -83,78 +59,30 @@ public:
 	void AddModel(cIGZUnknown *model, const cSC4WorldPoint_006278A0 &offset, uint8_t rotationAndFlip);   // 0x0061D120
 	void SetSecondaryModel(uint32_t modelID, float angle, cS3DVector3 offset);   // 0x0061D340
 };
-class cPreBuiltModelSink_006278A0                                         // neutral name, the class is not known
+
+// The original expands this: the solved cell's fields and the group are copied to registers before QueryInterface,
+// as by-value arguments. codegen-only: __forceinline, a plain inline function stays a call.
+__forceinline void AttachModel_006278A0(cSC4NetworkTool *tool, cISC4NetworkOccupant *occupant, uint32_t pieceID, uint8_t rotationAndFlip, uint32_t group, const cSC4WorldPoint_006278A0 &offset)
 {
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual bool vfn_0x50(cISC4Occupant *occupant, uint32_t flags);   // +0x50
-};
-struct cNetworkToolConfig_006278A0 { char pad_0x00[0xc]; uint32_t resourceGroup; };   // +0x0c
-
-class cSC4NetworkTool_006278A0
-{
-public:
-	SLOT_006278A0(0x00) SLOT_006278A0(0x04) SLOT_006278A0(0x08) SLOT_006278A0(0x0c) SLOT_006278A0(0x10) SLOT_006278A0(0x14) SLOT_006278A0(0x18) SLOT_006278A0(0x1c)
-	SLOT_006278A0(0x20) SLOT_006278A0(0x24) SLOT_006278A0(0x28) SLOT_006278A0(0x2c) SLOT_006278A0(0x30) SLOT_006278A0(0x34) SLOT_006278A0(0x38) SLOT_006278A0(0x3c)
-	SLOT_006278A0(0x40) SLOT_006278A0(0x44) SLOT_006278A0(0x48) SLOT_006278A0(0x4c) SLOT_006278A0(0x50) SLOT_006278A0(0x54) SLOT_006278A0(0x58) SLOT_006278A0(0x5c)
-	SLOT_006278A0(0x60) SLOT_006278A0(0x64) SLOT_006278A0(0x68) SLOT_006278A0(0x6c) SLOT_006278A0(0x70) SLOT_006278A0(0x74) SLOT_006278A0(0x78) SLOT_006278A0(0x7c)
-	SLOT_006278A0(0x80) SLOT_006278A0(0x84) SLOT_006278A0(0x88) SLOT_006278A0(0x8c) SLOT_006278A0(0x90) SLOT_006278A0(0x94) SLOT_006278A0(0x98) SLOT_006278A0(0x9c)
-	SLOT_006278A0(0xa0) SLOT_006278A0(0xa4) SLOT_006278A0(0xa8) SLOT_006278A0(0xac) SLOT_006278A0(0xb0) SLOT_006278A0(0xb4) SLOT_006278A0(0xb8) SLOT_006278A0(0xbc)
-	SLOT_006278A0(0xc0) SLOT_006278A0(0xc4) SLOT_006278A0(0xc8) SLOT_006278A0(0xcc) SLOT_006278A0(0xd0) SLOT_006278A0(0xd4)
-	virtual void CreateNetworkOccupant_006278A0(cSC4NetworkCellInfo_006278A0 &cell, cISC4NetworkOccupant **occupant, cSC4WorldPoint_006278A0 *corners, uint32_t classID);   // +0xd8
-	SLOT_006278A0(0xdc) SLOT_006278A0(0xe0) SLOT_006278A0(0xe4) SLOT_006278A0(0xe8) SLOT_006278A0(0xec) SLOT_006278A0(0xf0) SLOT_006278A0(0xf4) SLOT_006278A0(0xf8) SLOT_006278A0(0xfc)
-	SLOT_006278A0(0x100) SLOT_006278A0(0x104) SLOT_006278A0(0x108) SLOT_006278A0(0x10c) SLOT_006278A0(0x110) SLOT_006278A0(0x114) SLOT_006278A0(0x118) SLOT_006278A0(0x11c)
-	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
-	SLOT_006278A0(0x124) SLOT_006278A0(0x128) SLOT_006278A0(0x12c) SLOT_006278A0(0x130) SLOT_006278A0(0x134) SLOT_006278A0(0x138) SLOT_006278A0(0x13c)
-	virtual void SetQuadTrianglesToDraw_006278A0(cISC4NetworkOccupant *occupant, cSC4TileEdges_006278A0 *edges);   // +0x140
-
-	int *GetSupportStructures_006278A0(uint32_t pieceID);                 // 0x00625860
-	uint32_t GetSupportHeight_006278A0(cSC4NetworkCellInfo_006278A0 &cell);        // 0x00623BB0
-	void AddSupportStructures_006278A0(cISC4NetworkOccupant *occupant, cSC4NetworkCellInfo_006278A0 &cell, int *structures, uint32_t height);   // 0x00643FB0
-	void ClearNetworkOccupantsFromCell_006278A0(int x, int z, uint32_t networks);   // 0x006272F0
-	bool HasEvenNeighborZ_006278A0(int x, int z, uint32_t networkFlags);  // 0x00624590
-	bool HasEvenNeighborX_006278A0(int x, int z, uint32_t networkFlags);  // 0x00624510
-
-	// The original expands this: the solved cell's fields and the group are copied to registers before QueryInterface,
-	// as by-value arguments. codegen-only: __forceinline, a plain in-class body stays a call.
-	__forceinline void AttachModel_006278A0(cISC4NetworkOccupant *occupant, uint32_t pieceID, uint8_t rotationAndFlip, uint32_t group, const cSC4WorldPoint_006278A0 &offset)
+	cSC4NetworkOccupantWithPreBuiltModel_006278A0 *target = 0;
+	if (occupant->QueryInterface(0x49c1a034, (void **)&target))
 	{
-		cSC4NetworkOccupantWithPreBuiltModel_006278A0 *target = 0;
-		if (occupant->QueryInterface(0x49c1a034, (void **)&target))
+		cGZPersistResourceKey key;
+		key.type = 0x6534284a;
+		if (!group)
+			group = tool->typeInfo->resourceGroup;
+		key.group = group;
+		key.instance = pieceID;
+		cIGZUnknown *model = LoadResource_006278A0(DAT_00b43ca8_006278A0, key, 0xa52160f5);
+		if (model)
 		{
-			cGZPersistResourceKey key;
-			key.type = 0x6534284a;
-			if (!group)
-				group = config->resourceGroup;
-			key.group = group;
-			key.instance = pieceID;
-			cIGZUnknown *model = LoadResource_006278A0(DAT_00b43ca8_006278A0, key, 0xa52160f5);
-			if (model)
-			{
-				target->AddModel(model, offset, rotationAndFlip);
-				model->Release();
-			}
+			target->AddModel(model, offset, rotationAndFlip);
+			model->Release();
 		}
-		if (target)
-			target->Release();
 	}
-
-	char pad_0x04[0x48 - 4];
-	cPreBuiltModelSink_006278A0 *modelSink;                                 // +0x48
-	char pad_0x4c[0xfc - 0x4c];
-	uint32_t supportVariation;                                   // +0xfc
-	char pad_0x100[0x208 - 0x100];
-	uint32_t insertFlags;                                        // +0x208
-	char pad_0x20c[0x358 - 0x20c];
-	cNetworkToolConfig_006278A0 *config;                                  // +0x358
-	int networkType;                                             // +0x35c
-	char pad_0x360[4];
-	uint32_t clearableNetworks;                                  // +0x364
-};
+	if (target)
+		target->Release();
+}
 
 inline float Steepness_006278A0(const cS3DVector3 &normal)
 {
@@ -162,15 +90,15 @@ inline float Steepness_006278A0(const cS3DVector3 &normal)
 }
 
 #pragma code_seg(".text$006278A0")
-void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants)
+void cSC4NetworkTool::InsertNetworkOccupant(cSC4NetworkCellInfo &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants)
 {
 	uint32_t pieceID = solved.pieceId;
-	int *structures = GetSupportStructures_006278A0(pieceID);
+	cSC4NetworkSupportStructInfo *structures = GetSupportStructureInfo(pieceID);
 	cIGZPersistResourceManager *resources = DAT_00b43ca8_006278A0;
 	cGZPersistResourceKey key;
 	key.type = 0x6534284a;
 	bool hasModel = false;
-	key.group = config->resourceGroup;
+	key.group = typeInfo->resourceGroup;
 	key.instance = pieceID;
 	cISC4NetworkOccupant *occupant;
 	cSC4WorldPoint_006278A0 corners[4];
@@ -182,7 +110,7 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 			if (HasResource_006278A0(resources, key, 0xa52160f5))
 			{
 				hasModel = true;
-				CreateNetworkOccupant_006278A0(cell, &occupant, corners, 0x49c1a034);
+				CreateNetworkOccupant(&cell, &occupant, reinterpret_cast<float (*)[3]>(corners), 0x49c1a034);
 				occupant->SetQuadDraw(solved.pieceId, solved.rotation);
 				occupant->ClearNetworkFlag(0x2000000);
 				occupant->ClearNetworkFlag(0x4000000);
@@ -203,8 +131,8 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 						if (kNetworkFlags_006278A0[type] & network)
 							break;
 					}
-					uint32_t edges = cell.networkEdges[type].edges;
-					const cSupportModels_006278A0 &supports = gNetworkTypes_006278A0[type].supports;
+					uint32_t edges = cell.edges[type].edges;
+					const tPlacementParams &supports = gNetworkTypes_006278A0[type].placementParams;
 					bool isElevated = network == 4 || network == 0x40;
 
 					int sideCount = cSC4TileEdges_006278A0(edges).CountSides();
@@ -243,27 +171,27 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 					}
 					modelOccupant->UpdatePosition();
 
-					if (!supports.ids.empty())
+					if (!supports.supportModels.empty())
 					{
 						uint32_t modelID;
-						if (supports.ids.size() > supportVariation)
-							modelID = supports.ids[supportVariation];
+						if (supports.supportModels.size() > supportVariation)
+							modelID = supports.supportModels[supportVariation];
 						else
-							modelID = supports.ids[0];
+							modelID = supports.supportModels[0];
 
 						if (isElevated)
 						{
 							if (edges == 0x1030103 || edges == 0x3010301 || edges == 0x3000001 || edges == 0x103 || edges == 0x10300 || edges == 0x1030000)
 							{
-								modelOccupant->SetSecondaryModel(modelID, 0.7853975f, cS3DVector3(0.0f, (cell.cornerAltitudes[3] + cell.cornerAltitudes[1]) * 0.5f - position.y, 0.0f));
+								modelOccupant->SetSecondaryModel(modelID, 0.7853975f, cS3DVector3(0.0f, (cell.heights[3] + cell.heights[1]) * 0.5f - position.y, 0.0f));
 							}
-							else if ((edges == 0x2040200 && ((cell.z & 1) || HasEvenNeighborZ_006278A0(cell.x, cell.z, cell.networkFlags))) || edges == 0x40200 || edges == 0x2040000)
+							else if ((edges == 0x2040200 && ((cell.z & 1) || HasEvenNeighborZ(cell.x, cell.z, cell.networkFlags))) || edges == 0x40200 || edges == 0x2040000)
 							{
-								modelOccupant->SetSecondaryModel(modelID, 0.0f, cS3DVector3(8.0f, (cell.cornerAltitudes[3] + cell.cornerAltitudes[1]) * 0.5f - position.y, 0.0f));
+								modelOccupant->SetSecondaryModel(modelID, 0.0f, cS3DVector3(8.0f, (cell.heights[3] + cell.heights[1]) * 0.5f - position.y, 0.0f));
 							}
-							else if ((edges == 0x4020002 && ((cell.x & 1) || HasEvenNeighborX_006278A0(cell.x, cell.z, cell.networkFlags))) || edges == 0x4000002 || edges == 0x4020000)
+							else if ((edges == 0x4020002 && ((cell.x & 1) || HasEvenNeighborX(cell.x, cell.z, cell.networkFlags))) || edges == 0x4000002 || edges == 0x4020000)
 							{
-								modelOccupant->SetSecondaryModel(modelID, 0.0f, cS3DVector3(0.0f, (cell.cornerAltitudes[3] + cell.cornerAltitudes[1]) * 0.5f - position.y, 8.0f));
+								modelOccupant->SetSecondaryModel(modelID, 0.0f, cS3DVector3(0.0f, (cell.heights[3] + cell.heights[1]) * 0.5f - position.y, 8.0f));
 							}
 						}
 						else
@@ -388,8 +316,8 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 								}
 							}
 							else if (tileEdges_006278A0.CountSides() >= 3 || (tileEdges_006278A0.CountSides() == 2 && slopedEdges) || (tileEdges_006278A0.CountSides() == 1 && straightEdges)
-								|| (edges == 0x2000200 ? ((cell.z & 1) || HasEvenNeighborZ_006278A0(cell.x, cell.z, cell.networkFlags))
-									: (edges == 0x20002 && ((cell.x & 1) || HasEvenNeighborX_006278A0(cell.x, cell.z, cell.networkFlags)))))
+								|| (edges == 0x2000200 ? ((cell.z & 1) || HasEvenNeighborZ(cell.x, cell.z, cell.networkFlags))
+									: (edges == 0x20002 && ((cell.x & 1) || HasEvenNeighborX(cell.x, cell.z, cell.networkFlags)))))
 							{
 								angle = 0.0f;
 								offset[0] = 0.0f;
@@ -425,7 +353,7 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 					}
 				}
 
-				AttachModel_006278A0(occupant, solved.pieceId, solved.rotation, key.group, modelOffset);
+				AttachModel_006278A0(this, occupant, solved.pieceId, solved.rotation, key.group, modelOffset);
 				if (modelOccupant)
 					modelOccupant->Release();
 				break;
@@ -435,26 +363,26 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 
 	if (!hasModel)
 	{
-		CreateNetworkOccupant_006278A0(cell, &occupant, corners, 0);
+		CreateNetworkOccupant(&cell, &occupant, reinterpret_cast<float (*)[3]>(corners), 0);
 		occupant->SetQuadDraw(solved.pieceId, solved.rotation);
 	}
 
 	if (structures)
 	{
-		uint32_t height = GetSupportHeight_006278A0(cell);
+		uint32_t height = DetermineSupportType(cell);
 		if (height)
 		{
-			AddSupportStructures_006278A0(occupant, cell, structures, height);
+			AddSupportStructures(occupant, cell, structures, height);
 			occupant->SetNetworkFlag(0x40000000);
 			occupant->SetNetworkFlag(0x8000000);
 		}
 	}
 	if (!hasModel)
-		SetQuadTrianglesToDraw_006278A0(occupant, &cell.networkEdges[networkType]);
+		SetQuadTrianglesToDraw(occupant, cell.edges[networkType]);
 	occupant->ClearNetworkFlag(0x400000);
-	ClearNetworkOccupantsFromCell_006278A0(cell.x, cell.z, clearableNetworks);
-	if (modelSink)
-		cell.field_0x54 = modelSink->vfn_0x50(occupant->AsOccupant(), insertFlags);
+	ClearNetworkOccsFromCell(cell.x, cell.z, networkFilter);
+	if (occupantManager)
+		cell.isInserted = occupantManager->InsertOccupant(occupant->AsOccupant(), insertOptions);
 	if (occupant->GetNetworkFlag() & 0x10000000)
 		occupant->ClearNetworkFlag(0x4000);
 	else
