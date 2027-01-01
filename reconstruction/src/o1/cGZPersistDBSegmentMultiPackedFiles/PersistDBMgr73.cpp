@@ -112,8 +112,8 @@ struct tMgr3 : tList
 	char unknown_0x45[3];
 	tVec vec;                  // +0x48
 	tHash hash;                // +0x54
-	uint32_t SumSegments(uint32_t a, uint32_t b);
-	uint32_t SumSegments2(uint32_t a, uint32_t b);
+	uint32_t GetResourceKeyList(uint32_t a, uint32_t b);
+	uint32_t ConsolidateDatabaseRecords(uint32_t a, uint32_t b);
 	bool ShutDown();
 };
 
@@ -190,7 +190,7 @@ uint32_t tMgr::DoReadRecord(const cGZPersistResourceKey &k, uint32_t a, uint32_t
 
 
 #pragma code_seg(".text$0097E351")
-uint32_t tMgr3::SumSegments2(uint32_t a, uint32_t b)
+uint32_t tMgr3::ConsolidateDatabaseRecords(uint32_t a, uint32_t b)
 {
 	uint32_t total = 0;
 	uint32_t n = Count();
@@ -206,7 +206,7 @@ uint32_t tMgr3::SumSegments2(uint32_t a, uint32_t b)
 	return total;
 }
 #pragma code_seg(".text$0097E43D")
-uint32_t tMgr3::SumSegments(uint32_t a, uint32_t b)
+uint32_t tMgr3::GetResourceKeyList(uint32_t a, uint32_t b)
 {
 	cRZCriticalSectionHolder h(cs);
 	uint32_t n = list.Count();
@@ -261,11 +261,11 @@ struct tLd
 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
 	virtual int Load(tIfX *p, uint32_t b);       // +0x14
-	int LoadWith(uint32_t a, uint32_t b);
+	int ConsolidateDatabaseRecords(uint32_t a, uint32_t b);
 };
 
 #pragma code_seg(".text$0097E3B5")
-int tLd::LoadWith(uint32_t a, uint32_t b)
+int tLd::ConsolidateDatabaseRecords(uint32_t a, uint32_t b)
 {
 	int result = -1;
 	tObjX *o = new tObjX;

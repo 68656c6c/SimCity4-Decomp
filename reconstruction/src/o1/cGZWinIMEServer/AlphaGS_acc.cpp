@@ -25,15 +25,15 @@ public:
 	virtual void Slot10();
 	virtual void S11(); virtual void S12(); virtual void S13();
 	virtual void Slot14();
-	uint32_t Get80();
+	uint32_t GetTextGutterX();
 	uint32_t Get84();
 	void Refresh9935B6();
-	void SetFlag29(bool b);
+	void SetEnabled(bool b);
 	bool SetCompositionActive(int unused);
-	void *Addr34();
-	bool GetB8C();
+	void *GetCompositionStringData();
+	bool GetCandidateListActive();
 	bool SetCandidateListActive(int unused);
-	void *Addr64();
+	void *GetCandidateListData();
 	char pad_0x4[8 - 4];
 	SubIf8 sub8;
 	char pad_0xc[0x29 - 0xc];
@@ -45,7 +45,7 @@ public:
 };
 
 #pragma code_seg(".text$0099357F")
-uint32_t GZCls99::Get80() { return v80; }
+uint32_t GZCls99::GetTextGutterX() { return v80; }
 #pragma code_seg(".text$00993586")
 uint32_t GZCls99::Get84() { return v84; }
 #pragma code_seg(".text$009935B6")
@@ -55,7 +55,7 @@ void GZCls99::Refresh9935B6()
 	sub8.Slot3(true);
 }
 #pragma code_seg(".text$009935CA")
-void GZCls99::SetFlag29(bool b)
+void GZCls99::SetEnabled(bool b)
 {
 	if (flag29 != b)
 		flag29 = b;
@@ -67,9 +67,9 @@ bool GZCls99::SetCompositionActive(int unused)
 	return true;
 }
 #pragma code_seg(".text$009935E3")
-void *GZCls99::Addr34() { return (char *)this + 0x34; }
+void *GZCls99::GetCompositionStringData() { return (char *)this + 0x34; }
 #pragma code_seg(".text$009935E7")
-bool GZCls99::GetB8C() { return b8c; }
+bool GZCls99::GetCandidateListActive() { return b8c; }
 #pragma code_seg(".text$009935EE")
 bool GZCls99::SetCandidateListActive(int unused)
 {
@@ -77,5 +77,5 @@ bool GZCls99::SetCandidateListActive(int unused)
 	return true;
 }
 #pragma code_seg(".text$009935F8")
-void *GZCls99::Addr64() { return (char *)this + 0x64; }
+void *GZCls99::GetCandidateListData() { return (char *)this + 0x64; }
 #pragma code_seg()

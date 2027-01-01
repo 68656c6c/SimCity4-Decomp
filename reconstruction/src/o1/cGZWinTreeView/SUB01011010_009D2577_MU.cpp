@@ -51,7 +51,7 @@ bool cGZWinF2::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
 	if (!vec.empty() && (flags & kMouseButtonLeft))
 	{
-		cItemF2 *hit = ItemAtPoint(x, z);
+		cItemF2 *hit = GetNodeAtCursorPosition(x, z);
 		if (hit == NULL || !hit->b46)
 		{
 			cIGZWinSurface *image;
@@ -124,7 +124,7 @@ bool cGZWinF2::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 						}
 
 						std::vector<cItemF2 *> dragged(vec);
-						ClearFlags46();
+						ClearSelection();
 						int32_t top = 0;
 						for (std::vector<cItemF2 *>::iterator it = dragged.begin(), end = dragged.end(); it != end; ++it)
 						{
@@ -158,7 +158,7 @@ bool cGZWinF2::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 								}
 							}
 
-							ClearFlags46();
+							ClearSelection();
 							for (std::vector<cItemF2 *>::iterator it = dragged.begin(); it != dragged.end(); ++it)
 								Select((*it)->id, false);
 							SendMsgData(notificationTarget, kMsgItemsDropped, GetID(), parentId, siblingId);

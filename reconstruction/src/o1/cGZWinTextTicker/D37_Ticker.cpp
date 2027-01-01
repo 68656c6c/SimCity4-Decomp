@@ -92,7 +92,7 @@ public:
 	virtual uint32_t AddA(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, const cGZMessage *msg) = 0;   // slot 3
 	virtual uint32_t AddB(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, AccelCallback cb, uint32_t d) = 0;   // slot 4
 	virtual bool Remove(uint32_t id) = 0;   // slot 5
-	virtual bool Clear() = 0;   // slot 6
+	virtual bool ClearQueue() = 0;   // slot 6
 	virtual bool SetFont(cIGZUnknown *font) = 0;   // slot 7
 	virtual void SetSpeed(int32_t v) = 0;   // slot 8
 	virtual void SetInterval(int32_t v) = 0;   // slot 9
@@ -113,7 +113,7 @@ public:
 	virtual uint32_t AddA(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, const cGZMessage *msg);
 	virtual uint32_t AddB(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, AccelCallback cb, uint32_t d);
 	virtual bool Remove(uint32_t id);
-	virtual bool Clear();
+	virtual bool ClearQueue();
 	virtual bool SetFont(cIGZUnknown *font);
 	virtual void SetSpeed(int32_t v);
 	virtual void SetInterval(int32_t v);
@@ -132,9 +132,9 @@ public:
 	virtual cIGZString &SetCaption(cIGZString const &text);   // 0x00949B73 (shared stub)
 
 	cAccelItemF *FindAt(int32_t x);   // 0x009D6429
-	void Rewind();   // 0x009D645B
+	void advanceMessage();   // 0x009D645B
 	void Advance();   // 0x009D66A5
-	void Draw();   // 0x009D673B
+	void DoDraw();   // 0x009D673B
 
 protected:
 	uint32_t padT_;
@@ -172,7 +172,7 @@ void cGZTicker::Advance()
 				std::list<cAccelItemF *>::iterator dead = it;
 				++it;
 				if (cur == dead)
-					Rewind();
+					advanceMessage();
 				delete *dead;
 				active.erase(dead);
 			}

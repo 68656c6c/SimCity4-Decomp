@@ -122,7 +122,7 @@ template <class T, class U> bool operator!=(const cPoolAllocF<T> &, const cPoolA
 
 typedef std::list<int32_t, _STL::cPoolAllocF<int32_t> > ChildIdList;
 
-// (the caller-side record SetItemInfo and GetItemInfo exchange)
+// (the caller-side record SetNodeInfo and GetItemInfo exchange)
 struct cItemInfoF2
 {
 	cItemInfoF2();    // 0x009D3123
@@ -169,14 +169,14 @@ public:
 	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect) = 0;   // slot 20
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r) = 0;   // slot 21
 	virtual void ClearExtraObjs() = 0;   // slot 22
-	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14) = 0;   // slot 23
-	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;   // slot 24
+	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;    // slot 24
+	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14) = 0;    // slot 23
 	virtual int32_t AddItemRaw(cAddArgF2 *arg) = 0;   // slot 25
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos) = 0;   // slot 26
 	virtual bool RemoveItem(int32_t id) = 0;   // slot 27
 	virtual void PullBack() = 0;
 	virtual bool GetItemInfo(int32_t id, cItemInfoF2 *info) = 0;   // slot 29
-	virtual bool SetItemInfo(int32_t id, const cItemInfoF2 *info) = 0;   // slot 30
+	virtual bool SetNodeInfo(int32_t id, const cItemInfoF2 *info) = 0;   // slot 30
 	virtual cIGZString *GetItemText(int32_t id) = 0;   // slot 31
 	virtual bool SetItemText(int32_t id, const cIGZString &v) = 0;
 	virtual int32_t GetItemInt1C(int32_t id) = 0;
@@ -193,7 +193,7 @@ public:
 	virtual bool GetItemFlag44(int32_t id) = 0;
 	virtual bool SetItemFlag44(int32_t id, bool v) = 0;
 	virtual bool Slot46(int32_t id) = 0;
-	virtual bool Slot47(int32_t id) = 0;
+	virtual bool SetNodeVisible(int32_t id) = 0;
 	virtual int32_t GetItemInt88(int32_t id) = 0;
 	virtual bool GetChildIds(int32_t id, int32_t *out) = 0;   // slot 49
 	virtual bool GetItemFlag46(int32_t id) = 0;
@@ -204,7 +204,7 @@ public:
 	virtual bool GetItemIds(int32_t *out) = 0;
 	virtual bool Select(int32_t id, bool force) = 0;   // slot 56
 	virtual bool Deselect(int32_t id) = 0;
-	virtual bool ClearFlags46() = 0;
+	virtual bool ClearSelection() = 0;
 	virtual cGZWin *GetGZWin() = 0;   // slot 59 (0x009CFA36)
 };
 
@@ -235,14 +235,14 @@ public:
 	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect);   // 0x009D34A7
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r);   // 0x009D0C63
 	virtual void ClearExtraObjs();
-	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14);
-	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
+	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
+	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14);
 	virtual int32_t AddItemRaw(cAddArgF2 *arg);   // 0x009D3A7A
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos);
 	virtual bool RemoveItem(int32_t id);
 	virtual void PullBack();
 	virtual bool GetItemInfo(int32_t id, cItemInfoF2 *info);
-	virtual bool SetItemInfo(int32_t id, const cItemInfoF2 *info);
+	virtual bool SetNodeInfo(int32_t id, const cItemInfoF2 *info);
 	virtual cIGZString *GetItemText(int32_t id);   // 0x009D219B
 	virtual bool SetItemText(int32_t id, const cIGZString &v);   // 0x009D21BA
 	virtual int32_t GetItemInt1C(int32_t id);
@@ -259,7 +259,7 @@ public:
 	virtual bool GetItemFlag44(int32_t id);   // 0x009D23D9
 	virtual bool SetItemFlag44(int32_t id, bool v);   // 0x009D23F0
 	virtual bool Slot46(int32_t id);
-	virtual bool Slot47(int32_t id);
+	virtual bool SetNodeVisible(int32_t id);
 	virtual int32_t GetItemInt88(int32_t id);   // 0x009D246B
 	virtual bool GetChildIds(int32_t id, int32_t *out);
 	virtual bool GetItemFlag46(int32_t id);   // 0x009D24C4
@@ -270,7 +270,7 @@ public:
 	virtual bool GetItemIds(int32_t *out);   // 0x009D00C5
 	virtual bool Select(int32_t id, bool force);
 	virtual bool Deselect(int32_t id);   // 0x009D081F
-	virtual bool ClearFlags46();   // 0x009D2514
+	virtual bool ClearSelection();   // 0x009D2514
 	virtual cGZWin *GetGZWin();
 
 	// overrides of cGZWin virtuals the class declares itself
@@ -290,9 +290,9 @@ public:
 	__forceinline void ApplyFlags(uint32_t newFlags) { dirty = true; flags = newFlags; InvalidateSelfAndParents(); }   // our name; expanded at 0x009CFA64
 	cItemF2 *FindItem(int32_t id);   // 0x009D1EE1
 	void Layout354F();   // 0x009D354F
-	cItemF2 *ItemAtPoint(int32_t x, int32_t y);   // 0x009D0626
-	void SetDrop(std::vector<cItemF2 *> *src, int32_t x, int32_t y, int32_t unused);   // 0x009D067F
-	void ClearFlag46Rec(cItemF2 *item, bool a, bool b);   // 0x009D0F85
+	cItemF2 *GetNodeAtCursorPosition(int32_t x, int32_t y);   // 0x009D0626
+	void NotifyDrag(std::vector<cItemF2 *> *src, int32_t x, int32_t y, int32_t unused);   // 0x009D067F
+	void UpdateTreeNodesOnExpandCollapse(cItemF2 *item, bool a, bool b);   // 0x009D0F85
 	void PruneSelection();   // 0x009D0FD1
 	void CreateSbA();   // 0x009D0112
 	void CreateSbB();   // 0x009D01C0
@@ -302,7 +302,7 @@ public:
 	void UpdateBars();  // 0x009D0331
 	void SyncBars();    // 0x009D049B
 	void EnsureRoot();   // 0x009D3312
-	void Layout3956();   // 0x009D3956
+	void InternalInit();   // 0x009D3956
 	void Setup0888();   // 0x009D0888
 	void UnlinkItem(cItemF2 *item);   // 0x009D1735
 	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6

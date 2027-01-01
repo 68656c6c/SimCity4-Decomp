@@ -246,7 +246,7 @@ bool cGZWinF2::Init()
 {
 	cGZWin::Init();
 	if (!flag11C)
-		Layout3956();
+		InternalInit();
 	Layout354F();
 	return true;
 }

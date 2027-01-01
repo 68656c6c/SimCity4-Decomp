@@ -66,7 +66,7 @@ public:
 	virtual uint32_t AddA(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, const cGZMessage *msg) = 0;   // slot 3
 	virtual uint32_t AddB(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, AccelCallback cb, uint32_t d) = 0;   // slot 4
 	virtual bool Remove(uint32_t id) = 0;   // slot 5
-	virtual bool Clear() = 0;   // slot 6
+	virtual bool ClearQueue() = 0;   // slot 6
 	virtual bool SetFont(cIGZUnknown *font) = 0;   // slot 7
 	virtual void SetSpeed(int32_t v) = 0;   // slot 8
 	virtual void SetInterval(int32_t v) = 0;   // slot 9
@@ -87,7 +87,7 @@ public:
 	virtual uint32_t AddA(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, const cGZMessage *msg);
 	virtual uint32_t AddB(cIGZString *text, uint32_t a, uint32_t b, uint32_t c, AccelCallback cb, uint32_t d);
 	virtual bool Remove(uint32_t id);
-	virtual bool Clear();
+	virtual bool ClearQueue();
 	virtual bool SetFont(cIGZUnknown *font);
 	virtual void SetSpeed(int32_t v);
 	virtual void SetInterval(int32_t v);
@@ -106,9 +106,9 @@ public:
 	virtual cIGZString &SetCaption(cIGZString const &text);   // 0x00949B73 (shared stub)
 
 	cAccelItemF *FindAt(int32_t x);   // 0x009D6429
-	void Rewind();   // 0x009D645B
+	void advanceMessage();   // 0x009D645B
 	void Advance();   // 0x009D66A5
-	void Draw();   // 0x009D673B
+	void DoDraw();   // 0x009D673B
 
 protected:
 	uint32_t padT_;
@@ -165,7 +165,7 @@ bool cGZTicker::Init()
 #pragma code_seg(".text$009D62B1")
 bool cGZTicker::Shutdown()
 {
-	Clear();
+	ClearQueue();
 	while (!active.empty())
 	{
 		delete active.front();
@@ -185,7 +185,7 @@ bool cGZTicker::Shutdown()
 }
 
 #pragma code_seg(".text$009D6314")
-bool cGZTicker::Clear()
+bool cGZTicker::ClearQueue()
 {
 	while (!pending.empty())
 	{
@@ -268,7 +268,7 @@ bool cGZTicker::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009D645B")
-void cGZTicker::Rewind()
+void cGZTicker::advanceMessage()
 {
 	Promote();
 	if (active.empty())
@@ -331,7 +331,7 @@ void cGZTicker::Enqueue(cAccelItemF *e)
 }
 
 #pragma code_seg(".text$009D673B")
-void cGZTicker::Draw()
+void cGZTicker::DoDraw()
 {
 	int32_t w = surf->Width();
 	int32_t h = surf->Height();
@@ -351,7 +351,7 @@ void cGZTicker::Draw()
 	scroll += speed;
 	Advance();
 	if (active.empty())
-		Rewind();
+		advanceMessage();
 	cAccelItemF *e = *cur;
 	const char *text = ((cIGZString *)e->u1)->Data();
 	const char *end = text + ((cIGZString *)e->u1)->Strlen();
@@ -388,7 +388,7 @@ void cGZTicker::Draw()
 		}
 	}
 	else
-		Rewind();
+		advanceMessage();
 }
 
 #pragma code_seg(".text$009D69FC")
@@ -396,7 +396,7 @@ bool cGZTicker::GZPaint()
 {
 	if (timer.GetElapsedTime() > (uint32_t)interval)
 	{
-		Draw();
+		DoDraw();
 		timer.Restart();
 	}
 	member6C->Blt(surf, *surf->GetBufferArea(), rect24);

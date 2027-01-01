@@ -227,7 +227,7 @@ void cGZWinF2::SyncBars()
 }
 
 #pragma code_seg(".text$009D0626")
-cItemF2 *cGZWinF2::ItemAtPoint(int32_t x, int32_t y)
+cItemF2 *cGZWinF2::GetNodeAtCursorPosition(int32_t x, int32_t y)
 {
 	int32_t dy = y - pair138b;
 	int32_t dx = x - pair138a;
@@ -241,14 +241,14 @@ cItemF2 *cGZWinF2::ItemAtPoint(int32_t x, int32_t y)
 }
 
 #pragma code_seg(".text$009D0F85")
-void cGZWinF2::ClearFlag46Rec(cItemF2 *item, bool a, bool b)
+void cGZWinF2::UpdateTreeNodesOnExpandCollapse(cItemF2 *item, bool a, bool b)
 {
 	if (item)
 	{
 		if (!a && !b)
 			item->b46 = false;
 		for (std::list<cItemF2 *>::iterator it = item->kids.begin(); it != item->kids.end(); ++it)
-			ClearFlag46Rec(*it, a, false);
+			UpdateTreeNodesOnExpandCollapse(*it, a, false);
 	}
 }
 
@@ -293,10 +293,10 @@ bool cGZWinF2::Deselect(int32_t id)
 #pragma code_seg(".text$009D135A")
 bool cGZWinF2::GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags)
 {
-	cItemF2 *item = ItemAtPoint(x, z);
+	cItemF2 *item = GetNodeAtCursorPosition(x, z);
 	if (item)
 	{
-		Slot47(item->id);
+		SetNodeVisible(item->id);
 		x += f140 - pair138a;
 		z -= pair138b;
 		if ((item->b4A && item->r6C.ContainsInclusive(x, z)) || (item->b49 && item->r5C.ContainsInclusive(x, z)))
@@ -320,7 +320,7 @@ public:
 cIGZFontSvcF *RZGetFontSvcF();   // 0x00913C72
 
 #pragma code_seg(".text$009D3956")
-void cGZWinF2::Layout3956()
+void cGZWinF2::InternalInit()
 {
 	if (!flag11C)
 	{
@@ -363,10 +363,10 @@ void cGZWinF2::Layout3956()
 }
 
 #pragma code_seg(".text$009D3CBA")
-int32_t cGZWinF2::AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04)
+int32_t cGZWinF2::InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04)
 {
 	if (!flag11C)
-		Layout3956();
+		InternalInit();
 	cAddArgF2 arg;
 	arg.a = a;
 	arg.b = b;
@@ -387,10 +387,10 @@ int32_t cGZWinF2::AddItemText(int32_t a, int32_t b, const cIGZString &text, int3
 }
 
 #pragma code_seg(".text$009D3D60")
-int32_t cGZWinF2::AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14)
+int32_t cGZWinF2::InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14)
 {
 	if (!flag11C)
-		Layout3956();
+		InternalInit();
 	cAddArgF2 arg;
 	arg.a = a;
 	arg.b = b;
