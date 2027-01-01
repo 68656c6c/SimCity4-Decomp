@@ -26,12 +26,12 @@ void lua_pushstring(lua_State *L, const char *s);
 
 
 // the Lua 4 tag compatibility functions (see f21_luatag.cpp)
-int TagTag(lua_State *L);               // 0x008BE990
-int TagGetTagMethod(lua_State *L);      // 0x008BEC80
-int TagSetTagMethod(lua_State *L);      // 0x008BEF00
+namespace nsGZLua5CompatWithLua4 { int Tag(lua_State *L); }   // 0x008BE990
+namespace nsGZLua5CompatWithLua4 { int GetTagMethod(lua_State *L); }   // 0x008BEC80
+namespace nsGZLua5CompatWithLua4 { int SetTagMethod(lua_State *L); }   // 0x008BEF00
 int TagNewTag(lua_State *L);            // 0x008BE930
-int TagCopyTagMethods(lua_State *L);    // 0x008BEFE0
-void TagCallSetTag(lua_State *L, int tag);        // 0x008BEE90
+namespace nsGZLua5CompatWithLua4 { int CopyTagMethods(lua_State *L); }   // 0x008BEFE0
+namespace nsGZLua5CompatWithLua4 { void lua_SetTag(lua_State *L, int tag); }   // 0x008BEE90
 void TagNewUserTag(lua_State *L, int value, int tag);   // 0x008BF100
 
 #pragma code_seg(".text$008B8400")
@@ -40,7 +40,7 @@ int cSCLua::Tag(int a)
 	cFPUGuard guard;
 	lua_pushvalue(L, a);
 	lua_pushvalue(L, -1);
-	PushCClosure(TagTag, 0);
+	PushCClosure(nsGZLua5CompatWithLua4::Tag, 0);
 	lua_replace(L, -3);
 	int id = 0;
 	if (!CallProtected(1, 1, 0, true))
@@ -57,7 +57,7 @@ int cSCLua::Tag(int a)
 void cSCLua::GetTagMethod(int a, const char *b)
 {
 	cFPUGuard guard;
-	PushCClosure(TagGetTagMethod, 0);
+	PushCClosure(nsGZLua5CompatWithLua4::GetTagMethod, 0);
 	lua_pushnumber(L, (double)a);
 	lua_pushstring(L, b);
 	if (CallProtected(2, 1, 0, true))
@@ -68,7 +68,7 @@ void cSCLua::GetTagMethod(int a, const char *b)
 void cSCLua::SetTagMethod(int a, const char *b)
 {
 	cFPUGuard guard;
-	PushCClosure(TagSetTagMethod, 0);
+	PushCClosure(nsGZLua5CompatWithLua4::SetTagMethod, 0);
 	lua_pushnumber(L, (double)a);
 	lua_pushstring(L, b);
 	lua_pushvalue(L, -4);
@@ -96,14 +96,14 @@ int cSCLua::NewTag()
 void cSCLua::SetTag(int a)
 {
 	cFPUGuard guard;
-	TagCallSetTag(L, a);
+	nsGZLua5CompatWithLua4::lua_SetTag(L, a);
 }
 
 #pragma code_seg(".text$008B86C0")
 int cSCLua::CopyTagMethods(int a, int b)
 {
 	cFPUGuard guard;
-	PushCClosure(TagCopyTagMethods, 0);
+	PushCClosure(nsGZLua5CompatWithLua4::CopyTagMethods, 0);
 	lua_pushnumber(L, (double)a);
 	lua_pushnumber(L, (double)b);
 	CallProtected(2, 0, 0, true);

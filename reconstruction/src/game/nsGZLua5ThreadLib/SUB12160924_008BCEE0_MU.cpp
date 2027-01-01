@@ -35,15 +35,15 @@ class cLuaThreads_008BCEE0   // (name inferred) the coroutine registry of the ma
 public:
 	cLuaThreads_008BCEE0();
 	~cLuaThreads_008BCEE0();
-	int Status_008BCEE0(int id);
+	int GetThreadStatus_008BCEE0(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State_008BCEE0 *L);
 	bool Shutdown();
 	bool Kill(lua_State_008BCEE0 *killer, int id);
-	int Resume_008BCEE0(lua_State_008BCEE0 *L, int id, int nargs);
+	int ResumeThread_008BCEE0(lua_State_008BCEE0 *L, int id, int nargs);
 	int GetParentId_008BCEE0(int id);
 	int GetClass_008BCEE0(int id);
-	lua_State_008BCEE0 *GetState_008BCEE0(int id);
+	lua_State_008BCEE0 *GetThreadContext_008BCEE0(int id);
 	std::hash_map<int, sLuaThread_008BCEE0> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;

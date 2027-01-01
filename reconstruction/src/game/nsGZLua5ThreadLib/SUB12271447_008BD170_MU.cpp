@@ -43,15 +43,15 @@ class cLuaThreads_008BD170   // (name inferred) the coroutine registry of the ma
 public:
 	cLuaThreads_008BD170();
 	~cLuaThreads_008BD170();
-	int Status_008BD170(int id);
+	int GetThreadStatus_008BD170(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State_008BD170 *L);
 	bool Shutdown();
 	bool Kill_008BD170(lua_State_008BD170 *killer, int id);
-	int Resume(lua_State_008BD170 *L, int id, int nargs);
+	int ResumeThread(lua_State_008BD170 *L, int id, int nargs);
 	int GetParentId_008BD170(int id);
 	int GetClass_008BD170(int id);
-	lua_State_008BD170 *GetState_008BD170(int id);
+	lua_State_008BD170 *GetThreadContext_008BD170(int id);
 	std::hash_map<int, sLuaThread_008BD170> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -92,7 +92,7 @@ int LuaThreadResume_008BD170(lua_State_008BD170 *L)
 	if (top > 0 && m)
 	{
 		int id = (int)lua_tonumber_008BD170(L, 1);
-		if (m->Resume(L, id, top - 1) == 0)
+		if (m->ResumeThread(L, id, top - 1) == 0)
 			ok = true;
 	}
 	int n;

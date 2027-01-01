@@ -267,7 +267,7 @@ struct cHolder3 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virt
 struct Obj
 {
 	int GetCurrentRunningScriptID();
-	bool fn8AED10();
+	bool ScriptArgSetup();
 	char unknown_0x00[0x34]; cHolder3 *field_0x34; char unknown_0x38[0x10]; cIGZLua5Thread **field_0x48;
 };
 
@@ -282,9 +282,9 @@ struct Obj2
 	uint32_t K8AE770();
 	uint32_t K8AE920();
 	uint32_t K8AE9A0();
-	uint32_t K8AEAB0();
-	uint32_t K8AEAC0();
-	uint32_t K8AEAF0();
+	uint32_t GZCOM_cGZWinLuaScriptViewCallStackCLSID();
+	uint32_t GZCOM_cGZWinLuaScriptViewVariablesCLSID();
+	uint32_t GZCOM_cGZWinLuaScriptViewBreakpointsCLSID();
 };
 
 struct Ctx8AEA10 { uint32_t id; cWinV *out; };
@@ -329,7 +329,7 @@ int __stdcall StackDepth(cIGZLua5Thread *s)
 }
 
 #pragma code_seg(".text$008AE850")
-void LuaStepHook(lua_State *L, lua_Debug *ar)
+void LuaYieldHook(lua_State *L, lua_Debug *ar)
 {
 	cIGZLua5Thread *host = LuaHostOf(L);
 	if (host)
@@ -492,10 +492,10 @@ bool Obj3::DoMessage_008AEA60(cGZMessage *m)
 }
 
 #pragma code_seg(".text$008AEAB0")
-uint32_t Obj2::K8AEAB0() { return 0xabd63ed3; }
+uint32_t Obj2::GZCOM_cGZWinLuaScriptViewCallStackCLSID() { return 0xabd63ed3; }
 
 #pragma code_seg(".text$008AEAC0")
-uint32_t Obj2::K8AEAC0() { return 0x6bd941eb; }
+uint32_t Obj2::GZCOM_cGZWinLuaScriptViewVariablesCLSID() { return 0x6bd941eb; }
 
 #pragma code_seg(".text$008AEAD0")
 void Obj3::fn8AEAD0(uint32_t v, bool b)
@@ -506,10 +506,10 @@ void Obj3::fn8AEAD0(uint32_t v, bool b)
 }
 
 #pragma code_seg(".text$008AEAF0")
-uint32_t Obj2::K8AEAF0() { return 0xebd9423c; }
+uint32_t Obj2::GZCOM_cGZWinLuaScriptViewBreakpointsCLSID() { return 0xebd9423c; }
 
 #pragma code_seg(".text$008AEBC0")
-void __stdcall PostMsg8AEBC0(uint32_t d1, uint32_t type, uint32_t d2)
+void __stdcall PostScriptChangeMessage(uint32_t d1, uint32_t type, uint32_t d2)
 {
 	cMsgSvcP svc;
 	if (svc.p)
@@ -545,7 +545,7 @@ int Obj::GetCurrentRunningScriptID()
 }
 
 #pragma code_seg(".text$008AED10")
-bool Obj::fn8AED10()
+bool Obj::ScriptArgSetup()
 {
 	cHolder3 *h = field_0x34;
 	if (h)

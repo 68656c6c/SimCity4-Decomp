@@ -26,7 +26,7 @@ struct sInfoX_008B2380
 struct cDbgWinOuter_008B2380
 {
 	bool Fn8B1E00(sInfoX_008B2380 *s);                       // 0x008B1E00
-	void Fn8AEBC0(uint32_t id, uint32_t msg, int a);   // 0x008AEBC0
+	void PostScriptChangeMessage(uint32_t id, uint32_t msg, int a);   // 0x008AEBC0
 };
 typedef std::map<uint32_t, sInfoX_008B2380 *> tInfoMap_008B2380;
 struct cDbgWinX_008B2380
@@ -62,7 +62,7 @@ bool cDbgWinX_008B2380::Fn8B2380(bool x)
 				int st = w->GetState();
 				if (st != 1)
 				{
-					((cDbgWinOuter_008B2380 *)((char *)this - 4))->Fn8AEBC0(s->win->GetID(), 0xcba990d3, 0);
+					((cDbgWinOuter_008B2380 *)((char *)this - 4))->PostScriptChangeMessage(s->win->GetID(), 0xcba990d3, 0);
 					if (st == 0)
 					{
 						cIMgrX_008B2380 *m = mgr;

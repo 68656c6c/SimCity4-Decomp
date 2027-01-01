@@ -88,11 +88,11 @@ struct cM10 : cM9 { virtual void s10(int key) = 0; };
 struct cM19 : Pad<8, cM10> { virtual void s19(sIntVec *v) = 0; };
 struct Obj12 : cM19
 {
-	void Notify8AEBC0(int key, uint32_t id, int n);
+	void PostScriptChangeMessage(int key, uint32_t id, int n);
 	bool fn8B4210(int key, const cIGZString *name, L20 *out);
-	bool fn8B22B0(int key);
-	int fn8B1180(int key);
-	int fn8B1290(int key);
+	bool KillScript(int key);
+	int PauseScript(int key);
+	int ResumeScript(int key);
 };
 __forceinline void FreeNode1(void *p)
 {
@@ -105,7 +105,7 @@ __forceinline void FreeNode1(void *p)
 }
 
 #pragma code_seg(".text$008B1180")
-int Obj12::fn8B1180(int key)
+int Obj12::PauseScript(int key)
 {
 	if (key == -1)
 	{
@@ -127,14 +127,14 @@ int Obj12::fn8B1180(int key)
 	{
 		sInfo *info = it.node->value;
 		if (++info->f40 == 1)
-			Notify8AEBC0(key, 0xebaaf9be, info->f40);
+			PostScriptChangeMessage(key, 0xebaaf9be, info->f40);
 		return info->f40;
 	}
 	return 0;
 	}
 }
 #pragma code_seg(".text$008B1290")
-int Obj12::fn8B1290(int key)
+int Obj12::ResumeScript(int key)
 {
 	if (key == -1)
 	{
@@ -157,7 +157,7 @@ int Obj12::fn8B1290(int key)
 		sInfo *info = it.node->value;
 		if (--info->f40 == 0)
 		{
-			Notify8AEBC0(key, 0xebaaf9be, 0);
+			PostScriptChangeMessage(key, 0xebaaf9be, 0);
 			info->f44++;
 		}
 		return info->f40;
@@ -166,7 +166,7 @@ int Obj12::fn8B1290(int key)
 	}
 }
 #pragma code_seg(".text$008B22B0")
-bool Obj12::fn8B22B0(int key)
+bool Obj12::KillScript(int key)
 {
 	bool r = false;
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
@@ -176,7 +176,7 @@ bool Obj12::fn8B22B0(int key)
 		sInfo *info = it.node->value;
 		cIObj7 *svc = FLD(cIObj7 *, 0x34);
 		svc->v7(((cIObj10 *)info->f0.p)->v10());
-		Notify8AEBC0(((cIObj10 *)info->f0.p)->v10(), 0xcba990d3, 0);
+		PostScriptChangeMessage(((cIObj10 *)info->f0.p)->v10(), 0xcba990d3, 0);
 		info->f0 = 0;
 		info->~sInfo();
 		RZFreeF83(info);

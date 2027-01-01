@@ -33,16 +33,16 @@ class cLuaThreads   // (name inferred) the coroutine registry of the main Lua st
 public:
 	cLuaThreads();
 	~cLuaThreads();
-	int Status(int id);
+	int GetThreadStatus(int id);
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	int Create(lua_State *L, unsigned flags, int cls);
 	bool Kill(lua_State *killer, int id);
-	int Resume(lua_State *L, int id, int nargs);
+	int ResumeThread(lua_State *L, int id, int nargs);
 	int GetParentId(int id);
 	int GetClass(int id);
-	lua_State *GetState(int id);
+	lua_State *GetThreadContext(int id);
 	std::hash_map<int, sLuaThread> map;
 	cRZAutoRefCount<cIGZLua5> host;
 	int nextId;
@@ -96,7 +96,7 @@ int cLuaIface::CreateThread(cIGZLua5Thread **out, unsigned flags, int cls)
 	int id = mgr.Create(((lua_State **)this)[-3], flags, cls);
 	if (id != -1)
 	{
-		cIGZLua5Thread *h = LuaHostOf(mgr.GetState(id));
+		cIGZLua5Thread *h = LuaHostOf(mgr.GetThreadContext(id));
 		*out = h;
 		h->AddRef();
 	}
@@ -107,7 +107,7 @@ int cLuaIface::CreateThread(cIGZLua5Thread **out, unsigned flags, int cls)
 cIGZLua5Thread *cLuaIface::GetThreadHost(int id)
 {
 	cFPUGuard guard;
-	lua_State *s = mgr.GetState(id);
+	lua_State *s = mgr.GetThreadContext(id);
 	if (s)
 		return LuaHostOf(s);
 	return 0;

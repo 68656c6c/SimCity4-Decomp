@@ -198,9 +198,9 @@ struct cM10 : cM9 { virtual void s10(int key) = 0; };
 struct cM19 : Pad<8, cM10> { virtual void s19(sIntVec *v) = 0; };
 struct Obj12 : cM19
 {
-	void Notify8AEBC0(int key, uint32_t id, int n);
-	int fn8B1180(int key);
-	int fn8B1290(int key);
+	void PostScriptChangeMessage(int key, uint32_t id, int n);
+	int PauseScript(int key);
+	int ResumeScript(int key);
 };
 __forceinline void FreeNode1(void *p)
 {
