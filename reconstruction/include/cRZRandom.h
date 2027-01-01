@@ -22,7 +22,7 @@ public:
 	double RandomDoubleRangeGaussian(double lower, double upper);            // 0x0091381F
 	double RandomDoubleRangeGaussianFast(double lower, double upper);        // 0x0091386B
 
-protected:
+public:   // not private: the savegame operators 0x005DA2A0 and 0x005DA2E0 read and write the members
 	uint32_t integerSeed;          // +0x00
 	uint32_t doubleSeed;           // +0x04
 	int hasSavedGaussianNoise;     // +0x08

@@ -46,7 +46,7 @@ public:
 	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
 	virtual void DateString(cRZString &out, uint32_t format) const;
 
-protected:
+public:   // not private: the savegame operator 0x005DA1A0 writes dateCode
 	uint32_t dateCode;
 	friend class cGZDate;
 };

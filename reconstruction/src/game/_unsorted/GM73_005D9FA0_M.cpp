@@ -1,10 +1,12 @@
-struct G73S_005D9FA0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();  virtual int Rd(char *p); };
+#include "cIGZIStream.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005D9FA0")
-G73S_005D9FA0 *F73_005D9FA0(G73S_005D9FA0 *s, bool *out)
+cIGZIStream &operator>>(cIGZIStream &stream, bool &value)
 {
-	char c;
-	s->Rd(&c);
-	*out = c != 0;
-	return s;
+	uint8_t byte;
+	stream.GetUint8(byte);
+	value = byte != 0;
+	return stream;
 }
 #pragma code_seg()

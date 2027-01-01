@@ -1,11 +1,13 @@
-struct O272_005DA650 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void Put(int *p); };
+#include "cIGZIStream.h"
+#include "cS3DMatrix3.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005DA650")
-O272_005DA650 *F005DA650(O272_005DA650 *o, int *p)
+cIGZIStream &operator>>(cIGZIStream &stream, cS3DMatrix3 &matrix)
 {
-    int *q = p;
-    for (int i = 0; i < 3; i++)
-        for (int j = 0; j < 3; j++)
-            o->Put(q++);
-    return o;
+	for (int row = 0; row < 3; row++)
+		for (int column = 0; column < 3; column++)
+			stream.GetFloat32(matrix.rows[row][column]);
+	return stream;
 }
 #pragma code_seg()
