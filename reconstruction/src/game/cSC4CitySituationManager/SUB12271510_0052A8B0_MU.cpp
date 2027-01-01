@@ -1,56 +1,16 @@
 #include <vector>
-#include <hash_set>
-#include "cISC4Occupant.h"
-#include "cISC4Advice.h"
-#include "cRZAutoRefCount.h"
 #include "cISC4Advisor.h"
 #include "cISC4AdvisorSystem.h"
 #include "cISC4AutomataManager.h"
-#include "gzcom.h"
-#include "cISC4Automaton.h"
+#include "cSC4CitySituationManager.h"
 
-class cISC4Occupant;
-class cISC4CitySituationAdvice_0052A8B0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052A8B0(); virtual void vfn_0x10_0052A8B0(); virtual void vfn_0x14_0052A8B0(); virtual void vfn_0x18_0052A8B0(); virtual void vfn_0x1c_0052A8B0();
-	virtual void vfn_0x20_0052A8B0(); virtual void vfn_0x24_0052A8B0(); virtual void vfn_0x28_0052A8B0(); virtual void vfn_0x2c_0052A8B0();
-	virtual const std::vector<uint32_t> &GetAutomataGroups();   // +0x30
-};
 extern cISC4AdvisorSystem *gAdvisorSystem_0052A8B0;              // 0x00B43D34
 
-struct AutomatonHash_0052A8B0 { size_t operator()(const cISC4Automaton *automaton_0052A8B0) const { return (size_t)automaton_0052A8B0; } };
-typedef std::hash_set<cISC4Automaton *, AutomatonHash_0052A8B0> AutomatonSet_0052A8B0;
-
-// Base of the vehicle, pedestrian and other automata_0052A8B0 managers.
-class cSC4CitySituationManager_0052A8B0
-{
-public:
-	virtual void vfn_0x00_0052A8B0(); virtual void vfn_0x04_0052A8B0(); virtual void vfn_0x08_0052A8B0(); virtual void vfn_0x0c_0052A8B0(); virtual void vfn_0x10_0052A8B0(); virtual void vfn_0x14_0052A8B0();
-	virtual void vfn_0x18_0052A8B0(); virtual void vfn_0x1c_0052A8B0(); virtual void vfn_0x20_0052A8B0(); virtual void vfn_0x24_0052A8B0(); virtual void vfn_0x28_0052A8B0(); virtual void vfn_0x2c_0052A8B0();
-	virtual void vfn_0x30_0052A8B0(); virtual void vfn_0x34_0052A8B0(); virtual void vfn_0x38_0052A8B0(); virtual void vfn_0x3c_0052A8B0(); virtual void vfn_0x40_0052A8B0(); virtual void vfn_0x44_0052A8B0();
-	virtual void vfn_0x48_0052A8B0(); virtual void vfn_0x4c_0052A8B0(); virtual void vfn_0x50_0052A8B0();
-	virtual bool InitiateSituationByGuid(uint32_t guid, bool forOccupant, uint32_t automataGroup);   // +0x54
-	virtual bool InitiateSituationForOccupant_0052A8B0(cISC4Occupant *occupant, cISC4CitySituationAdvice_0052A8B0 *situation);   // +0x58
-	virtual void vfn_0x5c_0052A8B0(); virtual void vfn_0x60_0052A8B0(); virtual void vfn_0x64_0052A8B0(); virtual void vfn_0x68_0052A8B0(); virtual void vfn_0x6c_0052A8B0(); virtual void vfn_0x70_0052A8B0();
-	virtual void vfn_0x74_0052A8B0(); virtual void vfn_0x78_0052A8B0(); virtual void vfn_0x7c_0052A8B0(); virtual void vfn_0x80_0052A8B0(); virtual void vfn_0x84_0052A8B0(); virtual void vfn_0x88_0052A8B0();
-	virtual void vfn_0x8c_0052A8B0();
-	virtual bool InitiateSituation_0052A8B0(cISC4CitySituationAdvice_0052A8B0 *situation, cISC4Automaton *automaton_0052A8B0, bool unknown);   // +0x90
-	virtual void ActivateSituation_0052A8B0();                    // +0x94
-
-private:
-	bool GetInstancesOfGroup_0052A8B0(std::vector<uint32_t> &groups, AutomatonSet_0052A8B0 &instances);   // 0x00525640
-	bool CanPlayerDrive_0052A8B0(cISC4Automaton *automaton_0052A8B0);      // 0x005245F0
-	cISC4Automaton *CreateAutomatonForPlayerDrive_0052A8B0(std::vector<uint32_t> &groups);       // 0x005292F0
-
-	char pad_0x04[0x9f8 - 4];
-	std::vector<cISC4AutomataManager *> mAutomataManagers;     // +0x9F8
-};
 
 #pragma code_seg(".text$0052A8B0")
-bool cSC4CitySituationManager_0052A8B0::InitiateSituationByGuid(uint32_t guid, bool forOccupant, uint32_t automataGroup)
+bool cSC4CitySituationManager::InitiateSituationByGuid(uint32_t guid, bool forOccupant, uint32_t automataGroup)
 {
-	cRZAutoRefCount<cISC4CitySituationAdvice_0052A8B0> situation;
+	cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 	bool result = false;
 	cISC4Advisor *advisor = gAdvisorSystem_0052A8B0->GetAdvisor(0x1d);
 	if (advisor)
@@ -60,53 +20,53 @@ bool cSC4CitySituationManager_0052A8B0::InitiateSituationByGuid(uint32_t guid, b
 		{
 			std::vector<uint32_t> groups;
 			if (automataGroup == 0)
-				groups = situation->GetAutomataGroups();
+				groups = *situation->GetAutomataGroups();
 			else
 				groups.push_back(automataGroup);
-			AutomatonSet_0052A8B0 automata_0052A8B0(100);
-			if (GetInstancesOfGroup_0052A8B0(groups, automata_0052A8B0))
+			tAutomatonSet automata(100);
+			if (GetInstancesOfGroup(groups, automata))
 			{
-				AutomatonSet_0052A8B0::iterator it;
-				for (it = automata_0052A8B0.begin(); it != automata_0052A8B0.end(); ++it)
+				tAutomatonSet::iterator it;
+				for (it = automata.begin(); it != automata.end(); ++it)
 				{
-					cISC4Automaton *automaton_0052A8B0 = *it;
-					if (CanPlayerDrive_0052A8B0(automaton_0052A8B0))
+					cISC4Automaton *automaton = *it;
+					if (CanPlayerDrive(automaton))
 					{
 						if (forOccupant)
 						{
-							if (InitiateSituationForOccupant_0052A8B0(automaton_0052A8B0->AsOccupant(), situation))
+							if (InitiateSituationForOccupant(automaton->AsOccupant(), situation))
 							{
 								result = true;
 								break;
 							}
 						}
-						else if (InitiateSituation_0052A8B0(situation, automaton_0052A8B0, false))
+						else if (InitiateSituation(situation, automaton, false))
 						{
-							ActivateSituation_0052A8B0();
+							ActivateSituation();
 							result = true;
 							break;
 						}
 					}
 				}
-				mAutomataManagers[0]->ReleaseAutomatonSet(reinterpret_cast<void *>(&automata_0052A8B0));
+				automataManagers[0]->ReleaseAutomatonSet(reinterpret_cast<void *>(&automata));
 			}
 			if (!result)
 			{
-				cRZAutoRefCount<cISC4Automaton> automaton_0052A8B0(CreateAutomatonForPlayerDrive_0052A8B0(groups));
-				if (automaton_0052A8B0)
+				cRZAutoRefCount<cISC4Automaton> automaton(CreateAutomatonForPlayerDrive(groups));
+				if (automaton)
 				{
 					if (forOccupant)
-						result = InitiateSituationForOccupant_0052A8B0(automaton_0052A8B0->AsOccupant(), situation);
-					else if (InitiateSituation_0052A8B0(situation, automaton_0052A8B0, false))
+						result = InitiateSituationForOccupant(automaton->AsOccupant(), situation);
+					else if (InitiateSituation(situation, automaton, false))
 					{
 						result = true;
-						ActivateSituation_0052A8B0();
+						ActivateSituation();
 					}
 					if (!result)
-						automaton_0052A8B0->Remove(false);
+						automaton->Remove(false);
 				}
 				else
-					InitiateSituation_0052A8B0(situation, 0, true);
+					InitiateSituation(situation, 0, true);
 			}
 		}
 	}

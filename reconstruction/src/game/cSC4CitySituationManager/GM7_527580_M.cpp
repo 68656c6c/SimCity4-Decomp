@@ -1,4 +1,4 @@
-struct cSC4CitySituationManager { char unknown_0x00[0xa90]; float countdown; bool CountdownIsInProgress(); };
+#include "cSC4CitySituationManager.h"
 #pragma code_seg(".text$00527580")
-bool cSC4CitySituationManager::CountdownIsInProgress() { return countdown > 0.0f; }
+bool cSC4CitySituationManager::CountdownIsInProgress() const { return countdown > 0.0f; }
 #pragma code_seg()

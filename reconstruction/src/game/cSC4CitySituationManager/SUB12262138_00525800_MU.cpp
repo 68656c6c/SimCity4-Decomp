@@ -1,49 +1,10 @@
-// cSC4CitySituationManager_00525800::InitScriptRefs: looks up the script functions of the city situations in the table of
-// `scriptObject`, or releases them when there is no script object.
-#include "cRZAutoRefCount.h"
+// cSC4CitySituationManager::InitScriptRefs: looks up the script functions of the city situations in the table of
+// `situation`, or releases them when there is no script object.
+#include "cSC4CitySituationManager.h"
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
-class cISC4Lua_00525800
-{
-public:
-	V1
-	virtual void AddRef();                     // +0x04
-	virtual void Release();                    // +0x08
-	V1 V1 V1
-	virtual int GetTop();                      // +0x18
-	virtual void SetTop(int top);              // +0x1c
-	V1 V1 V1
-	virtual void Pop(int count);               // +0x2c
-	V16 V4 V4 V4 V1 V1 V1
-	virtual void PushReference(int reference); // +0xac
-	V4 V1 V1
-	virtual int CreateReference(int lock);     // +0xc8
-	V4 V4 V1 V1 V1
-	virtual void ReleaseReference(int reference);   // +0xf8
-	V4 V4
-	virtual bool IsFunction(int index);        // +0x11c
-	virtual bool IsTable(int index);           // +0x120
-};
-class cIScriptObject_00525800
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual int GetReference();                // +0x78
-};
-bool GetGlobal_00525800(cISC4Lua_00525800 *lua, const char *name);                      // 0x005FB6F0
-bool GetTableField_00525800(cISC4Lua_00525800 *lua, const char *name, int tableIndex);  // 0x005FB6A0
+bool GetGlobal_00525800(cISCLua *lua, const char *name);                      // 0x005FB6F0
+bool GetTableField_00525800(cISCLua *lua, const char *name, int tableIndex);  // 0x005FB6A0
 extern const char *DAT_00b09ad0_00525800;
 extern const char *DAT_00b09ad4_00525800;
 extern const char *DAT_00b09ac4_00525800;
@@ -52,55 +13,42 @@ extern const char *DAT_00b09acc_00525800;
 extern const char *DAT_00b09ad8_00525800;
 extern const char *DAT_00b09adc_00525800;
 
-class cSC4CitySituationManager_00525800
+enum { kNoReference_00525800 = -2 };
+
+inline void ReleaseReference_00525800(cISCLua *lua, int32_t &reference)
 {
-public:
-	enum { kNoReference = -2 };
-
-	void InitScriptFunctionReference_00525800(const char *name, int tableIndex, int *reference);   // 0x005254D0
-	void InitScriptRefs(cIScriptObject_00525800 *scriptObject);
-	void ReleaseReference(int &reference)
-	{
-		if (lua && reference != kNoReference)
-			lua->ReleaseReference(reference);
-		reference = kNoReference;
-	}
-
-	char pad_0x000[0x24];
-	// a smart pointer: Shutdown (0x00527AC0) zeroes and releases it, the constructor (0x00529FD0) zeroes it, the
-	// destructor (0x00527320) releases it as its last step
-	cRZAutoRefCount<cISC4Lua_00525800> lua;             // +0x24
-	char pad_0x028[0xadc - 0x28];
-	int scriptFunctions[7];                    // +0xadc
-};
+	if (lua && reference != kNoReference_00525800)
+		lua->Unref(reference);
+	reference = kNoReference_00525800;
+}
 
 #pragma code_seg(".text$00525800")
-void cSC4CitySituationManager_00525800::InitScriptRefs(cIScriptObject_00525800 *scriptObject)
+void cSC4CitySituationManager::InitScriptRefs(cISC4CitySituationAdvice *situation)
 {
-	if (scriptObject)
+	if (situation)
 	{
 		if (lua)
 		{
 			int top = lua->GetTop();
-			int reference = scriptObject->GetReference();    // called before the binary reads lua again
-			lua->PushReference(reference);
+			int reference = situation->GetScriptTableRef();    // called before the binary reads lua again
+			lua->GetRef(reference);
 			int table = lua->GetTop();
 			if (lua->IsTable(table))
 			{
-				InitScriptFunctionReference_00525800(DAT_00b09ad0_00525800, table, &scriptFunctions[0]);
-				InitScriptFunctionReference_00525800(DAT_00b09ad4_00525800, table, &scriptFunctions[1]);
-				InitScriptFunctionReference_00525800(DAT_00b09ac4_00525800, table, &scriptFunctions[2]);
-				InitScriptFunctionReference_00525800(DAT_00b09ac8_00525800, table, &scriptFunctions[3]);
-				InitScriptFunctionReference_00525800(DAT_00b09acc_00525800, table, &scriptFunctions[4]);
-				InitScriptFunctionReference_00525800(DAT_00b09ad8_00525800, table, &scriptFunctions[5]);
-				InitScriptFunctionReference_00525800(DAT_00b09adc_00525800, table, &scriptFunctions[6]);
-				if (scriptFunctions[6] == kNoReference && GetGlobal_00525800(lua, "base_citysituation_advice"))
+				InitScriptFuncRef(DAT_00b09ad0_00525800, table, scriptFunctions[0]);
+				InitScriptFuncRef(DAT_00b09ad4_00525800, table, scriptFunctions[1]);
+				InitScriptFuncRef(DAT_00b09ac4_00525800, table, scriptFunctions[2]);
+				InitScriptFuncRef(DAT_00b09ac8_00525800, table, scriptFunctions[3]);
+				InitScriptFuncRef(DAT_00b09acc_00525800, table, scriptFunctions[4]);
+				InitScriptFuncRef(DAT_00b09ad8_00525800, table, scriptFunctions[5]);
+				InitScriptFuncRef(DAT_00b09adc_00525800, table, scriptFunctions[6]);
+				if (scriptFunctions[6] == kNoReference_00525800 && GetGlobal_00525800(lua, "base_citysituation_advice"))
 				{
 					int globalTable = lua->GetTop();             // the binary reads lua again after this call too
 					if (GetTableField_00525800(lua, DAT_00b09adc_00525800, globalTable))
 					{
 						if (lua->IsFunction(-1))
-							scriptFunctions[6] = lua->CreateReference(1);
+							scriptFunctions[6] = lua->Ref(1);
 						else
 							lua->Pop(1);
 					}
@@ -112,13 +60,13 @@ void cSC4CitySituationManager_00525800::InitScriptRefs(cIScriptObject_00525800 *
 	}
 	else
 	{
-		ReleaseReference(scriptFunctions[0]);
-		ReleaseReference(scriptFunctions[1]);
-		ReleaseReference(scriptFunctions[2]);
-		ReleaseReference(scriptFunctions[3]);
-		ReleaseReference(scriptFunctions[4]);
-		ReleaseReference(scriptFunctions[5]);
-		ReleaseReference(scriptFunctions[6]);
+		ReleaseReference_00525800(lua, scriptFunctions[0]);
+		ReleaseReference_00525800(lua, scriptFunctions[1]);
+		ReleaseReference_00525800(lua, scriptFunctions[2]);
+		ReleaseReference_00525800(lua, scriptFunctions[3]);
+		ReleaseReference_00525800(lua, scriptFunctions[4]);
+		ReleaseReference_00525800(lua, scriptFunctions[5]);
+		ReleaseReference_00525800(lua, scriptFunctions[6]);
 	}
 }
 #pragma code_seg()
