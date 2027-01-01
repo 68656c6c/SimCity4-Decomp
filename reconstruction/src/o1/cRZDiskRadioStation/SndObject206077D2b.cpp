@@ -6,7 +6,7 @@
 // 0x00AD3F30) and 0x09D002D2 (+0x14, 0x00AD3F1C). Most accessors get or set a
 // property by ID through the store, or forward to the player object at +0x24.
 // All names are inferred.
-// (f182: replacement copy of src/o1/SndObject206077D2b.cpp adding UpdateVolPan 0x0093F136, SetProperty 0x0093FD3C and SetFloatProperty 0x0093FD99.)
+// (f182: replacement copy of src/o1/SndObject206077D2b.cpp adding UpdateVolPan 0x0093F136, SetRegisterVal 0x0093FD3C and SetRegisterFloat 0x0093FD99.)
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "models/RZSysServPtr.h"
@@ -65,19 +65,19 @@ public:
 void cHitChannel::GetPosition(float *x, float *y, float *z)
 {
 	if (x)
-		*x = (float)(int)GetProperty(0xFFCC4D2D);
+		*x = (float)(int)GetRegisterVal(0xFFCC4D2D);
 	if (y)
-		*y = (float)(int)GetProperty(0xFF4A01D6);
+		*y = (float)(int)GetRegisterVal(0xFF4A01D6);
 	if (z)
-		*z = (float)(int)GetProperty(0xFF469820);
+		*z = (float)(int)GetRegisterVal(0xFF469820);
 }
 
 #pragma code_seg(".text$0093ED8D")
 bool cHitChannel::SetPosition(float x, float y, float z)
 {
-	SetProperty(0xFFCC4D2D, (uint32_t)x, false);
-	SetProperty(0xFF4A01D6, (uint32_t)y, false);
-	SetProperty(0xFF469820, (uint32_t)z, false);
+	SetRegisterVal(0xFFCC4D2D, (uint32_t)x, false);
+	SetRegisterVal(0xFF4A01D6, (uint32_t)y, false);
+	SetRegisterVal(0xFF469820, (uint32_t)z, false);
 	return true;
 }
 
@@ -85,19 +85,19 @@ bool cHitChannel::SetPosition(float x, float y, float z)
 void cHitChannel::Pos06(float *x, float *y, float *z)
 {
 	if (x)
-		*x = (float)(int)GetProperty(0xFF444C9A);
+		*x = (float)(int)GetRegisterVal(0xFF444C9A);
 	if (y)
-		*y = (float)(int)GetProperty(0xFFC20061);
+		*y = (float)(int)GetRegisterVal(0xFFC20061);
 	if (z)
-		*z = (float)(int)GetProperty(0xFFCE9997);
+		*z = (float)(int)GetRegisterVal(0xFFCE9997);
 }
 
 #pragma code_seg(".text$0093EE42")
 bool cHitChannel::Pos07(float x, float y, float z)
 {
-	SetProperty(0xFF444C9A, (uint32_t)x, false);
-	SetProperty(0xFFC20061, (uint32_t)y, false);
-	SetProperty(0xFFCE9997, (uint32_t)z, false);
+	SetRegisterVal(0xFF444C9A, (uint32_t)x, false);
+	SetRegisterVal(0xFFC20061, (uint32_t)y, false);
+	SetRegisterVal(0xFFCE9997, (uint32_t)z, false);
 	return true;
 }
 
@@ -105,28 +105,28 @@ bool cHitChannel::Pos07(float x, float y, float z)
 void cHitChannel::Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz)
 {
 	if (bx)
-		*bx = (float)(int)GetProperty(0xFF444C9A);
+		*bx = (float)(int)GetRegisterVal(0xFF444C9A);
 	if (by)
-		*by = (float)(int)GetProperty(0xFFC20061);
+		*by = (float)(int)GetRegisterVal(0xFFC20061);
 	if (bz)
-		*bz = (float)(int)GetProperty(0xFFCE9997);
+		*bz = (float)(int)GetRegisterVal(0xFFCE9997);
 	if (ax)
-		*ax = (float)(int)GetProperty(0xFFCC4D2D);
+		*ax = (float)(int)GetRegisterVal(0xFFCC4D2D);
 	if (ay)
-		*ay = (float)(int)GetProperty(0xFF4A01D6);
+		*ay = (float)(int)GetRegisterVal(0xFF4A01D6);
 	if (az)
-		*az = (float)(int)GetProperty(0xFF469820);
+		*az = (float)(int)GetRegisterVal(0xFF469820);
 }
 
 #pragma code_seg(".text$0093EF4B")
 bool cHitChannel::Pos09(float ax, float ay, float az, float bx, float by, float bz)
 {
-	SetProperty(0xFF444C9A, (uint32_t)bx, false);
-	SetProperty(0xFFC20061, (uint32_t)by, false);
-	SetProperty(0xFFCE9997, (uint32_t)bz, false);
-	SetProperty(0xFFCC4D2D, (uint32_t)ax, false);
-	SetProperty(0xFF4A01D6, (uint32_t)ay, false);
-	SetProperty(0xFF469820, (uint32_t)bz, false);   // (the original passes bz here, az is unused)
+	SetRegisterVal(0xFF444C9A, (uint32_t)bx, false);
+	SetRegisterVal(0xFFC20061, (uint32_t)by, false);
+	SetRegisterVal(0xFFCE9997, (uint32_t)bz, false);
+	SetRegisterVal(0xFFCC4D2D, (uint32_t)ax, false);
+	SetRegisterVal(0xFF4A01D6, (uint32_t)ay, false);
+	SetRegisterVal(0xFF469820, (uint32_t)bz, false);   // (the original passes bz here, az is unused)
 	return true;
 }
 
@@ -149,7 +149,7 @@ bool cHitChannel::NoteOn()
 	{
 		if (!Load())
 			return false;
-		bool flag = GetProperty(0xFFF7B8DF) != 0;
+		bool flag = GetRegisterVal(0xFFF7B8DF) != 0;
 		player->Set06(value1C, flag, 1);
 	}
 	return true;
@@ -176,18 +176,18 @@ bool cHitChannel::UpdatePitch()
 	{
 		float scale = 1.0f;
 		cIPropertyStore *store = this;
-		if (store->Get06(0xFF3071B9))
-			scale = store->GetFloatProperty(0xFF3071B9);
+		if (store->HasRegisterVal(0xFF3071B9))
+			scale = store->GetRegisterFloat(0xFF3071B9);
 		int failed = 0;
-		if (store->Get06(0xFF099DB2))
+		if (store->HasRegisterVal(0xFF099DB2))
 		{
-			uint32_t current = store->GetProperty(0xFF099DB2);
+			uint32_t current = store->GetRegisterVal(0xFF099DB2);
 			failed = player->Set27((uint32_t)((int)current * scale));
 		}
 		else
 		{
 			uint32_t current = player->Get26();
-			store->SetProperty(0xFF099DB2, (uint32_t)((int)current * scale), true);
+			store->SetRegisterVal(0xFF099DB2, (uint32_t)((int)current * scale), true);
 		}
 		return failed == 0;
 	}
@@ -222,7 +222,7 @@ cHitChannel::cHitChannel()
 bool cHitChannel::CreatePlayer()
 {
 	uint32_t id;
-	if (GetProperty(0xFFCC156F))
+	if (GetRegisterVal(0xFFCC156F))
 		((cISndIdSource2 *)(cIGZUnknown *)object30)->GetIdB(&id);
 	else
 		((cISndIdSource2 *)(cIGZUnknown *)object30)->GetIdA(&id);
@@ -232,15 +232,15 @@ bool cHitChannel::CreatePlayer()
 		player->Reset();
 		player->QueryInterface(0x09D002D2, object28.AsPPVoid());
 	}
-	if (GetProperty(0xFFCC156F))
+	if (GetRegisterVal(0xFFCC156F))
 	{
 		cRZAutoRefCountL<cI306077D2> iface;
 		player->QueryInterface(0x306077D2, (void **)&iface.p);
-		iface->SetFlagCAA344(GetProperty(0xFFCAA344) != 0);
-		if (GetProperty(0xFFAAB623))
-			iface->SetValueAB623((float)(int)GetProperty(0xFFAAB623));
-		if (GetProperty(0xFFA6A614))
-			iface->SetValueA6A614((float)(int)GetProperty(0xFFA6A614));
+		iface->SetFlagCAA344(GetRegisterVal(0xFFCAA344) != 0);
+		if (GetRegisterVal(0xFFAAB623))
+			iface->SetValueAB623((float)(int)GetRegisterVal(0xFFAAB623));
+		if (GetRegisterVal(0xFFA6A614))
+			iface->SetValueA6A614((float)(int)GetRegisterVal(0xFFA6A614));
 	}
 	return object28 != 0;
 }
@@ -252,38 +252,38 @@ bool cHitChannel::UpdateVolPan()
 	if (player)
 	{
 		cIPropertyStore *store = this;
-		if (store->GetProperty(0xFFCC156F))
+		if (store->GetRegisterVal(0xFFCC156F))
 		{
 			cI306077D2 *iface = 0;
 			if (player && player->QueryInterface(0x306077D2, (void **)&iface) && iface)
 			{
-				iface->SetValueAB623((float)(int)store->GetProperty(0xFFAAB623));
-				float v = (float)(int)store->GetProperty(0xFFA6A614);
+				iface->SetValueAB623((float)(int)store->GetRegisterVal(0xFFAAB623));
+				float v = (float)(int)store->GetRegisterVal(0xFFA6A614);
 				if (v == 0.0f)
 					v = 100000.0f;
 				iface->SetValueA6A614(v);
-				float x = (float)(int)store->GetProperty(0xFFCC4D2D);
-				float y = (float)(int)store->GetProperty(0xFF4A01D6);
-				float z = (float)(int)store->GetProperty(0xFF469820);
+				float x = (float)(int)store->GetRegisterVal(0xFFCC4D2D);
+				float y = (float)(int)store->GetRegisterVal(0xFF4A01D6);
+				float z = (float)(int)store->GetRegisterVal(0xFF469820);
 				iface->SetPosition(x, y, z);
-				x = (float)(int)store->GetProperty(0xFF444C9A);
-				y = (float)(int)store->GetProperty(0xFFC20061);
-				z = (float)(int)store->GetProperty(0xFFCE9997);
+				x = (float)(int)store->GetRegisterVal(0xFF444C9A);
+				y = (float)(int)store->GetRegisterVal(0xFFC20061);
+				z = (float)(int)store->GetRegisterVal(0xFFCE9997);
 				iface->Pos07(x, y, z);
 				iface->Release();
 			}
 		}
 		else
-			player->Set25(store->GetProperty(0xFF3EC880));
-		int a = (int)store->GetProperty(0xFF90AAC8);
-		int b = (int)store->GetProperty(0xFF53DBF3);
+			player->Set25(store->GetRegisterVal(0xFF3EC880));
+		int a = (int)store->GetRegisterVal(0xFF90AAC8);
+		int b = (int)store->GetRegisterVal(0xFF53DBF3);
 		value1C = a * b / 0x400;
 		player->Set21(value1C);
 	}
 	return true;
 }
 #pragma code_seg(".text$0093FD3C")
-bool cHitChannel::SetProperty(uint32_t id, uint32_t newValue, bool quiet)
+bool cHitChannel::SetRegisterVal(uint32_t id, uint32_t newValue, bool quiet)
 {
 	uint32_t key = id;
 	if (key <= 0xFF)
@@ -301,7 +301,7 @@ bool cHitChannel::SetProperty(uint32_t id, uint32_t newValue, bool quiet)
 }
 
 #pragma code_seg(".text$0093FD99")
-bool cHitChannel::SetFloatProperty(uint32_t id, float newValue, bool quiet)
+bool cHitChannel::SetRegisterFloat(uint32_t id, float newValue, bool quiet)
 {
 	uint32_t key = id;
 	if (key <= 0xFF)

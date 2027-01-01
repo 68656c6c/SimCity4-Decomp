@@ -6,11 +6,11 @@
 // Its name in the 64-bit Mac edition (names/mac64_pairs.tsv): cGZSndSegmentDataSourceUTalk.
 struct cStmC
 {
-	bool SetTriple(const uint32_t *v);   // 5
+	bool SetKey(const uint32_t *v);      // 5
 	bool GetTriple(uint32_t *v);         // 6
 	bool Unlock();                       // 22
 	bool GetFlag4C();
-	uint32_t GetValue70();
+	uint32_t GetDataSize();
 	char *GetName();
 	bool IsLocked();
 	bool SetValue50(uint32_t v);

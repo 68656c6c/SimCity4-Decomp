@@ -101,12 +101,12 @@ bool cSndConfig::EnumDefaultEntries()
 			registry->AddDefaultSource(extension, id);
 		}
 	}
-	LoadPackedDbSegments();
+	InitPackedDBSegments();
 	InitDBSegments();
-	LoadTrackDataBlocks();
-	LoadHitManTypeGroups();
+	InitTrackDataBlocks();
+	InitHitManTypeGroups();
 	LoadSndDataSourceCreators();
 	LoadSndCreators();
-	return LoadResourceFactories();
+	return InitResourceFactories();
 }
 #pragma code_seg()

@@ -24,7 +24,7 @@
 uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 
 #pragma code_seg(".text$0093F781")
-void cHitChannel::Set05(uint32_t id, bool)
+void cHitChannel::ClearRegisterVal(uint32_t id, bool)
 {
 	if (id <= 0xFF)
 		SndPropertyIdFromIndex(id);

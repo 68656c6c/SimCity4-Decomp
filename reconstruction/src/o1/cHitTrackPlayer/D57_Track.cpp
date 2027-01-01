@@ -27,14 +27,14 @@ bool cHitTrackPlayer::StartSndDependent(uint32_t id)
 			for (bool more = map->First(&key, &entry); more; more = map->Next(&key, &entry))
 			{
 				cSndUint32Value *current = entry;
-				if (!childStore->Get06(key))
-					childStore->SetProperty(key, current->value, true);
+				if (!childStore->HasRegisterVal(key))
+					childStore->SetRegisterVal(key, current->value, true);
 			}
 		}
-		uint32_t p0 = GetProperty(0xFF141C48);
-		uint32_t p1 = GetProperty(0xFF9250B3);
-		uint32_t p2 = GetProperty(0xFF9EC945);
-		uint32_t p3 = GetProperty(0xFF1885BE);
+		uint32_t p0 = GetRegisterVal(0xFF141C48);
+		uint32_t p1 = GetRegisterVal(0xFF9250B3);
+		uint32_t p2 = GetRegisterVal(0xFF9EC945);
+		uint32_t p3 = GetRegisterVal(0xFF1885BE);
 		child->Play(p0, p1, p2, p3);
 		return true;
 	}

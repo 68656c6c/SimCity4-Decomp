@@ -43,14 +43,14 @@ public:
 	bool f4d;
 
 	bool Acquire(void **out, uint32_t *size);
-	void Reset();
-	bool Free();
+	void CloseRecords();
+	bool Close();
 	bool Parse();
-	bool Ready();
+	bool DataIsValid();
 };
 
 #pragma code_seg(".text$0096C0EF")
-void cStmC::Reset()
+void cStmC::CloseRecords()
 {
 	src.Assign(0);
 	if (aux.p)
@@ -62,7 +62,7 @@ void cStmC::Reset()
 }
 
 #pragma code_seg(".text$0096C122")
-bool cStmC::Free()
+bool cStmC::Close()
 {
 	if (v13())
 		v12();
@@ -71,17 +71,17 @@ bool cStmC::Free()
 		delete[] buf3c;
 		buf3c = 0;
 	}
-	Reset();
+	CloseRecords();
 	return true;
 }
 
 #pragma code_seg(".text$0096C345")
-bool cStmC::Ready()
+bool cStmC::DataIsValid()
 {
 	if (!f4d)
 	{
 		v18(Parse());
-		Reset();
+		CloseRecords();
 	}
 	return f4c;
 }

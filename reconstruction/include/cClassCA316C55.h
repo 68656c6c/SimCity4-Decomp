@@ -15,13 +15,13 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool InitFromCodec(cIGZUnknown *x);
-	virtual bool SetImage(cIGimexImage *img);
-	virtual bool Attach(unsigned a, unsigned b);
+	virtual bool SetOutput(cIGimexImage *img);
+	virtual bool BeginWrite(unsigned a, unsigned b);
 	virtual bool SetMode(int mode, unsigned x);
 	virtual bool Call3(unsigned a, unsigned b, unsigned c);
-	virtual bool Close();
+	virtual bool EndWrite();
 	virtual ~cClassCA316C55() {}
-	virtual void Destroy();
+	virtual void FinalRelease();
 
 	bool OpenInner(unsigned x);
 

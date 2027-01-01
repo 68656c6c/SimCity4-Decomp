@@ -13,17 +13,17 @@ bool cHitTrackPlayer::UpdatePitch()
 	a7c->QueryInterface(0x206077D2, (void **)&snd.p);
 	if (!snd->IsLoaded())
 		return false;
-	if (!Get06(0xFF099DB2))
+	if (!HasRegisterVal(0xFF099DB2))
 	{
 		cSndUint32Value value(snd->GetOriginalFrequency());
 		cRZAutoRefCount<cITrackPropMap> map;
 		if (GetTrackDef(0xEBB10CDD, (void **)&map.p))
 			map->Find(0xFF099DB2, value);
-		SetProperty(0xFF099DB2, value.value, false);
+		SetRegisterVal(0xFF099DB2, value.value, false);
 	}
-	int semitonesUp = GetProperty(0xFF8DCFD8);
-	int semitonesDown = GetProperty(0xFF69510B);
-	int frequency = GetProperty(0xFF099DB2);
+	int semitonesUp = GetRegisterVal(0xFF8DCFD8);
+	int semitonesDown = GetRegisterVal(0xFF69510B);
+	int frequency = GetRegisterVal(0xFF099DB2);
 	if (semitonesUp || semitonesDown)
 	{
 		double base = frequency;
@@ -34,12 +34,12 @@ bool cHitTrackPlayer::UpdatePitch()
 		if (semitonesDown)
 			low = SndPow(1.0594630943592953, semitonesDown) * base;
 		frequency = RZGetServiceBB1BD9A8()->Random((int)low, (int)high);
-		SetProperty(0xFF099DB2, frequency, true);
+		SetRegisterVal(0xFF099DB2, frequency, true);
 	}
-	a7c->SetProperty(0xFF099DB2, frequency, false);
-	if (Get06(0xFF3071B9))
+	a7c->SetRegisterVal(0xFF099DB2, frequency, false);
+	if (HasRegisterVal(0xFF3071B9))
 		Slot32(0xFF3071B9);
-	if (Get06(0xFF86FE79))
+	if (HasRegisterVal(0xFF86FE79))
 		Slot32(0xFF86FE79);
 	return true;
 }

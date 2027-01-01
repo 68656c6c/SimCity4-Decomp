@@ -106,7 +106,7 @@ class cIDDDA72F1 : public cIGZUnknown
 {
 public:
 	virtual cIDC1CF595 *AsIDC1CF595() = 0;
-	virtual bool SetChildEnabled(uint32_t key, bool enabled) = 0;
+	virtual bool SetScoreEnabled(uint32_t key, bool enabled) = 0;
 };
 
 class cClassBDDA72DD : public cIDDDA72F1, public cIDC1CF595, public cI5B34F0AF
@@ -120,23 +120,23 @@ public:
 	virtual uint32_t Release();
 
 	virtual cIDC1CF595 *AsIDC1CF595();
-	virtual bool SetChildEnabled(uint32_t key, bool enabled);
+	virtual bool SetScoreEnabled(uint32_t key, bool enabled);
 
-	virtual bool LoadFromId(const cGZPersistResourceKey &key);
+	virtual bool Init(const cGZPersistResourceKey &key);
 	virtual bool Init();
-	virtual bool Load(const cIGZString &path, uint32_t key);
-	virtual cIGZUnknown *GetData(uint32_t key);
+	virtual bool LoadScore(const cIGZString &path, uint32_t key);
+	virtual cIGZUnknown *GetScore(uint32_t key);
 	virtual bool Shutdown();
-	virtual bool Start();
+	virtual bool Play();
 	virtual bool IsStarted();
 	virtual bool Stop();
 	virtual bool SetVolume(uint32_t volume);
-	virtual bool FadeTo(uint32_t, int32_t, bool flag);
-	virtual bool SetX(uint32_t value);
-	virtual bool SetY(uint32_t value);
-	virtual bool SetValue34(uint32_t value);
-	virtual bool SetValue4088(uint32_t value);
-	virtual bool SetValue24(uint32_t value);
+	virtual bool FadeVolume(uint32_t, int32_t, bool flag);
+	virtual bool SetYPos(uint32_t value);
+	virtual bool SetXPos(uint32_t value);
+	virtual bool SetZoom(uint32_t value);
+	virtual bool SetPlayPercent(uint32_t value);
+	virtual bool SetTempo(uint32_t value);
 	virtual uint32_t GetX();
 	virtual uint32_t GetY();
 	virtual uint32_t GetValue34();
@@ -145,16 +145,16 @@ public:
 	virtual int32_t GetLastColumn();
 	virtual int32_t GetFirstRow();
 	virtual int32_t GetLastRow();
-	virtual cIBDDA72DDCell *GetCell(int32_t x, int32_t y, uint32_t);
-	virtual bool SetSeed(uint32_t seed);
+	virtual cIBDDA72DDCell *GetCellPlayer(int32_t x, int32_t y, uint32_t);
+	virtual bool Reseed(uint32_t seed);
 	virtual bool SetFlag40BC(bool flag);
 	virtual bool SetValues40A4(int32_t a, int32_t b);
 	virtual bool SetMode40B4(uint32_t mode);
 	virtual bool SetMode40B8(uint32_t mode);
 	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag);
-	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
-	virtual void SetTriple(const cGZPersistResourceKey &value);
-	virtual const cGZPersistResourceKey &GetTriple();
+	virtual bool SetDivision3DPosition(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
+	virtual void SetKey(const cGZPersistResourceKey &value);
+	virtual const cGZPersistResourceKey &GetKey();
 	virtual void SetObject4140(cIGZUnknown *object);
 
 	virtual void Tick(uint32_t);
@@ -165,8 +165,8 @@ public:
 	virtual void SetFlag16C(bool flag);
 
 protected:
-	bool PickCell(cIBDDA72DDCell *cell);   // 0x00948F62
-	bool Recompute();   // 0x00949D19
+	bool CalculateCellplayer3DPosition(cIBDDA72DDCell *cell);   // 0x00948F62
+	bool UpdateCellPlayerMap();   // 0x00949D19
 
 	typedef std::map<uint32_t, cRZAutoRefCountW3<cIDC1CF595> > ChildMap;
 	typedef std::map<uint32_t, cRZAutoRefCountW3<cIGZUnknown> > Child24Map;
@@ -286,7 +286,7 @@ bool cClassBDDA72DD::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$00948EBB")
-bool cClassBDDA72DD::FadeTo(uint32_t, int32_t, bool flag)
+bool cClassBDDA72DD::FadeVolume(uint32_t, int32_t, bool flag)
 {
 	flag17C = flag;
 	flag16D = true;
@@ -305,7 +305,7 @@ bool cClassBDDA72DD::SetGridFlag(uint32_t row, uint32_t col, bool flag)
 }
 
 #pragma code_seg(".text$00948EFB")
-bool cClassBDDA72DD::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
+bool cClassBDDA72DD::SetDivision3DPosition(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
 {
 	if (row < 3 && col < 3)
 	{
@@ -343,7 +343,7 @@ bool cClassBDDA72DD::Init()
 }
 
 #pragma code_seg(".text$00949100")
-bool cClassBDDA72DD::Start()
+bool cClassBDDA72DD::Play()
 {
 	if (!started)
 	{
@@ -437,19 +437,19 @@ int32_t cClassBDDA72DD::GetFirstColumn()
 }
 
 #pragma code_seg(".text$00949B4A")
-cIBDDA72DDCell *cClassBDDA72DD::GetCell(int32_t, int32_t, uint32_t)
+cIBDDA72DDCell *cClassBDDA72DD::GetCellPlayer(int32_t, int32_t, uint32_t)
 {
 	return 0;
 }
 
 #pragma code_seg(".text$00949B4F")
-void cClassBDDA72DD::SetTriple(const cGZPersistResourceKey &value)
+void cClassBDDA72DD::SetKey(const cGZPersistResourceKey &value)
 {
 	triple = value;
 }
 
 #pragma code_seg(".text$00949B6C")
-const cGZPersistResourceKey &cClassBDDA72DD::GetTriple()
+const cGZPersistResourceKey &cClassBDDA72DD::GetKey()
 {
 	return triple;
 }
@@ -461,57 +461,57 @@ void cClassBDDA72DD::SetFlag16C(bool flag)
 }
 
 #pragma code_seg(".text$00949E8D")
-bool cClassBDDA72DD::SetValue4088(uint32_t value)
+bool cClassBDDA72DD::SetPlayPercent(uint32_t value)
 {
 	value164 = value;
-	Recompute();
+	UpdateCellPlayerMap();
 	return true;
 }
 
 #pragma code_seg(".text$00949F6F")
-bool cClassBDDA72DD::SetSeed(uint32_t seed)
+bool cClassBDDA72DD::Reseed(uint32_t seed)
 {
 	for (ChildMap::iterator it = children.begin(); it != children.end(); ++it)
 	{
-		(*it).second->SetSeed(seed);
+		(*it).second->Reseed(seed);
 		random.Seed(seed);
 	}
-	Recompute();
+	UpdateCellPlayerMap();
 	return true;
 }
 
 #pragma code_seg(".text$00949FB9")
-bool cClassBDDA72DD::SetY(uint32_t value)
+bool cClassBDDA72DD::SetXPos(uint32_t value)
 {
 	y = value;
 	for (ChildMap::iterator it = children.begin(); it != children.end(); ++it)
-		(*it).second->SetY(value);
-	Recompute();
+		(*it).second->SetXPos(value);
+	UpdateCellPlayerMap();
 	return true;
 }
 
 #pragma code_seg(".text$00949FF9")
-bool cClassBDDA72DD::SetX(uint32_t value)
+bool cClassBDDA72DD::SetYPos(uint32_t value)
 {
 	x = value;
 	for (ChildMap::iterator it = children.begin(); it != children.end(); ++it)
-		(*it).second->SetX(value);
-	Recompute();
+		(*it).second->SetYPos(value);
+	UpdateCellPlayerMap();
 	return true;
 }
 
 #pragma code_seg(".text$0094A039")
-bool cClassBDDA72DD::SetValue34(uint32_t value)
+bool cClassBDDA72DD::SetZoom(uint32_t value)
 {
 	value14C = value;
 	for (ChildMap::iterator it = children.begin(); it != children.end(); ++it)
-		(*it).second->SetValue34(value);
-	Recompute();
+		(*it).second->SetZoom(value);
+	UpdateCellPlayerMap();
 	return true;
 }
 
 #pragma code_seg(".text$00948F62")
-bool cClassBDDA72DD::PickCell(cIBDDA72DDCell *cell)
+bool cClassBDDA72DD::CalculateCellplayer3DPosition(cIBDDA72DDCell *cell)
 {
 	uint32_t count = 0;
 	for (uint32_t row = 0; row < mode58 + 1; row++)
@@ -551,7 +551,7 @@ bool cClassBDDA72DD::PickCell(cIBDDA72DDCell *cell)
 }
 
 #pragma code_seg(".text$00949348")
-cIGZUnknown *cClassBDDA72DD::GetData(uint32_t key)
+cIGZUnknown *cClassBDDA72DD::GetScore(uint32_t key)
 {
 	for (Child24Map::iterator it = map24.begin(), end = map24.end(); it != end; ++it)
 	{
@@ -598,7 +598,7 @@ void cClassBDDA72DD::Tick(uint32_t)
 						{
 							playing.push_back(cell);
 							cell->SetVolume(volume);
-							PickCell(cell);
+							CalculateCellplayer3DPosition(cell);
 							cell->Start();
 							break;
 						}
@@ -619,21 +619,21 @@ void cClassBDDA72DD::Tick(uint32_t)
 }
 
 #pragma code_seg(".text$00949C27")
-bool cClassBDDA72DD::Load(const cIGZString &path, uint32_t key)
+bool cClassBDDA72DD::LoadScore(const cIGZString &path, uint32_t key)
 {
 	cRZAutoRefCountW3<cIDC1CF595> child;
 	GZCOM()->GetClassObject(0x3C1CF59E, 0xDC1CF595, child.AsPPVoid());
 	if (child)
 	{
-		if (child->Load(path, 0))
+		if (child->LoadScore(path, 0))
 		{
 			children[key] = child;
-			map24[key] = child->GetData(0);
-			SetChildEnabled(key, false);
+			map24[key] = child->GetScore(0);
+			SetScoreEnabled(key, false);
 			child->SetVolume(volume);
-			child->SetY(y);
-			child->SetX(x);
-			child->SetValue34(value14C);
+			child->SetXPos(y);
+			child->SetYPos(x);
+			child->SetZoom(value14C);
 			return true;
 		}
 	}
@@ -641,7 +641,7 @@ bool cClassBDDA72DD::Load(const cIGZString &path, uint32_t key)
 }
 
 #pragma code_seg(".text$00949D19")
-bool cClassBDDA72DD::Recompute()
+bool cClassBDDA72DD::UpdateCellPlayerMap()
 {
 	if (service && service->GetTestMode())
 		return true;
@@ -662,7 +662,7 @@ bool cClassBDDA72DD::Recompute()
 				cIDC1CF595 *child = (*it).second;
 				if (child)
 				{
-					child->GetData(0);
+					child->GetScore(0);
 					int32_t firstColumn = child->GetFirstColumn();
 					int32_t lastColumn = child->GetLastColumn();
 					int32_t firstRow = child->GetFirstRow();
@@ -671,7 +671,7 @@ bool cClassBDDA72DD::Recompute()
 					{
 						for (int32_t y = firstRow; y <= lastRow; y++)
 						{
-							cIBDDA72DDCell *cell = child->GetCell(x, y, 0);
+							cIBDDA72DDCell *cell = child->GetCellPlayer(x, y, 0);
 							if (cell)
 							{
 								cells[cellCount] = cell;
@@ -693,7 +693,7 @@ bool cClassBDDA72DD::Recompute()
 }
 
 #pragma code_seg(".text$00949EA4")
-bool cClassBDDA72DD::SetChildEnabled(uint32_t key, bool enabled)
+bool cClassBDDA72DD::SetScoreEnabled(uint32_t key, bool enabled)
 {
 	flags30[key] = enabled;
 	if (!enabled)
@@ -705,7 +705,7 @@ bool cClassBDDA72DD::SetChildEnabled(uint32_t key, bool enabled)
 			child = (*it).second;
 			if (child)
 			{
-				child->GetData(0);
+				child->GetScore(0);
 				int32_t firstColumn = child->GetFirstColumn();
 				int32_t lastColumn = child->GetLastColumn();
 				int32_t firstRow = child->GetFirstRow();
@@ -714,7 +714,7 @@ bool cClassBDDA72DD::SetChildEnabled(uint32_t key, bool enabled)
 				{
 					for (int32_t y = firstRow; y <= lastRow; y++)
 					{
-						cIBDDA72DDCell *cell = child->GetCell(x, y, 0);
+						cIBDDA72DDCell *cell = child->GetCellPlayer(x, y, 0);
 						if (cell)
 							cell->Stop();
 					}
@@ -722,6 +722,6 @@ bool cClassBDDA72DD::SetChildEnabled(uint32_t key, bool enabled)
 			}
 		}
 	}
-	Recompute();
+	UpdateCellPlayerMap();
 	return true;
 }

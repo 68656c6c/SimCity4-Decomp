@@ -34,7 +34,7 @@ struct cF99Strm
 	~cF99Strm();
 	void *Del(u32 flags);
 	void DtorAlias();     // 0x009387E9 (same code as ~cF99Strm)
-	void Insert(u32 v);   // 0x00938527
+	void AddTrack(u32 v);   // 0x00938527
 
 	cF99Hdr hdr;
 	int a8;
@@ -72,7 +72,7 @@ void *cF99Strm::Del(u32 flags)
 }
 
 #pragma code_seg(".text$00938527")
-void cF99Strm::Insert(u32 v)
+void cF99Strm::AddTrack(u32 v)
 {
 	ids.insert(v);
 }
@@ -112,12 +112,12 @@ struct cF99Strm2
 {
 	unsigned char pad[0x20];
 	cF99Idx14 *namePtr() { return (cF99Idx14 *)(pad + 0x20); }
-	bool CopyName(void *arg);     // 0x00938798
+	bool SetName(void *arg);      // 0x00938798
 	bool ExportName(cF99Idx14 *s);// 0x009387A9
 };
 
 #pragma code_seg(".text$00938798")
-bool cF99Strm2::CopyName(void *arg)
+bool cF99Strm2::SetName(void *arg)
 {
 	cF99Idx14 *s = (cF99Idx14 *)(pad + 0x20);
 	s->Slot14(arg);
@@ -137,11 +137,11 @@ bool cF99Strm2::ExportName(cF99Idx14 *s)
 struct cF99Exp8
 {
 	unsigned char pad[8];
-	bool Export8(cF99Idx14 *s);   // 0x0093862F
+	bool GetName(cF99Idx14 *s);   // 0x0093862F
 };
 
 #pragma code_seg(".text$0093862F")
-bool cF99Exp8::Export8(cF99Idx14 *s)
+bool cF99Exp8::GetName(cF99Idx14 *s)
 {
 	s->Slot14(pad + 8);
 	return true;

@@ -76,73 +76,73 @@ uint32_t cHitChannel::Release()
 #pragma code_seg(".text$0093ECC0")
 uint32_t cHitChannel::GetPan()
 {
-	return GetProperty(0xFF3EC880);
+	return GetRegisterVal(0xFF3EC880);
 }
 
 #pragma code_seg(".text$0093ECCE")
 bool cHitChannel::SetPan(uint32_t pan)
 {
-	return SetProperty(0xFF3EC880, pan, false);
+	return SetRegisterVal(0xFF3EC880, pan, false);
 }
 
 #pragma code_seg(".text$0093ECE4")
 uint32_t cHitChannel::GetFrequency()
 {
-	return GetProperty(0xFF099DB2);
+	return GetRegisterVal(0xFF099DB2);
 }
 
 #pragma code_seg(".text$0093ECF2")
 bool cHitChannel::SetFrequency(uint32_t frequency)
 {
-	return SetProperty(0xFF099DB2, frequency, false);
+	return SetRegisterVal(0xFF099DB2, frequency, false);
 }
 
 #pragma code_seg(".text$0093ED08")
 bool cHitChannel::SetVolume(uint32_t volume)
 {
-	return SetProperty(0xFF90AAC8, volume, false);
+	return SetRegisterVal(0xFF90AAC8, volume, false);
 }
 
 #pragma code_seg(".text$0093ED1E")
 uint32_t cHitChannel::GetVolume()
 {
-	return GetProperty(0xFF90AAC8);
+	return GetRegisterVal(0xFF90AAC8);
 }
 
 #pragma code_seg(".text$0093EFE0")
 uint32_t cHitChannel::GetValueAB623(uint32_t)
 {
-	return GetProperty(0xFFAAB623);
+	return GetRegisterVal(0xFFAAB623);
 }
 
 #pragma code_seg(".text$0093EFF0")
 bool cHitChannel::SetValueAB623(float value)
 {
-	return SetProperty(0xFFAAB623, (uint32_t)value, false);
+	return SetRegisterVal(0xFFAAB623, (uint32_t)value, false);
 }
 
 #pragma code_seg(".text$0093F012")
 uint32_t cHitChannel::GetValueA6A614(uint32_t)
 {
-	return GetProperty(0xFFA6A614);
+	return GetRegisterVal(0xFFA6A614);
 }
 
 #pragma code_seg(".text$0093F022")
 bool cHitChannel::SetValueA6A614(float value)
 {
-	return SetProperty(0xFFA6A614, (uint32_t)value, false);
+	return SetRegisterVal(0xFFA6A614, (uint32_t)value, false);
 }
 
 #pragma code_seg(".text$0093F044")
 bool cHitChannel::SetFlagCAA344(bool flag)
 {
-	return SetProperty(0xFFCAA344, flag, false);
+	return SetRegisterVal(0xFFCAA344, flag, false);
 }
 
 #pragma code_seg(".text$0093F05C")
 bool cHitChannel::GetFlagCAA344()
 {
-	return GetProperty(0xFFCAA344) ? true : false;
+	return GetRegisterVal(0xFFCAA344) ? true : false;
 }
 
 #pragma code_seg(".text$0093F06F")
@@ -350,21 +350,21 @@ bool cHitChannel::Kill()
 #pragma code_seg(".text$0093F96C")
 bool cHitChannel::Pause(bool)
 {
-	SetProperty(0x18, 1, false);
+	SetRegisterVal(0x18, 1, false);
 	return true;
 }
 
 #pragma code_seg(".text$0093F97F")
 bool cHitChannel::Unpause()
 {
-	SetProperty(0x18, 0, false);
+	SetRegisterVal(0x18, 0, false);
 	return true;
 }
 
 #pragma code_seg(".text$0093F990")
 bool cHitChannel::IsPaused()
 {
-	return GetProperty(0x18) != 0;
+	return GetRegisterVal(0x18) != 0;
 }
 
 #pragma code_seg(".text$0093FA19")
@@ -405,7 +405,7 @@ bool cHitChannel::IsLoaded()
 }
 
 #pragma code_seg(".text$0093F6BA")
-uint32_t cHitChannel::GetProperty(uint32_t id)
+uint32_t cHitChannel::GetRegisterVal(uint32_t id)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -425,7 +425,7 @@ uint32_t cHitChannel::GetProperty(uint32_t id)
 }
 
 #pragma code_seg(".text$0093F71B")
-float cHitChannel::GetFloatProperty(uint32_t id)
+float cHitChannel::GetRegisterFloat(uint32_t id)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)
@@ -445,7 +445,7 @@ float cHitChannel::GetFloatProperty(uint32_t id)
 }
 
 #pragma code_seg(".text$0093F7B4")
-bool cHitChannel::Get06(uint32_t id)
+bool cHitChannel::HasRegisterVal(uint32_t id)
 {
 	uint32_t key = id;
 	if (id <= 0xFF)

@@ -279,7 +279,7 @@ bool cSndConfig::AddDataBlock(const cIGZString &path)
 }
 
 #pragma code_seg(".text$009362C9")
-bool cSndConfig::RegisterFactory(uint32_t key, const cIGZString &clsidText)
+bool cSndConfig::ProcessDBSegmentsEntryCreate(uint32_t key, const cIGZString &clsidText)
 {
 	uint32_t clsid = RZStringToULong(clsidText.ToChar());
 	cRZAutoRefCount<cISndFactory> factory;
@@ -314,7 +314,7 @@ public:
 };
 
 #pragma code_seg(".text$009364FA")
-void __cdecl ApplyEntry(cRZString *key, cRZString *value, void *context)
+void __cdecl IniFileCallbackSndDataSourceEntry(cRZString *key, cRZString *value, void *context)
 {
 	uint32_t sectionId = (uint32_t)context;
 	cRZString text(*value, 0, (uint32_t)-1);
@@ -331,7 +331,7 @@ void __cdecl ApplyEntry(cRZString *key, cRZString *value, void *context)
 }
 
 #pragma code_seg(".text$00936D7B")
-bool cSndConfig::LoadTrackDataBlocks()
+bool cSndConfig::InitTrackDataBlocks()
 {
 	tSndEntryMap entries;
 	cRZString section("TrackDataBlocks");
@@ -347,7 +347,7 @@ bool cSndConfig::LoadTrackDataBlocks()
 }
 
 #pragma code_seg(".text$009369F6")
-bool cSndConfig::LoadHitManTypeGroups()
+bool cSndConfig::InitHitManTypeGroups()
 {
 	cSoundLogServicePtr service;
 	tSndEntryMap entries;
@@ -371,7 +371,7 @@ bool cSndConfig::LoadHitManTypeGroups()
 }
 
 #pragma code_seg(".text$009368ED")
-void __cdecl CollectSndCreator(cRZString *key, cRZString *value, void *context)
+void __cdecl IniFileCallbackSndDataSourceCreators(cRZString *key, cRZString *value, void *context)
 {
 	cRZString rest(*value, 0, (uint32_t)-1);
 	cRZString first(rest.SplitToken(","));
@@ -386,7 +386,7 @@ void __cdecl CollectSndCreator(cRZString *key, cRZString *value, void *context)
 }
 
 #pragma code_seg(".text$009373D6")
-bool cSndConfig::LoadResourceFactories()
+bool cSndConfig::InitResourceFactories()
 {
 	tSndEntryMap entries;
 	cRZString section("ResourceFactories");
@@ -405,7 +405,7 @@ bool cSndConfig::LoadResourceFactories()
 }
 
 #pragma code_seg(".text$009374A4")
-bool cSndConfig::LoadPackedDbSegments()
+bool cSndConfig::InitPackedDBSegments()
 {
 	tSndEntryMap entries;
 	cRZString section(cRZString("PackedDbSegments"), 0, (uint32_t)-1);
@@ -414,7 +414,7 @@ bool cSndConfig::LoadPackedDbSegments()
 	{
 		uint32_t key = it->first;
 		cRZString value(it->second, 0, (uint32_t)-1);
-		AddPackedDbSegment(key, value);
+		ProcessPackedDBSegmentEntry(key, value);
 	}
 	return true;
 }
@@ -424,7 +424,7 @@ bool cSndConfig::LoadPackedDbSegments()
 // one packed database segment: "class ID;list section;path"; loads the segment, registers it with
 // the sound services and collects the ids that the list section names
 #pragma code_seg(".text$00936E6D")
-bool cSndConfig::AddPackedDbSegment(uint32_t key, const cRZString &text)
+bool cSndConfig::ProcessPackedDBSegmentEntry(uint32_t key, const cRZString &text)
 {
 	uint32_t clsid = RZStringToULong(text.ToChar());
 	cRZString section(text, 0, (uint32_t)-1);
