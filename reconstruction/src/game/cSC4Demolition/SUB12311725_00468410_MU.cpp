@@ -9,34 +9,13 @@
 struct cS3DVector3 { float x, y, z; };
 
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4Occupant.h"
+#include "cISC4LotManager.h"
 
-class cISC4Occupant;
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList;
 
-class cISC4Occupant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint32_t GetType();   // +0x1C
-	virtual void GetPosition(cS3DVector3 *position);   // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual bool CanRemove(int flag);   // +0x38
-};
-class cISC4BuildingOccupant : public cIGZUnknown
-{
-public:
-	virtual cISC4Occupant *AsOccupant();   // +0x0C
-};
-class cISC4LotConfiguration
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool IsCompatibleWithWater();   // +0x38
-};
 class cISC4Lot : public cIGZUnknown
 {
 public:
@@ -61,20 +40,6 @@ public:
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual cISC4BuildingOccupant *GetBuilding();   // +0xC0
 	virtual void GetLotOccupants(tOccupantList *occupants);   // +0xC4
-};
-class cISC4LotManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, int unused);   // +0x18
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **lot, int a, int b, int c);   // +0x58
-	virtual void vfn_0x5C();
-	virtual void DeleteLot(cISC4Lot *lot);   // +0x60
 };
 extern cISC4LotManager *gLotManager;   // 0x00B43D08
 
@@ -271,7 +236,7 @@ static __declspec(noinline) void RebuildLotCells(cISC4Lot *lot, bool clearZone, 
 				if (zoneManager->GetZoneType(x, z) == zoneType)
 				{
 					cISC4Lot *newLot;
-					lotManager->CreateLot(x, z, 1, 1, facing, &newLot, 0, 0, 0);
+					lotManager->CreateLotIfPossible(x, z, 1, 1, facing, &newLot, 0, 0, 0);
 					if (newLot)
 						newLot->Release();
 				}

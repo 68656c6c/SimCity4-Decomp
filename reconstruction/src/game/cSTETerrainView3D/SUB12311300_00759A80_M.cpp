@@ -2,6 +2,7 @@
 #include <list>
 #include <new>
 #include "gzcom.h"
+#include "cISC4Occupant.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -50,12 +51,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
-class cISC4Occupant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint32_t GetType();   // +0x1C
-};
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > tOccupantList;
 
 struct tCellPoint { int x, z; };

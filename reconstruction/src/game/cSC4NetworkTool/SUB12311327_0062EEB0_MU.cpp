@@ -5,6 +5,7 @@ typedef unsigned char uint8_t; typedef unsigned int uint32_t;
 #include <vector>
 #include <list>
 #include <algorithm>
+#include "cISC4Occupant.h"
 #define SLOT(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
@@ -32,15 +33,6 @@ struct tColumnExtent
 };
 struct cTriangleIndices { long a, b, c; };
 
-class cISC4Occupant
-{
-public:
-	SLOT(00)
-	virtual uint32_t AddRef();                                       // +0x04
-	virtual uint32_t Release();                                      // +0x08
-	SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c)
-	virtual void GetPosition(cS3DVector3 *position);                 // +0x20
-};
 class cISC4NetworkOccupant
 {
 public:

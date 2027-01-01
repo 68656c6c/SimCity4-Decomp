@@ -16,6 +16,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISC43DRender.h"
 #include "cISC4Nation.h"
+#include "cISC4RegionalCity.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -175,32 +176,6 @@ public:
 	virtual void Blt(cIGZBuffer *image, const cRZRect &from, const cRZRect &to);   // +0x98
 };
 cIGZCOM *RZGetCOM();                                             // 0x0090DDF1
-class cISC4RegionalCity
-{
-public:
-	SLOT(0x00)
-	virtual void AddRef();                                       // +0x04
-	virtual void Release();                                      // +0x08
-	SLOT(0x0c) SLOT4(0x1) SLOT(0x20) SLOT(0x24)
-	virtual int GetResidentialPopulation();                      // +0x28
-	virtual int GetCommercialPopulation();                       // +0x2c
-	virtual int GetIndustrialPopulation();                       // +0x30
-	SLOT(0x34)
-	virtual char GetMayorRating();                               // +0x38
-	virtual int GetDifficulty();                                 // +0x3c
-	SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80)
-	virtual void GetCityName(cIGZString &name);                  // +0x84
-	SLOT(0x88)
-	virtual void GetMayorName(cIGZString &name);                 // +0x8c
-	SLOT4(0x9) SLOT(0xa0) SLOT(0xa4) SLOT(0xa8)
-	virtual bool GetEstablished();                               // +0xac
-	SLOT4(0xb) SLOT(0xc0) SLOT(0xc4)
-	virtual double GetBudget();                                  // +0xc8
-	SLOT(0xcc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf) SLOT(0x100)
-	virtual int GetTutorialGUID();                                 // +0x104
-	SLOT(0x108)
-	virtual bool IsTutorial();                                // +0x10c, the name is a guess
-};
 class cISC4Region
 {
 public:
@@ -861,13 +836,13 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
             window->SetCaption(mayorName);
         window = signpost->GetChildWindowFromIDRecursive(0x6c06f4a0);
         if (window)
-            window->SetFlag(1, city->GetDifficulty() == 0);
+            window->SetFlag(1, city->GetDifficultyLevel() == 0);
         window = signpost->GetChildWindowFromIDRecursive(0xac06f4c4);
         if (window)
-            window->SetFlag(1, city->GetDifficulty() == 1);
+            window->SetFlag(1, city->GetDifficultyLevel() == 1);
         window = signpost->GetChildWindowFromIDRecursive(0xcc06f4cf);
         if (window)
-            window->SetFlag(1, city->GetDifficulty() == 2);
+            window->SetFlag(1, city->GetDifficultyLevel() == 2);
         window = signpost->GetChildWindowFromIDRecursive(0x4a552002);
         if (window)
         {
@@ -894,19 +869,19 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
         cIGZWin *residentialWindow = signpost->GetChildWindowFromIDRecursive(0x4a552003);
         if (residentialWindow)
         {
-            language->MakeNumberString(city->GetResidentialPopulation(), number);
+            language->MakeNumberString(city->GetPopulation(), number);   // shown as the residential population
             residentialWindow->SetCaption(number);
         }
         cIGZWin *commercialWindow = signpost->GetChildWindowFromIDRecursive(0x4a552004);
         if (commercialWindow)
         {
-            language->MakeNumberString(city->GetCommercialPopulation(), number);
+            language->MakeNumberString(city->GetCommercialJobs(), number);
             commercialWindow->SetCaption(number);
         }
         cIGZWin *industrialWindow = signpost->GetChildWindowFromIDRecursive(0x4a552005);
         if (industrialWindow)
         {
-            language->MakeNumberString(city->GetIndustrialPopulation(), number);
+            language->MakeNumberString(city->GetIndustrialJobs(), number);
             industrialWindow->SetCaption(number);
         }
         scale = city->GetMayorRating() * 0.005 + 0.5;

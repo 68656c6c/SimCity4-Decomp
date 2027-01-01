@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "cISTETerrain.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -63,7 +64,6 @@ struct sParticle_005B71E0
 	char pad_0x01[0xb];
 	cS3DVector3 position;     // +0x0c
 };
-struct cISTETerrain_005B71E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual float GetAltitude(float x, float z); };           // +0x34
 struct cISC4SeaportDeveloper_005B71E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual uint8_t vfn_0x40(int cellX, int cellZ); };  // +0x40
 struct cISC4City_005B71E0
 {
@@ -84,7 +84,7 @@ public:
 	char pad_0x28[0x9c];
 	cS3DTransform_005B71E0 transform;                // +0xc4
 	char pad_0xfc[0xf4];
-	cISTETerrain_005B71E0 *terrain;                  // +0x1f0
+	cISTETerrain *terrain;                  // +0x1f0
 	float citySizeX;                        // +0x1f4
 	float citySizeZ;                        // +0x1f8
 	float baseAltitude;                     // +0x1fc

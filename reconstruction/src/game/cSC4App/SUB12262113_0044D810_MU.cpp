@@ -13,6 +13,7 @@
 #include "cIGZFont.h"
 #include "cIGZFramework.h"
 #include "cIGZGraphicSystem.h"
+#include "cISC4App.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 cIGZCOM *RZGetCOM_0044D810();   // 0x0090DDF1
@@ -186,22 +187,6 @@ bool RZFileRemove_0044D810(const cIGZString &path);                             
 int SC4ExtractResourceToFile_0044D810(const cGZPersistResourceKey &key, const cRZString &path);          // 0x005DBDC0
 bool SC4LoadString_0044D810(cIGZString *text, uint32_t group, uint32_t instance, int unknown);           // 0x00603040
 
-class cISC4App_0044D810 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
-	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810(); virtual void vfn_0x38_0044D810();
-	virtual void vfn_0x3C_0044D810(); virtual void vfn_0x40_0044D810(); virtual void vfn_0x44_0044D810(); virtual void vfn_0x48_0044D810(); virtual void vfn_0x4C_0044D810(); virtual void vfn_0x50_0044D810();
-	virtual void vfn_0x54_0044D810(); virtual void vfn_0x58_0044D810(); virtual void vfn_0x5C_0044D810(); virtual void vfn_0x60_0044D810(); virtual void vfn_0x64_0044D810(); virtual void vfn_0x68_0044D810();
-	virtual void vfn_0x6C_0044D810(); virtual void vfn_0x70_0044D810(); virtual void vfn_0x74_0044D810(); virtual void vfn_0x78_0044D810(); virtual void vfn_0x7C_0044D810(); virtual void vfn_0x80_0044D810();
-	virtual void vfn_0x84_0044D810(); virtual void vfn_0x88_0044D810(); virtual void vfn_0x8C_0044D810(); virtual void vfn_0x90_0044D810(); virtual void vfn_0x94_0044D810(); virtual void vfn_0x98_0044D810();
-	virtual void vfn_0x9C_0044D810(); virtual void vfn_0xA0_0044D810(); virtual void vfn_0xA4_0044D810(); virtual void vfn_0xA8_0044D810(); virtual void vfn_0xAC_0044D810(); virtual void vfn_0xB0_0044D810();
-	virtual void vfn_0xB4_0044D810(); virtual void vfn_0xB8_0044D810(); virtual void vfn_0xBC_0044D810(); virtual void vfn_0xC0_0044D810(); virtual void vfn_0xC4_0044D810(); virtual void vfn_0xC8_0044D810();
-	virtual void vfn_0xCC_0044D810(); virtual void vfn_0xD0_0044D810();
-	virtual void GetDataDirectory_0044D810(cRZString &directory, bool create);   // +0xD4
-	virtual void vfn_0xD8_0044D810();
-	virtual void GetPluginDirectory_0044D810(cRZString &directory);   // +0xDC
-};
 class cSC4AppBase00_0044D810 : public cIGZUnknown
 {
 public:
@@ -211,7 +196,7 @@ public:
 };
 class cSC4AppBase04_0044D810 { public: virtual void vfn_0x00_0044D810(); };
 class cSC4AppBase08_0044D810 { public: virtual void vfn_0x00_0044D810(); };
-class cSC4App_0044D810 : public cSC4AppBase00_0044D810, public cSC4AppBase04_0044D810, public cSC4AppBase08_0044D810, public cISC4App_0044D810
+class cSC4App_0044D810 : public cSC4AppBase00_0044D810, public cSC4AppBase04_0044D810, public cSC4AppBase08_0044D810, public cISC4App
 {
 public:
 	void SetupWinCtrlMgr();
@@ -278,11 +263,11 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 		}
 
 		// the font styles come from FontStyle.ini, or from the copy in the game's resources
-		GetPluginDirectory_0044D810(stylePath);
+		GetPluginDirectory(stylePath);
 		stylePath += "FontStyle.ini";
 		if (!RZFileExists_0044D810(stylePath))
 		{
-			GetDataDirectory_0044D810(stylePath, false);
+			GetDataDirectory(stylePath, 0);
 			stylePath += "FontStyle.ini";
 		}
 		if (!RZFileExists_0044D810(stylePath))

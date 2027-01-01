@@ -9,6 +9,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(tan)
 
 struct tBridgeType_006269C0                               // 0x178 bytes
@@ -180,12 +181,6 @@ public:
 	SLOT(0x2c) SLOTS4(0x3) SLOTS4(0x4) SLOTS4(0x5) SLOTS4(0x6) SLOTS4(0x7)
 	virtual void vfn_0x80(cSC4NetworkPreview *preview, int, int);
 };
-class cISTETerrain : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float CellSize();                    // +0x18
-};
 extern cIGZApp *gApp_006269C0;                            // 0x00B43C94
 extern cISC4Renderer *gRenderer_006269C0;                 // 0x00B43DD0
 extern cISC4City *gCity_006269C0;                         // 0x00B43CEC
@@ -298,7 +293,7 @@ bool cSC4NetworkTool::Init()
 		if (mTerrain)
 		{
 			mTerrain->AddRef();
-			mCellSize = mTerrain->CellSize();
+			mCellSize = mTerrain->CellWidth();
 		}
 		mOccupantManager = gOccupantManager_006269C0;
 		if (mOccupantManager)

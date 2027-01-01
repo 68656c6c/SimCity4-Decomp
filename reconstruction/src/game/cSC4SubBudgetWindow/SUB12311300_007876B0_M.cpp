@@ -1,6 +1,7 @@
 // cSC4SubBudgetWindow::initValues (0x007876B0): fills a budget window with the income and expense rows of its departments.
 #include <string>
 #include <vector>
+#include "cISC4City.h"
 typedef unsigned int uint32_t;
 
 // codegen-only: novtable, the binary has no vtable store for the interface bases
@@ -327,63 +328,6 @@ public:
 	virtual void GetAllGroups(std::vector<cSC4BudgetGroup>& groups);   // 0x74
 	virtual void vfn_0x78();
 	virtual void GetDepartmentBudgetsInGroup(uint32_t groupID, std::vector<cISC4DepartmentBudget*>& departments);   // 0x7c
-};
-class cISC4City
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual void vfn_0x94();
-	virtual void vfn_0x98();
-	virtual void vfn_0x9c();
-	virtual void vfn_0xa0();
-	virtual void vfn_0xa4();
-	virtual void vfn_0xa8();
-	virtual void vfn_0xac();
-	virtual void vfn_0xb0();
-	virtual void vfn_0xb4();
-	virtual void vfn_0xb8();
-	virtual void vfn_0xbc();
-	virtual void vfn_0xc0();
-	virtual void vfn_0xc4();
-	virtual void vfn_0xc8();
-	virtual void vfn_0xcc();
-	virtual cISC4BudgetSimulator* GetBudgetSimulator();   // 0xd0
 };
 class cISC4Simulator
 {
