@@ -154,6 +154,78 @@ independent pairs, are in `work/libmap/filetree_mac.tsv` (alfrothull, issue #169
 `python tools/filetree.py build <mac64_symbols.zip>`. `[lib]/object` entries are object names of placed libraries and `EAMad/`
 is our own folder; neither is an original path.
 
+## Which directory each source belongs in
+
+`work/libmap/sources.py` gives every integrated source the original directory of its functions, for tasks LR08 to LR21:
+
+- `work/libmap/sources.tsv`: one row per source: directory, task, evidence, confidence, the original file where a content pair names it, and a remark.
+- `work/libmap/sources_open.tsv`: function by function, the sources with a reason for a look, whatever their confidence: functions in several libraries or directories, edges, no library known, a pair that
+  contradicts its surroundings. Most sources of low confidence are not in it, so check both before a move.
+- `work/libmap/segments.tsv`: the stretches of one directory in link order. It is finer than `libs.tsv`, which needs 31 neighbouring pairs for a block.
+
+`./sc4 filetree where` answers for one address and takes its pair first. This table answers for a whole source and compares each pair with its surroundings. It has its own rules
+for that, because `filetree` gives no answer by position where an address has a pair. Of the 16,047 sources both give the same directory for 15,385 and another directory of the same library
+for 30. `filetree` gives none for 533. They name different libraries for 99, mostly where a pair contradicts its surroundings.
+
+Only the evidence "content pair" says something about the source itself. Every other kind is a guess. All directories and files in the tables are in
+`mac64_tree.tsv`. Run the script again when sources or pairs change; `--check` shows whether the tables are current.
+
+| Confidence | Sources of LR08 to LR21 | Evidence |
+|---|---|---|
+| high | 7,734 | content pair in the library of its surroundings |
+| medium | 6,569 | content pair of a template or of a body that several functions share, low-limit pair (`more_pairs.tsv`), position-only pair, or at most 30 unpaired functions between two content pairs of one directory |
+| low | 1,744 | longer runs without pairs, weaker clues (class names, position-only pairs, shared headers), between two directories or libraries, functions in several libraries or partly without one, no function in `decompiled.txt` |
+
+425 sources have no library yet; 627 are third-party or Intel code (LR01 to LR07) and 42 belong to GZLua5 (LR23).
+
+920 of the sources of LR08 to LR21 have only template code or code that the compiler makes by itself; the remark says so. For them the directory means: the linker
+took the copy from an object of this library. The code itself can come from a header of another one.
+
+**How often the position is right** (`work/libmap/measure_sources.py`): one content pair in five was hidden and placed from the others. The pairs themselves partly used
+the position, so the last column counts only hidden pairs that were also found without source file, neighbours and table slot
+([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)). Template functions are left out.
+
+| Hidden pairs | Right library | Right directory | Right library, independent pairs only |
+|---|---|---|---|
+| all placed (10,457 of 10,487) | 99.7% | 99.3% | 99.7% of 6,306 |
+| between content pairs (10,116) | 99.9% | 99.8% | 99.9% of 6,095 |
+| between distant content pairs (183) | 97.8% | 97.8% | 98.1% of 104 |
+| between weaker clues (51) | 100.0% | 98.0% | 100.0% of 28 |
+| between two directories of one library (61) | 100.0% | 59.0% | 100.0% of 45 |
+| between two libraries (46) | 65.2% | 65.2% | 73.5% of 34 |
+| at most 10 functions from another library (419) | 95.9% | 95.7% | 95.9% of 245 |
+
+EASnd is the weak one for directories: 86.4% right in this run, because its `cmn`, `mix` and `win` files alternate. With stretches of 20 pairs hidden at once, the
+library is right for 99.8% of 10,162. A second check uses no pair of the function itself: of 1,601 unpaired functions that lie between content pairs and whose class is known from one directory, 95.6%
+lie in that library. The measurement covers functions near pairs. It says nothing about the areas below, and it leaves out template code: of 120 paired template
+functions, 108 lie in the library of their Mac file, which is only one of those that use them.
+
+**What the segments change in the table above**
+
+- 0x8480C0-0x864A90 (LR28) is very likely GZDraw: 18 position-only pairs there are `nGZDrawSoftRender::cBlitter` functions, and 442 of the 464 sources include `GZDrawSoftRender.h`, a header of this project. That is not proof: most of these sources are `low` in the table.
+- Small libraries of their own: GZFrame/Graphic/RZDrawSupport (0x8D6CF0-0x8D9900), GZFrame/Game/GZScript (0x944462-0x945229), and the counterpart of the Mac directory
+  GZFrame/Rizzo/RizzoUnix (0x89068A-0x892B08; the name of the Windows directory is unknown).
+- SC4000App (LR30): each of the three blocks has its own, mostly alphabetical run of file names. The first has the application, lots and tools (`SC424HourClock` to `WinSC4App`), the second
+  only `STE*` (terrain), the third drawing and the view (`SC43DRender` to `SC4ViewUtilities`). The second block of SC4Sim has only the ordinances. That fits separate libraries on Windows. The Mac tree has one folder for all of SC4000App, so
+  the table gives all three blocks the directory `SC4000/SC4000App/source`.
+- GZWWW starts near 0x8F673E, not at 0x8D9470.
+
+**Areas without a known library** (the 425 sources). The last column is what names and texts in part of these sources show; it was not checked source by source.
+
+| Range | Sources | What is there |
+|---|---|---|
+| 604BC0-605000 | 19 | tiny functions between SC4Lib and SC4Networks |
+| 80EB80-818400 | 106 | `cSC4MadCowPlayerWin` with a video and an audio decoder, then HTTP and FTP code, perhaps of RZNetwork |
+| 823EF4-825888 | 16 | the EA MAD decoder (LR29) and three more |
+| 8747B0-8791A6 | 41 | a sound system for Windows, with EAX |
+| 87C1B0-87FA00 | 14 | the OpenGL driver `nSGLGL::cGDriver` |
+| 88F8D0-89064D, 892C50-8933C0 | 10 | timers and processor speed, next to the RizzoUnix counterpart |
+| 89D610-8AE16E | 59 | font code, probably FreeType: the last three published pairs before it (two are candidates) and one low-limit pair inside it (8A1A4A) are in `GZFrame/Graphic/GZFont/Freetype2/src`; the executable has no "FreeType" string |
+| 8D9930-8F4530 | 120 | a software driver for the DirectX 7 interface, with its own assembler and DirectDraw |
+| 94A079-94AEAE | 13 | an MP3 decoder and wave streams |
+| 984F9A-985690 | 8 | `cGZThreadService` |
+| other edges and single functions | 19 | |
+
 ## Rules for moving files
 
 1. **Evidence first.** A move says what shows it: compile record, placed object, or Mac pairs with content clues.
@@ -197,20 +269,20 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR06 | zlib and jpeg-6a | placed objects | open |
 | LR07 | STLport, CRT (libcmt, pa_um, ircmt) and scion | placed objects | open |
 | **Directory level** | | | |
-| LR08 | SC4Advisors, SC4Disasters (43 files) | Mac pairs, link order | open |
-| LR09 | SC4Audio, SCLua, S3DLib (29) | Mac pairs, link order | open |
-| LR10 | SC4Networks (38) | Mac pairs, link order | open |
-| LR11 | SC4Automata (32) | Mac pairs, link order | open |
-| LR12 | SC4Effects, SC4Res (42) | Mac pairs, link order | open |
-| LR13 | SC4Lib (43) | Mac pairs, link order | open |
-| LR14 | SC4Sim (46) | Mac pairs, link order | open |
-| LR15 | SC4UI (45) | Mac pairs, link order | open |
-| LR16 | SC4000App, all three blocks (80) | Mac pairs, link order | open |
-| LR17 | GZWin (35) | Mac pairs, link order | open |
-| LR18 | Rizzo, GZWWW, Gonzo (44) | Mac pairs, link order | open |
-| LR19 | Graphic libraries | Mac pairs, link order | open |
-| LR20 | Sound libraries and EASnd | Mac pairs, link order | open |
-| LR21 | Persist, Net, Game, Tools, Gimex | Mac pairs, link order | open |
+| LR08 | SC4Advisors, SC4Disasters (43 files) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR09 | SC4Audio, SCLua, S3DLib (29) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR10 | SC4Networks (38) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR11 | SC4Automata (32) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR12 | SC4Effects, SC4Res (42) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR13 | SC4Lib (43) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR14 | SC4Sim (46) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR15 | SC4UI (45) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR16 | SC4000App, all three blocks (80) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR17 | GZWin (35) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR18 | Rizzo, GZWWW, Gonzo (44) | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR19 | Graphic libraries | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR20 | Sound libraries and EASnd | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
+| LR21 | Persist, Net, Game, Tools, Gimex | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
 | **Individual files** | | | |
 | LR22 | Files of SC4Advisors, SC4Disasters, SC4Networks, SC4Audio (direct content pairs only) | Mac pairs | open |
 | LR23 | Files of GZLua5 | Mac pairs, placed objects | open |
@@ -218,11 +290,11 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR25 | Interpolated functions, marked as guesses, in a generated table | link order | open |
 | **More evidence** | | | |
 | LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)) | - | done (1 Jan 2027, alfrothull) |
-| LR32 | Files for the 330 addresses that only the independent pairing has; look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
+| LR32 | Files for the 330 addresses that only the independent pairing has (17 of them were wrong and are taken out, see `more_pairs.tsv`); look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
 | LR33 | Shared headers at their Mac paths (`Interface/` first) | `mac64_tree.tsv` | open |
 | LR27 | Check the `external/` material for file or library information | - | open |
 | **Unassigned areas** | | | |
-| LR28 | 0x8480C0-0x864A90: which library or libraries | - | open |
+| LR28 | 0x8480C0-0x864A90: which library or libraries | - | very likely GZDraw, see above |
 | LR29 | Where the EA MAD decoder belongs: own library or GZDraw | - | open |
 | LR30 | Why SC4000App has three blocks (the Mac tree has one `SC4000App/source` folder, no subfolders) | - | open |
 | LR31 | The other game and framework functions with no assignment | - | open |

@@ -1,0 +1,223 @@
+# More pairs with the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1), by alfrothull (issue #169, pairs_without_position.tsv of 1 Jan 2027).
+# Found from texts, constants, calls, callers and size only, without the source file, the neighbours and the table slot, and with a lower limit than
+# names/mac64_pairs.tsv. Only the rows that those tables do not have, or have only as a candidate or a position-only pair.
+# Left out: templates, and 18 rows that turned out wrong when they were compared with their code:
+# 00557290 00602190 006D5AE0 00700E60 007C2EB0 0084BD40 00876894 0087C4C0 0087D670 0088FF4E 00892EA0 008DBBE0 008DBF70 008FBDBD 0090AE54 0090B9E7 0090FD90 0094309C.
+# A candidate for the directory only, not for names.
+va	mac_name	source_file	score	clues
+0040B760	LUAExtension_unlock_reward_building(lua_State*)	SC4000/SC4Advisors/source/SC4AdviceAPI.cpp	29.7	calls,text
+00420540	cSC4AdvisorUIImageWinProc::Shutdown(cIGZWin*)	SC4000/SC4Advisors/source/SC4AdvisorUIImageWinProc.cpp	9.6	callers
+00426F60	cSC4MySim::ReturnHome()	SC4000/SC4Advisors/source/SC4MySim.cpp	9.2	calls
+0042F700	cSC4MySimBalloonAdvice::GetTrigger() const	SC4000/SC4Advisors/source/SC4MySimBalloonAdvice.cpp	9.7	calls
+0043D1D0	cSC4MyStreetSim::Read(cIGZIStream&)	SC4000/SC4Advisors/source/SC4MyStreetSim.cpp	10.1	calls
+0043D390	cSC4MyStreetSim::simulate_month()	SC4000/SC4Advisors/source/SC4MyStreetSim.cpp	9.4	calls
+00449070	cSC4App::ReadPreferences()	SC4000/SC4000App/source/SC4App.cpp	36.5	calls,constant
+00449EA0	cSC4App::GetUserPluginDirectory(cIGZString&)	SC4000/SC4000App/source/SC4App.cpp	12.1	text
+004544C0	cSC4App::Quit()	SC4000/SC4000App/source/SC4AppLoadSave.cpp	14.1	calls
+00455060	cSC4App::DoMessage(cIGZWin*, cGZMessage&)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	31.9	calls,constant
+00460F80	SC4GetCOMDirector()	SC4000/SC4000App/source/SC4COMDirector.cpp	16.0	callers,calls
+00466A90	cSC4Demolition::DoDemolishOccupantEffect(cISC4Occupant*, unsigned int, cISC4Lot*, bool, int, int)	SC4000/SC4000App/source/SC4Demolition.cpp	52.3	calls,constant
+0046FD50	cSC4FeatureManager::Init()	SC4000/SC4000App/source/SC4FeatureManager.cpp	9.8	calls
+00470B50	cRZDate::cRZDate(unsigned int, unsigned int, unsigned int)	GZFrame/Rizzo/source/RZDate.cpp	37.2	callers
+004936A0	cSC4ModelMaker::DeferredOccupantOperation::DeferredOccupantOperation(cISC4Occupant*, cSC4ModelMaker::DeferredOccupantOperation::OperationType)	SC4000/SC4000App/source/SC4ModelMaker.cpp	39.9	callers
+00493D60	cSC4ModelMaker::DoLotStateChanged(cISC4Lot*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ModelMaker.cpp	11.2	callers,calls
+0049A430	cSC4WinNetworkLotEditor::Close(bool, bool)	SC4000/SC4000App/source/SC4NetworkLotEditor.cpp	20.7	calls
+004CC240	cSC4ViewInputControlQuery::SetOrGetControlValue(cIGZWin*, unsigned int, bool, cSC4ViewInputControlQuery::tCellInfo*)	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	38.3	calls
+004EAAA0	IterateOccupantsOnInitCallback(cISC4Occupant*, void*)	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	9.6	calls
+004F04D0	IterateFireOccupantsOnInitCallback(cISC4Occupant*, void*)	SC4000/SC4Audio/source/SC4AudioEventHandlerDisasterFire.cpp	9.6	calls
+004F1470	cSC4AudioListener::HandleCheatCodeMessage(cIGZMessage2*)	SC4000/SC4Audio/source/SC4AudioListener.cpp	9.8	callers,constant
+004F21B0	_EnableWindow(cIGZWin*, unsigned int, bool)	SC4000/SC4Audio/source/SC4AudioPreferences.cpp	19.1	callers,constant
+004F44C0	cSC4AudioPreferencesWinProc::InitDialog()	SC4000/SC4Audio/source/SC4AudioPreferences.cpp	53.4	callers,calls,constant
+004FA260	tSound::SetPosition(cS3DVector3 const&)	SC4000/SC4Audio/source/SC4AudioSoundManager.cpp	15.1	calls
+004FA850	cSC4Aircraft::DoAnimationTick(unsigned int, float)	SC4000/SC4Automata/source/SC4Aircraft.cpp	9.7	calls
+004FA960	cSC4Automaton::TweenStruct::SetDesired(float, float)	SC4000/SC4Automata/source/SC4Pedestrian.cpp	30.1	callers
+00518A00	cSC4AutomataAttractor::SetAutomataGroups(std::__1::vector<unsigned int, std::__1::allocator<unsigned int>> const&)	SC4000/SC4Automata/source/SC4AutomataController.cpp	16.0	calls,constant
+00518A20	cSC4AutomataGenerator::SetAutomataGroups(std::__1::vector<unsigned int, std::__1::allocator<unsigned int>> const&)	SC4000/SC4Automata/source/SC4AutomataController.cpp	16.0	calls,constant
+0051D510	cSC4AutomataScriptSystem::sAttachController(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4AutomataScripts.cpp	14.5	calls,constant
+00523F20	cSC4Blimp::Init()	SC4000/SC4Automata/source/SC4Blimp.cpp	9.1	calls
+00525BC0	cSC4CitySituationManager::IsSituationAvailable(cISC4Occupant*) const	SC4000/SC4Automata/source/SC4CitySituationManager.cpp	20.5	constant
+0052BF00	cSC4CitySituationManager::HandleSituationCancelled()	SC4000/SC4Automata/source/SC4CitySituationManager.cpp	10.4	callers
+005385C0	cSC4Helicopter::InitInstance(int)	SC4000/SC4Automata/source/SC4Helicopter.cpp	11.3	callers,calls
+0056A310	cSC4Watercraft::Crash_RegressToPreviousLocation()	SC4000/SC4Automata/source/SC4Watercraft.cpp	12.6	callers
+0056D770	cISC4TrafficSimulator::FerryRouteInfo::FerryRouteInfo(cISC4TrafficSimulator::FerryRouteInfo const&)	SC4000/SC4Sim/source/SC4TrafficSimulator.cpp	27.9	callers,calls
+00570DF0	cSC4WatercraftManager::CreateFerry(std::__1::__hash_map_iterator<std::__1::__hash_iterator<std::__1::__hash_node<std::__1::__hash_value_type<cRZAutoRefCount<cISC4Lot>, cSC4WatercraftManager::FerryTerminalInformation>, void*>*>>, std::__1::__hash_map_iterator<std::__1::__hash_iterator<std::__1::__hash_node<std::__1::__hash_value_type<cRZAutoRefCount<cISC4Lot>, cSC4WatercraftManager::FerryTerminalInformation>, void*>*>>, std::__1::__wrap_iter<cSC4WatercraftManager::FerryRouteInformation*>)	SC4000/SC4Automata/source/SC4Watercraft.cpp	36.4	callers,calls,constant
+0057A720	cSC4DisasterInstanceFire::ProcessToastList()	SC4000/SC4Disasters/source/SC4DisasterManagerFire.cpp	12.8	callers,calls
+0057CA60	cSC4DisasterInstancePipeBurst::StartLeakAtCells(std::__1::vector<SC4Point<int>, std::__1::allocator<SC4Point<int>>> const&)	SC4000/SC4Disasters/source/SC4DisasterPipeBurst.cpp	15.6	callers,calls
+00595870	cSC4EffectsParser::QueryInterface(unsigned int, void**)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	13.2	constant
+005970E0	(anonymous namespace)::cParticleZoomCommand::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, cSC4EffectsParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	21.5	calls,text
+00598430	(anonymous namespace)::cDynamicParticleMassCommand::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, cSC4EffectsParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	30.1	calls,text
+005987D0	(anonymous namespace)::cShakeBaseTableCommand::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, cSC4EffectsParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	22.5	calls,text
+005988D0	cSC4EffectsParser::SetManager(cISC4EffectsManager*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	11.4	constant
+0059BF10	(anonymous namespace)::cParticleColorCommand::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, cSC4EffectsParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	14.7	calls,text
+0059ECB0	cSC4ParticlesDescriptionBase::~cSC4ParticlesDescriptionBase()	SC4000/SC4Effects/source/SC4ParticlesDescription.cpp	23.4	callers,calls
+005D1780	cSC4COMSerializer::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	10.7	constant
+005D38D0	cSC4COMSerializer::LoadClassObjects(unsigned int)	SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	67.5	calls,constant
+005D7E20	cSC4GlyphTextureManager::OnTick(unsigned int)	SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	13.0	calls,constant
+005D8570	cSC4GlyphTextureManager::StringToGlyphTextureArray(SC4GlyphAndFontInfo&, cIGZString&, std::__1::vector<cRZAutoRefCount<cISC4GlyphTextureInfo>, std::__1::allocator<cRZAutoRefCount<cISC4GlyphTextureInfo>>>&)	SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	10.8	calls
+005D97A0	SC4ReadGZPersistRef(cISC4DBSegmentIStream&, unsigned int, void**)	SC4000/SC4Lib/source/SC4LoadSave.cpp	9.6	callers
+005E0B20	cSC4LotBaseTextureOccupant::SetTextureSpecification(cISC4LotBaseTextureOccupant::LotBaseTextureSpecification const*, unsigned int, bool*)	SC4000/SC4Lib/source/SC4LotBaseTextureOccupant.cpp	16.7	calls
+005EDE90	cSC4PropPlacementPropertiesFactory::CreateInstance(unsigned int, unsigned int, void**)	SC4000/SC4Lib/source/SC4PropOccupant.cpp	12.8	constant
+005EE230	cSC4PropOccupant::TickSimulatorDate(cIGZDate const&)	SC4000/SC4Lib/source/SC4PropOccupant.cpp	10.0	constant
+005F0530	cSC4PropOccupantAutomataController::SetState(unsigned int)	SC4000/SC4Lib/source/SC4PropOccupant.cpp	9.4	calls
+005F7B50	cSC4TextDecalOccupant::SetTextColor(cS3DVector3)	SC4000/SC4Lib/source/SC4TextDecalOccupant.cpp	16.3	calls,constant
+005F82E0	cSC4TextDecalOccupant::SetText(cIGZString&)	SC4000/SC4Lib/source/SC4TextDecalOccupant.cpp	9.2	calls
+005F89F0	SC4GetDesktopDirectory(cIGZString&)	SC4000/SC4Lib/source/SC4Utility.cpp	11.0	callers,calls
+005FE940	cSCPropertyHolder::HasProperty(unsigned int) const	SC4000/SC4Lib/source/SCProperty.cpp	9.3	callers
+00604350	Bit1_RectTestAny(unsigned int const*, int, cRZRect const&)	SC4000/SC4Lib/source/SUBitmaps.cpp	18.8	callers
+00605450	GZCOM_CreatecSC4NetworkBridgeOccupant()	SC4000/SC4Networks/source/SC4NetworkBridgeOccupant.cpp	9.2	calls
+00619970	cSC4NetworkOccupant::GetComplexPieceOrigin(int&, int&)	SC4000/SC4Networks/source/SC4NetworkOccupant.cpp	12.2	constant
+00626860	cSC4NetworkTool::GetPlacementParams(cISC4NetworkTool::tPlacementParams&)	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	11.9	calls
+0063CBE0	cSC4NetworkTypeInfo::LoadPlacementParams(unsigned int)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	90.5	calls,constant
+00642220	(anonymous namespace)::ReadBridgeTypeInfo(cRZString const&, cRZString const&, void*)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	105.7	calls,constant
+00643580	cSC4NetworkTypeInfo::LoadBridgeTypes(cRZIniFile&, char const*, unsigned int, int)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	54.4	calls,text
+00644FD0	GetViewportPointIntersectionWithPlane(cISC4View3DWin*, int, int, float, float*)	SC4000/SC4Networks/source/SC4NetworkToolUI.cpp	34.1	callers,calls
+006476F0	cSC4NetworkTunnelOccupant::cSC4NetworkTunnelOccupant()	SC4000/SC4Networks/source/SC4NetworkTunnelOccupant.cpp	18.2	callers,constant
+0064FBF0	cSC4PowerLineTool::CellIsOccupiedByPowerLine(unsigned int, unsigned int, cISC4PowerLineOccupant*&)	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	14.7	callers,constant
+006542F0	cSC4UndergroundConnectionOccupant::ModelStateChanged()	SC4000/SC4Networks/source/SC4UndergroundConnectionOccupant.cpp	9.6	callers
+00655750	cSC4UndergroundConnectionOccupant::FindBuildingOccupant(int, int, cISC4Occupant*&)	SC4000/SC4Networks/source/SC4UndergroundConnectionOccupant.cpp	11.8	callers,constant
+0065ED80	cSC4VertexHtConstraintSatisfier::PickASolution(int&, float&, bool&)	SC4000/SC4Networks/source/SC4VertexHtConstraintSatisfier.cpp	10.7	callers
+0066E900	cSCPropertyView::tPropertyInfo::~tPropertyInfo()	SC4000/SC4Res/source/SCPropertyView.cpp	14.8	callers
+0068BB30	cSC4AuraSimulator::AddTransientEffect(float, float, float, float)	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	9.5	calls
+0068D700	ReadCurveProperty(cISCPropertyHolder*, unsigned int, cSC4ResponseCurve**)	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	19.3	callers,calls
+0069F360	cSC4CrimeSimulator::ComputeCriminalBase()	SC4000/SC4Sim/source/SC4CrimeSimulator.cpp	13.3	callers,calls
+0069FCF0	ParseFilterData(std::__1::vector<unsigned char, std::__1::allocator<unsigned char>>&, unsigned int&)	SC4000/SC4Sim/source/SC4CrimeSimulator.cpp	12.6	callers
+006AC860	cSC4PoliceHelicopterDispatchSource::Shutdown()	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	77.3	callers,constant
+006B16D0	cSC4FloraSimulator::DoDailySimulation()	SC4000/SC4Sim/source/SC4FloraSimulator.cpp	9.7	callers
+006BD750	cSC4LandValueSimulator::SetupAltitudeEffect()	SC4000/SC4Sim/source/SC4LandValueSimulator.cpp	13.6	callers,constant
+006D6040	cSC4PathFinder::SetupDistanceTables()	SC4000/SC4Sim/source/SC4PathFinder.cpp	9.9	callers
+006DFAF0	cSC4PoliceHelicopterDispatchSource::Release()	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	9.5	calls
+006E01E0	cSC4PoliceSimulator::IsJail(cISC4Occupant*) const	SC4000/SC4Sim/source/SC4PoliceSimulator.cpp	11.6	constant
+006E0780	cSC4PoliceSimulator::BeginStrike(cISC4Occupant*)	SC4000/SC4Sim/source/SC4PoliceSimulator.cpp	12.1	constant
+006E0830	cSC4PoliceSimulator::EndStrike()	SC4000/SC4Sim/source/SC4PoliceSimulator.cpp	12.0	constant
+007038B0	cSC4Simulator::SimulateAgents()	SC4000/SC4Sim/source/SC4Simulator.cpp	12.7	callers,calls
+00727F90	cSC4WeatherSimulator::UpdateMoisture(SC4Rect<int> const&)	SC4000/SC4Sim/source/SC4WeatherSimulator.cpp	9.1	calls
+00735820	cSTEOverlayManager::cOverlay::cOverlay(cSTEOverlayManager::cOverlay const&)	SC4000/SC4000App/source/STEOverlayManager.cpp	14.8	callers,calls
+00739490	cSTEOverlayManager::Update(SC4DrawContext*)	SC4000/SC4000App/source/STEOverlayManager.cpp	10.2	calls
+0073C9A0	cSTEOverlayManager::AddOverlay(unsigned int, cRZRect const&, cS3DMatrix4 const&, std::__1::bitset<8ul>)	SC4000/SC4000App/source/STEOverlayManager.cpp	11.5	calls
+00743210	cSTETerrain::MarkRegion(int, bool (cSTETerrain::*)(int) const, bool (cSTETerrain::*)(int) const, unsigned short)	SC4000/SC4000App/source/STETerrain.cpp	16.7	callers
+0074C6E0	cSC4WinRegionView::GetSelectedCity() const	SC4000/SC4UI/source/SC4WinRegionView.cpp	9.2	callers
+0074C800	cSTETerrain::ReadMiscTexturesForTerrainTypes(cRZIniFile&)	SC4000/SC4000App/source/STETerrain.cpp	12.0	callers,calls
+00756000	cSTETerrainView3D::SetWaterColorUpdateRect(SC4Rect<int> const*)	SC4000/SC4000App/source/STETerrainView3D.cpp	24.5	callers,calls
+007637F0	cSC4BudgetUIExpenseWinProc::SaveChanges()	SC4000/SC4UI/source/SC4BudgetUIExpenseWinProc.cpp	12.9	callers
+0076D080	cSC4GraphsViewWinProc::~cSC4GraphsViewWinProc()	SC4000/SC4UI/source/SC4GraphsViewWinProc.cpp	9.2	calls
+007745C0	cSC4PickSimWinProc::EndDialog()	SC4000/SC4UI/source/SC4PickSimWinProc.cpp	13.1	callers,calls
+00775BE0	SC4InsertNumberIntoString(cRZString&, long long)	SC4000/SC4UI/source/SC4PickSimWinProc.cpp	13.0	callers,calls
+00778C10	SC4DisplayImportCityDialog(cIGZWin*, int, int, int&, int&, int&, cRZString&)	SC4000/SC4UI/source/SC4RegionDialogs.cpp	30.1	calls,constant
+0079C5C0	cSC4WinGenTransparent::IsPointInWindowWindowCoordinates(int, int) const	SC4000/SC4UI/source/SC4WinGenTransparent.cpp	24.4	calls,constant
+0079DE40	cSC4WinMapView::IsVisible() const	SC4000/SC4UI/source/SC4WinMapView.cpp	11.4	constant
+007AE7B0	cSC4RegionViewCity::cSC4RegionViewCity(cSC4RegionViewCity const&)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	15.0	callers
+007BFEE0	cWinBMPView::QueryInterface(unsigned int, void**)	SC4000/SC4UI/source/WinBMPView.cpp	13.3	constant
+007C2610	cSC43DRender::SetBackgroundPicture(cIGZBuffer*, bool)	SC4000/SC4000App/source/SC43DRender.cpp	16.9	calls
+007C3230	SC4ViewUtilities::ProjectBoundingBoxToViewportRectangle(float const*, float const*, int*, int*)	SC4000/SC4000App/source/SC4ViewUtilities.cpp	12.2	callers,constant
+007C95B0	cSC43DRender::AddDirtyRectangle(int, cRZRect const&, cIS3DModelInstance*, int)	SC4000/SC4000App/source/SC43DRender.cpp	14.6	callers
+007DB4D0	CreateColorMap(unsigned int, cImageARGB8**)	SC4000/SC4000App/source/SC4LightingManager.cpp	28.7	callers,calls,constant
+007E59B0	cSC4View3DWin::UpdateSpeedButtons()	SC4000/SC4000App/source/SC4View3DWin.cpp	11.5	callers,constant
+007EBD70	cSC4View3DWin::SetCurrentViewInputControl(cISC4ViewInputControl*, cISC4View3DWin::ViewInputControlStackOperation)	SC4000/SC4000App/source/SC4View3DWin.cpp	9.3	calls
+007EBFA0	cSC4View3DWin::DoLoad(cIGZPersistDBSegment*, cIGZVariant*)	SC4000/SC4000App/source/SC4View3DWin.cpp	72.2	callers,calls,constant
+007FF0B0	cSC43DRender::UnsetClipRect()	SC4000/SC4000App/source/SC43DRender.cpp	15.9	callers
+007FF930	cS3DCamera::cS3DCamera()	SC4000/S3DLib/source/S3DCamera.cpp	11.5	calls,constant
+00808CA0	cS3DShapeFile::Close()	SC4000/S3DLib/source/S3DShapeFile.cpp	10.8	callers
+008090E0	cS3DTextureBinding::Release()	SC4000/S3DLib/source/S3DTexture.cpp	35.1	callers
+0080A6D0	nsTexelOp::Convert_DXT3_to_ARGB8(void*, void const*, int, int, int, int, ...)	SC4000/S3DLib/source/S3DTextureUtilities.cpp	9.1	calls
+0080EA90	cSC4OrdinanceTouristPromotion::GetCurrentMonthlyIncome()	SC4000/SC4Sim/source/SC4OrdinanceTouristPromotion.cpp	13.2	constant
+00867D30	SNDPLATFORM_setpitch(int)	GZFrame/Package/EASnd/source/snd/dev/win/sdpitch.c	21.0	callers,constant
+008689C0	SNDMEMI_constrain(unsigned long*, int*)	GZFrame/Package/EASnd/source/snd/dev/cmn/smemman.c	9.2	callers
+008689F0	SNDMEMI_init(void*, int)	GZFrame/Package/EASnd/source/snd/dev/cmn/smemman.c	9.4	callers
+00869730	SNDI_precalcaztospkrvol()	GZFrame/Package/EASnd/source/snd/dev/cmn/satospkr.c	11.8	callers
+0086B200	SNDstopall	GZFrame/Package/EASnd/source/snd/dev/cmn/sstopall.c	16.0	callers,calls
+0086BF20	SNDMIX_setdrygain	GZFrame/Package/EASnd/source/snd/dev/mix/smixer.c	9.7	callers
+0086C310	iSNDpatchkey(int, int*)	GZFrame/Package/EASnd/source/snd/dev/cmn/spatkey.c	26.2	callers
+0086CFF0	SFILTER_sarvinit(void*, void*)	GZFrame/Package/EASnd/source/snd/dev/win/sdsarv.c	26.6	callers,calls,constant
+0086D1E0	SFILTER_connect	GZFrame/Package/EASnd/source/snd/dev/mix/sfilter.c	10.2	callers
+0086E240	SNDBANKI_valid(int)	GZFrame/Package/EASnd/source/snd/dev/cmn/sbvalid.c	19.2	callers
+0086E6F0	SNDSTRMI_getrequestptr(int)	GZFrame/Package/EASnd/source/snd/dev/cmn/sstgetrp.c	17.8	callers,calls
+0086E840	SFILTER_unpackxaf(void*, unsigned int, void*, void*, int)	GZFrame/Package/EASnd/source/snd/dev/mix/supxaf.cpp	12.5	calls
+0086F0C0	cheapsqrt(int)	GZFrame/Package/EASnd/source/snd/dev/mix/sfxrevc.c	9.8	callers
+00870770	SNDI_unpackallinit(void*, int, int, int, int, int, int, int (**)(void*))	GZFrame/Package/EASnd/source/snd/dev/mix/sfupsnd.c	15.3	callers,calls
+00870EB0	SNDI_validrendermode(int*, SNDIPATCHHEADER*)	GZFrame/Package/EASnd/source/snd/dev/cmn/srender.c	34.5	callers,constant
+00870F90	SNDI_gettag(SNDTAGINFO*)	GZFrame/Package/EASnd/source/snd/dev/cmn/sgettag.c	14.8	callers,calls
+00871030	SNDDRV_getmastervoice(int)	GZFrame/Package/EASnd/source/snd/dev/win/sdpktply.c	9.2	callers
+00873B80	SNDPLATFORM_playtimbre(SNDIPATCHHEADER*, void*, int, int, int, int, int)	GZFrame/Package/EASnd/source/snd/dev/win/sdplay.c	18.0	callers,calls
+00873C50	SNDover	GZFrame/Package/EASnd/source/snd/dev/cmn/sover.c	25.6	callers,calls,constant
+00881DF0	nSGLDX7::cGDriver::Init()	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	11.6	calls
+008834D0	nSGLDX7::cGDriver::PrioritizeTextures(int, unsigned int const*, float const*)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	10.3	calls
+0088CF90	nsTexelOp::Convert_DXT1_to_ARGB1555(void*, void const*, int, int, int, int, ...)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp	9.8	calls
+0088CFC0	nsTexelOp::Convert_DXT1_to_ARGB4(void*, void const*, int, int, int, int, ...)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp	9.8	calls
+00895564	cGZFontSys::AddFont(cIGZString const&)	GZFrame/Graphic/GZFont/source/GZFontSys.cpp	17.3	calls
+008957D6	cGZFontSys::AddFont(cIGZFont*)	GZFrame/Graphic/GZFont/source/GZFontSys.cpp	9.9	calls
+00896D2F	FT_New_Stream	GZFrame/Graphic/GZFont/source/GZFont_ftsystem.c	13.7	constant
+0089B4C1	TT_Load_SFNT_Header	GZFrame/Graphic/GZFont/Freetype2/src/sfnt/sfnt.c	9.9	constant
+0089C267	TT_Load_Names	GZFrame/Graphic/GZFont/Freetype2/src/sfnt/sfnt.c	9.3	constant
+008A1A4A	TT_Load_Locations	GZFrame/Graphic/GZFont/Freetype2/src/truetype/truetype.c	12.3	constant
+008AEA30	cGZWinLuaScriptViewGeneral::QueryInterface(unsigned int, void**)	GZFrame/Tools/GZLuaScriptServer/source/GZLuaScriptServer.cpp	10.8	constant
+008B0C40	cGZWinLuaScriptView::SetPauseCount(int)	GZFrame/Tools/GZLuaScriptServer/source/GZLuaScriptServer.cpp	16.6	callers
+008B96F0	currentline	GZFrame/Script/GZLua5/Lib/lua/ldebug.c	11.8	callers
+008BA590	luaA_pushobject	GZFrame/Script/GZLua5/Lib/lua/lapi.c	16.5	callers,calls
+008BA6E0	lua_settop	GZFrame/Script/GZLua5/Lib/lua/lapi.c	35.4	callers
+008BB4E0	lua_dump	GZFrame/Script/GZLua5/Lib/lua/lapi.c	19.0	callers,calls
+008C2A90	read_number	GZFrame/Script/GZLua5/Lib/lua/liolib.c	13.5	callers,calls
+008C2AD0	read_line	GZFrame/Script/GZLua5/Lib/lua/liolib.c	27.4	callers,calls
+008C8A30	rehash	GZFrame/Script/GZLua5/Lib/lua/ltable.c	9.3	callers,calls
+008C9A40	DumpHeader	GZFrame/Script/GZLua5/Lib/lua/ldump.c	19.8	callers,constant
+008C9B60	luaU_dump	GZFrame/Script/GZLua5/Lib/lua/ldump.c	20.7	callers,calls
+008C9CA0	next	GZFrame/Script/GZLua5/Lib/lua/lparser.c	52.3	callers,calls,constant
+008C9DD0	init_exp	GZFrame/Script/GZLua5/Lib/lua/lparser.c	11.3	callers
+008CA630	lastlistfield	GZFrame/Script/GZLua5/Lib/lua/lparser.c	22.6	callers,calls
+008CD710	check	GZFrame/Script/GZLua5/Lib/lua/lparser.c	31.9	callers
+008CFC30	luaK_goiffalse	GZFrame/Script/GZLua5/Lib/lua/lcode.c	50.8	callers,calls
+008D1E70	void (anonymous namespace)::expand_2<unsigned short>(unsigned short*, long, unsigned int, unsigned short const*)	GZFrame/Graphic/SimGLHelp/source/RZGHImageUtil.cpp	20.7	callers
+0091016F	UTF8IsStringValid(unsigned char const*, unsigned int)	GZFrame/Rizzo/source/RZXGlobal.cpp	9.6	callers
+00915EC0	cRZVariant::operator=(cRZVariant const&)	GZFrame/Rizzo/source/RZVariant.cpp	9.4	callers,calls
+009223F2	cGZClipboardManagerClipboard::QueryInterface(unsigned int, void**)	GZFrame/Rizzo/source/GZClipboard.cpp	13.8	constant
+0092580A	cRZLanguageUtility::GetCharacterSetFromLanguage()	GZFrame/Rizzo/source/RZLanguage.cpp	60.0	constant
+0092EA44	GZCOM_CreatecGZMessageQueueManager2()	GZFrame/Rizzo/source/GZMessage2.cpp	9.3	calls
+009352E7	nGZLog::cDefaultOutputBackEnd::cDefaultOutputBackEnd()	GZFrame/Tools/GZLog/source/GZLogDefaultOutputBackEnd.cpp	12.5	text
+009355DA	nGZLog::cOutputBackEnd::DumpOutputLevels(cIGZOStream&) const	GZFrame/Tools/GZLog/source/GZLogOutputBackEnd.cpp	49.1	text
+00936176	cHitManCOMDirector::PreAppShutdown()	GZFrame/Sound/HitMan/source/HitManCOMDirector.cpp	10.9	constant
+00939623	cHitSem2dDefault::cHitSem2dDefault()	GZFrame/Sound/HitMan/source/HitMan.cpp	15.5	callers,constant
+0093E2D8	cHitTrackPlayer::Step()	GZFrame/Sound/HitMan/source/HitTrack.cpp	9.6	calls
+0093F84D	cHitChannel::Load()	GZFrame/Sound/HitMan/source/HitChannel.cpp	9.4	calls
+0094C47C	cSCResCatBaseView::AddRef()	SC4000/SC4Res/source/SCResCatBaseView.cpp	9.7	callers
+009505B6	cGZLegacyControl::InterpretPropertiesGZWinLineInput(cIGZWin*, cGZArray<std::__1::pair<unsigned int, cIGZVariant*>>&, bool)	GZFrame/Game/GZUIScript/source/GZLegacyControl.cpp	99.2	calls,text
+00950AF6	cGZLegacyControl::InterpretPropertiesGZWinSpinner(cIGZWin*, cGZArray<std::__1::pair<unsigned int, cIGZVariant*>>&, bool)	GZFrame/Game/GZUIScript/source/GZLegacyControl.cpp	108.9	calls,text
+0095B9C1	cGZWinCustom::QueryInterface(unsigned int, void**)	GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	9.8	constant
+0095BB82	GetGZWinFont(cIGZWin*, cRZString&, unsigned int)	GZFrame/Game/GZUIScript/source/GZLegacyControlExtra.cpp	24.3	callers,calls,constant
+0095BE7D	script_tag_imagekey(cRZString&, cRZString const&, unsigned int, unsigned int)	GZFrame/Game/GZUIScript/source/GZLegacyControlExtra.cpp	27.6	callers,calls,text
+009647FB	unscript(cIGZWinGrid*, cRZString&)	GZFrame/Game/GZUIScript/source/GZLegacyControlExtra.cpp	100.9	calls,text
+00969BCD	cGZSndSegmentDataSourceCreator::QueryInterface(unsigned int, void**)	GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceCreator.cpp	12.7	constant
+0096C5AA	cGZSndSegmentDataSourceXA::cGZSndSegmentDataSourceXA(unsigned int, unsigned int, unsigned int)	GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceXA.cpp	13.7	calls
+009725FB	cGZDBSegmentPackedFile::FindHeaderRecord()	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	14.5	callers,constant
+00972999	cGZDBSegmentPackedFile::ReadHeaderRecord()	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	9.1	calls
+00975037	GetGZResourceCOMDirectorW32()	GZFrame/Persist/GZPersist/Win32/source/GZPersistCOMDirectorW32.cpp	10.0	callers,calls
+00975363	GetGZResManCOMDirector()	GZFrame/Persist/GZPersist/source/GZResManCOMDirector.cpp	10.0	callers,calls
+009759A0	cGZPersistDBRecord::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	11.6	constant
+00977054	cGZPersistDBSerialRecord::GetFieldString(cIGZString&)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	12.2	calls,constant
+00977215	cGZPersistBufferResourceFactory::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/Win32/source/GZPersistBufferResource.cpp	13.5	constant
+00977856	cGZPersistBufferResource::translate_24_to_32(tagBITMAPINFO const&, unsigned char*)	GZFrame/Persist/GZPersist/Win32/source/GZPersistBufferResource.cpp	23.1	callers,constant
+0097822A	cGZPersistBufferResource::translate_24_to_ARGB4_dither(tagBITMAPINFO const&, unsigned char*)	GZFrame/Persist/GZPersist/Win32/source/GZPersistBufferResource.cpp	10.5	callers,calls
+0097992C	cGZDBSegmentDirectoryFiles::SetFileChangeDetection(bool, unsigned int)	GZFrame/Persist/GZPersist/source/GZDBSegmentDirectoryFiles.cpp	9.0	calls
+00979EEF	cGZDBSegmentDirectoryFiles::GetKeyFromFileName(cIGZString const&, cIGZString const&, cGZPersistResourceKey&)	GZFrame/Persist/GZPersist/source/GZDBSegmentDirectoryFiles.cpp	12.2	calls
+0097C7CE	cGZBufferResource::translate_8_to_16(tagBITMAPINFO const&, unsigned char const*)	GZFrame/Persist/GZPersist/Win32/source/GZBufferResource.cpp	14.2	callers
+0097CA19	cGZBufferResource::translate_24_to_32(tagBITMAPINFO const&, unsigned char const*)	GZFrame/Persist/GZPersist/Win32/source/GZBufferResource.cpp	15.6	callers
+0097CE8A	cGZBufferResourceFactory::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/Win32/source/GZBufferResource.cpp	14.5	constant
+0097DCF6	cRZCursorResourceFactory::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/Win32/source/RZCursorResource.cpp	14.5	constant
+0097E2D4	cGZPersistDBSegmentMultiPackedFiles::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZDBSegmentMultiPackedFiles.cpp	9.3	constant
+0097E351	cGZPersistDBSegmentMultiPackedFiles::ConsolidateDatabaseRecords(cIGZPersistDBSegment*, cIGZPersistResourceKeyFilter*)	GZFrame/Persist/GZPersist/source/GZDBSegmentMultiPackedFiles.cpp	12.4	constant
+0098402B	cGZPersistBinaryResourceFactory::CreateInstance(unsigned int, unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistBinaryResource.cpp	11.2	constant
+00985D00	cGZAlphaBlt::QueryInterface(unsigned int, void**)	GZFrame/Graphic/SimGL/source/GZAlphaBlt.cpp	10.6	constant
+00988C80	cGZAlphaBlt::InitAlphaSystem(cGZBufferColorType const&)	GZFrame/Graphic/SimGL/source/GZAlphaBlt.cpp	9.1	calls
+00996271	cGZWinIMEServer::cGZWinIMEServer()	GZFrame/GZWin/source/GZWinIME.cpp	11.5	callers,calls
+00998E48	GetGZWinCOMDllDirector()	GZFrame/GZWin/source/GZWinCOMDirector.cpp	10.0	callers,calls
+0099E3A8	cGZWin::ChildToFront(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	14.4	calls
+009B0B87	cGZWinBtn::update_text_pos(cRZRect const&)	GZFrame/GZWin/source/GZWinBtn.cpp	9.6	callers
+009B12EF	cGZWinBtn::SetFont(cIGZFont*)	GZFrame/GZWin/source/GZWinBtn.cpp	16.1	calls,constant
+009B1397	cGZWinBtn::SetArea(int, int, int, int)	GZFrame/GZWin/source/GZWinBtn.cpp	15.2	calls
+009BD16C	cGZWinTextEdit::CaretTimerCallback(void*)	GZFrame/GZWin/source/GZWinTextEdit.cpp	12.6	calls,constant
+009C9155	cGZWinListBox::RemoveScrollBar(bool, bool)	GZFrame/GZWin/source/GZWinListBox.cpp	24.6	constant
+009CF071	cGZWinCombo::send_combo_changed_msg()	GZFrame/GZWin/source/GZWinCombo.cpp	11.2	constant
+009D40C5	cGZWinPieMenu::QueryInterface(unsigned int, void**)	GZFrame/GZWin/source/GZWinPieMenu.cpp	10.4	constant
+009D420F	cGZWinPieMenu::GZOnCharacter(char)	GZFrame/GZWin/source/GZWinPieMenu.cpp	14.6	constant
+009D77CA	cGZWinFolders::cGZWinFolders()	GZFrame/GZWin/source/GZWinFolders.cpp	11.8	calls
+009D7D6A	cGZWinScrollbar2::QueryInterface(unsigned int, void**)	GZFrame/GZWin/source/GZWinScrollbar2.cpp	11.4	constant
+009D7D97	cGZWin::SetArea(cRZRect const&)	GZFrame/GZWin/source/GZWin.cpp	14.9	callers
+009DA71A	cGZWinMgrW32::GZWinMsgPost(unsigned int, unsigned long, unsigned long)	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	56.8	constant
