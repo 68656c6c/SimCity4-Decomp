@@ -1,4 +1,4 @@
-typedef unsigned int uint32_t;
+#include "cSC4Aircraft.h"
 
 struct G22Q_005FFE60 { virtual void s0_005FFE60(); virtual void AddRef_005FFE60(); bool QueryInterface(unsigned id_005FFE60, void **out_005FFE60); };
 #pragma code_seg(".text$005FFE60")
@@ -109,18 +109,16 @@ bool Cls_004FA740_005FFE60::QueryInterface(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$004FA7A0")
-struct Base_004FA7A0_005FFE60 { virtual bool BQI_004FA7A0(uint32_t iid, void **out); virtual uint32_t AddRef_004FA7A0(); };
-struct Cls_004FA7A0_005FFE60 : Base_004FA7A0_005FFE60 { bool QueryInterface(uint32_t iid, void **out); };
-bool Cls_004FA7A0_005FFE60::QueryInterface(uint32_t iid, void **out)
+bool cSC4Aircraft::QueryInterface(uint32_t riid, void **ppvObj)
 {
-	switch (iid)
+	switch (riid)
 	{
 	case 0xc96e75dc:
-		*out = this;
-		AddRef_004FA7A0();
+		*ppvObj = this;
+		AddRef();
 		return true;
 	}
-	return Base_004FA7A0_005FFE60::BQI_004FA7A0(iid, out);
+	return cSC4Automaton::QueryInterface(riid, ppvObj);
 }
 
 #pragma code_seg(".text$005444C0")

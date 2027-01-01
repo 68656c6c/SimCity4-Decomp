@@ -1,82 +1,48 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-typedef unsigned int u32;
-extern float g_b21af8_4FA;
-struct ITer_4FA {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual bool Inside(float, float); virtual void vfn_0x30(); virtual float Alt(float, float);
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-    virtual float Def(); };
-struct IProps_4FA {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool Has(u32); };
-struct IOcc_4FA { V4 V1 virtual IProps_4FA* Props(); V4 virtual void SetPos(cS3DVector3*); V16 V16 V4 V4 V1 virtual void Anim(u32, u32, float, u32, u32, u32, u32); char unknown_0x04[0x1e0]; u32 m1e4; };
-struct R4_4FA { u32 v; R4_4FA() {} };
-struct IA_4FA {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool Has(u32); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual R4_4FA Get(u32); };
-struct IB_4FA {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual bool Has(u32); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual R4_4FA Get(u32); };
-extern IA_4FA* g_b43d98_4FA; extern IB_4FA* g_b43d78_4FA; extern u32 g_b098dc_4FA; extern ITer_4FA* g_b43cf4_4FA;
-struct Lot_4FA { u32 m0; u32 m4; };
+#include "cISC4FireProtectionSimulator.h"
+#include "cISC4PoliceSimulator.h"
+#include "cISTETerrain.h"
+#include "cSC4Aircraft.h"
+
+extern float g_b21af8_4FA;   // coordinate of a point that was not set yet
+extern cISC4PoliceSimulator *g_b43d98_4FA;
+extern cISC4FireProtectionSimulator *g_b43d78_4FA;
+extern SC4Percentage g_b098dc_4FA;   // efficiency without a station
+extern cISTETerrain *g_b43cf4_4FA;
+struct Lot_4FA { uint32_t kind; cISC4Occupant *occupant; };   // kind 0: an occupant
 struct X_4FA {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual bool Find(u32, cS3DVector3*); IOcc_4FA* Dispatch(IOcc_4FA* o, Lot_4FA* l, u32 a3, u32 a4, u32 a5); };
+    virtual bool Find(uint32_t, cS3DVector3 *); cSC4Aircraft *Dispatch(cSC4Aircraft *aircraft, Lot_4FA *source, uint32_t destination, uint32_t a4, uint32_t a5); };
 #pragma code_seg(".text$004FAAF0")
-IOcc_4FA* X_4FA::Dispatch(IOcc_4FA* o, Lot_4FA* lot, u32 a3, u32 a4, u32 a5)
+cSC4Aircraft *X_4FA::Dispatch(cSC4Aircraft *aircraft, Lot_4FA *source, uint32_t destination, uint32_t a4, uint32_t a5)
 {
-    if (o) {
-        cS3DVector3 v;
-        v.x = g_b21af8_4FA; v.y = g_b21af8_4FA; v.z = g_b21af8_4FA;
-        if (!Find(a3, &v)) return 0;
-        ITer_4FA* t = g_b43cf4_4FA;
-        v.y = (t->Inside(v.x, v.z) ? t->Alt(v.x, v.z) : t->Def()) + 200.0f;
-        o->SetPos(&v);
-        bool f = o->Props()->Has(0x4301);
-        u32 val = g_b098dc_4FA;
-        if (lot->m0 == 0) {
-            u32 id = lot->m4;
-            if (id) {
-                if (f) { IA_4FA* a = g_b43d98_4FA; if (a->Has(id)) val = a->Get(id).v; }
-                else { IB_4FA* b = g_b43d78_4FA; if (b->Has(id)) val = b->Get(id).v; }
+    if (aircraft) {
+        cS3DVector3 position;
+        position.x = g_b21af8_4FA; position.y = g_b21af8_4FA; position.z = g_b21af8_4FA;
+        if (!Find(destination, &position)) return 0;
+        cISTETerrain *terrain = g_b43cf4_4FA;
+        position.y = (terrain->LocationIsInBounds(position.x, position.z) ? terrain->GetAltitude(position.x, position.z) : terrain->GetSeaLevel()) + 200.0f;
+        aircraft->SetDestination(position);
+        bool isPolice = aircraft->AsOccupant()->IsOccupantGroup(0x4301);
+        SC4Percentage efficiency = g_b098dc_4FA;
+        if (source->kind == 0) {
+            cISC4Occupant *station = source->occupant;
+            if (station) {
+                if (isPolice) { cISC4PoliceSimulator *police = g_b43d98_4FA; if (police->IsPoliceStation(station)) efficiency = police->GetStationEfficiency(station); }
+                else { cISC4FireProtectionSimulator *fire = g_b43d78_4FA; if (fire->IsFireStation(station)) efficiency = fire->GetStationEfficiency(station); }
             }
         }
-        o->m1e4 = val;
-        if (f) {
-            o->Anim(0x35, 0, 10000.0f, 0, 0, 0, 0);
-            o->Anim(0x33, 0, -1.0f, 0, 0, 0, 0);
+        aircraft->stationEfficiency = efficiency;
+        if (isPolice) {
+            aircraft->PushState(0x35, 0, 10000.0f, false, 0, 0, 0);
+            aircraft->PushState(0x33, 0, -1.0f, false, 0, 0, 0);
         } else {
-            o->Anim(0x39, 0, -1.0f, 0, 0, 0, 0);
+            aircraft->PushState(0x39, 0, -1.0f, false, 0, 0, 0);
         }
     }
-    return o;
+    return aircraft;
 }
 #pragma code_seg()
-
-
-

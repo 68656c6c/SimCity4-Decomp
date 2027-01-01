@@ -1,9 +1,9 @@
+#include "cSC4Aircraft.h"
+
 struct G11Out { void Copy(const void*); };
 struct G11E1 { char p[0x44]; int loc; void GetCityLocations(G11Out* o); };
 struct G11Nd { G11Nd* a; G11Nd* b; };
 struct G11E2 { G11Nd* head; G11Nd* Alloc(int, int); G11E2* ctor(); };
-struct G11E3b { void H(void*); };
-struct G11E3 : G11E3b { char p[0x1e8 - 0]; char f; void HandleExitState(int* o); };
 struct G11E4 { unsigned v; bool HasConnectionOnEdge(unsigned e); };
 struct G11E5 { void A(); void B(unsigned); void SendAdvisorUpgradeMessage(int); };
 extern bool G11gflag;
@@ -18,7 +18,12 @@ void G11E1::GetCityLocations(G11Out* o) { o->Copy(&loc); }
 #pragma code_seg(".text$00421A90")
 G11E2* G11E2::ctor() { head = 0; G11Nd* n = Alloc(1, 0); n->a = n; n->b = n; head = n; return this; }
 #pragma code_seg(".text$004FA830")
-void G11E3::HandleExitState(int* o) { if (o && o[1] == 0x10) f = 0; H(o); }
+bool cSC4Aircraft::HandleExitState(const tAutomataState *state)
+{
+	if (state && state->stateType == 0x10)
+		isPlayerDriven = false;
+	return cSC4Automaton::HandleExitState(state);
+}
 #pragma code_seg(".text$00620EC0")
 bool G11E4::HasConnectionOnEdge(unsigned e) { return ((v >> (e * 8)) & 3) != 0; }
 #pragma code_seg(".text$00700F20")
