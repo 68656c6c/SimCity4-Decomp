@@ -1,3 +1,6 @@
+"/alternatename:?P07@f104FactDerived@@UAEXXZ=??_GcGZImageFactory1@@UAEPAXI@Z"
+"/alternatename:?P080@cWin687C20Primary@@UAEXXZ=?CheckKeyEquivalent@cGZWin@@UAE_NII@Z"
+"/alternatename:?P081@cWin687C20Primary@@UAEXXZ=?MakeKeyEquivalent@cGZWin@@UAEIII@Z"
 "/alternatename:?P082@cWin687C20Primary@@UAEXXZ=?IsChildKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z"
 "/alternatename:?P083@cWin687C20Primary@@UAEXXZ=?ProcessCursorMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?P084@cWin687C20Primary@@UAEXXZ=?UpdateCursor@cGZWin@@UAEXXZ"
@@ -851,5 +854,3 @@
 "/alternatename:?QueryInterface@G1778MsgImpl_007E8090_007E8090@@UAE_NIPAPAX@Z=?QueryInterface@cRZMessage2Standard@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@G179B4_00449250@@QAE_NIPAPAX@Z=?QueryInterface@cGZApp@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@G24Base@@QAE_NIPAPAX@Z=?QueryInterface@Cls_0055B660_005FFE60@@QAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@G26Base@@QAE_NIPAPAX@Z=?QueryInterface@D121_005EC960@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@G5_006EF7B0@@UAE_NIPAPAX@Z=?QueryInterface@cSC4PowerSimulator@@UAE_NIPAPAX@Z"

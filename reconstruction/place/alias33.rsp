@@ -1,3 +1,5 @@
+"/alternatename:?QueryInterface@G26Base@@QAE_NIPAPAX@Z=?QueryInterface@D121_005EC960@@UAE_NIPAPAX@Z"
+"/alternatename:?QueryInterface@G5_006EF7B0@@UAE_NIPAPAX@Z=?QueryInterface@cSC4PowerSimulator@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@G5_006EF7B0@@W3AE_NIPAPAX@Z=?m006EABC0@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?QueryInterface@G5_006EF7B0@@W7AE_NIPAPAX@Z=?m006EABC0@?$gthkD8@$0A@@@W7AEXXZ"
 "/alternatename:?QueryInterface@G69A_00472910@@QAE_NIPAPAX@Z=?QueryInterface@G96X_005E89C0@@QAE_NIPAPAX@Z"
@@ -954,5 +956,3 @@
 "/alternatename:?RZStringSprintf_008B4980@@YAXPAVcRZString@@PBDZZ=?Sprintf@cRZString@@QAAAAV1@PBDZZ"
 "/alternatename:?RZStringToCharString_0091D168@@YAXABVcRZString@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z=?RZCopyToStd@@YAXPBVcRZStr2@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z"
 "/alternatename:?RZStringToDoubleA_00592A10@@YANPBD@Z=?RZStringToDoubleA@@YANPBD@Z"
-"/alternatename:?RZStringToDoubleA_0066CE10@@YANPBD@Z=?RZStringToDoubleA@@YANPBD@Z"
-"/alternatename:?RZStringToDoubleA_007F3510@@YANPBD@Z=?RZStringToDoubleA@@YANPBD@Z"

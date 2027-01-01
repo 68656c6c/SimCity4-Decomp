@@ -1,3 +1,5 @@
+"/alternatename:?ShouldCollide@cSC4Automaton_005304B0@@QAE_NPAV1@@Z=?F@C5059_005059C0@@QAE_NPAU1@@Z"
+"/alternatename:?ShouldGo_007C55C0@Render3D_007C55C0@@QAE_NPAUEl_007C55C0@@@Z=?F007C5540@G170J_R_007C5540@@QAE_NPAUG170J_Msg_007C5540@@@Z"
 "/alternatename:?ShouldRecordBeCompressed_00971B1D@cGZDBSegmentPackedFile@@QAE_NABUcGZPersistResourceKey@@I@Z=?ShouldRecordBeCompressed@cGZDBSegmentPackedFile@@QAE_NABUcGZPersistResourceKey@@I@Z"
 "/alternatename:?ShouldRecordBeCompressed_00971B1D@cGZDBSegmentPackedFile@@QAE_NPAEIAAPAEAAI@Z=?ShouldRecordBeCompressed@cGZDBSegmentPackedFile@@QAE_NPAEIAAPAEAAI@Z"
 "/alternatename:?ShouldRecordBeCompressed_00971CC7@cGZDBSegmentPackedFile@@QAE_NABUcGZPersistResourceKey@@I@Z=?ShouldRecordBeCompressed@cGZDBSegmentPackedFile@@QAE_NABUcGZPersistResourceKey@@I@Z"
@@ -1015,5 +1017,3 @@
 "/alternatename:?Sub@G22Ob@@QAE_NPAX@Z=?Handle@G20Amb3@@QAE_NPAUG20Occ@@@Z"
 "/alternatename:?Sub@G22Pri@@QAEXH@Z=?Fn@G165_T_005F10B0_005F10B0@@QAE_NE@Z"
 "/alternatename:?Sub@G22Sw@@QAEXHHHH@Z=?FillBasin@cSTESurfaceWater_0073E350@@QAEXJPAUtBrushContext_0073E350@@PAUcVertexRect_0073E350@@M@Z"
-"/alternatename:?Sub@G22Tr@@QAEXPAUG22Msg@@@Z=?HandleExitState@TAuto@@QAE_NPAUTState@@@Z"
-"/alternatename:?Sub@G22Wc@@QAEXPBUG22V3@@0@Z=?MoveTo@cSC4Automaton_005080C0@@UAEXPBUcS3DVector3@@0@Z"

@@ -1,3 +1,5 @@
+"/alternatename:?SetFilled@cMarkedCellView_007A49B0@@QAEX_N@Z=?SetByte@cThing_007DC1C0@@QAEXE@Z"
+"/alternatename:?SetFilter@cRZDirectory_007BB5C0@@QAEXABVcRZString@@_N@Z=?SetNewDirectoryEntryFilter@cRZDirectory@@QAEXABVcRZString@@_N@Z"
 "/alternatename:?SetFlag75@cGZWinPie@@UAEXHH@Z=?SetMajorTickUsage@cGZGraph@@UAEXHH@Z"
 "/alternatename:?SetFlag77@cGZWinPie@@UAEXHH@Z=?SetMinorTickUsage@cGZGraph@@UAEXHH@Z"
 "/alternatename:?SetFlag79@cGZWinPie@@UAEXHH@Z=?SetMajorTickGridUsage@cGZGraph@@UAEXHH@Z"
@@ -869,5 +871,3 @@
 "/alternatename:?ShortenSourceName_008B4720@@YAXPAVcRZString@@@Z=?Fn8B28B0_008B28B0@@YAXPAVcRZString@@@Z"
 "/alternatename:?Should@AnimCoord_00446890@@QAE_NPAUOcc_00446890@@@Z=?Should@G196A_00446290@@QAE_NPAUG196Ob_00446290@@@Z"
 "/alternatename:?ShouldAnimate_00446420@N_Coord_00446420@@QAE_NPAUN_Occ_00446420@@@Z=?Should@G196A_00446290@@QAE_NPAUG196Ob_00446290@@@Z"
-"/alternatename:?ShouldCollide@cSC4Automaton_005304B0@@QAE_NPAV1@@Z=?F@C5059_005059C0@@QAE_NPAU1@@Z"
-"/alternatename:?ShouldGo_007C55C0@Render3D_007C55C0@@QAE_NPAUEl_007C55C0@@@Z=?F007C5540@G170J_R_007C5540@@QAE_NPAUG170J_Msg_007C5540@@@Z"

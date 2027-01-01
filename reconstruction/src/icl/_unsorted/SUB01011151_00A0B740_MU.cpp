@@ -1,9 +1,9 @@
 // flags: icl
 // Gimex cmn\bmpwrite.cpp: writes one frame as a BMP file.
-struct ARGB { unsigned char b, g, r, a; };
-struct GINFO {
+struct ARGB_00A0B740 { unsigned char b, g, r, a; };
+struct GINFO_00A0B740 {
 	int signature, size, version, framenum, width, height, bpp, originalbpp, startcolour, numcolours;
-	ARGB colourtbl[256];
+	ARGB_00A0B740 colourtbl[256];
 	int subtype, packed, quality, framesize, alphabits, redbits, greenbits, bluebits;
 	int centerx, centery, defaultx, defaulty, numhotspots;
 	char framename[512];
@@ -12,10 +12,10 @@ struct GINFO {
 	float dpi, fps;
 	int reserved[3];
 };
-struct GINSTANCE { int signature, size, frames, framenum; void *gstream; void *gref; };
+struct GINSTANCE_00A0B740 { int signature, size, frames, framenum; void *gstream; void *gref; };
 
 #pragma pack(push, 1)
-struct BMPHEADER {
+struct BMPHEADER_00A0B740 {
 	char id[2];
 	int filesize;
 	short reserved1, reserved2;
@@ -31,20 +31,20 @@ struct BMPHEADER {
 };
 #pragma pack(pop)
 
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MIN_00A0B740(a, b) ((a) < (b) ? (a) : (b))
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
-void *__stdcall Gimex_Alloc_90CD3D(int size);
-bool __stdcall Gimex_Free_90CD4A(void *block);
-int __stdcall Gimex_Write_90CD8C(void *stream, const void *data, int size);
-int BMP_PackRow_A0B270(const unsigned char *src, unsigned char *dst, int width, int bpp, int subtype, int packed,
+void *__stdcall Gimex_Alloc_90CD3D_00A0B740(int size);
+bool __stdcall Gimex_Free_90CD4A_00A0B740(void *block);
+int __stdcall Gimex_Write_90CD8C_00A0B740(void *stream, const void *data, int size);
+int BMP_PackRow_A0B270_00A0B740(const unsigned char *src, unsigned char *dst, int width, int bpp, int subtype, int packed,
 	int alphabits, int redbits, int greenbits, int bluebits);
 
 // Sets header size, compression, bits per channel and channel masks from the subtype (2 = Windows 95 header, 3 = bit fields). Always returns 1.
 // Inferred: the binary has this code inside BMP_write. The constant result fits the code of the first row loop, which tests rowbuf only.
-__forceinline int ChooseFormat(BMPHEADER &header, const GINFO *info, int subtype, int &bpp, int &headersize, int &masksize,
+__forceinline int ChooseFormat_00A0B740(BMPHEADER_00A0B740 &header, const GINFO_00A0B740 *info, int subtype, int &bpp, int &headersize, int &masksize,
 	int &packed, int &compression, int &alphabits, int &redbits, int &greenbits, int &bluebits)
 {
 	int alphamask, redmask, greenmask, bluemask;
@@ -124,10 +124,10 @@ __forceinline int ChooseFormat(BMPHEADER &header, const GINFO *info, int subtype
 		if (bpp == 16 && alphabits + redbits + greenbits + bluebits > 16) {
 			bpp = 32;
 		}
-		alphabits = MIN(alphabits, 8);
-		redbits = MIN(redbits, 8);
-		greenbits = MIN(greenbits, 8);
-		bluebits = MIN(bluebits, 8);
+		alphabits = MIN_00A0B740(alphabits, 8);
+		redbits = MIN_00A0B740(redbits, 8);
+		greenbits = MIN_00A0B740(greenbits, 8);
+		bluebits = MIN_00A0B740(bluebits, 8);
 		alphamask = ((1 << alphabits) - 1) << (redbits + greenbits + bluebits);
 		redmask = ((1 << redbits) - 1) << (greenbits + bluebits);
 		greenmask = ((1 << greenbits) - 1) << bluebits;
@@ -166,18 +166,18 @@ __forceinline int ChooseFormat(BMPHEADER &header, const GINFO *info, int subtype
 }
 
 // Inferred: written out in BMP_write the condition gives other code.
-__forceinline bool HasPalette(int bpp, int numcolours)
+__forceinline bool HasPalette_00A0B740(int bpp, int numcolours)
 {
 	return bpp <= 8 && numcolours;
 }
 
 #pragma code_seg(".text$00A0B740")
-int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const unsigned char *image, int rowbytes)
+int __stdcall BMP_write_A0B740_00A0B740(GINSTANCE_00A0B740 *instance, const GINFO_00A0B740 *info, const unsigned char *image, int rowbytes)
 {
 	int i;
 	int ok;
-	BMPHEADER header;
-	ARGB palette[256];
+	BMPHEADER_00A0B740 header;
+	ARGB_00A0B740 palette[256];
 	int numcolours;
 	int width;
 	int height;
@@ -202,14 +202,14 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 	width = info->width;
 	height = info->height;
 	if (info->bpp <= 8) {
-		bpp = MIN(info->originalbpp, 8);
+		bpp = MIN_00A0B740(info->originalbpp, 8);
 	}
 	else {
 		bpp = info->redbits + info->greenbits + info->bluebits + info->alphabits;
 	}
 	subtype = info->subtype;
 	// codegen-only: ok is always 1 up to the first write, so the binary has no trace of the tests of ok before it (this one,
-	// ok && ChooseFormat, the two at rowbuf). Without them two stack slots (0x498, 0x49c) change places.
+	// ok && ChooseFormat_00A0B740, the two at rowbuf). Without them two stack slots (0x498, 0x49c) change places.
 	if (ok) {
 		if (bpp <= 1) {
 			bpp = 1;
@@ -232,7 +232,7 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 		if (bpp > 8) {
 			numcolours = 0;
 		}
-		ok = ok && ChooseFormat(header, info, subtype, bpp, headersize, masksize, packed, compression,
+		ok = ok && ChooseFormat_00A0B740(header, info, subtype, bpp, headersize, masksize, packed, compression,
 			alphabits, redbits, greenbits, bluebits);
 	}
 	// rows are padded to 32 bits
@@ -240,12 +240,12 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 	palettesize = numcolours * 4;
 	imagesize = 0;
 	if (ok)
-		rowbuf = static_cast<unsigned char *>(Gimex_Alloc_90CD3D(rowsize * 3 + 16));
+		rowbuf = static_cast<unsigned char *>(Gimex_Alloc_90CD3D_00A0B740(rowsize * 3 + 16));
 	else
 		rowbuf = 0;
 	if (rowbuf && ok) {
 		for (i = 0; i < height; i++) {
-			rowsize = BMP_PackRow_A0B270(image + (height - i - 1) * rowbytes, rowbuf, width, bpp, subtype, packed,
+			rowsize = BMP_PackRow_A0B270_00A0B740(image + (height - i - 1) * rowbytes, rowbuf, width, bpp, subtype, packed,
 				alphabits, redbits, greenbits, bluebits);
 			imagesize += rowsize;
 		}
@@ -266,8 +266,8 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 	header.ypelspermeter = header.xpelspermeter = static_cast<int>(info->dpi * 39.37008f + 0.5f);
 	header.coloursused = numcolours;
 	header.coloursimportant = 0;
-	ok = Gimex_Write_90CD8C(instance->gstream, &header, masksize + headersize + 14);
-	if (HasPalette(bpp, numcolours)) {
+	ok = Gimex_Write_90CD8C_00A0B740(instance->gstream, &header, masksize + headersize + 14);
+	if (HasPalette_00A0B740(bpp, numcolours)) {
 		for (i = 0; i < numcolours; i++) {
 			palette[i].b = info->colourtbl[i].b;
 			palette[i].g = info->colourtbl[i].g;
@@ -279,7 +279,7 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 				palette[i].a = info->colourtbl[i].a;
 			}
 		}
-		ok = Gimex_Write_90CD8C(instance->gstream, palette, palettesize);
+		ok = Gimex_Write_90CD8C_00A0B740(instance->gstream, palette, palettesize);
 	}
 	if (rowbuf) {
 		// Bug of the original: rowsize is the packed size of the last row here, so if that row grew in RLE the memset overruns rowbuf.
@@ -288,14 +288,12 @@ int __stdcall BMP_write_A0B740(GINSTANCE *instance, const GINFO *info, const uns
 			if (!ok) {
 				break;
 			}
-			size = BMP_PackRow_A0B270(image + (height - i - 1) * rowbytes, rowbuf, width, bpp, subtype, packed,
+			size = BMP_PackRow_A0B270_00A0B740(image + (height - i - 1) * rowbytes, rowbuf, width, bpp, subtype, packed,
 				alphabits, redbits, greenbits, bluebits);
-			ok = Gimex_Write_90CD8C(instance->gstream, rowbuf, size);
+			ok = Gimex_Write_90CD8C_00A0B740(instance->gstream, rowbuf, size);
 		}
-		Gimex_Free_90CD4A(rowbuf);
+		Gimex_Free_90CD4A_00A0B740(rowbuf);
 	}
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: 68656c6c; model claude-opus-5-6

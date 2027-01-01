@@ -25,6 +25,7 @@
 "/alternatename:?B@cSTETerrain_00747800@@QAE_NH@Z=?Load@S286_007455F0@@QAE_NPAX@Z"
 "/alternatename:?BDF@V7CA_@@QAEXHH@Z=?BuildDrawFrustumDataFromViewportRect@SC4ViewUtilities@@QAEXABUcPoint@@0@Z"
 "/alternatename:?BMP_MaskShift_A0C100@@YAHI@Z=?lib1_A0C100@@YAHI@Z"
+"/alternatename:?BMP_PackRow_A0B270_00A0B740@@YAHPBEPAEHHHHHHHH@Z=?PackBmpLine_00A0B270@@YAHPAE0HHHHHHHH@Z"
 "/alternatename:?BQI_004FA740@Base_004FA740_005FFE60@@UAE_NIPAPAX@Z=?QueryInterface@cSC4AutomataManager@@UAE_NIPAPAX@Z"
 "/alternatename:?BQI_004FA7A0@Base_004FA7A0_005FFE60@@UAE_NIPAPAX@Z=?QueryInterface@G183_C_00505D80@@QAE_NIPAPAX@Z"
 "/alternatename:?BQI_005444C0@Base_005444C0_005FFE60@@UAE_NIPAPAX@Z=?QueryInterface@cSC4AutomataManager@@UAE_NIPAPAX@Z"
@@ -931,4 +932,3 @@
 "/alternatename:?Call_004b2640@G112_004B27E0@@QAEXIPAH@Z=?F@Th_004B2640@@QAEXPAUA@@PAUP2_004B2640@@@Z"
 "/alternatename:?Call_00576280@G234Pri_00576300@@QAEXXZ=?ReleaseAll@cSC4ItemOwner_00576280@@QAEXXZ"
 "/alternatename:?Call_00726BF0@cSC4WeatherSimulator_00727F90@@QAEXPAUG143R_00727F90@@@Z=_sub_00726BF0"
-"/alternatename:?Call_65C6B0@G45P1@@QAEXHIPAX@Z=?Init@cSC4UndergroundOccupant@@QAE_NPAUsUndergroundPlacement@@HPAUsCustomGeometryInfo@@@Z"

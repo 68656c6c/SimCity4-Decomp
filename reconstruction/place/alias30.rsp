@@ -1,3 +1,6 @@
+"/alternatename:?Intersects@cViewVolume_00593120@@QBE_NABUcS3DVector3@@0@Z=?IsBoundingBoxInViewFrustum@SC4ViewUtilities_007F6770@@QBE_NABUcS3DVector3@@0@Z"
+"/alternatename:?Intersects_007607F0@G229D_Ripple@@QAE_NPAUG229D_Rect@@@Z=?FUN_007607f0@@YIEHHPAH@Z"
+"/alternatename:?Intro_004E1060@App_004E1060@@QAEDXZ=?F@G169_004E0C20@@QAE_NXZ"
 "/alternatename:?Intro_00612E00@@YAIPAH00HULess_006132E0@@@Z=?Intro_00612E00_00612E00@@YAXPAI0HHH@Z"
 "/alternatename:?Intro_00663D80@@YAIPAUS@@00HULess@@@Z=??$__introsort_loop@PAVcRZString@@V1@HU?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00HU?$less@VcRZString@@@0@@Z"
 "/alternatename:?Introsort_6a8ae0_006A8F40@@YAXPAI00HUCmp_6A8_006A8F40@@@Z=??$__introsort_loop@PAKKHUG14c_Cmp@@@_STL@@YAXPAK00HUG14c_Cmp@@@Z"
@@ -902,5 +905,3 @@
 "/alternatename:?M_00490C70@M131_004919F0@@QAE_NHHHH@Z=?LoadModelsCommon@cSC4ModelMaker_00490C70@@QAE_NPAVcISC4Occupant@@HHI@Z"
 "/alternatename:?M_00490C70@S91_00491A30@@QAE_NHHHH@Z=?LoadModelsCommon@cSC4ModelMaker_00490C70@@QAE_NPAVcISC4Occupant@@HHI@Z"
 "/alternatename:?M_00491230@M131_004919F0@@QAEXHHH@Z=?CreateOccupantShadow@cSC4ModelMaker@@QAE_NPAVcISC4Occupant_00491230@@HH@Z"
-"/alternatename:?M_00491230@S91_00491A30@@QAEXHHH@Z=?CreateOccupantShadow@cSC4ModelMaker@@QAE_NPAVcISC4Occupant_00491230@@HH@Z"
-"/alternatename:?M_004A8EC0@cSC4RegionalCity_004A90D0@@QAEXHPAUG73L_004A90D0@@H@Z=?ExtractLocalDeals@cSC4RegionalCity_004A8EC0@@QAEXPAUDealList_004A8EC0@@0_N@Z"

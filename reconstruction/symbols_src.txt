@@ -39844,3 +39844,4 @@
 00000000 X ?SetRenderer@cTextFont@@QAEXPAVcListener@@@Z  # src/o1/cGZFont/TextFont2.cpp
 00000000 X ?TextArea@cTextFont@@QAEXPBDIPAUsRect@@@Z  # src/o1/cGZFont/TextFont2.cpp
 00000000 X ?UnlockSurfaceForFontUse@cTextFont@@QAE_NI@Z  # src/o1/cGZFont/TextFont2.cpp
+00000000 X ?BMP_write_A0B740_00A0B740@@YGHPAUGINSTANCE_00A0B740@@PBUGINFO_00A0B740@@PBEH@Z  # src/icl/_unsorted/SUB01011151_00A0B740_MU.cpp

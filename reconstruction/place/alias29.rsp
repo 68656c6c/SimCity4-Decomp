@@ -1,3 +1,6 @@
+"/alternatename:?InitB@d24Ios@@QAEXPAUd24Fb@@@Z=?rdbuf@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@QAEPAV?$basic_streambuf@DV?$char_traits@D@_STL@@@2@PAV32@@Z"
+"/alternatename:?InitBR@K734_T@@QAEXXZ=?InitBoundaryRules@cSC4ZoneDeveloper_0072FF80@@QAEXXZ"
+"/alternatename:?InitBase@S_006881D0@@QAEDXZ=?Init@cGZWin@@UAE_NXZ"
 "/alternatename:?InitBase_0068AE30@cSCByteTypeEntryView_0068AE30@@QAE_NXZ=?Init@cGZWin@@UAE_NXZ"
 "/alternatename:?InitBase_00994554@cGZWin@@QAE_NXZ=?Init@WinN@@QAE_NXZ"
 "/alternatename:?InitBlendTables_0047B890@@YAXABUcGZBufferColorType@@@Z=?BuildBlendTables_00985D40@@YA_NPBUsPixFmt_00985D40@@@Z"
@@ -507,6 +510,3 @@
 "/alternatename:?Intersects@Probe59_005690D0@@QAEDPAU1@@Z=?Intersects@OrientedBox2_00506450@@QBE_NPBU1@@Z"
 "/alternatename:?Intersects@cOrientedFootprint_005620E0@@QBE_NABU1@@Z=?Intersects@OrientedBox2_00506450@@QBE_NPBU1@@Z"
 "/alternatename:?Intersects@cRZRect@@QBE_NPBU1@@Z=?fn99C1E1@Obj@@QAEHPBUcRZRect@@@Z"
-"/alternatename:?Intersects@cViewVolume_00593120@@QBE_NABUcS3DVector3@@0@Z=?IsBoundingBoxInViewFrustum@SC4ViewUtilities_007F6770@@QBE_NABUcS3DVector3@@0@Z"
-"/alternatename:?Intersects_007607F0@G229D_Ripple@@QAE_NPAUG229D_Rect@@@Z=?FUN_007607f0@@YIEHHPAH@Z"
-"/alternatename:?Intro_004E1060@App_004E1060@@QAEDXZ=?F@G169_004E0C20@@QAE_NXZ"

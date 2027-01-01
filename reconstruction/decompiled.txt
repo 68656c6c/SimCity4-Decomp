@@ -42250,3 +42250,5 @@
 00896BC2 34 text  # ?UnlockSurfaceForFontUse@cTextFont@@QAE_NI@Z  src/o1/cGZFont/TextFont2.cpp
 0089A099 2C2 text  # ?DrawTextLine@cTextFont@@UAE_NIHHPBGIIIPBUsRect@@PAUcRZPoint@@@Z  src/o1/cGZFont/TextFont2.cpp
 0089A35B 21D text  # ?DrawTextParagraph@cTextFont@@QAE_NIABUsRect@@PBGIHIIPBU2@PAUcRZPoint@@@Z  src/o1/cGZFont/TextFont2.cpp
+00A0B740 9C0 text  # ?BMP_write_A0B740_00A0B740@@YGHPAUGINSTANCE_00A0B740@@PBUGINFO_00A0B740@@PBEH@Z  src/icl/_unsorted/SUB01011151_00A0B740_MU.cpp
+00BBD2A0 8 data1  # _2il0floatpacket.3  src/icl/_unsorted/SUB01011151_00A0B740_MU.cpp

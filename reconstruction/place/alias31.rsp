@@ -1,3 +1,5 @@
+"/alternatename:?M_00491230@S91_00491A30@@QAEXHHH@Z=?CreateOccupantShadow@cSC4ModelMaker@@QAE_NPAVcISC4Occupant_00491230@@HH@Z"
+"/alternatename:?M_004A8EC0@cSC4RegionalCity_004A90D0@@QAEXHPAUG73L_004A90D0@@H@Z=?ExtractLocalDeals@cSC4RegionalCity_004A8EC0@@QAEXPAUDealList_004A8EC0@@0_N@Z"
 "/alternatename:?M_004ADCF0@G214_Pri_004ADD80@@QAEXXZ=?Update@KCOcc@@QAEXXZ"
 "/alternatename:?M_004D8F50@G233C_004D9080@@QAEXH@Z=?Upd@S286_004D8F50_004D8F50@@QAEX_N@Z"
 "/alternatename:?M_004FA960@G232L_0055F7B0_0055F7B0@@QAEMXZ=?F@S412d_004FA960@@QAEMXZ"
@@ -895,6 +897,3 @@
 "/alternatename:?P077@cWin687C20Primary@@UAEXXZ=?AccelerateKeyboardMsg@cGZWin@@UAE_NABUcGZMessage@@@Z"
 "/alternatename:?P078@cWin687C20Primary@@UAEXXZ=?GetKeyEquivalent@cGZWin@@UAEIXZ"
 "/alternatename:?P079@cWin687C20Primary@@UAEXXZ=?SetKeyEquivalent@cGZWin@@UAEXI@Z"
-"/alternatename:?P07@f104FactDerived@@UAEXXZ=??_GcGZImageFactory1@@UAEPAXI@Z"
-"/alternatename:?P080@cWin687C20Primary@@UAEXXZ=?CheckKeyEquivalent@cGZWin@@UAE_NII@Z"
-"/alternatename:?P081@cWin687C20Primary@@UAEXXZ=?MakeKeyEquivalent@cGZWin@@UAEIII@Z"
