@@ -5,6 +5,8 @@
 #include "cRZUnknown.h"
 #include "cRZRandom.h"
 #include "SC4Rect.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4ViewObject3D.h"
 
 
 // Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
@@ -31,19 +33,6 @@ private:
 class cISTETerrain_0075E820;
 class cIGZTexture_0075E820;
 
-class cISTEEffect_0075E820 : public cIGZUnknown
-{
-public:
-	virtual bool Update_0075E820(uint32_t time) = 0;
-	virtual bool vfn_0x10_0075E820(int, int, int, int) = 0;
-};
-
-class cIGZMessageTarget2_0075E820 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
-};
-
 struct tSurfacePoint_0075E820;
 
 struct tLavaVertex_0075E820
@@ -53,7 +42,7 @@ struct tLavaVertex_0075E820
 	float u, v;
 };
 
-class cSTEVolcanoLava_0075E820 : public cISTEEffect_0075E820, public cRZUnknown, public cIGZMessageTarget2_0075E820
+class cSTEVolcanoLava_0075E820 : public cISC4ViewObject3D, public cRZUnknown, public cIGZMessageTarget2
 {
 public:
 	struct tDecalInfo_0075E820
@@ -73,9 +62,9 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Update_0075E820(uint32_t time);
-	virtual bool vfn_0x10_0075E820(int, int, int, int);
-	virtual bool DoMessage(void *message);
+	virtual bool Update(SC4DrawContext *context);
+	virtual bool Pick(const cS3DVector3 &origin, const cS3DVector3 &direction, SC4DrawContext *context, float *hit);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 private:
 	bool mbInitialized_0075E820;             // +0x10

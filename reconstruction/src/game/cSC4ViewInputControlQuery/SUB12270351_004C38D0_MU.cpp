@@ -14,6 +14,7 @@
 #include "cISC4PathInfo.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Lot.h"
+#include "cISC4ViewObject3D.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
 #include "cSC4CompressedRouteReader.h"
@@ -94,11 +95,15 @@ public:
 };
 extern cISC4TrafficSimulator_004C38D0 *gTrafficSimulator_004C38D0;                      // 0x00B43DA8
 
-class cISC4ViewObject3D
+class cSC4PathView : public cISC4ViewObject3D
 {
 public:
-	virtual void vfn_0x00_004C38D0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	cISC4ViewObject3D();                                       // 0x007DDD50
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool Update(SC4DrawContext *context);
+	virtual bool Pick(const cS3DVector3 &origin, const cS3DVector3 &direction, SC4DrawContext *context, float *hit);
+	cSC4PathView();                                       // 0x007DDD50
 	bool Init();                                          // 0x007DCD90
 	void SetScale(float scale);   // 0x008B6DE0
 	void NewPath(cPathColor_004C38D0 color, float height, int arrows);   // 0x007DDC50
@@ -139,7 +144,7 @@ public:
 	char pad_0x00[0x48];
 	cRZAutoRefCount<cIGZWin> window;                      // +0x48
 	char pad_0x4c[0x50];
-	cRZAutoRefCount<cISC4ViewObject3D> pathView;               // +0x9c
+	cRZAutoRefCount<cSC4PathView> pathView;               // +0x9c
 };
 
 #pragma code_seg(".text$004C38D0")
@@ -172,7 +177,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 	gCamera_004C38D0->GetZoomAndRotation(zoom, rotation);
 	if (!pathView)
 	{
-		pathView = new cISC4ViewObject3D;
+		pathView = new cSC4PathView;
 		pathView->Init();
 		cISC43DRender *layers = g3DRender_004C38D0;
 		layers->AddViewObject(pathView, 5, 1000);

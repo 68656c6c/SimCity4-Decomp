@@ -4,11 +4,15 @@
 // The game's drawing state on top of the graphics driver. It remembers what is set and passes on only what changes.
 //
 // Layout: the constructor (007D5F10) writes the members up to 0x1fc, and 007C9B10 allocates 0x200 bytes. Only members that
-// a method reads under the meaning given here have a name.
+// a method reads under the meaning given here have a name. viewUtilities, terrain and terrainView are named after what other
+// classes read from them or store in them (see their lines). Names of members are ours.
 // Method names: the Mac builds have a method of each name (`sc4 names evidence show <address>`), except GetLighting. That name
 // is our own: it returns the flag that SetLighting compares with.
 
 class cIGZGDriver;
+class cISTETerrain;
+class cISTETerrainView;
+class SC4ViewUtilities;
 struct cGDCombiner;
 struct cS3DMatrix4;
 struct cS3DTransform;
@@ -91,9 +95,12 @@ public:
 	int rotation;                                                                // +0x18
 	char pad_0x1c[0x20 - 0x1c];
 	int field_0x20;
-	char pad_0x24[0x30 - 0x24];
+	SC4ViewUtilities *viewUtilities;                                             // +0x24, 0x00756750 calls its GetVisibleEdges() (0x007F7750)
+	char pad_0x28[0x30 - 0x28];
 	cIGZGDriver *driver;                                                         // +0x30
-	char pad_0x34[0x50 - 0x34];
+	char pad_0x34[0x48 - 0x34];
+	cISTETerrain *terrain;                                                       // +0x48, set by 0x007CB0B0 like the next
+	cISTETerrainView *terrainView;                                               // +0x4c
 	int field_0x50;
 	char pad_0x54[0xbc - 0x54];
 	int depthOffset;                                                             // +0xbc

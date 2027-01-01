@@ -7,6 +7,7 @@
 #include "cISC43DRender.h"
 #include "cISC4City.h"
 #include "cISC4CitySituationManager.h"
+#include "cISC4ViewObject3D.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -57,7 +58,6 @@ struct cISub_00563970 : cIGZUnknown {
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void Detach(); };                                                                      // +0x28
-struct cISC4ViewObject3D;
 struct cIHost_00563970 { V16 V16 virtual void Attach(cIGZUnknown*); V4 V4 virtual void Remove(unsigned); V4 V4 V4 V1 virtual void Show(int); }; // +0x80/+0xa4/+0xdc
 struct cICmdTable_00563970 { struct Entry_00563970 { unsigned id; int a, b; }; };
 struct cIUI_00563970 {
@@ -65,7 +65,7 @@ struct cIUI_00563970 {
     virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void Set(int); };                                                                                     // +0x18
 struct cIWin_00563970 : cIGZUnknown { void FUN_0046d3a0(int, bool); };
-struct cISC4ViewObject3D : cIGZUnknown { void FUN_00563730(); };
+struct SC4TrainJunctionView : cISC4ViewObject3D { void FUN_00563730(); };   // Shutdown() of the Mac build
 
 struct cCmdSvc_00563970 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -121,7 +121,7 @@ struct cSC4ViewInputControlPlayerDrive_00563970 {
     cIGZUnknown* field_0x84;
     cIGZUnknown* field_0x88;
     cRefPtr_00563970<cISub_00563970> control_0x8c, control_0x90, control_0x94, control_0x98;
-    cRefPtr_00563970<cISC4ViewObject3D> view;           // +0x9c
+    cRefPtr_00563970<SC4TrainJunctionView> view;           // +0x9c
     cRefPtr_00563970<cIPanel_00563970> panel;
     char pad_0xa4[8];
     cRefPtr_00563970<cIGZUnknown> field_0xac, field_0xb0;
