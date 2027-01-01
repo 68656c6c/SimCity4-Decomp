@@ -1,23 +1,10 @@
-#include <vector>
-
-class cSC4ResidentialSimulator_006FADE0
-{
-public:
-	void GetSchoolBuildings(int a, int b);
-
-private:
-	void AddFromList(void *list, int a, int b);   // 0x006FACE0
-
-	char pad_0x00[0x19c];
-	char ownList[0xc];             // +0x19c
-	std::vector<unsigned> lists;   // +0x1a8
-};
+#include "cSC4ResidentialSimulator.h"
 
 #pragma code_seg(".text$006FADE0")
-void cSC4ResidentialSimulator_006FADE0::GetSchoolBuildings(int a, int b)
+void cSC4ResidentialSimulator::GetSchoolBuildings(tOccupantList &buildings, std::vector<uint32_t> *requiredOccupantGroups)
 {
-	for (unsigned i = 0; i < lists.size(); ++i)
-		AddFromList(&lists[i], a, b);
-	AddFromList(ownList, a, b);
+	for (unsigned i = 0; i < schools.size(); ++i)
+		GetBuildings(schools[i], buildings, requiredOccupantGroups);
+	GetBuildings(newSchools, buildings, requiredOccupantGroups);
 }
 #pragma code_seg()

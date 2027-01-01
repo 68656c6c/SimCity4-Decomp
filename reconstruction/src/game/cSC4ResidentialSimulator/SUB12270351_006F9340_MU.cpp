@@ -1,37 +1,17 @@
-#include <list>
-#include <vector>
-#include "cSC4ResponseCurve.h"
-
-struct OrdinanceEffect_006F9340
-{
-	float radiusFactor;                 // +0x00
-	cSC4ResponseCurve distanceCurve;    // +0x04
-	float strengthFactor;               // +0x14
-	float capacityFactor;               // +0x18
-	cSC4ResponseCurve gradeCurve;       // +0x1c
-	int field_0x2c[2];
-};
-typedef std::list<OrdinanceEffect_006F9340> OrdinanceEffectList_006F9340;
-class cISC4Occupant_006F9340;
-
-class cSC4ResidentialSimulator_006F9340
-{
-public:
-	void GetOrdinanceModifiers(cISC4Occupant_006F9340 *occupant, OrdinanceEffectList_006F9340 &effects, float &radius, float &capacity, float &strength);
-};
+#include "cSC4ResidentialSimulator.h"
 
 #pragma code_seg(".text$006F9340")
-void cSC4ResidentialSimulator_006F9340::GetOrdinanceModifiers(cISC4Occupant_006F9340 *occupant, OrdinanceEffectList_006F9340 &effects,
+void cSC4ResidentialSimulator::GetOrdinanceModifiers(cISC4Occupant *occupant, std::list<tOrdinanceEffects> &effects,
 	float &radius, float &capacity, float &strength)
 {
-	OrdinanceEffectList_006F9340::iterator i = effects.begin();
-	OrdinanceEffectList_006F9340::iterator end = effects.end();
+	std::list<tOrdinanceEffects>::iterator i = effects.begin();
+	std::list<tOrdinanceEffects>::iterator end = effects.end();
 	radius = 1.0f;
 	strength = 1.0f;
 	capacity = 1.0f;
 	for (; i != end; ++i)
 	{
-		const OrdinanceEffect_006F9340 &effect = *i;
+		const tOrdinanceEffects &effect = *i;
 		radius *= effect.radiusFactor;
 		capacity *= effect.capacityFactor;
 		strength *= effect.strengthFactor;

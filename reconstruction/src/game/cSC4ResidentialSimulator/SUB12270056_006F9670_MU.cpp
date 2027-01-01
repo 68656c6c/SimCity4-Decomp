@@ -1,34 +1,21 @@
-struct cS3DFloat_006F9670 { float v; cS3DFloat_006F9670() {} cS3DFloat_006F9670(float f) : v(f) {}
-  cS3DFloat_006F9670 operator+(const cS3DFloat_006F9670 &o) const { return cS3DFloat_006F9670(v + o.v); }
-  cS3DFloat_006F9670 operator-(const cS3DFloat_006F9670 &o) const { return cS3DFloat_006F9670(v - o.v); }
-  cS3DFloat_006F9670 operator*(const cS3DFloat_006F9670 &o) const { return cS3DFloat_006F9670(v * o.v); } };
-extern cS3DFloat_006F9670 g_b4af90_006F9670;
-extern cS3DFloat_006F9670 g_b0d440_006F9670;
-struct Item_006F9670;
-struct Vec_006F9670 { Item_006F9670 **b, **e, **c; unsigned size() const { return e - b; } Item_006F9670 *&operator[](unsigned i) { return b[i]; } };
-struct cSC4ResidentialSimulator_006F9670 {
-    virtual void v0_006F9670(); virtual void v1_006F9670(); virtual void v2_006F9670(); virtual void v3(); virtual void v4(); virtual void v5_006F9670();
-    virtual bool SchoolIsOnStrike_006F9670();
-    char pad[0x134 - 4];
-    char m134[0x1a8 - 0x134];
-    Vec_006F9670 v;
-    cS3DFloat_006F9670 Calc_006F9670(void *m, Item_006F9670 **it, unsigned a, unsigned b);
-    cS3DFloat_006F9670 ChanceOfSchoolStrike();
-};
+#include "cSC4ResidentialSimulator.h"
+
+extern SC4Percentage g_b4af90_006F9670;
+extern SC4Percentage g_b0d440_006F9670;
 #pragma code_seg(".text$006F9670")
-cS3DFloat_006F9670 cSC4ResidentialSimulator_006F9670::ChanceOfSchoolStrike()
+SC4Percentage cSC4ResidentialSimulator::ChanceOfSchoolStrike()
 {
-    cS3DFloat_006F9670 acc = g_b4af90_006F9670;
-    if (SchoolIsOnStrike_006F9670())
-        acc = g_b0d440_006F9670;
+    SC4Percentage chance = g_b4af90_006F9670;
+    if (SchoolIsOnStrike())
+        chance = g_b0d440_006F9670;
     else
     {
-        for (unsigned i = 0; i < v.size(); ++i)
+        for (uint32_t i = 0; i < schools.size(); ++i)
         {
-            cS3DFloat_006F9670 t = Calc_006F9670(m134, &v[i], 0x292453c5, 0x1a03);
-            acc = acc + t - acc * t;
+            SC4Percentage buildingsChance = GetChanceOfStrike(education, schools[i], 0x292453c5, 0x1a03);
+            chance = SC4Percentage(chance + buildingsChance) - chance * buildingsChance;
         }
     }
-    return acc;
+    return chance;
 }
 #pragma code_seg()
