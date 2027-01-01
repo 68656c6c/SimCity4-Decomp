@@ -1,39 +1,30 @@
-#include <math.h>
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt, sin, cos)
 
-struct cS3DVector3_007F83F0
+// writes through operator[], other bytes with the member Set of the header
+inline void Set(cS3DVector3 &vector, float ax, float ay, float az)
 {
-	float x, y, z;
-	cS3DVector3_007F83F0() {}
-	cS3DVector3_007F83F0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_007F83F0(const cS3DVector3_007F83F0 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_007F83F0 &operator=(const cS3DVector3_007F83F0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	void Set(float ax, float ay, float az) { (*this)[0] = ax; (*this)[1] = ay; (*this)[2] = az; }
-	cS3DVector3_007F83F0 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	void Normalize();
-	// The binary repeats this sequence for four vectors and computes the wanted length before the square root.
-	// codegen-only: __forceinline because the plain member stays a call; the original expands it.
-	__forceinline void SetLength(float length)
-	{
-		float squared = x * x + y * y + z * z;
-		if (squared > 0.0f)
-			*this *= length / sqrtf(squared);
-	}
-	float &operator[](int i) { return (&x)[i]; }
-};
-inline cS3DVector3_007F83F0 operator+(const cS3DVector3_007F83F0 &a, const cS3DVector3_007F83F0 &b) { return cS3DVector3_007F83F0(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_007F83F0 operator-(const cS3DVector3_007F83F0 &a, const cS3DVector3_007F83F0 &b) { return cS3DVector3_007F83F0(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_007F83F0 operator*(const cS3DVector3_007F83F0 &v, float s) { return cS3DVector3_007F83F0(v.x * s, v.y * s, v.z * s); }
+	vector[0] = ax; vector[1] = ay; vector[2] = az;
+}
+
+// The binary repeats this sequence for four vectors and computes the wanted length before the square root.
+// codegen-only: __forceinline because the plain function stays a call; the original expands it.
+__forceinline void SetLength(cS3DVector3 &vector, float length)
+{
+	float squared = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	if (squared > 0.0f)
+		vector *= length / sqrtf(squared);
+}
 
 extern float kOne_00B0E31C_007F83F0;   // 1.0f
 
-inline void cS3DVector3_007F83F0::Normalize()
+inline void Normalize(cS3DVector3 &vector)
 {
-	float length = sqrtf(x * x + y * y + z * z);
+	float length = sqrtf(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
 	float scale = kOne_00B0E31C_007F83F0 / length;
-	*this *= scale;
+	vector *= scale;
 }
-void CrossProduct_005D6F10_007F83F0(const cS3DVector3_007F83F0 &a, const cS3DVector3_007F83F0 &b, cS3DVector3_007F83F0 &result);
+void CrossProduct_005D6F10_007F83F0(const cS3DVector3 &a, const cS3DVector3 &b, cS3DVector3 &result);
 
 struct cPoint_007F83F0 { int x, y; };
 struct cVec2_007F83F0
@@ -54,22 +45,22 @@ struct cGroundLine_007F83F0
 // 0xa8 bytes: the bounds of the view volume, its eight corners and the projection window.
 struct cViewVolume_007F83F0
 {
-	cS3DVector3_007F83F0 boundsMin;         // +0x00
-	cS3DVector3_007F83F0 boundsMax;         // +0x0c
-	cS3DVector3_007F83F0 cityBoundsMin;     // +0x18
-	cS3DVector3_007F83F0 cityBoundsMax;     // +0x24
-	cS3DVector3_007F83F0 corners[8];        // +0x30, near plane first
+	cS3DVector3 boundsMin;         // +0x00
+	cS3DVector3 boundsMax;         // +0x0c
+	cS3DVector3 cityBoundsMin;     // +0x18
+	cS3DVector3 cityBoundsMax;     // +0x24
+	cS3DVector3 corners[8];        // +0x30, near plane first
 	float left, right, bottom, top;   // +0x90
 	float nearZ, farZ;             // +0xa0
 };
 
-void GetBounds_005D6900_007F83F0(const float (*points)[3], int count, cS3DVector3_007F83F0 *min, cS3DVector3_007F83F0 *max);
+void GetBounds_005D6900_007F83F0(const float (*points)[3], int count, cS3DVector3 *min, cS3DVector3 *max);
 
 class cS3DCamera_007F83F0
 {
 public:
-	void GetPosition(cS3DVector3_007F83F0 *position);    // 0x007FF230
-	void GetTarget(cS3DVector3_007F83F0 *target);        // 0x007FF280
+	void GetPosition(cS3DVector3 *position);    // 0x007FF230
+	void GetTarget(cS3DVector3 *target);        // 0x007FF280
 	void GetViewVolume(float *left, float *right, float *bottom, float *top, float *nearZ, float *farZ);   // 0x007FF340
 	int GetProjectionType();                    // 0x007FF110, 1 = parallel
 };
@@ -122,7 +113,7 @@ class SC4ViewUtilities
 {
 public:
 	void UpdateCameraPosition(cSC4CameraControl_007F83F0 *control);
-	void GetFrustumAABBCityClipped(bool wholeView, cS3DVector3_007F83F0 &min, cS3DVector3_007F83F0 &max);   // 0x007F7F60
+	void GetFrustumAABBCityClipped(bool wholeView, cS3DVector3 &min, cS3DVector3 &max);   // 0x007F7F60
 
 	bool mInitialized;             // +0x000
 	cISC4Renderer_007F83F0 *mRenderer;      // +0x004
@@ -135,14 +126,14 @@ public:
 	char pad_0x020[8];
 	int mWidth;                    // +0x028
 	int mHeight;                   // +0x02c
-	cS3DVector3_007F83F0 mViewportSize;     // +0x030, width, height, 1
-	cS3DVector3_007F83F0 mPosition;         // +0x03c
-	cS3DVector3_007F83F0 mTarget;           // +0x048
-	cS3DVector3_007F83F0 mDirection;        // +0x054
-	cS3DVector3_007F83F0 mRight;            // +0x060
-	cS3DVector3_007F83F0 mUp;               // +0x06c
+	cS3DVector3 mViewportSize;     // +0x030, width, height, 1
+	cS3DVector3 mPosition;         // +0x03c
+	cS3DVector3 mTarget;           // +0x048
+	cS3DVector3 mDirection;        // +0x054
+	cS3DVector3 mRight;            // +0x060
+	cS3DVector3 mUp;               // +0x06c
 	cViewVolume_007F83F0 mView;             // +0x078
-	cS3DVector3_007F83F0 mGroundCorners[4]; // +0x120
+	cS3DVector3 mGroundCorners[4]; // +0x120
 	float mPixelSize;              // +0x150
 	float field_0x154;
 	float mOffsetX;                // +0x158
@@ -154,7 +145,7 @@ public:
 	cPoint_007F83F0 mDrawTopLeft;           // +0x22c
 	cPoint_007F83F0 mDrawBottomRight;       // +0x234
 	cViewVolume_007F83F0 mDrawView;         // +0x23c
-	cS3DVector3_007F83F0 mDrawGroundCorners[4];   // +0x2e4
+	cS3DVector3 mDrawGroundCorners[4];   // +0x2e4
 	cS3DPlane_007F83F0 mDrawPlanes[6];      // +0x314
 	cGroundLine_007F83F0 mDrawGroundLines[6];     // +0x374
 	cVec2_007F83F0 mDrawGroundRays[4];      // +0x3bc
@@ -165,8 +156,8 @@ public:
 	float mCosYaw;                 // +0x44c
 	float mSinPitch;               // +0x450
 	float mCosPitch;               // +0x454
-	cS3DVector3_007F83F0 mWorldToScreen;    // +0x458
-	cS3DVector3_007F83F0 mScreenToWorld;    // +0x464
+	cS3DVector3 mWorldToScreen;    // +0x458
+	cS3DVector3 mScreenToWorld;    // +0x464
 };
 
 #pragma code_seg(".text$007F83F0")
@@ -192,7 +183,7 @@ void SC4ViewUtilities::UpdateCameraPosition(cSC4CameraControl_007F83F0 *control)
 			control->GetViewportSize(&width, &height);
 			mWidth = width;
 			mHeight = height;
-			mViewportSize.Set((float)width, (float)height, 1.0f);
+			Set(mViewportSize, (float)width, (float)height, 1.0f);
 			control->GetViewOffset(&mOffsetX, &mOffsetY);
 			camera->GetViewVolume(&mView.left, &mView.right, &mView.bottom, &mView.top, &mView.nearZ, &mView.farZ);
 			mWorldToScreen.x = mViewportSize[0] / (mView.right - mView.left);
@@ -215,20 +206,20 @@ void SC4ViewUtilities::UpdateCameraPosition(cSC4CameraControl_007F83F0 *control)
 			mSinPitch = sinf(pitch);
 			mCosPitch = cosf(pitch);
 
-			mDirection.Normalize();
-			CrossProduct_005D6F10_007F83F0(mDirection, cS3DVector3_007F83F0(0.0f, 1.0f, 0.0f), mRight);
+			Normalize(mDirection);
+			CrossProduct_005D6F10_007F83F0(mDirection, cS3DVector3(0.0f, 1.0f, 0.0f), mRight);
 			CrossProduct_005D6F10_007F83F0(mRight, mDirection, mUp);
-			mRight.Normalize();
-			mUp.Normalize();
+			Normalize(mRight);
+			Normalize(mUp);
 
-			cS3DVector3_007F83F0 toNear(mDirection);
-			cS3DVector3_007F83F0 toFar(mDirection);
-			toNear.SetLength(mView.nearZ);
-			toFar.SetLength(mView.farZ);
-			cS3DVector3_007F83F0 toTop(mUp);
-			cS3DVector3_007F83F0 toRight(mRight);
-			toRight.SetLength((mView.right - mView.left) * 0.5f);
-			toTop.SetLength((mView.top - mView.bottom) * 0.5f);
+			cS3DVector3 toNear(mDirection);
+			cS3DVector3 toFar(mDirection);
+			SetLength(toNear, mView.nearZ);
+			SetLength(toFar, mView.farZ);
+			cS3DVector3 toTop(mUp);
+			cS3DVector3 toRight(mRight);
+			SetLength(toRight, (mView.right - mView.left) * 0.5f);
+			SetLength(toTop, (mView.top - mView.bottom) * 0.5f);
 
 			mView.corners[0] = mPosition + toNear + toRight + toTop;
 			mView.corners[1] = mPosition + toNear + toRight - toTop;

@@ -2,7 +2,7 @@
 // camera may scroll over from the four corners of the terrain, projected onto
 // the view plane, widened by 500 units and moved down by half a view.
 #include <vector>
-#include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
 struct Q267_007C61A0 {
     float x, y;
@@ -20,16 +20,9 @@ namespace _STL {
 template <> Q267_007C61A0* __copy<Q267_007C61A0*, Q267_007C61A0*, int>(Q267_007C61A0*, Q267_007C61A0*, Q267_007C61A0*, const random_access_iterator_tag &, int*);
 }
 
-// the camera's view transform: a rotation, its translation and a uniform scale
-struct cS3DTransform_007CCC60 {
-    int changeCount;
-    float rotation[3][3];
-    float translation[3];
-    float scale;                     // +0x34
-};
 class cS3DCamera_007CCC60 {
 public:
-    cS3DTransform_007CCC60 *GetViewTransform();   // 0x007FFED0
+    cS3DTransform *GetViewTransform();   // 0x007FFED0
 };
 
 class cSC4View3DWin_007CCC60 {
@@ -69,10 +62,10 @@ void cSC4CameraControl_007CCC60::WorldToPlane(const cS3DVector3 &world, cS3DVect
     d.x = world.x - cameraPosition.x;
     d.y = world.y - cameraPosition.y;
     d.z = world.z - cameraPosition.z;
-    const cS3DTransform_007CCC60 *view = camera->GetViewTransform();
+    const cS3DTransform *view = camera->GetViewTransform();
     cS3DVector2_007CCC60 p;
-    p[0] = d.z * view->rotation[0][2] + d.y * view->rotation[0][1] + d.x * view->rotation[0][0];
-    p[1] = d.z * view->rotation[1][2] + d.y * view->rotation[1][1] + d.x * view->rotation[1][0];
+    p[0] = d.z * view->rotation.rows[0][2] + d.y * view->rotation.rows[0][1] + d.x * view->rotation.rows[0][0];
+    p[1] = d.z * view->rotation.rows[1][2] + d.y * view->rotation.rows[1][1] + d.x * view->rotation.rows[1][0];
     p *= view->scale;
     plane = p;
 }
