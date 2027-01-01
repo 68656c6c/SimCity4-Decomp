@@ -140,7 +140,7 @@ public:
 	virtual intptr_t CreateTexture(uint32_t internalFormat, uint32_t width, uint32_t height, uint32_t levels, uint32_t gdTexHintFlags);
 	virtual void LoadTextureLevel(uint32_t texture, uint32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels);
 	virtual void SetCombiner(const cGDCombiner &combiner, uint32_t stage);
-	virtual uint32_t CountVideoModes();
+	virtual uint32_t CountVideoModes() const;
 	virtual void GetVideoModeInfo(uint32_t index, sGDMode &mode);
 	virtual void GetVideoModeInfo(sGDMode &mode);
 	virtual void SetVideoMode(int32_t index, void *window, bool a, bool b);
@@ -154,7 +154,7 @@ public:
 	virtual void SetViewport();
 	virtual void SetViewport(int32_t x, int32_t y, int32_t width, int32_t height);
 	virtual void GetViewport(int32_t rect[4]);
-	virtual const char *GetDriverInfo();
+	virtual const char *GetDriverInfo() const;
 	virtual uint32_t GetGZCLSID() const;
 	virtual bool Init();
 	virtual bool Shutdown();

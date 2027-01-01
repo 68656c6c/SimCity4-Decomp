@@ -8,7 +8,7 @@ extern const char kIIDDirectDraw7[16];   // 0x00AED0C0
 long __stdcall EnumModesCallback(void *desc, void *context);   // 0x008882F0
 
 #pragma code_seg(".text$008885F0")
-uint32_t cGDriver::CountVideoModes()
+uint32_t cGDriver::CountVideoModes() const
 {
 	if (modeCount == 0)
 	{

@@ -216,7 +216,7 @@ void cGDriver::GetVideoModeInfo(sGDMode &out)
 }
 
 #pragma code_seg(".text$008870A0")
-const char *cGDriver::GetDriverInfo()
+const char *cGDriver::GetDriverInfo() const
 {
 	return gDriverInfoDX7;
 }
