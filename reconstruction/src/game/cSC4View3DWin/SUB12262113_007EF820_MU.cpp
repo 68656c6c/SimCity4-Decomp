@@ -1,18 +1,16 @@
-// cSC4View3DWin_007EF820::ReadTunableValues: camera values from the view's exemplar, the
+// cSC4View3DWin::ReadTunableValues: camera values from the view's exemplar, the
 // render properties from the game's ini file and from the command line.
 // codegen-only: the root interface has no vtable stores in this object (see gzcom.h); plain form tested: 0.327.
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-#include <vector>
-#include "gzcom.h"
-#include "cRZString.h"
 #include "cGZPersistResourceKey.h"
 #include "cIGZCmdLine.h"
 #include "cIGZFramework.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISC4App.h"
 #include "cISCResExemplar.h"
+#include "cSC4View3DWin.h"
 
 class cRZCmdLine_007EF820 : public cIGZCmdLine
 {
@@ -67,23 +65,8 @@ bool GetPropertyValue_007EF820(cISCPropertyHolder *properties, uint32_t property
 bool RZSplitString_007EF820(const char *text, uint32_t length, char separator, cRZString *parts, uint32_t *count);   // 0x00910BD3
 void SetRenderPropertyCallback_007EF820(const cRZString *key, const cRZString *value, void *context);   // 0x007EDE30
 
-class cSC4View3DWin_007EF820
-{
-public:
-	void ReadTunableValues();
-	bool SetRenderProperty_007EF820(const cIGZString *name, const cIGZString *value);   // 0x007ECDA0
-
-private:
-	uint8_t pad_0x000[0x334];
-	float field_0x334;
-	bool field_0x338;
-	uint8_t pad_0x339[0x340 - 0x339];
-	float field_0x340;
-	float field_0x344;
-};
-
 #pragma code_seg(".text$007EF820")
-void cSC4View3DWin_007EF820::ReadTunableValues()
+void cSC4View3DWin::ReadTunableValues()
 {
 	// (the key keeps a stack slot of its own)
 	cGZPersistResourceKey key(0x6534284a, 0x690f693f, 0xe90f6c84);
@@ -92,7 +75,7 @@ void cSC4View3DWin_007EF820::ReadTunableValues()
 	{
 		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 		GetPropertyValue_007EF820(properties, 0x4975dd20, &field_0x334);
-		GetPropertyValue_007EF820(properties, 0x4975dd25, &field_0x338);
+		GetPropertyValue_007EF820(properties, 0x4975dd25, &flag_0x338);
 		GetPropertyValue_007EF820(properties, 0x49e5522f, &field_0x340);
 		GetPropertyValue_007EF820(properties, 0xa9e581fb, &field_0x344);
 		exemplar->Release();
@@ -112,12 +95,12 @@ void cSC4View3DWin_007EF820::ReadTunableValues()
 	{
 		uint32_t count = 2;
 		if (RZSplitString_007EF820(value.c_str(), value.size(), ',', parts, &count) && count == 2)
-			SetRenderProperty_007EF820(&parts[0], &parts[1]);
+			SetRenderProperties(parts[0], parts[1]);
 		else
 		{
 			count = 2;
 			if (RZSplitString_007EF820(value.c_str(), value.size(), ' ', parts, &count) && count == 2)
-				SetRenderProperty_007EF820(&parts[0], &parts[1]);
+				SetRenderProperties(parts[0], parts[1]);
 		}
 		for (int i = 0, argumentCount = commandLine_007EF820.argc(); i < argumentCount; i++)
 		{

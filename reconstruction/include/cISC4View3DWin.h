@@ -1,7 +1,7 @@
 #ifndef SC4_CISC4VIEW3DWIN_H
 #define SC4_CISC4VIEW3DWIN_H
 // cISC4View3DWin (IID 0xFA47B3F9): 61 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 8, 9, 10, 14, 15, 16, 17, 20, 45, 46, 53, 54 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 8, 9, 10, 14, 15, 16, 17, 20, 40, 41, 45, 46, 53, 54, 56 is not the one of gzcom-dll: the program returns something else, or nothing.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include "gzcom.h"
 
@@ -58,8 +58,8 @@ public:
 	virtual bool PickOccupant(int32_t screenX, int32_t screenZ, cISC4Occupant *&pOccupantOut) = 0;
 	virtual void DisplayTerrainPickDebugString(int32_t, int32_t) = 0;
 	virtual bool GetTerrainQueryEnabled() = 0;
-	virtual bool SetCursorText(uint32_t cursorId, uint32_t priority, const cIGZString *title, const cIGZString *body, int32_t icon) = 0;   // slot 40
-	virtual bool ClearCursorText(uint32_t cursorId) = 0;
+	virtual void SetCursorText(uint32_t cursorId, uint32_t priority, const cIGZString *title, const cIGZString *body, int32_t icon) = 0;   // slot 40
+	virtual void ClearCursorText(uint32_t cursorId) = 0;
 	virtual bool SetCostIndicator(uint32_t) = 0;   // slot 43
 	virtual bool SetCostIndicator(uint32_t, uint32_t) = 0;   // slot 42
 	virtual bool ClearCostIndicator(bool) = 0;
@@ -74,7 +74,7 @@ public:
 	virtual void SetLastSelectedBuilding(uint32_t) = 0;
 	virtual void SetLastSelectedLot(uint32_t) = 0;
 	virtual bool MinimizeUI(bool) = 0;
-	virtual bool ShowMissionStatusPanel(uint32_t) = 0;
+	virtual void ShowMissionStatusPanel(uint32_t) = 0;
 	virtual bool HideMissionStatusPanel() = 0;
 	virtual bool UpdateMissionStatusPanel() = 0;
 	virtual bool CloseSecondaryMenu() = 0;

@@ -1,59 +1,10 @@
-#include "gzcom.h"
-#include "cIGZWin.h"
 #include "cISC4Simulator.h"
-#include "cRZRect.h"
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_007E59B0();
-	virtual void vfn_0x04_007E59B0();
-	virtual void vfn_0x08_007E59B0();
-	virtual void vfn_0x0c_007E59B0();
-	virtual void vfn_0x10_007E59B0();
-	virtual void vfn_0x14_007E59B0();
-	virtual void vfn_0x18_007E59B0();
-	virtual void vfn_0x1c_007E59B0();
-	virtual void vfn_0x20_007E59B0();
-	virtual uint32_t Width();   // 0x24
-	virtual uint32_t Height();   // 0x28
-};
-class cIGZWinBtn_007E59B0
-{
-public:
-	virtual void vfn_0x00_007E59B0();
-	virtual void vfn_0x04_007E59B0();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_007E59B0();
-	virtual void vfn_0x10_007E59B0();
-	virtual void SetBtnFlag(int state, bool on);   // 0x14
-	virtual void vfn_0x18_007E59B0();
-	virtual void vfn_0x1c_007E59B0();
-	virtual void vfn_0x20_007E59B0();
-	virtual void vfn_0x24_007E59B0();
-	virtual void vfn_0x28_007E59B0();
-	virtual int GetStyle();   // 0x2c
-	virtual void SetStyle(int state, cIGZBuffer *image, const cRZRect *area);   // 0x30
-	virtual void vfn_0x34_007E59B0();
-	virtual void vfn_0x38_007E59B0();
-	virtual void vfn_0x3c_007E59B0();
-	virtual void GetImageArea(cRZRect *area);   // 0x40
-	virtual void vfn_0x44_007E59B0();
-	virtual void GetBuffer(cIGZBuffer **image);   // 0x48
-};
-class cSC4View3DWin_007E59B0
-{
-public:
-	void UpdateSpeedButtons();
-
-private:
-	char pad_0x000[0x154];
-	cISC4Simulator *simulator;   // +0x154
-	char pad_0x158[0x18c - 0x158];
-	cIGZWin *toolbar;            // +0x18c
-};
+#include "cIGZBuffer.h"
+#include "cIGZWinBtn.h"
+#include "cSC4View3DWin.h"
 
 #pragma code_seg(".text$007E59B0")
-void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
+void cSC4View3DWin::UpdateSpeedButtons()
 {
 	int speed = 0;
 	bool paused = true;
@@ -62,7 +13,7 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 		speed = simulator->GetSimSpeed();
 		paused = simulator->IsPaused();
 	}
-	if (toolbar)
+	if (mainWindow)
 	{
 		uint32_t buttonIDs[3];
 		int buttonSpeeds[3];
@@ -74,16 +25,16 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 		buttonSpeeds[2] = 2;
 		for (int i = 0; i < 3; ++i)
 		{
-			cIGZWinBtn_007E59B0 *button = 0;
-			if (toolbar->GetChildAsRecursive(buttonIDs[i], 0x8810, reinterpret_cast<void **>(&button)))
+			cIGZWinBtn *button = 0;
+			if (mainWindow->GetChildAsRecursive(buttonIDs[i], 0x8810, reinterpret_cast<void **>(&button)))
 			{
 				cRZRect area;
 				cIGZBuffer *image;
 				button->SetBtnFlag(1, speed == buttonSpeeds[i]);
-				button->GetImageArea(&area);
-				button->GetBuffer(&image);
+				button->GetImageArea(area);
+				button->GetBuffer(image);
 				// The image holds two rows: the running one above the paused one.
-				uint32_t rowHeight = image->Height() >> 1;
+				uint32_t rowHeight = static_cast<uint32_t>(image->Height()) >> 1;
 				int top = paused ? rowHeight : 0;
 				if (area.top != top || area.bottom != static_cast<int>(top + rowHeight))
 				{

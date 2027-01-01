@@ -1,71 +1,49 @@
-#include <list>
-#include "cRZString.h"
-typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V1 V4 V1 V4
-void *RZSTLAlloc(unsigned size);
-void RZSTLFree(void *block);
-struct SStr_007F5CF0 {
-  char* b; char* e; char* c;
-  __forceinline SStr_007F5CF0() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
-  __forceinline ~SStr_007F5CF0() { if (b) RZSTLFree(b); }
-};
-struct Entry_007F5CF0 { uint id; uint prio; cRZString s1; cRZString s2; uint x; Entry_007F5CF0() {} Entry_007F5CF0(const Entry_007F5CF0& o); };
-typedef std::list<Entry_007F5CF0> EList_007F5CF0;
-struct cSC4View3DWin_007F5CF0 {
-  V4 V4 V1 V4 V16 V1  V1 V1 V4 V1 V1 V1 virtual void ClearCursorText_007F5CF0(uint);
-  char unknown_0x04[0x3d8];
-  EList_007F5CF0 texts;
-  void FUN_007e8e40_007F5CF0();
-  void SetCursorText(uint id, uint prio, cIGZString* s1, cIGZString* s2, uint x);
-};
+#include "cSC4View3DWin.h"
+
 #pragma code_seg(".text$007F5CF0")
-void cSC4View3DWin_007F5CF0::SetCursorText(uint id, uint prio, cIGZString* s1, cIGZString* s2, uint x)
+void cSC4View3DWin::SetCursorText(uint32_t id, uint32_t priority, const cIGZString *title, const cIGZString *body, int32_t icon)
 {
-    if ((s1 && s1->Strlen()) || (s2 && s2->Strlen()))
+    if ((title && title->Strlen()) || (body && body->Strlen()))
     {
-        EList_007F5CF0::iterator it;
-        for (it = texts.begin(); it != texts.end(); ++it)
+        std::list<CursorText>::iterator it;
+        for (it = cursorTexts.begin(); it != cursorTexts.end(); ++it)
         {
             if ((*it).id == id)
                 break;
         }
-        if (it == texts.end())
+        if (it == cursorTexts.end())
         {
-            for (it = texts.begin(); it != texts.end() && (*it).prio > prio; ++it)
+            for (it = cursorTexts.begin(); it != cursorTexts.end() && (*it).priority > priority; ++it)
             {
             }
-            Entry_007F5CF0 e;
-            e.id = id;
-            e.prio = prio;
-            if (s1)
-                e.s1 = *s1;
-            if (s2)
-                e.s2 = *s2;
-            e.x = x;
-            texts.insert(it, e);
+            CursorText text;
+            text.id = id;
+            text.priority = priority;
+            if (title)
+                text.title = *title;
+            if (body)
+                text.body = *body;
+            text.icon = icon;
+            cursorTexts.insert(it, text);
         }
         else
         {
-            if (s1)
-                (*it).s1 = *s1;
+            if (title)
+                (*it).title = *title;
             else
-                (*it).s1.Erase(0, -1);
-            if (s2)
-                (*it).s2 = *s2;
+                (*it).title.Erase(0, -1);
+            if (body)
+                (*it).body = *body;
             else
-                (*it).s1.Erase(0, -1);
-            (*it).x = x;
+                (*it).title.Erase(0, -1);
+            (*it).icon = icon;
         }
     }
     else
     {
-        ClearCursorText_007F5CF0(id);
-        FUN_007e8e40_007F5CF0();
+        ClearCursorText(id);
+        CursorTextChanged();
         return;
     }
-    FUN_007e8e40_007F5CF0();
+    CursorTextChanged();
 }

@@ -1,29 +1,10 @@
-// cSC4View3DWin_007E9460::GZOnMouseMove: passes the mouse move to the view input controls and scrolls the view at the window edges
+// cSC4View3DWin::GZOnMouseMove: passes the mouse move to the view input controls and scrolls the view at the window edges
 #include <stdlib.h>
-#include <vector>
-#include "gzcom.h"
 #pragma intrinsic(abs)
-#include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "cISC4TutorialSystem.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_007E9460(n) SLOT_(n)
-#define SLOT4_007E9460(n) SLOT_007E9460(n##0) SLOT_007E9460(n##4) SLOT_007E9460(n##8) SLOT_007E9460(n##c)
-
-// as cRZAutoRefCount.h, with a copy constructor that adds a reference (the loops copy an element)
-
-class cIViewInputControl_007E9460 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t flags);              // +0x50
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual bool ShouldScroll();                                                 // +0x64, the name is a guess
-};
+#include "cISC4ViewInputControl.h"
+#include "cSC4View3DWin.h"
 
 extern cISC4City *gCity_007E9460;                                                             // 0x00B43CEC
 
@@ -44,57 +25,10 @@ public:
 };
 extern cEdgeScrollHost_007E9460 *gEdgeScrollHost_007E9460;                                                            // 0x00B43C9C
 
-class cISC4View3DWin_007E9460
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual cIViewInputControl_007E9460 *GetCurrentViewInputControl_007E9460();                    // +0x60
-
-	uint32_t pad_0x04[2];
-};
-
-class cGZWin
-{
-public:
-	SLOT4_007E9460(0x0) SLOT4_007E9460(0x1) SLOT4_007E9460(0x2) SLOT4_007E9460(0x3) SLOT4_007E9460(0x4) SLOT4_007E9460(0x5) SLOT4_007E9460(0x6) SLOT4_007E9460(0x7)
-	SLOT4_007E9460(0x8) SLOT4_007E9460(0x9) SLOT_007E9460(0xa0)
-	virtual int32_t GetW();                                                      // +0xa4
-	virtual int32_t GetH();                                                      // +0xa8
-	SLOT_007E9460(0xac) SLOT4_007E9460(0xb) SLOT4_007E9460(0xc) SLOT4_007E9460(0xd) SLOT4_007E9460(0xe) SLOT4_007E9460(0xf)
-	SLOT4_007E9460(0x10) SLOT4_007E9460(0x11) SLOT4_007E9460(0x12) SLOT4_007E9460(0x13) SLOT4_007E9460(0x14) SLOT4_007E9460(0x15) SLOT4_007E9460(0x16) SLOT4_007E9460(0x17)
-	SLOT4_007E9460(0x18) SLOT4_007E9460(0x19) SLOT4_007E9460(0x1a) SLOT4_007E9460(0x1b) SLOT4_007E9460(0x1c) SLOT4_007E9460(0x1d) SLOT4_007E9460(0x1e) SLOT4_007E9460(0x1f)
-	SLOT4_007E9460(0x20) SLOT4_007E9460(0x21) SLOT_007E9460(0x220) SLOT_007E9460(0x224)
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);            // +0x228
-
-	char pad_0x04[0x110 - 4];
-	uint32_t mouseFlags;               // +0x110
-};
-
-class cSC4View3DWin_007E9460 : public cISC4View3DWin_007E9460, public cGZWin
-{
-public:
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	void SetCursorPosition_007E9460(int32_t x, int32_t z);                                // 0x007E9090
-	void RecalcScrollVelocity_007E9460();                                                 // 0x007E6C60
-
-	char pad_0x120[0x134 - 0x120];
-	std::vector<cRZAutoRefCount<cIViewInputControl_007E9460> > persistentControls; // +0x134
-	std::vector<cRZAutoRefCount<cIViewInputControl_007E9460> > controls;           // +0x140
-	char pad_0x14c[0x350 - 0x14c];
-	int32_t edgeScrollX, edgeScrollZ;      // +0x350
-	int32_t mouseDownX, mouseDownZ;        // +0x358
-	bool mouseMoved;                       // +0x360
-};
-
 #pragma code_seg(".text$007E9460")
-bool cSC4View3DWin_007E9460::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
+bool cSC4View3DWin::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
-	mouseFlags = flags;
+	mouseModifiers = flags;
 	bool allowScrolling = true;
 	if (gCity_007E9460)
 	{
@@ -108,24 +42,24 @@ bool cSC4View3DWin_007E9460::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	}
 	if (abs(mouseDownX - x) > 3 || abs(mouseDownZ - z) > 3)
 		mouseMoved = true;
-	SetCursorPosition_007E9460(x, z);
+	UpdateCursorTextPositions(x, z);
 
-	for (int i = (int)controls.size() - 1; i >= 0 && i < controls.size(); --i)
+	for (int i = (int)persistentInputControls.size() - 1; i >= 0 && i < persistentInputControls.size(); --i)
 	{
-		cRZAutoRefCount<cIViewInputControl_007E9460> control(controls[i]);
+		cRZAutoRefCount<cISC4ViewInputControl> control(persistentInputControls[i]);
 		control->OnMouseMove(x, z, flags);
 	}
-	for (int i = (int)persistentControls.size() - 1; i >= 0 && i < persistentControls.size(); --i)
+	for (int i = (int)inputControls.size() - 1; i >= 0 && i < inputControls.size(); --i)
 	{
-		cRZAutoRefCount<cIViewInputControl_007E9460> control(persistentControls[i]);
+		cRZAutoRefCount<cISC4ViewInputControl> control(inputControls[i]);
 		if (control->OnMouseMove(x, z, flags))
 			break;
 	}
 
-	cIViewInputControl_007E9460 *current = GetCurrentViewInputControl_007E9460();
+	cISC4ViewInputControl *current = GetCurrentViewInputControl();
 	if (allowScrolling && gGameSettings_007E9460->edgeScrolling)
 	{
-		if ((!current || !current->vfn_0x2c()) && (gEdgeScrollHost_007E9460->vfn_0x30() || (current && current->ShouldScroll())))
+		if ((!current || !current->IsSelfScrollingView()) && (gEdgeScrollHost_007E9460->vfn_0x30() || (current && current->AmCapturing())))
 		{
 			if (x <= 1)
 				edgeScrollX = -1;
@@ -135,20 +69,20 @@ bool cSC4View3DWin_007E9460::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 				edgeScrollZ = -1;
 			else
 				edgeScrollZ = z >= GetH() - 1 ? 1 : 0;
-			RecalcScrollVelocity_007E9460();
+			RecalcScrollVelocity();
 		}
 		else if (!gEdgeScrollHost_007E9460->vfn_0x30() && (edgeScrollX != 0 || edgeScrollZ != 0))
 		{
 			edgeScrollX = 0;
 			edgeScrollZ = 0;
-			RecalcScrollVelocity_007E9460();
+			RecalcScrollVelocity();
 		}
 	}
 	else
 	{
 		edgeScrollX = 0;
 		edgeScrollZ = 0;
-		RecalcScrollVelocity_007E9460();
+		RecalcScrollVelocity();
 	}
 	return true;
 }
