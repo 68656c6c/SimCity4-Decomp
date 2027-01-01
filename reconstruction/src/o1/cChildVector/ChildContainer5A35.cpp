@@ -66,8 +66,8 @@ public:
 class __declspec(novtable) cIChildNotify : public cIUnknownBase
 {
 public:
-	virtual bool HandleAll(uint32_t arg) = 0;
-	virtual bool HitTest(const cPoint *p, uint32_t arg) = 0;
+	virtual bool Render(uint32_t arg) = 0;
+	virtual bool ControlEvent(const cPoint *p, uint32_t arg) = 0;
 };
 
 // (the abstract base with the data: vtables 0x00AD51F0 / 0x00AD5220, all slots pure)
@@ -97,8 +97,8 @@ public:
 	virtual uint32_t Count();
 	virtual bool Broadcast(uint32_t iid, uint32_t arg);
 	virtual ~cClass5A354595();
-	virtual bool HandleAll(uint32_t arg);
-	virtual bool HitTest(const cPoint *p, uint32_t arg);
+	virtual bool Render(uint32_t arg);
+	virtual bool ControlEvent(const cPoint *p, uint32_t arg);
 };
 
 #pragma code_seg(".text$0094BBFE")
@@ -230,7 +230,7 @@ bool cClass5A354595::Broadcast(uint32_t iid, uint32_t arg)
 }
 
 #pragma code_seg(".text$0094BE64")
-bool cClass5A354595::HandleAll(uint32_t arg)
+bool cClass5A354595::Render(uint32_t arg)
 {
 	for (uint32_t i = 0, count = items.size(); i < count; i++)
 	{
@@ -246,7 +246,7 @@ bool cClass5A354595::HandleAll(uint32_t arg)
 }
 
 #pragma code_seg(".text$0094BEBA")
-bool cClass5A354595::HitTest(const cPoint *p, uint32_t arg)
+bool cClass5A354595::ControlEvent(const cPoint *p, uint32_t arg)
 {
 	int i = items.size();
 	bool hit = false;

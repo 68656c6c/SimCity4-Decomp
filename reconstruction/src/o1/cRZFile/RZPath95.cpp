@@ -36,7 +36,7 @@ __forceinline void SetP(sStrP &d, const char *p)
 void RZSplitFileName(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
 
 #pragma code_seg(".text$0091A847")
-bool __cdecl RZPathDirectory(const cIGZString &path, cIGZString &out)
+bool __cdecl GetPathDirectory(const cIGZString &path, cIGZString &out)
 {
 	char drive[3] = {0};
 	char dir[256] = {0};
@@ -51,7 +51,7 @@ bool __cdecl RZPathDirectory(const cIGZString &path, cIGZString &out)
 }
 
 #pragma code_seg(".text$0091A93D")
-bool __cdecl RZPathStem(const cIGZString &path, cIGZString &out, bool withExt)
+bool __cdecl GetPathName(const cIGZString &path, cIGZString &out, bool withExt)
 {
 	char drive[3] = {0};
 	char dir[256] = {0};

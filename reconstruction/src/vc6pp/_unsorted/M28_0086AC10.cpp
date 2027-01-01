@@ -1,12 +1,12 @@
 // flags: vc6pp
-void  FUN_0086ac10();
+void  SNDDRV_directserver();
 int FUN_0086ac20(...);
-unsigned int  FUN_0086d1e0(int arg1, int arg2, int arg3, int arg4);
+unsigned int  SFILTER_connect(int arg1, int arg2, int arg3, int arg4);
 int FUN_00868890(...);
 int FUN_008688a0(...);
 
 #pragma code_seg(".text$0086AC10")
-void  FUN_0086ac10()
+void  SNDDRV_directserver()
 {
   FUN_00868890();
   FUN_0086ac20();
@@ -15,7 +15,7 @@ void  FUN_0086ac10()
 }
 
 #pragma code_seg(".text$0086D1E0")
-unsigned int  FUN_0086d1e0(int arg1, int arg2, int arg3, int arg4)
+unsigned int  SFILTER_connect(int arg1, int arg2, int arg3, int arg4)
 {
   if (arg3 == 1) {
     if (arg4 == 1) {

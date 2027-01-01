@@ -194,7 +194,7 @@ cCursorObj::~cCursorObj()
 
 // Show/hide counter helpers (Win32 ShowCursor loops)
 #pragma code_seg(".text$00891DEE")
-void RZShowCursorUntilHidden()
+void HideCursor()
 {
 	while (ShowCursor(FALSE) >= 0)
 		;

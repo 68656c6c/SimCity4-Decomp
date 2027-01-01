@@ -2,8 +2,8 @@
 typedef unsigned int uint;
 typedef int code();
 typedef int bool; typedef unsigned short wchar_t;
-unsigned int  FUN_0086f3a0(unsigned int *param_1);
-void  FUN_0086f870(unsigned int *param_1);
+unsigned int  SFILTER_createLPFRC(unsigned int *param_1);
+void  SFILTER_ft16init(unsigned int *param_1);
 uint FUN_0086f350();
 uint FUN_0086f7f0();
 
@@ -119,7 +119,7 @@ uint FUN_0086f7f0();
 
 /* mac: SFILTER_createLPFRC (mac 00592b00, fp) */
 #pragma code_seg(".text$0086F3A0")
-unsigned int  FUN_0086f3a0(unsigned int *param_1)
+unsigned int  SFILTER_createLPFRC(unsigned int *param_1)
 {
   param_1[2] = 0;
   param_1[3] = 0;
@@ -140,7 +140,7 @@ unsigned int  FUN_0086f3a0(unsigned int *param_1)
 
 /* mac: SFILTER_ft16init (mac 0059406c, fp) */
 #pragma code_seg(".text$0086F870")
-void  FUN_0086f870(unsigned int *param_1)
+void  SFILTER_ft16init(unsigned int *param_1)
 {
   *param_1 = FUN_0086f7f0;
   param_1[1] = 0;

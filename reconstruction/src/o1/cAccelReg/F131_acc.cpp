@@ -37,9 +37,9 @@ struct cItemList { LIter erase(LIter it); };   // 0x00949259
 class cAccelReg
 {
 public:
-	uint32_t CopyNames(sNameRec *out, uint32_t max);       // 0x00893E5B
+	uint32_t EnumerateFontInfo(sNameRec *out, uint32_t max);   // 0x00893E5B
 	uint32_t CopyItems(void **out, uint32_t max);          // 0x00893ECB
-	uint32_t RemoveItem(cItemI *item);                     // 0x00893F22
+	uint32_t FontRelease(cItemI *item);                    // 0x00893F22
 
 	char unknown_0x00[0x40];
 	THdr *tree;     // +0x40
@@ -47,7 +47,7 @@ public:
 };
 
 #pragma code_seg(".text$00893E5B")
-uint32_t cAccelReg::CopyNames(sNameRec *out, uint32_t max)
+uint32_t cAccelReg::EnumerateFontInfo(sNameRec *out, uint32_t max)
 {
 	uint32_t n = count;
 	if (max)
@@ -100,7 +100,7 @@ uint32_t cAccelReg::CopyItems(void **out, uint32_t max)
 	return total;
 }
 #pragma code_seg(".text$00893F22")
-uint32_t cAccelReg::RemoveItem(cItemI *item)
+uint32_t cAccelReg::FontRelease(cItemI *item)
 {
 	THdr *h = tree;
 	uint32_t result = 0;

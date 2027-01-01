@@ -1,9 +1,9 @@
 // flags: o1
 // cCmdF101 (the text/XML property value parser, 0x54 bytes; names inferred, see
-// SndCmd101.cpp for its constructor and destructor): Load 0x00941679 (the
-// stream parse) and B4 0x00940C5B (the end-of-element handler of the text
+// SndCmd101.cpp for its constructor and destructor): Read 0x00941679 (the
+// stream parse) and HandleEndElement 0x00940C5B (the end-of-element handler of the text
 // event interface at +4: converts the collected strings to a typed value
-// and stores it into the output store). Load returns char (the original
+// and stores it into the output store). Read returns char (the original
 // keeps the result in a compiler temporary shared with the fill value).
 #include <string.h>
 #include <string>
@@ -96,7 +96,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	virtual char Load(cIGZUnknown *stream, uint32_t arg) = 0;
+	virtual char Read(cIGZUnknown *stream, uint32_t arg) = 0;
 	virtual void S4() = 0;
 	virtual ~cIF101A() {}
 };
@@ -108,7 +108,7 @@ public:
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
 	virtual void B3() = 0;
-	virtual bool B4(const char *name) = 0;
+	virtual bool HandleEndElement(const char *name) = 0;
 	virtual void B5() = 0;
 	virtual void B6() = 0;
 	virtual void B7() = 0;
@@ -153,12 +153,12 @@ struct cByteVecF101
 	void Resize(uint32_t n, const char &fill = char());   // 0x0045C530
 };
 
-// the text-event half (the object starts at the secondary vtable, so B4 works on
+// the text-event half (the object starts at the secondary vtable, so HandleEndElement works on
 // offsets from there) and the full object
 class cHandlerF113 : public cIF101B
 {
 public:
-	virtual bool B4(const char *name);
+	virtual bool HandleEndElement(const char *name);
 	int refs;
 	int depth;
 	bool flag;
@@ -173,7 +173,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual char Load(cIGZUnknown *stream, uint32_t arg);
+	virtual char Read(cIGZUnknown *stream, uint32_t arg);
 	virtual void S4();
 	virtual ~cCmdF101();
 	virtual void B3();
@@ -183,7 +183,7 @@ public:
 };
 
 #pragma code_seg(".text$00940C5B")
-bool cHandlerF113::B4(const char *name)
+bool cHandlerF113::HandleEndElement(const char *name)
 {
 	if (--depth == 0)
 		return true;
@@ -212,7 +212,7 @@ bool cHandlerF113::B4(const char *name)
 }
 
 #pragma code_seg(".text$00941679")
-char cCmdF101::Load(cIGZUnknown *stream, uint32_t arg)
+char cCmdF101::Read(cIGZUnknown *stream, uint32_t arg)
 {
 	cRZAutoRefCount<cIParserF101> parser;
 	GetSvcF101()->GetObject(0x6B6B01D1, 0x6B6B01CD, parser.AsPPVoid());

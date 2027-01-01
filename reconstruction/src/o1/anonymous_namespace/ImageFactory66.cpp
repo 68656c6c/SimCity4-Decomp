@@ -48,12 +48,12 @@ struct tNameSink : Fill<14>
 
 struct tNamer
 {
-	bool Describe(tNameSink *o);
+	bool DebugClassTag(tNameSink *o);
 };
 
 // (the string is the label "cSC3Buffer : ")
 #pragma code_seg(".text$009781EF")
-bool tNamer::Describe(tNameSink *o)
+bool tNamer::DebugClassTag(tNameSink *o)
 {
 	cRZString text("cSC3Buffer : ");
 	o->SetName(text);
@@ -97,11 +97,11 @@ struct tCodecSize
 	uint32_t pad[1];
 	int32_t w;     // +4
 	int32_t h;     // +8
-	void SetSize(int32_t a, int32_t b);
+	void SetColorType(int32_t a, int32_t b);
 };
 
 #pragma code_seg(".text$00978097")
-void tCodecSize::SetSize(int32_t a, int32_t b)
+void tCodecSize::SetColorType(int32_t a, int32_t b)
 {
 	w = a;
 	h = b;

@@ -1,11 +1,11 @@
 // flags: o1
 // String/number utility functions of the framework (0x90FE93-0x90FF9B): the
-// number-parsing helper SpecAtoi (0x prefix or hex digits give base 16, else
+// number-parsing helper RZConvertToUint32A (0x prefix or hex digits give base 16, else
 // decimal) and the hex-text to binary converter (names as in symbols.txt).
 #include <stdlib.h>
 
 #pragma code_seg(".text$0090FE93")
-int SpecAtoi(const char *s)
+int RZConvertToUint32A(const char *s)
 {
 	if (s[0] == '0' && (s[1] == 'x' || s[1] == 'X'))
 		return strtoul(s, 0, 16);
@@ -30,7 +30,7 @@ int SpecAtoi(const char *s)
 }
 
 #pragma code_seg(".text$0090FF33")
-bool RZHexToBinary(const char *hex, unsigned int size, void *out)
+bool ConvertASCIIArrayToBinaryData(const char *hex, unsigned int size, void *out)
 {
 	const char *end = hex + size;
 	bool ok = true;

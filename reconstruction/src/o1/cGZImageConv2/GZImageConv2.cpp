@@ -90,8 +90,8 @@ public:
 	virtual bool SetBuffer(cIGZUnknown *b) = 0;                              // +0x0C
 	virtual bool GetBuffer(void **out) = 0;                                  // +0x10
 	virtual bool QueryBuffer(uint32_t iid, void **out) = 0;                  // +0x14
-	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt *fmt) = 0;  // +0x18
-	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type) = 0;    // +0x1C
+	virtual bool LoadFromSerialRecord(cIGZPersistDBSerialRecord *rec, const tFmt *fmt) = 0;  // +0x18
+	virtual bool SaveToSerialRecord(cIGZPersistDBSerialRecord *rec, uint32_t type) = 0;   // +0x1C
 };
 
 bool __cdecl Fn931CF0(tBuf *buf, uint32_t a);   // 0x00931CF0
@@ -109,8 +109,8 @@ public:
 	virtual bool SetBuffer(cIGZUnknown *b);                              // 0x0097DCCD
 	virtual bool GetBuffer(void **out);                                  // 0x0097CFF1
 	virtual bool QueryBuffer(uint32_t iid, void **out);                  // 0x0097D00B
-	virtual bool Load(cIGZPersistDBSerialRecord *rec, const tFmt *fmt);  // 0x0097D6D9
-	virtual bool Save(cIGZPersistDBSerialRecord *rec, uint32_t type);    // 0x0097D675
+	virtual bool LoadFromSerialRecord(cIGZPersistDBSerialRecord *rec, const tFmt *fmt);  // 0x0097D6D9
+	virtual bool SaveToSerialRecord(cIGZPersistDBSerialRecord *rec, uint32_t type);   // 0x0097D675
 
 	bool CheckBih(const tBih *h);                                       // 0x0097C6F4
 	bool Conv4(const tBih *h, const uint8_t *src);                      // 0x0097C71A
@@ -215,7 +215,7 @@ bool cGZImageConv2::LoadType1(cIGZPersistDBSerialRecord *rec, const tHdr5 *h, co
 }
 
 #pragma code_seg(".text$0097D675")
-bool cGZImageConv2::Save(cIGZPersistDBSerialRecord *rec, uint32_t type)
+bool cGZImageConv2::SaveToSerialRecord(cIGZPersistDBSerialRecord *rec, uint32_t type)
 {
 	if (!rec)
 		return false;
@@ -238,7 +238,7 @@ bool cGZImageConv2::Save(cIGZPersistDBSerialRecord *rec, uint32_t type)
 }
 
 #pragma code_seg(".text$0097D6D9")
-bool cGZImageConv2::Load(cIGZPersistDBSerialRecord *rec, const tFmt *fmt)
+bool cGZImageConv2::LoadFromSerialRecord(cIGZPersistDBSerialRecord *rec, const tFmt *fmt)
 {
 	if (!rec)
 		return false;

@@ -7,8 +7,8 @@
 #include "cRZString.h"
 #include "cRZFile.h"
 
-bool RZPathDirectory(const cIGZString &path, cIGZString &out);                      // 0x0091A847
-bool RZPathStem(const cIGZString &path, cIGZString &out, bool withExtension);       // 0x0091A93D
+bool GetPathDirectory(const cIGZString &path, cIGZString &out);                     // 0x0091A847
+bool GetPathName(const cIGZString &path, cIGZString &out, bool withExtension);      // 0x0091A93D
 void SC4SanitizeFileName(const cIGZString &name, cIGZString &result);                       // 0x005F9BF0
 void SC4LimitStringLength(const cIGZString &source, cIGZString &result, uint32_t length);   // 0x005F8970
 extern const char *DAT_00b0dbf0;   // format of the directory name
@@ -55,7 +55,7 @@ bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZStri
 	cRZString albumDirectory;
 	cRZString path;
 	cRZString fileName;
-	RZPathDirectory(sourceFile, sourceDirectory);
+	GetPathDirectory(sourceFile, sourceDirectory);
 	currentDirectory = mAlbumRoot + mCurrentAlbum;
 	albumName.Sprintf(DAT_00b0dbf0, albumTitle.c_str(), cityID);
 	albumName += '\\';
@@ -63,7 +63,7 @@ bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZStri
 	bool isInAlbum = sourceDirectory == albumDirectory;
 	if (isInAlbum)
 	{
-		RZPathStem(sourceFile, fileName, true);
+		GetPathName(sourceFile, fileName, true);
 		path = sourceFile;
 		result = true;
 	}

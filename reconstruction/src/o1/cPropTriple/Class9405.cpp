@@ -5,8 +5,8 @@
 struct cPropTriple
 {
 	uint32_t vptr; uint32_t a; uint32_t b; uint32_t c;
-	void GetTriple(uint32_t *out) const;      // 0x00940512
-	bool SetA(uint32_t v);                    // 0x0094052A
+	void GetKey(uint32_t *out) const;         // 0x00940512
+	bool SetType(uint32_t v);                 // 0x0094052A
 };
 struct cPropC
 {
@@ -15,12 +15,12 @@ struct cPropC
 };
 
 #pragma code_seg(".text$00940512")
-void cPropTriple::GetTriple(uint32_t *out) const
+void cPropTriple::GetKey(uint32_t *out) const
 {
 	out[0] = a; out[1] = b; out[2] = c;
 }
 #pragma code_seg(".text$0094052A")
-bool cPropTriple::SetA(uint32_t v)
+bool cPropTriple::SetType(uint32_t v)
 {
 	a = v;
 	return true;

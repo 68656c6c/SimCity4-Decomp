@@ -15,7 +15,7 @@
 
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 void RZBinaryToHex(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
-bool RZHexToBinary(const char *hex, uint32_t length, void *data);      // 0x0090FF33
+bool ConvertASCIIArrayToBinaryData(const char *hex, uint32_t length, void *data);   // 0x0090FF33
 
 #pragma code_seg(".text$0091C574")
 bool cRZIniFile::SetFile(cIGZFile *newFile)
@@ -144,7 +144,7 @@ uint32_t cRZIniFile::ReadBinaryEntry(const cRZString &section, const cRZString &
 	if (ReadEntry(section, key, text))
 	{
 		*data = new char[text.size() / 2];
-		if (!RZHexToBinary(text.data(), text.size(), *data))
+		if (!ConvertASCIIArrayToBinaryData(text.data(), text.size(), *data))
 		{
 			delete[] (char *)*data;
 			*data = NULL;
@@ -163,7 +163,7 @@ uint32_t cRZIniFile::ReadBinaryEntry(const cRZString &section, const cRZString &
 		uint32_t length = size * 2;
 		if (length > text.size())
 			length = text.size();
-		if (RZHexToBinary(text.data(), length, data))
+		if (ConvertASCIIArrayToBinaryData(text.data(), length, data))
 			return length / 2;
 		return 0;
 	}
