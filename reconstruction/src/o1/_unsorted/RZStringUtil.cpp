@@ -11,14 +11,14 @@ extern "C" int __cdecl isspace(int);
 extern "C" __declspec(dllimport) int __stdcall SetEnvironmentVariableA(const char *, const char *);
 
 #pragma code_seg(".text$0090FC5B")
-double RZStringToDoubleA(const char *s)  // (inferred)
+double RZAtofA(const char *s)
 {
 	char *end;
 	return strtod(s, &end);
 }
 
 #pragma code_seg(".text$0090FC6F")
-__int64 RZStringToInt64(const char *s)  // (inferred)
+__int64 RZAtoi64A(const char *s)
 {
 	__int64 value = 0;
 	char sign = '+';

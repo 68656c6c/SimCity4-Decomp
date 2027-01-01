@@ -18,8 +18,8 @@
 uint32_t RZConvertText(const void *src, uint32_t srcLength, int srcEncoding,
 	void *dest, uint32_t *destLength, int destEncoding);   // 0x00910E18
 
-uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
-bool RZIsThaiCombiningChar(uint32_t c);   // 0x00911B3E
+uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
+bool UTF16IsThaiDecorationChar(uint32_t c);   // 0x00911B3E
 // (the length in bytes of the character that ends at text, with Thai clusters)
 #pragma code_seg(".text$00912632")
 uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int encoding)
@@ -33,12 +33,12 @@ uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int enco
 				return 1;
 			do
 			{
-				uint32_t n = RZPreviousCharLength(p, length, 8);
+				uint32_t n = GetPreviousCharLength(p, length, 8);
 				uint16_t wc;
 				uint32_t outLength = 1;
 				p -= n;
 				RZConvertText(p, n, 8, &wc, &outLength, 0x10);
-				if (!RZIsThaiCombiningChar(wc))
+				if (!UTF16IsThaiDecorationChar(wc))
 					break;
 				length -= n;
 			} while (length);
@@ -53,12 +53,12 @@ uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int enco
 			do
 			{
 				p--;
-				if (!RZIsThaiCombiningChar(*p))
+				if (!UTF16IsThaiDecorationChar(*p))
 					break;
 			} while (--length);
 			return end - p;
 		}
-		return RZPreviousCharLength(text, length, encoding);
+		return GetPreviousCharLength(text, length, encoding);
 	}
 	return 0;
 }

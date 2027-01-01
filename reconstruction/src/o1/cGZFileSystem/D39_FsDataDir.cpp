@@ -16,7 +16,7 @@
 #include "cGZFileSystem.h"
 #include "cRZIniFile.h"
 
-bool __cdecl RZMakeFullPath(cRZString *out, const cRZString *path, const char *base);   // 0x00919738
+bool __cdecl ResolvePath(cRZString *out, const cRZString *path, const char *base);      // 0x00919738
 
 #pragma code_seg(".text$00890A32")
 const char *cGZFileSystem::DataDirectory()
@@ -30,7 +30,7 @@ const char *cGZFileSystem::DataDirectory()
 		if (dataDir.empty())
 			dataDir = base;
 		else
-			RZMakeFullPath(&dataDir, &dataDir, (const char *)&base);
+			ResolvePath(&dataDir, &dataDir, (const char *)&base);
 		dataDone = true;
 	}
 	return dataDir.std::string::c_str();

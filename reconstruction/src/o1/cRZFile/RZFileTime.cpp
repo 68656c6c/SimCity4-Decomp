@@ -22,7 +22,7 @@ inline const char *RZToChar(const cRZString &s)
 }
 
 void RZConvertToSystemEncoding(const cIGZString &src, cRZString *dest, int32_t length);            // 0x0091152F
-bool RZWildcardMatch(const char *name, const char *pattern);          // 0x00918103
+bool MatchPattern(const char *name, const char *pattern);             // 0x00918103
 
 typedef DWORD (WINAPI *GetTempPathWFn)(DWORD, LPWSTR);
 typedef DWORD (WINAPI *GetLongPathNameWFn)(LPCWSTR, LPWSTR, DWORD);
@@ -61,7 +61,7 @@ bool RZWildcardMatchStrings(const cRZString &name, const cRZString &pattern, boo
 		a.MakeLower();
 		b.MakeLower();
 	}
-	bool result = RZWildcardMatch(reinterpret_cast<const cRZStringToCharCode *>(&a)->ToCharCode(), reinterpret_cast<const cRZStringToCharCode *>(&b)->ToCharCode());
+	bool result = MatchPattern(reinterpret_cast<const cRZStringToCharCode *>(&a)->ToCharCode(), reinterpret_cast<const cRZStringToCharCode *>(&b)->ToCharCode());
 	return result;
 }
 #pragma code_seg()

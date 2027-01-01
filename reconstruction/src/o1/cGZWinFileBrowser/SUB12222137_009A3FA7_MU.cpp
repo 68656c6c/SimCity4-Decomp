@@ -4,7 +4,7 @@
 #include "gzcom.h"
 #include "cGZWinFileBrowser.h"
 
-bool __cdecl RZGetFileExtension(const cIGZString &path, cIGZString &extension);   // 0x00918417
+bool __cdecl GetPathExtension(const cIGZString &path, cIGZString &extension);     // 0x00918417
 bool __cdecl RZStringEqual(const std::string *a, const std::string *b);   // 0x0043AB70
 bool __cdecl RZStringGreater_009A3FA7(cRZString *a, cRZString *b);   // 0x0066E3A0
 
@@ -48,8 +48,8 @@ extern "C" int __cdecl FBCompareEntries(const cGZWinFileBrowser::FileListEntry *
 		cRZString nameA, nameB, extA, extB;
 		nameA = a->name;
 		nameB = b->name;
-		RZGetFileExtension(a->name, extA);
-		RZGetFileExtension(b->name, extB);
+		GetPathExtension(a->name, extA);
+		GetPathExtension(b->name, extB);
 		nameA.MakeLower();
 		nameB.MakeLower();
 		extA.MakeLower();

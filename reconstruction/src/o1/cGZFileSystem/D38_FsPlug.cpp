@@ -16,7 +16,7 @@
 #include "cGZFileSystem.h"
 #include "cRZIniFile.h"
 
-bool __cdecl RZMakeFullPath(cRZString *out, const cRZString *path, const char *base);   // 0x00919738
+bool __cdecl ResolvePath(cRZString *out, const cRZString *path, const char *base);      // 0x00919738
 
 #pragma code_seg(".text$00890B8D")
 const char *cGZFileSystem::PlugInDirectory()
@@ -34,7 +34,7 @@ const char *cGZFileSystem::PlugInDirectory()
 			plugDir.push_back(0x5c);
 		}
 		else
-			RZMakeFullPath(&plugDir, &plugDir, (const char *)&base);
+			ResolvePath(&plugDir, &plugDir, (const char *)&base);
 		plugDone = true;
 	}
 	return plugDir.std::string::c_str();

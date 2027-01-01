@@ -376,7 +376,7 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 				facePath.SetName(faceName, false);
 				bitmapName.Sprintf("%s_%x", name.ToChar(), guid);
 				bitmapPath.SetName(bitmapName, false);
-				if (!ConvertFacePicture_0043BC40(imageService, facePath.GetFullPath(), bitmapPath.GetFullPath()))
+				if (!ConvertFacePicture_0043BC40(imageService, facePath.GetPath(), bitmapPath.GetPath()))
 					continue;
 
 				name += " ";

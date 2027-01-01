@@ -17,7 +17,7 @@ uint32_t RZConvertText(const void *src, uint32_t srcLength, int srcEncoding,
 // (the code page of the C locale, from its name; cached, -3 = not yet known)
 extern int gRZSystemCodePage;   // 0x00B1688C
 
-int RZGetSystemCodePage();   // 0x00910014
+int GetCurrentSystemCodePage();   // 0x00910014
 // vector<char>::resize(n) is called out of line (0x0045C590, game code), so
 // under its own name
 class cRZCharVectorResize
@@ -71,11 +71,11 @@ uint32_t RZConvertText(const void *source, uint32_t srcLength, int srcEncoding,
 	if (srcEncoding == -2)
 		srcEncoding = 8;
 	else if (srcEncoding == -1)
-		srcEncoding = RZGetSystemCodePage();
+		srcEncoding = GetCurrentSystemCodePage();
 	if (destEncoding == -2)
 		destEncoding = 8;
 	else if (destEncoding == -1)
-		destEncoding = RZGetSystemCodePage();
+		destEncoding = GetCurrentSystemCodePage();
 	const uint8_t *src = (const uint8_t *)source;
 	if (srcEncoding != utf16 && RZIs7BitText(src, srcLength))
 		srcEncoding = 0;

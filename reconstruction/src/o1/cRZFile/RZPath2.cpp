@@ -15,13 +15,13 @@ char *RZJoinPath(char *dest, const char *path, int maxLength, const char *base);
 void RZSplitFileName(const char *path, char *drive, char *dir, char *name, char *ext);      // 0x00917BCB
 
 #pragma code_seg(".text$009186E7")
-bool RZIsFullPathString(const cRZString *path)
+bool IsFullPath(const cRZString *path)
 {
 	return RZIsFullPath(path->c_str());
 }
 
 #pragma code_seg(".text$009194A0")
-void RZSplitPathString(const cRZString *path, cRZString *drive, cRZString *dir, cRZString *name, cRZString *ext)
+void Splitpath(const cRZString *path, cRZString *drive, cRZString *dir, cRZString *name, cRZString *ext)
 {
 	char dirBuf[0x100];
 	char nameBuf[0x100];
@@ -50,7 +50,7 @@ void RZSplitPathString(const cRZString *path, cRZString *drive, cRZString *dir, 
 }
 
 #pragma code_seg(".text$00919672")
-bool RZGetFullPath(cRZString *out, const cRZString *path)
+bool Fullpath(cRZString *out, const cRZString *path)
 {
 	char buf[0x209];
 	if (RZFullPath(buf, path->c_str(), 0x208))
@@ -63,7 +63,7 @@ bool RZGetFullPath(cRZString *out, const cRZString *path)
 }
 
 #pragma code_seg(".text$009196CC")
-bool RZCombinePaths(cRZString *out, const cRZString *path, const cRZString *base)
+bool Fullpath(cRZString *out, const cRZString *path, const cRZString *base)
 {
 	char buf[0x209];
 	if (RZJoinPath(buf, path->c_str(), 0x208, base ? base->c_str() : ""))
@@ -76,16 +76,16 @@ bool RZCombinePaths(cRZString *out, const cRZString *path, const cRZString *base
 }
 
 #pragma code_seg(".text$00919738")
-bool RZMakeFullPath(cRZString *out, const cRZString *path, const cRZString *base)
+bool ResolvePath(cRZString *out, const cRZString *path, const cRZString *base)
 {
-	if (RZIsFullPathString(path))
+	if (IsFullPath(path))
 	{
 		*out = *path;
 		return true;
 	}
 	if (base)
-		return RZCombinePaths(out, path, base);
-	return RZGetFullPath(out, path);
+		return Fullpath(out, path, base);
+	return Fullpath(out, path);
 }
 
 #pragma code_seg()
