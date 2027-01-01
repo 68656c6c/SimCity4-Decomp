@@ -16,16 +16,16 @@ class cHtmlItem16 : public cHTMLElement
 {
 public:
 	cHtmlItem16();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem05 : public cHTMLElement
 {
 public:
 	cHtmlItem05();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 protected:
 	int f1C;
 	int f20;
@@ -52,39 +52,39 @@ class cHtmlItem22 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem22();
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem14 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem14();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem0A : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0A();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem13 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem13();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem09 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem09();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem1C : public cHTMLContainerElement
@@ -97,24 +97,24 @@ class cHtmlItem02 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem02();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem0C : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0C();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem0C2 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0C2();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem17 : public cHTMLContainerElement
@@ -135,8 +135,8 @@ class cHtmlItem15 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem15();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 };
 
 class cHtmlItem1E : public cHTMLContainerElement
@@ -163,7 +163,7 @@ class cHtmlItem0F : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0F();
-	virtual void Slot3(cHTMLDrawContext *ctx) {}
+	virtual void Layout(cHTMLDrawContext *ctx) {}
 protected:
 	tRZBuf ptr28;
 	int f2C;

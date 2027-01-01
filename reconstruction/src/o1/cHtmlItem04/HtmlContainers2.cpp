@@ -15,9 +15,9 @@ class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 protected:
 	void *ptr28;
 	int count2C;
@@ -31,8 +31,8 @@ class cHtmlItem0E : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0E();
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 protected:
 	void *ptr28;
 	int count2C;
@@ -53,8 +53,8 @@ class cHtmlItemLine : public cHTMLContainerElement
 {
 public:
 	cHtmlItemLine(int itemId, void *data);
-	virtual void Slot3(cHTMLDrawContext *ctx);
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 protected:
 	void *data28;
 };

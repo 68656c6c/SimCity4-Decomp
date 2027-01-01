@@ -15,11 +15,11 @@ public:
 	cRZRandomMT(uint32_t oneSeed);
 
 	void Seed(uint32_t oneSeed);
-	uint32_t RandInt();
-	uint32_t RandInt(uint32_t n);
-	int32_t RandRange(int32_t lower, int32_t upper);
-	double Rand();
-	double Rand(double lower, double upper);
+	uint32_t RandomUint32Uniform();
+	uint32_t RandomUint32Uniform(uint32_t n);
+	int32_t RandomSint32RangeUniform(int32_t lower, int32_t upper);
+	double RandomDoubleUniform();
+	double RandomDoubleRangeUniform(double lower, double upper);
 	uint32_t RandWeighted(uint32_t count, const double *weights);
 
 protected:
@@ -96,7 +96,7 @@ uint32_t cRZRandomMT::Hash(time_t t, clock_t c)
 }
 
 #pragma code_seg(".text$009139B9")
-uint32_t cRZRandomMT::RandInt()
+uint32_t cRZRandomMT::RandomUint32Uniform()
 {
 	if (--left < 0)
 	{
@@ -111,28 +111,28 @@ uint32_t cRZRandomMT::RandInt()
 }
 
 #pragma code_seg(".text$00913A06")
-uint32_t cRZRandomMT::RandInt(uint32_t n)
+uint32_t cRZRandomMT::RandomUint32Uniform(uint32_t n)
 {
-	return (uint32_t)(((uint64_t)RandInt() * n) >> 32);
+	return (uint32_t)(((uint64_t)RandomUint32Uniform() * n) >> 32);
 }
 
 #pragma code_seg(".text$00913A14")
-int32_t cRZRandomMT::RandRange(int32_t lower, int32_t upper)
+int32_t cRZRandomMT::RandomSint32RangeUniform(int32_t lower, int32_t upper)
 {
-	return (int32_t)RandInt((uint32_t)(upper - lower)) + lower;
+	return (int32_t)RandomUint32Uniform((uint32_t)(upper - lower)) + lower;
 }
 
 #pragma code_seg(".text$00913A29")
-double cRZRandomMT::Rand()
+double cRZRandomMT::RandomDoubleUniform()
 {
-	int32_t value = (int32_t)RandInt();
+	int32_t value = (int32_t)RandomUint32Uniform();
 	return value * 2.3283064365386963e-10 + 0.5;
 }
 
 #pragma code_seg(".text$00913A46")
-double cRZRandomMT::Rand(double lower, double upper)
+double cRZRandomMT::RandomDoubleRangeUniform(double lower, double upper)
 {
-	return Rand() * (upper - lower) + lower;
+	return RandomDoubleUniform() * (upper - lower) + lower;
 }
 
 #pragma code_seg(".text$00913A72")
@@ -175,8 +175,8 @@ uint32_t cRZRandomMT::RandWeighted(uint32_t count, const double *weights)
 			total += w;
 	}
 	if (total == 0.0)
-		return RandInt(count);
-	double r = Rand(0.0, total);
+		return RandomUint32Uniform(count);
+	double r = RandomDoubleRangeUniform(0.0, total);
 	for (i = 0; i < count; i++)
 	{
 		double w = weights[i];

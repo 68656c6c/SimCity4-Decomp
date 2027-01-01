@@ -48,9 +48,9 @@ class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 
 	void Finish(cHTMLDrawContext *ctx);   // 0x00909089
 protected:
@@ -63,7 +63,7 @@ protected:
 };
 
 #pragma code_seg(".text$00909F59")
-void cHtmlItem10::Slot5(cHTMLDrawContext *ctx)
+void cHtmlItem10::Draw(cHTMLDrawContext *ctx)
 {
 	cRZRect r;
 	ctx->DocumentRectToScreenRect(&area, &r);

@@ -54,13 +54,13 @@ bool cGZWinHTML::GZPaint()
 	if (!document->IsLaidOut()) {
 		cHTMLDrawContext *context = &layout;
 		context->InitForFreshPainting();
-		body->Slot3(context);
+		body->Layout(context);
 		body->Slot4();
 		document->MarkPageLayoutStatus(true);
 		TestForPossibleScrollBarAdditionOrRemoval();
 	}
 	layout.InitForFreshPainting();
-	body->Slot5(&layout);
+	body->Draw(&layout);
 	return true;
 }
 #pragma code_seg()

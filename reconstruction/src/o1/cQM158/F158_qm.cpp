@@ -88,8 +88,8 @@ struct cIfaceQ158
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool GetQueue(uint32_t id, iUnk158 **out);
+	virtual bool AddQueue(uint32_t id);
 	virtual bool AddQueue(uint32_t id, iUnk158 *q);
-	virtual bool CreateQueue(uint32_t id);
 	virtual bool RemoveQueue(iUnk158 *q);
 	virtual bool RemoveQueueByID(uint32_t id);
 	virtual bool RemoveAllQueues();
@@ -108,8 +108,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool GetQueue(uint32_t id, iUnk158 **out);
+	virtual bool AddQueue(uint32_t id);
 	virtual bool AddQueue(uint32_t id, iUnk158 *q);
-	virtual bool CreateQueue(uint32_t id);
 	virtual bool RemoveQueue(iUnk158 *q);
 	virtual bool RemoveQueueByID(uint32_t id);
 	virtual bool RemoveAllQueues();
@@ -172,7 +172,7 @@ bool cQM158::RemoveQueue(iUnk158 *q)
 }
 
 #pragma code_seg(".text$0092E2E3")
-bool cQM158::CreateQueue(uint32_t id)
+bool cQM158::AddQueue(uint32_t id)
 {
 	sHolder158 h(this);
 	bool r;
@@ -221,7 +221,7 @@ public:
 };
 
 #pragma code_seg(".text$0092D02D")
-uint32_t GetClassID92D02D()
+uint32_t GZCOM_cGZMessageQueueManager2CLSID()
 {
 	return 0x452294DF;
 }
@@ -233,7 +233,7 @@ uint32_t GetClassID92D055()
 }
 
 #pragma code_seg(".text$0092EA44")
-cIGZUnknown *Create92EA44()
+cIGZUnknown *GZCOM_CreatecGZMessageQueueManager2()
 {
 	return reinterpret_cast<cIGZUnknown *>(static_cast<cSvc158 *>(new cQM158));
 }

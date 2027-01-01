@@ -39,13 +39,13 @@ struct cHTMLDrawContext
 class cHtmlItem16 : public cHTMLElement
 {
 public:
-	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x909216
+	virtual void Layout(cHTMLDrawContext *ctx);   // 0x909216
 };
 class cHtmlItem05 : public cHTMLElement
 {
 public:
-	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x90931F
-	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x9093CD
+	virtual void Layout(cHTMLDrawContext *ctx);   // 0x90931F
+	virtual void Draw(cHTMLDrawContext *ctx);    // 0x9093CD
 protected:
 	int f1C;
 	int f20;
@@ -54,7 +54,7 @@ protected:
 };
 
 #pragma code_seg(".text$00909216")
-void cHtmlItem16::Slot3(cHTMLDrawContext *ctx)
+void cHtmlItem16::Layout(cHTMLDrawContext *ctx)
 {
 	ctx->RenderLineElements(1);
 	cRZRect in(ctx->cursorX, ctx->cursorY, ctx->cursorX, ctx->cursorY);
@@ -64,7 +64,7 @@ void cHtmlItem16::Slot3(cHTMLDrawContext *ctx)
 	flag9 = true;
 }
 #pragma code_seg(".text$0090931F")
-void cHtmlItem05::Slot3(cHTMLDrawContext *ctx)
+void cHtmlItem05::Layout(cHTMLDrawContext *ctx)
 {
 	ctx->RenderLineElements(1);
 	if (f20 < 1)
@@ -88,12 +88,12 @@ void cHtmlItem05::Slot3(cHTMLDrawContext *ctx)
 	ctx->Op116(f20 + 10);
 }
 #pragma code_seg(".text$009093CD")
-void cHtmlItem05::Slot5(cHTMLDrawContext *ctx)
+void cHtmlItem05::Draw(cHTMLDrawContext *ctx)
 {
 	static int h1 = ctx->dev->MakeColor(0xa0, 0xa0, 0xa0);
 	static int h2 = ctx->dev->MakeColor(0x40, 0x40, 0x40);
 	if (!flag9)
-		Slot3(ctx);
+		Layout(ctx);
 	if (ctx->gfx->BeginState(0x8004)) {
 		cRZRect r;
 		ctx->DocumentRectToScreenRect(&area, &r);

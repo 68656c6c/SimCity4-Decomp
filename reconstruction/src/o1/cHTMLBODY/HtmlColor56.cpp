@@ -13,7 +13,7 @@ struct GColor
 	unsigned char b, g, r, a;
 };
 
-void ParseHtmlColor(const cRZString &name, unsigned *out);   // 0x0090AA54
+void SetColor(const cRZString &name, unsigned *out);         // 0x0090AA54
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 // two attribute setter classes of the HTML items (names inferred)
@@ -53,7 +53,7 @@ void cHtmlColorItemA::SetColor44(const cRZString &name)
 {
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
-	ParseHtmlColor(name, (unsigned *)&c);
+	SetColor(name, (unsigned *)&c);
 	((cHtmlColorItemC *)this)->color44 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 	((cHtmlColorItemC *)this)->flag48 = true;
 }
@@ -63,7 +63,7 @@ void cHtmlColorItemB::SetColor34(const cRZString &name)
 {
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
-	ParseHtmlColor(name, (unsigned *)&c);
+	SetColor(name, (unsigned *)&c);
 	color34 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 	flag38 = true;
 }

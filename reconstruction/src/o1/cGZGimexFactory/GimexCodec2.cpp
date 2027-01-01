@@ -80,7 +80,7 @@ public:
 	virtual bool CreateSurface(cIGimexSurface **out);
 };
 
-// another codec-side object handed to Unknown10/11 (names inferred)
+// another codec-side object handed to SerialRead and SerialWrite (names inferred)
 class cSurfSrc
 {
 public:
@@ -107,14 +107,14 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void Unknown03();
-	virtual bool Unknown04(unsigned id, void *a, void *b, unsigned c, unsigned d);
+	virtual bool CreateInstance(unsigned id, void *a, void *b, unsigned c, unsigned d);
 	virtual void Unknown05();
 	virtual void Unknown06();
 	virtual ~cGZPersistResourceFactory();   // 0x00975428
 	virtual void Unknown08();
 	virtual bool Unknown09(unsigned id, void *a, void *b) = 0;
-	virtual bool Unknown10(cImgOther *other, cIGimexFile *file) = 0;
-	virtual bool Unknown11(cImgOther *other, cIGimexFile *file) = 0;
+	virtual bool SerialRead(cImgOther *other, cIGimexFile *file) = 0;
+	virtual bool SerialWrite(cImgOther *other, cIGimexFile *file) = 0;
 protected:
 	uint8_t data[0x10 - 4];
 };
@@ -145,10 +145,10 @@ public:
 	virtual bool M17(cIGimexFile *file, int kind, cIGimexSurface *surf, unsigned d);
 	virtual bool M18(cIGimexFile *file, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e);
 
-	virtual bool Unknown04(unsigned id, void *a, void *b, unsigned c, unsigned d);
+	virtual bool CreateInstance(unsigned id, void *a, void *b, unsigned c, unsigned d);
 	virtual bool Unknown09(unsigned id, void *a, void *b);
-	virtual bool Unknown10(cImgOther *other, cIGimexFile *file);
-	virtual bool Unknown11(cImgOther *other, cIGimexFile *file);
+	virtual bool SerialRead(cImgOther *other, cIGimexFile *file);
+	virtual bool SerialWrite(cImgOther *other, cIGimexFile *file);
 
 	cIGimexFileService *GetFileService();
 	cIGimexSurfaceService *GetSurfaceService();
@@ -179,13 +179,13 @@ bool cClassA2FFB5D3::Unknown09(unsigned id, void *a, void *b)
 	if (id == 0x856DDBAC)
 	{
 		unsigned f = field18;
-		return Unknown04(id, a, b, f, 0);
+		return CreateInstance(id, a, b, f, 0);
 	}
 	return false;
 }
 
 #pragma code_seg(".text$0090B9E7")
-bool cClassA2FFB5D3::Unknown04(unsigned id, void *a, void *b, unsigned c, unsigned d)
+bool cClassA2FFB5D3::CreateInstance(unsigned id, void *a, void *b, unsigned c, unsigned d)
 {
 	if (id == 0x856DDBAC)
 	{
@@ -197,7 +197,7 @@ bool cClassA2FFB5D3::Unknown04(unsigned id, void *a, void *b, unsigned c, unsign
 }
 
 #pragma code_seg(".text$0090B31E")
-bool cClassA2FFB5D3::Unknown10(cImgOther *other, cIGimexFile *file)
+bool cClassA2FFB5D3::SerialRead(cImgOther *other, cIGimexFile *file)
 {
 	bool result = false;
 	if (other->GetType() == 0x856DDBAC)
@@ -215,7 +215,7 @@ bool cClassA2FFB5D3::Unknown10(cImgOther *other, cIGimexFile *file)
 }
 
 #pragma code_seg(".text$0090B378")
-bool cClassA2FFB5D3::Unknown11(cImgOther *other, cIGimexFile *file)
+bool cClassA2FFB5D3::SerialWrite(cImgOther *other, cIGimexFile *file)
 {
 	bool result = false;
 	if (other->GetType() == 0x856DDBAC)
