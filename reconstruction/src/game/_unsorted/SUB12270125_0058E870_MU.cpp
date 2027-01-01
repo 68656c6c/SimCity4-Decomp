@@ -3,6 +3,8 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
+#include "gzcom.h"
+#include "SC4Rect.h"
 
 inline cS3DVector3 operator*(float factor, const cS3DVector3 &v) { return cS3DVector3(factor * v.x, factor * v.y, factor * v.z); }
 struct cS3DVector4_0058E870
@@ -10,11 +12,6 @@ struct cS3DVector4_0058E870
 	float x, y, z, w;
 	cS3DVector4_0058E870() {}
 	cS3DVector4_0058E870(const cS3DVector3 &v, float aw) : x(v.x), y(v.y), z(v.z), w(aw) {}
-};
-struct cIntRect_0058E870
-{
-	int left, top, right, bottom;
-	cIntRect_0058E870(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 
 inline int FloorToInt_0058E870(float value)
@@ -80,7 +77,7 @@ public:
 	virtual void vfn_0xa0_0058E870(); virtual void vfn_0xa4_0058E870(); virtual void vfn_0xa8_0058E870(); virtual void vfn_0xac_0058E870();
 	virtual void vfn_0xb0_0058E870(); virtual void vfn_0xb4_0058E870(); virtual void vfn_0xb8_0058E870(); virtual void vfn_0xbc_0058E870();
 	virtual void vfn_0xc0_0058E870();
-	virtual void FillRect(const cIntRect_0058E870 &rect, const cS3DVector4_0058E870 &color, int unused, int count);   // +0xc4
+	virtual void FillRect(const SC4Rect<int32_t> &rect, const cS3DVector4_0058E870 &color, int unused, int count);   // +0xc4
 };
 class SC4DrawContext_0058E870
 {
@@ -140,7 +137,7 @@ void cSC4EffectsManager_0058E870::DrawScreenAnimation(SC4DrawContext_0058E870 *c
 	cIGZRenderTarget_0058E870 *target = context->target;
 	int width, height;
 	target->GetSize(width, height);
-	cIntRect_0058E870 rect(0, 0, width, height);
+	SC4Rect<int32_t> rect(0, 0, width, height);
 	cS3DVector4_0058E870 fill;
 	if (alpha >= 0.0f)
 	{

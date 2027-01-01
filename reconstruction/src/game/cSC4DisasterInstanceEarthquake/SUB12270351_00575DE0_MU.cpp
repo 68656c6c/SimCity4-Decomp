@@ -2,6 +2,7 @@
 #include <vector>
 #include "cISTETerrain.h"
 #include "cSC4ResponseCurve.h"
+#include "SC4Rect.h"
 extern cSC4ResponseCurve DAT_00b22b20_00575DE0;
 extern cSC4ResponseCurve DAT_00b22b30_00575DE0;
 // x and z on the ground, zero from the start. With the class of cS3DVector2.h, which has a copy constructor of its own, 00575DE0 is 4 bytes longer.
@@ -16,13 +17,6 @@ struct tFaultPoint_00575DE0
 	cS3DVector2_00575DE0 position;                                 // +0x4
 	// field by field: the binary interleaves these copies with the additions at the end of the loop
 	tFaultPoint_00575DE0 &operator=(const tFaultPoint_00575DE0 &other) { valid = other.valid; position.x = other.position.x; position.z = other.position.z; return *this; }
-};
-struct cCellRect_00575DE0
-{
-	int left, top, right, bottom;
-	cCellRect_00575DE0() : left(0x7fffffff), top(0x7fffffff), right(0x80000000), bottom(0x80000000) {}
-	bool IsValid() const { return left <= right && top <= bottom; }
-	void SetUnion(const cCellRect_00575DE0 *a, const cCellRect_00575DE0 *b);   // 0x004665C0
 };
 // Rotation, position and scale of an effect.
 class cS3DTransform_00575DE0
@@ -150,7 +144,7 @@ public:
 		char pad_0x10[8];
 		float width, depth;                               // +0x18
 		char pad_0x20[4];
-		cCellRect_00575DE0 cells;                                  // +0x24
+		SC4Rect<int32_t> cells;                                  // +0x24
 		char pad_0x34[4];
 	} deformation1, deformation2;                         // +0x9c, +0xd4
 	cISTEEffect_00575DE0 *effect1;                                      // +0x10c
@@ -161,7 +155,7 @@ public:
 bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 {
 	tFaultPoint_00575DE0 point1, point2;
-	cCellRect_00575DE0 cells1, cells2;
+	SC4Rect<int32_t> cells1(0x7fffffff, 0x7fffffff, 0x80000000, 0x80000000), cells2(0x7fffffff, 0x7fffffff, 0x80000000, 0x80000000);
 	targetDistance += static_cast<unsigned int>(elapsed) * 25.0f;
 	int steps = FloorToInt_00575DE0((targetDistance - distance) * 0.125f);
 	for (int step = 0; step < steps; ++step)
@@ -184,7 +178,7 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 			else
 				deformation1.from = deformation1.to;
 			terrain->ApplyBrush(0x11, reinterpret_cast<cISTETerrain::tBrushParameters &>(deformation1.from));
-			cells1.SetUnion(&cells1, &deformation1.cells);
+			cells1.UnionRect(cells1, deformation1.cells);
 			if (effectDistance1 >= 40.0f)
 			{
 				if (effect1)
@@ -204,7 +198,7 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 			else
 				deformation2.from = deformation2.to;
 			terrain->ApplyBrush(0x12, reinterpret_cast<cISTETerrain::tBrushParameters &>(deformation2.from));
-			cells2.SetUnion(&cells2, &deformation2.cells);
+			cells2.UnionRect(cells2, deformation2.cells);
 			if (effectDistance2 >= 40.0f)
 			{
 				if (effect2)
@@ -219,10 +213,10 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 		previous2 = point2;
 	}
 	terrain->StartAccumulatingTextureUpdates();
-	if (cells1.IsValid())
-		terrain->RedisplayTerrain(1, 1, reinterpret_cast<const SC4Rect<int32_t> &>(cells1), 3);
-	if (cells2.IsValid())
-		terrain->RedisplayTerrain(1, 1, reinterpret_cast<const SC4Rect<int32_t> &>(cells2), 3);
+	if (cells1.left <= cells1.right && cells1.top <= cells1.bottom)
+		terrain->RedisplayTerrain(1, 1, cells1, 3);
+	if (cells2.left <= cells2.right && cells2.top <= cells2.bottom)
+		terrain->RedisplayTerrain(1, 1, cells2, 3);
 	return false;
 }
 #pragma code_seg()

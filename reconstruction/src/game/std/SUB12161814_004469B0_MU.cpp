@@ -1,18 +1,11 @@
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
 #include <hash_set>
 struct tCell
 {
 	int x, z;
 	tCell(int newX, int newZ) : x(newX), z(newZ) {}
-};
-struct tCellRect
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	bool operator==(const tCellRect &other) const
-	{
-		return left == other.left && top == other.top && right == other.right && bottom == other.bottom;
-	}
 };
 class cISC4Occupant;
 struct tOccupantHash
@@ -28,18 +21,22 @@ struct cSC4View
 extern cSC4View *DAT_00b43dd8;
 
 // Class name from the integrated neighbour 0x446420; names of the other members inferred from their use.
+inline bool operator==(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
+{
+	return a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom;
+}
 class cSC4AnimationCoordinator
 {
 public:
-	void GetVisibleRect(const float *area, tCellRect &rect);   // 0x445E80
-	void GetChangedRectCells(std::vector<tCell> *cells, const tCellRect &a, const tCellRect &b);   // 0x4469B0
+	void GetVisibleRect(const float *area, SC4Rect<int32_t> &rect);   // 0x445E80
+	void GetChangedRectCells(std::vector<tCell> *cells, const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b);   // 0x4469B0
 	void UpdateAnimatableOccupants(tOccupantSet *occupants, int x, int z);   // 0x446420
 	void UpdateVisibleRect();
 
 private:
 	char pad_0x00[0x28];
 	int zoom, minimumZoom;                             // 0x28, 0x2c
-	tCellRect visibleRect;                             // 0x30
+	SC4Rect<int32_t> visibleRect;                             // 0x30
 	std::vector<std::vector<tOccupantSet> > occupantCells;   // 0x40
 	int cellCount;                                     // 0x4c
 	int field_0x50;
@@ -47,7 +44,7 @@ private:
 };
 
 // 0x445E80, body from the integrated source (not byte-verified here); visible, so that two edges of the rectangle can stay in registers
-inline void cSC4AnimationCoordinator::GetVisibleRect(const float *area, tCellRect &rect)
+inline void cSC4AnimationCoordinator::GetVisibleRect(const float *area, SC4Rect<int32_t> &rect)
 {
 	rect.left = (int)(area[0] * 0.00390625f);
 	rect.top = (int)(area[1] * 0.00390625f);
@@ -64,7 +61,7 @@ inline void cSC4AnimationCoordinator::GetVisibleRect(const float *area, tCellRec
 }
 #pragma code_seg(".text$004469B0")
 // Collects the cells that lie in only one of the two rectangles.
-void cSC4AnimationCoordinator::GetChangedRectCells(std::vector<tCell> *cells, const tCellRect &a, const tCellRect &b)
+void cSC4AnimationCoordinator::GetChangedRectCells(std::vector<tCell> *cells, const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	for (int x = a.left; x <= a.right; ++x)
 		for (int z = a.top; z <= a.bottom; ++z)
@@ -82,7 +79,7 @@ void cSC4AnimationCoordinator::UpdateVisibleRect()
 {
 	if (DAT_00b43dd8)
 	{
-		tCellRect rect;
+		SC4Rect<int32_t> rect;
 		GetVisibleRect(DAT_00b43dd8->visibleArea, rect);
 		if (!(rect == visibleRect))
 		{

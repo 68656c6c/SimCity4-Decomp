@@ -1,3 +1,4 @@
+#include "SC4Rect.h"
 #include <math.h>
 typedef int int32_t;
 
@@ -5,16 +6,7 @@ struct cS3DRect_007394B0
 {
 	float left, top, right, bottom;
 };
-class cSC4CellRect_007394B0
-{
-public:
-	cSC4CellRect_007394B0() {}
-	cSC4CellRect_007394B0(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	bool Intersect(const cSC4CellRect_007394B0 &a, const cSC4CellRect_007394B0 &b);   // 0x48ED90
-
-	int32_t left, top, right, bottom;
-};
-void ClampRect_007394B0(const cS3DRect_007394B0 &rect, cSC4CellRect_007394B0 &cells);   // 0x735380
+void ClampRect_007394B0(const cS3DRect_007394B0 &rect, SC4Rect<int32_t> &cells);   // 0x735380
 
 template <class T> inline const T &Min_007394B0(const T &a, const T &b) { return b < a ? b : a; }
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
@@ -47,7 +39,7 @@ extern float gRingOuterRow_007394B0;    // 0xB0D4D0
 struct StaticOverlay_007394B0
 {
 	char pad_0x00[0x0c];
-	cSC4CellRect_007394B0 rect;   // +0x0c
+	SC4Rect<int32_t> rect;   // +0x0c
 	char pad_0x1c[0xb4 - 0x1c];
 };
 // A ring drawn as eight static overlays.
@@ -60,11 +52,11 @@ struct RingOverlay_007394B0
 class cSTEOverlayManager_007394B0
 {
 public:
-	void UpdateStaticOverlayRect_007394B0(int32_t overlayId, const cSC4CellRect_007394B0 &rect);   // 0x7393B0
+	void UpdateStaticOverlayRect_007394B0(int32_t overlayId, const SC4Rect<int32_t> &rect);   // 0x7393B0
 	void UpdateRingOverlay(const RingOverlay_007394B0 &ring, const cS3DRect_007394B0 &bounds, bool redraw);
 
 	char pad_0x00[0x78];
-	cSC4CellRect_007394B0 terrainRect;   // +0x78
+	SC4Rect<int32_t> terrainRect;   // +0x78
 	char pad_0x88[0x98 - 0x88];
 	StaticOverlay_007394B0 *overlays;    // +0x98
 };
@@ -81,7 +73,7 @@ void cSTEOverlayManager_007394B0::UpdateRingOverlay(const RingOverlay_007394B0 &
 	float innerRadius = (1.0f - gRingWidth_007394B0) * width * 0.5;
 	float innerSquared = innerRadius * innerRadius;
 
-	cSC4CellRect_007394B0 cells;
+	SC4Rect<int32_t> cells;
 	ClampRect_007394B0(bounds, cells);
 	int32_t z1 = CeilToInt_007394B0(gRingInnerRow_007394B0 * height * 0.5) + cells.top;
 	int32_t z2 = CeilToInt_007394B0(gRingOuterRow_007394B0 * height * 0.5) + cells.top;
@@ -114,16 +106,16 @@ void cSTEOverlayManager_007394B0::UpdateRingOverlay(const RingOverlay_007394B0 &
 	int32_t innerRight4 = FloorToInt_007394B0(inner4 + centerX);
 	int32_t outerRight4 = CeilToInt_007394B0(outer4 + centerX);
 
-	cSC4CellRect_007394B0 top(outerLeft1, cells.top, outerRight1, z1);
-	cSC4CellRect_007394B0 bottom(outerLeft4, z4, outerRight4, cells.bottom);
-	cSC4CellRect_007394B0 left(cells.left, z2, Max(innerLeft2, innerLeft3), z3);
-	cSC4CellRect_007394B0 right(Min_007394B0(innerRight2, innerRight3), z2, cells.right, z3);
+	SC4Rect<int32_t> top(outerLeft1, cells.top, outerRight1, z1);
+	SC4Rect<int32_t> bottom(outerLeft4, z4, outerRight4, cells.bottom);
+	SC4Rect<int32_t> left(cells.left, z2, Max(innerLeft2, innerLeft3), z3);
+	SC4Rect<int32_t> right(Min_007394B0(innerRight2, innerRight3), z2, cells.right, z3);
 	if (left.right > right.left)
 		left.right = right.left;
-	cells = cSC4CellRect_007394B0(outerLeft2, z1, innerLeft1, z2);   // top left: the original reuses the slot of the ring's cell rect
-	cSC4CellRect_007394B0 bottomLeft_007394B0(outerLeft3, z3, innerLeft4, z4);
-	cSC4CellRect_007394B0 topRight_007394B0(innerRight1, z1, outerRight2, z2);
-	cSC4CellRect_007394B0 bottomRight_007394B0(innerRight4, z3, outerRight3, z4);
+	cells = SC4Rect<int32_t>(outerLeft2, z1, innerLeft1, z2);   // top left: the original reuses the slot of the ring's cell rect
+	SC4Rect<int32_t> bottomLeft_007394B0(outerLeft3, z3, innerLeft4, z4);
+	SC4Rect<int32_t> topRight_007394B0(innerRight1, z1, outerRight2, z2);
+	SC4Rect<int32_t> bottomRight_007394B0(innerRight4, z3, outerRight3, z4);
 
 	if (redraw)
 	{

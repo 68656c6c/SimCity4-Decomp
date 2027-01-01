@@ -10,6 +10,7 @@
 #include "cS3DVector3.h"
 #include "cISC4TrafficNetworkMap.h"
 #include "cGZPersistResourceKey.h"
+#include "SC4Rect.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
@@ -37,7 +38,6 @@ struct tCellPoint
 	tCellPoint() {}
 	tCellPoint(const tCellPoint &other) : x(other.x), z(other.z) {}
 };
-struct tCellRect { int left, top, right, bottom; };
 struct tBoxCorner { float x, y, z; };
 
 struct tBuildingInfo   // 0x40 bytes
@@ -59,7 +59,7 @@ public:
 	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
 	virtual uint32_t GetType();                    // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetBoundingCityCells(tCellRect *cells);       // +0x2C
+	virtual void GetBoundingCityCells(SC4Rect<int32_t> *cells);       // +0x2C
 	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
 	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
@@ -232,7 +232,7 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 	flatLow.y = low.z;
 	flatHigh.x = high.x;
 	flatHigh.y = high.z;
-	tCellRect outer;
+	SC4Rect<int32_t> outer;
 	outer.left = FloorToCell((low.x - settings->maxRadius) * 0.0625f);
 	outer.top = FloorToCell((low.z - settings->maxRadius) * 0.0625f);
 	outer.right = FloorToCell((high.x + settings->maxRadius) * 0.0625f);
@@ -242,7 +242,7 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 		radius = settings->minRadius;
 	else
 		radius = 0.0f;
-	tCellRect inner;
+	SC4Rect<int32_t> inner;
 	inner.left = FloorToCell((low.x - radius) * 0.0625f);
 	inner.top = FloorToCell((low.z - radius) * 0.0625f);
 	inner.right = FloorToCell((radius + high.x) * 0.0625f);
@@ -320,7 +320,7 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 				}
 				else
 				{
-					tCellRect cells;
+					SC4Rect<int32_t> cells;
 					mSource->GetBoundingCityCells(&cells);
 					cISC4Lot *lot = gpLotManager->GetLot(cells.left, cells.top, 0);
 					if (lot)

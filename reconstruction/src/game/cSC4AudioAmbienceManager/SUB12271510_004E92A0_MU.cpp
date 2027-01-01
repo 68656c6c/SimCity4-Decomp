@@ -2,6 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include <vector>
 #include "cISC4City.h"
+#include "SC4Rect.h"
 
 struct cS3DVector3_004E92A0
 {
@@ -24,19 +25,6 @@ struct cGroundRect_004E92A0
 	bool Intersect(const cGroundRect_004E92A0 &a, const cGroundRect_004E92A0 &b);  // 0x004E8380
 };
 
-// The same rectangle in cells.
-struct cCellRect_004E92A0
-{
-	int left, top, right, bottom;
-
-	void Set(int x0, int z0, int x1, int z1)
-	{
-		left = x0;
-		top = z0;
-		right = x1;
-		bottom = z1;
-	}
-};
 
 class cAudioListener_004E92A0 : public cIGZUnknown
 {
@@ -91,8 +79,8 @@ private:
 	uint8_t pad_0x4C[0x08];
 	std::vector<float> mRadii;    // +0x54
 	std::vector<uint32_t> mLayerIds;  // +0x60
-	cCellRect_004E92A0 mCells;             // +0x6C
-	cCellRect_004E92A0 mPreviousCells;     // +0x7C
+	SC4Rect<int32_t> mCells;             // +0x6C
+	SC4Rect<int32_t> mPreviousCells;     // +0x7C
 	cGroundRect_004E92A0 mAudible;         // +0x8C
 	cGroundRect_004E92A0 mCityBounds;      // +0x9C
 };

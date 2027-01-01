@@ -3,7 +3,7 @@
 #include "cISC4City.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
-struct CellRect_007A00B0 { int left, top, right, bottom; };
+#include "SC4Rect.h"
 
 void RZSTLFree_007A00B0(void *p);                  // 0x90CF63
 
@@ -70,7 +70,7 @@ void PaintOccupantAverages_007A00B0(ByteGrid_007A00B0 &colors, const ByteGrid_00
 	{
 		if ((1 << occupant->GetZoneType()) & typeMask)
 		{
-			CellRect_007A00B0 bounds;
+			SC4Rect<int32_t> bounds;
 			occupant->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			int cellCount = (bounds.right - bounds.left + 1) * (bounds.bottom - bounds.top + 1);
 			int sum = 0;

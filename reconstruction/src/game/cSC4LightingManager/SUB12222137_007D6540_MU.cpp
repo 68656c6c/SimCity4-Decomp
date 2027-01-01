@@ -3,6 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
 #include "cISC4LightingManager.h"
+#include "SC4Rect.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D6540(n) SLOT_(n)
 #define SLOT4_007D6540(n) SLOT_007D6540(n##0) SLOT_007D6540(n##4) SLOT_007D6540(n##8) SLOT_007D6540(n##c)
@@ -17,13 +18,6 @@ public:
 	void resize(uint32_t count) { resize(count, float()); }
 };
 
-struct cSC4Rect_007D6540
-{
-	int left, top, right, bottom;
-	void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-	void Combine(const cSC4Rect_007D6540 *a, const cSC4Rect_007D6540 *b);                          // 0x004665C0
-	void Combine(const cSC4Rect_007D6540 &other) { Combine(this, &other); }
-};
 
 class cISTETerrain_007D6540 : public cIGZUnknown    // 0x00B43CF8
 {
@@ -39,11 +33,11 @@ public:
 	SLOT_007D6540(0x0c) SLOT_007D6540(0x10)
 	virtual bool IsReady();                                                      // +0x14
 	SLOT_007D6540(0x18) SLOT_007D6540(0x1c) SLOT4_007D6540(0x2) SLOT_007D6540(0x30) SLOT_007D6540(0x34) SLOT_007D6540(0x38)
-	virtual void GetVertexColors(cSC4Rect_007D6540 *area, float *colors, int columnStep, int rowStep);   // +0x3c
+	virtual void GetVertexColors(SC4Rect<int32_t> *area, float *colors, int columnStep, int rowStep);   // +0x3c
 	SLOT4_007D6540(0x4) SLOT4_007D6540(0x5) SLOT4_007D6540(0x6) SLOT4_007D6540(0x7) SLOT4_007D6540(0x8) SLOT4_007D6540(0x9) SLOT4_007D6540(0xa) SLOT4_007D6540(0xb)
 	SLOT4_007D6540(0xc) SLOT4_007D6540(0xd) SLOT4_007D6540(0xe) SLOT4_007D6540(0xf) SLOT_007D6540(0x100) SLOT_007D6540(0x104) SLOT_007D6540(0x108)
-	virtual void InvalidateArea(cSC4Rect_007D6540 *area);                                 // +0x10c
-	virtual void UpdateArea(int first, int second, cSC4Rect_007D6540 *area, int flags);   // +0x110
+	virtual void InvalidateArea(SC4Rect<int32_t> *area);                                 // +0x10c
+	virtual void UpdateArea(int first, int second, SC4Rect<int32_t> *area, int flags);   // +0x110
 };
 struct cViewState_007D6540
 {
@@ -106,7 +100,7 @@ extern cGraphicsOptions_007D6540 *gGraphicsOptions_007D6540;                    
 extern float gLightChangeThreshold_007D6540;                                                      // 0x00B0DC6C
 extern cIGZMessageServer2 *gMessageServer_007D6540;                                           // 0x00B43CCC
 extern cISC4App_007D6540 *gSC4App_007D6540;                                                            // 0x00B43DD0
-void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, cSC4Rect_007D6540 *rect);                      // 0x007523F0
+void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, SC4Rect<int32_t> *rect);                      // 0x007523F0
 
 class cIGZMessageTarget2_007D6540
 {
@@ -137,15 +131,15 @@ public:
 	cFloatVector_007D6540 heights;                          // +0x18c
 	cFloatVector_007D6540 shades;                           // +0x198
 	bool deferUpdates;                             // +0x1a4
-	cSC4Rect_007D6540 dirtyArea;                            // +0x1a8
-	cSC4Rect_007D6540 shadowArea;                           // +0x1b8
+	SC4Rect<int32_t> dirtyArea;                            // +0x1a8
+	SC4Rect<int32_t> shadowArea;                           // +0x1b8
 	int columnStep, rowStep, start;                // +0x1c8
 	bool enabled;                                  // +0x1d4
 };
 
 // rotates a cell rectangle into terrain orientation
 #pragma code_seg(".text$007D6540")
-static void RotateRect_007D6540(int rotation, int width, int height, const cSC4Rect_007D6540 *in, cSC4Rect_007D6540 *out)
+static void RotateRect_007D6540(int rotation, int width, int height, const SC4Rect<int32_t> *in, SC4Rect<int32_t> *out)
 {
 	switch (rotation)
 	{
@@ -203,11 +197,11 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 	case 0x278e6003:
 		if (terrainView && enabled)
 		{
-			cSC4Rect_007D6540 area;
+			SC4Rect<int32_t> area;
 			GetRectFromMessage_007D6540(message, &area);
 			if (deferUpdates)
 			{
-				dirtyArea.Combine(area);
+				dirtyArea.UnionRect(dirtyArea, area);
 			}
 			else if (terrainView->IsReady())
 			{
