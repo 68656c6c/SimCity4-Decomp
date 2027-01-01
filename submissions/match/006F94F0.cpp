@@ -96,3 +96,5 @@ bool cSC4ResidentialSimulator::DoesOrdinanceAffectOccupant(cISC4Occupant *occupa
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
+// submitted: 68656c6c; model claude-opus-5-6
