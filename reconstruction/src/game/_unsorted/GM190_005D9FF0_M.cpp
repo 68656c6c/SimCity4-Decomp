@@ -1,21 +1,14 @@
-struct G190_W_005D9FF0 {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void Put(int*);
-};
+#include "cIGZIStream.h"
+#include "cRZRect.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005D9FF0")
-G190_W_005D9FF0 *__cdecl G190_F_005D9FF0(G190_W_005D9FF0 *w, int *v)
+cIGZIStream &operator>>(cIGZIStream &stream, cRZRect &rect)
 {
-    w->Put(v);
-    w->Put(v + 1);
-    w->Put(v + 2);
-    w->Put(v + 3);
-    return w;
+	stream.GetSint32(rect.left);
+	stream.GetSint32(rect.top);
+	stream.GetSint32(rect.right);
+	stream.GetSint32(rect.bottom);
+	return stream;
 }
 #pragma code_seg()

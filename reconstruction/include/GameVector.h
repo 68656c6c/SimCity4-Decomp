@@ -19,4 +19,22 @@ template <class T> inline void ResizeVector(std::vector<T> &values, size_t count
 	static_cast<tGameVector<T> &>(values).resize(count, value);
 }
 
+// The same call with the body of resize in sight. 0x005DB9B0 and 0x005DBAE0 need it: cl then sees that resize leaves the value alone, and does
+// not free the empty vector that they pass. tGameVector only declares the function, so its callers have no copy of it.
+template <class T> struct tGameVectorWithBody : std::vector<T>
+{
+	void resize(size_t count, const T &value)
+	{
+		if (count < size())
+			erase(begin() + count, end());
+		else
+			insert(end(), count - size(), value);
+	}
+};
+
+template <class T> inline void ResizeVectorWithBody(std::vector<T> &values, size_t count, const T &value)
+{
+	static_cast<tGameVectorWithBody<T> &>(values).resize(count, value);
+}
+
 #endif

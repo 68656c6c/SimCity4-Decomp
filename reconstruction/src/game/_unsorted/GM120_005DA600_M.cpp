@@ -1,18 +1,16 @@
-struct G120_S005DA600_005DA600 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3();
-    virtual void W(int v);
-};
+#include "cIGZOStream.h"
+#include "cS3DBox3.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005DA600")
-G120_S005DA600_005DA600 *__cdecl G120_Out005DA600(G120_S005DA600_005DA600 *s, const int *v)
+cIGZOStream &operator<<(cIGZOStream &stream, const cS3DBox3 &box)
 {
-    s->W(v[0]);
-    s->W(v[1]);
-    s->W(v[2]);
-    s->W(v[3]);
-    s->W(v[4]);
-    s->W(v[5]);
-    return s;
+	stream.SetFloat32(box.min.x);
+	stream.SetFloat32(box.min.y);
+	stream.SetFloat32(box.min.z);
+	stream.SetFloat32(box.max.x);
+	stream.SetFloat32(box.max.y);
+	stream.SetFloat32(box.max.z);
+	return stream;
 }
 #pragma code_seg()

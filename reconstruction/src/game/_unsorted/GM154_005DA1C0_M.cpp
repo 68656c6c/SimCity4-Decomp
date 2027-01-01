@@ -1,22 +1,23 @@
+#include "cIGZIStream.h"
 #include "cRZTimer.h"
-struct G154_S_005DA1C0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();  virtual void V5(unsigned char *o); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4();  virtual void V11(unsigned __int64 *o); };
-G154_S_005DA1C0 *__cdecl G154_Rd_005DA1C0(G154_S_005DA1C0 *s, cRZTimer *o);
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005DA1C0")
-G154_S_005DA1C0 *__cdecl G154_Rd_005DA1C0(G154_S_005DA1C0 *s, cRZTimer *o)
+cIGZIStream &operator>>(cIGZIStream &stream, cRZTimer &timer)
 {
-    o->Reset();
-    unsigned char b1;
-    s->V5(&b1);
-    o->SetUnits(b1);
-    unsigned __int64 elapsed;
-    s->V11(&elapsed);
-    o->SetElapsedTime(elapsed);
-    unsigned char b2;
-    s->V5(&b2);
-    if (b2)
-        o->Start();
-    else
-        o->Stop();
-    return s;
+	timer.Reset();
+	uint8_t units;
+	stream.GetUint8(units);
+	timer.SetUnits(units);
+	uint64_t elapsed;
+	stream.GetUint64(elapsed);
+	timer.SetElapsedTime(elapsed);
+	uint8_t isRunning;
+	stream.GetUint8(isRunning);
+	if (isRunning)
+		timer.Start();
+	else
+		timer.Stop();
+	return stream;
 }
 #pragma code_seg()

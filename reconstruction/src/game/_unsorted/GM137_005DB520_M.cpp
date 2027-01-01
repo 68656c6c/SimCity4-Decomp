@@ -1,26 +1,22 @@
-struct G137S_005DB520 {
-	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
-	virtual void Read(void* p);
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void Size(unsigned* n);
-};
-struct G137Str_005DB520 {
-	char* p;
-	void Resize_004610A0(unsigned n, char* fill);
-};
+#include "cIGZIStream.h"
+#include "GameVector.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005DB520")
-G137S_005DB520* G137Rd_005DB520(G137S_005DB520* s, G137Str_005DB520* str)
+cIGZIStream &operator>>(cIGZIStream &stream, std::vector<uint8_t> &values)
 {
-	unsigned n;
-	s->Size(&n);
-	if (n < 1000000) {
-		char c = 0;
-		str->Resize_004610A0(n, &c);
-		for (unsigned i = 0; i < n; i++) {
-			s->Read(&c);
-			str->p[i] = c;
+	uint32_t count;
+	stream.GetUint32(count);
+	if (count < 1000000)
+	{
+		ResizeVector(values, count, uint8_t());
+		for (uint32_t i = 0; i < count; i++)
+		{
+			uint8_t value;
+			stream.GetUint8(value);
+			values[i] = value;
 		}
 	}
-	return s;
+	return stream;
 }
 #pragma code_seg()

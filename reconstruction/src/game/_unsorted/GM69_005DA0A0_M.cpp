@@ -1,10 +1,13 @@
-struct G69V_005DA0A0 { unsigned a, b, c; };
-struct G69S_005DA0A0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-	virtual void Put(unsigned x); };
+#include "cGZPersistResourceKey.h"
+#include "cIGZOStream.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$005DA0A0")
-G69S_005DA0A0 *G69op_005DA0A0(G69S_005DA0A0 *s, const G69V_005DA0A0 *v)
+cIGZOStream &operator<<(cIGZOStream &stream, const cGZPersistResourceKey &key)
 {
-	s->Put(v->a); s->Put(v->b); s->Put(v->c);
-	return s;
+	stream.SetUint32(key.type);
+	stream.SetUint32(key.group);
+	stream.SetUint32(key.instance);
+	return stream;
 }
 #pragma code_seg()
