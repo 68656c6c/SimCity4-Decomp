@@ -1,13 +1,12 @@
-struct G107B_004E08C0 { virtual void vfn_0x0(); virtual unsigned AddRef(); bool QIBase(unsigned id, void **out); };
-struct G107_004E08C0 : G107B_004E08C0 {
-    char pad_0x4[0xd8 - 4];
-    bool QueryInterface(unsigned id, void **out);
-};
+#include "cWinSC4App.h"
+
 #pragma code_seg(".text$004E08C0")
-bool G107_004E08C0::QueryInterface(unsigned id, void **out) {
-    if (id != 0x452294aa) return QIBase(id, out);
-    *out = this ? (char *)this + 0xd8 : 0;
-    AddRef();
-    return true;
+bool cWinSC4App::QueryInterface(uint32_t iid, void **outPtr)
+{
+	if (iid != 0x452294aa)
+		return cGZWin::QueryInterface(iid, outPtr);
+	*outPtr = static_cast<cIGZMessageTarget2 *>(this);
+	AddRef();
+	return true;
 }
 #pragma code_seg()

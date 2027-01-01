@@ -21,6 +21,7 @@
 #include "cIGZWinMessageTarget.h"
 #include "cISC4App.h"
 #include "cSC4App.h"
+#include "cWinSC4App.h"
 #include "cGZWin.h"
 #include "cISC4Nation.h"
 #include "cIGZMessageServer.h"
@@ -419,12 +420,6 @@ bool cSC4App::UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), voi
 	return false;
 }
 
-class cWinSC4App : public cGZWin
-{
-public:
-	cWinSC4App(cSC4App *app);   // 0x004E0EE0
-	char unknown_0xD8[0x158 - 0xD8];
-};
 void __cdecl FUN_005F91C0(bool a, int b, int c, int d, int e);
 
 #pragma code_seg(".text$00449420")
