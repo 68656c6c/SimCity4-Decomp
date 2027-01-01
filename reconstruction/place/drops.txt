@@ -25512,6 +25512,7 @@ $L8431
 ?ComputeEdge@Ter833g@@QAEXPAUMap833g@@I@Z
 ?ComputeFaultLine@cSC4DisasterInstanceEarthquake_00576640@@QAEXXZ
 ?ComputeFaultLine_00576BB0@cSC4DisasterInstanceEarthquake_00576BB0@@QAEXXZ
+?ComputeForce@cSC4Airplane@@QAE?AUcS3DVector3@@ABU2@0ABUtFlightControls@@@Z
 ?ComputeForce@cSC4Airplane@@QAE?AUcS3DVector3@@PBU2@0PBUcFlightControls@@@Z
 ?ComputeGlobalEffect@cSC4AuraSimulator_0068F190@@AAEXXZ
 ?ComputeGlobalMultiplier@A8Sim_006AFA60@@QAEMXZ
@@ -101488,6 +101489,7 @@ __real@c024000000000000
 __real@c052c00000000000
 __real@c0800000
 __real@c0a00000
+__real@c11ccccd
 __real@c1200000
 __real@c121999a
 __real@c1600000

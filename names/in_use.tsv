@@ -5565,3 +5565,4 @@ date	function	new	original	grade
 2027-01-01	0081ED50	cRZNetCommandGenerator_0081EF00_0081ED50::ReadLine_0081EF00	cRZNetCommandGenerator::ReadLine	certain
 2027-01-01	0089A099	cTextFont::DrawTextLine	cGZFont::DrawTextLine	certain
 2027-01-01	00A09D80	TGA_info_00A09D80	TGA_info	likely
+2027-01-01	008D6CF0	RZDrawDrawCircle	RZDrawDrawCircle	certain

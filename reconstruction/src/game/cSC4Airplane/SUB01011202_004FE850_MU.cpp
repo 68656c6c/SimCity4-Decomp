@@ -289,5 +289,3 @@ cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVe
 	return force;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: 68656c6c; model claude-opus-5-6

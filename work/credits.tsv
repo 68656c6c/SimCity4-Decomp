@@ -772,6 +772,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 004FDFF0	1	ploppable-llama	claude-opus-5-5	replace	004FDFF0	file	GM257_004FDFF0_M.cpp		
 004FE050	1	alfrothull	claude-opus-5-6	match	004FE050	file	SUB12311647_004FE050_MU.cpp		
 004FE050	2	ploppable-llama	claude-opus-5-6	match	004FE050	file	SUB12311647_004FE050_MU.cpp		f5bc4738a6c8
+004FE850	1	noratheexplora	Claude Opus 5.6	match	004FE850	file	SUB01011202_004FE850_MU.cpp		
+004FE850	2	68656c6c	claude-opus-5-6	match	004FE850	file	SUB01011202_004FE850_MU.cpp		81ed2bf85fb4
 004FF3F0	1	noratheexplora		match	004FF3F0	file	SUB12132316_004FF3F0_MU.cpp		
 004FF840	1	ploppable-llama	claude-fable-5-2	match	004FF840	file	SUB12181310_004FF840_MU.cpp		
 004FFAE0	1	noratheexplora	Claude Opus 5.6	match	004FFAE0	file	SUB12270351_004FFAE0_MU.cpp		
@@ -4891,6 +4893,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 008D64E3	1	noratheexplora	Claude Opus 5.6	match	008D64E3 008D6B22	file	SUB12262138_008D64E3_MU.cpp		
 008D66C9	1	e5-b	claude-fable-5-2	match	008D66C9	file	SUB12101648_008D66C9_MU.cpp		
 008D6824	1	noratheexplora		match	008D6824	file	SUB12152038_008D6824_MU.cpp		
+008D6CF0	1	alfrothull	claude-opus-5-6	match	008D6CF0	file	SUB01011202_008D6CF0_MU.cpp		1f1e24a8e4c3
 008D8800	1	noratheexplora	Claude Opus 5.5	match	008D8800	file	SUB12211835_008D8800_MU.cpp		
 008D8BC0	1	noratheexplora	Claude Opus 5.6	match	008D8BC0	file	SUB01011010_008D8BC0_MU.cpp		f264b41e734e
 008D9020	1	alfrothull	claude-opus-5-6	match	008D9020	file	SUB12291120_008D9020_MU.cpp		

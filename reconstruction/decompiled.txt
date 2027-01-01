@@ -42252,3 +42252,7 @@
 0089A35B 21D text  # ?DrawTextParagraph@cTextFont@@QAE_NIABUsRect@@PBGIHIIPBU2@PAUcRZPoint@@@Z  src/o1/cGZFont/TextFont2.cpp
 00A0B740 9C0 text  # ?BMP_write_A0B740_00A0B740@@YGHPAUGINSTANCE_00A0B740@@PBUGINFO_00A0B740@@PBEH@Z  src/icl/_unsorted/SUB01011151_00A0B740_MU.cpp
 00BBD2A0 8 data1  # _2il0floatpacket.3  src/icl/_unsorted/SUB01011151_00A0B740_MU.cpp
+008D6CF0 1A6D text  # ?RZDrawDrawCircle@@YA_NPAVcIGZBuffer@@HHHHII@Z  src/game/_unsorted/SUB01011202_008D6CF0_MU.cpp
+004FE850 B9E text  # ?ComputeForce@cSC4Airplane@@QAE?AUcS3DVector3@@ABU2@0ABUtFlightControls@@@Z  src/game/cSC4Airplane/SUB01011202_004FE850_MU.cpp
+00A9499C 4 rdata  # __real@3fc90fdb  src/game/cSC4Airplane/SUB01011202_004FE850_MU.cpp
+00A94D4C 4 rdata  # __real@c11ccccd  src/game/cSC4Airplane/SUB01011202_004FE850_MU.cpp

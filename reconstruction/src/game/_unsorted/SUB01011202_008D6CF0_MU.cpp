@@ -245,4 +245,3 @@ bool RZDrawDrawCircle(cIGZBuffer *buffer, int32_t left, int32_t top, int32_t rig
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
