@@ -1,33 +1,20 @@
-#include "cS3DVector3.h"
-
-struct G174_Mv_005055F0 { char unknown_0x00[0x28]; float lim; float vel; };
-struct G174_K_005055F0 { float v; G174_K_005055F0(float x) { v = x; } };
-struct cSC4Automaton_005055F0 {
-    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
-    virtual void Move(cS3DVector3* v, int f);
-    virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30();
-    virtual bool Chk(int f);
-    virtual void c32(); virtual void c33(); virtual void c34(); virtual void c35(); virtual void c36(); virtual void c37(); virtual void c38(); virtual void c39(); virtual void c40(); virtual void c41(); virtual void c42(); virtual void c43(); virtual void c44(); virtual void c45(); virtual void c46(); virtual void c47(); virtual void c48(); virtual void c49(); virtual void c50(); virtual void c51(); virtual void c52(); virtual void c53(); virtual void c54(); virtual void c55();
-    virtual G174_Mv_005055F0* Mover();
-    char pad_0x4[0x40 - 4];
-    float px, py, pz;
-    bool DoPlopJumpTick(float dt);
-};
+#include "cSC4Automaton.h"
+struct tGravity_005055F0 { float value; tGravity_005055F0(float start) { value = start; } };
 #pragma code_seg(".text$005055F0")
-bool cSC4Automaton_005055F0::DoPlopJumpTick(float dt)
+bool cSC4Automaton::DoPlopJumpTick(float elapsed)
 {
-    static G174_K_005055F0 kGrav(-5.5555563e-05f);
-    if (Chk(1)) return false;
-    G174_Mv_005055F0* m = Mover();
-    cS3DVector3 v;
-    v.x = px; v.y = py; v.z = pz;
-    v.y = dt * m->vel + v.y;
-    if (v.y < m->lim) {
-        v.y = m->lim;
+    static tGravity_005055F0 gravity(-5.5555563e-05f);
+    if (CheckAutomataFlag(1)) return false;
+    tAutomataStatePlopJump *jump = static_cast<tAutomataStatePlopJump *>(GetState());
+    cS3DVector3 newPosition;
+    newPosition.x = position.x; newPosition.y = position.y; newPosition.z = position.z;
+    newPosition.y = elapsed * jump->fallSpeed + newPosition.y;
+    if (newPosition.y < jump->groundHeight) {
+        newPosition.y = jump->groundHeight;
     } else {
-        m->vel = kGrav.v * dt + m->vel;
+        jump->fallSpeed = gravity.value * elapsed + jump->fallSpeed;
     }
-    Move(&v, 0);
+    MoveTo(&newPosition, 0);
     return true;
 }
 #pragma code_seg()
