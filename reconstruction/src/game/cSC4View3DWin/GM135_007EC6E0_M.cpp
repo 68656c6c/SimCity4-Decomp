@@ -1,15 +1,12 @@
-struct G135R_007EC6E0 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-G135R_007EC6E0 *__cdecl G135G_0078F100(unsigned id, int a, int b, unsigned c);
-struct cSC4View3DWin_007EC6E0 {
-	void G(unsigned a, int b, int c, G135R_007EC6E0 *d, unsigned e, int f);
-	void DoZoneCatalogView(int a1, int a2, unsigned a3, int a4, int a5);
-};
+#include "cSC4View3DWin.h"
+
+class cISC4WinCatalogView : public cIGZUnknown {};   // only the cIGZUnknown part is used here
+cISC4WinCatalogView *CreateCatalogView(uint32_t catalogID, uint32_t, int32_t, uint32_t menuID);   // 0x0078F100
+
 #pragma code_seg(".text$007EC6E0")
-void cSC4View3DWin_007EC6E0::DoZoneCatalogView(int a1, int a2, unsigned a3, int a4, int a5)
+void cSC4View3DWin::DoZoneCatalogView(cIGZWin *parent, uint32_t buttonID, uint32_t menuID, uint32_t catalogType, CatalogState *state)
 {
-	G135R_007EC6E0 *o = G135G_0078F100(0x2a3858e4, a4, 0, a3);
-	if (o) o->AddRef();
-	G(a3 + 0x8a3f003f, a1, a2, o, 0x14215ed1, a5);
-	if (o) o->Release();
+	cRZAutoRefCount<cISC4WinCatalogView> view(CreateCatalogView(0x2a3858e4, catalogType, 0, menuID));
+	InvokeTertiaryMenu(menuID + 0x8a3f003f, parent, buttonID, view, 0x14215ed1, state);
 }
 #pragma code_seg()
