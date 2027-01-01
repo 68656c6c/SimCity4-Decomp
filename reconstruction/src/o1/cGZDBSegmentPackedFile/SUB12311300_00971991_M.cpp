@@ -3,8 +3,9 @@
 // DoCloseRecord needs it; its other members are named in the matched files of the same class (0x00971617, 0x00971B1D).
 #include <map>
 #include "gzcom.h"
-
-class cIGZString;
+#include "cIGZDBSegmentPackedFile.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 struct cGZPersistResourceKey
 {
@@ -33,11 +34,6 @@ public:
 	virtual bool Close() = 0;
 };
 
-// the other interface of a record; its own methods are not used here
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-};
-
 // base of the records that a packed file segment hands out
 class cGZDBRecordBase : public cIGZPersistDBSerialRecord, public cIGZPersistDBRecord
 {
@@ -45,41 +41,6 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-};
-
-class cIGZPersistResourceKeyFilter;
-class cIGZPersistResourceKeyList;
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Open(bool readable, bool writable) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual bool Flush() = 0;
-	virtual void GetPath(cIGZString &out) const = 0;
-	virtual bool SetPath(cIGZString const &path) = 0;
-	virtual bool Lock() = 0;
-	virtual bool Unlock() = 0;
-	virtual uint32_t GetSegmentID() const = 0;
-	virtual bool SetSegmentID(uint32_t const &id) = 0;
-	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList &list) = 0;
-	virtual bool TestForRecord(cGZPersistResourceKey const &key) = 0;
-	virtual int32_t GetRecordSize(cGZPersistResourceKey const &key) = 0;
-	virtual bool OpenRecord(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out, uint32_t flags) = 0;
-	virtual bool CreateNewRecord(cGZPersistResourceKey const &key, cIGZPersistDBRecord **out) = 0;
-	virtual bool CloseRecord(cIGZPersistDBRecord *record) = 0;
-	virtual bool CloseRecord(cIGZPersistDBRecord **record) = 0;
-	virtual bool AbortRecord(cIGZPersistDBRecord *record) = 0;
-	virtual bool AbortRecord(cIGZPersistDBRecord **record) = 0;
-	virtual bool DeleteRecord(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t ReadRecord(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
-	virtual bool WriteRecord(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
-	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
 };
 
 class cGZPersistDBSegment : public cIGZPersistDBSegment
@@ -96,11 +57,6 @@ public:
 protected:
 	uint32_t refCount;                    // +0x04
 	uint32_t criticalSection[2];          // +0x08 (a cRZCriticalSection)
-};
-
-// the primary interface of the packed file; its own methods are not used here
-class cIGZDBSegmentPackedFile : public cIGZUnknown
-{
 };
 
 typedef std::multimap<cGZPersistResourceKey, cGZDBRecordBase *> tOpenRecordMap;

@@ -1,19 +1,12 @@
 // flags: o1
 #include "cRZFile.h"
 #include "cIGZDBSerialRecordAsIGZFile.h"
+#include "cIGZPersistDBRecord.h"
 // cGZDBSerialRecordAsIGZFile: presents a serial database record as a
 // cIGZFile (vtables 0x00AD8468, cIGZFile part 0x00AD83E8). Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
 // Scion and only declared here. Unlike Scion, the file methods call the
 // serial record's own size and position methods.
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual void Unknown03() = 0;
-	virtual uint32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-};
 
 class cIGZPersistDBSerialRecord : public cIGZUnknown
 {
