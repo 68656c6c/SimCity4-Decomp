@@ -1,0 +1,1 @@
+00A669CD	68656c6c	Exact (./sc4 check: MATCH, 100 B) when _byteswap_ulong of the recorded draft becomes RZSwap32Result of reconstruction/include/sc4_asm.h; nothing else changes. Same decoder as 00A675E0, which has this helper. Needs a line in work/gx/asmok.txt: '00A669CD sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: next frame header'.
