@@ -1,8 +1,8 @@
 #include <vector>
 #include <list>
 #include <set>
-#include "cTerrainVertex.h"
 #include "SC4DrawContext.h"
+#include "cSTETerrain.h"
 
 struct cSpan_0075B790
 {
@@ -29,11 +29,6 @@ struct cSurfaceVertex_0075B790                                   // 0x20 bytes
 	char pad_0x00[0xf];
 	unsigned char alpha;                                // +0x0f
 	char pad_0x10[0x10];
-};
-struct cSTETerrain_0075B790
-{
-	char pad_0x00[0x6c];
-	cTerrainVertex *vertices;                           // +0x6c
 };
 class cSTEVertBufExtn_0075B790
 {
@@ -118,13 +113,13 @@ private:
 	}
 	static int GetTexture(unsigned long texture) { return (*gTexturesByDetail_0075B790[gTextureDetail_0075B790][texture & 0xffff0fff])[(texture >> 12) & 0xf]; }
 	char pad_0x00[0x20];
-	cSTETerrain_0075B790 *terrain;                               // +0x20
+	cSTETerrain *terrain;                               // +0x20
 };
 #pragma code_seg(".text$0075B790")
 void cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows)
 {
 	tTextureSet_0075B790 drawnTextures;
-	const cTerrainVertex *vertices = terrain->vertices;
+	const cSTETerrainVertex *vertices = terrain->vertices;
 	unsigned long texture;
 	tRowSpansVector_0075B790 rowSpans;
 	int index = 0;

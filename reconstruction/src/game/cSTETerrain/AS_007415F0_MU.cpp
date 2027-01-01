@@ -1,3 +1,4 @@
+#include "cSTETerrain.h"
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_007415F0;
 typedef unsigned int uint32_t; typedef int int32_t;
@@ -20,40 +21,19 @@ extern unsigned char DAT_00b4bc90_007415F0;
 extern unsigned char DAT_00b4bc9c_007415F0;
 extern unsigned char DAT_00b4c670_007415F0;
 
-struct TerrainVertex
-{
-  float altitude;
-  float normal[3];
-  char unknown_0x10[0x14];
-};
-
-class cSTETerrain_007415F0
-{
-public:
-  void GetCellCornerAltitudes(uint x, uint z, float *altitudes);
-
-  char unknown_0x00[0x28];
-  uint cellCountX;
-  uint cellCountZ;
-  char unknown_0x30[0x8];
-  int vertexCountX;
-  char unknown_0x3c[0x30];
-  TerrainVertex *vertices;
-};
-
 #pragma code_seg(".text$007415F0")
-void cSTETerrain_007415F0::GetCellCornerAltitudes(uint x, uint z, float *altitudes)
+void cSTETerrain::GetCellCornerAltitudes(uint32_t x, uint32_t z, float *altitudes)
 {
     int i1;
     uint cellX = x;
-    cSTETerrain_007415F0 *terrain = this;
+    cSTETerrain *terrain = this;
     if ((cellX < terrain->cellCountX) && (z < terrain->cellCountZ))
     {
         i1 = terrain->vertexCountX * z + cellX;
-        *altitudes = terrain->vertices[i1].altitude;
-        altitudes[1] = terrain->vertices[terrain->vertexCountX + i1].altitude;
-        altitudes[2] = terrain->vertices[terrain->vertexCountX + 1 + i1].altitude;
-        altitudes[3] = terrain->vertices[i1 + 1].altitude;
+        *altitudes = terrain->vertices[i1].height;
+        altitudes[1] = terrain->vertices[terrain->vertexCountX + i1].height;
+        altitudes[2] = terrain->vertices[terrain->vertexCountX + 1 + i1].height;
+        altitudes[3] = terrain->vertices[i1 + 1].height;
     }
 }
 #pragma code_seg()

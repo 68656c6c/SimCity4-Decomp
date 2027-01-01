@@ -1,7 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
-#include "cTerrainVertex.h"
+#include "cSTETerrain.h"
 
 struct cSpan_0075BA90
 {
@@ -28,11 +28,6 @@ struct cSurfaceVertex_0075BA90                                   // 0x20 bytes
 	char pad_0x00[0xf];
 	unsigned char alpha;                                // +0x0f
 	char pad_0x10[0x10];
-};
-struct cSTETerrain_0075BA90
-{
-	char pad_0x00[0x6c];
-	cTerrainVertex *vertices;                           // +0x6c
 };
 class SC4DrawContext_0075BA90
 {
@@ -128,7 +123,7 @@ private:
 	void DrawTerrainSurfaceRowsWithVertBufExtension_0075BA90(SC4DrawContext_0075BA90 *context, cSTEVertBufExtn_0075BA90 *vertexBuffer, const tRowVector_0075BA90 &rows)
 	{
 		tTextureSet_0075BA90 drawnTextures;
-		const cTerrainVertex *vertices = terrain->vertices;
+		const cSTETerrainVertex *vertices = terrain->vertices;
 		unsigned long texture;
 		tRowSpansVector_0075BA90 rowSpans;
 		int index = 0;
@@ -163,7 +158,7 @@ private:
 	void DrawTerrainSurfaceRows_0075BA90(SC4DrawContext_0075BA90 *context, const tRowVector_0075BA90 &rows)
 	{
 		tTextureSet_0075BA90 drawnTextures;
-		const cTerrainVertex *vertices = terrain->vertices;
+		const cSTETerrainVertex *vertices = terrain->vertices;
 		unsigned long texture;
 		tRowSpansVector_0075BA90 rowSpans;
 		int index = 0;
@@ -197,7 +192,7 @@ private:
 	}
 	void ComputeTextureSpansForRow_0075BA90(int row);             // 0x75ABA0
 	char pad_0x00[0x20];
-	cSTETerrain_0075BA90 *terrain;                               // +0x20
+	cSTETerrain *terrain;                               // +0x20
 	char pad_0x24[0x98 - 0x24];
 	int firstRow;                                       // +0x98
 	int pad_0x9c;

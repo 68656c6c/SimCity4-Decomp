@@ -1,20 +1,13 @@
-struct cSTETerrain_00747800 {
-    char unknown_0x00[0x68];
-    char f68;
-    bool A(int);
-    bool B(int);
-    bool C(int);
-    bool Load(int x);
-};
+#include "cSTETerrain.h"
 #pragma code_seg(".text$00747800")
-bool cSTETerrain_00747800::Load(int x)
+bool cSTETerrain::Load(cIGZPersistDBSegment *x)
 {
-    bool r = A(x);
+    bool r = LoadMiscTerrainData(x);
     if (r) {
-        r = B(x);
-        if (r) r = C(x);
+        r = LoadAltitudes(x);
+        if (r) r = LoadVertexProperties(x);
     }
-    f68 = r;
+    field_0x68 = r;
     return true;
 }
 #pragma code_seg()

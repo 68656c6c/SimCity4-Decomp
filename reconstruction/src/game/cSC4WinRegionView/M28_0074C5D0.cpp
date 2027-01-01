@@ -1,3 +1,4 @@
+#include "cSTETerrain.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -112,45 +113,27 @@ void __fastcall FUN_00750820(int arg1, int _edx, float *arg2, uint arg3);
 void __fastcall FUN_00750960(int arg1, int _edx, float *arg2, uint arg3);
 unsigned int * __fastcall FUN_00750bc0(int arg1, int _edx, uint *arg2);
 
-class cSTETerrain_0074C5D0
-{
-public:
-  int GetVertIndex(int x, int z);
-  void GetVertex(uint index, uint *x, uint *z);
-  float MinHeight();
-  float MaxHeight();
-  bool IsAccumulatingTextureUpdates();
-
-  char unknown_0x00[0x38];
-  uint vertexCountX;
-  char unknown_0x3c[0x34];
-  float minHeight;
-  float maxHeight;
-  char unknown_0x78[0x48];
-  bool accumulatingTextureUpdates;
-};
-
 #pragma code_seg(".text$0074C5D0")
-int cSTETerrain_0074C5D0::GetVertIndex(int x, int z)
+int32_t cSTETerrain::GetVertIndex(int32_t x, int32_t z) const
 {
   return vertexCountX * z + x;
 }
 
 #pragma code_seg(".text$0074C5E0")
-void cSTETerrain_0074C5D0::GetVertex(uint index, uint *x, uint *z)
+void cSTETerrain::GetVertex(int32_t index, int32_t &x, int32_t &z) const
 {
-  *z = index / vertexCountX;
-  *x = index % vertexCountX;
+  z = index / vertexCountX;
+  x = index % vertexCountX;
 }
 
 #pragma code_seg(".text$0074C670")
-float cSTETerrain_0074C5D0::MinHeight()
+float cSTETerrain::MinHeight()
 {
   return minHeight;
 }
 
 #pragma code_seg(".text$0074C680")
-float cSTETerrain_0074C5D0::MaxHeight()
+float cSTETerrain::MaxHeight()
 {
   return maxHeight;
 }
@@ -162,9 +145,9 @@ unsigned int __fastcall FUN_0074c6e0(int arg1)
 }
 
 #pragma code_seg(".text$0074C6F0")
-bool cSTETerrain_0074C5D0::IsAccumulatingTextureUpdates()
+bool cSTETerrain::IsAccumulatingTextureUpdates()
 {
-  return accumulatingTextureUpdates;
+  return isAccumulatingTextureUpdates;
 }
 
 #pragma code_seg(".text$00750B60")

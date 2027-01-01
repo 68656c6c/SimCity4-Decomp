@@ -1,36 +1,13 @@
 #include <math.h>
 #include <vector>
-struct TerrainCell_00749660
-{
-    float height;            // +0x0
-    char pad_0x4[0x1e];
-    unsigned short flags;    // +0x22
-};
+#include "cSTETerrain.h"
 extern int DAT_00ab3cd0_00749660[4];            // y steps to the four neighbours
 extern int DAT_00ab3ce0_00749660[4];            // x steps to the four neighbours
 extern unsigned int DAT_00b0d5f0_00749660;      // smallest region that is kept
-#define SLOT_NAME2(a, b) a##b
-#define SLOT_NAME(a, b) SLOT_NAME2(a, b)
-#define SLOT virtual void SLOT_NAME(vfn_unknown, __COUNTER__)();
-#define SLOTS10 SLOT SLOT SLOT SLOT SLOT SLOT SLOT SLOT SLOT SLOT
-class cSTETerrain_00749660
-{
-public:
-    SLOTS10 SLOTS10 SLOTS10 SLOTS10 SLOTS10
-    virtual void vfn_0xc8_00749660(unsigned int cell, float height);
-    bool MarkLevelRegion(unsigned int start, float tolerance, unsigned short mask);
-    char pad_0x4[0x34];
-    unsigned int width;      // +0x38
-    unsigned int depth;      // +0x3c
-    char pad_0x40[0x2c];
-    TerrainCell_00749660 *cells;      // +0x6c
-    char pad_0x70[0xc];
-    float lowestHeight;      // +0x7c
-};
 #pragma code_seg(".text$00749660")
-bool cSTETerrain_00749660::MarkLevelRegion(unsigned int start, float tolerance, unsigned short mask)
+bool cSTETerrain::LevelAreaStartingAt(int32_t start, float tolerance, uint16_t mask)
 {
-    float height = cells[start].height;
+    float height = vertices[start].height;
     int current = start;
     std::vector<unsigned int> region;
     int next = 0;
@@ -39,20 +16,20 @@ bool cSTETerrain_00749660::MarkLevelRegion(unsigned int start, float tolerance, 
     do
     {
         current = region[next++];
-        unsigned int x = current % width;
-        unsigned int y = current / width;
+        unsigned int x = current % vertexCountX;
+        unsigned int y = current / vertexCountX;
         for (int side = 0; side < 4; side++)
         {
             int neighbourX = DAT_00ab3ce0_00749660[side] + x;
-            if (neighbourX < 0 || (unsigned int)neighbourX >= width)
+            if (neighbourX < 0 || (unsigned int)neighbourX >= vertexCountX)
                 continue;
             int neighbourY = DAT_00ab3cd0_00749660[side] + y;
-            if (neighbourY < 0 || (unsigned int)neighbourY >= depth)
+            if (neighbourY < 0 || (unsigned int)neighbourY >= vertexCountZ)
                 continue;
-            int neighbour = neighbourY * width + neighbourX;
-            if (!(cells[neighbour].flags & mask) && cells[neighbour].height > lowestHeight && fabs(cells[neighbour].height - height) < tolerance)
+            int neighbour = neighbourY * vertexCountX + neighbourX;
+            if (!(vertices[neighbour].flags & mask) && vertices[neighbour].height > seaLevel && fabs(vertices[neighbour].height - height) < tolerance)
             {
-                cells[neighbour].flags |= mask;
+                vertices[neighbour].flags |= mask;
                 region.push_back(neighbour);
                 count++;
             }
@@ -61,12 +38,12 @@ bool cSTETerrain_00749660::MarkLevelRegion(unsigned int start, float tolerance, 
     if ((unsigned int)count > DAT_00b0d5f0_00749660)
     {
         for (int i = 0; i < count; i++)
-            vfn_0xc8_00749660(region[i], height);
+            SetAltitude(region[i], height);
         return true;
     }
     mask = ~mask;
     for (int i = 0; i < count; i++)
-        cells[region[i]].flags &= mask;
+        vertices[region[i]].flags &= mask;
     return false;
 }
 #pragma code_seg()

@@ -1,35 +1,19 @@
-struct cTerrainVertex_00740750 { float mAltitude; unsigned char pad_0x04[0x20]; };
-struct SC4RectInt_00740750 { int left, top, right, bottom; };
-
-class cSTETerrain_00740750
-{
-public:
-	bool AreSeaVertices(const SC4RectInt_00740750 &area);
-
-private:
-	unsigned char pad_0x00[0x38];
-	unsigned int mVertexPitch;   // +0x38
-	unsigned int mVertexCountZ;  // +0x3C
-	unsigned char pad_0x40[0x2C];
-	cTerrainVertex_00740750 *mVertices;   // +0x6C
-	unsigned char pad_0x70[0x0C];
-	float mSeaLevel;             // +0x7C
-};
+#include "cSTETerrain.h"
 
 // true when every vertex of the area (inclusive bounds) lies below sea level
 #pragma code_seg(".text$00740750")
-bool cSTETerrain_00740750::AreSeaVertices(const SC4RectInt_00740750 &area)
+bool cSTETerrain::AreSeaVertices(const SC4Rect<int32_t> &area) const
 {
-	if ((unsigned int)area.left < mVertexPitch && (unsigned int)area.top < mVertexCountZ
-		&& (unsigned int)area.right < mVertexPitch && (unsigned int)area.bottom < mVertexCountZ)
+	if ((unsigned int)area.left < vertexCountX && (unsigned int)area.top < vertexCountZ
+		&& (unsigned int)area.right < vertexCountX && (unsigned int)area.bottom < vertexCountZ)
 	{
 		for (int z = area.top; z <= area.bottom; ++z)
 		{
 			// running index as in the integrated sibling 0x00740690
-			int index = mVertexPitch * z + area.left;
+			int index = vertexCountX * z + area.left;
 			for (int x = area.left; x <= area.right; ++x, ++index)
 			{
-				if (!(mVertices[index].mAltitude < mSeaLevel))
+				if (!(vertices[index].height < seaLevel))
 					return false;
 			}
 		}

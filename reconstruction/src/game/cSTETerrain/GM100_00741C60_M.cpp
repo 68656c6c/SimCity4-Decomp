@@ -1,6 +1,4 @@
-struct cSTETerrain_00741C60 {
-	char unknown_0x00[0x28]; unsigned w, h; char pad_0x30[0x38 - 0x30]; int stride; char pad_0x3c[0x6c - 0x3c]; char *cells;
-	bool IsWholeCellHidden(unsigned x, unsigned z); };
+#include "cSTETerrain.h"
 #pragma code_seg(".text$00741C60")
-bool cSTETerrain_00741C60::IsWholeCellHidden(unsigned x, unsigned z){ if(x>=w) return false; if(z>=h) return false; unsigned short f=*(unsigned short*)(cells+(stride*z+x)*36+0x22); return (f&0x40)&&(f&0x20); }
+bool cSTETerrain::IsWholeCellHidden(uint32_t x, uint32_t z) const{ if(x>=cellCountX) return false; if(z>=cellCountZ) return false; unsigned short f=vertices[vertexCountX*z+x].flags; return (f&0x40)&&(f&0x20); }
 #pragma code_seg()
