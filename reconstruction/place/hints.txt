@@ -73,3 +73,6 @@ __atoflt 00A02E03            # calls __ld12tof
 ??1bad_cast@@UAE@XZ 009F5C10
 ??_Gexception@@UAEPAXI@Z 009F5C1B
 ??_Gbad_cast@@UAEPAXI@Z 009F5C37
+# STLport library (cl 13.00): each looks like another function of the library once relocated bytes are masked
+?__stl_throw_out_of_range@_STL@@YAXPBD@Z 009DD0A0   # called by string::_M_throw_out_of_range at 0x407C40; its vtable 0xAE4A38 leads to 0x9DCAA0
+??1_Messages@_STL@@UAE@XZ 009EDFA0   # stores the vtable 0xAE5CBC of _Messages; destroys locale_impl's static one (from 0xA7F825)

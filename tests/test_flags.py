@@ -13,7 +13,7 @@ import flagcheck                                               # noqa: E402
 import layout                                                  # noqa: E402
 import sync                                                    # noqa: E402
 
-OTHER_COMPILERS = ('icl', 'vc6', 'vc6pp', 'vc70')
+OTHER_COMPILERS = ('icl', 'vc6pp', 'vc70')
 
 
 def read(*path):
@@ -59,7 +59,8 @@ class FlagsLine(unittest.TestCase):
         self.assertFalse(self.refused('// flags: vc6pp /O2 /MT /Zl', strict=True))
 
     def test_nothing_else_gets_through(self):
-        for line in ('// flags: vc6pp /B2C:\\x.dll', '// flags: vc6pp & del x', '// flags: vc6ppx', '// flags: vc6 pp', '// flags: vc6pp /Fox.obj'):
+        for line in ('// flags: vc6pp /B2C:\\x.dll', '// flags: vc6pp & del x', '// flags: vc6ppx', '// flags: vc6 pp', '// flags: vc6pp /Fox.obj',
+                     '// flags: vc6', '// flags: vc6 /O2', '// flags: o1 vc6'):
             self.assertTrue(self.refused(line), line)
         self.assertTrue(self.refused('', strict=True))
 

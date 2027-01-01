@@ -1,4 +1,4 @@
-// flags: vc6 /Og /Oi /Ot /Oy- /Ob1 /Gs /GF /MT /Zl
+// flags: vc6pp /Og /Oi /Ot /Oy- /Ob1 /Gs /GF /MT /Zl
 #pragma code_seg(".text$0086FBF0")
 void FUN_0086FBF0(int count, const short* src, float* dst)
 {

@@ -536,8 +536,9 @@ def obj_files(d):
     return sorted(os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith('.obj'))
 
 
-def place_own(img, placer, externs, own, rec, starts, exclude):
-    """Place the -own libraries and take what they supply away from the others."""
+def place_own(img, placer, externs, own, rec, starts, hints):
+    """Place the -own libraries and take what they supply away from the others. The list of sections never to
+    place (-x) is for the others: here the address range and the sources rule out false matches."""
     import placeown
     out, before, bound = [], dict(placer.va), dict(externs)
     sources = placeown.source_ranges(rec)
@@ -547,7 +548,7 @@ def place_own(img, placer, externs, own, rec, starts, exclude):
         owners.update(placer.other)
         for key, va in placer.va.items():
             owners.update({s.name: va + s.value for s in placer.key_sec(key).symbols if s.external})
-        o = placeown.OwnPlacer(img, [coff.Obj(p) for p in obj_files(path)], lo, hi, sources, owners, starts, exclude)
+        o = placeown.OwnPlacer(img, [coff.Obj(p) for p in obj_files(path)], lo, hi, sources, owners, starts, hints)
         o.locate()
         o.choose()
         # (a section of the other libraries that reaches beyond what replaces it stays theirs;
@@ -625,7 +626,7 @@ def main():
     externs = {}
     placer.validate(externs)
     placer.resolve_overlaps(externs)
-    owned = place_own(img, placer, externs, own, rec, starts, exclude) if own else []
+    owned = place_own(img, placer, externs, own, rec, starts, hints) if own else []
 
     rejected = set()
 

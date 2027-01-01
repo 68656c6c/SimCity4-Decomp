@@ -64,11 +64,12 @@ changes and about 8.5 min from clean.
 | Region | Compiler/flags | Notes |
 |---|---|---|
 | 0x407000-0x864B60 game code | cl 7.1 /O2 (FPO), no /GS, /GR-, /MT | laid out by source file; names via Mac symbols + `gzcom-dll` cISC4* headers |
-| 0x864B60-0x874340 sound code: EA SNDSYS/AEMS layer (0x864B60-0x870000) and the Miles Sound System (0x870000-0x874340); counted with the framework region since 17 Dec 2026 (`tools/fndb.py` MILES), still dealt by `./sc4 next` | Visual C++ 6.0 with the Processor Pack (back end build 9044, `// flags: vc6pp`) | VC6 idioms (xor/mov byte loads, `and eax,0x4100` FP compares, nop runs) that cl 7.1 does not produce; the hand-written mixer asm is integrated as inline asm |
+| 0x864B60-0x874340 sound code: EA SNDSYS/AEMS layer (0x864B60-0x870000) and the Miles Sound System (0x870000-0x874340); counted with the framework region since 17 Dec 2026 (`tools/fndb.py` MILES), still dealt by `./sc4 next` | Visual C++ 6.0 with the Processor Pack (back end build 9044, `// flags: vc6pp`), and nothing else | VC6 idioms (xor/mov byte loads, `and eax,0x4100` FP compares, nop runs) that cl 7.1 does not produce; the hand-written mixer asm is integrated as inline asm; in the original it is most likely MASM 6.15 (17 objects) and runs on to 0x8747B0 |
 | 0x874340-0x9E0000 framework | cl 7.1 **/O1** mostly (`// flags: o1`); some areas /O2 (below); `eh` adds /EHsc | functions packed, 1-byte alignment |
 | /O2 framework pockets | no flags line | 0x8AEB10-0x8B0000, 0x8B0000-0x8EB000 (mostly), 0x8D0000-0x8E0000, 0x986000-0x992000, 0x8F/0x93 vary. **Check alignment** (16-byte aligned after int3 padding => /O2). The flags line follows the code, not the region |
-| 0x89A578-0x8A1A4A T2K font scaler | cl 7.1 /O1 | Type Solutions T2K; the Type 1 part was built with **/GL + /LTCG** (custom register conventions; no check route) |
-| 0x9FF000-0xA62000 EA Gimex | **Intel C++ 6.0** build 020321Z | libpng 1.0.5 + zlib 1.1.3 + jpeg-6a placed from icl builds (`build.bat :icllibs`), the rest in `src/icl`; original command lines and module order: `docs/gimex_build.md`, `tools/gimex_modules.py` |
+| 0x89A578-0x8A1A4A T2K font scaler | cl 7.1 /O1 | Type Solutions T2K; the register conventions of the Type 1 part are those of file-static functions, not of /GL: the Rich header has no /GL object (`docs/setup.md`) |
+| 0x9DC720-0x9EEB70 STLport 4.5.3 | **cl 13.00.9466**, its own makefile | supplied by the library itself (`tools/build_stlport.py`); do not write sources for it |
+| 0x9FF000-0xA640C0 EA Gimex, codex | **Intel C++ 6.0** build 020321Z | libpng 1.0.5 + zlib 1.1.3 + jpeg-6a placed from icl builds (`build.bat :icllibs`), the rest in `src/icl`; original command lines and module order: `docs/gimex_build.md`, `tools/gimex_modules.py` |
 
 Flags line (first line of a dec/source file):
 
@@ -79,15 +80,18 @@ Flags line (first line of a dec/source file):
 | `// flags: eh`, `// flags: o1 eh` | adds `/EHsc` | `src/eh/<Class>/`, `src/o1eh/<Class>/` |
 | `// flags: od` | `flags_od.rsp` (/Od; stack slots follow the identifier names, so use the original source's names, see BRIEF_fw) | `src/od/<Class>/` |
 | `// flags: icl [opts]` | Intel C++ 6.0, `tools/dec_template_icl.bat` (`icl /O2 /MT` + opts) | `src/icl/<Class>/` |
-| `// flags: vc6 [opts]` | Visual C++ 6.0, `tools/dec_template_vc6.bat` (default `/O2 /MT /Zl`) | `src/vc6/<Class>/` |
 | `// flags: vc6pp [opts]` | Visual C++ 6.0 with the Processor Pack back end (`c2.dll` build 9044), `tools/dec_template_vc6pp.bat` (default `/O2 /MT /Zl` without `/Gy`); `__int64` instead of `long long` | `src/vc6pp/<Class>/` |
+| `// flags: vc70 [opts]` | Visual C++ .NET 2002, the STLport library's compiler; no source needs it at present | `src/vc70/<Class>/` |
+
+Plain `// flags: vc6` is gone (31 Dec 2026): the original has no object of that compiler.
 
 STLport is set up in three project headers in `reconstruction/include/stl/`
 (`docs/stl-setup.md`); no source or draft carries set-up lines of its own.
 
-Other binary facts: STLport 4.6.x (`_STL` namespace, `_STLP_USE_NEWALLOC` ->
-`RZSTLAlloc`/`RZSTLFree` 0x90CF54/0x90CF63); 4.6.0 with a few
-members of a later 4.6.x (§10 STL), set up as in `docs/stl-setup.md`; global `operator new`
+Which compilers made the original is on record in the Rich header of a GOG copy: `docs/setup.md`, `tools/richdump.py`.
+
+Other binary facts: STLport (`_STL` namespace, `_STLP_USE_NEWALLOC` ->
+`RZSTLAlloc`/`RZSTLFree` 0x90CF54/0x90CF63): the library is 4.5.3; our sources use the 4.6.0 headers, set up as in `docs/stl-setup.md`; global `operator new`
 0x5E55E0, `delete` 0x5E5620; Lua 5.0 exact; LEAD MPEG at 0x407000 (hand MMX
 asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
 `__stdcall`).
@@ -97,7 +101,7 @@ asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
 ## 4. Directory layout of reconstruction/
 
 - `reconstruction/src/<set>/<Class>/*.cpp`: integrated source. `<set>` by flags (`game/ o1/ o1eh/ eh/ od/ icl/
-  vc6/ vc6pp/ vc70/`); `<Class>` is the class most of the file's functions belong to (`tools/layout.py`:
+  vc6pp/ vc70/`); `<Class>` is the class most of the file's functions belong to (`tools/layout.py`:
   Mac symbols, real mangled class names, then neighbours), `_unsorted/` when none, `std/` for STL
   helpers. Only the set matters to the build; basenames are unique across `src/` (objects, maps and
   the link order go by basename). `tools/layout.py` (`iter_sources`, `find_source`, `set_of`,
@@ -131,7 +135,7 @@ asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
 - `reconstruction/include/`: headers dec.sh copies to `buildroot/try/include` (stl/
   overrides, gzcom.h, cRZString.h, cRZAutoRefCount.h, cRZCOMDllDirector.h, ...).
 - `reconstruction/tools/`: objplace.c, mksyms.c, pefix.c (built by build.bat).
-- `reconstruction/build.bat` (LF endings!), `flags*.rsp`, `pefix.txt`.
+- `reconstruction/build.bat` (CRLF endings!), `flags*.rsp`, `pefix.txt`.
 
 Response-file limits (link 7.10 misreads files over about 150 KB and cannot
 nest @files): `srcinc0..11` (mkincludes, `NPARTS = 12`) and alias files
@@ -155,7 +159,7 @@ this chain after every integration batch):
    - compiles every `src/<set>/**.cpp` that has no object (`for /r`) (objects in `obj\text`,
      `obj\srcraw`); flags from the file's first line; `:icllibs` compiles
      zlib/jpeg/libpng with icl once (`libsrc\icl*.done` markers); `:iclsrc`
-     compiles `src/icl/**`, `:vc6src` compiles `src/vc6/**`, `:vc6ppsrc` `src/vc6pp/**`, `:vc70src` `src/vc70/**`.
+     compiles `src/icl/**`, `:vc6ppsrc` compiles `src/vc6pp/**`, `:vc70src` `src/vc70/**`.
    - `objplace.exe` (source `reconstruction/tools/objplace.c`): renames every section to
      `<base>$<VA>`, applies the per-file maps (S/L/K/N/R/U/drops/hhdrops/
      gamecopies renames), `-align1` for scaffold/placed-library sections,
@@ -617,11 +621,8 @@ More levers: `work/BRIEF_fw.md` (framework), `work/burn/RULES_1126.md`,
 - Hinted `insert_unique(position, v)` family (6 instances, about 2 KB): this/v
   register swap; a literal 4.6 transcription compiles to a different
   (smaller) function (`dec/f192_a.cpp`).
-- STLport num_get gaps at 0x9DDA40-0x9DFC10 do not place from STLport-4.6.2
-  headers (tsweep matches only the eight 48-byte do_get wrappers,
-  ambiguously; the 256-byte bodies match neither version).
-- /GL-built T1 charstring interpreter (0x89FCCE) and the 8.5 KB T1 hint
-  driver: need a /GL+/LTCG check route.
+- T1 charstring interpreter (0x89FCCE) and the 8.5 KB T1 hint driver: register
+  arguments of file-static functions (not /GL): caller and callees in one file.
 - x87-tail `jmp __ftol2` helpers (other compiler).
 - Early-return-block tail-merge variants 0x9795CC/FE (ebp frame, by-value
   count param copied into its own slot).

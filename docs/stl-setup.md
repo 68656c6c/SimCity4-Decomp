@@ -1,5 +1,8 @@
 # How STLport is set up
 
+This is about the headers our sources use. The library itself (0x9DC720-0x9EEB70) is plain STLport 4.5.3, built from its unmodified
+sources and headers by its own makefile with cl 13.00 ([setup.md](setup.md), `tools/build_stlport.py`); nothing below applies to it.
+
 Three headers in `reconstruction/include/stl/` stand before STLport 4.6.0's own on the include path, with its copyright notices and a note
 that they are modified. They repeat how the game's STLport was set up, as its code shows:
 

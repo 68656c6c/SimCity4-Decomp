@@ -3,11 +3,11 @@
     python tools/flagcheck.py <file> [...]            before compiling one file (tools/dec.sh)
     python tools/flagcheck.py --tree <src dir> [...]   before a build (tools/build.sh)
 
-For "vc6", "vc6pp", "vc70" and "icl" sources, text from the first line is pasted into a cmd.exe command: by
+For "vc6pp", "vc70" and "icl" sources, text from the first line is pasted into a cmd.exe command: by
 tools/dec.sh into the compile batch file, and by reconstruction/build.bat (everything after the
 compiler name). Sources come from outside contributors, so such a line must be exactly
-"// flags: vc6|vc6pp|vc70|icl [options from the list below]". Lines that select none of these never reach
-a command and may carry any comment, but no other compiler name ("vc700", "vc71"): that would silently
+"// flags: vc6pp|vc70|icl [options from the list below]". Lines that select none of these never reach
+a command and may carry any comment, but no other compiler name ("vc6", "vc71"): that would silently
 compile with cl 13.10. File names also reach batch files. Exit 1 on a refusal.
 """
 import os
@@ -16,9 +16,9 @@ import sys
 
 # code-generation options only: nothing that takes a path, a macro or a file name
 OPTION = (r'/(?:O[12dgistxy]|Ob[0-2]|Oy-|G[567FsyfdrzX]|GR-?|M[TDL]d?|Zl|Zp(?:1|2|4|8|16)|EHsc|J|W[0-4])')
-STRICT = re.compile(r'// flags:[ \t]+(?:vc6|vc6pp|vc70|icl)(?:[ \t]+%s)*[ \t]*\r?\Z' % OPTION)
+STRICT = re.compile(r'// flags:[ \t]+(?:vc6pp|vc70|icl)(?:[ \t]+%s)*[ \t]*\r?\Z' % OPTION)
 FLAGS = re.compile(r'\s*//\s*flags:(.*)', re.S)
-STRICT_SETS = ('vc6', 'vc6pp', 'vc70', 'icl')     # folders under src/ whose files must have such a line
+STRICT_SETS = ('vc6pp', 'vc70', 'icl')     # folders under src/ whose files must have such a line
 NAME = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*\Z')
 
 
@@ -37,8 +37,10 @@ def problem(path, must_be_strict=False):
     # build.bat reads the first non-empty line, layout.py allows leading blanks: look at both
     nonempty = next((l for l in lines if l.strip()), '')
     if must_be_strict or selects_other_compiler(first) or selects_other_compiler(nonempty):
+        if re.match(r'\s*//\s*flags:(?:.*\s)?vc6(?:\s|$)', nonempty, re.I):
+            return 'plain "vc6" is gone: no code of the game was built with it. The sound code\'s compiler is "// flags: vc6pp"'
         if not STRICT.match(first):
-            return ('a vc6/vc6pp/vc70/icl source must start with "// flags: vc6|vc6pp|vc70|icl" followed only by compiler options '
+            return ('a vc6pp/vc70/icl source must start with "// flags: vc6pp|vc70|icl" followed only by compiler options '
                     'from tools/flagcheck.py; got %r' % (first if first.strip() else nonempty)[:100])
     return None
 

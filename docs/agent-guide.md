@@ -34,7 +34,7 @@ get stuck there.
    - `work/HANDBOOK.md` section 10: the codegen catalog
    - `work/BRIEF_near.md`, `work/gx/BRIEF_gmatch.md`: more levers for near misses
    - `work/bt/*_report.md`: recent "Reusable rules"
-   - `docs/gimex_build.md`: functions at 0xA05400-0xA62000 (Gimex, Intel C++): the
+   - `docs/gimex_build.md`: functions at 0xA05400-0xA640C0 (Gimex, Intel C++): the
      original module and command line (the packet names both)
 6. **Stop and move on** after about 6 variants without progress; submit an
    improvement if `rel` went down.

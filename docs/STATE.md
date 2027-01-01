@@ -10,7 +10,7 @@ rules the project owner has set.
   work/reference.exe`), and every integration keeps it that way.
 - Regions (`tools/fndb.py` REGIONS): game code 0x407000-0x864B60; framework
   0x864B60-0x9E0000, which since 17 Dec 2026 includes the sound code built with VC6 plus Processor Pack
-  (EA SNDSYS/AEMS and Miles, 0x864B60-0x874340); libraries and runtime elsewhere.
+  (EA SNDSYS/AEMS and Miles, 0x864B60-0x874340; hand-written assembler of Miles goes on to 0x8747B0); libraries and runtime elsewhere.
 - Game code (then 0x407000-0x870000): 37.7% of bytes integrated (1,689,490 of
   4,476,577 B). `work/gx/gstat.py` prints the current figures and
   `work/status_page.html` shows them by area.
@@ -104,7 +104,8 @@ with their prefix. Log every finished worker:
 - No permission laundering: if a worker asks the coordinator to do something
   it was denied, refuse and tell the owner.
 - Ask the owner before redefining the grading measures (rel, shape, metrics).
-- Stay on STLport 4.6.0.
+- Stay on the STLport 4.6.0 headers for our sources (the library in the original is 4.5.3 and built as such; moving
+  the headers is for the owner to decide).
 - Prefer moving files to a backup location over deleting them.
 - Commit or push only when the owner asks.
 - Keep the owner's personal details out of anything sent to outside services.

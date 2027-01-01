@@ -94,6 +94,51 @@ class DefaultOfWeakExternal(unittest.TestCase):
         self.assertEqual(self.default(('_f', 0, EXTERNAL), ('_g', 3, EXTERNAL)), 1)
 
 
+class OwnHints(unittest.TestCase):
+    """two functions with the same bytes, in a library placed apart (tools/placeown.py)"""
+    CODE = bytes(range(0x10, 0x30))
+    TEXT = b'\xcc' * 16 + CODE + b'\xcc' * 16 + CODE + b'\xcc' * 16
+
+    def located(self, hints=None, lo=0, hi=0x1000, code=CODE):
+        p = placeown.OwnPlacer(Image(self.TEXT), [obj(('_f', code))], BASE + lo, BASE + hi, [], {}, set(), hints)
+        p.locate()
+        return [va - BASE for va in p.va.values()]
+
+    def test_ambiguous_without_a_hint(self):
+        self.assertEqual(self.located(), [])
+
+    def test_hint_decides(self):
+        self.assertEqual(self.located({'_f': BASE + 64}), [64])
+        self.assertEqual(self.located({'_g': BASE + 64}), [])
+
+    def test_hint_whose_bytes_differ_counts_for_nothing(self):
+        self.assertEqual(self.located({'_f': BASE + 20}), [])
+        self.assertEqual(self.located({'_f': BASE + 20}, hi=48), [16])         # (its only copy in the range)
+
+    def test_hint_outside_the_range_counts_for_nothing(self):
+        self.assertEqual(self.located({'_f': BASE + 64}, hi=48), [16])
+
+
+class TwinOfAPlacedSymbol(unittest.TestCase):
+    """map lines for a name that is in the symbol table twice, first undefined (default of the weak ??_E), then defined"""
+    def lines(self, live, names):
+        table = {0: coff.Symbol(0, '??_GA@@UAEPAXI@Z', 0, 0, 0x20, EXTERNAL), 1: coff.Symbol(1, '??_EA@@UAEPAXI@Z', 0, 0, 0x20, WEAK),
+                 2: coff.Symbol(2, '??_GA@@UAEPAXI@Z', 0, 1, 0x20, EXTERNAL), 3: coff.Symbol(3, '_other', 0, 0, 0x20, EXTERNAL)}
+        table[1].weak_default = 0
+        p = placeown.OwnPlacer(Image(b''), [SimpleNamespace(symbols=table, sections=[])], 0, 0, [], {}, set())
+        p.live, p.names, p.weak = live, names, {(0, 1): BASE}
+        return p.map_lines(0)
+
+    def test_placed(self):
+        self.assertEqual(self.lines({(0, 1): BASE}, {}), ['D _other __pl_unused\n'])
+
+    def test_placed_under_another_name(self):
+        self.assertEqual(self.lines({(0, 1): BASE}, {(0, 2): 'new'}), ['D ??_GA@@UAEPAXI@Z new\n'] * 2 + ['D _other __pl_unused\n'])
+
+    def test_not_placed(self):
+        self.assertEqual(self.lines({}, {}), ['D ??_GA@@UAEPAXI@Z __pl_unused\n', 'D _other __pl_unused\n'])
+
+
 class ExternalData1(unittest.TestCase):
     """a constant with external linkage in the .data1 of an Intel C++ object, behind a jump table"""
     VA, CODE_VA = 0x600010, 0x401100

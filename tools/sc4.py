@@ -1037,12 +1037,6 @@ def cmd_asm(a):
 LINE = re.compile(r'(MATCH|DIFF|TAKEN|SHORT|WRONG|DUPLICATE|UNPLACED|EXTRA)\s+([0-9A-F]{8})\s+(\d+)\s+diffs\s+(\d+)\s+(\S+)')
 
 
-# what tools/build_stlport.py --only <name> builds: (name, path from the root, what)
-STLPORT_BUILDS = [('453', 'buildroot/ThirdParty/stlport453', 'STLport 4.5.3 objects'),
-                  ('453_vc70', 'buildroot/ThirdParty/stlport453_vc70', 'STLport 4.5.3 objects from Visual C++ .NET 2002'),
-                  ('460', 'buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib', 'STLport 4.6.0 static library')]
-
-
 def vc70_ready():
     return os.path.isfile(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC70', 'Vc7', 'bin', 'cl.exe'))
 
@@ -1635,9 +1629,12 @@ def checks():
     add('buildroot/ThirdParty/VC70 (Visual C++ .NET 2002 for STLport 4.5.3)',
         vc70_ready(),
         './sc4 setup unpacks vs2002_vc70.zip')
-    for _only, p, what in STLPORT_BUILDS:
-        add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
-            './sc4 setup builds it in the container (tools/build_stlport.py)')
+    import build_stlport
+    for only, (folder, _build, _options, _done, what) in build_stlport.SETS.items():
+        st = build_stlport.state(only)
+        add('buildroot/ThirdParty/%s (%s)%s' % (folder, what, ': OLD' if st == 'old' else ''), st == 'ok',
+            'the way these objects are built has changed since (git pull): ./sc4 setup builds them again (under a minute)'
+            if st == 'old' else './sc4 setup builds them in the container (tools/build_stlport.py)')
     for p, what in [('reconstruction/scaffold/res', 'icons from the original exe')]:
         add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
             './sc4 setup extracts them from work/reference.exe')
@@ -2040,6 +2037,13 @@ def offer_docker():
     return st == 'ok'
 
 
+def scaffold_old(R):
+    """is the generated scaffold missing, or older than the lists it is made from (git pull)?"""
+    text = os.path.join(R, 'scaffold', 'text')
+    return not os.path.isdir(text) or any(os.path.getmtime(os.path.join(R, *p)) > os.path.getmtime(text)
+                                          for p in (('decompiled.txt',), ('place', 'libs', 'ranges.txt')))
+
+
 def cmd_setup(a):
     # the project's Python environment: uv, pinned and checksummed, with its own Python (tools/bootstrap.ps1)
     r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -2057,18 +2061,20 @@ def cmd_setup(a):
         stage_zips()
         print('building the build image (a few minutes) ...')
         subprocess.run(['docker', 'build', '-t', 'icl-vs2003:latest', '.'], cwd=os.path.join(ROOT, 'buildenv'))
-    if os.path.exists(os.path.join(WORK, 'reference.exe')) and \
-            not os.path.isdir(os.path.join(ROOT, 'reconstruction', 'scaffold', 'text')):
+    R = os.path.join(ROOT, 'reconstruction')
+    if os.path.exists(os.path.join(WORK, 'reference.exe')) and scaffold_old(R):
         print('generating the scaffold ...')
-        R = os.path.join(ROOT, 'reconstruction')
+        shutil.rmtree(os.path.join(R, 'scaffold', 'text'), ignore_errors=True)
         subprocess.run([PY, os.path.join(TOOLS, 'gen_scaffold.py'), os.path.join(WORK, 'reference.exe'),
                         os.path.join(WORK, 'functions_all.tsv'), os.path.join(R, 'scaffold'),
                         os.path.join(R, 'decompiled.txt'), os.path.join(R, 'place', 'libs', 'ranges.txt')], cwd=ROOT)
     if docker_state() == 'ok':
         subprocess.run([bash(), 'tools/cbox.sh', 'ensure'], cwd=ROOT)
-        for only, p, what in STLPORT_BUILDS:
-            if not os.path.exists(os.path.join(ROOT, p)):
-                print('building the %s in the container ...' % what)
+        import build_stlport
+        for only in build_stlport.SETS:
+            st = build_stlport.state(only)
+            if st != 'ok':
+                print('building %s in the container (%s) ...' % (build_stlport.SETS[only][4], 'missing' if st == 'missing' else 'the installed objects are old'))
                 subprocess.run([PY, os.path.join(TOOLS, 'build_stlport.py'), '--only', only], cwd=ROOT)
     print('copying reconstruction/ into buildroot/ (the first time takes a few minutes) ...')
     subprocess.run([PY, os.path.join(TOOLS, 'sync.py')], cwd=ROOT)

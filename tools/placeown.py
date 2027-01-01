@@ -9,7 +9,8 @@ name only has to be consistent inside that object. A name keeps its spelling at 
 own, <name>__pl<VA>, in the definition and in all references of this library (objplace "D").
 
   * code is placed only in the library's address range, EH handlers (.text$x) and data where
-    placed code refers to them, always with matching bytes
+    placed code refers to them, always with matching bytes; a function
+    that looks like others can have its address in place/hints.txt
   * addresses a decompiled source supplies are left to it (references bind to them)
   * each address has one supplier: when several objects (or two folded functions, such as the
     char and wchar_t variants) have the bytes, one is placed and the names of the others are
@@ -78,8 +79,8 @@ def alias(name, va):
 class OwnPlacer(Placer):
     SEED = 16      # smallest function placed by its bytes alone
 
-    def __init__(self, img, objs, lo, hi, sources, owners, starts, exclude=()):
-        Placer.__init__(self, img, objs, exclude)
+    def __init__(self, img, objs, lo, hi, sources, owners, starts, hints=None):
+        Placer.__init__(self, img, objs, hints=hints)
         self.lo, self.hi = lo, hi
         self.taken = Spans(sources)
         self.owners = owners        # name -> VA in the rest of the build
@@ -117,12 +118,16 @@ class OwnPlacer(Placer):
         for oi, obj in enumerate(self.objs):
             for sec in obj.sections:
                 key = (oi, sec.index)
-                if sec.is_meta or not sec.size or sec.label() in self.exclude:
+                if sec.is_meta or not sec.size:
                     continue
                 for s in sec.symbols:
                     if s.external:
                         defs[s.name].append((key, s.value))
                 if sec.is_code and not sec.name.startswith('.text$x') and sec.size >= self.SEED and self.named(key):
+                    hint = self.hints.get(sec.label())
+                    if hint is not None and self.fits(key, hint):
+                        seeds[key] = hint
+                        continue
                     hits = [h for h in self.img.search('.text', pattern(sec), 1000) if self.lo <= h < self.hi]
                     if len(hits) == 1:
                         seeds[key] = hits[0]
@@ -151,7 +156,7 @@ class OwnPlacer(Placer):
                     dests = [d for d in defs.get(sym.name, ()) if d[0] not in self.va]
                 for tkey, value in dests:
                     tva = target - value
-                    if self.key_sec(tkey).is_meta or self.key_sec(tkey).label() in self.exclude:
+                    if self.key_sec(tkey).is_meta:
                         continue
                     if tkey not in self.va:
                         if (tkey, tva) not in banned and self.fits(tkey, tva):
@@ -298,6 +303,12 @@ class OwnPlacer(Placer):
                 if new:
                     out.append('D %s %s\n' % (s.name, new))
             elif s.external and not s.defined:
-                # only removed code uses it, but the linker wants every name of the symbol table
-                out.append('D %s __pl_unused\n' % s.name)
+                twin = next((t for t in obj.symbols.values() if t.name == s.name and t.external and t.defined
+                             and (oi, t.secnum) in self.live), None)
+                if twin is None:
+                    # only removed code uses it, but the linker wants every name of the symbol table
+                    out.append('D %s __pl_unused\n' % s.name)
+                elif (oi, twin.index) in self.names:
+                    out.append('D %s %s\n' % (s.name, self.names[(oi, twin.index)]))
+                # (else it is the default of a weak external, see default_of, and finds its twin by name)
         return out

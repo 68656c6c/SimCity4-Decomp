@@ -18,8 +18,8 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   - `src/<set>/<Class>/<file>.cpp`: sources grouped by flag set and class.
     `<set>` picks the compiler flags: `game` (/O2 game code), `o1` (framework
     /O1), `eh` and `o1eh` (with /EHsc), `od` (/Od), `icl` (Intel C++ 6.0),
-    `vc6` (Visual C++ 6.0), `vc6pp` (Visual C++ 6.0 with the Processor Pack), `vc70`
-    (Visual C++ .NET 2002). `<Class>` only groups
+    `vc6pp` (Visual C++ 6.0 with the Processor Pack: the sound code), `vc70`
+    (Visual C++ .NET 2002; no source needs it at present). `<Class>` only groups
     files for people: the class most of a file's functions belong to (`tools/layout.py`); `_unsorted/`
     when there is none, `std/` for STL helpers. The build goes by basename
     (objects, `place/src/<name>.map`, link order), so basenames are unique
@@ -55,9 +55,9 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   plus Intel C++ 6.0) and the five toolchain zips, which come from the
   prerequisites git submodule (`prereq/`, cloned automatically by `./sc4`):
   `vs2003_vc71.zip` and `icl60_ia32.zip` (copied into `buildenv/` and unpacked
-  into the image), `vc6.zip` (Visual C++ 6), `vc6pp_9044.zip` (the back end
-  of its Processor Pack, for the sound code) and `vs2002_vc70.zip` (Visual C++ .NET 2002, for
-  STLport 4.5.3 and a few functions). `./sc4 setup` unpacks the last three into
+  into the image), `vc6.zip` (Visual C++ 6: front end, headers) and `vc6pp_9044.zip` (the back end
+  of its Processor Pack), together the sound code's compiler, and `vs2002_vc70.zip` (Visual C++ .NET 2002, for
+  the STLport library). `./sc4 setup` unpacks the last three into
   `buildroot/ThirdParty/VC6`, `VC6PP` and `VC70`; they are not in the image.
 - `venv/`: the project's Python environment (not tracked), built by
   `tools/bootstrap.ps1` with a pinned uv (`.local/uv/`) and a Python uv
@@ -100,16 +100,37 @@ line when you report it.
 
 `sh tools/pack_inputs.sh inputs.tar` still packs those two (handy without
 the game installed). STLport is built, not carried:
-`tools/build_stlport.py` (run by `./sc4 setup`) builds STLport 4.6.0's static
-library with its stock `vc7.mak` and the 32 STLport 4.5.3 library objects
-from `buildroot/ThirdParty/STLport-4.5.3` twice: with Visual C++ .NET 2002 (cl 13.00,
-`buildroot/ThirdParty/stlport453_vc70`), the compiler the original's library at
-0x9DD000-0x9EF000 was built with, and with cl 13.10 (`stlport453`), which supplies the
-copies of its templates outside that range; `--check` compares a fresh build
+`tools/build_stlport.py` (run by `./sc4 setup`) builds the library of the original
+(0x9DC720-0x9EEB70) from the unmodified sources in `buildroot/ThirdParty/STLport-4.5.3`
+with their own makefile and Visual C++ .NET 2002 (cl 13.00; `buildroot/ThirdParty/stlport453_vc70`).
+The same sources from cl 13.10 (`stlport453`) stand in for 42 copies of its templates outside
+that range, which the original has from objects that use STLport. Of STLport 4.6.0 only the
+headers are used. Each set keeps a fingerprint of the sources and options it was built from
+(`built_from.txt`). When these change, `./sc4 doctor` and `tools/build.sh` say that the objects are old,
+and `./sc4 setup` builds them again. `--state` prints this; `--check` compares a fresh build
 with the installed one (code, data, relocations and symbols; debug records
-such as the compiler's install path are ignored). Add `--caches` to also carry the slow-to-rebuild
-analysis caches under `work` (fndb scan, similarity, types, facts).
-Copy `external/` and `ext/` separately.
+such as the compiler's install path are ignored).
+
+`pack_inputs.sh --caches` also carries the slow-to-rebuild analysis caches under `work`
+(fndb scan, similarity, types, facts). Copy `external/` and `ext/` separately.
+
+### The Rich header
+
+The linker writes into the header which compilers and tools made the objects, with their
+number. The Steam copy has this Rich header zeroed; a GOG copy has it, and its checksum fits.
+`python tools/richdump.py <SimCity 4.exe>` prints it. For 1.1.641:
+
+| Tool | Objects |
+|---|---|
+| cl 13.10.3077, C++ and C | 712 and 251 |
+| Visual C++ 6 Processor Pack (build 9044), C++ | 142 |
+| cl 13.00.9466, C++ and C | 18 and 1 |
+| MASM 7.10, MASM 6.15 | 60, 17 |
+| no id (101 of them Intel C++ 6.0 by the linker's compile records) | 120 |
+
+The rest are imports, import libraries, Platform SDK objects and the linker's own. There is no
+object of plain Visual C++ 6, of another cl 13.10, or built with `/GL`: do not explain a
+difference with one of these. All 18 C++ objects of cl 13.00 are STLport's.
 
 ## Setting up a new machine
 
@@ -150,14 +171,16 @@ under `~/.claude/projects/`; set `SC4_SUBAGENTS` to override.
 
 ## Updating an existing clone
 
-When a toolchain zip was added (Visual C++ .NET 2002 on 28 Dec 2026, the Visual C++ 6 Processor Pack on 29 Dec 2026), a clone made before gets it with:
+When a toolchain zip was added (Visual C++ .NET 2002 on 28 Dec 2026, the Visual C++ 6 Processor Pack on 29 Dec 2026)
+or the STLport objects are built differently (31 Dec 2026), a clone made before gets it with:
 
     git pull
     git submodule update --init --recursive   # ./sc4 also does this at every start
     ./sc4 setup                               # unpacks and builds what is missing; the Docker image stays as it is
 
 `./sc4 doctor` then shows `buildroot/ThirdParty/VC6PP`, `buildroot/ThirdParty/VC70` and `buildroot/ThirdParty/stlport453_vc70`
-(the STLport library objects built with it) as ok.
+(the STLport library objects built with it) as ok. Objects built before a change are not ok: doctor calls them old,
+and a build stops with the same advice.
 
 ## Library placement (integrator)
 
@@ -167,7 +190,8 @@ gives one address to each name; the STLport library was compiled apart from the 
 original holds several copies of some templates under one name, so `tools/placeown.py`
 places its cl 13.00 objects in a second pass, one object at a time: a copy whose name is
 taken by another address is called `<name>__pl<VA>` in the definition and in the library's
-references to it (`P`, `D` and `E` lines in `place/libs/vc70_*.map`, see `objplace.c`).
+references to it (`P`, `D` and `E` lines in `place/libs/vc70_*.map`, see `objplace.c`). `place/exclude.txt` does not apply to that pass;
+where two functions look alike, `place/hints.txt` decides.
 
 ## Check one decompiled file
 
@@ -175,7 +199,7 @@ references to it (`P`, `D` and `E` lines in `place/libs/vc70_*.map`, see `objpla
     sh tools/dec.sh dec/q_004AB3F0.cpp    # the raw checker it wraps
 
 The first line of a dec file picks the flags: `// flags: o1` (framework /O1),
-`eh` (add /EHsc), `icl` (Intel C++ 6.0), `vc6` (Visual C++ 6.0), `vc6pp` (Visual C++
+`eh` (add /EHsc), `icl` (Intel C++ 6.0), `vc6pp` (Visual C++
 6.0 with the Processor Pack's back end, build 9044: the sound library's compiler), `vc70`
 (Visual C++ .NET 2002). A bare `// flags: vc6pp` gives `/O2` and a bare `// flags: vc70`
 `/O2 /G5`, both spelled out without `/Gy`; a literal `/O2` puts functions in COMDATs, which the linker drops when

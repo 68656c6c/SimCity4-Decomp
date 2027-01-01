@@ -48,9 +48,11 @@ def flags_of(first):
     words = first.split()[2:]
     if 'icl' in words:
         return None
-    if 'vc6' in words:   # 25 Nov: Visual C++ 6.0 (Miles), options from the flags line as tools/dec.sh
-        opts = ' '.join(w for w in words if w.startswith('/')) or '/O2 /MT /Zl'
-        return 'VC6', opts
+    if 'vc70' in words:
+        return None
+    if 'vc6pp' in words:   # Visual C++ 6.0 with the Processor Pack's back end (sound code), options from the flags line as tools/dec.sh
+        opts = ' '.join(w for w in words if w.startswith('/')) or '/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl'
+        return 'VC6PP', '/B2C:' + chr(92).join(('', 'SimCity4', 'ThirdParty', 'VC6PP', 'BIN', 'C2.DLL')) + ' ' + opts
     rsp = 'flags_o1.rsp' if first.startswith('// flags: o1') else 'flags.rsp'
     if 'od' in words:
         rsp = 'flags_od.rsp'
@@ -83,7 +85,7 @@ class Compiler:
         # (the container's environment already has the compiler: vsvars cost nothing to drop)
         with open(self.dir + '/list.rsp', 'w', newline='') as f:
             f.write(' '.join(names))
-        if self.flags[0] == 'VC6':   # 25 Nov: VC6 compiler from buildroot/ThirdParty/VC6, no rsp
+        if self.flags[0] == 'VC6PP':   # compiler from buildroot/ThirdParty/VC6, no rsp
             v6 = W('C:/SimCity4/ThirdParty/VC6')
             bat = ('@echo off' + NL + 'set PATH=%s%sBIN;%%PATH%%' % (v6, BS) + NL + 'set INCLUDE=%s%sINCLUDE' % (v6, BS) + NL +
                    'set LIB=%s%sLIB' % (v6, BS) + NL + 'cd /d %s' % W('C:/SimCity4/SC4000Projects/Ep1') + NL +

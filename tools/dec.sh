@@ -11,7 +11,7 @@ D=$(cd "$(dirname "$0")/.." && pwd)
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 src=$1; shift
 base=$(basename "$src"); stem=${base%.*}
-# the file name and, for vc6/vc6pp/vc70/icl, its first line end up in a cmd.exe command: validate them first
+# the file name and, for vc6pp/vc70/icl, its first line end up in a cmd.exe command: validate them first
 "$D/venv/Scripts/python.exe" "$D/tools/flagcheck.py" "$src" || exit 1
 rsp=flags.rsp; head -1 "$src" | grep -q "^// flags: o1" && rsp=flags_o1.rsp
 # "// flags: od": built without optimization (/Od, flags_od.rsp) - not the same
@@ -38,15 +38,8 @@ if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]icl([[:space:]]|$)"; then
   tmpl=dec_template_icl.bat
   extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
 fi
-# "// flags: vc6 [options]" (25 Nov): Visual C++ 6.0 (cl 12.00.8168, buildroot/ThirdParty/VC6)
-# plus the options (default /O2 /MT /Zl), for code the original built with VC6 (Miles Sound System)
-if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6([[:space:]]|$)"; then
-  tmpl=dec_template_vc6.bat
-  extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
-  [ -n "$extra" ] || extra="/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
-fi
-# "// flags: vc6pp [options]" (29 Dec): the same with the back end of the Processor Pack (c2.dll build 9044,
-# buildroot/ThirdParty/VC6PP), the sound library's compiler
+# "// flags: vc6pp [options]" (29 Dec): Visual C++ 6.0 with the back end of its Processor Pack (c2.dll build 9044,
+# buildroot/ThirdParty/VC6 and VC6PP), the sound code's compiler. (Plain "vc6" went on 31 Dec: the original has no such code)
 if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6pp([[:space:]]|$)"; then
   if [ ! -f "$R/ThirdParty/VC6PP/BIN/C2.DLL" ] || [ ! -f "$R/ThirdParty/VC6/BIN/CL.EXE" ]; then
     echo "error: buildroot/ThirdParty/VC6PP (Visual C++ 6 Processor Pack) or VC6 is missing: run ./sc4 setup"
@@ -57,8 +50,7 @@ if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6pp([[:space:]]|$)"; then
   [ -n "$extra" ] || extra="/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
 fi
 # "// flags: vc70 [options]" (28 Dec): Visual C++ .NET 2002 (cl 13.00.9466, buildroot/ThirdParty/VC70)
-# plus the options (default /O2 /G5 /MT /Zl without /Gy, as build.bat's :vc70src), for sound code
-# neither VC6 nor cl 13.10 reproduces
+# plus the options (default /O2 /G5 /MT /Zl without /Gy, as build.bat's :vc70src), STLport's compiler
 if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc70([[:space:]]|$)"; then
   if [ ! -f "$R/ThirdParty/VC70/Vc7/bin/cl.exe" ]; then
     echo "error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup"

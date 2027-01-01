@@ -25,7 +25,7 @@ take j6a "$L"/j*.obj && take pa_um "$L"/png*.obj &&
 take ircmt cpcheck_mt cpu_disp_mt dispfail_mt pgopti_mt psa_mt vecmem xmm_malloc_mt || exit 1
 rm -rf "$D/work/place_libs"
 "$P" "$D/tools/place.py" "$D/work/reference.exe" "$D/work/place_libs" libs "$O/lua" "$O/libcmt" "$T/stlport453" "$O/scion_o1" "$O/z" "$O/j6a" "$O/pa_um" "$O/ircmt" -x "$D/reconstruction/place/exclude.txt" -P "$D/reconstruction/place/hints.txt" \
-  -own "$T/stlport453_vc70" 9DD000 9EF000 -rec "$D/reconstruction" -f "$D/work/functions_all.tsv" 2>&1 | grep -v "platform independent" | tail -3
+  -own "$T/stlport453_vc70" 9DC720 9EEB70 -rec "$D/reconstruction" -f "$D/work/functions_all.tsv" 2>&1 | grep -v "platform independent" | tail -3
 [ -e "$D/work/place_libs/report.txt" ] || { echo "sync_place: tools/place.py failed; nothing changed"; exit 1; }
 rm -rf "$D/reconstruction/place/libs" && mkdir -p "$D/reconstruction/place/libs"
 cp "$D/work/place_libs"/*.map "$D/work/place_libs"/defined.txt "$D/work/place_libs"/externs.txt "$D/work/place_libs"/ranges.txt "$D/work/place_libs"/report.txt "$D/reconstruction/place/libs/"

@@ -114,7 +114,8 @@ Use the Bash tool; Python is `venv/Scripts/python.exe`.
   branch of 0x8E2660), so check branches against the disassembly.
 - Placed library code (Lua, CRT, STLport, Scion objects that match exactly) is
   already covered; `tools/cands.py` only lists what is still uncovered.
-- The original's STLport is a LATER 4.6.x than the tree's 4.6.0 headers.
+- The original's STLport is 4.5.3 (the library at 0x9DC720-0x9EEB70 is placed from it, never write sources for it); our sources
+  use the 4.6.0 headers, so a template may differ a little from the original's.
 - `[0xA80514]` is wsprintfA (IAT). Calls through `[0xA8xxxx]` are imports:
   declare them `__declspec(dllimport)`.
 
@@ -316,7 +317,7 @@ Use the Bash tool; Python is `venv/Scripts/python.exe`.
   use them), then add a line `// @place <VA> <mangled name>` anywhere in the
   file; dec.sh then checks and places that COMDAT at VA (CONFLICT/NOHINT lines
   say why not). Element type only matters by size/copy semantics.
-- The later STLport differs from the tree's headers in `insert_unique`
+- The original's STLport differs from the tree's headers in `insert_unique`
   (begin() case passes `__x`, `_M_insert(x,y,v)`), `list::clear`,
   `_M_clone_node` inlining and sized/fill ctors. Write those members out by
   hand through a derived struct (`#define protected public` and

@@ -3,7 +3,7 @@ rem Rebuilds "SimCity 4.exe" from the scaffold, library sources and decompiled s
 rem Toolchain: VS .NET 2003 (cl 13.10.3077 / link 7.10.3077).
 rem Keep the CRLF line ends: with bare LFs cmd misses a label that crosses one of its 512-byte reads ("cannot find the batch label").
 setlocal
-rem (11 Dec) "build.bat /sub <name> <file>": one per-file compile (:iclsrc, :vc6src, :vc6ppsrc, :vc70src) for the parallel
+rem (11 Dec) "build.bat /sub <name> <file>": one per-file compile (:iclsrc, :vc6ppsrc, :vc70src) for the parallel
 rem compile helper tools\pcl.ps1, run in a child cmd that inherits this build's environment and folder
 if "%~1"=="/sub" goto sub_%~2
 call "C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Tools\vsvars32.bat" >nul
@@ -11,7 +11,7 @@ cd /d %~dp0
 set OUT=out\ReleaseSRT
 set OBJ=%OUT%\obj
 set LUA=C:\SimCity4\ThirdParty\lua-5.0
-rem STLport 4.6.0, built with its stock vc7.mak (nmake /f vc7.mak release_static)
+rem STLport 4.6.0: its headers, for the sources (the library itself is 4.5.3, below)
 set STLP=C:\SimCity4\ThirdParty\STLport-4.6.0
 rem Scion (community reimplementation of the Gonzo/Rizzo framework, LGPL-2.1+);
 rem the framework libraries were built with /O1 (functions packed, unaligned)
@@ -55,7 +55,7 @@ rem Libraries, linked like the original and placed at the original addresses
 rem (place\libs is produced by tools/place.py):
 rem  - Lua 5.0 from its original source, built like the original (/O2 /MT)
 rem  - the static CRT: Microsoft's VS2003 RTM LIBCMT.lib, extracted once
-rem  - STLport 4.6.0's static release library, extracted once
+rem  - STLport 4.5.3, built from its unmodified sources (tools/build_stlport.py), copied once
 rem  - the framework functions Scion reproduces exactly, compiled once
 if not exist %OBJ%\libsrc\lua.done (
   for %%f in (lapi lcode ldebug ldo ldump lfunc lgc llex lmem lobject lopcodes lparser lstate lstring ltable ltm lundump lvm lzio) do (
@@ -70,28 +70,21 @@ if not exist %OBJ%\libsrc\libcmt.done (
   for /f "delims=" %%m in (%OBJ%\libsrc\libcmt.txt) do call :extract "%%m"
   echo.>%OBJ%\libsrc\libcmt.done
 )
-if not exist %OBJ%\libsrc\stlport.done (
-  for /f %%m in ('lib /nologo /list %STLP%\lib\stlport_vc7_static.lib') do (
-    lib /nologo /extract:%%m /out:%OBJ%\libsrc\%%~nxm %STLP%\lib\stlport_vc7_static.lib >nul || goto fail
-  )
-  echo.>%OBJ%\libsrc\stlport.done
-)
-rem  STLport 4.5.3 (what the game shipped; work/stl1/findings.md), vc7 makefile release flags, replaces
-rem  the 4.6.0 library objects above for placement (headers for the sources stay 4.6.0)
-if not exist %OBJ%\libsrc\stlport453.done (
-  copy /y C:\SimCity4\ThirdParty\stlport453\*.obj %OBJ%\libsrc\ >nul || goto fail
-  echo.>%OBJ%\libsrc\stlport453.done
-)
-rem  The STLport library in the original (0x9DD000-0x9EF000) was built with cl 13.00: the same sources from
-rem  that compiler (vc70_*.obj, tools/build_stlport.py) supply it, with the original's own copies of templates
-rem  there (tools/placeown.py). The cl 13.10 objects above supply the copies outside the library
-if not exist %OBJ%\libsrc\stlport453_vc70.done (
-  if not exist C:\SimCity4\ThirdParty\stlport453_vc70\vc70_locale_impl.obj (
-    echo error: buildroot\ThirdParty\stlport453_vc70 is missing: run ./sc4 setup
+rem  The STLport library of the original (0x9DC720-0x9EEB70): STLport 4.5.3 built by its own makefile with cl 13.00
+rem  (vc70_*.obj, tools/build_stlport.py); placed one object at a time (tools/placeown.py)
+if not exist %OBJ%\libsrc\stlport453_vc7mak.done (
+  if not exist C:\SimCity4\ThirdParty\stlport453_vc70\built_from.txt (
+    echo error: buildroot\ThirdParty\stlport453_vc70 is missing or from before a change: run ./sc4 setup
     goto fail
   )
   copy /y C:\SimCity4\ThirdParty\stlport453_vc70\vc70_*.obj %OBJ%\libsrc\ >nul || goto fail
-  echo.>%OBJ%\libsrc\stlport453_vc70.done
+  echo.>%OBJ%\libsrc\stlport453_vc7mak.done
+)
+rem  The same sources from cl 13.10 supply 42 copies of its templates outside that range: a stand-in. In the original they
+rem  come from objects of the game and the framework that use STLport; which ones is open
+if not exist %OBJ%\libsrc\stlport453.done (
+  copy /y C:\SimCity4\ThirdParty\stlport453\*.obj %OBJ%\libsrc\ >nul || goto fail
+  echo.>%OBJ%\libsrc\stlport453.done
 )
 if not exist %OBJ%\libsrc\scion.done (
   cl /nologo /c /O1 /GF /MT /W3 /I%SCION%\include /I%SCION%\framework\include /I%SCION%\gzresource\include ^
@@ -139,8 +132,6 @@ rem functions the original built without optimization (/Od: STLport helpers) are
 if exist src\od for /r src\od %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_od.rsp
 rem code the original built with Intel C++ 6.0 (src\icl; first line "// flags: icl [options]")
 if exist src\icl for /r src\icl %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_icl.lst
-rem code the original built with Visual C++ 6.0 (src\vc6; first line "// flags: vc6 [options]"; Miles, 25 Nov)
-if exist src\vc6 for /r src\vc6 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6.lst
 rem the sound library: Visual C++ 6.0 with the Processor Pack's back end (src\vc6pp; first line "// flags: vc6pp [options]"; 29 Dec)
 if exist src\vc6pp for /r src\vc6pp %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6pp.lst
 rem code only Visual C++ .NET 2002 reproduces (src\vc70; first line "// flags: vc70 [options]"; sound code, 28 Dec)
@@ -149,7 +140,7 @@ if exist src\vc70 for /r src\vc70 %%f in (*.c *.cpp) do if not exist %OBJ%\srcra
 rem (11 Dec) Parallel compile: cl 13.10 has no /MP, so with PCL_MIN (default 150) or more new sources
 rem the lists go to tools\pcl.ps1, which splits each rsp into chunks compiled by concurrent cl
 rem processes with the same flags (objects are named by basename, unique across src, so chunks
-rem never collide) and runs the per-file icl/vc6/vc6pp/vc70 compiles (build.bat /sub) in the same pool;
+rem never collide) and runs the per-file icl/vc6pp/vc70 compiles (build.bat /sub) in the same pool;
 rem PCL_JOBS workers (default min(cores, 12)). PCL_JOBS=1, fewer files or no powershell: the
 rem serial commands below, as before. The objects are the same either way (measured: identical
 rem but for the COFF time stamp; no /Zi, so no shared pdb). Measured in the container: serial cl
@@ -168,7 +159,6 @@ if exist %OBJ%\todo_eh.rsp cl /nologo /c @flags.rsp /EHsc /Fo%OBJ%\srcraw\ @%OBJ
 if exist %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1.rsp /EHsc /Fo%OBJ%\srcraw\ @%OBJ%\todo_o1eh.rsp || goto fail
 if exist %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\ @%OBJ%\todo_od.rsp || goto fail
 if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do call :iclsrc %%f || goto fail
-if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do call :vc6src %%f || goto fail
 if exist %OBJ%\todo_vc6pp.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6pp.lst") do call :vc6ppsrc %%f || goto fail
 if exist %OBJ%\todo_vc70.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc70.lst") do call :vc70src %%f || goto fail
 goto compiled
@@ -180,7 +170,6 @@ if exist %OBJ%\todo_eh.rsp (echo R %OBJ%\todo_eh.rsp cl /nologo /c @flags.rsp /E
 if exist %OBJ%\todo_o1eh.rsp (echo R %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1.rsp /EHsc /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_od.rsp (echo R %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do (echo C call "%~f0" /sub iclsrc %%f)>>%OBJ%\pcl_plan.txt
-if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do (echo C call "%~f0" /sub vc6src %%f)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_vc6pp.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6pp.lst") do (echo C call "%~f0" /sub vc6ppsrc %%f)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_vc70.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc70.lst") do (echo C call "%~f0" /sub vc70src %%f)>>%OBJ%\pcl_plan.txt
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\pcl.ps1 %OBJ%\pcl_plan.txt %PCL_JOBS% || goto fail
@@ -203,7 +192,7 @@ if exist place_todo_gc.txt goto placelists
 type nul > place_todo_gc.txt
 type nul > place_todo_other.txt
 for %%s in (game eh) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_gc.txt
-for %%s in (o1 o1eh od icl vc6 vc6pp vc70) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_other.txt
+for %%s in (o1 o1eh od icl vc6pp vc70) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_other.txt
 :placelists
 for /f "usebackq delims=" %%f in ("place_todo_gc.txt") do (
   if exist place\src\%%~nf.map (
@@ -286,11 +275,8 @@ lib /nologo /extract:%1 /out:%OBJ%\libsrc\m%n%_%~n1.obj "%MSVCDir%\lib\libcmt.li
 goto :eof
 
 :sub_iclsrc
-rem (build.bat /sub iclsrc, vc6src, vc6ppsrc or vc70src <file>: tools\pcl.ps1's jobs, see the top)
+rem (build.bat /sub iclsrc, vc6ppsrc or vc70src <file>: tools\pcl.ps1's jobs, see the top)
 call :iclsrc %3
-exit /b
-:sub_vc6src
-call :vc6src %3
 exit /b
 :sub_vc6ppsrc
 call :vc6ppsrc %3
@@ -299,27 +285,10 @@ exit /b
 call :vc70src %3
 exit /b
 
-:vc6src
-rem one src\vc6 file: Visual C++ 6.0 cl with the options after "// flags: vc6" on its first line
-setlocal
-set VC6=C:\SimCity4\ThirdParty\VC6
-set PATH=%VC6%\BIN;%PATH%
-set INCLUDE=%VC6%\INCLUDE
-set LIB=%VC6%\LIB
-set VC6OPT=
-for /f "usebackq eol=| tokens=3*" %%a in ("%~1") do (
-  set VC6OPT=%%b
-  goto :vc6opt
-)
-:vc6opt
-rem (no /Gy, and the flags line spells /O2 out without it: placed functions must not be COMDATs, or /OPT:REF drops the uncalled ones)
-cl /nologo /c /Iinclude %VC6OPT% /Fo%OBJ%\srcraw\ %1 >nul || exit /b 1
-endlocal
-goto :eof
-
 :vc6ppsrc
 rem one src\vc6pp file: Visual C++ 6.0 cl with the back end of its Processor Pack (c2.dll build 9044, /B2) and the options
-rem after "// flags: vc6pp" on its first line, or the sound code's (as :vc6src; tools/dec.sh has the same default)
+rem after "// flags: vc6pp" on its first line, or the sound code's (tools/dec.sh has the same default). No /Gy, and /O2 is
+rem spelled out without it: placed functions must not be COMDATs, or /OPT:REF drops the uncalled ones
 setlocal
 set VC6=C:\SimCity4\ThirdParty\VC6
 set VC6PP=C:\SimCity4\ThirdParty\VC6PP
@@ -343,7 +312,7 @@ goto :eof
 
 :vc70src
 rem one src\vc70 file: Visual C++ .NET 2002 cl (13.00.9466) with the options after "// flags: vc70" on its first
-rem line, or the sound code's /O2 /G5 spelled without /Gy (as :vc6src; tools/dec.sh has the same default).
+rem line, or the sound code's /O2 /G5 spelled without /Gy (as :vc6ppsrc; tools/dec.sh has the same default).
 rem The paths are set for this one compile only; cl also needs Common7\IDE (mspdb70.dll, msvcr70.dll)
 setlocal
 set VC70=C:\SimCity4\ThirdParty\VC70

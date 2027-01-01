@@ -1,4 +1,4 @@
-# The Intel C++ region (0xA05400-0xA62000): how the original was built
+# The Intel C++ region (0xA05400-0xA640C0): how the original was built
 
 The GOG release of SimCity 4 1.1.641 keeps, in its header padding, the compile
 records the linker copies from each object's `-?comment` directive (the Steam
@@ -38,6 +38,12 @@ the line to start the file with,
 draft). The Gimex modules in `cmn\` are C++, where `-Qvc6` and VC6's headers
 may matter (name mangling, exception handling); not tested yet.
 
+## Intel C++ outside this region
+
+A video decoder at 0x823F78-0x825B58 (13 functions, 7,136 bytes) matches with `icl /Od`; five of the functions were tried with
+the other compilers and fit none. It has no compile record, so another version of the compiler or one with the
+record turned off made it.
+
 ## Modules, in link order
 
 `tools/gimex_modules.py` holds the list and maps it onto addresses: objects we
@@ -63,8 +69,8 @@ What the list shows:
   and Gimex's own `jdatadst.c`/`jdatasrc.c` (they do not match IJG's).
   Not linked: `jctrans.c`, `jdtrans.c`.
 - **codex** after the Intel runtime: `cmn\dxtdecode refdecode refencode
-  dxtencode s3tcencode` (0xA58BB0-0xA62000).
+  dxtencode s3tcencode` (0xA58BB0-0xA640C0; its last function is 0xA63EE0).
 
 Unplaced stretches (by size): 0xA05400-0xA12160 (the first 20 Gimex modules),
-0xA1D500-0xA2DFB0 (`shpwrite`, `shpread`, `shpcmn`), 0xA58BB0-0xA62000 (codex),
+0xA1D500-0xA2DFB0 (`shpwrite`, `shpread`, `shpcmn`), 0xA58BB0-0xA640C0 (codex),
 and small ones for `jdatadst` and `jdatasrc`.

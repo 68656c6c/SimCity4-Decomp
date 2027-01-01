@@ -1,4 +1,4 @@
-// flags: vc70
+// flags: vc6pp
 // One stage of a sample processing pipeline. process fills dst and returns the number of samples.
 struct Stage_00872600 {
 	int (*process)(Stage_00872600 *stage, int count, void *src, void *dst, int channel);
@@ -45,11 +45,24 @@ int MssProc_872600_00872600(Stage_00872600 *stage, int count, void *src, void *d
 		float *out = chunkOut;
 		float *history = delay->history + delay->position;
 		while (out < end) {
-			// 1e-20 keeps the values out of the slow denormal range
-			delayed[0] = delay->feedback * history[0] + in[0] + 1e-20f;
-			delayed[1] = delay->feedback * history[1] + in[1] + 1e-20f;
-			delayed[2] = delay->feedback * history[2] + in[2] + 1e-20f;
-			delayed[3] = delay->feedback * history[3] + in[3] + 1e-20f;
+			// delayed[n] = feedback * history[n] + in[n]; 1e-20 keeps the values out of the slow denormal range.
+			// codegen-only: in steps, the second from history[1], for the order of the operands
+			delayed[0] = delay->feedback;
+			delayed[0] *= history[0];
+			delayed[0] += in[0];
+			delayed[0] += 1e-20f;
+			delayed[1] = history[1];
+			delayed[1] *= delay->feedback;
+			delayed[1] += in[1];
+			delayed[1] += 1e-20f;
+			delayed[2] = delay->feedback;
+			delayed[2] *= history[2];
+			delayed[2] += in[2];
+			delayed[2] += 1e-20f;
+			delayed[3] = delay->feedback;
+			delayed[3] *= history[3];
+			delayed[3] += in[3];
+			delayed[3] += 1e-20f;
 			out[0] = delayed[0] * delay->gain + history[0];
 			out[1] = delayed[1] * delay->gain + history[1];
 			out[2] = delayed[2] * delay->gain + history[2];
