@@ -1,6 +1,8 @@
 // cSC4LotDeveloper::GetPositionForLotConfigurationObject (class tables): world position
 // and orientation of a lot configuration object inside a lot.
 #include "cS3DVector3.h"
+#include "gzcom.h"
+#include "SC4Rect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,13 +10,12 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Pt2_006C4EF0 { float x, z; };
-struct Rect_006C4EF0 { int x0, z0, x1, z1; };
 struct Desc_006C4EF0 { unsigned char type; unsigned char b1; unsigned char b2; unsigned char b3; cS3DVector3 size; float o[4]; };
 struct IObj_006C4EF0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual int Flags(); virtual void vfn_0x34(); virtual void GetRect(Rect_006C4EF0*); virtual void vfn_0x3c(); virtual float GetY();
+    virtual int Flags(); virtual void vfn_0x34(); virtual void GetRect(SC4Rect<int32_t>*); virtual void vfn_0x3c(); virtual float GetY();
     virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
     virtual void vfn_0x54(); virtual void vfn_0x58();
     virtual int Orient(); };
@@ -44,12 +45,12 @@ struct cLotPlacer_006C4EF0 {
 #pragma code_seg(".text$006C4EF0")
 void cLotPlacer_006C4EF0::Place(IObj_006C4EF0* o, IA1_006C4EF0* a1, Desc_006C4EF0* s, cS3DVector3* out, int* orOut)
 {
-    Rect_006C4EF0 r;
+    SC4Rect<int32_t> r;
     float rc[4];
     float x0, z0, x1, z1;
     o->GetRect(&r);
-    m1c->CellToWorld(r.x0, r.z0, &x0, &z0);
-    m1c->CellToWorld(r.x1 + 1, r.z1 + 1, &x1, &z1);
+    m1c->CellToWorld(r.left, r.top, &x0, &z0);
+    m1c->CellToWorld(r.right + 1, r.bottom + 1, &x1, &z1);
     int orient = o->Orient();
     float w = s->size.x;
     cS3DVector3 dims;   // x is never used: the width is read straight from s

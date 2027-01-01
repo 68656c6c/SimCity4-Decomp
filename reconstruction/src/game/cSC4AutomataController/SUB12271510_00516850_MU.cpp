@@ -7,14 +7,8 @@
 #include "cISC4Occupant.h"
 #include "cISC4LotManager.h"
 #include "cISTETerrain.h"
+#include "SC4Rect.h"
 
-// Cell coordinates, both ends included.
-struct cSC4CellRect_00516850
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 
 class cISC4City_00516850
 {
@@ -91,8 +85,8 @@ bool cSC4AutomataController_00516850::Init()
 			cISC4Lot *lot;
 			if (lots && mOccupant && (lot = lots->GetOccupantLot(mOccupant)) != 0)
 			{
-				cSC4CellRect_00516850 bounds;
-				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+				SC4Rect<int32_t> bounds;
+				lot->GetBoundingRect(bounds);
 				float width = bounds.Width() * 16, depth = bounds.Height() * 16;
 				width *= 0.5f;
 				depth *= 0.5f;

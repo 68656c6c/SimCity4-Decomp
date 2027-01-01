@@ -7,13 +7,8 @@
 #include "cISC4LandValueSimulator.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4LotConfiguration.h"
+#include "SC4Rect.h"
 
-struct SC4Rect_00708700
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 // cISC4BuildingDevelopmentSimulator_00708700::ConstructionProfile_00708700; only the fields read here are known, the size comes from the frame
 struct ConstructionProfile_00708700
 {
@@ -30,7 +25,7 @@ public:
 	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700();
 	virtual cISC4LotConfiguration *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28_00708700(); virtual void vfn_0x2c_00708700(); virtual void vfn_0x30_00708700(); virtual void vfn_0x34();
-	virtual bool GetBoundingRect(SC4Rect_00708700 &rect);   // +0x38
+	virtual bool GetBoundingRect(SC4Rect<int32_t> &rect);   // +0x38
 	virtual void vfn_0x3c_00708700(); virtual void vfn_0x40_00708700(); virtual void vfn_0x44_00708700(); virtual void vfn_0x48_00708700(); virtual void vfn_0x4c_00708700();
 	virtual void vfn_0x50();
 	virtual bool GetLocation(int &x, int &z);   // +0x54
@@ -101,7 +96,7 @@ struct cTract_00708700
 	int field_0x14;
 	LotSet_00708700 lots;                                      // +0x18
 	char pad_0x24[0x38 - 0x24];
-	SC4Rect_00708700 area;                                     // +0x38
+	SC4Rect<int32_t> area;                                     // +0x38
 };
 struct cAggregationStatistics_00708700
 {
@@ -196,7 +191,7 @@ inline int cSC4TractDeveloper_00708700::IsLotSuitable(cISC4Lot_00708700 *lot, bo
 	}
 	if (result == 0x1b)
 	{
-		SC4Rect_00708700 bounds;
+		SC4Rect<int32_t> bounds;
 		lot->GetBoundingRect(bounds);
 		int test = lotManager->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 		if (test != 8 && test != 7)
@@ -318,7 +313,7 @@ bool cSC4TractDeveloper_00708700::IsAggregationLegal(cTract_00708700 *tract)
 		}
 		for (LotSet_00708700::iterator it = tract->lots.begin(); it != tract->lots.end(); ++it)
 		{
-			SC4Rect_00708700 rect;
+			SC4Rect<int32_t> rect;
 			(*it)->GetBoundingRect(rect);
 			if (rect.top < tract->area.top || rect.bottom > tract->area.bottom || rect.left < tract->area.left || rect.right > tract->area.right)
 			{

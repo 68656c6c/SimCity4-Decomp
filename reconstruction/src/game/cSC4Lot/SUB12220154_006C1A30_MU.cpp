@@ -7,19 +7,14 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006C1A30;
 struct sCell_006C1A30 { int x, z; };
-struct sCellRect_006C1A30
-{
-	int left, top, right, bottom;
-	sCellRect_006C1A30() {}
-	sCellRect_006C1A30(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
 struct cISC4CellGrid_006C1A30
 {
 	virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30();
-	virtual void GetCellBounds(const sCellRect_006C1A30 &lot, int margin, sCellRect_006C1A30 &bounds);   // +0x30
+	virtual void GetCellBounds(const SC4Rect<int32_t> &lot, int margin, SC4Rect<int32_t> &bounds);   // +0x30
 };
 struct cISC4OccupantManager_006C1A30
 {
@@ -63,8 +58,8 @@ bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 		firstLevel = lastLevel = searchMargin;
 	for (int level = firstLevel; level <= lastLevel; ++level)
 	{
-		sCellRect_006C1A30 lot(left, top, right, bottom);
-		sCellRect_006C1A30 bounds;
+		SC4Rect<int32_t> lot(left, top, right, bottom);
+		SC4Rect<int32_t> bounds;
 		cellGrid->GetCellBounds(lot, 1 << level, bounds);
 		sCell_006C1A30 first = { bounds.left, bounds.top };
 		sCell_006C1A30 last = { bounds.right, bounds.bottom };

@@ -4,8 +4,8 @@
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
-struct CellRect_00493D60 { int x0, z0, x1, z1; };
 struct CellPoint_00493D60 { int x, z; };
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00493D60;
 struct cISC4OccupantManager_00493D60
@@ -25,13 +25,13 @@ struct cSC4ModelMaker_00493D60
 void cSC4ModelMaker_00493D60::UpdateLotModels(cISC4Lot *lot, int second, int first)
 {
 	OccupantList_00493D60 occupants;
-	CellRect_00493D60 rect;
-	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
+	SC4Rect<int32_t> rect;
+	lot->GetBoundingRect(rect);
 	CellPoint_00493D60 from, to;
-	from.x = rect.x0;
-	from.z = rect.z0;
-	to.x = rect.x1;
-	to.z = rect.z1;
+	from.x = rect.left;
+	from.z = rect.top;
+	to.x = rect.right;
+	to.z = rect.bottom;
 	occupantManager->GetOccupants(&occupants, &from, &to, 0, -1);
 	OccupantList_00493D60::iterator end = occupants.end();
 	for (OccupantList_00493D60::iterator it = occupants.begin(); it != end; ++it)

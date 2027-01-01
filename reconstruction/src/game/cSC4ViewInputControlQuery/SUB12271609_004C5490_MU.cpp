@@ -4,11 +4,11 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
+#include "SC4Rect.h"
 
 // cSC4ViewInputControlQuery_004C5490::GetMayorRatingPercent: average mayor rating of the lot under an occupant, as a percentage.
 // plain cells: the frame holds two 8-byte locals (+0x08 and +0x10) beside the rectangle
 struct SC4Cell_004C5490 { int x, z; };
-struct SC4CellBounds_004C5490 { int firstX, firstZ, lastX, lastZ; };   // inclusive
 
 extern cISC4City *gCity_004C5490;
 extern cISC4LotManager *gLotManager_004C5490;
@@ -27,10 +27,10 @@ float cSC4ViewInputControlQuery_004C5490::GetMayorRatingPercent(cISC4Occupant *o
 	cISC4Lot *lot = gLotManager_004C5490->GetLot(cellX, cellZ, false);
 	if (lot)
 	{
-		SC4CellBounds_004C5490 bounds;
-		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
-		SC4Cell_004C5490 first = { bounds.firstX, bounds.firstZ };
-		SC4Cell_004C5490 last = { bounds.lastX, bounds.lastZ };
+		SC4Rect<int32_t> bounds;
+		lot->GetBoundingRect(bounds);
+		SC4Cell_004C5490 first = { bounds.left, bounds.top };
+		SC4Cell_004C5490 last = { bounds.right, bounds.bottom };
 		unsigned int sum = 0, count = 0;
 		for (int x = first.x; x <= last.x; ++x)
 		{

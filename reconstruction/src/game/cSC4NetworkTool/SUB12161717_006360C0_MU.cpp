@@ -2,6 +2,7 @@
 #include <hash_set>
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 // TODO(layout): cell record fields as used here
 struct cSC4NetworkCellInfo_006360C0 {
     int x, z;
@@ -25,11 +26,6 @@ struct cSC4VertexHtConstraintSatisfier_006360C0 {
     void InsertRangeConstraint(unsigned vertex, int lo, int hi);
     void InsertPreferredRangeConstraint(unsigned vertex, int lo, int hi);
     void InsertPreferredValueConstraint(unsigned vertex, int height);
-};
-// lot bounds in cell coordinates (inclusive)
-struct cSC4LotBounds_006360C0 {
-    int x0, z0, x1, z1;
-    __forceinline bool Contains(int x, int z) const { return x >= x0 && z >= z0 && x <= x1 && z <= z1; }
 };
 extern cISC4LotManager *g_lotManager_006360C0;
 extern unsigned char g_edgeMasks_006360C0[4];
@@ -56,8 +52,8 @@ void cSC4NetworkTool_006360C0::InsertRangeConstraintsForCell(int cell)
         {
             return;
         }
-        cSC4LotBounds_006360C0 bounds;
-        lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+        SC4Rect<int32_t> bounds;
+        lot->GetBoundingRect(bounds);
         unsigned mask = 0;
         int i;
         for (i = 0; i < 13; i++)

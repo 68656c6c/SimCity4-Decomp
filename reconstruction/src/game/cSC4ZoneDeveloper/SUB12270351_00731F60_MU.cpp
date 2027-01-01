@@ -4,8 +4,8 @@
 #include "cISC4NetworkTool.h"
 #include "cISC4Occupant.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
-struct SC4CellRect_00729F90 { int left, top, right, bottom; };
 
 // network types, and the mask of the four that carry cars: 1 << 0 | 1 << 3 | 1 << 10 | 1 << 11 == 0xC09
 enum
@@ -62,8 +62,8 @@ void cSC4ZoneDeveloper_00729F90::ConnectStreets(cISC4Occupant *occupant)
 
 		if (tool && !network->IsImmovable())
 		{
-			SC4CellRect_00729F90 cells;
-			occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+			SC4Rect<int32_t> cells;
+			occupant->GetBoundingCityCells(cells);
 			int x = cells.left;
 			int y = cells.top;
 			cISC4NetworkOccupant *neighbour;

@@ -2,16 +2,13 @@
 #include "cS3DVector3.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 struct Box_005DF370
 {
     cS3DVector3 low, high;
-};
-struct CellRect_005DF370
-{
-    int left, top, right, bottom;
 };
 struct CellEntry_005DF370
 {
@@ -61,7 +58,7 @@ void cCellGroup_005DF370_005DF370::UpdateBounds(bool *changed)
         baseHeight = building->GetAltitude();
     }
     cTerrain_005DF370 *terrain = DAT_00b43cf4_005DF370;
-    CellRect_005DF370 area = { 0x7fffffff, 0x7fffffff, 0x80000000, 0x80000000 };
+    SC4Rect<int32_t> area(0x7fffffff, 0x7fffffff, 0x80000000, 0x80000000);
     float lowest = 3.4028235e38f;
     float highest = -2147483648.0f;
     int count = cells.size();

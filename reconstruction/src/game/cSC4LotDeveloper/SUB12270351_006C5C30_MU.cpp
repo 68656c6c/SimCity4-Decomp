@@ -1,7 +1,5 @@
-struct cSC4Rect_006C5C30 {
-    int left, top, right, bottom;
-    cSC4Rect_006C5C30(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
+#include "gzcom.h"
+#include "SC4Rect.h"
 class cSC4LotDeveloper_006C5C30 {
 public:
     virtual void vfn_0x00_006C5C30(); virtual void vfn_0x04_006C5C30(); virtual void vfn_0x08_006C5C30(); virtual void vfn_0x0c_006C5C30();
@@ -11,14 +9,14 @@ public:
     virtual float GetTerrainAltitudeByVertex_006C5C30(int x, int z, bool flag);              // +0x3c
     char pad_0x04[0xcc];
     float flatTolerance;                                                 // +0xd0
-    bool IsAreaFlat(const cSC4Rect_006C5C30 &area, bool flag);
+    bool IsAreaFlat(const SC4Rect<int32_t> &area, bool flag);
 };
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 #pragma code_seg(".text$006C5C30")
-bool cSC4LotDeveloper_006C5C30::IsAreaFlat(const cSC4Rect_006C5C30 &area, bool flag)
+bool cSC4LotDeveloper_006C5C30::IsAreaFlat(const SC4Rect<int32_t> &area, bool flag)
 {
-    cSC4Rect_006C5C30 vertices_006C5C30(area.left, area.top, area.right + 1, area.bottom + 1);
+    SC4Rect<int32_t> vertices_006C5C30(area.left, area.top, area.right + 1, area.bottom + 1);
     float height = GetTerrainAltitudeByVertex_006C5C30(area.left, area.top, true);
     for (int x = vertices_006C5C30.left; x <= vertices_006C5C30.right; x++) {
         for (int z = vertices_006C5C30.top; z <= vertices_006C5C30.bottom; z++) {

@@ -7,13 +7,8 @@
 #include "cISC4Lot.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4LotConfiguration.h"
+#include "SC4Rect.h"
 
-struct SC4Rect_00708C00
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 // cISC4BuildingDevelopmentSimulator_00708C00::ConstructionProfile_00708C00; only the fields read here are known, the size comes from the frame
 struct ConstructionProfile_00708C00
 {
@@ -172,8 +167,8 @@ inline int cSC4TractDeveloper_00708C00::IsLotSuitable(cISC4Lot *lot, bool useCac
 	}
 	if (result == 0x1b)
 	{
-		SC4Rect_00708C00 bounds;
-		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+		SC4Rect<int32_t> bounds;
+		lot->GetBoundingRect(bounds);
 		int test = lotManager->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 		if (test != 8 && test != 7)
 		{
