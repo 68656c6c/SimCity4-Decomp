@@ -4,6 +4,8 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZPersistDBSegment.h"
 #include "cISC4RegionalCity.h"
+#include "cISC4App.h"
+#include "cSC4City.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -52,18 +54,6 @@ public:
 };
 extern cIGZPersistResourceManager_004555F0 *gResourceManager_004555F0;              // 0x00B43CA8
 
-class cSC4City_004555F0 : public cIGZUnknown
-{
-public:
-	virtual bool Init();                              // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void SetCitySerialNumber(uint32_t serialNumber);      // +0x18
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void SetCitySaveFilePath(const cRZString &path);      // +0x2c
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SetCityNameChanged(bool changed);                // +0x3c
-};
-
 class cWinSC4App_004555F0
 {
 public:
@@ -101,32 +91,21 @@ public:
 
 uint32_t SC4ReadAppLoadSaveVersion_004555F0(cIGZPersistDBSegment *segment);   // 0x005DBF30
 
-class cISC4App_004555F0 : public cIGZUnknown   // vtable 0x00A86AF0
-{
-public:
-	virtual void vfn_0x0c();
-	virtual void RunMessageServerPump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);    // +0x10
-	virtual void RunMessageServer2Pump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);   // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *regionalCity);   // +0x34
-	virtual bool CloseCity_004555F0();                         // +0x38
-};
-extern cISC4App_004555F0 *gApp_004555F0;                        // 0x00B43C94
-// The six interfaces at the start of cSC4App_004555F0 (vtables set at 0x0044B6A6); only cISC4App_004555F0 at +0x0c is used here.
+extern cISC4App *gApp_004555F0;                        // 0x00B43C94
+// The six interfaces at the start of cSC4App_004555F0 (vtables set at 0x0044B6A6); only cISC4App at +0x0c (vtable 0x00A86AF0) is used here.
 class cSC4AppBase0_004555F0 { public: virtual void vfn_0x00(); };
 class cSC4AppBase1_004555F0 { public: virtual void vfn_0x00(); };
 class cSC4AppBase2_004555F0 { public: virtual void vfn_0x00(); };
 class cSC4AppBase4_004555F0 { public: virtual void vfn_0x00(); };
 class cSC4AppBase5_004555F0 { public: virtual void vfn_0x00(); };
 
-class cSC4App_004555F0 : public cSC4AppBase0_004555F0, public cSC4AppBase1_004555F0, public cSC4AppBase2_004555F0, public cISC4App_004555F0, public cSC4AppBase4_004555F0, public cSC4AppBase5_004555F0
+class cSC4App_004555F0 : public cSC4AppBase0_004555F0, public cSC4AppBase1_004555F0, public cSC4AppBase2_004555F0, public cISC4App, public cSC4AppBase4_004555F0, public cSC4AppBase5_004555F0
 {
 public:
 	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *regionalCity);
-	virtual bool CloseCity_004555F0();
+	virtual bool CloseCity();
 	bool Read(void *stream, cIGZPersistDBSegment *segment);                                // 0x00454620
-	bool PostCityMessage_004555F0(cSC4City_004555F0 *city, uint32_t type, int a, int b, int c);              // 0x00449AF0
+	bool PostCityMessage_004555F0(cSC4City *city, uint32_t type, int a, int b, int c);              // 0x00449AF0
 	// Inline: 0x0045572C stores the member and calls AddRef (counterpart: 0x00454A10 releases it).
 	void SetDBSegment_004555F0(cIGZPersistDBSegment *segment) { dbSegment = segment; dbSegment->AddRef(); }
 	void UnregisterCityDBSegment_004555F0();                                                        // 0x00454A10
@@ -134,7 +113,7 @@ public:
 	cWinSC4App_004555F0 *window;                               // +0x50
 	int field_0x54;
 	cRZAutoRefCount<cISC4RegionalCity> *regionalCity; // +0x58
-	cSC4City_004555F0 *city;                                   // +0x5c
+	cSC4City *city;                                   // +0x5c
 	char pad_0x60[0x5f4];
 	cIGZPersistDBSegment *dbSegment;                  // +0x654
 };
@@ -143,7 +122,7 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 {
 	bool loaded = false;
 	if (city)
-		CloseCity_004555F0();
+		CloseCity();
 	regionalCity = newRegionalCity;
 	cRZAutoCursor_004555F0 cursor(15);
 	cSC4AutoFlushInputMessageQueue_004555F0 autoFlush_004555F0(1000);
@@ -208,7 +187,7 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 			UnregisterCityDBSegment_004555F0();
 	}
 	segment->Release();
-	cISC4App_004555F0 *app = gApp_004555F0;
+	cISC4App *app = gApp_004555F0;
 	if (app)
 	{
 		app->AddRef();

@@ -11,6 +11,7 @@
 #include "cISC4NetworkToolUI.h"
 #include "cISC4ZoneManager.h"
 #include "SC4CellRegion.h"
+#include "cISTETerrain.h"
 
 template <class T> struct SC4Point_005C5380
 {
@@ -98,17 +99,9 @@ public:
 	virtual void vfn_0x3C_005C5380();
 	virtual cSC4CameraControl_005C5380 *GetCameraControl();   // +0x40
 };
-class cISTETerrain_005C5380 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380(); virtual void vfn_0x14_005C5380(); virtual void vfn_0x18_005C5380();
-	virtual void vfn_0x1C_005C5380(); virtual void vfn_0x20_005C5380(); virtual void vfn_0x24_005C5380(); virtual void vfn_0x28_005C5380();
-	virtual void vfn_0x2C_005C5380(); virtual void vfn_0x30_005C5380();
-	virtual float GetAltitude(float x, float z);   // +0x34
-};
 
 extern void *gCity_005C5380;                                            // 0xB43CEC
-extern cISTETerrain_005C5380 *gTerrain_005C5380;                                 // 0xB43CF4
+extern cISTETerrain *gTerrain_005C5380;                                 // 0xB43CF4
 extern cISC4Demolition *gDemolition_005C5380;                           // 0xB43D00
 extern cISC4ZoneManager *gZoneManager_005C5380;                         // 0xB43D14
 extern cISC4LotConfigurationManager *gLotConfigurationManager_005C5380;       // 0xB43D18
@@ -173,7 +166,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 	{
 		if (gCity_005C5380)
 		{
-			cISTETerrain_005C5380 *terrain = gTerrain_005C5380;
+			cISTETerrain *terrain = gTerrain_005C5380;
 			cSC4CameraControl_005C5380 *camera = GetCameraControl();
 			if (terrain && camera)
 			{
@@ -335,7 +328,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 		bool succeeded = false;
 		if (gCity_005C5380)
 		{
-			cISTETerrain_005C5380 *terrain = gTerrain_005C5380;
+			cISTETerrain *terrain = gTerrain_005C5380;
 			cSC4CameraControl_005C5380 *camera = GetCameraControl();
 			if (terrain && camera)
 			{

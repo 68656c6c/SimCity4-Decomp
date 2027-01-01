@@ -1,3 +1,4 @@
+#include "cSTETerrain.h"
 struct Vec2
 {
 	float x, y;
@@ -36,19 +37,6 @@ public:
 	char pad_0x28[0xbc - 0x28];
 	int depthOffset;                                 // +0xBC
 };
-class cSTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual float GetMinAltitude();                  // +0x54
-	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual float GetSeaLevel();                     // +0x74
-};
 inline int RoundDown(float value)
 {
 	float biased = (value - 0.5f) + 12582912.0f;
@@ -83,7 +71,7 @@ public:
 bool cSTETerrainView3D::DrawWaterBox(SC4DrawContext *context)
 {
 	float seaLevel = terrain->GetSeaLevel();
-	if (terrain->GetMinAltitude() > seaLevel)
+	if (terrain->MinHeight() > seaLevel)
 		return true;
 	cSC4ViewFootprint *view = context->view;
 	context->EnableCullFaceFlag(false);

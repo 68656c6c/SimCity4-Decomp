@@ -7,35 +7,17 @@
 #include "cRZAutoRefCount.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
+#include "cISC4City.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISTETerrain.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 typedef signed char int8_t;
 
-
-
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0060ACD0;
 
-struct cISC4NetworkOccupant_0060ACD0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_0060ACD0(); virtual void vfn_0x10_0060ACD0(); virtual void vfn_0x14_0060ACD0(); virtual void vfn_0x18_0060ACD0(); virtual void vfn_0x1c_0060ACD0();
-	virtual bool HasNetworkFlag(uint32_t flag);	// +0x20
-	virtual bool HasAnyNetworkFlag(uint32_t flags);	// +0x24
-	virtual void vfn_0x28_0060ACD0(); virtual void vfn_0x2c_0060ACD0();
-	virtual uint32_t GetNetworkFlag();	// +0x30
-	virtual void vfn_0x34_0060ACD0(); virtual void vfn_0x38_0060ACD0(); virtual void vfn_0x3c_0060ACD0(); virtual void vfn_0x40_0060ACD0(); virtual void vfn_0x44_0060ACD0(); virtual void vfn_0x48_0060ACD0();
-	virtual void vfn_0x4c_0060ACD0(); virtual void vfn_0x50_0060ACD0(); virtual void vfn_0x54_0060ACD0(); virtual void vfn_0x58_0060ACD0(); virtual void vfn_0x5c_0060ACD0(); virtual void vfn_0x60_0060ACD0();
-	virtual void vfn_0x64_0060ACD0(); virtual void vfn_0x68_0060ACD0(); virtual void vfn_0x6c_0060ACD0(); virtual void vfn_0x70_0060ACD0(); virtual void vfn_0x74_0060ACD0(); virtual void vfn_0x78_0060ACD0();
-	virtual void vfn_0x7c_0060ACD0(); virtual void vfn_0x80_0060ACD0(); virtual void vfn_0x84_0060ACD0(); virtual void vfn_0x88_0060ACD0(); virtual void vfn_0x8c_0060ACD0(); virtual void vfn_0x90_0060ACD0();
-	virtual void vfn_0x94_0060ACD0();
-	virtual uint32_t GetEdgeTypesFlag(int network);	// +0x98
-	virtual void vfn_0x9c_0060ACD0(); virtual void vfn_0xa0_0060ACD0(); virtual void vfn_0xa4_0060ACD0(); virtual void vfn_0xa8_0060ACD0(); virtual void vfn_0xac_0060ACD0(); virtual void vfn_0xb0_0060ACD0();
-	virtual void vfn_0xb4_0060ACD0(); virtual void vfn_0xb8_0060ACD0(); virtual void vfn_0xbc_0060ACD0(); virtual void vfn_0xc0_0060ACD0(); virtual void vfn_0xc4_0060ACD0(); virtual void vfn_0xc8_0060ACD0();
-	virtual void vfn_0xcc_0060ACD0(); virtual void vfn_0xd0_0060ACD0(); virtual void vfn_0xd4_0060ACD0(); virtual void vfn_0xd8_0060ACD0(); virtual void vfn_0xdc_0060ACD0(); virtual void vfn_0xe0_0060ACD0();
-	virtual void vfn_0xe4_0060ACD0(); virtual void vfn_0xe8_0060ACD0();
-	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);	// +0xec
-};
 struct cISC4NetworkSurface_0060ACD0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_0060ACD0(); virtual void vfn_0x10_0060ACD0(); virtual void vfn_0x14_0060ACD0(); virtual void vfn_0x18_0060ACD0(); virtual void vfn_0x1c_0060ACD0(); virtual void vfn_0x20_0060ACD0();
@@ -76,43 +58,6 @@ struct cISC4OccupantManager_0060ACD0 : cIGZUnknown
 	virtual void vfn_0x84_0060ACD0(); virtual void vfn_0x88_0060ACD0(); virtual void vfn_0x8c_0060ACD0(); virtual void vfn_0x90_0060ACD0(); virtual void vfn_0x94_0060ACD0(); virtual void vfn_0x98_0060ACD0();
 	virtual void vfn_0x9c_0060ACD0(); virtual void vfn_0xa0_0060ACD0();
 	virtual bool GetOccupants(OccupantList_0060ACD0 *occupants, const void *minimum, const void *maximum, uint32_t type, int limit);	// +0xa4
-};
-struct cISC4City_0060ACD0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_0060ACD0(); virtual void vfn_0x10_0060ACD0(); virtual void vfn_0x14_0060ACD0(); virtual void vfn_0x18_0060ACD0(); virtual void vfn_0x1c_0060ACD0(); virtual void vfn_0x20_0060ACD0();
-	virtual void vfn_0x24_0060ACD0(); virtual void vfn_0x28_0060ACD0(); virtual void vfn_0x2c_0060ACD0(); virtual void vfn_0x30_0060ACD0(); virtual void vfn_0x34_0060ACD0(); virtual void vfn_0x38_0060ACD0();
-	virtual void vfn_0x3c_0060ACD0(); virtual void vfn_0x40_0060ACD0(); virtual void vfn_0x44_0060ACD0(); virtual void vfn_0x48_0060ACD0(); virtual void vfn_0x4c_0060ACD0(); virtual void vfn_0x50_0060ACD0();
-	virtual void vfn_0x54_0060ACD0(); virtual void vfn_0x58_0060ACD0(); virtual void vfn_0x5c_0060ACD0(); virtual void vfn_0x60_0060ACD0(); virtual void vfn_0x64_0060ACD0(); virtual void vfn_0x68_0060ACD0();
-	virtual void vfn_0x6c_0060ACD0(); virtual void vfn_0x70_0060ACD0(); virtual void vfn_0x74_0060ACD0(); virtual void vfn_0x78_0060ACD0(); virtual void vfn_0x7c_0060ACD0(); virtual void vfn_0x80_0060ACD0();
-	virtual void vfn_0x84_0060ACD0(); virtual void vfn_0x88_0060ACD0(); virtual void vfn_0x8c_0060ACD0(); virtual void vfn_0x90_0060ACD0(); virtual void vfn_0x94_0060ACD0(); virtual void vfn_0x98_0060ACD0();
-	virtual void vfn_0x9c_0060ACD0(); virtual void vfn_0xa0_0060ACD0(); virtual void vfn_0xa4_0060ACD0(); virtual void vfn_0xa8_0060ACD0(); virtual void vfn_0xac_0060ACD0(); virtual void vfn_0xb0_0060ACD0();
-	virtual void vfn_0xb4_0060ACD0(); virtual void vfn_0xb8_0060ACD0(); virtual void vfn_0xbc_0060ACD0(); virtual void vfn_0xc0_0060ACD0(); virtual void vfn_0xc4_0060ACD0(); virtual void vfn_0xc8_0060ACD0();
-	virtual void vfn_0xcc_0060ACD0(); virtual void vfn_0xd0_0060ACD0(); virtual void vfn_0xd4_0060ACD0(); virtual void vfn_0xd8_0060ACD0(); virtual void vfn_0xdc_0060ACD0(); virtual void vfn_0xe0_0060ACD0();
-	virtual void vfn_0xe4_0060ACD0(); virtual void vfn_0xe8_0060ACD0(); virtual void vfn_0xec_0060ACD0(); virtual void vfn_0xf0_0060ACD0(); virtual void vfn_0xf4_0060ACD0(); virtual void vfn_0xf8_0060ACD0();
-	virtual void vfn_0xfc_0060ACD0(); virtual void vfn_0x100_0060ACD0(); virtual void vfn_0x104_0060ACD0(); virtual void vfn_0x108_0060ACD0(); virtual void vfn_0x10c_0060ACD0(); virtual void vfn_0x110_0060ACD0();
-	virtual void vfn_0x114_0060ACD0(); virtual void vfn_0x118_0060ACD0(); virtual void vfn_0x11c_0060ACD0(); virtual void vfn_0x120_0060ACD0(); virtual void vfn_0x124_0060ACD0(); virtual void vfn_0x128_0060ACD0();
-	virtual void vfn_0x12c_0060ACD0(); virtual void vfn_0x130_0060ACD0(); virtual void vfn_0x134_0060ACD0(); virtual void vfn_0x138_0060ACD0(); virtual void vfn_0x13c_0060ACD0(); virtual void vfn_0x140_0060ACD0();
-	virtual void vfn_0x144_0060ACD0(); virtual void vfn_0x148_0060ACD0(); virtual void vfn_0x14c_0060ACD0(); virtual void vfn_0x150_0060ACD0(); virtual void vfn_0x154_0060ACD0(); virtual void vfn_0x158_0060ACD0();
-	virtual void vfn_0x15c_0060ACD0(); virtual void vfn_0x160_0060ACD0(); virtual void vfn_0x164_0060ACD0(); virtual void vfn_0x168_0060ACD0(); virtual void vfn_0x16c_0060ACD0(); virtual void vfn_0x170_0060ACD0();
-	virtual uint32_t CellCountX();	// +0x174
-	virtual uint32_t CellCountZ();	// +0x178
-};
-struct cISTETerrain_0060ACD0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_0060ACD0(); virtual void vfn_0x10_0060ACD0(); virtual void vfn_0x14_0060ACD0(); virtual void vfn_0x18_0060ACD0(); virtual void vfn_0x1c_0060ACD0(); virtual void vfn_0x20_0060ACD0();
-	virtual void vfn_0x24_0060ACD0(); virtual void vfn_0x28_0060ACD0(); virtual void vfn_0x2c_0060ACD0(); virtual void vfn_0x30_0060ACD0(); virtual void vfn_0x34_0060ACD0();
-	virtual float GetAltitudeAtVertex(uint32_t x, uint32_t z);	// +0x38
-	virtual void vfn_0x3c_0060ACD0(); virtual void vfn_0x40_0060ACD0(); virtual void vfn_0x44_0060ACD0(); virtual void vfn_0x48_0060ACD0(); virtual void vfn_0x4c_0060ACD0(); virtual void vfn_0x50_0060ACD0();
-	virtual void vfn_0x54_0060ACD0(); virtual void vfn_0x58_0060ACD0(); virtual void vfn_0x5c_0060ACD0(); virtual void vfn_0x60_0060ACD0(); virtual void vfn_0x64_0060ACD0(); virtual void vfn_0x68_0060ACD0();
-	virtual void vfn_0x6c_0060ACD0(); virtual void vfn_0x70_0060ACD0(); virtual void vfn_0x74_0060ACD0(); virtual void vfn_0x78_0060ACD0(); virtual void vfn_0x7c_0060ACD0(); virtual void vfn_0x80_0060ACD0();
-	virtual float GetWaterDepthAtVertex(uint32_t x, uint32_t z);	// +0x84
-	virtual void vfn_0x88_0060ACD0(); virtual void vfn_0x8c_0060ACD0(); virtual void vfn_0x90_0060ACD0(); virtual void vfn_0x94_0060ACD0(); virtual void vfn_0x98_0060ACD0(); virtual void vfn_0x9c_0060ACD0();
-	virtual void vfn_0xa0_0060ACD0(); virtual void vfn_0xa4_0060ACD0(); virtual void vfn_0xa8_0060ACD0(); virtual void vfn_0xac_0060ACD0(); virtual void vfn_0xb0_0060ACD0(); virtual void vfn_0xb4_0060ACD0();
-	virtual void vfn_0xb8_0060ACD0(); virtual void vfn_0xbc_0060ACD0(); virtual void vfn_0xc0_0060ACD0(); virtual void vfn_0xc4_0060ACD0(); virtual void vfn_0xc8_0060ACD0(); virtual void vfn_0xcc_0060ACD0();
-	virtual void vfn_0xd0_0060ACD0(); virtual void vfn_0xd4_0060ACD0(); virtual void vfn_0xd8_0060ACD0(); virtual void vfn_0xdc_0060ACD0(); virtual void vfn_0xe0_0060ACD0(); virtual void vfn_0xe4_0060ACD0();
-	virtual void vfn_0xe8_0060ACD0(); virtual void vfn_0xec_0060ACD0(); virtual void vfn_0xf0_0060ACD0(); virtual void vfn_0xf4_0060ACD0(); virtual void vfn_0xf8_0060ACD0(); virtual void vfn_0xfc_0060ACD0();
-	virtual void vfn_0x100_0060ACD0(); virtual void vfn_0x104_0060ACD0(); virtual void vfn_0x108_0060ACD0(); virtual void vfn_0x10c_0060ACD0(); virtual void vfn_0x110_0060ACD0(); virtual void vfn_0x114_0060ACD0();
-	virtual bool IsTriangulationFlipped(uint32_t x, uint32_t z);	// +0x118
 };
 struct cISC4BuildingInfo_0060ACD0 : cIGZUnknown
 {
@@ -158,8 +103,8 @@ struct cISC4ZoneManager_0060ACD0 : cIGZUnknown
 };
 
 extern cISC4OccupantManager_0060ACD0 *DAT_00b43d0c_0060ACD0;
-extern cISC4City_0060ACD0 *DAT_00b43cec_0060ACD0;
-extern cISTETerrain_0060ACD0 *DAT_00b43cf4_0060ACD0;
+extern cISC4City *DAT_00b43cec_0060ACD0;
+extern cISTETerrain *DAT_00b43cf4_0060ACD0;
 extern cISC4LotManager_0060ACD0 *DAT_00b43d08_0060ACD0;
 extern cISC4ZoneManager_0060ACD0 *DAT_00b43d14_0060ACD0;
 
@@ -205,7 +150,7 @@ inline bool HasAtMostOneSide_0060ACD0(uint32_t edges)
 	return (sides & (sides - 1)) == 0;
 }
 // height of the land or of the water over it
-inline float GetSurfaceHeight_0060ACD0(cISTETerrain_0060ACD0 *terrain, uint32_t x, uint32_t z)
+inline float GetSurfaceHeight_0060ACD0(cISTETerrain *terrain, uint32_t x, uint32_t z)
 {
 	float depth = terrain->GetWaterDepthAtVertex(x, z);
 	return terrain->GetAltitudeAtVertex(x, z) + (fabsf(depth) + depth) * 0.5f;
@@ -228,7 +173,7 @@ void cSC4NetworkQuadBuilder_0060ACD0::Build()
 	for (OccupantList_0060ACD0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 	{
 		cISC4Occupant *occupant = *it;
-		cRZAutoRefCount<cISC4NetworkOccupant_0060ACD0> network;
+		cRZAutoRefCount<cISC4NetworkOccupant> network;
 		occupant->QueryInterface(0xa821ef94, (void **)&network.p);
 		occupant->Release();
 		if (!network->HasAnyNetworkFlag(0x1f4f))
@@ -315,7 +260,7 @@ void cSC4NetworkQuadBuilder_0060ACD0::Build()
 		}
 	}
 
-	cISTETerrain_0060ACD0 *terrain = DAT_00b43cf4_0060ACD0;
+	cISTETerrain *terrain = DAT_00b43cf4_0060ACD0;
 	cISC4LotManager_0060ACD0 *lotManager = DAT_00b43d08_0060ACD0;
 	std::vector<std::vector<int8_t> > *zones = DAT_00b43d14_0060ACD0->GetZoneGrid()->GetZones();
 	mVertices.clear();

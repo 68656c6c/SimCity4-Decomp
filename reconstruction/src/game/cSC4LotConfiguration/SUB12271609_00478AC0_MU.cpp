@@ -6,20 +6,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cISCPropertyHolder.h"
-
-struct cSC4LotConfigurationObject_00478AC0
-{
-	uint8_t type;
-	uint8_t levelOfDetail;
-	uint8_t orientation;
-	uint8_t field_0x03;
-	float x, y, z;                               // +0x04
-	float maximumX, maximumZ;                    // +0x10
-	float minimumX, minimumZ;
-	uint32_t id;                                 // +0x20
-	uint32_t field_0x24;
-	std::vector<uint32_t> parameters;            // +0x28
-};
+#include "cSC4LotConfigurationObject.h"
 
 struct cSC4FenceSegmentPosition_00478AC0 { signed char x0, z0, x1, z1; };
 
@@ -31,7 +18,7 @@ void SetPropertyString_00478AC0(cISCPropertyHolder *holder, uint32_t property, c
 void SetPropertyUint8Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<signed char> &values);   // 0x005FE610
 void SetPropertyUint32Array_00478AC0(cISCPropertyHolder *holder, uint32_t property, const std::vector<uint32_t> &values); // 0x005FE6B0
 
-void ConvertObjectArrayToProperties_00478AC0(cISCPropertyHolder *holder, std::vector<cSC4LotConfigurationObject_00478AC0> &objects);   // 0x004783A0
+void ConvertObjectArrayToProperties_00478AC0(cISCPropertyHolder *holder, std::vector<cSC4LotConfigurationObject> &objects);   // 0x004783A0
 
 class cSC4LotConfiguration_00478AC0
 {
@@ -57,7 +44,7 @@ private:
 	bool field_0x8C;
 	bool field_0x8D;                          // +0x8D
 	uint8_t mRequiredRoads;                      // +0x8E
-	std::vector<cSC4LotConfigurationObject_00478AC0> mObjects;   // +0x90
+	std::vector<cSC4LotConfigurationObject> mObjects;   // +0x90
 	std::vector<uint32_t> mRetainingWalls;       // +0x9C
 	std::vector<uint32_t> mFences;               // +0xA8
 	std::vector<cSC4FenceSegmentPosition_00478AC0> mFenceSegments;   // +0xB4
