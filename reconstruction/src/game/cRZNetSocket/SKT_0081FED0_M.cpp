@@ -10,15 +10,15 @@ struct SKT_Sock_0081FED0 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native; char pad_0x4c[0x5c - 0x4c]; int st;
-	bool F_008207F0(unsigned char on);
-	bool F_00820990(unsigned char on);
-	bool F_00820940(unsigned char on);
-	bool F_008208F0(bool on);
-	bool F_00820E70(bool* out);
-	bool F_00820D40(bool* out);
-	bool F_00820DB0(int a);
-	bool F_00820E10(char* out);
-	bool F_00820F50(int a);
+	bool SetBroadcastOption(unsigned char on);
+	bool SetOOBOption(unsigned char on);
+	bool SetKeepAliveOption(unsigned char on);
+	bool SetRouteOption(bool on);
+	bool GetReuseAddressOption(bool* out);
+	bool GetOOBOption(bool* out);
+	bool GetReceiveBufferOption(int a);
+	bool GetSendBufferOption(char* out);
+	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
 	bool F_008213C0(int a);
 	bool F_00821370(int a);
@@ -28,7 +28,7 @@ struct SKT_Sock_0081FED0 {
 };
 int __cdecl SKT_Conv_0081FED0(int e);
 #pragma code_seg(".text$008207F0")
-bool SKT_Sock_0081FED0::F_008207F0(unsigned char on)
+bool SKT_Sock_0081FED0::SetBroadcastOption(unsigned char on)
 {
 	int v = on;
 	if (SKT_setsockopt_00823F4E(sock, 0xffff, 0x20, (const char*)&v, 4) != 0) {
@@ -40,7 +40,7 @@ bool SKT_Sock_0081FED0::F_008207F0(unsigned char on)
 	return true;
 }
 #pragma code_seg(".text$00820990")
-bool SKT_Sock_0081FED0::F_00820990(unsigned char on)
+bool SKT_Sock_0081FED0::SetOOBOption(unsigned char on)
 {
 	int v = on;
 	if (SKT_setsockopt_00823F4E(sock, 0xffff, 0x100, (const char*)&v, 4) != 0) {
@@ -52,7 +52,7 @@ bool SKT_Sock_0081FED0::F_00820990(unsigned char on)
 	return true;
 }
 #pragma code_seg(".text$00820940")
-bool SKT_Sock_0081FED0::F_00820940(unsigned char on)
+bool SKT_Sock_0081FED0::SetKeepAliveOption(unsigned char on)
 {
 	int v = on;
 	if (SKT_setsockopt_00823F4E(sock, 0xffff, 8, (const char*)&v, 4) != 0) {
@@ -64,7 +64,7 @@ bool SKT_Sock_0081FED0::F_00820940(unsigned char on)
 	return true;
 }
 #pragma code_seg(".text$008208F0")
-bool SKT_Sock_0081FED0::F_008208F0(bool on)
+bool SKT_Sock_0081FED0::SetRouteOption(bool on)
 {
 	int v = (on == 0);
 	if (SKT_setsockopt_00823F4E(sock, 0xffff, 0x10, (const char*)&v, 4) != 0) {
@@ -76,7 +76,7 @@ bool SKT_Sock_0081FED0::F_008208F0(bool on)
 	return true;
 }
 #pragma code_seg(".text$00820E70")
-bool SKT_Sock_0081FED0::F_00820E70(bool* out)
+bool SKT_Sock_0081FED0::GetReuseAddressOption(bool* out)
 {
 	int v;
 	int len = 4;
@@ -90,7 +90,7 @@ bool SKT_Sock_0081FED0::F_00820E70(bool* out)
 	return true;
 }
 #pragma code_seg(".text$00820D40")
-bool SKT_Sock_0081FED0::F_00820D40(bool* out)
+bool SKT_Sock_0081FED0::GetOOBOption(bool* out)
 {
 	int v;
 	int len = 4;
@@ -104,7 +104,7 @@ bool SKT_Sock_0081FED0::F_00820D40(bool* out)
 	return true;
 }
 #pragma code_seg(".text$00820DB0")
-bool SKT_Sock_0081FED0::F_00820DB0(int a)
+bool SKT_Sock_0081FED0::GetReceiveBufferOption(int a)
 {
 	int v = 4;
 	if (SKT_getsockopt_00823F54(sock, 0xffff, 0x1002, (char*)a, &v) != 0) {
@@ -116,7 +116,7 @@ bool SKT_Sock_0081FED0::F_00820DB0(int a)
 	return true;
 }
 #pragma code_seg(".text$00820E10")
-bool SKT_Sock_0081FED0::F_00820E10(char* out)
+bool SKT_Sock_0081FED0::GetSendBufferOption(char* out)
 {
 	int len = 4;
 	if (SKT_getsockopt_00823F54(sock, 0xffff, 0x1001, out, &len) != 0) {
@@ -128,7 +128,7 @@ bool SKT_Sock_0081FED0::F_00820E10(char* out)
 	return true;
 }
 #pragma code_seg(".text$00820F50")
-bool SKT_Sock_0081FED0::F_00820F50(int a)
+bool SKT_Sock_0081FED0::GetSendTimeout(int a)
 {
 	int loc = 4;
 	if (SKT_getsockopt_00823F54(sock, 0xffff, 0x1005, (char*)a, &loc) != 0) {
@@ -224,11 +224,11 @@ struct G211_Sock_00820890 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00820890(bool on, unsigned short t);
+	bool SetLingerOption(bool on, unsigned short t);
 };
 
 #pragma code_seg(".text$00820890")
-bool G211_Sock_00820890::F_00820890(bool on, unsigned short t)
+bool G211_Sock_00820890::SetLingerOption(bool on, unsigned short t)
 {
 	unsigned short v[2];
 	v[0] = on != 0;
@@ -296,12 +296,12 @@ struct G226_Sock3 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char unknown_0x0c[4]; char bound; char pad1b; G226_Addr addr; char pad_0x22[0x44 - 0x22]; int code; int native;
-	bool F_008204E0(const G226_Addr* a);
+	bool BindSocket(const G226_Addr* a);
 };
 #pragma pack(pop)
 
 #pragma code_seg(".text$008204E0")
-bool G226_Sock3::F_008204E0(const G226_Addr* a)
+bool G226_Sock3::BindSocket(const G226_Addr* a)
 {
 	addr = *a;
 	if (SKT_bind_00823F36(sock, &addr, 16) != 0) {
@@ -326,11 +326,11 @@ struct G226_Sock4 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00820760(unsigned ms);
+	bool IsWritable(unsigned ms);
 };
 
 #pragma code_seg(".text$00820760")
-bool G226_Sock4::F_00820760(unsigned ms)
+bool G226_Sock4::IsWritable(unsigned ms)
 {
 	G226_TV tv;
 	G226_TV* p = 0;
@@ -363,11 +363,11 @@ struct G226_Sock {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00820A80(unsigned char on);
-	bool F_008209E0(int v);
-	bool F_00820A30(int v);
-	bool F_00820AD0(int v);
-	bool F_00820B20(int v);
+	bool SetReuseAddressOption(unsigned char on);
+	bool SetReceiveBufferOption(int v);
+	bool SetSendBufferOption(int v);
+	bool SetSendTimeout(int v);
+	bool SetReceiveTimeout(int v);
 };
 #define G226_BODY(OPT) \
 	if (SKT_setsockopt_00823F4E(sock, 0xffff, OPT, (const char*)&v, 4) != 0) { \
@@ -379,19 +379,19 @@ struct G226_Sock {
 	return true;
 
 #pragma code_seg(".text$008209E0")
-bool G226_Sock::F_008209E0(int v) { G226_BODY(0x1002) }
+bool G226_Sock::SetReceiveBufferOption(int v) { G226_BODY(0x1002) }
 #pragma code_seg(".text$00820A30")
-bool G226_Sock::F_00820A30(int v) { G226_BODY(0x1001) }
+bool G226_Sock::SetSendBufferOption(int v) { G226_BODY(0x1001) }
 #pragma code_seg(".text$00820A80")
-bool G226_Sock::F_00820A80(unsigned char on)
+bool G226_Sock::SetReuseAddressOption(unsigned char on)
 {
 	int v = on;
 	G226_BODY(4)
 }
 #pragma code_seg(".text$00820AD0")
-bool G226_Sock::F_00820AD0(int v) { G226_BODY(0x1005) }
+bool G226_Sock::SetSendTimeout(int v) { G226_BODY(0x1005) }
 #pragma code_seg(".text$00820B20")
-bool G226_Sock::F_00820B20(int v) { G226_BODY(0x1006) }
+bool G226_Sock::SetReceiveTimeout(int v) { G226_BODY(0x1006) }
 #pragma code_seg()
 
 // gm226_00821500
@@ -437,15 +437,15 @@ struct SKT_Sock_00821450 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native; char pad_0x4c[0x5c - 0x4c]; int st;
-	bool F_008207F0(unsigned char on);
-	bool F_00820990(unsigned char on);
-	bool F_00820940(unsigned char on);
-	bool F_008208F0(bool on);
-	bool F_00820E70(bool* out);
-	bool F_00820D40(bool* out);
-	bool F_00820DB0(int a);
-	bool F_00820E10(char* out);
-	bool F_00820F50(int a);
+	bool SetBroadcastOption(unsigned char on);
+	bool SetOOBOption(unsigned char on);
+	bool SetKeepAliveOption(unsigned char on);
+	bool SetRouteOption(bool on);
+	bool GetReuseAddressOption(bool* out);
+	bool GetOOBOption(bool* out);
+	bool GetReceiveBufferOption(int a);
+	bool GetSendBufferOption(char* out);
+	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
 	bool F_008213C0(int a);
 	bool F_00821370(int a);
@@ -626,7 +626,7 @@ struct SKT_Sock {
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
 	bool F_00820840(unsigned char on);
-	bool F_00820FB0(char* out);
+	bool GetReceiveTimeout(char* out);
 };
 
 #pragma code_seg()
@@ -644,7 +644,7 @@ bool SKT_Sock::F_00820840(unsigned char on)
 }
 #pragma code_seg()
 #pragma code_seg(".text$00820FB0")
-bool SKT_Sock::F_00820FB0(char* out)
+bool SKT_Sock::GetReceiveTimeout(char* out)
 {
 	int len = 4;
 	if (SKT_getsockopt_00823F54(sock, 0xffff, 0x1006, out, &len) != 0) {
@@ -662,11 +662,11 @@ struct FS_008206D0 { unsigned count; unsigned arr[64]; };
 struct Sock_008206D0 {
     virtual void v0(); virtual void v1();
     char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-    bool Poll(unsigned ms);
+    bool IsWaitingDataAvailable(unsigned ms);
 };
 #pragma code_seg()
 #pragma code_seg(".text$008206D0")
-bool Sock_008206D0::Poll(unsigned ms)
+bool Sock_008206D0::IsWaitingDataAvailable(unsigned ms)
 {
     TV_008206D0 tv;
     FS_008206D0 fs;
@@ -703,15 +703,15 @@ struct SKT_Sock_008210A0 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native; char pad_0x4c[0x5c - 0x4c]; int st;
-	bool F_008207F0(unsigned char on);
-	bool F_00820990(unsigned char on);
-	bool F_00820940(unsigned char on);
-	bool F_008208F0(bool on);
-	bool F_00820E70(bool* out);
-	bool F_00820D40(bool* out);
-	bool F_00820DB0(int a);
-	bool F_00820E10(char* out);
-	bool F_00820F50(int a);
+	bool SetBroadcastOption(unsigned char on);
+	bool SetOOBOption(unsigned char on);
+	bool SetKeepAliveOption(unsigned char on);
+	bool SetRouteOption(bool on);
+	bool GetReuseAddressOption(bool* out);
+	bool GetOOBOption(bool* out);
+	bool GetReceiveBufferOption(int a);
+	bool GetSendBufferOption(char* out);
+	bool GetSendTimeout(int a);
 	bool F_008204A0(int how);
 	bool F_008213C0(int a);
 	bool F_00821370(int a);
@@ -807,10 +807,10 @@ struct gm1273_Sock_00820590 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char unknown_0x04[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native;
-	bool F_00820590(void *addr, unsigned *s);
+	bool GetPeerAddress(void *addr, unsigned *s);
 };
 #pragma code_seg(".text$00820590")
-bool gm1273_Sock_00820590::F_00820590(void *addr, unsigned *s)
+bool gm1273_Sock_00820590::GetPeerAddress(void *addr, unsigned *s)
 {
 	int len = 0x10;
 	if (gm1273_getpeername_00823F42_00820590(*s, addr, &len) != 0) {
@@ -1012,11 +1012,11 @@ struct G112_008203A0 {
     char pad2[0x54 - 0x4c];
     int f54;
     int *f58;
-    bool Start(int flag);
+    bool StartAsyncCustomNotification(int flag);
 };
 #pragma code_seg()
 #pragma code_seg(".text$008203A0")
-bool G112_008203A0::Start(int flag)
+bool G112_008203A0::StartAsyncCustomNotification(int flag)
 {
     if (Ok()) {
         f54 = flag;
@@ -1042,10 +1042,10 @@ struct Sock_00820410 {
     int af, type, proto;
     char pad_0x40[4];
     int code, sys;
-    bool Open();
+    bool CreateSocket();
 };
 #pragma code_seg(".text$00820410")
-bool Sock_00820410::Open()
+bool Sock_00820410::CreateSocket()
 {
     sock = socket_00823f18_008201A0(af, type, proto);
     if (sock == -1) {

@@ -10,9 +10,9 @@ __declspec(dllimport) void *__stdcall CreateWindowExA(unsigned, const char *, co
 __declspec(dllimport) long __stdcall SetWindowLongA(void *, int, long);
 }
 long __stdcall FUN_0081f770(void *, unsigned, unsigned, long);
-struct Sock81F { char unknown_0x00[0x58]; void **x58; char Create(); };
+struct Sock81F { char unknown_0x00[0x58]; void **x58; char SetupWindow(); };
 #pragma code_seg(".text$0081F7D0")
-char Sock81F::Create()
+char Sock81F::SetupWindow()
 {
     if (!x58) {
         x58 = (void **)operator new(4);
