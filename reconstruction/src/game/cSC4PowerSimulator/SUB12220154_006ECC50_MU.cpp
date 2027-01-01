@@ -10,6 +10,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "SC4Rect.h"
+#include "cISC4City.h"
 
 struct cISCPropertyHolder;
 struct cS3DBoundingBox_006ECC50
@@ -34,31 +35,6 @@ struct cIPowerPoleOccupant_006ECC50                            // interface 0xC9
 	virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50();
 	virtual void GetCell(int *x, int *z);             // +0x14
 	virtual bool vfn_0x18();
-};
-
-struct cISTETerrain_006ECC50
-{
-	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50(); virtual void vfn_0x08_006ECC50(); virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50();
-	virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50(); virtual void vfn_0x20_006ECC50(); virtual void vfn_0x24_006ECC50();
-	virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50(); virtual void vfn_0x34(); virtual void vfn_0x38_006ECC50();
-	virtual void vfn_0x3c_006ECC50(); virtual void vfn_0x40_006ECC50(); virtual void vfn_0x44_006ECC50(); virtual void vfn_0x48(); virtual void vfn_0x4c_006ECC50();
-	virtual void vfn_0x50_006ECC50(); virtual void vfn_0x54_006ECC50(); virtual void vfn_0x58(); virtual void vfn_0x5c_006ECC50(); virtual void vfn_0x60_006ECC50();
-	virtual void vfn_0x64_006ECC50(); virtual void vfn_0x68_006ECC50(); virtual void vfn_0x6c_006ECC50(); virtual void vfn_0x70_006ECC50(); virtual void vfn_0x74_006ECC50();
-	virtual void vfn_0x78_006ECC50(); virtual void vfn_0x7c_006ECC50(); virtual void vfn_0x80_006ECC50(); virtual void vfn_0x84_006ECC50(); virtual void vfn_0x88_006ECC50();
-	virtual void vfn_0x8c_006ECC50(); virtual void vfn_0x90_006ECC50(); virtual void vfn_0x94_006ECC50(); virtual void vfn_0x98_006ECC50(); virtual void vfn_0x9c_006ECC50();
-	virtual void vfn_0xa0_006ECC50(); virtual void vfn_0xa4_006ECC50(); virtual void vfn_0xa8_006ECC50(); virtual void vfn_0xac_006ECC50(); virtual void vfn_0xb0_006ECC50();
-	virtual void vfn_0xb4_006ECC50(); virtual void vfn_0xb8_006ECC50(); virtual void vfn_0xbc_006ECC50(); virtual void vfn_0xc0_006ECC50(); virtual void vfn_0xc4_006ECC50();
-	virtual void vfn_0xc8_006ECC50(); virtual void vfn_0xcc_006ECC50(); virtual void vfn_0xd0(); virtual void vfn_0xd4_006ECC50(); virtual void vfn_0xd8_006ECC50();
-	virtual void vfn_0xdc_006ECC50(); virtual void vfn_0xe0_006ECC50(); virtual void vfn_0xe4_006ECC50(); virtual void vfn_0xe8_006ECC50(); virtual void vfn_0xec_006ECC50();
-	virtual void vfn_0xf0_006ECC50(); virtual void vfn_0xf4_006ECC50(); virtual void vfn_0xf8_006ECC50(); virtual void vfn_0xfc_006ECC50(); virtual void vfn_0x100_006ECC50();
-	virtual void vfn_0x104_006ECC50(); virtual void vfn_0x108_006ECC50(); virtual void vfn_0x10c(); virtual void vfn_0x110_006ECC50(); virtual void vfn_0x114_006ECC50();
-	virtual void vfn_0x118_006ECC50(); virtual void vfn_0x11c_006ECC50(); virtual void vfn_0x120_006ECC50(); virtual void vfn_0x124_006ECC50(); virtual void vfn_0x128_006ECC50();
-	virtual void vfn_0x12c_006ECC50(); virtual void vfn_0x130_006ECC50(); virtual void vfn_0x134_006ECC50(); virtual void vfn_0x138_006ECC50(); virtual void vfn_0x13c_006ECC50();
-	virtual void vfn_0x140_006ECC50(); virtual void vfn_0x144_006ECC50(); virtual void vfn_0x148_006ECC50(); virtual void vfn_0x14c_006ECC50(); virtual void vfn_0x150_006ECC50();
-	virtual void vfn_0x154_006ECC50(); virtual void vfn_0x158_006ECC50(); virtual void vfn_0x15c_006ECC50(); virtual void vfn_0x160_006ECC50(); virtual void vfn_0x164_006ECC50();
-	virtual void vfn_0x168_006ECC50();
-	virtual float GetCellSizeX();                     // +0x16c
-	virtual float GetCellSizeZ();                     // +0x170
 };
 
 bool ReadInt64_006ECC50(cISCPropertyHolder *properties, uint32_t id, __int64 *out);     // 0x5FD4B0
@@ -88,7 +64,7 @@ struct cSC4PowerSimulator_006ECC50
 	char pad_0x04[0x0c - 0x04];
 	bool enabled;                                     // +0x0c
 	char pad_0x0d[0x18 - 0x0d];
-	cISTETerrain_006ECC50 *terrain;                            // +0x18
+	cISC4City *city;                            // +0x18
 	char pad_0x1c[0x68 - 0x1c];
 	int consumerCount;                                // +0x68
 	char pad_0x6c[8];
@@ -186,8 +162,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 		occupant->GetBoundingBox(&box.minimum, &box.maximum);
 		float centerZ = (box.minimum.z + box.maximum.z) * 0.5f;
 		float centerX = (box.minimum.x + box.maximum.x) * 0.5f;
-		int x = (int)(centerX / terrain->GetCellSizeX());
-		int z = (int)(centerZ / terrain->GetCellSizeZ());
+		int x = (int)(centerX / city->CellWidthX());
+		int z = (int)(centerZ / city->CellWidthZ());
 		occupant->GetBoundingCityCells(cells);
 		ExpandRectToIncludeNeighborhood(cells);
 		MarkCells_006ECC50(&cells);

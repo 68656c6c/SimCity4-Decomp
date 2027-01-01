@@ -48,8 +48,8 @@ public:
 	virtual bool Shutdown();   // 0x007435C0
 	virtual bool IsInitialized();
 	virtual float CellWidth();   // 0x0074C5C0
-	virtual uint32_t CellCountX();
-	virtual uint32_t CellCountZ();
+	virtual int32_t CellCountX();
+	virtual int32_t CellCountZ();
 	virtual int32_t GetVertIndex(int32_t x, int32_t z) const;   // 0x0074C5D0
 	virtual void GetVertex(int32_t index, int32_t &x, int32_t &z) const;   // 0x0074C5E0
 	virtual bool LocationIsInBounds(float x, float z) const;   // 0x0074C610
@@ -96,7 +96,7 @@ public:
 	virtual void SetAltitudeAtVertex(int32_t x, int32_t z, float altitude);   // 0x00744F90
 	virtual void SetAltitude(const SC4Rect<int32_t> &area, float altitude, bool unknown3, uint32_t unknown4);   // 0x00744F10
 	virtual void LockAltitude(const SC4Rect<int32_t> &area, bool lock);   // 0x00741F90
-	virtual uint32_t NumberOfWaterVertices() const;   // 0x0074C6E0
+	virtual int32_t NumberOfWaterVertices() const;   // 0x0074C6E0
 	virtual uint32_t NumberOfWaterVertices(const SC4Rect<int32_t> &area);   // 0x00744B40
 	virtual float GetSedimentValue(float x, float z);   // 0x007448C0
 	virtual void StartFlood();   // 0x00747720

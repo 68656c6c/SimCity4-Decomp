@@ -7,9 +7,8 @@
 #include "cISC4FloraOccupant.h"
 #include "cIGZPersistResourceManager.h"
 #include "cGZPersistResourceKey.h"
+#include "cISTETerrain.h"
 #pragma intrinsic(sin, cos)
-#define SLOT(n) virtual void vfn_##n();
-
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B216F8_00491230;
 
@@ -161,15 +160,6 @@ public:
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual cISTEOverlayManager_00491230 *GetOverlayManager(int index);   // +0x48
 };
-#define SLOT4(a) SLOT(a##0) SLOT(a##4) SLOT(a##8) SLOT(a##c)
-class cISTETerrain_00491230
-{
-public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
-	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
-	SLOT(0x100) SLOT(0x104)
-	virtual cISTETerrainView_00491230 *GetView();                         // +0x108
-};
 struct cCameraControl_00491230 { char pad_0x00[0x154]; float scale; };    // +0x154
 
 struct cPreferences_00491230 { char pad_0x00[0x1fc]; int shadowDetail; };          // +0x1fc
@@ -212,7 +202,7 @@ public:
 	char pad_0x14[4];
 	cCameraControl_00491230 *mCameraControl;                              // +0x18
 	char pad_0x1c[0x70 - 0x1c];
-	cISTETerrain_00491230 *mTerrain;                                      // +0x70
+	cISTETerrain *mTerrain;                                      // +0x70
 };
 
 #pragma code_seg(".text$00491230")
@@ -322,7 +312,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int 
 			GDGatherElements_00491230(vertexCount, geometry->vertices->format, &positions[0], geometry->vertices->data, 0, 0);
 			GDGatherElements_00491230(vertexCount, geometry->vertices->format, &uvs[0], geometry->vertices->data, 7, 0);
 			cRZAutoRefCount<cS3DTextureBinding_00491230> texture = material->texture;
-			cISTETerrainView_00491230 *terrainView = mTerrain->GetView();
+			cISTETerrainView_00491230 *terrainView = reinterpret_cast<cISTETerrainView_00491230 *>(mTerrain->GetView());
 			if (terrainView)
 			{
 				cISTEOverlayManager_00491230 *overlayManager = terrainView->GetOverlayManager(0);

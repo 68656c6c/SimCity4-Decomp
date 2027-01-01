@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <math.h>
 #include "cS3DVector2.h"
+#include "cISTETerrain.h"
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vfn_, __COUNTER__)();
@@ -89,20 +90,6 @@ public:
     float maxZ;                     // 0x3f8
 };
 
-class cISTETerrain_007C4910 {
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int CellCountX();    // 0x1c
-    virtual int CellCountZ();    // 0x20
-    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void vfn_0x34();
-    virtual float GetAltitudeAtVertex(int x, int z);    // 0x38
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual void vfn_0x4c(); virtual void vfn_0x50();
-    virtual float MinHeight();    // 0x54
-};
-
 class cSC43DRender_007C4910 {
 public:
     V16 V16 V16 V4 V4 V4
@@ -117,7 +104,7 @@ public:
     float cityDepth_;               // 0x110
     SC4ViewUtilities_007C4910 *viewUtilities_;   // 0x114
     char pad_0x118[0x19c - 0x118];
-    cISTETerrain_007C4910 *terrain_;         // 0x19c
+    cISTETerrain *terrain_;         // 0x19c
 };
 
 #pragma code_seg(".text$007C4910")

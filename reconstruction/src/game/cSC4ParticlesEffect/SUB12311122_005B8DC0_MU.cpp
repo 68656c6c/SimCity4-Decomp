@@ -6,6 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4EffectsManager.h"
 #include "cRZRandom.h"
+#include "cISTETerrain.h"
 
 typedef unsigned int uint32_t;
 
@@ -95,19 +96,6 @@ inline cISC4EffectMaps *QueryEffectMaps(cIGZUnknown *source)
 		maps->AddRef();
 	return maps;
 }
-
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISTETerrain
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30)
-	virtual float GetAltitude(float x, float z);                   // +0x34
-	SLOT(38) SLOT(3c) SLOT(40) SLOT(44) SLOT(48)
-	virtual float GetAltitudeAtNearestGrid(float x, float z);            // +0x4c
-	SLOT4(5) SLOT(60) SLOT(64) SLOT(68)
-	virtual void GetLerpedNormal(float x, float z, cS3DVector3 *normal);  // +0x6c
-};
 
 extern cRZRandom DAT_00b22df8;
 
@@ -240,7 +228,7 @@ bool cSC4ParticlesEffect::ApplyTerrainForces(cSC4EffectsParticle *particle, cons
 					particle->position.y = height;
 					mTransform.InverseTransformPoint(particle->position);
 					cS3DVector3 normal;
-					mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, &normal);
+					mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, normal);
 					float speed = -Dot(velocity, normal);
 					if (speed > 0.0f)
 						velocity += normal * speed;
@@ -261,7 +249,7 @@ bool cSC4ParticlesEffect::ApplyTerrainForces(cSC4EffectsParticle *particle, cons
 				particle->position.y = height;
 				mTransform.InverseTransformPoint(particle->position);
 				cS3DVector3 normal;
-				mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, &normal);
+				mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, normal);
 				normal = normal * mTransform.rotation;
 				velocity -= normal * (Dot(velocity, normal) * (mDescription->bounce + 1.0f));
 			}

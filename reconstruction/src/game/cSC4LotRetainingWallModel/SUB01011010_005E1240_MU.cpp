@@ -1,9 +1,4 @@
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned int, void **);
-    virtual unsigned int AddRef();
-    virtual unsigned int Release();
-};
-
+#include "cISTETerrain.h"
 struct cISC4Lot : cIGZUnknown {
     virtual void vfn_0x0c();
     virtual void vfn_0x10();
@@ -23,15 +18,6 @@ struct cISC4LotManager : cIGZUnknown {
     virtual bool Shutdown();
     virtual cISC4Lot *GetLot(int, int, bool);
     virtual cISC4Lot *GetLot(const cS3DVector3 &);
-};
-
-struct cISTETerrain : cIGZUnknown {
-    virtual bool Init();
-    virtual bool Shutdown();
-    virtual bool IsInitialized();
-    virtual unsigned int CellWidth();
-    virtual unsigned int CellCountX();
-    virtual unsigned int CellCountZ();
 };
 
 struct cSC4LotRetainingWallModel {

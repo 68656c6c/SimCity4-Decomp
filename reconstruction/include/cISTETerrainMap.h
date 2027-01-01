@@ -14,9 +14,9 @@ public:
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;
 	virtual bool IsInitialized() = 0;
-	virtual float CellWidth() = 0;   // six matched callers take the result as a float
-	virtual uint32_t CellCountX() = 0;
-	virtual uint32_t CellCountZ() = 0;
+	virtual float CellWidth() = 0;   // its callers take the result as a float
+	virtual int32_t CellCountX() = 0;
+	virtual int32_t CellCountZ() = 0;
 	virtual int32_t GetVertIndex(int32_t x, int32_t z) const = 0;
 	virtual void GetVertex(int32_t index, int32_t &x, int32_t &z) const = 0;   // slot 10
 	virtual bool LocationIsInBounds(float x, float z) const = 0;
