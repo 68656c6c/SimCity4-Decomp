@@ -2,4 +2,4 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3e800000
-R ?push_back@?$vector@UTunnelSpan_00638770@@V?$allocator@UTunnelSpan_00638770@@@_STL@@@_STL@@QAEXABUTunnelSpan_00638770@@@Z
+R ?push_back@?$vector@UtTunnel@cSC4NetworkTool@@V?$allocator@UtTunnel@cSC4NetworkTool@@@_STL@@@_STL@@QAEXABUtTunnel@cSC4NetworkTool@@@Z

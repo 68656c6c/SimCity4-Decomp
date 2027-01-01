@@ -6,5 +6,5 @@ L __real@4b400000
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3f000000
-R ?resize@?$cGameVector_0061CC00@UcNetworkAddOn_0061CC00@@@@QAEXIABUcNetworkAddOn_0061CC00@@@Z
+R ?resize@?$cGameVector_0061CC00@UtTriangle@cSC4NetworkOccupant@@@@QAEXIABUtTriangle@cSC4NetworkOccupant@@@Z
 R __real@3b808081

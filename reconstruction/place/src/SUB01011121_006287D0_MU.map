@@ -2,7 +2,6 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
 R ??1?$_List_base@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAE@XZ
 R ??0?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcISC4NetworkOccupant@@@1@@Z
 R ?push_back@?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkOccupant@@@Z

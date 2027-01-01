@@ -8,5 +8,5 @@ R ?begin@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$alloc
 R ?_M_skip_to_next@?$_Hashtable_iterator@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAEPAU?$_Hashtable_node@K@2@XZ
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
-R ?_M_insert_overflow@?$vector@UtNetworkCell_00634820@@V?$allocator@UtNetworkCell_00634820@@@_STL@@@_STL@@IAEXPAUtNetworkCell_00634820@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtChangedCell@cSC4NetworkTool@@V?$allocator@UtChangedCell@cSC4NetworkTool@@@_STL@@@_STL@@IAEXPAUtChangedCell@cSC4NetworkTool@@ABU34@ABU__false_type@2@I_N@Z
 R ?_M_insert_overflow@?$vector@UtSolvedCell@@V?$allocator@UtSolvedCell@@@_STL@@@_STL@@IAEXPAUtSolvedCell@@ABU3@ABU__false_type@2@I_N@Z

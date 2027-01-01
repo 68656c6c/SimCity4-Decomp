@@ -43,5 +43,5 @@ R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@
 R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ??_C@_07CIFAGBMG@unknown?$AA@
-R ??$__copy@PAUcSC4LotConfigurationObject_0047F480@@PAU1@H@_STL@@YAPAUcSC4LotConfigurationObject_0047F480@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUcSC4LotConfigurationObject@@PAU1@H@_STL@@YAPAUcSC4LotConfigurationObject@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ$F

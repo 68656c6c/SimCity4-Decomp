@@ -4736,3 +4736,102 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	00740060	O::FUN_00740060	cSTESurfaceWater::LoadWaterInfo	cSTESurfaceWater::LoadWaterInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	007C35C0	cSC43DRender_007C35C0::PickTerrain	cSC43DRender::PickTerrain	cSC43DRender::PickTerrain	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	007C6830	cSC43DRender_007C6830::Pick	cSC43DRender::Pick	cSC43DRender::Pick	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0047B050	G74N_Sort_0047B050_0047B050	cSC4WinLotConfigurationEditor::LotTextureSort	cSC4WinLotConfigurationEditor::LotTextureSort	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047B100	Ed47_0047B100::FUN_0047b100	cSC4WinLotConfigurationEditor::SetSelectedLotConfigurationObject	cSC4WinLotConfigurationEditor::SetSelectedLotConfigurationObject	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047B480	FUN_0047b480	cSC4WinLotConfigurationEditor::MoveObjectToWithinLotBounds	cSC4WinLotConfigurationEditor::MoveObjectToWithinLotBounds	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047B890	cSC4WinLotConfigurationEditor_0047B890::PostInit	cSC4WinLotConfigurationEditor::PostInit	cSC4WinLotConfigurationEditor::PostInit	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0047BAD0	F0047BAD0_0047BAD0	cSC4WinLotConfigurationEditor::GetIdentityInfoForLotConfigurationType	cSC4WinLotConfigurationEditor::GetIdentityInfoForLotConfigurationType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047C510	cSC4WinLotConfigurationEditor_0047C510::Shutdown	cSC4WinLotConfigurationEditor::Shutdown	cSC4WinLotConfigurationEditor::Shutdown	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-01	0047C660	cSC4WinLotConfigurationEditor_0047C660::NextVariant	cSC4WinLotConfigurationEditor::CycleSelectedObject	cSC4WinLotConfigurationEditor::CycleSelectedObject	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	0047CB70	cSC4WinLotConfigurationEditor_0047CB70::DoShowHelpUI	cSC4WinLotConfigurationEditor::DoShowHelpUI	cSC4WinLotConfigurationEditor::DoShowHelpUI	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0047D6B0	G1724_0047D6B0_0047D6B0::Verify	cSC4WinLotConfigurationEditor::VerifyObjectsAreWithinLotBounds	cSC4WinLotConfigurationEditor::VerifyObjectsAreWithinLotBounds	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0047E060	cSC4WinLotConfigurationEditor_0047E060::UpdateControls	cSC4WinLotConfigurationEditor::DrawCurrentLotConfiguration	cSC4WinLotConfigurationEditor::DrawCurrentLotConfiguration	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	0047E890	cSC4WinLotConfigurationEditor_0047E890::ToggleFence	cSC4WinLotConfigurationEditor::ToggleFence	cSC4WinLotConfigurationEditor::ToggleFence	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0047EFF0	cSC4WinLotConfigurationEditor_0047EFF0::GetDefaultPath	cSC4WinLotConfigurationEditor::GetDefaultPath	cSC4WinLotConfigurationEditor::GetDefaultPath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0047F480	cSC4WinLotConfigurationEditor_0047F480::GetLotConfigurationObjectName	cSC4WinLotConfigurationEditor::GetLotConfigurationObjectName	cSC4WinLotConfigurationEditor::GetLotConfigurationObjectName	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00480170	cSC4WinLotConfigurationEditor_0047F480::DeleteLotConfigurationObject	cSC4WinLotConfigurationEditor::DeleteLotConfigurationObject	cSC4WinLotConfigurationEditor::DeleteLotConfigurationObject	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	00480590	FUN_00480590	cSC4WinLotConfigurationEditor::SetDataHasChanged	cSC4WinLotConfigurationEditor::SetDataHasChanged	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	004805B0	cSC4WinLotConfigurationEditor_004805B0::DoFenceMenu	cSC4WinLotConfigurationEditor::DoFenceMenu	cSC4WinLotConfigurationEditor::DoFenceMenu	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	004838C0	O_004838C0::Run	cSC4WinLotConfigurationEditor::DoSelectLotBaseTexturesUI	cSC4WinLotConfigurationEditor::DoSelectLotBaseTexturesUI	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00483B20	cSC4WinLotConfigurationEditor_00483B20::CreateNewLotConfiguration	cSC4WinLotConfigurationEditor::CreateNewLotConfiguration	cSC4WinLotConfigurationEditor::CreateNewLotConfiguration	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00484330	cSC4WinLotConfigurationEditor_00484330::RemoveObjectsOutsideLot	cSC4WinLotConfigurationEditor::RemoveOutOfBoundsLotConfigurationObjects	cSC4WinLotConfigurationEditor::RemoveOutOfBoundsLotConfigurationObjects	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00484700	FUN_00484700_00484700	cSC4WinLotConfigurationEditor::ToggleFence	cSC4WinLotConfigurationEditor::ToggleFence	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00486930	cSC4WinLotConfigurationEditor_00486930::DoLotFoundationMenu	cSC4WinLotConfigurationEditor::DoLotFoundationMenu	cSC4WinLotConfigurationEditor::DoLotFoundationMenu	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	004893E0	G179_C_004893E0::Run	cSC4WinLotConfigurationEditor::DoEditMouseDownR	cSC4WinLotConfigurationEditor::DoEditMouseDownR	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	005055F0	cSC4Automaton_005055F0::DoPlopJumpTick	cSC4Automaton::DoPlopJumpTick	cSC4Automaton::DoPlopJumpTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00505780	cSC4Automaton_00505780::SetSpeedFromBehaviorTemplate	cSC4Automaton::SetSpeedFromBehaviorTemplate	cSC4Automaton::SetSpeedFromBehaviorTemplate	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00505820	cSC4Automaton_00505820::HandleReachedRouteDestination	cSC4Automaton::HandleReachedRouteDestination	cSC4Automaton::HandleReachedRouteDestination	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00505AB0	cSC4Automaton_00505AB0::GetSpeedModifier	cSC4Automaton::GetSpeedModifier	cSC4Automaton::GetSpeedModifier	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00507E60	Obj7E_00507E60::SetShown	cSC4Automaton::PlaceInOccupantManager	cSC4Automaton::PlaceInOccupantManager	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00507F70	cSC4Automaton::SetFlag	cSC4Automaton::PlaceInRenderer	cSC4Automaton::PlaceInRenderer	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	005080C0	cSC4Automaton_005080C0::MoveTo	cSC4Automaton::MoveTo	cSC4Automaton::MoveTo	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00508740	cSC4Automaton_00508740::DoAnimationTick	cSC4Automaton::DoAnimationTick	cSC4Automaton::DoAnimationTick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00508AA0	cSC4Automaton_00508AA0::DoStateTick	cSC4Automaton::DoStateTick	cSC4Automaton::DoStateTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00508D70	cSC4Automaton_00508D70::DoCollideTick	cSC4Automaton::DoCollideTick	cSC4Automaton::DoCollideTick	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0050A130	cSC4Automaton_0050A130::UpdateActiveSound	cSC4Automaton::UpdateActiveSound	cSC4Automaton::UpdateActiveSound	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050AF10	cSC4Automaton_0050AF10::SetOrientation	cSC4Automaton::SetOrientation	cSC4Automaton::SetOrientation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050CE60	cSC4Automaton_0050CE60::PostInit	cSC4Automaton::PostInit	cSC4Automaton::PostInit	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050CF90	cSC4Automaton_0050CF90::DoRandomWalkTick	cSC4Automaton::DoRandomWalkTick	cSC4Automaton::DoRandomWalkTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050E3F0	cSC4Automaton_0050E3F0::HandleExitState	cSC4Automaton::HandleExitState	cSC4Automaton::HandleExitState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050E4D0	cSC4Automaton_0050E4D0::AddModelInstance	cSC4Automaton::AddModelInstance	cSC4Automaton::AddModelInstance	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0050E8B0	cSC4Automaton_0050E8B0::LoadModels	cSC4Automaton::LoadModels	cSC4Automaton::LoadModels	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050EB20	cSC4Automaton_0050EB20::LoadAuxiliaryModel	cSC4Automaton::LoadAuxiliaryModel	cSC4Automaton::LoadAuxiliaryModel	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0050F140	cSC4Automaton_0050F140::SetAutomataGroup	cSC4Automaton::SetAutomataGroup	cSC4Automaton::SetAutomataGroup	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00510240	cSC4Automaton_00510240::PlayAnim	cSC4Automaton::PlayAnim	cSC4Automaton::PlayAnim	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-01	00511450	cSC4Automaton_00511450::HandleEnterState	cSC4Automaton::HandleEnterState	cSC4Automaton::HandleEnterState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00604D80	cThing_00604D80::DoQuery	cSC4NetworkOccupant::IsUsable	cSC4NetworkOccupant::IsUsable	interface header only	likely		4.cf51.3
+2027-01-01	00604DC0	cThing_00604DC0::Get	cSC4NetworkOccupant::GetRotation	cSC4NetworkOccupant::GetRotation	interface header only	likely		4.cf51.3
+2027-01-01	00604DD0	cThing_00604DD0::GetBit7	cSC4NetworkOccupant::GetFlip	cSC4NetworkOccupant::GetFlip	interface header only	likely		4.cf51.3
+2027-01-01	00604E10	cThing_00604E10::Get	cSC4NetworkOccupant::GetCostOfDemolition	cSC4NetworkOccupant::GetCostOfDemolition	interface header only	likely		4.cf51.3
+2027-01-01	00619540	cIObject_00619540::Wrapper	cSC4NetworkOccupant::MarkLightingUpdateNeeded	cSC4NetworkOccupant::MarkLightingUpdateNeeded	interface header only	likely		4.cf51.3
+2027-01-01	006197F0	cSC4NetworkOccupant_006197F0::GetAltitude	cSC4NetworkOccupant::GetAltitude	cSC4NetworkOccupant::GetAltitude	interface header only	likely		4.cf51.3
+2027-01-01	00619890	cThing_00619890::GetBit29	cSC4NetworkOccupant::IsLit	cSC4NetworkOccupant::IsLit	interface header only	likely		4.cf51.3
+2027-01-01	00619940	G56C_00619940::F00619940	cSC4NetworkOccupant::GetOneWayDirections	cSC4NetworkOccupant::GetOneWayDirections	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	006199C0	cThing_006199C0::Get	cSC4NetworkOccupant::IsSupportPylonPresent	cSC4NetworkOccupant::IsSupportPylonPresent	interface header only	likely		4.cf51.3
+2027-01-01	00619F70	G137N_00619F70::Clear	cSC4NetworkOccupant::ClearNetworkFlag	cSC4NetworkOccupant::ClearNetworkFlag	interface header only	likely		4.cf51.3
+2027-01-01	0061A020	G137N_0061A020::SetTypes	cSC4NetworkOccupant::SetConnectionNodeEdgeTypes	cSC4NetworkOccupant::SetConnectionNodeEdgeTypes	interface header only	likely		4.cf51.3
+2027-01-01	0061A120	cSC4NetworkOccupant_0061A120::SetRetrofitFlag	cSC4NetworkOccupant::SetRetrofitFlag	cSC4NetworkOccupant::SetRetrofitFlag	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0061A190	cSC4NetworkOccupant_0061A190::Write	cSC4NetworkOccupant::Write	cSC4NetworkOccupant::Write	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0061A430	cSC4NetworkOccupant_0061A430::GetBounds	cSC4NetworkOccupant::ComputeBoundingBox		nothing	none		4.cf51.3
+2027-01-01	0061B1D0	cSC4NetworkOccupant_0061B1D0::GetBoundingBox	cSC4NetworkOccupant::GetBounds	cSC4NetworkOccupant::GetBounds	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	0061B7F0	G152_B_0061B7F0::Set	cSC4NetworkOccupant::SetVariation	cSC4NetworkOccupant::SetVariation	interface header only	likely		4.cf51.3
+2027-01-01	0061B9A0	cSC4NetworkOccupant_0061B9A0::SetPassageCeiling	cSC4NetworkOccupant::SetPassageCeiling	cSC4NetworkOccupant::SetPassageCeiling	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0061BA90	cSC4NetworkOccupant_0061BA90::SetComplexPieceOrigin	cSC4NetworkOccupant::SetComplexPieceOrigin	cSC4NetworkOccupant::SetComplexPieceOrigin	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0061BB60	cSC4NetworkOccupant_0061BB60::UpdateLighting	cSC4NetworkOccupant::UpdateLighting	cSC4NetworkOccupant::UpdateLighting	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0061BD80	G124_0061BD80::IsInter	cSC4NetworkOccupant::IsIntersection	cSC4NetworkOccupant::IsIntersection	interface header only	likely		4.cf51.3
+2027-01-01	0061C800	cSC4NetworkOccupant_0061C800::AddTriangle	cSC4NetworkOccupant::AddPart	cSC4NetworkOccupant::AddPart	interface header only	likely		4.cf51.3
+2027-01-01	0061CC00	cSC4NetworkOccupant_0061CC00::Read	cSC4NetworkOccupant::Read	cSC4NetworkOccupant::Read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00624210	cSC4NetworkTool_00624210::CreateNetworkOccupant	cSC4NetworkTool::CreateNetworkOccupant	cSC4NetworkTool::CreateNetworkOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006258C0	cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells	cSC4NetworkTool::InsertOccupantsForSolvedCells	cSC4NetworkTool::InsertOccupantsForSolvedCells	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006278A0	cSC4NetworkTool_006278A0::InsertNetworkOccupant	cSC4NetworkTool::InsertNetworkOccupant	cSC4NetworkTool::InsertNetworkOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00628390	cSC4NetworkTool_00628390::InsertTunnelPiece	cSC4NetworkTool::InsertTunnelPiece	cSC4NetworkTool::InsertTunnelPiece	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006287D0	cSC4NetworkTool_006287D0::InsertTunnelPieces	cSC4NetworkTool::InsertTunnelPieces	cSC4NetworkTool::InsertTunnelPieces	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0062D450	cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections	cSC4NetworkTool::QueryUserForPotentialIntersections	cSC4NetworkTool::QueryUserForPotentialIntersections	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0062DF30	cSC4NetworkTool_0062DCB0::AddSuspendedBridgeStructures	cSC4NetworkTool::AddSuspendedBridgeStructures	cSC4NetworkTool::AddSuspendedBridgeStructures	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00633250	cSC4NetworkTool_00633250::CreateCellInfosForCurrentPlacementTiles	cSC4NetworkTool::CreateCellInfosForCurrentPlacementTiles	cSC4NetworkTool::CreateCellInfosForCurrentPlacementTiles	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00634820	cSC4NetworkTool_00634820::SolveMultiTypeIntersections	cSC4NetworkTool::SolveMultiTypeIntersections	cSC4NetworkTool::SolveMultiTypeIntersections	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00634D70	cSC4NetworkTool_00634D70::ApplyOverrideRules	cSC4NetworkTool::AdjustTileSubsets	cSC4NetworkTool::AdjustTileSubsets	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-01	00636AB0	cSC4NetworkTool_00636AB0::CollectAffectedArea	cSC4NetworkTool::ComputeInitialSmoothingSet	cSC4NetworkTool::ComputeInitialSmoothingSet	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00638770	cSC4NetworkTool_00638770::FindTunnelEnd	cSC4NetworkTool::FindTunnelEnd	cSC4NetworkTool::FindTunnelEnd	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	00639490	cSC4NetworkTool_00638770::IdentifyTunnelCells	cSC4NetworkTool::IdentifyTunnelCells	cSC4NetworkTool::IdentifyTunnelCells	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006597E0	cSC4UndergroundNetworkTool_006597E0::AddCellPreview	cSC4UndergroundNetworkTool::AddCellPreview	cSC4UndergroundNetworkTool::AddCellPreview	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006F6FC0	FUN_006f6fc0_006F6FC0	cSC4ResidentialSimulator::GetTractQuotient	cSC4ResidentialSimulator::GetTractQuotient	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006F7B00	G177_X_006F7B00::Write	cSC4ResidentialSimulator::WriteDepartmentData	cSC4ResidentialSimulator::WriteDepartmentData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006F7D00	G151_B_006F7D00::Rec	cSC4ResidentialSimulator::RecordHistoryData	cSC4ResidentialSimulator::RecordHistoryData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006F84C0	G162X_006F84C0::F	cSC4ResidentialSimulator::BeginStrike	cSC4ResidentialSimulator::BeginStrike	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-01	006F8570	G158F_006F8570	cSC4ResidentialSimulator::EndStrike	cSC4ResidentialSimulator::EndStrike	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006F8F60	cSC4ResidentialSimulator_006F8F60::GetPopulationServed	cSC4ResidentialSimulator::GetPopulationServed	cSC4ResidentialSimulator::GetPopulationServed	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006FA070	Sim6_006FA070::Collect	cSC4ResidentialSimulator::GetSystemTotals	cSC4ResidentialSimulator::GetSystemTotals	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006FA450	cSC4ResidentialSimulator_006FA450::UpdateCell	cSC4ResidentialSimulator::DoPopulationChange	cSC4ResidentialSimulator::DoPopulationChange	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-01	006FAEC0	G6FA_6FA_006FAEC0::F	cSC4ResidentialSimulator::GetOtherBuildings	cSC4ResidentialSimulator::~	calls or slot order, class fits neighbours	none		4.cf51.3
+2027-01-01	006FAFF0	G202S_006FAFF0::Strike	cSC4ResidentialSimulator::DoMonthlyStrikeCheck	cSC4ResidentialSimulator::DoMonthlyStrikeCheck	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	006FB120	cSC4ResidentialSimulator_006FB120::DoBuildingChanged	cSC4ResidentialSimulator::DoBuildingChanged	cSC4ResidentialSimulator::DoBuildingChanged	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006FBAB0	cSC4ResSim_006FBAB0::ReadTunables	cSC4ResidentialSimulator::ReadSimulatorTunableValues	cSC4ResidentialSimulator::ReadSimulatorTunableValues	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006FC400	ResSim_006FC400::Get	cSC4ResidentialSimulator::GetPropertyHolderCurveData	cSC4ResidentialSimulator::GetPropertyHolderCurveData	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006FC570	cSC4ResidentialSimulator_006FC570::GetCellLifeExpectancy	cSC4ResidentialSimulator::GetCellLifeExpectancy	cSC4ResidentialSimulator::GetCellLifeExpectancy	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006FC6E0	Sim_006FC6E0::FUN_006fc6e0	cSC4ResidentialSimulator::GetCellWorkforcePercent	cSC4ResidentialSimulator::GetCellWorkforcePercent	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-01	006FC860	S006FC860_006FC860::F	cSC4ResidentialSimulator::GetGlobalWorkforcePercent	cSC4ResidentialSimulator::GetGlobalWorkforcePercent	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-01	006FC9E0	cSC4ResidentialSimulator_006FC9E0::GetGlobalLE	cSC4ResidentialSimulator::GetGlobalLE	cSC4ResidentialSimulator::GetGlobalLE	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	006FCD70	cSC4ResidentialSimulator_006FCD70::GetOrdinanceCurves	cSC4ResidentialSimulator::GetOrdinanceCurveListsForOccupant	cSC4ResidentialSimulator::GetOrdinanceCurveListsForOccupant	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-01	006FE0F0	cSC4ResidentialSimulator_006FE0F0::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	cSC4ResidentialSimulator::GetOrdinanceEffects	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	006FEAD0	cSC4ResidentialSimulator_006FEAD0::Init	cSC4ResidentialSimulator::Init	cSC4ResidentialSimulator::Init	one Mac pairing and header	likely	0.957	4.cf51.3
