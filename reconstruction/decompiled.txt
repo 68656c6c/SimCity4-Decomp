@@ -35502,7 +35502,7 @@
 00729350 2D7 text  # ?GetNewCurrentAmbientValues@cSC4WeatherSimulator_00729350@@QAEXH@Z  src/game/cSC4WeatherSimulator/SUB12270351_00729350_MU.cpp
 0072A1C0 68 text  # ?GetLot@cSC4LotManager_0072A1C0@@UAEPAVcISC4Lot_0072A1C0@@ABUcS3DVector3@@@Z  src/game/_unsorted/SUB12270351_0072A1C0_MU.cpp
 0072B180 23C text  # ?UpdateRegion@cSC4ZoneDeveloper_0072B180@@QAEXABV?$SC4CellRegion@H@@@Z  src/game/_unsorted/SUB12270351_0072B180_MU.cpp
-0072B480 450 text  # ?CheckPlacement@cSC4ZoneDeveloper_0072B480@@QAEHUsCellRect_0072B480@@HPAUcISC4LotConfiguration_0072B480@@@Z  src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp
+0072B480 450 text  # ?CheckPlacement@cSC4ZoneDeveloper_0072B480@@QAEHU?$SC4Rect@H@@HPAUcISC4LotConfiguration_0072B480@@@Z  src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp
 0072BE50 1FD text  # ?PlopAllBuildings@cLotPlopper_0072BE50@@QAEXXZ  src/game/cSC4ZoneDeveloper/SUB12270351_0072BE50_MU.cpp
 0072E6A0 302 text  # ?ClearRegion@cSC4OccupantGrid_0072E6A0@@QAEXPAV?$SC4CellRegion@H@@_N@Z  src/game/cSC4OccupantGrid/SUB12270351_0072E6A0_MU.cpp
 00729F90 74 text  # ?CanConnectTo_00729F90@@YA_NPAVcISC4NetworkOccupant@@@Z  src/game/cSC4ZoneDeveloper/SUB12270351_00731F60_MU.cpp
@@ -36034,7 +36034,7 @@
 00AAF410 3 rdata  # ??_C@_02CFKBDFGI@?1?2?$AA@  src/game/anonymous_namespace/GM185_00680E30_M.cpp
 00AAF414 19 rdata  # ??_C@_0BJ@NOGLDMGO@Couldn?8t?5open?5file?5?8?$CFs?8?6?$AA@  src/game/anonymous_namespace/GM185_00680E30_M.cpp
 00B029B4 84 rdata  # .xdata$x  src/game/anonymous_namespace/GM185_00680E30_M.cpp
-006D0BE0 26B text  # ?DoTerrainChanged@cSC4NeighborsSimulator@@QAEXPBUSC4CellRect@@@Z  src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
+006D0BE0 26B text  # ?DoTerrainChanged@cSC4NeighborsSimulator@@QAEXPBU?$SC4Rect@H@@@Z  src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
 006D42B0 382 text  # ?DoMessage@cSC4NeighborsSimulator@@UAE_NPAVcIGZMessage2Standard@@@Z  src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
 00AB1CA8 4 rdata  # __real@41780000  src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
 006D5200 7B text  # ?remove@OccupantList_006D5200@@QAEXABQAVcISC4Occupant@@@Z  src/game/_unsorted/GM1736_006D5200_MU.cpp

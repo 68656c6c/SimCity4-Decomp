@@ -4,6 +4,7 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZRandom.h"
+#include "SC4Rect.h"
 
 template <class T> class SC4Alloc_006B1880
 {
@@ -39,19 +40,13 @@ public:
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
-struct cCellRect_006B1880
-{
-	int left, top, right, bottom;
-
-	cCellRect_006B1880() : left(0), top(0), right(0), bottom(0) {}
-};
 
 // Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
 class cRandomCellIterator_006B1880
 {
 public:
 	cRandomCellIterator_006B1880()
-		: mState_006B1880(1), mbUseStep_006B1880(true), mbRectChanged_006B1880(true), mCellCount_006B1880(0), mIndex_006B1880(0), mCurrent_006B1880(0), mStep_006B1880(1)
+		: mState_006B1880(1), mbUseStep_006B1880(true), mbRectChanged_006B1880(true), mRect(0, 0, 0, 0), mCellCount_006B1880(0), mIndex_006B1880(0), mCurrent_006B1880(0), mStep_006B1880(1)
 	{
 	}
 
@@ -59,7 +54,7 @@ private:
 	uint8_t mState_006B1880;                 // 2 = finished
 	bool mbUseStep_006B1880;                 // too many cells for the list
 	bool mbRectChanged_006B1880;
-	cCellRect_006B1880 mRect;                // +0x04
+	SC4Rect<int32_t> mRect;                // +0x04
 	int mCellCount_006B1880;                 // +0x14
 	std::vector<uint16_t> mCells;   // +0x18
 	int mIndex_006B1880;                     // +0x24

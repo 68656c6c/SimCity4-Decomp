@@ -11,6 +11,7 @@
 #include "cISC4PowerLineOccupant.h"
 #include "gzcom.h"
 #include "cISC4PowerPoleOccupant.h"
+#include "SC4Rect.h"
 
 struct cISCPropertyHolder;
 struct sBoundingBox_006EBF60
@@ -18,12 +19,6 @@ struct sBoundingBox_006EBF60
 	cS3DVector3 minCorner;
 	cS3DVector3 maxCorner;
 	sBoundingBox_006EBF60() : minCorner(1.0f, 1.0f, 1.0f), maxCorner(0.0f, 0.0f, 0.0f) {}
-};
-struct sCellRect_006EBF60
-{
-	int x1, z1, x2, z2;
-	sCellRect_006EBF60() {}
-	sCellRect_006EBF60(int left, int top, int right, int bottom) : x1(left), z1(top), x2(right), z2(bottom) {}
 };
 extern cISC4BudgetSimulator *gBudgetSimulator_006EBF60;   // 0xB43D64
 bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, __int64 &value);    // 0x5FD4B0
@@ -52,8 +47,8 @@ struct cSC4PowerSimulator_006EBF60
 	int sourceCount;                                  // +0x2dc
 	int sourceCountByType[22];                        // +0x2e0
 	bool isDirty;                                     // +0x338
-	void ExpandRectToIncludeNeighborhood(sCellRect_006EBF60 &cells) const;    // 0x6EAE20
-	void InvalidateCells_006EBF60(const sCellRect_006EBF60 &cells);     // 0x6EB230
+	void ExpandRectToIncludeNeighborhood(SC4Rect<int32_t> &cells) const;    // 0x6EAE20
+	void InvalidateCells_006EBF60(const SC4Rect<int32_t> &cells);     // 0x6EB230
 	void DoOccupantRemoved(cISC4Occupant *occupant);
 };
 #pragma code_seg(".text$006EBF60")
@@ -61,7 +56,7 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 {
 	if (!isActive)
 		return;
-	sCellRect_006EBF60 cells;
+	SC4Rect<int32_t> cells;
 	uint32_t type = occupant->GetType();
 	if (type == 0x2890d4de)
 	{
@@ -72,10 +67,10 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 			{
 				int x, z;
 				pole->GetCell(x, z);
-				cells.x1 = x;
-				cells.x2 = x;
-				cells.z1 = z;
-				cells.z2 = z;
+				cells.left = x;
+				cells.right = x;
+				cells.top = z;
+				cells.bottom = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				InvalidateCells_006EBF60(cells);
 				for (std::vector<cISC4PowerPoleOccupant *>::iterator it = poles.begin(), last = poles.end(); it != last; ++it)
@@ -107,10 +102,10 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 			{
 				int x, z;
 				powerLine->GetCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
-				cells.x1 = x;
-				cells.x2 = x;
-				cells.z1 = z;
-				cells.z2 = z;
+				cells.left = x;
+				cells.right = x;
+				cells.top = z;
+				cells.bottom = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				InvalidateCells_006EBF60(cells);
 				isDirty = true;
@@ -127,10 +122,10 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 			{
 				int x, z;
 				network->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
-				cells.x1 = x;
-				cells.x2 = x;
-				cells.z1 = z;
-				cells.z2 = z;
+				cells.left = x;
+				cells.right = x;
+				cells.top = z;
+				cells.bottom = z;
 				InvalidateCells_006EBF60(cells);
 				isDirty = true;
 			}
@@ -162,7 +157,7 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 					monthlyConsumption = 0;
 			}
 		}
-		occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+		occupant->GetBoundingCityCells(cells);
 		ExpandRectToIncludeNeighborhood(cells);
 		InvalidateCells_006EBF60(cells);
 		cISC4BudgetSimulator *budget = gBudgetSimulator_006EBF60;

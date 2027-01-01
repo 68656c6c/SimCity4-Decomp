@@ -1,4 +1,5 @@
 #include "cISC4City.h"
+#include "SC4Rect.h"
 typedef unsigned int uint; typedef unsigned char uchar;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +8,6 @@ typedef unsigned int uint; typedef unsigned char uchar;
 #define V16 V4 V4 V4 V4
 
 struct Vec3_00551730 { float x, y, z; void Set(float a){x=a;y=a;z=a;} };
-struct Rect_00551730 { int x1, z1, x2, z2; };
 struct Ident_00551730 { int a, b; };
 struct Clk_00551730 { char d[4]; uint FUN_00431db0(); };
 struct Auto_00551730 {
@@ -32,8 +32,8 @@ struct Path {
   virtual void SetMask(int, int);
   virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual void SetFlag(int);
-  virtual void SetStart(Rect_00551730);
-  virtual void SetEnd(Rect_00551730);
+  virtual void SetStart(SC4Rect<int32_t>);
+  virtual void SetEnd(SC4Rect<int32_t>);
   virtual void vfn_0x54(); virtual void vfn_0x58();
   virtual int Find();
 };
@@ -59,7 +59,7 @@ struct Mgr_00551730 {
   virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
   virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
   virtual char ToWorld_00551730(Ident_00551730*, Vec3_00551730*);
-  virtual char ToRect_00551730(Ident_00551730*, Rect_00551730*);
+  virtual char ToRect_00551730(Ident_00551730*, SC4Rect<int32_t>*);
   char pad[0xa84];
   PathSys_00551730* paths;
   int pad2;
@@ -71,7 +71,7 @@ struct Mgr_00551730 {
 Auto_00551730* Mgr_00551730::Dispatch(Auto_00551730* a, Ident_00551730* from, Ident_00551730* to, uint flag, uchar minT)
 {
     Auto_00551730* result = 0;
-    Rect_00551730 r1;
+    SC4Rect<int32_t> r1;
     Vec3_00551730 pos;
     if (!a) return 0;
     if (!ToRect_00551730(from, &r1)) {
@@ -79,13 +79,13 @@ Auto_00551730* Mgr_00551730::Dispatch(Auto_00551730* a, Ident_00551730* from, Id
         cISC4City* g = DAT_00b43cec_00551730;
         if (!g) return 0;
         int cx = CellOf_00551730(pos.x);
-        r1.x2 = cx; r1.x1 = cx;
+        r1.right = cx; r1.left = cx;
         int cz = CellOf_00551730(pos.z);
-        r1.z2 = cz; r1.z1 = cz;
-        if (cx < 0 || r1.x2 >= g->CellCountX()) return 0;
-        if (r1.z1 < 0 || r1.z2 >= g->CellCountZ()) return 0;
+        r1.bottom = cz; r1.top = cz;
+        if (cx < 0 || r1.right >= g->CellCountX()) return 0;
+        if (r1.top < 0 || r1.bottom >= g->CellCountZ()) return 0;
     }
-    Rect_00551730 r2;
+    SC4Rect<int32_t> r2;
     if (!ToRect_00551730(to, &r2)) return 0;
     Path* p = 0;
     paths->Get(&p);

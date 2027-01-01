@@ -28,6 +28,14 @@ template <class T> struct SC4Rect
 		right += amount;
 		bottom += amount;
 	}
+	// Offset is inferred: 0x0072B480 moves a rectangle by the corner of a lot, twice, and no name for it is known.
+	void Offset(T x, T z)
+	{
+		left += x;
+		top += z;
+		right += x;
+		bottom += z;
+	}
 	// The rectangle between two opposite corners. The original loads all four coordinates before the first store.
 	void SetCorners(T x1, T z1, T x2, T z2)
 	{

@@ -2,11 +2,11 @@
 #include <vector>
 #include <string.h>
 #include "cISC4OccupantFilter.h"
-struct sCellRect_004B4710 { int x0, z0, x1, z1; };
+#include "SC4Rect.h"
 struct cISC4Occupant
 {
 	virtual void vfn_0x00_004B4710(); virtual void vfn_0x04_004B4710(); virtual void vfn_0x08_004B4710(); virtual void vfn_0x0c_004B4710(); virtual void vfn_0x10_004B4710(); virtual void vfn_0x14_004B4710(); virtual void vfn_0x18_004B4710(); virtual void vfn_0x1c_004B4710(); virtual void vfn_0x20_004B4710(); virtual void vfn_0x24_004B4710(); virtual void vfn_0x28_004B4710();
-	virtual void GetCellBounds(sCellRect_004B4710 *bounds);   // +0x2c
+	virtual void GetCellBounds(SC4Rect<int32_t> *bounds);   // +0x2c
 };
 struct cISC4Occupant_004B4710
 {
@@ -57,7 +57,7 @@ struct cSC4OccupantGrid_004B4710
 	uint8_t rowShift;                      // +0x24
 	char pad_0x25[0xa27];
 	cISC4OccupantFilter *filter;           // +0xa4c
-	void RemoveFromCell_004B4710(cISC4Occupant_004B4710 *occupant, sCellRect_004B4710 *bounds);   // 0x4B34A0
+	void RemoveFromCell_004B4710(cISC4Occupant_004B4710 *occupant, SC4Rect<int32_t> *bounds);   // 0x4B34A0
 	void FUN_004b4300_004B4710(cISC4Occupant_004B4710 *occupant);
 	void FUN_004b44f0_004B4710(cISC4Occupant_004B4710 *occupant);
 	bool Add(cISC4Occupant_004B4710 *occupant, bool removeFromCell);
@@ -68,11 +68,11 @@ bool cSC4OccupantGrid_004B4710::Add(cISC4Occupant_004B4710 *occupant, bool remov
 	if (occupant)
 	{
 		occupant->AddRef();
-		sCellRect_004B4710 bounds;
+		SC4Rect<int32_t> bounds;
 		occupant->GetShape()->GetCellBounds(&bounds);
-		for (int x = bounds.x0; x <= bounds.x1; ++x)
+		for (int x = bounds.left; x <= bounds.right; ++x)
 		{
-			for (int z = bounds.z0; z <= bounds.z1; ++z)
+			for (int z = bounds.top; z <= bounds.bottom; ++z)
 			{
 				sCellEntry_004B4710 *entry = new sCellEntry_004B4710;
 				entry->occupant = occupant;

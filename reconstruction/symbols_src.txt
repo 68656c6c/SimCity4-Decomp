@@ -33863,7 +33863,7 @@
 00000000 X ?GetNewCurrentAmbientValues@cSC4WeatherSimulator_00729350@@QAEXH@Z  # src/game/cSC4WeatherSimulator/SUB12270351_00729350_MU.cpp
 00000000 X ?GetLot@cSC4LotManager_0072A1C0@@UAEPAVcISC4Lot_0072A1C0@@ABUcS3DVector3@@@Z  # src/game/_unsorted/SUB12270351_0072A1C0_MU.cpp
 00000000 X ?UpdateRegion@cSC4ZoneDeveloper_0072B180@@QAEXABV?$SC4CellRegion@H@@@Z  # src/game/_unsorted/SUB12270351_0072B180_MU.cpp
-00000000 X ?CheckPlacement@cSC4ZoneDeveloper_0072B480@@QAEHUsCellRect_0072B480@@HPAUcISC4LotConfiguration_0072B480@@@Z  # src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp
+00000000 X ?CheckPlacement@cSC4ZoneDeveloper_0072B480@@QAEHU?$SC4Rect@H@@HPAUcISC4LotConfiguration_0072B480@@@Z  # src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp
 00000000 X ?PlopAllBuildings@cLotPlopper_0072BE50@@QAEXXZ  # src/game/cSC4ZoneDeveloper/SUB12270351_0072BE50_MU.cpp
 00000000 X ?ClearRegion@cSC4OccupantGrid_0072E6A0@@QAEXPAV?$SC4CellRegion@H@@_N@Z  # src/game/cSC4OccupantGrid/SUB12270351_0072E6A0_MU.cpp
 00000000 X ?ConnectStreets@cSC4ZoneDeveloper_00729F90@@QAEXPAVcISC4Occupant@@@Z  # src/game/cSC4ZoneDeveloper/SUB12270351_00731F60_MU.cpp
@@ -34353,7 +34353,7 @@
 00000000 X ?DoParseFile@cFileParser@nSCRes@@QAEHPBD0@Z  # src/game/anonymous_namespace/GM185_00680E30_M.cpp
 00000000 X ?FindParentDir@@YAXPBDAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z  # src/game/anonymous_namespace/GM185_00680E30_M.cpp
 00000000 X ?DoMessage@cSC4NeighborsSimulator@@UAE_NPAVcIGZMessage2Standard@@@Z  # src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
-00000000 X ?DoTerrainChanged@cSC4NeighborsSimulator@@QAEXPBUSC4CellRect@@@Z  # src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
+00000000 X ?DoTerrainChanged@cSC4NeighborsSimulator@@QAEXPBU?$SC4Rect@H@@@Z  # src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
 00000000 X __real@41780000  # src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
 00000000 X ?RemoveOccupant@cSC4ParkManager@@QAEXPAVcISC4Occupant@@@Z  # src/game/_unsorted/GM1736_006D5200_MU.cpp
 00000000 X ?remove@OccupantList_006D5200@@QAEXABQAVcISC4Occupant@@@Z  # src/game/_unsorted/GM1736_006D5200_MU.cpp

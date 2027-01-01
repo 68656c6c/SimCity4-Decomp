@@ -8,9 +8,9 @@
 #include "cISC4LineItem.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4DepartmentBudget.h"
+#include "SC4Rect.h"
 
 extern float DAT_00b49b48_006DBBC0;	// default coordinate
-struct cRect_006DBBC0 { int left, top, right, bottom; };
 
 struct cIGZVariant : cIGZUnknown
 {
@@ -49,7 +49,7 @@ struct cISC4Lot_006DBBC0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
 	virtual void vfn_0x24_006DBBC0(); virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0(); virtual void vfn_0x34_006DBBC0();
-	virtual bool GetBoundingRect(cRect_006DBBC0 *bounds);
+	virtual bool GetBoundingRect(SC4Rect<int32_t> *bounds);
 };
 struct cISC4LotManager_006DBBC0 : cIGZUnknown
 {
@@ -70,7 +70,7 @@ public:
 	struct WaterProducerInfo_006DBBC0
 	{
 		int x, z;
-		cRect_006DBBC0 bounds;
+		SC4Rect<int32_t> bounds;
 		int field_0x18;
 		int capacity;
 		int field_0x20;
@@ -162,7 +162,7 @@ void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant *occupant, 
 			cISC4Lot_006DBBC0 *lot = DAT_00b43d08_006DBBC0->GetLot(cellX, cellZ, false);
 			if (!lot)
 				return;	// the original leaves here without releasing building and occupant
-			cRect_006DBBC0 bounds;
+			SC4Rect<int32_t> bounds;
 			lot->GetBoundingRect(&bounds);
 			info.bounds = bounds;
 			info.capacity = capacity->GetPropertyValue()->AsUint32();

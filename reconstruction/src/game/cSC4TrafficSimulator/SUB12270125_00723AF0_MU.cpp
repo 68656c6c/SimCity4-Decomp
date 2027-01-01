@@ -10,9 +10,9 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "cISCPropertyHolder.h"
+#include "SC4Rect.h"
 
 struct cSC4Point_00723AF0 { int x, z; cSC4Point_00723AF0() {} cSC4Point_00723AF0(int px, int pz) : x(px), z(pz) {} };
-struct cSC4CellRect_00723AF0 { int left, top, right, bottom; };
 
 struct OccupantNode_00723AF0 { OccupantNode_00723AF0 *next, *prev; cISC4Occupant *occupant; };
 struct OccupantList_00723AF0                                    // std::list on the 0xB207E4 allocator service
@@ -118,8 +118,8 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot *lot)
 	if (!buildingOccupant)
 		return;
 	cISC4Occupant *building = buildingOccupant->AsOccupant();
-	cSC4CellRect_00723AF0 bounds;
-	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+	SC4Rect<int32_t> bounds;
+	lot->GetBoundingRect(bounds);
 	cISC4Lot *cornerLot = gLotManager_00723AF0->GetLot(bounds.left, bounds.top, false);
 	bool changed = false;
 	std::vector<uint8_t> data;
@@ -163,9 +163,9 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot *lot)
 			}
 			else
 			{
-				cSC4CellRect_00723AF0 buildingBounds;
+				SC4Rect<int32_t> buildingBounds;
 				info.hasCell = 1;
-				info.building->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(buildingBounds));
+				info.building->GetBoundingCityCells(buildingBounds);
 				info.cellX = buildingBounds.left;
 				info.cellZ = buildingBounds.top;
 			}

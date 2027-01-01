@@ -10,6 +10,7 @@
 #include "cISC4PowerSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NeighborDeal.h"
+#include "SC4Rect.h"
 
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006EE110;
 
@@ -31,32 +32,24 @@ public:
 	virtual void FindDeals(uint32_t type, DealList_006EE110 *consumers);   // +0x78
 };
 
-struct cCellRect_006EE110
-{
-	int left, top, right, bottom;
-
-	cCellRect_006EE110() {}
-	cCellRect_006EE110(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int GetWidth() const { return right - left + 1; }
-};
 
 void ClearCellBits_006EE110(uint32_t *bits, int pitch);                                                         // 0x00603E00
 int FloodFillCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, int maxSteps, int *minZ, int *maxZ);  // 0x00604570
-bool TestCellBits_006EE110(const uint32_t *bits, int pitch, const cCellRect_006EE110 *rect);                             // 0x00604350
-void CopyCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, const cCellRect_006EE110 *rect);           // 0x00604440
+bool TestCellBits_006EE110(const uint32_t *bits, int pitch, const SC4Rect<int32_t> *rect);                             // 0x00604350
+void CopyCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, const SC4Rect<int32_t> *rect);           // 0x00604440
 
 // Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
 class cRandomCellIterator_006EE110
 {
 public:
-	cRandomCellIterator_006EE110(const cCellRect_006EE110 &area, bool useStep)
+	cRandomCellIterator_006EE110(const SC4Rect<int32_t> &area, bool useStep)
 		: mState_006EE110(1), mCellCount_006EE110(0), mIndex_006EE110(0), mCurrent_006EE110(0), mStep_006EE110(1)
 	{
 		mbUseStep = useStep;
 		SetArea(area);
 		Reset(true);
 	}
-	void SetArea(const cCellRect_006EE110 &area)   // the inlined body of 0x0049C820
+	void SetArea(const SC4Rect<int32_t> &area)   // the inlined body of 0x0049C820
 	{
 		mRect = area;
 		if (mRect.right < mRect.left)
@@ -92,8 +85,8 @@ public:
 		else if (++mIndex_006EE110 <= mCellCount_006EE110)
 		{
 			mCurrent_006EE110 = (mStep_006EE110 + mCurrent_006EE110) % mCellCount_006EE110;
-			*x = mCurrent_006EE110 % mRect.GetWidth() + mRect.left;
-			*z = mCurrent_006EE110 / mRect.GetWidth() + mRect.top;
+			*x = mCurrent_006EE110 % mRect.Width() + mRect.left;
+			*z = mCurrent_006EE110 / mRect.Width() + mRect.top;
 			if (mIndex_006EE110 == mCellCount_006EE110)
 				mState_006EE110 = 2;
 			return true;
@@ -106,7 +99,7 @@ private:
 	unsigned char mState_006EE110;           // 2 = finished
 	bool mbUseStep;                 // too many cells for the list
 	bool mbRectChanged;
-	cCellRect_006EE110 mRect;                // +0x04
+	SC4Rect<int32_t> mRect;                // +0x04
 	int mCellCount_006EE110;                 // +0x14
 	std::vector<unsigned short> mCells;   // +0x18
 	int mIndex_006EE110;                     // +0x24
@@ -191,7 +184,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 			int left, top, right, bottom;
 			PositionToCell(minimum.x, minimum.z, left, top);
 			PositionToCell(maximum.x, maximum.z, right, bottom);
-			cCellRect_006EE110 rect(left, top, right, bottom);
+			SC4Rect<int32_t> rect(left, top, right, bottom);
 			if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &rect))
 			{
 				produced += GetCurrentPowerProduced_006EE110(plant);
@@ -237,7 +230,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	}
 
 	// the grid is served in random order, in tiles_006EE110 of 8 x 8 cells
-	cCellRect_006EE110 tileArea;
+	SC4Rect<int32_t> tileArea;
 	tileArea.left = 0;
 	tileArea.right = (uint32_t)mCity->CellCountX() / 8 - 1;
 	tileArea.top = (uint32_t)minZ / 8;
@@ -247,14 +240,14 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	int tileX, tileZ;
 	while (tiles_006EE110.GetNext(&tileX, &tileZ))
 	{
-		cCellRect_006EE110 tile_006EE110(tileX * 8, tileZ * 8, tileX * 8 + 7, tileZ * 8 + 7);
-		if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &tile_006EE110))
+		SC4Rect<int32_t> tile(tileX * 8, tileZ * 8, tileX * 8 + 7, tileZ * 8 + 7);
+		if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &tile))
 		{
 			uint32_t consumption = 0;
 			int cellCount = 0;
-			for (int cellX = tile_006EE110.left; cellX <= tile_006EE110.right; ++cellX)
+			for (int cellX = tile.left; cellX <= tile.right; ++cellX)
 			{
-				for (int cellZ = tile_006EE110.top; cellZ <= tile_006EE110.bottom; ++cellZ)
+				for (int cellZ = tile.top; cellZ <= tile.bottom; ++cellZ)
 				{
 					if (IsCellInCurrentGrid_006EE110(cellX, cellZ))
 					{
@@ -271,7 +264,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 			mCellDemand += consumption;
 			if (served)
 			{
-				CopyCellBits_006EE110(mPoweredCells, mCurrentGrid, mCity->CellCountX(), &tile_006EE110);
+				CopyCellBits_006EE110(mPoweredCells, mCurrentGrid, mCity->CellCountX(), &tile);
 				mPoweredCellCount += cellCount;
 				available -= consumption;
 			}

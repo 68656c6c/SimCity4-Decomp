@@ -93,7 +93,7 @@
 "/alternatename:?Rotate@tIntersectionRule@@QAE_NI@Z=?Rotate@cNetworkPiece_006094B0@@QAEXI@Z"
 "/alternatename:?RotateAbout_0048FA40@@YAXABUcS3DVector3@@0MHPAU1@@Z=?RotateAbout_005D7710@@YAXABUcS3DVector3@@0MHPAU1@@Z"
 "/alternatename:?RotateCellRect@@YAXHHHPAH0@Z=?FUN_004bdfd0_004BDFD0@@YAXIHHPAH0@Z"
-"/alternatename:?RotateCellRect_0072B480@@YAXIHHPAUsCellRect_0072B480@@0@Z=?FUN_004bdfd0_004BDFD0@@YAXIHHPAH0@Z"
+"/alternatename:?RotateCellRect_0072B480@@YAXIHHPAU?$SC4Rect@H@@0@Z=?FUN_004bdfd0_004BDFD0@@YAXIHHPAH0@Z"
 "/alternatename:?RotateGrid_006094B0@@YAXAAV?$vector@EV?$allocator@E@_STL@@@_STL@@AAHAAU?$Point2_006094B0@H@@H_N@Z=?RotateCellGrid_00609040@@YAXAAV?$vector@EV?$allocator@E@_STL@@@_STL@@AAHAAUcCellPoint_00609040@@E_N@Z"
 "/alternatename:?RotateLotRect@@YAXIHHPAUcCellRect@@0@Z=?FUN_004bdfd0_004BDFD0@@YAXIHHPAH0@Z"
 "/alternatename:?RotateLotToFaceRoad_006C3B10@LotDeveloper_006C3B10@@QAEXPAULot_006C3B10@@@Z=?F@Dev10@@QAEXPAULot10@@@Z"

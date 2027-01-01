@@ -9,6 +9,7 @@
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 
 struct cPoint3_00723620 { float x, y, z; };
@@ -16,11 +17,6 @@ struct cCellPoint_00723620
 {
 	int x, z;
 	cCellPoint_00723620(int x_, int z_) : x(x_), z(z_) {}
-};
-struct cCellRect_00723620
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z);   // 0x0043FDE0
 };
 class cIGZVariantHolder_00723620
 {
@@ -42,7 +38,7 @@ public:
 	virtual void GetPosition(cPoint3_00723620 &position);   // +0x20
 	virtual void vfn_0x24_00723620(); virtual void vfn_0x28_00723620(); virtual void vfn_0x2c_00723620(); virtual void vfn_0x30_00723620();
 	virtual void vfn_0x34_00723620();
-	virtual void GetCellBounds(cCellRect_00723620 &bounds);   // +0x38
+	virtual void GetCellBounds(SC4Rect<int32_t> &bounds);   // +0x38
 	virtual void vfn_0x3c_00723620(); virtual void vfn_0x40_00723620(); virtual void vfn_0x44_00723620(); virtual void vfn_0x48_00723620();
 	virtual void vfn_0x4c_00723620(); virtual void vfn_0x50_00723620();
 	virtual void GetLotCell(int &x, int &z);   // +0x54
@@ -146,7 +142,7 @@ void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
 	if (!propertyHolder)
 		return;
 	cIGZVariantHolder_00723620 *holder = propertyHolder->GetHolder();
-	cCellRect_00723620 bounds;
+	SC4Rect<int32_t> bounds;
 	occupant->GetCellBounds(bounds);
 	uint8_t type;
 	if (!GetPropertyValue_00723620(holder->GetProperties(), 0xbd86fd3, type))

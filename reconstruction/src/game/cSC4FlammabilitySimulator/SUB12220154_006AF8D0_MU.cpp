@@ -1,17 +1,14 @@
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef std::vector<std::vector<uint8_t> > ByteGrid_006AF8D0;
-struct sCellRect_006AF8D0
-{
-	int x0, z0, x1, z1;
-	int GetWidth() const { return x1 - x0 + 1; }
-};
 struct RandomIterator_006AF8D0
 {
 	char state;
 	bool isStepped;
-	sCellRect_006AF8D0 rect;
+	SC4Rect<int32_t> rect;
 	int cellCount;
 	std::vector<uint16_t> cells;
 	int index, current, step;
@@ -38,8 +35,8 @@ struct RandomIterator_006AF8D0
 		else if (++index <= cellCount)
 		{
 			current = (step + current) % cellCount;
-			*x = current % rect.GetWidth() + rect.x0;
-			*z = current / rect.GetWidth() + rect.z0;
+			*x = current % rect.Width() + rect.left;
+			*z = current / rect.Width() + rect.top;
 			if (index == cellCount)
 				state = 2;
 			return true;
