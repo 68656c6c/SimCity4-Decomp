@@ -91,7 +91,7 @@ uint32_t cGZWinFileBrowser::GetBackgroundColor()
 }
 
 #pragma code_seg(".text$009A2DA6")
-bool cGZWinFileBrowser::Slot105()
+bool cGZWinFileBrowser::ClearDirectoryList()
 {
 	for (std::list<DriveListEntry *>::iterator it = driveList.begin(); it != driveList.end(); ++it)
 		delete *it;
@@ -100,7 +100,7 @@ bool cGZWinFileBrowser::Slot105()
 }
 
 #pragma code_seg(".text$009A2EC7")
-bool cGZWinFileBrowser::Slot104()
+bool cGZWinFileBrowser::ClearFileList()
 {
 	for (std::vector<FileListEntry *>::iterator it = entries.begin(); it != entries.end(); ++it)
 		delete *it;

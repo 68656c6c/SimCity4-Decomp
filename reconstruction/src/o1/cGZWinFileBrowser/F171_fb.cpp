@@ -52,9 +52,9 @@ __forceinline void ReleaseSlot171(cIGZUnknown **pp)
 #pragma code_seg(".text$0099EC98")
 bool cGZWinFileBrowser::Shutdown()
 {
-	Slot104();
-	Slot105();
-	LayoutControls();
+	ClearFileList();
+	ClearDirectoryList();
+	ClearFilterList();
 	ReleaseSlot171((cIGZUnknown **)&driveGrid);
 	ReleaseSlot171((cIGZUnknown **)&driveListGrid);
 	ReleaseSlot171((cIGZUnknown **)&driveListButton);

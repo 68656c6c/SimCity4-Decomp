@@ -7,7 +7,7 @@
 bool RZIsPathSeparator(int c);   // 0x005F8FE0
 
 #pragma code_seg(".text$009A367F")
-bool cGZWinFileBrowser::Slot102(uint32_t index)
+bool cGZWinFileBrowser::HandleSelectionChange(uint32_t index)
 {
 	FileListEntry *e = entries[index];
 	if (e)
@@ -72,7 +72,7 @@ fail:
 }
 #pragma code_seg()
 #pragma code_seg(".text$009A3867")
-bool cGZWinFileBrowser::Slot103(uint32_t index)
+bool cGZWinFileBrowser::HandleSelectionDoubleClick(uint32_t index)
 {
 	FileListEntry *e = entries[index];
 	if (e)

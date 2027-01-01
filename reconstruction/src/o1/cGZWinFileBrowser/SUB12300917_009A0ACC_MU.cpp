@@ -64,7 +64,7 @@ struct cIGZWinControl : cUnusedSlots<5>
 
 // Handles the messages of the browser's child controls; everything goes on to the window class.
 // 0xBAA55D50 is the closed drive list (one row), 0xBAA55D51 the dropped-down one, 0xBAA55D55 the file list.
-// PullDriveListDown opens the dropped-down drive list, Slot99 closes it, Slot101 goes to the drive of a row.
+// PullDriveListDown opens the dropped-down drive list, Slot99 closes it, HandleDriveListClick goes to the drive of a row.
 #pragma code_seg(".text$009A0ACC")
 bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 {
@@ -98,7 +98,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		{
 			uint32_t column = reinterpret_cast<cGZMessage *>(msg.data2)->data1;
 			if (column != selectedRow)
-				Slot102(column);
+				HandleSelectionChange(column);
 		}
 		break;
 
@@ -109,7 +109,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		{
 			cGZMessage *input = reinterpret_cast<cGZMessage *>(msg.data2);
 			if (input->type == 5)
-				Slot101(input->data2);
+				HandleDriveListClick(input->data2);
 			Slot99();
 			break;   // codegen-only: not an else branch; known only from the bytes
 		}
@@ -127,7 +127,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 			cGZMessage *input = reinterpret_cast<cGZMessage *>(msg.data2);
 			if (input->type == 5)
 			{
-				Slot103(input->data2);
+				HandleSelectionDoubleClick(input->data2);
 				Slot100(input->data2);
 			}
 		}
@@ -148,7 +148,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 			{
 				int32_t column, row;
 				reinterpret_cast<cIGZWinGrid *>(control)->GetSelection(column, row);
-				Slot101(row);
+				HandleDriveListClick(row);
 			}
 			Slot99();
 		}

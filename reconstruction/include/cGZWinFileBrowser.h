@@ -90,14 +90,13 @@ public:
 		cRZString name;         // +0x30
 	};
 
-	bool ClearFilterSets();   // 0x009A35F9
 	void SelectFirstDrive();   // 0x009A32AB
 	bool GoToParentDirectory();   // 0x009A2BC4
-	bool ActivateEntry(uint32_t index);   // 0x009A3447
-	int32_t FindRowByText(cRZString *text);   // 0x009A2CCF
-	bool LoadIconSlot(uint32_t index);   // 0x009A0EAD
-	bool CreateDefaultImage(uint32_t index, cIGZUnknown **out);   // 0x009A1163
-	bool MakeButtonImage(cIGZBuffer **out);   // 0x009A0FEE
+	bool HandleFileListDoubleClick(uint32_t index);   // 0x009A3447
+	int32_t GetRowOfEntryByName(cRZString *text);   // 0x009A2CCF
+	bool LoadDefaultIcon(uint32_t index);   // 0x009A0EAD
+	bool CreateDefaultButtonBuffer(uint32_t index, cIGZUnknown **out);   // 0x009A1163
+	bool CreateComboDownArrowBuffer(cIGZBuffer **out);   // 0x009A0FEE
 	bool CreateDefaultIcon(uint32_t icon, cIGZBuffer *buffer, cRZRect *rect);   // 0x0099EF11
 	cGZWinFileBrowser();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -113,7 +112,7 @@ public:
 	virtual cIGZWin *AsIGZWin();
 	virtual void EndDialog(uint32_t code);
 	virtual void SetFlagBits(uint32_t flag);
-	virtual void SetFlagsAll(uint32_t flags);
+	virtual void SetFlags(uint32_t flags);
 	virtual void ClearFlagBits(uint32_t flag);
 	virtual bool IsFlagBitSet(uint32_t flag);
 	virtual uint32_t GetFlagBits();
@@ -122,25 +121,25 @@ public:
 	virtual void SetIconBuffer(uint32_t index, cIGZBuffer *buffer);
 	virtual void SetButtonBuffer(uint32_t index, cIGZBuffer *buffer);
 	virtual bool GetDirectoryTextA(cIGZString *out);
-	virtual bool Slot15(cIGZString *path);
+	virtual bool SetDefaultDirectoryLocation(cIGZString *path);
 	virtual bool GetDirectoryTextB(cIGZString *out);
 	virtual bool SetCurrentDirectoryLocation(cIGZString *path);
 	virtual bool Slot18(Selection *out);
 	virtual bool SetSelection(cIGZString *path);
-	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex);
-	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex);
-	virtual bool Slot22(cIGZString *name, uint32_t filterIndex);
-	virtual bool Slot23(cIGZString *name, uint32_t filterIndex);
-	virtual bool Slot24(uint32_t value, uint32_t filterIndex);
-	virtual bool Refresh();
+	virtual bool GetFilter(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex);
+	virtual bool AddFilter(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex);
+	virtual bool AddFilterSetDescription(cIGZString *name, uint32_t filterIndex);
+	virtual bool RemoveFilter(uint32_t value, uint32_t filterIndex);
+	virtual bool RemoveFilter(cIGZString *name, uint32_t filterIndex);
+	virtual bool RemoveAllFilters();
 	virtual bool SetCurrentFilterSet(uint32_t index);
 	virtual bool GetDefaultSelection(uint32_t *id, cIGZString *a, cIGZString *b);
 	virtual bool SetDefaultSelection(uint32_t id, cIGZString *a, cIGZString *b);
 	virtual bool SetNewDirectoryName(cIGZString *name);
 	virtual void Slot30();
-	virtual bool Slot31(cIGZString *path);
+	virtual bool ChangeDirectory(cIGZString *path);
 	virtual bool CreateNewDirectory();
-	virtual bool Slot33(cIGZString *path);
+	virtual bool DeleteDirectory(cIGZString *path);
 	virtual bool GetFileSort(uint32_t *column, uint32_t *direction);
 	virtual bool SetFileSort(uint32_t column, uint32_t direction);
 	virtual bool GetDirectorySort(uint32_t *direction);
@@ -198,22 +197,22 @@ public:
 	virtual bool Slot88();
 	virtual void FinalRelease();
 	virtual bool GetSelectionInternal(Selection *out);
-	virtual bool Slot91();
+	virtual bool AddControls();
 	virtual void Slot92();
 	virtual bool Slot93();
 	virtual void Slot94();
-	virtual bool Slot95();
+	virtual bool UpdatePath();
 	virtual bool UpdateFileList();
 	virtual bool UpdateDirectoryList();
 	virtual bool PullDriveListDown();
 	virtual bool Slot99();
 	virtual bool Slot100(uint32_t a);
-	virtual bool Slot101(uint32_t row);
-	virtual bool Slot102(uint32_t index);
-	virtual bool Slot103(uint32_t index);
-	virtual bool Slot104();
-	virtual bool Slot105();
-	virtual bool LayoutControls();
+	virtual bool HandleDriveListClick(uint32_t row);
+	virtual bool HandleSelectionChange(uint32_t index);
+	virtual bool HandleSelectionDoubleClick(uint32_t index);
+	virtual bool ClearFileList();
+	virtual bool ClearDirectoryList();
+	virtual bool ClearFilterList();   // 0x009A35F9
 
 protected:
 	std::vector<FileListEntry *> entries;                    // +0xDC, the file list

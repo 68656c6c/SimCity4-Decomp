@@ -29,7 +29,7 @@ struct Obj
 	void *SystemBMP(uint32_t);
 	void *DefaultText(uint32_t);
 	void *GetFontMapping(uint32_t);
-	uint32_t f997B8B(uint32_t);
+	uint32_t DefaultColor(uint32_t);
 	void f997CD4();
 	void f997D6B(uint32_t, uint8_t *, uint8_t *, uint8_t *);
 	bool f997C44(IM *);
@@ -73,7 +73,7 @@ void *Obj::GetFontMapping(uint32_t key)
 	return 0;
 }
 #pragma code_seg(".text$00997B8B")
-uint32_t Obj::f997B8B(uint32_t key)
+uint32_t Obj::DefaultColor(uint32_t key)
 {
 	NodeU *n = ((HTU *)&FLD(char, 0x10))->find(&key);
 	if (!n)

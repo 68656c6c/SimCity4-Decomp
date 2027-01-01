@@ -7,7 +7,7 @@
 std::string __cdecl AddChar(const std::string &s, char c);   // 0x0044D440 (operator+(string, char), game copy)
 
 #pragma code_seg(".text$009A3A23")
-bool cGZWinFileBrowser::Slot101(uint32_t row)
+bool cGZWinFileBrowser::HandleDriveListClick(uint32_t row)
 {
 	if (row == selectedDrive)
 		return true;
@@ -24,7 +24,7 @@ bool cGZWinFileBrowser::Slot101(uint32_t row)
 		else
 			currentDirectory.append(directory);
 	}
-	Slot95();
+	UpdatePath();
 	return true;
 }
 #pragma code_seg()

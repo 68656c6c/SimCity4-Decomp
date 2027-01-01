@@ -1,5 +1,5 @@
 // flags: o1
-// Window-creation helpers (name inferred): each fetches a window-object factory
+// Window-creation helpers of cGZWinCtrlMgr (name from the Mac editions): each fetches a window-object factory
 // from GZCOM or builds the default one, then configures it.
 #include "gzcom.h"
 #include "cIGZCOM.h"
@@ -63,10 +63,10 @@ public:
 	virtual void v23_0099701E(); virtual void v24_0099701E(); virtual void v25_0099701E(); virtual void v26_0099701E(); virtual void v27_0099701E();
 	virtual void v28_0099701E(); virtual void v29_0099701E(); virtual void v30_0099701E(); virtual void v31_0099701E();
 	virtual uint32_t Get80_0099701E(uint32_t id);
-	cIObjD_0099701E *Make99701E(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+	cIObjD_0099701E *CreateSlider(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
 };
 #pragma code_seg(".text$0099701E")
-cIObjD_0099701E *cHostD_0099701E::Make99701E(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
+cIObjD_0099701E *cHostD_0099701E::CreateSlider(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
     cIObjD_0099701E *o = 0;
     if (!GZCOM()->GetClassObject(0x21325208, 0x21325207, (void **)&o))

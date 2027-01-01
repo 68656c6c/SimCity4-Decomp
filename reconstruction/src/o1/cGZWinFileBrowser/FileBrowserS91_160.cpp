@@ -22,7 +22,7 @@ extern const char *gStrB17B18, *gStrB17B1C, *gStrB17B20, *gStrB17B24, *gStrB17B2
 
 // builds the child controls of the browser
 #pragma code_seg(".text$009A1F77")
-bool cGZWinFileBrowser::Slot91()
+bool cGZWinFileBrowser::AddControls()
 {
 	uint32_t black = static_cast<cIGZGraphicSystem *>(cGraphicSystemPtr())->ConvertRGBValueToNative(0, 0, 0);
 	uint32_t white = static_cast<cIGZGraphicSystem *>(cGraphicSystemPtr())->ConvertRGBValueToNative(0xFF, 0xFF, 0xFF);
@@ -69,7 +69,7 @@ bool cGZWinFileBrowser::Slot91()
 		if (img)
 			img->AddRef();
 		else
-			MakeButtonImage(&img);
+			CreateComboDownArrowBuffer(&img);
 		driveListButton->SetStyle(2, img, img->GetBufferArea());
 		img->Release();
 		ChildAdd(driveListButton->AsIGZWin());

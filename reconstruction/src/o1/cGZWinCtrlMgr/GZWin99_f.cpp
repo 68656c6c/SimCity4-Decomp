@@ -1,5 +1,5 @@
 // flags: o1
-// Window-creation helpers (name inferred): each fetches a window-object factory
+// Window-creation helpers of cGZWinCtrlMgr (name from the Mac editions): each fetches a window-object factory
 // from GZCOM or builds the default one, then configures it.
 #include "gzcom.h"
 #include "cIGZCOM.h"
@@ -79,10 +79,10 @@ public:
 	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
 	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
 	virtual uint32_t Get80(uint32_t id);
-	cIObjE *Make9970E8(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+	cIObjE *CreateScrollbar(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
 };
 #pragma code_seg(".text$009970E8")
-cIObjE *cHostE::Make9970E8(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
+cIObjE *cHostE::CreateScrollbar(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
 	cIObjE *o = 0;
 	if (!GZCOM()->GetClassObject(0x61325a2e, 0x61325a2d, (void **)&o))
@@ -157,10 +157,10 @@ public:
 	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
 	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
 	virtual uint32_t Get80(uint32_t id);
-	cIObjF *Make9971AE(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+	cIObjF *CreateSpinner(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
 };
 #pragma code_seg(".text$009971AE")
-cIObjF *cHostF::Make9971AE(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f)
+cIObjF *cHostF::CreateSpinner(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f)
 {
 	cIObjF *o = 0;
 	if (!GZCOM()->GetClassObject(0x612ce0c4, 0x612ce0c3, (void **)&o))
@@ -235,10 +235,10 @@ public:
 	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
 	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
 	virtual uint32_t Get80(uint32_t id);
-	cIObjG *Make9972C6(uint32_t a, uint32_t b);
+	cIObjG *CreateLineInput(uint32_t a, uint32_t b);
 };
 #pragma code_seg(".text$009972C6")
-cIObjG *cHostG::Make9972C6(uint32_t a, uint32_t b)
+cIObjG *cHostG::CreateLineInput(uint32_t a, uint32_t b)
 {
 	cIObjG *o = 0;
 	if (!GZCOM()->GetClassObject(0x21335c5a, 0x21335c59, (void **)&o))
@@ -308,10 +308,10 @@ public:
 	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
 	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
 	virtual uint32_t Get80(uint32_t id);
-	cIObjH *Make997667(uint32_t a, uint32_t b, RectH *r);
+	cIObjH *CreateOptGrp(uint32_t a, uint32_t b, RectH *r);
 };
 #pragma code_seg(".text$00997667")
-cIObjH *cHostH::Make997667(uint32_t a, uint32_t b, RectH *r)
+cIObjH *cHostH::CreateOptGrp(uint32_t a, uint32_t b, RectH *r)
 {
 	cIObjH *o = 0;
 	if (!GZCOM()->GetClassObject(0xa1336cc1, 0xa1336cc0, (void **)&o))

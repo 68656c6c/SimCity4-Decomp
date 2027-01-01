@@ -40,7 +40,7 @@ cIGZCOM *GZCOM();   // 0x0090DDF1
 #define LINE(a, b, c, d, col) SURF->DrawLine(a, b, c, d, col, 1)
 #define FILL(col, a, b, c, d) SURF->Fill(col, a, b, c, d, 0)
 #pragma code_seg(".text$009A1163")
-bool cGZWinFileBrowser::CreateDefaultImage(uint32_t index, cIGZUnknown **out)
+bool cGZWinFileBrowser::CreateDefaultButtonBuffer(uint32_t index, cIGZUnknown **out)
 {
     bool result = false;
     if (!GZCOM()->GetClassObject(0xC470D325, 0x20732180, (void **)out))
