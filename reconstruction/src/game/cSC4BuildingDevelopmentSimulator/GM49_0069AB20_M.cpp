@@ -1,8 +1,11 @@
-struct G49C_0069AB20 { void M004862f0(int *p); };
-extern G49C_0069AB20 DAT_00b48570;
+#include "cRZString.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+extern std::hash_map<uint32_t, cRZString> gExemplarNames;   // mExemplarNameMap
+
 #pragma code_seg(".text$0069AB20")
-void __stdcall GetExemplarName(int a)
+cIGZString *cSC4BuildingDevelopmentSimulator::GetExemplarName(uint32_t exemplar) const
 {
-    DAT_00b48570.M004862f0(&a);
+	return &gExemplarNames[exemplar];
 }
 #pragma code_seg()

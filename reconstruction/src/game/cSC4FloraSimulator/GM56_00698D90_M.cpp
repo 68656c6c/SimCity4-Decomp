@@ -1,4 +1,11 @@
-struct G56C_00698D90 { unsigned char GetBuildingMapKey(unsigned char a, unsigned char b); };
+#include "cSC4BuildingDevelopmentSimulator.h"
+
 #pragma code_seg(".text$00698D90")
-unsigned char G56C_00698D90::GetBuildingMapKey(unsigned char a, unsigned char b) { unsigned char t = a << 2; t += b; t++; return t; }
+uint8_t cSC4BuildingDevelopmentSimulator::GetBuildingMapKey(int32_t purpose, int32_t wealth) const
+{
+	uint8_t key = static_cast<uint8_t>(static_cast<uint8_t>(purpose) << 2);
+	key += static_cast<uint8_t>(wealth);
+	key++;
+	return key;
+}
 #pragma code_seg()

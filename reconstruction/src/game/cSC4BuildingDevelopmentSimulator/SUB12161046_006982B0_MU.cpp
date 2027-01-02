@@ -1,5 +1,6 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
+#include "cISC4FoundationOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISCResExemplar.h"
 #include "cSCPropertyHelp.h"
@@ -20,15 +21,6 @@ __forceinline FoundationIterator_006982B0 Find_006982B0(uint32_t type)
 	for (node = DAT_00b485bc_006982B0.first[type % static_cast<uint32_t>(DAT_00b485bc_006982B0.last - DAT_00b485bc_006982B0.first)]; node && node->type != type; node = node->next) {}
 	return FoundationIterator_006982B0(node, &DAT_00b485bc_006982B0);
 }
-class cISC4FoundationOccupant : public cIGZUnknown   // the slots used here
-{
-public:
-	virtual cISC4Occupant *AsOccupant() = 0;          // +0x0c
-	virtual uint32_t GetFoundationType() = 0;         // +0x10
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c(float value) = 0;
-};
 
 #pragma code_seg(".text$006982B0")
 bool cSC4BuildingDevelopmentSimulator::LoadFoundationProperties(cISC4FoundationOccupant *foundation, uint32_t type)
@@ -46,7 +38,7 @@ bool cSC4BuildingDevelopmentSimulator::LoadFoundationProperties(cISC4FoundationO
 		if (resourceManager->GetResource(node->key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0)) {
 			holder->SetResExemplar(exemplar);
 			float value = 0;
-			if (cSCPropertyHelp::GetPropertyValue(properties, 0x88fcc3e3, value)) foundation->vfn_0x1c(value);
+			if (cSCPropertyHelp::GetPropertyValue(properties, 0x88fcc3e3, value)) foundation->SetMaxHeight(value);
 			exemplar->Release();
 			loaded = true;
 		}

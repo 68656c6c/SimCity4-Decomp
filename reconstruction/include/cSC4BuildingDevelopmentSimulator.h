@@ -124,7 +124,7 @@ public:
 	virtual size_t GetAllFoundationTypes(std::vector<uint32_t> &types);   // 0x00698050
 	virtual bool GetFoundationKeyFromType(uint32_t type, cGZPersistResourceKey &key);   // 0x00698120
 	virtual bool AddNewFoundationOccupant(cISC4FoundationOccupant *occupant);   // 0x00695740
-	virtual bool AddNewFoundationOccupant(uint32_t type, int32_t, float *position, float sizeX, float sizeZ, int32_t, float altitude);   // 0x00695AF0
+	virtual bool AddNewFoundationOccupant(uint32_t type, int32_t usage, float *position, float sizeX, float sizeZ, int32_t orientation, float altitude);   // 0x00695AF0
 	virtual bool DemolishFoundationOccupant(cISC4FoundationOccupant *occupant, uint32_t);   // 0x00695770
 	virtual int64_t GetCostOfOccupantDemolition(cISC4FoundationOccupant *occupant, uint32_t);   // 0x006AFC80
 	virtual bool LoadFoundationProperties(cISC4FoundationOccupant *occupant, uint32_t type);   // 0x006982B0

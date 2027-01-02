@@ -1,22 +1,21 @@
-// Copies the first *count ids of the global id set to out; returns how many there are.
-#include <hash_set>
-typedef unsigned int uint32_t;
+#include "cGZPersistResourceKey.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
 
-extern std::hash_set<uint32_t> DAT_00b48548_00697B80;
+typedef std::hash_map<uint32_t, cGZPersistResourceKey> KeyMap_00697B80;
+extern KeyMap_00697B80 gBuildingKeys;   // 0x00B48548, mBuildingExemplarKeyMap
 
 #pragma code_seg(".text$00697B80")
-uint32_t __stdcall GetAllBuildingTypes(uint32_t *out, uint32_t *count)
+// Copies at most `count` types and sets `count` to the number copied. The result is the number of all types.
+size_t cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes(uint32_t *types, uint32_t &count)
 {
-	uint32_t total = DAT_00b48548_00697B80.size();
-	if (*count > total)
-		*count = total;
-	if (out != 0 && *count != 0)
-	{
+	uint32_t total = gBuildingKeys.size();
+	if (count > total)
+		count = total;
+	if (types != 0 && count != 0) {
 		uint32_t i = 0;
-		std::hash_set<uint32_t>::iterator it = DAT_00b48548_00697B80.begin();
-		while (i < *count && it != DAT_00b48548_00697B80.end())
-		{
-			out[i] = *it;
+		KeyMap_00697B80::iterator it = gBuildingKeys.begin();
+		while (i < count && it != gBuildingKeys.end()) {
+			types[i] = (*it).first;
 			++it;
 			++i;
 		}

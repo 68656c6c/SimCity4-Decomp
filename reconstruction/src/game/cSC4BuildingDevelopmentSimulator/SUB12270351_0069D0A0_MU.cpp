@@ -1,28 +1,24 @@
-// Registers the exemplar of a building type (names inferred).
-#include <hash_map>
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
-class cISCPropertyHolder;
-typedef std::hash_map<uint32_t, cGZPersistResourceKey> ExemplarKeyMap_0069D0A0;   // operator[] is 0x004A3470
-extern ExemplarKeyMap_0069D0A0 DAT_00b48548_0069D0A0;   // building id to exemplar key
-extern cIGZPersistResourceManager *DAT_00b43ca8_0069D0A0;
-void RegisterBuildingProperties_0069D0A0(cISCPropertyHolder *properties, uint32_t id, bool replace);   // 0x0069B910
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+extern std::hash_map<uint32_t, cGZPersistResourceKey> gBuildingKeys;   // mBuildingExemplarKeyMap
+extern cIGZPersistResourceManager *DAT_00b43ca8;
 
 #pragma code_seg(".text$0069D0A0")
-bool AddBuildingData(const cGZPersistResourceKey &key)
+bool cSC4BuildingDevelopmentSimulator::AddBuildingData(const cGZPersistResourceKey &key)
 {
-	bool result = false;
+	bool added = false;
 	cISCResExemplar *exemplar;
-	if (DAT_00b43ca8_0069D0A0->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
-	{
+	if (DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0)) {
 		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
-		uint32_t id = key.instance;
-		DAT_00b48548_0069D0A0[id] = key;
-		RegisterBuildingProperties_0069D0A0(properties, id, true);
+		uint32_t buildingType = key.instance;
+		gBuildingKeys[buildingType] = key;
+		LoadBuildingProperties(properties, buildingType, true);
 		exemplar->Release();
-		result = true;
+		added = true;
 	}
-	return result;
+	return added;
 }
 #pragma code_seg()

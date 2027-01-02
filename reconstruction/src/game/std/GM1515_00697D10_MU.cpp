@@ -1,22 +1,15 @@
-#include <vector>
-#include <hash_set>
-struct Id_698_00697D10;
-extern std::hash_set<unsigned int> g_set_B48598_00697D10;
-struct Mgr_697D10_00697D10 {
-    void GetAllBuildingFamilyTypes(std::vector<Id_698_00697D10 *> &out);
-};
-#pragma code_seg(".text$00697D10")
-void Mgr_697D10_00697D10::GetAllBuildingFamilyTypes(std::vector<Id_698_00697D10 *> &out)
-{
-    out.clear();
-    for (std::hash_set<unsigned int>::iterator it = g_set_B48598_00697D10.begin(); it != g_set_B48598_00697D10.end(); ++it)
-    {
-        Id_698_00697D10 *v = (Id_698_00697D10 *)*it;
-        out.push_back(v);
-    }
+#include "cSC4BuildingDevelopmentSimulator.h"
 
+typedef std::hash_map<uint32_t, std::vector<uint32_t> > BuildingFamilyMap_00697D10;
+extern BuildingFamilyMap_00697D10 gBuildingFamilies;   // 0x00B48598, the building types of each family
+
+#pragma code_seg(".text$00697D10")
+void cSC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes(std::vector<uint32_t> &types)
+{
+	types.clear();
+	for (BuildingFamilyMap_00697D10::iterator it = gBuildingFamilies.begin(); it != gBuildingFamilies.end(); ++it) {
+		uint32_t type = (*it).first;
+		types.push_back(type);
+	}
 }
 #pragma code_seg()
-
-
-

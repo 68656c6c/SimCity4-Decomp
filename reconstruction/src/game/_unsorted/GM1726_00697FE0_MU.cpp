@@ -1,12 +1,20 @@
-#include <vector>
 #include <algorithm>
-#include <hash_map>
-struct Occ_4B34A0_004B34A0_00697FE0;
-typedef std::hash_map<unsigned, std::vector<Occ_4B34A0_004B34A0_00697FE0*> > OccMap_00697FE0;
-extern OccMap_00697FE0 DAT_00b48598_00697FE0;
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+typedef std::hash_map<uint32_t, std::vector<uint32_t> > BuildingFamilyMap_00697FE0;
+extern BuildingFamilyMap_00697FE0 gBuildingFamilies;   // 0x00B48598, the building types of each family
+
 #pragma code_seg(".text$00697FE0")
-bool __stdcall IsBuildingInFamily(Occ_4B34A0_004B34A0_00697FE0 *x, unsigned y)
+bool cSC4BuildingDevelopmentSimulator::IsBuildingInFamily(uint32_t buildingType, uint32_t family)
 {
-if ((unsigned)x == y) return true; OccMap_00697FE0::iterator it = DAT_00b48598_00697FE0.find(y); if (it != DAT_00b48598_00697FE0.end()) { std::vector<Occ_4B34A0_004B34A0_00697FE0*>& v = (*it).second; if (std::find(v.begin(), v.end(), x) != v.end()) return true; } return false;
+	if (buildingType == family)
+		return true;
+	BuildingFamilyMap_00697FE0::iterator it = gBuildingFamilies.find(family);
+	if (it != gBuildingFamilies.end()) {
+		std::vector<uint32_t> &types = (*it).second;
+		if (std::find(types.begin(), types.end(), buildingType) != types.end())
+			return true;
+	}
+	return false;
 }
 #pragma code_seg()
