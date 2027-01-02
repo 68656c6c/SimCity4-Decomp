@@ -5,6 +5,7 @@
 #include "cRZString.h"
 #include "cSC4Advisor.h"
 #include "cIGZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 cIGZCOM *GZCOM();
 
@@ -127,7 +128,7 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 		system->SetGlobalValue("g_transit_strike", 0.0);
 		system->PushEvent(0x69247DC5, 0);
 		break;
-	case 0x077ACCD2:
+	case kSC4MessageHealthStrike:
 	{
 		int32_t onStrike = msg->GetData2() != 0;
 		system->SetGlobalValue("g_health_strike", onStrike);
@@ -140,7 +141,7 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 		system->PushEvent(onStrike ? 0xAA60FACA : 0x2A60FACF, subject);
 		break;
 	}
-	case 0x077ACCD0:
+	case kSC4MessageSchoolStrike:
 	{
 		int32_t onStrike = msg->GetData2() != 0;
 		system->SetGlobalValue("g_school_strike", onStrike);
@@ -300,8 +301,8 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 			system->PushEvent(0x4A31CF15, subject);
 		break;
 	}
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 		if (static_cast<cISC4SimpleOccupant_004169E0 *>(msg->GetVoid1())->GetType() == 0x278128A0)
 		{
 			if (mUpdateFlags == 0)
@@ -316,7 +317,7 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 		mUpdateFlags = 0;
 		cSC4AdvisorBase::DoMessage(msg2);
 		break;
-	case 0xCA8DCDB4:
+	case kSC4MessageEmergencyVehicleRouteBlocked:
 	{
 		uint32_t kind = msg->GetData1();
 		uint32_t count = msg->GetData2();

@@ -6,6 +6,7 @@
 #include "cRZRandom.h"
 #include "cIGZSerializable.h"
 #include "cISC4AutomataController.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2Standard_00519360 : public cIGZUnknown
 {
@@ -177,11 +178,11 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 				(*c)->CheckTimeOfDay(time, time - lastTime);
 		break;
 
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		HandlePostCityInit_00518660_00519360();
 		break;
 
-	case 0x09d92fc3:
+	case kSC4MessageAutomataEvent:
 	{
 		void *data = message->GetVoid1();
 		if (message->GetData2() == 3)
@@ -191,14 +192,14 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		break;
 	}
 
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 	{
 		int32_t from = message->GetData2();
 		FUN_00518b80_00519360(from, message->GetData3());
 		break;
 	}
 
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
 		cIGZUnknown *network = 0;
@@ -213,7 +214,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		break;
 	}
 
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->IsType(0x029244db))
@@ -221,7 +222,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		break;
 	}
 
-	case 0x89d3e9f3:
+	case kSC4MessageNetworkOccupantUsableChange:
 	{
 		int32_t changed = message->vfn_0x80();
 		bool enabled = message->GetData1() != 0;
@@ -245,7 +246,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 				(*c)->NotifySourceDataChanged();
 		break;
 
-	case 0xa6b79612:
+	case kSC4MessageViewTChange3:
 		if (!updatesPaused)
 		{
 			cSC4Camera_00519360 *camera = gCamera_00519360;
@@ -257,11 +258,11 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		}
 		break;
 
-	case 0xcad61e00:
+	case kSC4MessageMouseScrollBegin:
 		updatesPaused = true;
 		break;
 
-	case 0xebff18a3:
+	case kSC4MessageOccupantGroupChanged:
 	{
 		uint32_t groupId = message->GetData4();
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
@@ -278,10 +279,10 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		break;
 	}
 
-	case 0xead61e16:
+	case kSC4MessageMouseScrollEnd:
 		updatesPaused = false;
 		// fall through
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 		FUN_005177f0_00519360();
 		break;
 	}

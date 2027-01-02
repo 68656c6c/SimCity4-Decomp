@@ -15,6 +15,7 @@
 #include "cIGZSerializable.h"
 #include "cIGZOStream.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 cIGZCOM *GZCOM();
 
@@ -293,10 +294,10 @@ void cSC4Advisor::on_advice_activation(cAdviceInfo &info)
 	info.timeOutDay = info.advice->GetTimeOutInDays() + mDay;
 	info.advice->SetFlags(2, true);
 	info.advice->SetFlags(8, false);
-	sNotify(true, info.advice, 0x8A09FA64, 0);
+	sNotify(true, info.advice, kSC4MessageAdvisors_AdviceAdded, 0);
 	int32_t cmd = info.advice->GetCommandID();
 	if (cmd)
-		sNotify(true, static_cast<cRZUnknown *>(this), 0x8A09FA6C, cmd);
+		sNotify(true, static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdviceCommand, cmd);
 }
 
 #pragma code_seg(".text$0040DF90")
@@ -309,7 +310,7 @@ void cSC4Advisor::on_advice_deactivation(cAdviceInfo &info)
 		info.nextDay = info.advice->GetFrequencyInDays() + mDay;
 	info.timeOutDay = 0;
 	info.advice->SetEventSubject(0);
-	sNotify(false, info.advice, 0x8A09FA65, 0);
+	sNotify(false, info.advice, kSC4MessageAdvisors_AdviceRemoved, 0);
 }
 
 #pragma code_seg(".text$0040D990")
@@ -390,16 +391,16 @@ bool cSC4Advisor::Shutdown()
 {
 	if (mSubscribed)
 	{
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA917750);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A917759);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A91DD6E);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A92ECEF);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugShowGUID);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugRefresh);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugTrigger);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugPrint);
 		mSubscribed = false;
 	}
 	mDay = 0;
 	mMonth = 0;
 	mCurrentAdvices.clear();
-	sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+	sNotify(false, static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdviceRemovedAll, 0);
 	uint32_t lastEvent = 0;
 	cISC4AdvisorSystem *system = gAdvisorSys;
 	while (!mEventAdvices.empty())
@@ -461,7 +462,7 @@ void cSC4Advisor::simulate_day()
 			else if (entry->advice->CheckFlags(0x10))
 			{
 				entry->advice->UpdateText();
-				sNotify(false, entry->advice, 0x8A09FA66, 0);
+				sNotify(false, entry->advice, kSC4MessageAdvisors_AdviceChanged, 0);
 			}
 		} while (it != mCurrentAdvices.end());
 	}
@@ -525,7 +526,7 @@ bool cSC4Advisor::Init(int32_t advisorRow)
 				}
 			}
 			mAdviceType = reader.GetInt("advice_type");
-			sNotify(true, static_cast<cRZUnknown *>(this), 0x8A09FA68, 0);
+			sNotify(true, static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdvisorChanged, 0);
 		}
 		else
 			return false;
@@ -557,7 +558,7 @@ bool cSC4Advisor::Init(int32_t advisorRow)
 		mCurrentAdvices.begin()->first->SetFlags(2, false);
 		mCurrentAdvices.erase(mCurrentAdvices.begin());
 	}
-	sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+	sNotify(false, static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdviceRemovedAll, 0);
 
 	std::vector<cAdviceInfo *> removed;
 	std::vector<cAdviceInfo>::iterator it = mAdvices.begin();
@@ -632,10 +633,10 @@ bool cSC4Advisor::Init(int32_t advisorRow)
 	load_heads();
 	if (!mSubscribed)
 	{
-		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA917750);
-		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A917759);
-		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A91DD6E);
-		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A92ECEF);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugShowGUID);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugRefresh);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugTrigger);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageAdvisors_AdviceDebugCheat_DebugPrint);
 		mSubscribed = true;
 	}
 	return true;
@@ -675,11 +676,11 @@ bool cSC4AdvisorBase::Init(int32_t advisorRow)
 		if (!mBaseSubscribed)
 		{
 			mBaseSubscribed = true;
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1142);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1143);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x26D31EC1);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA8AE29A);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xC2C09554);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageInsertOccupant);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageRemoveOccupant);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessagePostCityInit);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessagePostCityInitComplete);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageOrdinanceUpdated);
 		}
 		return true;
 	}
@@ -695,7 +696,7 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	// outside the loops, where the original calls them.
 	switch (msg->GetType())
 	{
-	case 0x4A92ECEF:
+	case kSC4MessageAdvisors_AdviceDebugCheat_DebugPrint:
 	{
 		uint32_t guid = static_cast<cIGZMessage2Standard *>(msg)->GetData1();
 		cISC4Advice *advice = 0;
@@ -728,7 +729,7 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 		}
 		break;
 	}
-	case 0x4A91DD6E:
+	case kSC4MessageAdvisors_AdviceDebugCheat_DebugTrigger:
 	{
 		uint32_t guid = static_cast<cIGZMessage2Standard *>(msg)->GetData1();
 		std::vector<cAdviceInfo>::iterator it = mAdvices.begin();
@@ -785,29 +786,29 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 					++it;
 				} while (it != mAdvices.end());
 			}
-			PostMessageWithData(0xEA917750, 1, 0, 0, 0, 0);
+			PostMessageWithData(kSC4MessageAdvisors_AdviceDebugCheat_DebugShowGUID, 1, 0, 0, 0, 0);
 		}
 		break;
 	}
-	case 0xEA917750:
+	case kSC4MessageAdvisors_AdviceDebugCheat_DebugShowGUID:
 	{
 		bool on = static_cast<cIGZMessage2Standard *>(msg)->GetData1() != 0;
 		for (std::vector<cAdviceInfo>::iterator it = mAdvices.begin(); it != mAdvices.end(); ++it)
 			it->advice->SetFlags(0x200, on);
 	}
 	// fall through
-	case 0x8A917759:
+	case kSC4MessageAdvisors_AdviceDebugCheat_DebugRefresh:
 	{
 		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> pending(mCurrentAdvices);
 		mCurrentAdvices.clear();
-		sNotify(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+		sNotify(false, static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdviceRemovedAll, 0);
 		mCurrentAdvices = pending;
 		for (std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.begin(); it != mCurrentAdvices.end(); ++it)
 		{
 			cISC4Advice *advice = it->first;
 			advice->SetFlags(2, false);
 			advice->SetFlags(2, true);
-			sNotify(false, advice, 0x8A09FA64, 0);
+			sNotify(false, advice, kSC4MessageAdvisors_AdviceAdded, 0);
 		}
 		break;
 	}
@@ -823,11 +824,11 @@ bool cSC4AdvisorBase::Shutdown()
 		if (mBaseSubscribed)
 		{
 			mBaseSubscribed = false;
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1142);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1143);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x26D31EC1);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA8AE29A);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xC2C09554);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageInsertOccupant);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageRemoveOccupant);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessagePostCityInit);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessagePostCityInitComplete);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageOrdinanceUpdated);
 		}
 		return true;
 	}

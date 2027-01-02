@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -47,20 +48,20 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
 {
     switch (msg->f4())
     {
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
         SELF->f56();
         return true;
-        case 0x06cdb65a:
+        case kSC4MessagePreViewFilterChange:
         {
             IO* a = msg->f10();
             int a_74 = msg->f15();
             SELF->f50(a_74, a);
             return true;
         }
-        case 0x26d31ec2:
+        case kSC4MessagePreCityShutdown:
         SELF->f45();
         return true;
-        case 0x2977ae2f:
+        case kSC4MessageBuildingCompletionChange:
         {
             IO* p = msg->f10();
             if (p->f9()->Contains(&DAT_00b0996c))
@@ -70,10 +71,10 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
             }
             break;
         }
-        case 0x4a7fb807:
+        case kSC4MessageSimEmergencyPauseChange:
         a31 = msg->f9() != 0;
         return true;
-        case 0x99ef1142:
+        case kSC4MessageInsertOccupant:
         {
             IO* p = msg->f10();
             if (!p->f6()->f3(0x29244db))
@@ -83,7 +84,7 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
             }
             break;
         }
-        case 0x89d3e9f3:
+        case kSC4MessageNetworkOccupantUsableChange:
         {
             int a = msg->f32();
             bool b = msg->f9() != 0;
@@ -94,14 +95,14 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
             }
             break;
         }
-        case 0x86ad10ee:
+        case kSC4MessageAnimationTick:
         {
             int a = msg->f14();
             int a_3 = msg->f19();
             SELF->f63(a, a_3);
             return true;
         }
-        case 0x99ef1143:
+        case kSC4MessageRemoveOccupant:
         {
             IO* p = msg->f10();
             if (!p->f6()->f3(0x29244db))
@@ -114,7 +115,7 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
         case 0xc9f775bb:
         SELF->f58();
         return true;
-        case 0xa6b79612:
+        case kSC4MessageViewTChange3:
         if (a40 == 0)
         {
             Cam* c = DAT_00b43dd8;
@@ -128,13 +129,13 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
             }
         }
         break;
-        case 0xa6b79602:
+        case kSC4MessageViewZRChange3:
         SELF->f48();
         return true;
-        case 0xcad61e00:
+        case kSC4MessageMouseScrollBegin:
         a40 = 1;
         break;
-        case 0xebff18a3:
+        case kSC4MessageOccupantGroupChanged:
         {
             IO* p = msg->f10();
             ARW ar;
@@ -148,11 +149,11 @@ bool cSC4AircraftManagerT::DoMessage(IMsg* msg)
             }
             break;
         }
-        case 0xead61e16:
+        case kSC4MessageMouseScrollEnd:
         a40 = 0;
         SELF->f48();
         return true;
-        case 0xea298d50:
+        case kSC4MessageRemoveAutomataController:
         IO* a_61 = msg->f10();
         SELF->f57(a_61);
         break;

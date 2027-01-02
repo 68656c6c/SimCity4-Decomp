@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Msg879 {
     virtual bool QI(unsigned, void**);
     virtual unsigned AddRef();
@@ -27,15 +28,15 @@ bool AMI879::DoMessage(Msg879* in)
     in->QI(0x65297976, (void**)&msg);
     if (msg == 0) return false;
     switch (msg->GetType()) {
-    case 0x26d31ec1: {
+    case kSC4MessagePostCityInit: {
         bool r = o()->Init();
         if (msg) msg->Release();
         return r;
     }
-    case 0x09d92fc3:
+    case kSC4MessageAutomataEvent:
         o()->Automaton(msg);
         break;
-    case 0x26d31ec2: {
+    case kSC4MessagePreCityShutdown: {
         bool r = o()->Shutdown();
         if (msg) msg->Release();
         return r;
@@ -48,15 +49,15 @@ bool AMI879::DoMessage(Msg879* in)
         if (msg) msg->Release();
         return r;
     }
-    case 0x8a878385:
+    case kSC4MessageAutomatonApprochingIntersection:
         o()->Railway(msg);
         break;
     case 0xc53d10aa:
         o()->ReadTuning();
         break;
-    case 0x99ef1142:
-    case 0x99ef1143:
-    case 0x99ef1146:
+    case kSC4MessageInsertOccupant:
+    case kSC4MessageRemoveOccupant:
+    case kSC4MessageMoveOccupant:
     case 0xe8bda2e7:
     case 0xe99b3d4d:
         o()->Occupant(msg);

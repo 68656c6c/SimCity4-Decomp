@@ -1,5 +1,6 @@
 #include <hash_map>
 #include <list>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -134,7 +135,7 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
                 break;
             }
         }
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
         {
             char v = g_b43ddc_006F4E90->s9();
             a38 = v;
@@ -174,8 +175,8 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
             }
             break;
         }
-        case 0x278e6003:
-        case 0x678e6e3a:
+        case kSC4MessageTerrainHeightsChanged:
+        case kSC4MessageWaterHeightsChanged:
         {
             int s[2];
             m->s9();
@@ -183,10 +184,10 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
             OWN->F1270(s);
             break;
         }
-        case 0x6695681a:
+        case kSC4MessageSimIdle:
         OWN->F4e10(m->s19());
         break;
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         {
             OWN->F4e10(5);
             int r = g_b43d5c_006F4E90->s7();
@@ -206,14 +207,14 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
             }
             break;
         }
-        case 0x86ad10ee:
+        case kSC4MessageAnimationTick:
         if (a2c == 0)
         {
             return false;
         }
         OWN->F0ec0((u32_006F4E90)m->s14() / 1000);
         break;
-        case 0x99ef1143:
+        case kSC4MessageRemoveOccupant:
         if (m->s19() == 0xa823821e)
         {
             OWN->F2ff0(m->s10());
@@ -226,7 +227,7 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
             }
         }
         break;
-        case 0x99ef1142:
+        case kSC4MessageInsertOccupant:
         if (m->s19() == 0xa823821e)
         {
             OWN->F3b70(m->s10());

@@ -1,6 +1,7 @@
 #include "cIGZMessageServer.h"
 #include "cIGZMessageTarget.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct Sub74_004929F0 : cIGZUnknown { void Shutdown(); };
 struct SubBC_004929F0 : cIGZUnknown { void Shutdown(); };
 struct PtrVec_004929F0 { int *b, *e; int *begin() { return b; } int *end() { return e; } int *Erase(int *f, int *l); void clear() { Erase(begin(), end()); } };
@@ -46,38 +47,38 @@ bool C004929F0_004929F0::Shutdown()
                 p->RemoveNotification(this, 0xc0);
             if (ms)
             {
-                ms->RemoveNotification(this, 0x99ef1140);
-                ms->RemoveNotification(this, 0x99ef1141);
-                ms->RemoveNotification(this, 0x99ef1145);
-                ms->RemoveNotification(this, 0x99ef1146);
+                ms->RemoveNotification(this, kSC4MessageCreateOccupant);
+                ms->RemoveNotification(this, kSC4MessageDestroyOccupant);
+                ms->RemoveNotification(this, kSC4MessageChangeOccupant);
+                ms->RemoveNotification(this, kSC4MessageMoveOccupant);
                 ms->RemoveNotification(this, 0xe99b3d4d);
-                ms->RemoveNotification(this, 0xe6e85114);
-                ms->RemoveNotification(this, 0x4ab04cbe);
-                ms->RemoveNotification(this, 0x4ab04cbf);
-                ms->RemoveNotification(this, 0xa6b79601);
-                ms->RemoveNotification(this, 0xa6b79602);
-                ms->RemoveNotification(this, 0xa6b79611);
-                ms->RemoveNotification(this, 0xa6b79620);
-                ms->RemoveNotification(this, 0x99ef1142);
-                ms->RemoveNotification(this, 0x99ef1143);
-                ms->RemoveNotification(this, 0x99ef1144);
-                ms->RemoveNotification(this, 0x06cdb65b);
-                ms->RemoveNotification(this, 0x2977ae2f);
-                ms->RemoveNotification(this, 0x09d8e0b6);
-                ms->RemoveNotification(this, 0xe9c86ddb);
-                ms->RemoveNotification(this, 0x49d968c4);
+                ms->RemoveNotification(this, kSC4MessageOccupantHighlightChange);
+                ms->RemoveNotification(this, kSC4MessageMultipleViewChangeBegin);
+                ms->RemoveNotification(this, kSC4MessageMultipleViewChangeEnd);
+                ms->RemoveNotification(this, kSC4MessageViewZRChange2);
+                ms->RemoveNotification(this, kSC4MessageViewZRChange3);
+                ms->RemoveNotification(this, kSC4MessageViewTChange2);
+                ms->RemoveNotification(this, kSC4MessagePostViewInit);
+                ms->RemoveNotification(this, kSC4MessageInsertOccupant);
+                ms->RemoveNotification(this, kSC4MessageRemoveOccupant);
+                ms->RemoveNotification(this, kSC4MessageShowOccupant);
+                ms->RemoveNotification(this, kSC4MessagePostViewFilterChange);
+                ms->RemoveNotification(this, kSC4MessageBuildingCompletionChange);
+                ms->RemoveNotification(this, kSC4MessageBuildingVisualStateChange);
+                ms->RemoveNotification(this, kSC4MessagePropStateChange);
+                ms->RemoveNotification(this, kSC4MessageDeferOccupantOperations);
                 ms->RemoveNotification(this, 0xc9da96ea);
                 ms->RemoveNotification(this, 0xba44eb51);
-                ms->RemoveNotification(this, 0xcad61e00);
-                ms->RemoveNotification(this, 0xead61e16);
+                ms->RemoveNotification(this, kSC4MessageMouseScrollBegin);
+                ms->RemoveNotification(this, kSC4MessageMouseScrollEnd);
                 ms->RemoveNotification(this, 0xc9f775bb);
             }
         }
         if (ms)
         {
-            ms->RemoveNotification(this, 0x26d31ec1);
-            ms->RemoveNotification(this, 0x26c63343);
-            ms->RemoveNotification(this, 0x26c63345);
+            ms->RemoveNotification(this, kSC4MessagePostCityInit);
+            ms->RemoveNotification(this, kSC4MessagePreSave);
+            ms->RemoveNotification(this, kSC4MessagePostSave);
         }
         if (m58) { m58->Release(); m58 = 0; }
         if (m64) { m64->Release(); m64 = 0; }

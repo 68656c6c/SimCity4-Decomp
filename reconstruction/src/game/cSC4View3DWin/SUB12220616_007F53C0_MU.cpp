@@ -10,6 +10,7 @@
 #include "cISC43DRender.h"
 #include "cISC4Simulator.h"
 #include "cSC4View3DWin.h"
+#include "SC4MessageIDs.h"
 
 class cSC4ProgressScreen
 {
@@ -40,42 +41,42 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
     }
     switch (type)
     {
-        case 0x06cdb65b:
+        case kSC4MessagePostViewFilterChange:
         if (renderer)
         {
             renderer->ForceFullRedraw();
         }
         break;
-        case 0x0772fad4:
+        case kSC4MessageFundsChanged:
         case 0x08dac3e7:
         case 0x08dac3e8:
         UpdateBudget();
         break;
-        case 0x0ab99380:
+        case kSC4MessageCityNameChanged:
         UpdateCityName();
         break;
-        case 0x26c63344:
+        case kSC4MessageSave:
         DoSave(static_cast<cIGZPersistDBSegment *>(message->GetVoid1()));
         break;
-        case 0x26c63343:
+        case kSC4MessagePreSave:
         RemoveAllViewInputControls(false);
         break;
-        case 0x26c63341:
+        case kSC4MessageLoad:
         DoLoad(static_cast<cIGZPersistDBSegment *>(message->GetVoid1()));
         break;
-        case 0x26d31ec0:
+        case kSC4MessagePreCityInit:
         DoPreCityInit();
         break;
-        case 0x26d31ec4:
+        case kSC4MessageCityEstablished:
         DoCityEstablished();
         break;
-        case 0x26d31ec2:
+        case kSC4MessagePreCityShutdown:
         DoPreCityShutdown();
         break;
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
         DoPostCityInit();
         break;
-        case 0x26d31ec5:
+        case kSC4MessageCityObliterated:
         DoCityObliterated();
         break;
         case 0x44778233:
@@ -87,7 +88,7 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
             Update24HourClock(time, message->GetData3());
             break;
         }
-        case 0x4a44667f:
+        case kSC4MessageProgressMessage:
         {
             cRZAutoRefCount<cIGZString> text;
             if (message->GetString(0x089b7dc8, (void **)&text.p))
@@ -102,21 +103,21 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
             }
             break;
         }
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         UpdateSimulationClock();
         UpdatePopulation();
         break;
-        case 0x4a7fb7e9:
+        case kSC4MessageSimSpeedChange:
         UpdateSpeedButtons();
         break;
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         UpdateMayorRatingBar();
         break;
-        case 0xa6b79602:
-        case 0xa6b79612:
+        case kSC4MessageViewZRChange3:
+        case kSC4MessageViewTChange3:
         if (!gRenderProperties_007F53C0->options->flag_0x39C)
         {
-            if (type == 0xa6b79602)
+            if (type == kSC4MessageViewZRChange3)
             {
                 UpdateZoomButtons();
                 AddBackgroundImageToRenderer();
@@ -130,12 +131,12 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
             }
         }
         break;
-        case 0xa6b79621:
+        case kSC4MessagePostViewRefresh:
         DoTemporarySimHiddenPause();
         break;
-        case 0x4a7fb7e2:
-        case 0xaa7fb7e0:
-        case 0xabbbca64:
+        case kSC4MessageSimHiddenPauseChange:
+        case kSC4MessageSimPauseChange:
+        case kSC4MessageCitySituationActivationChange:
         if (simulator)
         {
             cRZAutoRefCount<cIGZWinBtn> pauseButton;
@@ -147,13 +148,13 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
         }
         UpdateSpeedButtons();
         UpdateAlertBorder();
-        if (type == 0xabbbca64)
+        if (type == kSC4MessageCitySituationActivationChange)
         {
             uint32_t progress = message->GetData1();
             UpdateMissionProgress(message->GetIGZUnknown(), progress);
         }
         break;
-        case 0xaa5cf1e3:
+        case kSC4MessageEndGameForBudgetFailure:
         if (!SC4GetPopupModalDialogsSafe())
         {
             if (pendingMessages.end() == FindMessageOfType_007F53C0(pendingMessages.begin(), pendingMessages.end(), message->GetType()))
@@ -176,7 +177,7 @@ bool cSC4View3DWin::DoMessage(cIGZMessage2 *pMessage)
         GetChildWindowFromIDRecursive(0x8991ee08)->SetFlag(2, type == 0xaa1b2002);
         UpdateAlertBorder();
         break;
-        case 0xac083d7d:
+        case kSC4MessageCitySituationProgressChange:
         UpdateMissionProgress(message->GetIGZUnknown(), 1);
         break;
     }

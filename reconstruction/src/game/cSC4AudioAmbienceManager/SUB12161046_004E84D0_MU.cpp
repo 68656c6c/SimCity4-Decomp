@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct cIGZUnknown { virtual int QueryInterface(unsigned, void **); virtual int AddRef(); virtual int Release(); };
 struct cIGZMessageTarget2_004E84D0 { virtual void vfn_0x00(); };
 struct cISC4Listener_004E84D0 { virtual void vfn_0x00(); };
@@ -67,17 +68,17 @@ bool S4e_004E84D0::Init()
         if (fw)
             fw->GetSystemService(0x4fa845b, 0x652294c7, &ms);
         if (ms.p) {
-            ms.p->AddNotification(this, 0x26d31ec1);
-            ms.p->AddNotification(this, 0x26d31ec2);
+            ms.p->AddNotification(this, kSC4MessagePostCityInit);
+            ms.p->AddNotification(this, kSC4MessagePreCityShutdown);
             ms.p->AddNotification(this, 0x8a4a69c7);
-            ms.p->AddNotification(this, 0x99ef1142);
-            ms.p->AddNotification(this, 0x99ef1146);
-            ms.p->AddNotification(this, 0x99ef1143);
+            ms.p->AddNotification(this, kSC4MessageInsertOccupant);
+            ms.p->AddNotification(this, kSC4MessageMoveOccupant);
+            ms.p->AddNotification(this, kSC4MessageRemoveOccupant);
             ms.p->AddNotification(this, 0xe99b3d4d);
             ms.p->AddNotification(this, 0xe8bda2e7);
-            ms.p->AddNotification(this, 0x9d92fc3);
+            ms.p->AddNotification(this, kSC4MessageAutomataEvent);
             ms.p->AddNotification(this, 0xc53d10aa);
-            ms.p->AddNotification(this, 0x8a878385);
+            ms.p->AddNotification(this, kSC4MessageAutomatonApprochingIntersection);
             ms.p->AddNotification(this, 0x4348b111);
         }
         cIGZCOM *com = GZCOM();

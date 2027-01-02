@@ -8,6 +8,7 @@
 #include "cISC4OccupantFilter.h"
 #include "cISC4Automaton.h"
 #include "cISC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4City *DAT_00b43cec_004B0C10;
 struct cSC4ViewCamera_004B0C10 { char pad_0x00[0xc]; int zoom; char pad_0x10[0x3c - 0x10]; cS3DVector3 position; };   // zoom +0x0c, position +0x3c
@@ -73,17 +74,17 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 	case 0x69247dc7:
 		field_0x5c = true;
 		break;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		Rebuild_004B0C10();
 		break;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 	{
 		uint32_t first = message->GetData2();
 		uint32_t second = message->GetData3();
 		UpdateRegion_004B0C10(first, second);
 		break;
 	}
-	case 0x89d3e9f3:
+	case kSC4MessageNetworkOccupantUsableChange:
 	{
 		cISC4NetworkOccupant *occupant = reinterpret_cast<cISC4NetworkOccupant *>(message->GetIGZUnknown());
 		bool inserted = message->GetData1() != 0;
@@ -94,8 +95,8 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 		}
 		break;
 	}
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = (cISC4Occupant *)message->GetVoid1();
 		if (networkFilter->IsOccupantIncluded(occupant))
@@ -103,7 +104,7 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 			cISC4NetworkOccupant *network = 0;
 			if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 			{
-				if (type == 0x99ef1142)
+				if (type == kSC4MessageInsertOccupant)
 				{
 					cISC4Occupant *intersection = 0;
 					if (network->IsOfType(7))
@@ -116,12 +117,12 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 					else
 						HandleInsertNetworkOccupant_004B0C10(network);
 				}
-				else if (type == 0x99ef1143)
+				else if (type == kSC4MessageRemoveOccupant)
 					RemoveOccupant_004B0C10(network);
 				network->Release();
 			}
 		}
-		else if (type == 0x99ef1142)
+		else if (type == kSC4MessageInsertOccupant)
 		{
 			if (occupantFilter->IsOccupantIncluded(occupant))
 			{
@@ -138,7 +139,7 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 				}
 			}
 		}
-		else if (type == 0x99ef1143)
+		else if (type == kSC4MessageRemoveOccupant)
 		{
 			if (occupant->GetType() == 0xc7cc75f1 && occupant->IsOccupantGroup(0x4005))
 			{
@@ -166,7 +167,7 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 		}
 		break;
 	}
-	case 0xa6b79612:
+	case kSC4MessageViewTChange3:
 		if (!refreshSuspended)
 		{
 			cSC4ViewCamera_004B0C10 *camera = DAT_00b43dd8_004B0C10;
@@ -177,13 +178,13 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 			}
 		}
 		break;
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 		HandleViewChanged_004B0C10();
 		break;
-	case 0xcad61e00:
+	case kSC4MessageMouseScrollBegin:
 		refreshSuspended = true;
 		break;
-	case 0xead61e16:
+	case kSC4MessageMouseScrollEnd:
 		refreshSuspended = false;
 		HandleViewChanged_004B0C10();
 		break;

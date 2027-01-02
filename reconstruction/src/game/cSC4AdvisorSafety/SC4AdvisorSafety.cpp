@@ -3,6 +3,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -55,9 +56,9 @@ bool cSC4AdvisorSafety::Init(int32_t id)
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xAA1B2002);
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x69247DC4);
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x69247DC5);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x077ACCD0);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x077ACCD2);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xCA8DCDB4);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageSchoolStrike);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageHealthStrike);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageEmergencyVehicleRouteBlocked);
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xAA552F77);
 			mC0 = true;
 		}
@@ -83,9 +84,9 @@ bool cSC4AdvisorSafety::Shutdown()
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xAA1B2002);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x69247DC4);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x69247DC5);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x077ACCD0);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x077ACCD2);
-		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xCA8DCDB4);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageSchoolStrike);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageHealthStrike);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageEmergencyVehicleRouteBlocked);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xAA552F77);
 		mC0 = false;
 	}
