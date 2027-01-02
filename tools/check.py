@@ -50,11 +50,15 @@ def disasm(code, va, masked):
     return out
 
 
-def read_gamecopies(ep1, src):
+def read_gamecopies(ep1, src, text=None):
     """(27 Nov) names with a separate /O2 game-code copy (place/gamecopies.txt): a game-code
     source (src/game, src/eh; not o1, o1eh, od, icl, vc6pp, vc70) that needs the game VA is fine, because
-    build.bat renames its references to <name>$gc, bound to that VA (place/gamecopies_syms.txt)."""
+    build.bat renames its references to <name>$gc, bound to that VA (place/gamecopies_syms.txt).
+    text: the file being registered as src. In a library tree its first line gives the options, and
+    the file of that name there is the old one, or none yet."""
     st = layout.set_of(src) if src else None
+    if src and text and layout.in_lib_tree(src) and os.path.isfile(text):
+        st = layout.set_for_file(text)
     if st and st not in layout.GAMECODE_SETS:
         return {}
     gc = {}
@@ -234,6 +238,15 @@ def main():
                 if name == '.data':
                     return 'data' if va < sva + rsize else 'bss'
         return t.kind
+
+    def in_bss(va, size):
+        return any(name == '.data' and sva + rsize <= va and va + size <= sva + vsize for name, sva, vsize, raw, rsize in img.secs)
+
+    def defined_elsewhere_by_source():
+        """names that other sources define"""
+        path = os.path.join(ep1, 'symbols_src.txt')
+        rows = [l.split() for l in open(path)] if os.path.exists(path) else []
+        return {w[2] for w in rows if len(w) > 4 and w[1] == 'X' and w[4] != opts['--src']}
 
     def defined_elsewhere():
         """names that libraries, bindings or other sources define"""
@@ -615,7 +628,7 @@ def main():
     # aimed at a different copy of a helper. The link would quietly use the
     # existing definition.
     defs_at = {}
-    gamecopy = read_gamecopies(ep1, opts.get('--src'))
+    gamecopy = read_gamecopies(ep1, opts.get('--src'), opts.get('--hints'))
     # (copies other files keep local, "L" in their maps, can't be linked by name)
     local_elsewhere = set()
     srcmaps = os.path.join(ep1, 'place', 'src')
@@ -675,6 +688,19 @@ def main():
             # so sections of this name must keep their relative order
             print('      note: %s is placed by section name and position' % t.name)
 
+    # uninitialised globals of C and Intel C++ sources are COMMON symbols: no section, only a size. Left to itself the
+    # linker puts them where it likes, so the one source that defines such a variable places it ("C": objplace gives it
+    # a .bss section of its own), and any other one drops its copy ("U")
+    commons, common_drops = [], []
+    if '--src' in opts:
+        theirs = defined_elsewhere_by_source()
+        for sym in obj.symbols.values():
+            if sym.external and not sym.defined and sym.value and sym.name in bindings:
+                va = bindings[sym.name][0]
+                if in_bss(va, sym.value) and sym.name not in theirs:
+                    commons.append((va, sym.value, sym.name))
+                else:
+                    common_drops.append(sym.name)
     if '--bind' in opts:
         path = opts['--bind']
         known = read_symbols(path)
@@ -686,7 +712,7 @@ def main():
                 libdefs[name] = int(va, 16)
         new = []
         for name, (va, kind) in sorted(bindings.items(), key=lambda x: x[1]):
-            if name in defined and name not in drops:
+            if name in defined and name not in drops or any(c[2] == name for c in commons):
                 continue
             if gamecopy.get(name) == va:
                 continue
@@ -879,6 +905,10 @@ def main():
             for name, alias in sorted(set(alias_renames)):
                 if alias in bindings:
                     f.write('N %s %s\n' % (name, alias))
+            for va, _, name in sorted(commons):
+                f.write('C %s .bss$%08X\n' % (name, va))
+            for name in sorted(common_drops):
+                f.write('U %s\n' % name)
     if '--defs' in opts:
         # names this file defines: absolute symbols for them (e.g. from the
         # library placement's externs.txt) must not be written
@@ -888,6 +918,7 @@ def main():
                 names.update(sym.name for sym in t.symbols if sym.external)
         names.update(weak_names)  # an absolute symbol must not pre-empt the default
         names -= localized
+        names.update(name for _, _, name in commons)
         with open(opts['--defs'], 'a', newline='\n') as f:
             for name in sorted(names):
                 f.write('00000000 X %s  # %s\n' % (name, opts.get('--src', '')))
@@ -897,6 +928,8 @@ def main():
                 f.write('%08X %X text  # %s  %s\n' % (va, size, label, opts.get('--src', '')))
             for key, (tva, t) in sorted(placements.items(), key=lambda x: x[1][0]):
                 f.write('%08X %X %s  # %s  %s\n' % (tva, t.size, kind_at(t, tva), t.label(), opts.get('--src', '')))
+            for va, size, name in sorted(commons):
+                f.write('%08X %X bss  # %s  %s\n' % (va, size, name, opts.get('--src', '')))
 
 
 if __name__ == '__main__':

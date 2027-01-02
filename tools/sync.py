@@ -14,6 +14,8 @@ depend on changed files are deleted so that build.bat recompiles exactly those:
   include/*              -> the objects of the sources that include it, directly or not (include/stl: every object)
   flags*.rsp             -> every out/ReleaseSRT/obj/srcraw/*.obj
   tools/X.c              -> out/ReleaseSRT/X.exe
+It also writes what build.bat needs for this build: the lists of sources to compile and to place, and archives/, the
+lib.exe calls and the link lists of the libraries (tools/mklibs.py). tools/build.sh runs it before every build.
 --full forgets the manifest: everything is copied and all of those outputs are
 deleted. Source files in the build tree's src/ that reconstruction/src no longer has
 (e.g. the flat copies left by the 29 Nov move into class folders) are deleted on
@@ -31,6 +33,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout  # noqa: E402
+import mklibs  # noqa: E402
 
 D = layout.ROOT
 EP1 = layout.RECON
@@ -43,7 +46,7 @@ OBJ = os.path.join('out', 'ReleaseSRT', 'obj')
 # what the project consists of (relative to reconstruction/)
 TREES = ['scaffold', 'src', 'include', 'place', 'tools']
 FILES = ['symbols.txt', 'symbols_src.txt', 'symbols_placeholder.txt', 'decompiled.txt',
-         'build.bat', 'flags.rsp', 'flags_o1.rsp', 'flags_od.rsp', 'pefix.txt']
+         'build.bat', 'flags.rsp', 'flags_o1.rsp', 'flags_od.rsp', 'pefix.txt', 'archives.txt']
 
 
 def local_files():
@@ -78,14 +81,14 @@ def outputs_of(rel):
         return [os.path.join(OBJ, stem + '.obj')]
     # (placed objects, obj/src/X.obj, are now kept between builds: build.bat places only missing ones,
     # so everything a placement depends on must delete it here; see tools/placecache.py)
-    if d.startswith('src/') and layout.set_of(rel) and layout.is_source(base):
+    if d.startswith('src/') and layout.is_source(base):     # (also a file that was just moved away)
         return [os.path.join(OBJ, 'srcraw', stem + '.obj'), os.path.join(OBJ, 'src', stem + '.obj')]
     if d == 'place/src' and base.endswith('.map'):
         return [os.path.join(OBJ, 'src', stem + '.obj')]
     # (other headers: dependents())
     if d.startswith('include/stl') or rel in ('flags.rsp', 'flags_o1.rsp', 'flags_od.rsp'):
         return [os.path.join(OBJ, 'srcraw', '*.obj'), os.path.join(OBJ, 'src', '*.obj')]
-    if rel == 'place/gamecopies_rename.txt':
+    if rel in ('place/gamecopies_rename.txt', 'archives.txt'):      # (archives.txt: which objects get a member symbol)
         return [os.path.join(OBJ, 'src', '*.obj')]
     if d == 'tools' and base.endswith('.c'):
         return [os.path.join('out', 'ReleaseSRT', stem + '.exe')] + (
@@ -214,6 +217,7 @@ def main():
     save_prev()
     write_place_todo()
     write_compile_todo()
+    print(mklibs.write(DEST))
 
 
 def stray_sources(files):
@@ -239,24 +243,18 @@ def prune_sources(files):
 
 
 def write_place_todo():
-    """Sources whose placed object is missing, for build.bat (two lists: game-code folders, which get
-    -rename, and the rest). A cmd loop testing all ~7,600 objects on the mounted tree took 24 s; here
-    it is a directory listing. build.bat deletes the lists after use and falls back to its full loop
-    when they are absent (a build run without sync)."""
+    """Sources whose placed object is missing, for build.bat (game code gets -rename, the rest not). A cmd loop testing all ~7,600 objects on the mounted tree took 24 s; here
+    it is a directory listing. build.bat deletes the list after use."""
     have = set(f.lower() for f in os.listdir(os.path.join(DEST, OBJ, 'src'))) if os.path.isdir(os.path.join(DEST, OBJ, 'src')) else set()
     gc, other = [], []
     for p in layout.iter_sources():
         if os.path.splitext(os.path.basename(p))[0].lower() + '.obj' not in have:
             (gc if layout.set_of(p) in layout.GAMECODE_SETS else other).append(
                 os.path.relpath(p, EP1).replace('/', os.sep))
-    for name, lst in (('place_todo_gc.txt', gc), ('place_todo_other.txt', other)):
-        with open(os.path.join(DEST, name), 'w', newline='\r\n') as w:
-            w.write(''.join(x + '\n' for x in lst))
     write_place_batches(gc, other)
 
 
-# (11 Dec) compile lists for build.bat: each set's sources go to its todo file, with the
-# extensions build.bat's `for /r` loops took (game, icl, vc6pp, vc70: .cpp and .c; the others .cpp only)
+# (11 Dec) compile lists for build.bat: each set's sources go to its todo file; the extensions compiled with its flags
 COMPILE_TODO = {'game': ('o2.rsp', ('.cpp', '.c')), 'o1': ('o1.rsp', ('.cpp',)), 'eh': ('eh.rsp', ('.cpp',)),
                 'o1eh': ('o1eh.rsp', ('.cpp',)), 'od': ('od.rsp', ('.cpp',)),
                 'icl': ('icl.lst', ('.c', '.cpp')),
@@ -267,21 +265,18 @@ def write_compile_todo():
     """Sources of the build tree whose compiled object (obj/srcraw/X.obj) is missing, for build.bat:
     place_srctodo.txt, lines "<todo file> <path relative to Ep1>" (build.bat appends %~f of the path to
     obj\\todo_<todo file>, testing the object again). Its `for /r` loops testing every one of the ~13,000
-    sources with `if not exist` on the mounted tree took ~10 s of every build. Named place_* so that
-    lldcheck --prep (which drops `del place_` lines) leaves it to the real build, like the place lists;
-    build.bat deletes it after use and falls back to its loops without it."""
+    sources with `if not exist` on the mounted tree took ~10 s of every build. build.bat deletes it after use."""
     raw = os.path.join(DEST, OBJ, 'srcraw')
     have = set(f.lower() for f in os.listdir(raw)) if os.path.isdir(raw) else set()
     lines = []
-    for s in layout.SETS:
-        todo, exts = COMPILE_TODO[s]
-        top = os.path.join(DEST, 'src', s)
-        for dp, dns, fns in os.walk(top):
-            dns.sort()
-            for f in sorted(fns):
-                stem, ext = os.path.splitext(f)
-                if ext.lower() in exts and stem.lower() + '.obj' not in have:
-                    lines.append('%s %s' % (todo, os.path.relpath(os.path.join(dp, f), DEST)))
+    for p in layout.iter_sources():     # (the build tree's src/ is a copy of it by now)
+        stem, ext = os.path.splitext(os.path.basename(p))
+        if stem.lower() + '.obj' in have:
+            continue
+        todo, exts = COMPILE_TODO[layout.set_of(p)]
+        if ext.lower() not in exts:
+            sys.exit('sync: %s: a %s file is not compiled with these flags' % (layout.rel_src(p), ext))
+        lines.append('%s %s' % (todo, os.path.relpath(p, EP1)))
     with open(os.path.join(DEST, 'place_srctodo.txt'), 'w', newline='\r\n') as w:
         w.write(''.join(x + '\n' for x in lines))
 
@@ -297,13 +292,14 @@ def write_place_batches(gc, other):
              '-align1', '.text$x', '-align1', '.xdata$x']
     maps = set(f.lower() for f in os.listdir(os.path.join(EP1, 'place', 'src')))
     lines = []
+    table = mklibs.table()
     for lst, extra in ((gc, ['-rename', 'place\\gamecopies_rename.txt']), (other, [])):
         for src in lst:
             stem = os.path.splitext(os.path.basename(src.replace('\\', '/')))[0]
             args = ['out\\ReleaseSRT\\obj\\srcraw\\%s.obj' % stem, 'out\\ReleaseSRT\\obj\\src\\%s.obj' % stem]
             if (stem + '.map').lower() in maps:
                 args.append('place\\src\\%s.map' % stem)
-            lines.append('\t'.join(args + drops + extra))
+            lines.append('\t'.join(args + drops + extra + mklibs.member_args(os.path.join(EP1, src), table)))
     libs = []
     align = [x for sec in ('.text$', '.rdata$', '.data$', '.data1$', '.bss$') for x in ('-align1', sec)]
     for f in sorted(os.listdir(os.path.join(EP1, 'place', 'libs'))):
@@ -311,7 +307,7 @@ def write_place_batches(gc, other):
             stem = f[:-4]
             libs.append('\t'.join(['out\\ReleaseSRT\\obj\\libsrc\\%s.obj' % stem,
                                    'out\\ReleaseSRT\\obj\\libs\\%s.obj' % stem,
-                                   'place\\libs\\%s' % f] + align))
+                                   'place\\libs\\%s' % f] + align + mklibs.placed_args(stem, table)))
     for name, lst in (('place_batch.txt', lines), ('place_libs.txt', libs)):
         with open(os.path.join(DEST, name), 'w', newline='\r\n') as w:
             w.write(''.join(x + '\n' for x in lst))

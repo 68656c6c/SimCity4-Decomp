@@ -1,4 +1,8 @@
-"""Fast pre-check link: link the placed objects with lld-link and compare with the reference.
+"""SWITCHED OFF (2 Jan 2027): it links plain objects, but the program is linked from libraries (tools/mklibs.py), and a clash of names
+that stops link 7.10 there would go unnoticed here. To use it again, teach write_link() the archives/ of the build tree and test
+it against tools/build.sh. What it did:
+
+Fast pre-check link: link the placed objects with lld-link and compare with the reference.
 
     python tools/lldcheck.py [--prep] [--accept] [--full] [--keep N] [-q]
 
@@ -895,6 +899,8 @@ def fold_candidates(chunks, foldsel):
 
 def main():
     global QUIET
+    print('PRECHECK ERROR: lldcheck links plain objects, but the program is linked from libraries: use tools/build.sh')
+    sys.exit(2)
     args = sys.argv[1:]
     QUIET = '-q' in args
     keep = 12

@@ -230,7 +230,7 @@ def side(top, sources, texts, inc_ref):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         with open(d, 'wb') as f:
             f.write(texts[p])
-        why = flagcheck.problem(d, must_be_strict=p[len(SRC):].split('/')[0] in flagcheck.STRICT_SETS)
+        why = flagcheck.problem(d, must_be_strict=layout.set_of(p) in flagcheck.STRICT_SETS)
         if why:
             raise Fail('%s: %s' % (p, why))
 
@@ -240,7 +240,7 @@ def compile_side(top, sources, jobs):
     win = 'C:\\SimCity4\\' + os.path.relpath(top, layout.BUILDROOT).replace('/', '\\')
     by = collections.defaultdict(list)
     for p in sources:
-        by[p[len(SRC):].split('/')[0]].append(p[len('reconstruction/'):].replace('/', '\\'))
+        by[layout.set_of(p)].append(p[len('reconstruction/'):].replace('/', '\\'))
     work = [(s, q[i:i + CHUNK]) for s, q in by.items() for i in range(0, len(q), CHUNK)]
 
     def run(a):
@@ -368,7 +368,7 @@ def compare(ref, files, jobs, keep, say, only=None):
             if p not in ea and p not in eb:
                 o = os.path.join('srcraw', os.path.splitext(os.path.basename(p))[0] + '.obj')
                 work.append((p, os.path.join(top, 'a', o), os.path.join(top, 'b', o),
-                             p[len(SRC):].split('/')[0] in layout.GAMECODE_SETS))
+                             layout.set_of(p) in layout.GAMECODE_SETS))
         say('comparing')
         tables = old_tables(ref)
         if len(work) > 60 and jobs > 1:

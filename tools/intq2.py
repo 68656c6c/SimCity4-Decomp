@@ -16,29 +16,21 @@ picks the flag set, "// flags: o1" -> src/o1/, "// flags: eh" -> src/eh/, "// fl
 -> src/o1eh/, "// flags: od" -> src/od/ (built with flags_od.rsp: /Od), icl, vc6pp, vc70, and no
 flags line -> src/game/; <Class> is the class most of its matched functions belong to
 (layout's heuristic over their VAs; _unsorted when none). <name> is a basename and must be
-unique across all of src/; a source that already exists keeps its folder.
+unique across all of src/; a source that already exists keeps its folder. Where the neighbours have
+been moved to a library tree (src/GZFrame/...), a new source goes to that folder instead.
 Results go to work/intq.log; per-file logs to work/intq_<stem>.log.
 Every 10th successful build and the end of a run are followed by a full-placement build (every
 placed object deleted first) that must also be IDENTICAL; INTQ_FULLCHECK=N changes the period, 0 turns
 it off. A disagreement stops the run (work/intq_fullcheck.log).
-INTQ_PRECHECK=1 puts a fast pre-check before every build (tools/lldcheck.py --prep: build.bat's
-compile and placement, then lld-link, ~15-30 s instead of the ~200 s MSVC build): a pre-check that
-is not IDENTICAL fails the batch like a failed build (restore, bisect), and only an IDENTICAL one
-is followed by the MSVC build, which stays the authority. A single file the pre-check fails is
-confirmed with the MSVC build (INTQ_PRECHECK_CONFIRM=0: not). INTQ_PRECHECK=shadow runs both on
-every build, uses the MSVC verdict and logs whether they agree. Default: off (work/lld/README.md).
-Moving functions between sources (28 Dec, serial mode only): queue the source that gives them up
+Moving functions between sources (28 Dec): queue the source that gives them up
 ("dec/x.cpp:!Old.cpp") together with the files that take them; detected from what each file matches,
 integrated or restored as one group. See plan_moves.
 A single file whose build failed is recorded in work/intq_bad.tsv (stem, sha1 of the source,
 reason); later runs skip a file with a recorded sha1 (INTQ_RETRY_BAD=1 tries it again).
 
-The above is the serial procedure (INTQ_MODE=serial). Since 12 Dec the default is FAST MODE (see the
-comment block above fast_main): parallel dec.sh prechecks and queue hygiene, journal snapshots, an
-lld pre-check gate per batch, MSVC links of hard-linked snapshots in the background, one final
-full-placement MSVC build. Env: INTQ_MODE, INTQ_JOBS (6), INTQ_MSVC_JOBS (2), INTQ_BATCH (32, start),
-INTQ_BATCH_MIN (8) / INTQ_BATCH_MAX (128), INTQ_FULLCHECK (fast: periodic only when set; 0 = the
-final check is a plain build), INTQ_PRECHECK_CONFIRM (0: no MSVC confirmation of single failures).
+This serial procedure is the only one since the program is linked from libraries (2 Jan 2027). Fast mode (12 to 31 Dec: lld-link
+as a gate, MSVC links in the background) links plain objects, so it is switched off; INTQ_MODE and INTQ_PRECHECK are ignored
+with a message. Env: INTQ_BATCH (32), INTQ_FULLCHECK (10, above).
 """
 import glob
 import hashlib
@@ -64,13 +56,15 @@ SNAP = os.path.join(D, 'work', 'intq2_snap')
 # after checking that the pid in it is gone and the build is IDENTICAL.
 LOCK = os.path.join(D, 'work', '.intq2.lock')
 # lld pre-check before each build (module docstring): '1' gate, 'shadow' both, else off
-PRECHECK = os.environ.get('INTQ_PRECHECK', '0').strip().lower()
+PRECHECK = '0'
 PRECHECK_CONFIRM = os.environ.get('INTQ_PRECHECK_CONFIRM', '1') != '0'
 # single files whose build failed: stem, sha1 of the source, reason (skipped later unless INTQ_RETRY_BAD=1)
 BAD = os.path.join(D, 'work', 'intq_bad.tsv')
 RETRY_BAD = os.environ.get('INTQ_RETRY_BAD', '0') == '1'
-# Fast mode (12 Dec, the default; INTQ_MODE=serial is the procedure above, unchanged). See FAST MODE below.
-FAST = os.environ.get('INTQ_MODE', 'fast').strip().lower() != 'serial'
+# Fast mode (12 Dec). See FAST MODE below.
+# (2 Jan 2027) OFF, and so is the lld pre-check: both judge a link of plain objects, and the program is linked from libraries
+# (tools/mklibs.py), where a clash of names stops link 7.10 although lld-link says IDENTICAL. main() says so when one is asked for.
+FAST = False
 MSVC_JOBS = max(1, int(os.environ.get('INTQ_MSVC_JOBS', '8')))   # background MSVC links at once
 PJOBS = max(1, int(os.environ.get('INTQ_JOBS', '12')))            # dec.sh checks at once
 # (11 Dec) no MSVC confirmation of a single failure that lld pins on the file itself (fsplit/fprocess)
@@ -413,6 +407,8 @@ class Item:
             self.old = layout.rel_src(have)[len('src/'):]        # e.g. o1/cRZFile/RZFile.cpp
             cls = self.old.split('/')[-2] if self.old.count('/') >= 2 else layout.UNSORTED
             self.full = '%s/%s/%s' % (self.set, cls, os.path.basename(self.old))
+            if layout.in_lib_tree(self.old):    # a library tree (layout A): the folder does not name the flags
+                self.full = self.old
         else:   # provisional until precheck knows the matched functions (set_class)
             self.full = layout.dest_for(self.flags, self.name, None)[len('src/'):]
         self.map = os.path.splitext(os.path.basename(self.name))[0] + '.map'
@@ -429,6 +425,9 @@ class Item:
         strong, weak = classes()
         cls = layout.class_for_vas([va for va, _ in found], strong, dict(found), weak)
         self.full = layout.dest_for(self.flags, self.name, cls)[len('src/'):]
+        tree = layout.tree_for_vas([va for va, _ in found]) if layout.lib_trees() else None
+        if tree:    # (the library its neighbours were moved to, layout A)
+            self.full = '%s/%s' % (tree[len('src/'):], self.name)
 
     def logpath(self):
         return os.path.join(D, 'work', 'intq_%s.log' % self.stem)
@@ -2165,6 +2164,9 @@ def main():
         else:
             specs.append(a)
     open(LOG, 'w').close()
+    asked = [k for k in ('INTQ_MODE', 'INTQ_PRECHECK') if os.environ.get(k, '').strip().lower() not in ('', '0', 'serial')]
+    if asked:
+        log('MODE  serial: %s ignored, fast mode and the lld pre-check cannot link libraries' % ' and '.join(asked))
     items = [Item(s) for s in specs]
     if FAST:
         t0 = time.time()

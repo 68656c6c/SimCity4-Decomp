@@ -37,6 +37,12 @@
  *                  "R <symbol>"  removes the section that defines <symbol>
  *                  and makes <symbol> undefined, so that another object's
  *                  definition (a placed library's) is used instead.
+ *                  "C <symbol> <section name>"  gives a COMMON symbol (an
+ *                  uninitialised global, which the linker would otherwise
+ *                  allocate where it likes) a .bss section of its own.
+ *   -member name:   defines the external absolute symbol <name>, which nothing
+ *                   else uses: /INCLUDE:<name> then takes this object out of a
+ *                   library, whatever it defines itself (tools/mklibs.py).
  *   -align1 prefix: sections whose (new) name starts with prefix get 1-byte
  *                   alignment.
  *
@@ -170,6 +176,73 @@ static void remove_section(int num)
 	/* (and the linker reads a .drectve by its name, removed or not) */
 	if (memcmp(secs[num - 1].Name, ".data1", 6) == 0 || memcmp(secs[num - 1].Name, ".drectve", 8) == 0)
 		memcpy(secs[num - 1].Name, ".rmv\0\0\0\0", 8);
+}
+
+/* insert n zero bytes at offset at of the object and move the file offsets of what follows.
+   Pointers into the object are void afterwards. */
+static void insert_bytes(DWORD at, DWORD n)
+{
+	IMAGE_FILE_HEADER *fh;
+	IMAGE_SECTION_HEADER *secs;
+	int i;
+
+	g_obj = (unsigned char *)realloc(g_obj, g_size + n);
+	memmove(g_obj + at + n, g_obj + at, g_size - at);
+	memset(g_obj + at, 0, n);
+	g_size += n;
+	fh = (IMAGE_FILE_HEADER *)g_obj;
+	secs = (IMAGE_SECTION_HEADER *)(g_obj + sizeof(*fh) + fh->SizeOfOptionalHeader);
+	if (fh->PointerToSymbolTable >= at)
+		fh->PointerToSymbolTable += n;
+	for (i = 0; i < fh->NumberOfSections; i++) {
+		if (secs[i].PointerToRawData >= at)
+			secs[i].PointerToRawData += n;
+		if (secs[i].PointerToRelocations >= at)
+			secs[i].PointerToRelocations += n;
+		if (secs[i].PointerToLinenumbers >= at)
+			secs[i].PointerToLinenumbers += n;
+	}
+}
+
+/* "-member": append an external absolute symbol called name */
+static void add_member_symbol(const char *name)
+{
+	IMAGE_FILE_HEADER *fh = (IMAGE_FILE_HEADER *)g_obj;
+	DWORD strtab = fh->PointerToSymbolTable + fh->NumberOfSymbols * IMAGE_SIZEOF_SYMBOL;
+	DWORD old_len = *(DWORD *)(g_obj + strtab), len = (DWORD)strlen(name);
+	IMAGE_SYMBOL *sym;
+
+	insert_bytes(strtab, IMAGE_SIZEOF_SYMBOL);
+	fh = (IMAGE_FILE_HEADER *)g_obj;
+	sym = (IMAGE_SYMBOL *)(g_obj + strtab);
+	fh->NumberOfSymbols++;
+	sym->N.Name.Long = old_len + g_newstr_len;
+	g_newstr = (char *)realloc(g_newstr, g_newstr_len + len + 1);
+	memcpy(g_newstr + g_newstr_len, name, len + 1);
+	g_newstr_len += len + 1;
+	sym->SectionNumber = IMAGE_SYM_ABSOLUTE;
+	sym->StorageClass = IMAGE_SYM_CLASS_EXTERNAL;
+}
+
+/* "C": turn COMMON symbol i into the start of a new uninitialised section called name */
+static void place_common(long i, const char *name)
+{
+	IMAGE_FILE_HEADER *fh = (IMAGE_FILE_HEADER *)g_obj;
+	IMAGE_SECTION_HEADER *sec;
+	IMAGE_SYMBOL *sym;
+	DWORD at = sizeof(*fh) + fh->SizeOfOptionalHeader + fh->NumberOfSections * sizeof(*sec);
+
+	insert_bytes(at, sizeof(*sec));
+	fh = (IMAGE_FILE_HEADER *)g_obj;
+	fh->NumberOfSections++;
+	sec = (IMAGE_SECTION_HEADER *)(g_obj + at);
+	sym = (IMAGE_SYMBOL *)(g_obj + fh->PointerToSymbolTable) + i;
+	set_name(sec, name);
+	sec->SizeOfRawData = sym->Value;
+	sec->Characteristics = IMAGE_SCN_CNT_UNINITIALIZED_DATA | IMAGE_SCN_MEM_READ | IMAGE_SCN_MEM_WRITE |
+	                       IMAGE_SCN_ALIGN_1BYTES;
+	sym->SectionNumber = (SHORT)fh->NumberOfSections;
+	sym->Value = 0;
 }
 
 /* index of the symbol called name that is defined or COMMON, or -1 */
@@ -384,7 +457,7 @@ static int place(int argc, char **argv)
 	IMAGE_FILE_HEADER *fh;
 	IMAGE_SECTION_HEADER *secs;
 	char line[4096], name[2048], symname[2048], buf[9];
-	const char *prefixes[16];
+	const char *prefixes[16], *member = 0;
 	int nprefix = 0, i, num, renamed = 0, aligned = 0, removed = 0;
 	DWORD strtab, old_len;
 
@@ -443,6 +516,10 @@ static int place(int argc, char **argv)
 			fclose(f);
 			continue;
 		}
+		if (strcmp(argv[i], "-member") == 0 && i + 1 < argc) {
+			member = argv[++i];
+			continue;
+		}
 		if (strcmp(argv[i], "-noicf") == 0) {
 			g_noicf = 1;
 			continue;
@@ -498,6 +575,18 @@ static int place(int argc, char **argv)
 					fprintf(stderr, "objplace: %s: no symbol %s\n", argv[1], symname);
 					return 1;
 				}
+				continue;
+			}
+			if (sscanf(line, "C %2047s %2047s", symname, name) == 2) {
+				long k = find_symbol(symname);
+				if (k < 0 || ((IMAGE_SYMBOL *)(g_obj + fh->PointerToSymbolTable))[k].SectionNumber != IMAGE_SYM_UNDEFINED) {
+					fprintf(stderr, "objplace: %s: no COMMON symbol %s\n", argv[1], symname);
+					return 1;
+				}
+				place_common(k, name);
+				fh = (IMAGE_FILE_HEADER *)g_obj;
+				secs = (IMAGE_SECTION_HEADER *)(g_obj + sizeof(*fh) + fh->SizeOfOptionalHeader);
+				renamed++;
 				continue;
 			}
 			if (sscanf(line, "N %2047s %2047s", symname, name) == 2) {
@@ -745,6 +834,11 @@ static int place(int argc, char **argv)
 				break;
 			}
 		}
+	}
+
+	if (member) {
+		add_member_symbol(member);
+		fh = (IMAGE_FILE_HEADER *)g_obj;
 	}
 
 	/* the string table is the last part of an object: extend it in place */

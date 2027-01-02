@@ -33,9 +33,9 @@ class Sets(unittest.TestCase):
         self.assertEqual(set(flagcheck.STRICT_SETS), set(OTHER_COMPILERS))
         bat, dec = read('reconstruction', 'build.bat'), read('tools', 'dec.sh')
         for s in OTHER_COMPILERS:
-            for text in ('if exist src\\%s for /r' % s, 'do call :%ssrc %%%%f' % s, '/sub %ssrc %%%%f' % s, '\n:sub_%ssrc\n' % s, '\n:%ssrc\n' % s):
+            for text in ('if exist %%OBJ%%\\todo_%s.lst ' % s, 'do call :%ssrc %%%%f' % s, '/sub %ssrc %%%%f' % s, '\n:sub_%ssrc\n' % s, '\n:%ssrc\n' % s):
                 self.assertIn(text, bat)
-            self.assertRegex(bat, r'for %%%%s in \([^)]*\b%s\b[^)]*\) do' % s)
+            self.assertEqual(sync.COMPILE_TODO[s], ('%s.lst' % s, ('.c', '.cpp')))
             self.assertIn('dec_template_%s.bat' % s, dec)
             self.assertTrue(os.path.isfile(os.path.join(ROOT, 'tools', 'dec_template_%s.bat' % s)))
 

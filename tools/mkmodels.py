@@ -13,9 +13,13 @@ same name (MSVC groups overloads in the vtable, which would move slots).
 Rerun after editing CANON or UPGRADES, then check with tools/modelcheck.py."""
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import layout  # noqa: E402
 
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CANON = 'reconstruction/src/o1/cWinC152/F184_winc152.cpp'
+CANON = 'reconstruction/' + layout.rel_src(layout.find_source('F184_winc152.cpp') or '')     # (its folder can change: layout A)
 OUT = os.path.join(D, 'reconstruction', 'include', 'models')
 
 # (class, placeholder declaration, replacement declaration)

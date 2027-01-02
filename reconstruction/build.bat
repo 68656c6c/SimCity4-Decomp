@@ -16,24 +16,24 @@ set STLP=C:\SimCity4\ThirdParty\STLport-4.6.0
 rem Scion (community reimplementation of the Gonzo/Rizzo framework, LGPL-2.1+);
 rem the framework libraries were built with /O1 (functions packed, unaligned)
 set SCION=C:\SimCity4\ThirdParty\scion
-rem The build is incremental: tools/vmsync.py deletes the objects whose sources
+rem tools/sync.py prepares every build (tools/build.sh runs it): the lists of what to compile and to place, and archives\.
+rem The build is incremental: tools/sync.py deletes the objects whose sources
 rem changed (obj\text, obj\srcraw, data.obj, header_pad.obj), and only missing
 rem objects are compiled. Library placement is redone on every build, from obj\libsrc.
 rem Source placement (obj\src) is incremental since 6 Nov: only missing placed objects
 rem are made; tools/sync.py deletes those whose source, map, compiled object or relevant
 rem drops/hhdrops names changed (tools/placecache.py). Before, objplace ran on all ~7,600
 rem source objects on every build, most of a 2-3 minute one-file build.
+for %%f in (place_srctodo.txt place_batch.txt place_libs.txt archives\link.rsp) do if not exist %%f (
+  echo error: %%f is missing: run tools/sync.py before every build, or use tools/build.sh
+  goto fail
+)
 for %%d in (text textnew src srcraw libsrc libs) do if not exist %OBJ%\%%d mkdir %OBJ%\%%d
 del /q %OBJ%\libs\*.obj %OBJ%\textnew\*.obj 2>nul
 
 for %%t in (pefix mksyms objplace) do (
   if not exist %OUT%\%%t.exe cl /nologo /O2 /Fe%OUT%\%%t.exe /Fo%OBJ%\%%t.obj tools\%%t.c >nul || goto fail
 )
-
-rem absolute symbols for code and data that source code references but does not define
-rem (symbols_src.txt reserves the names decompiled sources define themselves; names
-rem at scaffold chunk starts resolve to the chunk instead, place\alias.rsp, tools/mkalias.py)
-%OUT%\mksyms.exe %OBJ%\syms.obj place\alias_reserve.txt symbols_src.txt symbols.txt place\libs\externs.txt place\gamecopies_syms.txt symbols_placeholder.txt >nul || goto fail
 
 rem scaffold (inline-asm chunks and verbatim data); a full compile takes ~10 s.
 rem Chunks and blob pieces start at arbitrary addresses, so they get 1-byte alignment.
@@ -97,15 +97,9 @@ if not exist %OBJ%\libsrc\icl5.done call :icllibs || goto fail
 rem Placed sections get 1-byte alignment: the original has some at addresses
 rem their compiled alignment does not allow (e.g. STLport COMDATs at odd addresses).
 rem (tools/sync.py writes place_libs.txt and place_batch.txt, one object per line, for objplace -batch:
-rem 12 processes share the lines. Without them, one objplace run per object as before.)
-if exist place_libs.txt (
-  %OUT%\objplace.exe -batch place_libs.txt 12 >nul || goto fail
-  del place_libs.txt
-) else (
-  for %%f in (place\libs\*.map) do (
-    %OUT%\objplace.exe %OBJ%\libsrc\%%~nf.obj %OBJ%\libs\%%~nf.obj %%f -align1 .text$ -align1 .rdata$ -align1 .data$ -align1 .data1$ -align1 .bss$ >nul || goto fail
-  )
-)
+rem 12 processes share the lines.)
+%OUT%\objplace.exe -batch place_libs.txt 12 >nul || goto fail
+del place_libs.txt
 
 rem decompiled sources, compiled with the flags recovered for the game code
 rem (/O2 spelled out without /Gy keeps them out of COMDATs, so /OPT:REF never drops them)
@@ -113,30 +107,12 @@ rem framework library code (0x870000-0x9E0000) was built with /O1 (src\o1), here
 rem also without /Gy; functions the original compiled with C++ exception handling
 rem are in src\eh and src\o1eh (/EHsc). Only sources without an object compile.
 rem The /O2 game code is in src\game. Every set is grouped in class folders,
-rem src\<set>\<Class>\<file> (tools/layout.py), so the loops recurse (for /r); objects are
-rem named by basename, which is why basenames must be unique across src.
+rem src\<set>\<Class>\<file>; the sources of a library are in its tree, src\<original path>\<file>, where
+rem the first line of the file gives the set (tools/layout.py); objects are named by basename, which is why basenames must be unique across src.
 del %OBJ%\todo_*.rsp.* %OBJ%\todo_*.lst %OBJ%\pcl_plan.txt 2>nul
 del %OBJ%\todo_*.rsp 2>nul
-rem (11 Dec) tools/sync.py lists the sources whose object is missing in place_srctodo.txt ("<todo file>
-rem <path>"; each is tested again, so a list a build already used is harmless); the loops below test
-rem all ~13,000 on the mounted tree, which took ~10 s, and run only without it
-if not exist place_srctodo.txt goto srcscan
+rem place_srctodo.txt (tools/sync.py): the sources whose object is missing, "<todo file> <path>"; each is tested again
 for /f "usebackq tokens=1,*" %%a in ("place_srctodo.txt") do if not exist %OBJ%\srcraw\%%~nb.obj echo %%~fb>>%OBJ%\todo_%%a
-goto srclisted
-:srcscan
-if exist src\game for /r src\game %%f in (*.cpp *.c) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o2.rsp
-if exist src\o1 for /r src\o1 %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o1.rsp
-if exist src\eh for /r src\eh %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_eh.rsp
-if exist src\o1eh for /r src\o1eh %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o1eh.rsp
-rem functions the original built without optimization (/Od: STLport helpers) are in src\od
-if exist src\od for /r src\od %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_od.rsp
-rem code the original built with Intel C++ 6.0 (src\icl; first line "// flags: icl [options]")
-if exist src\icl for /r src\icl %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_icl.lst
-rem the sound library: Visual C++ 6.0 with the Processor Pack's back end (src\vc6pp; first line "// flags: vc6pp [options]"; 29 Dec)
-if exist src\vc6pp for /r src\vc6pp %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6pp.lst
-rem code only Visual C++ .NET 2002 reproduces (src\vc70; first line "// flags: vc70 [options]"; sound code, 28 Dec)
-if exist src\vc70 for /r src\vc70 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc70.lst
-:srclisted
 rem (11 Dec) Parallel compile: cl 13.10 has no /MP, so with PCL_MIN (default 150) or more new sources
 rem the lists go to tools\pcl.ps1, which splits each rsp into chunks compiled by concurrent cl
 rem processes with the same flags (objects are named by basename, unique across src, so chunks
@@ -174,7 +150,6 @@ if exist %OBJ%\todo_vc6pp.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6p
 if exist %OBJ%\todo_vc70.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc70.lst") do (echo C call "%~f0" /sub vc70src %%f)>>%OBJ%\pcl_plan.txt
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\pcl.ps1 %OBJ%\pcl_plan.txt %PCL_JOBS% || goto fail
 :compiled
-rem (lldcheck --prep drops this line: the real build after it uses the list too)
 del place_srctodo.txt 2>nul
 rem their string literals, constants, vtables and compiler-generated functions go
 rem to the original addresses (place\src is written by tools/check.py); names the
@@ -182,39 +157,23 @@ rem build defines elsewhere (place\drops.txt, tools/mkdrops.sh) drop unplaced co
 rem in every object, with or without a map
 rem game-code objects (src\game, src\eh) also bind names the original has a
 rem separate game-code copy of to that copy (place\gamecopies.txt)
-rem (tools/sync.py lists the sources whose placed object is missing; without the lists, test every one)
-if not exist place_batch.txt goto onebyone
+rem (place_batch.txt: the sources whose placed object is missing)
 %OUT%\objplace.exe -batch place_batch.txt 12 >nul || goto fail
-del place_batch.txt place_todo_gc.txt place_todo_other.txt 2>nul
-goto placed
-:onebyone
-if exist place_todo_gc.txt goto placelists
-type nul > place_todo_gc.txt
-type nul > place_todo_other.txt
-for %%s in (game eh) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_gc.txt
-for %%s in (o1 o1eh od icl vc6pp vc70) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_other.txt
-:placelists
-for /f "usebackq delims=" %%f in ("place_todo_gc.txt") do (
-  if exist place\src\%%~nf.map (
-    %OUT%\objplace.exe %OBJ%\srcraw\%%~nf.obj %OBJ%\src\%%~nf.obj place\src\%%~nf.map -drops place\drops.txt -hhdrops place\hhdrops.txt -noicf -rename place\gamecopies_rename.txt >nul || goto fail
-  ) else (
-    %OUT%\objplace.exe %OBJ%\srcraw\%%~nf.obj %OBJ%\src\%%~nf.obj -drops place\drops.txt -hhdrops place\hhdrops.txt -noicf -rename place\gamecopies_rename.txt >nul || goto fail
-  )
-)
-if exist place_todo_other.txt for /f "usebackq delims=" %%f in ("place_todo_other.txt") do (
-  if exist place\src\%%~nf.map (
-    %OUT%\objplace.exe %OBJ%\srcraw\%%~nf.obj %OBJ%\src\%%~nf.obj place\src\%%~nf.map -drops place\drops.txt -hhdrops place\hhdrops.txt -noicf >nul || goto fail
-  ) else (
-    %OUT%\objplace.exe %OBJ%\srcraw\%%~nf.obj %OBJ%\src\%%~nf.obj -drops place\drops.txt -hhdrops place\hhdrops.txt -noicf >nul || goto fail
-  )
-)
-del place_todo_gc.txt place_todo_other.txt 2>nul
-:placed
+del place_batch.txt 2>nul
+
+rem absolute symbols for code and data that source code references but does not define
+rem (symbols_src.txt reserves the names decompiled sources define themselves; names
+rem at scaffold chunk starts resolve to the chunk instead, place\alias.rsp, tools/mkalias.py)
+rem After the placement, because placeholders (address 0) of names that an object defines are left out: with those,
+rem the linker stops or crashes as soon as the object comes from a library (see tools\mksyms.c)
+%OUT%\mksyms.exe %OBJ%\syms.obj -own %OBJ%\libs\*.obj -own %OBJ%\src\*.obj place\alias_reserve.txt symbols_src.txt symbols.txt place\libs\externs.txt place\gamecopies_syms.txt symbols_placeholder.txt >nul || goto fail
 
 rc /fo %OBJ%\simcity4.res scaffold\simcity4.rc || goto fail
 
-set SRCOBJ=
-if exist %OBJ%\src\*.obj set SRCOBJ=%OBJ%\src\*.obj
+rem the libraries: archives\ (tools/mklibs.py) has the lib.exe calls and sets ARCHIVES (the .lib files and their members), LIBOBJ and SRCOBJ
+rem (what belongs to no library, such as the game's own code, stays an object)
+call archives\libs.bat || goto fail
+call archives\names.bat
 rem (data.obj before the libraries: sections are ordered by first mention, and libs also use .data1)
 link /nologo /NODEFAULTLIB /ENTRY:SynthesisMatrix /SUBSYSTEM:WINDOWS /FIXED /INCREMENTAL:NO ^
   /OPT:REF /OPT:ICF /FILEALIGN:0x1000 /SAFESEH:NO /MAP:%OUT%\linked.map /OUT:%OUT%\linked.exe ^
@@ -242,7 +201,7 @@ link /nologo /NODEFAULTLIB /ENTRY:SynthesisMatrix /SUBSYSTEM:WINDOWS /FIXED /INC
   @place\alias68.rsp @place\alias69.rsp @place\alias70.rsp @place\alias71.rsp ^
   @place\alias72.rsp @place\alias73.rsp @place\alias74.rsp @place\alias75.rsp ^
   @place\alias76.rsp @place\alias77.rsp @place\alias78.rsp @place\alias79.rsp ^
-  %OBJ%\header_pad.obj %OBJ%\text\*.obj %OBJ%\data.obj %OBJ%\libs\*.obj %SRCOBJ% %OBJ%\syms.obj ^
+  %OBJ%\header_pad.obj %OBJ%\text\*.obj %OBJ%\data.obj %LIBOBJ% %SRCOBJ% %ARCHIVES% %OBJ%\syms.obj ^
   %OBJ%\simcity4.res || goto fail
 %OUT%\pefix.exe %OUT%\linked.exe "%OUT%\SimCity 4.exe" pefix.txt >nul || goto fail
 echo BUILD OK

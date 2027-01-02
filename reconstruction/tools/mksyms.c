@@ -6,7 +6,7 @@
  * as an absolute symbol (section number IMAGE_SYM_ABSOLUTE); the linker then
  * resolves calls and data references to exactly the original address.
  *
- * usage: mksyms syms.obj symbols.txt [more.txt ...]
+ * usage: mksyms syms.obj [-own objects\*.obj ...] symbols.txt [more.txt ...]
  *   Each line: "<hex VA> <F|D> <linker name>", '#' starts a comment.
  *   F marks code (call/jmp targets), D marks data, X reserves a name that
  *   decompiled source defines itself: no symbol is written for it, and later
@@ -14,6 +14,12 @@
  *   fix-ups against an absolute symbol as if its value were an RVA but DIR32
  *   fix-ups as a plain VA, so code symbols are written as RVAs (VA - image
  *   base). Taking the address of an F symbol therefore needs a constant cast.
+ *   -own <pattern>: the objects that will be linked. A placeholder (address 0,
+ *   for names only discarded code mentions) is left out when one of them defines
+ *   the name: next to a library member with the same COMDAT, link 7.10 reports
+ *   LNK2005 for such a pair, or crashes in LIB::Search when an object given
+ *   directly has the COMDAT as well. An absolute symbol with an address is always
+ *   written, so a real clash stays an error.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -71,6 +77,92 @@ static void remember(const char *name)
 	g_seen[i] = _strdup(name);
 }
 
+/* open-addressing set of the names the linked objects define (-own) */
+#define OWN_SIZE (1 << 21)
+static char *g_own[OWN_SIZE];
+static long g_nown, g_skipped;
+
+static int own(const char *name, int add)
+{
+	unsigned long i = hash_name(name) & (OWN_SIZE - 1);
+	while (g_own[i]) {
+		if (strcmp(g_own[i], name) == 0)
+			return 1;
+		i = (i + 1) & (OWN_SIZE - 1);
+	}
+	if (add) {
+		if (++g_nown > OWN_SIZE / 4 * 3) {
+			fprintf(stderr, "mksyms: too many names\n");
+			exit(1);
+		}
+		g_own[i] = _strdup(name);
+	}
+	return 0;
+}
+
+static void read_object(const char *path)
+{
+	IMAGE_FILE_HEADER *fh;
+	IMAGE_SYMBOL *sym;
+	char *d, *strtab, shortname[9];
+	long size;
+	DWORD i;
+	FILE *f = fopen(path, "rb");
+
+	if (!f) {
+		fprintf(stderr, "mksyms: cannot open %s\n", path);
+		exit(1);
+	}
+	fseek(f, 0, SEEK_END);
+	size = ftell(f);
+	fseek(f, 0, SEEK_SET);
+	d = (char *)malloc(size + 1);
+	if (size < (long)sizeof(*fh) || fread(d, 1, size, f) != (size_t)size) {
+		fprintf(stderr, "mksyms: cannot read %s\n", path);
+		exit(1);
+	}
+	fclose(f);
+	d[size] = 0;
+	fh = (IMAGE_FILE_HEADER *)d;
+	if (fh->Machine != IMAGE_FILE_MACHINE_I386 ||
+	    fh->PointerToSymbolTable + fh->NumberOfSymbols * IMAGE_SIZEOF_SYMBOL > (DWORD)size) {
+		fprintf(stderr, "mksyms: %s is not an object\n", path);
+		exit(1);
+	}
+	sym = (IMAGE_SYMBOL *)(d + fh->PointerToSymbolTable);
+	strtab = (char *)(sym + fh->NumberOfSymbols);
+	for (i = 0; i < fh->NumberOfSymbols; i += 1 + sym[i].NumberOfAuxSymbols) {
+		/* defined, or COMMON (undefined with a size as value) */
+		if (sym[i].StorageClass != IMAGE_SYM_CLASS_EXTERNAL || sym[i].SectionNumber < 0 ||
+		    (sym[i].SectionNumber == IMAGE_SYM_UNDEFINED && !sym[i].Value))
+			continue;
+		if (sym[i].N.Name.Short) {
+			memcpy(shortname, sym[i].N.ShortName, 8);
+			shortname[8] = 0;
+			own(shortname, 1);
+		} else
+			own(strtab + sym[i].N.Name.Long, 1);
+	}
+	free(d);
+}
+
+static void read_objects(const char *pattern)
+{
+	WIN32_FIND_DATA fd;
+	char path[MAX_PATH * 2];
+	const char *slash = strrchr(pattern, '\\');
+	int dir = slash ? (int)(slash + 1 - pattern) : 0;
+	HANDLE h = FindFirstFile(pattern, &fd);
+
+	if (h == INVALID_HANDLE_VALUE)
+		return;                 /* (a build without decompiled sources has none) */
+	do {
+		sprintf(path, "%.*s%s", dir, pattern, fd.cFileName);
+		read_object(path);
+	} while (FindNextFile(h, &fd));
+	FindClose(h);
+}
+
 static int read_symbols(const char *path, int n)
 {
 	FILE *in = fopen(path, "r");
@@ -88,6 +180,10 @@ static int read_symbols(const char *path, int n)
 			*hash = 0;
 		if (sscanf(line, "%lx %3s %2047s", &addr, kind, name) != 3)
 			continue;
+		if (!addr && kind[0] == 'D' && own(name, 0)) {
+			g_skipped++;
+			continue;
+		}
 		if (kind[0] == 'F')
 			addr -= IMAGE_BASE;
 		else if (kind[0] == 'X') {
@@ -134,8 +230,12 @@ int main(int argc, char **argv)
 	}
 	g_strcap = 1 << 20;
 	g_strtab = (char *)malloc(g_strcap);
-	for (arg = 2; arg < argc; arg++)
-		n = read_symbols(argv[arg], n);
+	for (arg = 2; arg < argc; arg++) {
+		if (strcmp(argv[arg], "-own") == 0 && arg + 1 < argc)
+			read_objects(argv[++arg]);
+		else
+			n = read_symbols(argv[arg], n);
+	}
 
 	memset(&fh, 0, sizeof(fh));
 	fh.Machine = IMAGE_FILE_MACHINE_I386;
@@ -152,6 +252,6 @@ int main(int argc, char **argv)
 	fwrite(g_syms, IMAGE_SIZEOF_SYMBOL, n, out);
 	fwrite(g_strtab, 1, g_strsize, out);
 	fclose(out);
-	printf("mksyms: %d symbols\n", n);
+	printf("mksyms: %d symbols, %ld placeholders left out\n", n, g_skipped);
 	return 0;
 }

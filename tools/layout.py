@@ -17,6 +17,10 @@ Processor Pack back end), vc70 (Visual C++ .NET 2002).
 every basename must stay unique across all of src/ (case-insensitively, and by stem: X.c and X.cpp
 would both make X.obj). Files with no usable class are in <set>/_unsorted/, STL helpers in <set>/std/.
 
+Layout A (library tasks LR00-LR31, docs/library-reconstruction.md): any other folder under src/ is a
+library tree, src/<original path>/<basename>.cpp (src/GZFrame/Rizzo/source/X.cpp). Its files take their
+flag set from their own first line ("// flags: ..."), not from the folder. Both layouts build side by side.
+
 Paths stored in data files (decompiled.txt, symbols_src.txt, ...) are relative to RECON with forward
 slashes: rel_src(path) gives that form, e.g. 'src/game/cSC4City/City_00431.cpp'.
 """
@@ -65,12 +69,19 @@ def is_source(name):
     return name.lower().endswith(EXTS)
 
 
+def lib_trees():
+    """Names of the folders under src/ that are library trees (layout A): all but the flag sets."""
+    if not os.path.isdir(SRC):
+        return []
+    return sorted(d for d in os.listdir(SRC) if d not in SETS and os.path.isdir(os.path.join(SRC, d)))
+
+
 def iter_sources(set=None):
-    """Absolute paths of the decompiled sources (recursive), sorted by set then relative path.
-    set: one set name, a list of them, or None for all."""
+    """Absolute paths of the decompiled sources (recursive), sorted by set then relative path; the
+    library trees come last. set: one set name, a list of them, or None for all."""
     sets = SETS if set is None else ([set] if isinstance(set, str) else list(set))
-    for s in sets:
-        d = set_dir(s)
+    for s in tuple(sets) + tuple(lib_trees()):
+        d = os.path.join(SRC, s)
         found = []
         for dp, dns, fns in os.walk(d):
             dns.sort()
@@ -78,7 +89,8 @@ def iter_sources(set=None):
                 if is_source(f):
                     found.append(os.path.join(dp, f))
         for p in sorted(found, key=lambda p: os.path.relpath(p, d).replace(os.sep, '/').lower()):
-            yield p
+            if s in SETS or set is None or set_of(p) in sets:
+                yield p
 
 
 _index = None
@@ -126,6 +138,7 @@ def rel_src(path):
 
 def set_of(path):
     """Flag set of a source path (absolute, or relative to RECON or ROOT, either slash), or None.
+    In a library tree the file's first line decides, so the file must exist there (else None).
     Also understands the old flat layout ('src/X.cpp' = game, 'src/o1/X.cpp' = o1)."""
     p = path.replace('\\', '/')
     m = re.search(r'(?:^|/)src/(.*)$', p)
@@ -136,7 +149,15 @@ def set_of(path):
         return parts[0]
     if len(parts) == 1:
         return 'game'    # old flat layout
-    return None
+    f = path if os.path.isabs(path) else os.path.join(SRC, *parts)
+    return set_for_file(f) if os.path.isfile(f) else None
+
+
+def in_lib_tree(rel):
+    """True for a source of a library tree: 'src/GZFrame/Rizzo/source/X.cpp' (or without 'src/')."""
+    parts = rel.replace('\\', '/').split('/')
+    parts = parts[1:] if parts[0] == 'src' else parts
+    return len(parts) > 1 and parts[0] not in SETS
 
 
 def set_for_flags(flags_line):
@@ -178,6 +199,23 @@ def class_folder(class_name):
 def dest_for(flags_line, basename, class_name):
     """Where a newly integrated source goes, relative to RECON: src/<set>/<Class>/<basename>."""
     return '%s/%s/%s' % (SET_DIRS[set_for_flags(flags_line)], class_folder(class_name), basename)
+
+
+def tree_for_vas(vas, rows=None):
+    """Folder (relative to RECON) of the library tree a new source with functions at these VAs belongs to, or None.
+    The linker kept each library together, so a function belongs where both nearest functions of other sources are,
+    when these are in one folder of one tree; every function of the source must give the same answer (template and
+    inline code lands anywhere). rows: {source: [(va, label)]} (default: decompiled_functions())."""
+    own = {int(v, 16) for v in vas}
+    rows = decompiled_functions() if rows is None else rows
+    at = sorted((int(v, 16), src.rsplit('/', 1)[0]) for src, lst in rows.items() for v, _ in lst if int(v, 16) not in own)
+    found = set()
+    for v in own:
+        i = bisect.bisect_left(at, (v,))
+        near = {at[j][1] for j in (i - 1, i) if 0 <= j < len(at)}
+        found.add(near.pop() if len(near) == 1 and 0 < i < len(at) else None)
+    d = found.pop() if len(found) == 1 else None
+    return d if d and in_lib_tree(d + '/x') else None
 
 
 # ---- the class heuristic -------------------------------------------------------------------------

@@ -1,0 +1,40 @@
+# Which folders under src/ and which single objects (placed public ones, place/libs, or sources elsewhere) make up which library: "<archive> folder <folder below src/> ..."
+# or "<archive> objects <object> ...". tools/mklibs.py makes the .lib files of every build from it. A new library folder needs a line here; the game's own
+# code (SC4000) was no library and needs none.
+# GZFrame/Gimex is GZGimex here: gimex.lib and Gimex.lib would be one file on Windows.
+codex folder Codex/cmn
+EASnd folder GZFrame/Package/EASnd/source/coda/cmn GZFrame/Package/EASnd/source/snd/dev/cmn GZFrame/Package/EASnd/source/snd/dev/mix GZFrame/Package/EASnd/source/snd/dev/win
+Freshness folder GZFrame/Sound/Freshness/source
+gimex folder Gimex/cmn Gimex/jpeg Gimex/png
+gimex objects adler32 cpu_disp_mt crc32 deflate infblock infcodes inffast inflate inftrees infutil jcapimin jcapistd
+gimex objects jccoefct jccolor jcdctmgr jchuff jcinit jcmainct jcmarker jcmaster jcomapi jcparam jcphuff jcprepct
+gimex objects jcsample jdapimin jdapistd jdcoefct jdcolor jddctmgr jdhuff jdinput jdmainct jdmarker jdmaster jdmerge
+gimex objects jdphuff jdpostct jdsample jerror jfdctflt jfdctfst jfdctint jidctflt jidctfst jidctint jidctred jmemansi
+gimex objects jmemmgr jquant1 jquant2 jutils png pngerror pngget pngmem pngread pngrio pngrtran pngrutil
+gimex objects pngset pngtrans pngwio pngwrite pngwtran pngwutil trees vecmem zutil
+Gonzo folder GZFrame/Gonzo/source
+GZDraw folder GZFrame/Graphic/GZDraw/source
+GZFont folder GZFrame/Graphic/GZFont/Freetype2/src/sfnt GZFrame/Graphic/GZFont/source
+GZGimex folder GZFrame/Gimex/source
+GZLog folder GZFrame/Tools/GZLog/source
+GZLua5 folder GZFrame/Script/GZLua5/Lib/lua GZFrame/Script/GZLua5/Lib/source
+GZLua5 objects lapi lauxlib lbaselib lcode ldblib ldebug ldo ldump lfunc lgc liolib llex
+GZLua5 objects lmathlib lmem lobject lstring lstrlib ltable ltablib ltm lundump lvm lzio
+GZLuaScriptServer folder GZFrame/Tools/GZLuaScriptServer/source
+GZPersist folder GZFrame/Persist/GZPersist/Win32/source GZFrame/Persist/GZPersist/source
+GZScript folder GZFrame/Game/GZScript/source
+GZSound folder GZFrame/Sound/GZSound/source
+GZUIScript folder GZFrame/Game/GZUIScript/source
+GZWin folder GZFrame/GZWin/Win32/source GZFrame/GZWin/source
+GZWWW folder GZFrame/GZWWW/source
+HitMan folder GZFrame/Sound/HitMan/source
+libcmt objects SUB12110815_00A02FB1_MU
+Rizzo folder GZFrame/Rizzo/RizzoUnix/source GZFrame/Rizzo/source
+RZDrawSupport folder GZFrame/Graphic/RZDrawSupport/source
+RZNetwork folder GZFrame/Net/RZNetwork/Win32/source GZFrame/Net/RZNetwork/source
+SimGL folder GZFrame/Graphic/SimGL/Win32/source GZFrame/Graphic/SimGL/source
+SimGLDriverDX7 folder GZFrame/Graphic/SimGLDriverDX7/source
+SimGLHelp folder GZFrame/Graphic/SimGLHelp/source
+SimRadioD folder GZFrame/Sound/SimRadioD/source
+stlport453 objects I03_00A79670 I03_00A79690 I03_00A796B0 I03_00A796D0 I03_00A796F0 I03_00A79710 I03_00A79730 I03_00A79750 I03_00A7F880 I03_00A7F8A0 I03_00A7F8C0 I03_00A7F8E0
+stlport453 objects I03_00A7F900 I03_00A7F920 I03_00A7F940 I03_00A7F960

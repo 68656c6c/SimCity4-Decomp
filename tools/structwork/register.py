@@ -168,7 +168,7 @@ def split_copy(a, new, r, names):
     all stand for the function `a` stood for: each is then dropped by its own name (drops.txt, gamecopies.txt)"""
     src = r['path'][len('reconstruction/'):]
     placed, dropped, _ = names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])
-    game = names.game if src.split('/')[1] in layout.GAMECODE_SETS else {}
+    game = names.game if layout.set_of(src) in layout.GAMECODE_SETS else {}
 
     def at(x):
         return game.get(x) or names.at.get(x) or r['bind'].get(x)
@@ -259,7 +259,7 @@ def plan(res, jobs=2, purge=True):
             keep.append(l)
     alias = collections.defaultdict(dict)                    # source -> {name: name for the other kind}
     for src, r in per.items():
-        game = src.split('/')[1] in layout.GAMECODE_SETS
+        game = layout.set_of(src) in layout.GAMECODE_SETS
         gone = set(r['was_defined'])
         for a, b in r['ren'].items():
             at = where.get(a)
@@ -307,7 +307,7 @@ def plan(res, jobs=2, purge=True):
         t, wrong = renumbered(text, r.get('rows') or {})
         bad += ['%s: %s' % (p, x) for x in wrong]
         n['rows of maps, renumbered'] += len(r.get('rows') or {})
-        t = re.sub(r'(?m)(?<=^[SLRNK] )\S+', lambda m: ren(src, m.group(0)), t)
+        t = re.sub(r'(?m)(?<=^[SLRNKCU] )\S+', lambda m: ren(src, m.group(0)), t)
         t, void = without_void(t, r)
         n['rows of maps, removed'] += void
         for x, y in sorted(alias[src].items()):
@@ -330,7 +330,7 @@ def without_address(res, names, bound, placed, ren):
         own = {ren(src, x) for x in own}
         for x in r.get('asks', ()):
             y = alias.get(x, x)
-            if not (y in bound or y in placed or x in own or src.split('/')[1] in layout.GAMECODE_SETS and y in names.game or
+            if not (y in bound or y in placed or x in own or layout.set_of(src) in layout.GAMECODE_SETS and y in names.game or
                     y in names.at and y not in removed and y not in old):
                 out.append('%s: %s has no address: %s' % (src, x, 'its inline copy would be linked' if x in r['defined'] else 'unresolved'))
     return out
