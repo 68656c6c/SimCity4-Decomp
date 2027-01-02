@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct SPOcc;
 struct SPObj3 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Test(SPOcc*); };
 struct SPMsg {
@@ -42,13 +43,13 @@ struct cSC4SignpostOccupant : cSC4PropOccupant_5F7 {
 bool cSC4SignpostOccupant::DoMessage(SPMsg* msg)
 {
     switch (msg->GetType()) {
-    case 0xa6b79602:
+    case kSC4MessageViewZRChange3:
         RebuildModel();
         break;
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         AdvanceCaretTimer(msg->Get14() / 1000);
         break;
-    case 0x6cdb65b: {
+    case kSC4MessagePostViewFilterChange: {
         SPObj3** pp = msg->Get15();
         if ((*pp)->Test(this) && DAT_00b43db8->Get10()) {
             if (!o32(2)) o29(2);

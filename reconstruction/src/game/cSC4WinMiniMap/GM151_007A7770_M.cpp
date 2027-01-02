@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G151_G_007A7770 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void M18(void *p, unsigned id); };
 extern G151_G_007A7770 *DAT_00b43ccc;
 void *__cdecl G151_Memset_00910003(void *p, int c, unsigned n);
@@ -12,8 +13,8 @@ unsigned G151_B_007A7770::SetFlags(unsigned clr, unsigned set)
         G151_G_007A7770 *g = DAT_00b43ccc;
         if (flags & 2) {
             char *p = f4;
-            g->M18(p, 0x99ef1143);
-            g->M18(p, 0x99ef1142);
+            g->M18(p, kSC4MessageRemoveOccupant);
+            g->M18(p, kSC4MessageInsertOccupant);
         }
         f29 = 0;
     }

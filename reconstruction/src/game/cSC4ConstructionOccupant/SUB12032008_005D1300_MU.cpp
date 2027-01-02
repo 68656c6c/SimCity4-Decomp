@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 struct P267_004FBA20_005D1300;
 struct B0_005D1300 { virtual void b0_005D1300(); };
 struct B4_005D1300 { virtual void b4_005D1300(); };
@@ -65,10 +66,10 @@ bool CO_005D1300::Init()
         {
             StaticInit_005D1300();
         }
-        g_msgServ_005D1300->AddNotification(this, 0x66956814);
-        g_msgServ_005D1300->AddNotification(this, 0xa6b79602);
-        g_msgServ_005D1300->AddNotification(this, 0x6cdb65b);
-        g_msgServ_005D1300->AddNotification(this, 0x26d31ec1);
+        g_msgServ_005D1300->AddNotification(this, kSC4MessageSimNewDay);
+        g_msgServ_005D1300->AddNotification(this, kSC4MessageViewZRChange3);
+        g_msgServ_005D1300->AddNotification(this, kSC4MessagePostViewFilterChange);
+        g_msgServ_005D1300->AddNotification(this, kSC4MessagePostCityInit);
         SL_ATM_005D1300()->AddNotification(this, 0x80);
         if (tex.empty())
         {

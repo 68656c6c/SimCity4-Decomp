@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct S_00764B70 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -19,7 +20,7 @@ void T_00764B70::F()
             reg = 0;
             s->Un(sub, 0x8dac3e8);
             s->Un(sub, 0x8dac3e7);
-            s->Un(sub, 0x86ad10ee);
+            s->Un(sub, kSC4MessageAnimationTick);
             p->Un(sub, 0xffffffff);
         }
     }

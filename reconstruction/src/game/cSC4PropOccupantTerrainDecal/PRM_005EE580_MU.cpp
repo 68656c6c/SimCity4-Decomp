@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 template <class T> struct W_prmw_005EE580 { T v; W_prmw_005EE580() {} W_prmw_005EE580(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005EE580 &operator=(T x) { v = x; return *this; } };
 struct IMsg_005EE580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
@@ -20,7 +21,7 @@ struct Decal_005EE580 {
 #pragma code_seg(".text$005EE580")
 bool Decal_005EE580::DoMessage(IMsg_005EE580 *m)
 {
-    if (m->GetType() != 0x86ad10ee)
+    if (m->GetType() != kSC4MessageAnimationTick)
     {
         return false;
     }

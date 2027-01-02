@@ -1,6 +1,7 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "cGZPersistResourceKey.h"
+#include "SC4MessageIDs.h"
 class cISC4Advice_00763450 : public cIGZUnknown
 {
 public:
@@ -133,10 +134,10 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x26d31ec2:
+	case kSC4MessagePreCityShutdown:
 		pending.clear();
 		break;
-	case 0x8a09fa64:
+	case kSC4MessageAdvisors_AdviceAdded:
 		{
 			cIGZUnknown *source = message->GetIGZUnknown();
 			if (source)

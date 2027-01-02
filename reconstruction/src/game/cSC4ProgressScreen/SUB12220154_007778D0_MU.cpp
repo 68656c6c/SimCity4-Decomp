@@ -8,6 +8,7 @@
 #include "cIGZString.h"
 #include "cIGZBuffer.h"
 #include "cIGZGraphicSystem.h"
+#include "SC4MessageIDs.h"
 // cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -171,7 +172,7 @@ void cTextTicker_007778D0::Init()
 	if (initialized)
 		return;
 	initialized = true;
-	gMessageServer_007778D0->AddNotification(this, 0x26d31ec0);
+	gMessageServer_007778D0->AddNotification(this, kSC4MessagePreCityInit);
 	titleFont = GetFontSystem_007778D0()->GetFont(0xa9c7973);
 	textFont = GetFontSystem_007778D0()->GetFont(0x4a9c7970);
 	if (titleFont && textFont)

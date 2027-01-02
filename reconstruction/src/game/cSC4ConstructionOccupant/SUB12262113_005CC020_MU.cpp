@@ -7,6 +7,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "cS3DTransform.h"
+#include "SC4MessageIDs.h"
 
 // TODO(layout): the two vertex formats the scaffold models use
 struct cScaffoldVertex_005CC020 { float x, y, z, u, v; };      // 20 bytes
@@ -153,7 +154,7 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 		pos.y = height;
 		model->AsOccupant()->SetPosition(&pos);
 		manager->MoveOccupant(model->AsOccupant(), 0);
-		model->AsOccupant()->PostOccupantMessage(0x99ef1146, 0);
+		model->AsOccupant()->PostOccupantMessage(kSC4MessageMoveOccupant, 0);
 	}
 	for (std::list<ScaffoldEffect_005CC020>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 	{

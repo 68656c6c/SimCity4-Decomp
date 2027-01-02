@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -61,7 +62,7 @@ bool Ticker_00772B60::DoMessage(Msg_772B60_00772B60* m)
 {
     switch (m->GetType())
     {
-    case 0x8a09fa64:
+    case kSC4MessageAdvisors_AdviceAdded:
     {
         ARef_772B60_00772B60<WW_772B60_00772B60> w;
         if (m->GetData()->QueryInterface(0x8a09f5f5, w.AsPPVoid()))
@@ -112,7 +113,7 @@ bool Ticker_00772B60::DoMessage(Msg_772B60_00772B60* m)
         }
         return true;
     }
-    case 0x8a09fa65:
+    case kSC4MessageAdvisors_AdviceRemoved:
     {
         ARef_772B60_00772B60<WW_772B60_00772B60> w;
         if (m->GetData()->QueryInterface(0x8a09f5f5, w.AsPPVoid()))
@@ -122,7 +123,7 @@ bool Ticker_00772B60::DoMessage(Msg_772B60_00772B60* m)
         }
         break;
     }
-    case 0xca09fa6c:
+    case kSC4MessageAdviseList_RemoveCommand:
     {
         ARef_772B60_00772B60<WW_772B60_00772B60> w;
         if (m->GetData()->QueryInterface(0x8a09f5f5, w.AsPPVoid()))
@@ -133,7 +134,7 @@ bool Ticker_00772B60::DoMessage(Msg_772B60_00772B60* m)
         }
         break;
     }
-    case 0x8a09fa67:
+    case kSC4MessageAdvisors_AdviceRemovedAll:
     {
         ARef_772B60_00772B60<LL_772B60_00772B60> l;
         bool found = false;

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G144S_005F0930 {
   virtual void s0();
   virtual void s1();
@@ -43,9 +44,9 @@ bool cSC4PylonOccupant_005F0930::Init()
     if (!sub8.Chk()) {
         sub8.Init();
         if (!DAT_00b23b78) DAT_00b23b78 = 1;
-        DAT_00b43ccc->Reg(&s4, 0xa6b79602);
-        DAT_00b43ccc->Reg(&s4, 0x6cdb65b);
-        DAT_00b43ccc->Reg(&s4, 0x26d31ec1);
+        DAT_00b43ccc->Reg(&s4, kSC4MessageViewZRChange3);
+        DAT_00b43ccc->Reg(&s4, kSC4MessagePostViewFilterChange);
+        DAT_00b43ccc->Reg(&s4, kSC4MessagePostCityInit);
         G144_get_005F0930()->Reg(&s4, 0x80);
         if (DAT_00b43dd0) {
             DAT_00b43dd0->Ev();

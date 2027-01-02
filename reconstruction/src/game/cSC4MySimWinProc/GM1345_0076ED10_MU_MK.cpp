@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned bool undefined;
 typedef unsigned long long ulonglong_0076ED10;
@@ -61,10 +62,10 @@ void W_0076ED10_0076ED10::Shutdown()
     }
     h.F424e70();
     A_0076ED10_0076ED10 *m = *(A_0076ED10_0076ED10 **)&DAT_00b43ccc_0076ED10;
-    m->f6(key, 0xaa25827c);
-    m->f6(key, 0x8a09fa65);
-    m->f6(key, 0x8a09fa64);
-    m->f6(key, 0xca09fa6c);
+    m->f6(key, kSC4MessageMySims_MySimsChanged);
+    m->f6(key, kSC4MessageAdvisors_AdviceRemoved);
+    m->f6(key, kSC4MessageAdvisors_AdviceAdded);
+    m->f6(key, kSC4MessageAdviseList_RemoveCommand);
     m->f6(key, 0xac08746e);
     m->f6(key, 0xac08746f);
     Y_0076ED10_0076ED10 *y = p10->Get3()->Get6();

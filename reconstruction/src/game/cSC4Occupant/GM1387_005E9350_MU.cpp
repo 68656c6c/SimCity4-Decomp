@@ -1,5 +1,6 @@
 #include <vector>
 #include <algorithm>
+#include "SC4MessageIDs.h"
 struct IProps_5E_005E9350;
 bool FUN_005ff510_005E9350(IProps_5E_005E9350*, unsigned, std::vector<unsigned long>&);
 void FUN_005fe6b0_005E9350(IProps_5E_005E9350*, unsigned, const std::vector<unsigned long>&);
@@ -21,7 +22,7 @@ void Occ_5E_005E9350::AddOccupantGroup(unsigned long g)
     if (std::find(v.begin(), v.end(), g) == v.end()) {
         v.push_back(g);
         FUN_005fe6b0_005E9350(p, 0xaa1dd396, v);
-        f3c_005E9350(0xebff18a3, g);
+        f3c_005E9350(kSC4MessageOccupantGroupChanged, g);
     }
 }
 #pragma code_seg()

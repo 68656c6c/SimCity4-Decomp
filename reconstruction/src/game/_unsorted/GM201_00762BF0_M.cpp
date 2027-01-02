@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G201O_00762BF0 {
     virtual void a0();
     virtual void a1();
@@ -19,9 +20,9 @@ char G201T_00762BF0::Init()
     if (b0c == 0) {
         G201S_00762BF0 *s = DAT_00b43ccc;
         if (s) {
-            s->Do(this, 0x8a09fa64);
+            s->Do(this, kSC4MessageAdvisors_AdviceAdded);
             s->Do(this, 0xea83607b);
-            s->Do(this, 0x26d31ec2);
+            s->Do(this, kSC4MessagePreCityShutdown);
         }
         b0c = 1;
         void *m = G201New_009133DA(0x2c);

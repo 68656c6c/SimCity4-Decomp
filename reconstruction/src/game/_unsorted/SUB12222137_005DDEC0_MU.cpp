@@ -7,6 +7,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4App.h"
 #include "cISC4City.h"
+#include "SC4MessageIDs.h"
 
 // cRZAutoRefCount.h with the copy assignment of the out-of-line instantiation at 0x0054DB10
 template <class T> class cRZAutoRefCount
@@ -475,7 +476,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			int viewMode = 1;
 			cISC4OccupantFilter_005DCAD0 *occupantFilter = filter;
 			cRZAutoRefCount<cIGZMessage2> beginMessage_005DCAD0(new cIGZMessage2);
-			beginMessage_005DCAD0->SetType(0x4ab04cbe);
+			beginMessage_005DCAD0->SetType(kSC4MessageMultipleViewChangeBegin);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(beginMessage_005DCAD0);
 			viewControl->SetZoomAndRotation(0, 0);
 			app->RunMessageServer2Pump(20, 100, -1);
@@ -484,7 +485,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			viewControl->SetOccupantFilter(&occupantFilter);
 			app->RunMessageServer2Pump(20, 100, -1);
 			cRZAutoRefCount<cIGZMessage2> endMessage_005DCAD0(new cIGZMessage2);
-			endMessage_005DCAD0->SetType(0x4ab04cbf);
+			endMessage_005DCAD0->SetType(kSC4MessageMultipleViewChangeEnd);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(endMessage_005DCAD0);
 		}
 

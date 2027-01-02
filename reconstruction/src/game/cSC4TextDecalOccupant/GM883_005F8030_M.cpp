@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct TDOcc;
 struct TDObj3 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual bool Test(TDOcc*); };
 struct cIGZMessage2 {
@@ -49,10 +50,10 @@ struct cSC4TextDecalOccupant : cSC4PropOccupant {
 bool cSC4TextDecalOccupant::DoMessage(cIGZMessage2* msg)
 {
     switch (msg->GetType()) {
-    case 0xa6b79602:
+    case kSC4MessageViewZRChange3:
         UpdateDecal();
         break;
-    case 0x26d31ec1: {
+    case kSC4MessagePostCityInit: {
         UpdateOverlayManager();
         TDObj3* p = 0;
         DAT_00b43dc4->Get18(&p);
@@ -62,7 +63,7 @@ bool cSC4TextDecalOccupant::DoMessage(cIGZMessage2* msg)
         }
         break;
     }
-    case 0x6cdb65b: {
+    case kSC4MessagePostViewFilterChange: {
         TDObj3** pp = msg->Get15();
         if ((*pp)->Test(this) && DAT_00b43db8->Get10()) {
             if (!o32(2)) o29(2);

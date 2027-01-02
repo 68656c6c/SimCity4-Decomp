@@ -2,6 +2,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageTarget2.h"
+#include "SC4MessageIDs.h"
 struct IUnk760_007B0F60 {
 	virtual bool QueryInterface(unsigned, void**);
 	virtual unsigned AddRef();
@@ -90,7 +91,7 @@ bool cSC4WinRegionScreen_007B0F60::Shutdown()
 {
 	if (IsInitialized())
 	{
-		UnregisterMsg_007B0F60(0x8bb5bb46);
+		UnregisterMsg_007B0F60(kSC4MessagePreRegionShutdown);
 		if (mBackdrop)
 		{
 			ChildDelete(mBackdrop);
@@ -144,7 +145,7 @@ bool cSC4WinRegionScreen_007B0F60::Shutdown()
 			IMsg760_007B0F60* msg = new Msg760_007B0F60;
 			if (msg)
 				msg->AddRef();
-			msg->SetType(0x8bb5bb4b);
+			msg->SetType(kSC4MessagePostRegionShutdown);
 			post->Post(msg, 0);
 			msg->Release();
 		}

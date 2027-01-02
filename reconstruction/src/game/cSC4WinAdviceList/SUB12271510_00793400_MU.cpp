@@ -2,6 +2,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZSndSys.h"
+#include "SC4MessageIDs.h"
 
 // smart pointer: assignment 0x004F2020, destructor 0x00430310
 template <class T> class cRZAutoRefCount
@@ -168,9 +169,9 @@ bool cSC4WinAdviceList_00793400::DoMessage(cGZMessage *message)
 				cRZMessage2Standard_00793400 *closed = new cRZMessage2Standard_00793400;
 				if (closed)
 					closed->AddRef();
-				closed->SetType(0xca09fa6c);
+				closed->SetType(kSC4MessageAdviseList_RemoveCommand);
 				closed->SetIGZUnknown(entry->item);
-				closed->SetData1(0xca09fa6c);
+				closed->SetData1(kSC4MessageAdviseList_RemoveCommand);
 				DAT_00b43ccc_00793400->MessageSend(closed);
 				RebuildHTML_00793400(true);
 				closed->Release();

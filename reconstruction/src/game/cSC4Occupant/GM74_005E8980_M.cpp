@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G74G_Occ_005E8980 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
 	virtual bool Check();
@@ -13,7 +14,7 @@ bool G74G_Occ_005E8980::Shutdown()
 {
 	if (Check()) {
 		flags &= 0xfe;
-		Msg(0x99ef1141, 0);
+		Msg(kSC4MessageDestroyOccupant, 0);
 	}
 	return true;
 }

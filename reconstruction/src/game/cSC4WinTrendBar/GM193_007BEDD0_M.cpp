@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G193R_007BEDD0 {
 	virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
 	virtual void Reg(void *p, unsigned id);
@@ -26,7 +27,7 @@ bool G193B_007BEDD0::Init()
 		if (r) {
 			G193D_007BEDD0 *d = (G193D_007BEDD0 *)((char *)this - 4);
 			r->Reg(d ? (char *)this + 0xd8 : 0, 0x89efa536);
-			r->Reg(d ? (char *)this + 0xd8 : 0, 0x66956814);
+			r->Reg(d ? (char *)this + 0xd8 : 0, kSC4MessageSimNewDay);
 		}
 	}
 	return true;

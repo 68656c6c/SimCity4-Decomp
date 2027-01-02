@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Tgt80_005F26F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool S3(void*); };
 struct Msg80_005F26F0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -48,10 +49,10 @@ bool Pylon80_005F26F0::DoMessage(Msg80_005F26F0* m)
 {
     Full80_005F26F0* full;
     switch (m->GetType()) {
-    case 0x26d31ec1:
+    case kSC4MessagePostCityInit:
         ((Full80_005F26F0*)((char*)this - 4))->RebuildModel();
         break;
-    case 0x6cdb65b: {
+    case kSC4MessagePostViewFilterChange: {
         Tgt80_005F26F0** t = m->S15();
         full = (Full80_005F26F0*)((char*)this - 4);
         if ((*t)->S3(full ? (void*)&i2 : 0)) {
@@ -69,10 +70,10 @@ bool Pylon80_005F26F0::DoMessage(Msg80_005F26F0* m)
         }
         break;
     }
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         ((Full80_005F26F0*)((char*)this - 4))->DoAnimationTick(m->S14() / 1000);
         break;
-    case 0xa6b79602:
+    case kSC4MessageViewZRChange3:
         flag64 = 1;
         break;
     }

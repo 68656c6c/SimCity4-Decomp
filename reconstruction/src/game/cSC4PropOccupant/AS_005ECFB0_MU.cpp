@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct IU2_005ECFB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Inst_005ECFB0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -36,7 +37,7 @@ struct Prop_005ECFB0 { void* vt; Sub4_005ECFB0 sub; bool DoMessage(Msg_005ECFB0*
 #pragma code_seg(".text$005ECFB0")
 bool Prop_005ECFB0::DoMessage(Msg_005ECFB0* msg)
 {
-    if (msg->Type() != 0x86ad10ee)
+    if (msg->Type() != kSC4MessageAnimationTick)
     {
         return true;
     }

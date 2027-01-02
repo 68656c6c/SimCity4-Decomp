@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G124Msg_007BF490 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual unsigned Id();
@@ -46,7 +47,7 @@ bool G124_007BF490::DoMessage(G124Msg_007BF490 *m)
             l.Dtor_009128bf();
             return false;
         }
-    } else if (t == 0x66956814) {
+    } else if (t == kSC4MessageSimNewDay) {
         ((G124P_007BF490 *)((char *)this - 0xdc))->F7beff0(0.01f);
     }
     return false;

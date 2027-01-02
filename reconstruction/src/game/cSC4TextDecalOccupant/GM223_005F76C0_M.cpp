@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G223X_005F76C0 {
   virtual void v0();
   virtual void v1();
@@ -35,9 +36,9 @@ bool G223_005F76C0::Shutdown()
 {
     if (Chk()) {
         char *p = (char*)this - 0xc;
-        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, 0xa6b79602);
-        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, 0x6cdb65b);
-        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, 0x26d31ec1);
+        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, kSC4MessageViewZRChange3);
+        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, kSC4MessagePostViewFilterChange);
+        DAT_00b43ccc->Unreg(p ? (G223A2_005F76C0*)((char*)this - 4) : 0, kSC4MessagePostCityInit);
         if (x_a8) {
             if (h78 != -1) { x_a8->Stop(h78); h78 = -1; }
             if (x_a8) { G223X_005F76C0 *t = x_a8; x_a8 = 0; t->Release(); }

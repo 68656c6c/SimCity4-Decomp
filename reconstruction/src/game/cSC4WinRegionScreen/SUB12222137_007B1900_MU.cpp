@@ -2,6 +2,7 @@
 #include "cRZRect.h"
 #include "cS3DTransform.h"
 #include "cGZPersistResourceKey.h"
+#include "SC4MessageIDs.h"
 
 class cIGZWin
 {
@@ -328,7 +329,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 {
 	if (!IsInitialized())
 	{
-		PostRegionScreenMessage_007B1900(0xabb5bb44);
+		PostRegionScreenMessage_007B1900(kSC4MessagePreRegionInit);
 		cGZWin::Init();
 		SetID(0xea659793);
 		cGZPersistResourceKey key(0xa2e3d533, 0x6a231eaa, 0x6a9362f0);
@@ -460,7 +461,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		if (messageServer)
 		{
 			cRZAutoRefCount<cRZMessage2Standard_007B1900> ready_007B1900(new cRZMessage2Standard_007B1900);
-			ready_007B1900->SetType(0xcbb5bb45);
+			ready_007B1900->SetType(kSC4MessagePostRegionInit);
 			messageServer->MessagePost(ready_007B1900, 0);
 		}
 	}

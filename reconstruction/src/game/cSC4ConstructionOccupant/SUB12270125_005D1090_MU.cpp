@@ -1,6 +1,7 @@
 #include "cISC43DRender.h"
 #include "cISC4OccupantFilter.h"
 #include "cIS3DModelInstance.h"
+#include "SC4MessageIDs.h"
 class cISC4Occupant
 {
 public:
@@ -63,7 +64,7 @@ bool cSC4ConstructionOccupant_005D1090_005D1090::DoMessage(cIGZMessage2_005D1090
 {
 	switch (message->GetType())
 	{
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		if (needsRebuild)
 		{
 			CreateScaffolding_005D1090();
@@ -81,10 +82,10 @@ bool cSC4ConstructionOccupant_005D1090_005D1090::DoMessage(cIGZMessage2_005D1090
 			needsRebuild = false;
 		}
 		break;
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		DoSimulationTick_005D1090();
 		break;
-	case 0x6cdb65b:
+	case kSC4MessagePostViewFilterChange:
 	{
 		ViewMode_005D1090_005D1090 *mode = message->GetVoid2();
 		if (mode->filter->IsOccupantIncluded(this))
@@ -102,7 +103,7 @@ bool cSC4ConstructionOccupant_005D1090_005D1090::DoMessage(cIGZMessage2_005D1090
 		}
 		break;
 	}
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 	{
 		ViewMode_005D1090_005D1090 *oldMode = message->GetVoid1();
 		ViewMode_005D1090_005D1090 *newMode = message->GetVoid2();
@@ -110,7 +111,7 @@ bool cSC4ConstructionOccupant_005D1090_005D1090::DoMessage(cIGZMessage2_005D1090
 			viewModeChanged = true;
 		break;
 	}
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		DoAnimationTick_005D1090(message->GetData2() / 1000);
 		break;
 	}

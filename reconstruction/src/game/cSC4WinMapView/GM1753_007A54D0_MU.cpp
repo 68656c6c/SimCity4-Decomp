@@ -1,6 +1,7 @@
 #include <vector>
 #include <algorithm>
 #include "cIGZMessageTarget2.h"
+#include "SC4MessageIDs.h"
 template <class T> struct W_prmw_007A54D0 { T v; W_prmw_007A54D0() {} W_prmw_007A54D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007A54D0 &operator=(T x) { v = x; return *this; } };
 struct MsgData_007A54D0 { W_prmw_007A54D0<int> m0; int m4; };
 struct cIGZMessage2 {
@@ -47,15 +48,15 @@ bool cSC4WinMapView_007A54D0::DoMessage(cIGZMessage2* msg)
     }
     switch (type)
     {
-    case 0x26d31ec2:
+    case kSC4MessagePreCityShutdown:
         ATM_007A54D0()->Remove(this, 0);
         m142 = 0;
         return true;
-    case 0x26d31ec1:
+    case kSC4MessagePostCityInit:
         ATM_007A54D0()->Add(this, 0);
         m142 = 1;
         return true;
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
     {
         if (UpdateHighlights_007A54D0())
             m9d9 = 1;
@@ -71,7 +72,7 @@ bool cSC4WinMapView_007A54D0::DoMessage(cIGZMessage2* msg)
             Update_007A54D0();
         break;
     }
-    case 0xa6b79602:
+    case kSC4MessageViewZRChange3:
     {
         MsgData_007A54D0 *a = msg->Get10();
         MsgData_007A54D0 *b = msg->Get15();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -85,10 +86,10 @@ void MS::Init()
         while (i < 5);
         Reg* r = DAT_00b43ccc;
         void* it = (char*)this + 4;
-        r->f(it, 0xaa25827c);
-        r->f(it, 0x8a09fa65);
-        r->f(it, 0x8a09fa64);
-        r->f(it, 0xca09fa6c);
+        r->f(it, kSC4MessageMySims_MySimsChanged);
+        r->f(it, kSC4MessageAdvisors_AdviceRemoved);
+        r->f(it, kSC4MessageAdvisors_AdviceAdded);
+        r->f(it, kSC4MessageAdviseList_RemoveCommand);
         r->f(it, 0xac08746e);
         r->f(it, 0xac08746f);
         Fac* fa;
