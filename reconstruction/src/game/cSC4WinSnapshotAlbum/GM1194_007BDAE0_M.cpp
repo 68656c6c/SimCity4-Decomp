@@ -1,109 +1,73 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct ImgDAE { virtual void vfn_0x00(); virtual void AddRef(); };
-struct WinDAE {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual void Show(); char unknown_0x04[0x13c]; char busy; };
-struct XDAE { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual unsigned Id(); };
-struct ListDAE { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual XDAE *Get();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual int Cur(); };
-struct BufDAE { int a; ImgDAE *p; char unknown_0x08[0x28]; void ctor_00602b70(unsigned, unsigned, unsigned, int, int); void dtor_00602be0(); };
-struct AlbDAE {
-    char pad_u1[0x18]; ImgDAE *img; int p1c; WinDAE *win; ListDAE *list; char pad_0x28[0x78 - 0x28]; int file;
-    char SetCurrentFile_007ba9d0(void *, int);
-    char end_dialog_007b6510(void *, unsigned);
-    char on_button_activated_007bcfc0(void *, int);
-    char GoToAlbum_007bc820(int);
-    char on_shutdown_007bad30(void *);
-    char DoWinMsg(void *w, unsigned msg, int a4, int a5, int a6);
-};
+#include "cGZWinListBox.h"
+#include "cIGZBuffer.h"
+#include "cIGZWin.h"
+#include "cSC4WinSnapshotAlbum.h"
+#include "cSLBuffer.h"
+#include "cWinBMPView.h"
+
 #pragma code_seg(".text$007BDAE0")
-char AlbDAE::DoWinMsg(void *w, unsigned msg, int a4, int a5, int a6)
+bool cSC4WinSnapshotAlbum::DoWinMsg(cIGZWin *window, uint32_t messageID, uint32_t data1, uint32_t data2, uint32_t data3)
 {
-    switch (msg)
-    {
-        case 0x9127484a:
-        if (win)
-        {
-            if (win->busy)
-            {
-                SetCurrentFile_007ba9d0(&file, 0);
-            }
-            if (!a5 && !img)
-            {
-                BufDAE buf;
-                buf.ctor_00602b70(0x856ddbac, 0x46a006b0, 0x2558a4cc, 1, 0);
-                img = buf.p;
-                if (img)
-                {
-                    img->AddRef();
-                }
-                buf.dtor_00602be0();
-            }
-            win->Show();
-        }
-        return 1;
-        case 5:
-        switch (a4)
-        {
-            case 0xd:
-            case 0x73:
-            if (!(a5 & 4))
-            {
-                break;
-            }
-            case 0x1b:
-            end_dialog_007b6510(w, 0x42b7c353);
-            return 1;
-        }
-        break;
-        case 3:
-        if (a4 != 0x8710e0f)
-        {
-            if (a4 == 0x287259f6)
-            {
-                return on_button_activated_007bcfc0(w, a5);
-            }
-        }
-        else
-        {
-            if (list && (unsigned)a5 == list->Get()->Id())
-            {
-                GoToAlbum_007bc820(list->Cur());
-                return 1;
-            }
-        }
-        break;
-        case 0xa2bf8ad1:
-        return on_shutdown_007bad30(w);
-        case 0xa2bf8ad3:
-        return 1;
-        case 0xa2bf8ad2:
-        if (w && a4)
-        {
-            int *r = (int *)a4;
-            r[0] = 100;
-            r[2] = 1000;
-            r[1] = 100;
-            r[3] = 1000;
-            return 1;
-        }
-        break;
-    }
-    return 0;
+	switch (messageID)
+	{
+	case 0x9127484a:   // the picture got its other size, cWinBMPViewGVExtra::SetSizeInOut()
+		if (picture)
+		{
+			if (picture->shouldFitImageAtSizeIn)
+				SetCurrentFile(currentFile, false);
+			if (!data2 && !field_0x18)
+			{
+				cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x2558a4cc, 1, false);
+				field_0x18 = buffer.mBuffer;
+				if (field_0x18)
+					field_0x18->AddRef();
+			}
+			picture->PullToFront();
+		}
+		return true;
+	case 5:   // a key is pressed
+		switch (data1)
+		{
+		case 0x0d:
+		case 0x73:
+			if (!(data2 & 4))
+				break;
+		case 0x1b:
+			end_dialog(window, 0x42b7c353);
+			return true;
+		}
+		break;
+	case 3:
+		if (data1 != 0x08710e0f)
+		{
+			if (data1 == 0x287259f6)
+				return on_button_activated(window, data2);
+		}
+		else
+		{
+			if (albumList && data2 == albumList->AsIGZWin()->GetID())
+			{
+				GoToAlbum(albumList->GetSelection());
+				return true;
+			}
+		}
+		break;
+	case 0xa2bf8ad1:
+		return on_shutdown(window);
+	case 0xa2bf8ad3:
+		return true;
+	case 0xa2bf8ad2:   // asks for the smallest and the largest size
+		if (window && data1)
+		{
+			int32_t *sizes = reinterpret_cast<int32_t *>(data1);
+			sizes[0] = 100;
+			sizes[2] = 1000;
+			sizes[1] = 100;
+			sizes[3] = 1000;
+			return true;
+		}
+		break;
+	}
+	return false;
 }
 #pragma code_seg()
-
-
-
-

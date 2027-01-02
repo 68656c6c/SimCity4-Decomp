@@ -1,264 +1,203 @@
-#include <list>
-#include <vector>
 #include <algorithm>
-#include <string>
-#include "cRZString.h"
+#include "cGZWinListBox.h"
 #include "cIGZWin.h"
 #include "cIGZWinTextEdit.h"
+#include "cRZDirectory.h"
+#include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
+#include "cWinBMPView.h"
 
-struct cRZDirectory_007BA9D0 {
-    cRZDirectory_007BA9D0(const cRZString& path, bool a, bool b, bool c);
-    ~cRZDirectory_007BA9D0();
-    bool ChangeDirectory_007BA9D0(const cRZString& path, bool create);
-    void GetSubdirectories_007BA9D0(std::list<cRZString>& out, int flags);
-    char pad_0x0[0x34];
-};
-struct AlbumNameLess_007BA9D0 {
-    AlbumNameLess_007BA9D0() {}
-    bool operator()(const cRZString& a, const cRZString& b) const;
-};
-struct cIAlbumList_007BA9D0 {
-    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
-    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0();
-    virtual void Clear();
-    virtual void AddItem(cRZString* text, int index, int data);
-    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0();
-    virtual void SetSelection_007BA9D0(int index, int notify);
-    virtual void vfn_0x2c_007BA9D0();
-    virtual int GetSelection(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
-    virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
-    virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
-    virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0();
-    virtual void EnsureVisible_007BA9D0(int index);
-    virtual void vfn_0x70_007BA9D0(); virtual void vfn_0x74_007BA9D0(); virtual void vfn_0x78_007BA9D0(); virtual void vfn_0x7c_007BA9D0();
-    virtual void vfn_0x80_007BA9D0(); virtual void vfn_0x84_007BA9D0(); virtual void vfn_0x88_007BA9D0(); virtual void vfn_0x8c_007BA9D0();
-    virtual void vfn_0x90_007BA9D0(); virtual void vfn_0x94_007BA9D0(); virtual void vfn_0x98_007BA9D0(); virtual void vfn_0x9c_007BA9D0();
-    virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
-    virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
-    virtual void vfn_0xc0_007BA9D0(); virtual void vfn_0xc4_007BA9D0();
-    virtual void FindItem(int* index, cRZString* text);
-};
-
-struct cIGZWinBmp_007BA9D0 {
-    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
-    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
-    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0(); virtual void vfn_0x28_007BA9D0(); virtual void vfn_0x2c_007BA9D0();
-    virtual void SetImage(cRZString* path);
-};
-struct cImageWin_007BA9D0 { char pad_0x0[0xfc]; cIGZWinBmp_007BA9D0 bmp; };
-struct cRZAutoCursor_007BA9D0 {
-    cRZAutoCursor_007BA9D0(int id);
-    ~cRZAutoCursor_007BA9D0();
-    int saved;
-};
-extern "C" bool __cdecl RZFileExists_007BA9D0(const cRZString* path);
-class cSC4WinSnapshotAlbum_007BA9D0 {
-public:
-    char pad_0x0[0xc];
-    cIGZWin* mpWin;
-    char pad_0x10[0x20 - 0x10];
-    cImageWin_007BA9D0* mpImage;
-    cIAlbumList_007BA9D0* mpList;
-    cIGZWinTextEdit* mpCaption;
-    char pad_0x2c[0x30 - 0x2c];
-    cIGZWinTextEdit* mpName;
-    char pad_0x34[0x3c - 0x34];
-    bool mMultiple;
-    char pad_0x3d[3];
-    cRZString mAlbumRoot;
-    std::vector<cRZString> mAlbums;
-    cRZString mCurrentAlbum;
-    std::list<cRZString> mImages;
-    cRZString mCaptionPath;
-    cRZString mGraphicPath;
-    cRZString mGraphicName;
-
-    bool convert_album_directory_name_to_album_name_007BA9D0(const cRZString* dir, cRZString* name);
-    bool HasEntries_007BA9D0(cRZString* dir, bool flag);
-    void FUN_007b72d0_007BA9D0(int);
-    void set_image_count_text_007B7230_007BA9D0(int, int);
-    void FUN_007ba580_007BA9D0();
-    bool RefreshGraphicList_007BA9D0(bool* changed);
-    bool FUN_007b93c0_007BA9D0(cRZString* path, cRZString* out);
-    bool GetDescriptionOfFile_007BA180_007BA9D0(cRZString* path, cRZString* out);
-    bool SetCurrentFile(const cRZString* name, bool refresh);
-    bool SetInitialFile();
-    int update_list_of_album_directories_007BA9D0(bool* changed, bool flag);
-};
-#pragma code_seg(".text$007BA9D0")
-bool cSC4WinSnapshotAlbum_007BA9D0::SetCurrentFile(const cRZString* name, bool refresh)
+// Shows a cursor while it exists. The name is ours.
+class cRZAutoCursor_007BA9D0
 {
-    cRZString file(*name);
-    cRZString path(mAlbumRoot);
-    path += mCurrentAlbum;
-    path += file;
-    if (file.empty() || RZFileExists_007BA9D0(&path))
-    {
-        cRZAutoCursor_007BA9D0 cursor(0xf);
-        FUN_007ba580_007BA9D0();
-        if (refresh)
-        {
-            RefreshGraphicList_007BA9D0(0);
-        }
-        if (file.empty())
-        {
-            if (mImages.empty())
-            {
-                return false;
-            }
-            file = mImages.front();
-            path += file;
-        }
-        mCaptionPath = file;
-        mpImage->bmp.SetImage(&path);
-        mGraphicPath = path;
-        if (mpCaption)
-        {
-            cRZString caption;
-            FUN_007b93c0_007BA9D0(&path, &caption);
-            mpCaption->SetText(caption, 0);
-        }
-        if (mpName)
-        {
-            GetDescriptionOfFile_007BA180_007BA9D0(&path, &mGraphicName);
-            mpName->SetText(mGraphicName, 0);
-        }
-        refresh = !mImages.empty();
-        cIGZWin* w = mpWin->GetChildWindowFromID(0xaa8cd139);
-        if (w)
-        {
-            w->SetFlag(2, refresh);
-        }
-        if (mImages.size() > 1)
-        {
-            if (!mMultiple)
-            {
-                mMultiple = true;
-                w = mpWin->GetChildWindowFromID(0x6a8cd21f);
-                if (w)
-                {
-                    w->SetFlag(2, true);
-                }
-                w = mpWin->GetChildWindowFromID(0xaa8cd25d);
-                if (w)
-                {
-                    w->SetFlag(2, true);
-                }
-            }
-        }
-        else
-        {
-            if (mMultiple)
-            {
-                mMultiple = false;
-                w = mpWin->GetChildWindowFromID(0x6a8cd21f);
-                if (w)
-                {
-                    w->SetFlag(2, false);
-                }
-                w = mpWin->GetChildWindowFromID(0xaa8cd25d);
-                if (w)
-                {
-                    w->SetFlag(2, false);
-                }
-            }
-        }
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+public:
+	cRZAutoCursor_007BA9D0(int cursor);   // 0x00891D9A
+	~cRZAutoCursor_007BA9D0();            // 0x00891DCA
+
+private:
+	int pushed;
+};
+
+struct AlbumNameLess_007BA9D0
+{
+	AlbumNameLess_007BA9D0() {}
+	bool operator()(const cRZString &left, const cRZString &right) const;
+};
+
+#pragma code_seg(".text$007BA9D0")
+bool cSC4WinSnapshotAlbum::SetCurrentFile(const cRZString &name, bool refresh)
+{
+	cRZString file(name);
+	cRZString path(albumRoot);
+	path += currentAlbum;
+	path += file;
+	if (file.empty() || cRZFile::FileExists(path))
+	{
+		cRZAutoCursor_007BA9D0 cursor(0xf);
+		SaveDescriptionOfFile();
+		if (refresh)
+		{
+			RefreshGraphicList(0);
+		}
+		if (file.empty())
+		{
+			if (images.empty())
+			{
+				return false;
+			}
+			file = images.front();
+			path += file;
+		}
+		currentFile = file;
+		picture->SetBMPFromFile(path);
+		currentPath = path;
+		if (informationText)
+		{
+			cRZString information;
+			GetInformationOfStandardFile(path, information);
+			informationText->SetText(information, false);
+		}
+		if (descriptionText)
+		{
+			GetDescriptionOfFile(path, currentDescription);
+			descriptionText->SetText(currentDescription, false);
+		}
+		refresh = !images.empty();
+		cIGZWin *child = window->GetChildWindowFromID(0xaa8cd139);
+		if (child)
+		{
+			child->SetFlag(2, refresh);
+		}
+		if (images.size() > 1)
+		{
+			if (!browseButtonsEnabled)
+			{
+				browseButtonsEnabled = true;
+				child = window->GetChildWindowFromID(0x6a8cd21f);
+				if (child)
+				{
+					child->SetFlag(2, true);
+				}
+				child = window->GetChildWindowFromID(0xaa8cd25d);
+				if (child)
+				{
+					child->SetFlag(2, true);
+				}
+			}
+		}
+		else
+		{
+			if (browseButtonsEnabled)
+			{
+				browseButtonsEnabled = false;
+				child = window->GetChildWindowFromID(0x6a8cd21f);
+				if (child)
+				{
+					child->SetFlag(2, false);
+				}
+				child = window->GetChildWindowFromID(0xaa8cd25d);
+				if (child)
+				{
+					child->SetFlag(2, false);
+				}
+			}
+		}
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }
 #pragma code_seg()
 #pragma code_seg(".text$007BAEA0")
-int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(bool* changed, bool flag)
+uint32_t cSC4WinSnapshotAlbum::update_list_of_album_directories(bool &changed, bool needsPictures)
 {
-    cRZDirectory_007BA9D0 dir(cRZString(), false, false, false);
-    std::list<cRZString> dirs;
-    std::vector<cRZString> oldAlbums(mAlbums);
-    cRZString selected;
-    int index;
-    *changed = false;
-    mAlbums.clear();
-    if (mpList)
-        mpList->Clear();
-    dir.ChangeDirectory_007BA9D0(mAlbumRoot, false);
-    dir.GetSubdirectories_007BA9D0(dirs, 4);
-    if (!dirs.empty()) {
-        dirs.sort(AlbumNameLess_007BA9D0());
-        for (std::list<cRZString>::iterator it = dirs.begin(); it != dirs.end(); ++it) {
-            cRZString& d = *it;
-            cRZString name;
-            if (d.size() != 0) {
-                char c = d[d.size() - 1];
-                if (c != '\\' && c != '/')
-                    d.push_back('\\');
-                if (convert_album_directory_name_to_album_name_007BA9D0(&d, &name) && HasEntries_007BA9D0(&d, flag)) {
-                    mAlbums.push_back(d);
-                    if (std::find(oldAlbums.begin(), oldAlbums.end(), d) == oldAlbums.end())
-                        *changed = true;
-                    if (d == mCurrentAlbum)
-                        selected = name;
-                    if (mpList)
-                        mpList->AddItem(&name, -2, 0);
-                }
-            }
-        }
-    }
-    if (mAlbums.size() != oldAlbums.size())
-        *changed = true;
-    if (mpList && selected.size() != 0) {
-        mpList->FindItem(&index, &selected);
-        mpList->SetSelection_007BA9D0(index, 0);
-        mpList->EnsureVisible_007BA9D0(index);
-    } else {
-        mCurrentAlbum.clear();
-        if (mAlbums.empty()) {
-            FUN_007b72d0_007BA9D0(1);
-        } else {
-            mCurrentAlbum = mAlbums.front();
-            set_image_count_text_007B7230_007BA9D0(0, mImages.size());
-            {
-                cRZString none;
-                SetCurrentFile(&none, true);
-            }
-        }
-        if (mpList) {
-            mpList->SetSelection_007BA9D0(0, 0);
-            mpList->EnsureVisible_007BA9D0(0);
-        }
-    }
-    return mAlbums.size();
+	cRZDirectory dir(cRZString(), false, false, false);
+	std::list<cRZString> dirs;
+	std::vector<cRZString> oldAlbums(albumDirectories);
+	cRZString selected;
+	int32_t index;
+	changed = false;
+	albumDirectories.clear();
+	if (albumList)
+		albumList->RemoveAllStrings();
+	dir.ChangeDirectory(albumRoot, false);
+	dir.ReadDirectoryDirectoryEntriesIntoStringList(dirs, 4);
+	if (!dirs.empty()) {
+		dirs.sort(AlbumNameLess_007BA9D0());
+		for (std::list<cRZString>::iterator it = dirs.begin(); it != dirs.end(); ++it) {
+			cRZString &d = *it;
+			cRZString name;
+			if (d.size() != 0) {
+				char c = d[d.size() - 1];
+				if (c != '\\' && c != '/')
+					d.push_back('\\');
+				if (convert_album_directory_name_to_album_name(d, name) && album_directory_has_album_entries(d, needsPictures)) {
+					albumDirectories.push_back(d);
+					if (std::find(oldAlbums.begin(), oldAlbums.end(), d) == oldAlbums.end())
+						changed = true;
+					if (d == currentAlbum)
+						selected = name;
+					if (albumList)
+						albumList->InsertString(&name, -2, 0);
+				}
+			}
+		}
+	}
+	if (albumDirectories.size() != oldAlbums.size())
+		changed = true;
+	if (albumList && selected.size() != 0) {
+		albumList->Slot50(&index, &selected);
+		albumList->SelectItem(index, false);
+		albumList->ScrollIntoView(index);
+	} else {
+		currentAlbum.clear();
+		if (albumDirectories.empty()) {
+			set_to_no_image_file(true);
+		} else {
+			currentAlbum = albumDirectories.front();
+			set_image_count_text(0, images.size());
+			{
+				cRZString none;
+				SetCurrentFile(none, true);
+			}
+		}
+		if (albumList) {
+			albumList->SelectItem(0, false);
+			albumList->ScrollIntoView(0);
+		}
+	}
+	return albumDirectories.size();
 }
 #pragma code_seg()
 // The visible body of SetCurrentFile (above) lets cl drop the unused stores of the local file name, as in the original.
 #pragma code_seg(".text$007BC120")
-bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
+bool cSC4WinSnapshotAlbum::SetInitialFile()
 {
-    if (mAlbumRoot.empty() || mAlbums.empty())
-        return true;
-    if (mCurrentAlbum.empty() && mpList)
-    {
-        int selection = mpList->GetSelection();
-        if (selection < 0 || (unsigned)selection >= mAlbums.size())
-            mpList->SetSelection_007BA9D0(0, 1);
-    }
-    cRZString path;
-    cRZString file;
-    path = mAlbumRoot;
-    path += mCurrentAlbum;
-    path += mCaptionPath;
-    if (mImages.empty() || mCaptionPath.empty() || !RZFileExists_007BA9D0(&path))
-    {
-        RefreshGraphicList_007BA9D0(0);
-        if (mImages.empty())
-            return false;
-        mCaptionPath = mImages.front();
-    }
-    file = mCaptionPath;
-    mCaptionPath.clear();
-    set_image_count_text_007B7230_007BA9D0(0, mImages.size());
-    return SetCurrentFile(&file, false);
+	if (albumRoot.empty() || albumDirectories.empty())
+		return true;
+	if (currentAlbum.empty() && albumList)
+	{
+		int32_t selection = albumList->GetSelection();
+		if (selection < 0 || static_cast<uint32_t>(selection) >= albumDirectories.size())
+			albumList->SelectItem(0, true);
+	}
+	cRZString path;
+	cRZString file;
+	path = albumRoot;
+	path += currentAlbum;
+	path += currentFile;
+	if (images.empty() || currentFile.empty() || !cRZFile::FileExists(path))
+	{
+		RefreshGraphicList(0);
+		if (images.empty())
+			return false;
+		currentFile = images.front();
+	}
+	file = currentFile;
+	currentFile.clear();
+	set_image_count_text(0, images.size());
+	return SetCurrentFile(file, false);
 }
 #pragma code_seg()
