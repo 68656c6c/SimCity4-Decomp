@@ -37,10 +37,10 @@ struct C5_005BE430 {
   int f24;
   int f28;
   Ref_005BE430_005BE430 f2c;
-  void FUN_005be430(int a);
+  void Start(int a);
 };
 #pragma code_seg(".text$005BE430")
-void C5_005BE430::FUN_005be430(int a)
+void C5_005BE430::Start(int a)
 {
     if (!f1c)
     {

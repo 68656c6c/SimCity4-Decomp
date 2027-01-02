@@ -1,11 +1,11 @@
 struct Cmd { int vt; };
-struct cBlockCommand { void RegisterCommand(const char *name, Cmd *c); void RegisterAll_595D40(); };
+struct cBlockCommand { void RegisterCommand(const char *name, Cmd *c); void RegisterCommands(); };
 extern const char *DAT_00b0a388;
 extern const char *DAT_00b0a384;
 extern const char *DAT_00b0a38c;
 extern const char *DAT_00b0a390;
 #pragma code_seg(".text$00595D40")
-void cBlockCommand::RegisterAll_595D40()
+void cBlockCommand::RegisterCommands()
 {
     Cmd *c, *r;
     c = (Cmd *)operator new(4);

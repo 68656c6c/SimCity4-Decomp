@@ -23,7 +23,7 @@ __forceinline bool A9_eq_00597FB0(const A9Str_00597FB0* s, const char* lit, unsi
     return len == n && memcmp(s->b, lit, n) == 0;
 }
 #pragma code_seg(".text$00597FB0")
-void __stdcall A9_CollisionParse_00597FB0(A9Vec_00597FB0* args, A9Eff_00597FB0* e)
+void __stdcall Parse(A9Vec_00597FB0* args, A9Eff_00597FB0* e)
 {
     if (A9_eq_00597FB0((&e->sub), A9_s_a80bf0_00597FB0, 0))
     {

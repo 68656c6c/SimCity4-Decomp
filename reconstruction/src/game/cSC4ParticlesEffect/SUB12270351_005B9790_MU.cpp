@@ -81,7 +81,7 @@ static const float kLongestStep = 1.0f / 15.0f;
 class cSC4ParticlesEffect_005B9790
 {
 public:
-	bool UpdateParticlePhysics(cParticle_005B9790 *particle, float time);
+	bool UpdateParticlePhysicsExtra(cParticle_005B9790 *particle, float time);
 private:
 	void MoveInTractorBeam_005B9790(cParticle_005B9790 *particle, float step);	// 0x5B6600
 	bool CollideWithTerrain_005B9790(cParticle_005B9790 *particle, cS3DVector3 *worldPosition, float step);	// 0x5B8DC0
@@ -101,7 +101,7 @@ private:
 };
 
 #pragma code_seg(".text$005B9790")
-bool cSC4ParticlesEffect_005B9790::UpdateParticlePhysics(cParticle_005B9790 *particle, float time)
+bool cSC4ParticlesEffect_005B9790::UpdateParticlePhysicsExtra(cParticle_005B9790 *particle, float time)
 {
 	particle->age += time;
 	if (particle->age >= particle->lifetime)

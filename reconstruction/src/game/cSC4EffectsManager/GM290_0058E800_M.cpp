@@ -4,9 +4,9 @@ struct G290X_0058E800 { virtual void v0(); virtual void v1(); virtual void v2();
 G290X_0058E800 *FUN_00602160();
 struct G290S_0058E800;
 void __fastcall FUN_0058dd30(G290S_0058E800 *);
-struct G290S_0058E800 { char unknown_0x00[0xdbc]; int f_dbc; int f_dc0; void FUN_0058e800(char flag); };
+struct G290S_0058E800 { char unknown_0x00[0xdbc]; int f_dbc; int f_dc0; void SetSnowlineState(char flag); };
 #pragma code_seg(".text$0058E800")
-void G290S_0058E800::FUN_0058e800(char flag)
+void G290S_0058E800::SetSnowlineState(char flag)
 {
     G290X_0058E800 *o = FUN_00602160();
     if (o) {

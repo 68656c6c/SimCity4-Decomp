@@ -4,10 +4,10 @@ struct G119_E_00593B90 {
     char pad_0xb98[0xbac - 0xb98]; int *b; int *e;
     void F_005919D0(int x, int y);
     void F_005921B0();
-    void Upd();
+    void UpdateActiveVisualEffects();
 };
 #pragma code_seg(".text$00593B90")
-void G119_E_00593B90::Upd()
+void G119_E_00593B90::UpdateActiveVisualEffects()
 {
     if (on) {
         for (int *p = b; p != e; p++)

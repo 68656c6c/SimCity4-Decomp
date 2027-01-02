@@ -10,7 +10,7 @@ struct cLightEffectCommand_0059E4D0 {
 };
 extern K_0059E4D0_0059E4D0 g_key_b0a518_0059E4D0;
 #pragma code_seg(".text$0059E4D0")
-void __stdcall LightEffectEndBlock_0059E4D0(cLightEffectCommand_0059E4D0* c)
+void __stdcall EndBlock(cLightEffectCommand_0059E4D0* c)
 {
     if (c->vals.empty()) c->vals.push_back(1.0f);
     if (c->keys.empty()) c->keys.push_back(g_key_b0a518_0059E4D0);

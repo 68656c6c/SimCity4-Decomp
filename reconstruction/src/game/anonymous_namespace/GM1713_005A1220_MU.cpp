@@ -9,7 +9,7 @@ char FUN_0067a7d0_005A1220(std::vector<unsigned long>*, std::vector<cRZString>*,
 unsigned FUN_0067aaf0_005A1220(cRZString*, void*, int);
 float ParseFloat_0067BBA0_005A1220(cRZString*);
 #pragma code_seg(".text$005A1220")
-void G1713_F005a1220_005A1220(std::vector<cRZString> *a, unsigned *b)
+void ParseDrawOptions(std::vector<cRZString> *a, unsigned *b)
 {
     if (FUN_0067a7d0_005A1220(&DAT_00b22d2c_005A1220, a, DAT_00aa06f0_005A1220, 1))
     {

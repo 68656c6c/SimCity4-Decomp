@@ -9,7 +9,7 @@ class cSC4RigidBodySimulator2D_00584740
 public:
 	void RemoveBody(cRigidBody_00584740 *body);   // 0x005BB9E0
 };
-// (function, member and node names inferred; class from 00583C10)
+// (member and node names inferred; class from 00583C10)
 // the static bodies of one city cell and the number of particles near it
 struct tCellObstacles_00584740
 {
@@ -20,7 +20,7 @@ typedef std::hash_map<unsigned long, tCellObstacles_00584740> ObstacleMap_005847
 class cSC4DynamicParticleSystem_00584740
 {
 public:
-	void DeactivateCells(int cellX, int cellZ, int radius);
+	void DeactivateSectors(int cellX, int cellZ, int radius);
 
 	char pad_0x00[0x14];
 	ObstacleMap_00584740 obstacles;                  // +0x14
@@ -28,7 +28,7 @@ public:
 	cSC4RigidBodySimulator2D_00584740 simulator;     // +0x34
 };
 #pragma code_seg(".text$00584740")
-void cSC4DynamicParticleSystem_00584740::DeactivateCells(int cellX, int cellZ, int radius)
+void cSC4DynamicParticleSystem_00584740::DeactivateSectors(int cellX, int cellZ, int radius)
 {
 	unsigned long firstX = std::max(cellX - radius, 0);
 	unsigned long firstZ = std::max(cellZ - radius, 0);

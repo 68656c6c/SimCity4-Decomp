@@ -1,4 +1,4 @@
-void __fastcall FUN_00581400(int arg1, int _edx, int *arg2);
+void __fastcall Write(int arg1, int _edx, int *arg2);
 int FUN_005da520(...);
 
 
@@ -7,7 +7,7 @@ struct V1 { virtual int s0(int); virtual int s1(int); virtual int s2(int); virtu
 
 struct gm1224_W5 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(bool); };
 #pragma code_seg(".text$00581400")
-void __fastcall FUN_00581400(int arg1, int _edx, int *arg2)
+void __fastcall Write(int arg1, int _edx, int *arg2)
 {
 
   VC1(arg2,7,0);

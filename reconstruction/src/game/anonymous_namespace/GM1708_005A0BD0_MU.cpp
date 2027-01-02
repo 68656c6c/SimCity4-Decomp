@@ -19,7 +19,7 @@ extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(memcmp, strlen)
 extern char DAT_00a80bf0_005A0BD0_005A0BD0[];
 #pragma code_seg(".text$005A0BD0")
-void __stdcall FUN_005a0bd0_005A0BD0_005A0BD0(int* a1, Obj0_005A0BD0_005A0BD0* o)
+void __stdcall Parse(int* a1, Obj0_005A0BD0_005A0BD0* o)
 {
     Rec_005A0BD0_005A0BD0 rec;
     char* base = (char*)o + 0x430;

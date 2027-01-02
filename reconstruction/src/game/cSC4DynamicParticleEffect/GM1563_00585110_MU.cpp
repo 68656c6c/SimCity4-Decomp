@@ -16,7 +16,7 @@ struct G152D_00585110_00585110 {
     char pad_0x4[0x30 - 4]; int cnt; char pad_0x34[0x60 - 0x34];
     G152D_00585110_00585110();
     void Init();
-    static G152D_00585110_00585110 *Get();
+    static G152D_00585110_00585110 *InitDynamicParticleSystem();
 };
 extern G152D_00585110_00585110 *DAT_00b22c30_00585110;
 inline void G152D_00585110_00585110::Init()
@@ -29,7 +29,7 @@ inline void G152D_00585110_00585110::Init()
 }
 #pragma code_seg(".text$00585110")
 #pragma code_seg(".text$00585110")
-G152D_00585110_00585110 *G152D_00585110_00585110::Get()
+G152D_00585110_00585110 *G152D_00585110_00585110::InitDynamicParticleSystem()
 {
     if (DAT_00b22c30_00585110 == 0) {
         DAT_00b22c30_00585110 = new G152D_00585110_00585110;

@@ -65,11 +65,11 @@ public:
 	virtual void vfn_0x08_0059E600();
 	virtual void BeginBlock_0059E600(cScriptBase2_0059E600 *commands);
 	virtual void vfn_0x10_0059E600();
-	virtual void Execute(ArgumentList_0059E600 &args, cEffectScriptLoader_0059E600 *loader);
+	virtual void Parse(ArgumentList_0059E600 &args, cEffectScriptLoader_0059E600 *loader);
 };
 
 #pragma code_seg(".text$0059E600")
-void cSequenceCommand_0059E600::Execute(ArgumentList_0059E600 &args, cEffectScriptLoader_0059E600 *loader)
+void cSequenceCommand_0059E600::Parse(ArgumentList_0059E600 &args, cEffectScriptLoader_0059E600 *loader)
 {
 	FindNonSwitchIndices_0059E600(&gArgumentIndices_0059E600, args, 1);
 	// char * iterators (the range constructor then calls 0x00408420, not the const char * copy 0x00407FA0); one reference: the index is evaluated and the base conversion tested once for both ends

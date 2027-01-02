@@ -18,7 +18,7 @@ void __cdecl FindNonSwitchIndices_E820(std::vector<unsigned> *out, const std::ve
 unsigned __cdecl ParseUint_E820(const RZ_E820 &s);
 struct Tgt_E820 { char unknown_0x00[0x90]; void *sink; };
 #pragma code_seg(".text$0059E820")
-void __stdcall Cmd_E820(const std::vector<RZ_E820> &args, Tgt_E820 *t)
+void __stdcall Parse(const std::vector<RZ_E820> &args, Tgt_E820 *t)
 {
     FindNonSwitchIndices_E820(&g_idx_E820, args, 2);
     Info_E820 info;

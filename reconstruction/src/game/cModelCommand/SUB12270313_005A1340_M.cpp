@@ -159,11 +159,11 @@ public:
 class cModelCommand
 {
 public:
-	void Execute(ArgumentList &args, cEffectScriptLoader *loader);
+	void Parse(ArgumentList &args, cEffectScriptLoader *loader);
 };
 
 #pragma code_seg(".text$005A1340")
-void cModelCommand::Execute(ArgumentList &args, cEffectScriptLoader *loader)
+void cModelCommand::Parse(ArgumentList &args, cEffectScriptLoader *loader)
 {
 	if (loader->particlesName == "")
 		throw cParseError("Not in particles block");

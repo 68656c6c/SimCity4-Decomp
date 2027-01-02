@@ -17,7 +17,7 @@ bool __cdecl I9ParseBool_00596630_00596630(const I9Item_00596630_00596630*);
 int __cdecl I9ParseInt_00596630_00596630(const I9Item_00596630_00596630*);
 float __cdecl I9ParseFloat_00596630_00596630(const I9Item_00596630_00596630*);
 #pragma code_seg(".text$00596630")
-void __stdcall I9Set_00596630_00596630(I9Vec_00596630_00596630* a, I9Obj_00596630_00596630* o)
+void __stdcall Parse(I9Vec_00596630_00596630* a, I9Obj_00596630_00596630* o)
 {
     if (a->e - a->b != 3)
     {

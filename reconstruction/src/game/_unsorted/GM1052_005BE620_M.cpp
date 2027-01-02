@@ -7,10 +7,10 @@ struct Snd5BE {
 struct Eff5BE {
     virtual void vfn_0x00(); virtual void Done(int a);
     char unknown_0x04[8]; Desc5BE* desc; float f10; float f14; float f18; int pad1c; int f20; float f24; float f28; Snd5BE* snd;
-    void Update(float dt);
+    void ApplyEffect(float dt);
 };
 #pragma code_seg(".text$005BE620")
-void Eff5BE::Update(float dt)
+void Eff5BE::ApplyEffect(float dt)
 {
     dt = dt + f24;
     *(int*)&f24 = *(int*)&dt;

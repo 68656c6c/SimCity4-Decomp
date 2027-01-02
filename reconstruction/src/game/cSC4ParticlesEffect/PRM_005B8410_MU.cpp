@@ -7,10 +7,10 @@ struct Vh227_005B8410_005B8410 { char unknown_0x00[0x1cc]; Vv227_005B8410_005B84
 struct Z227_005B8410_005B8410 {
     char unknown_0x00[0x14]; Nd227_005B8410_005B8410* head; char pad_0x18[0x24 - 0x18]; Vh227_005B8410_005B8410* vh; char pad_0x28[0x108 - 0x28]; float f108;
     void Hit_005B8410(int id, float* p);
-    void Run();
+    void LaunchTimedEffects();
 };
 #pragma code_seg(".text$005B8410")
-void Z227_005B8410_005B8410::Run()
+void Z227_005B8410_005B8410::LaunchTimedEffects()
 {
     Vv227_005B8410_005B8410* v = &vh->vec;
     Vv227_005B8410_005B8410 c_189 = vh->vec;

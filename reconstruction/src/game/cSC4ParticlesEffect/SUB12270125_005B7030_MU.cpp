@@ -17,7 +17,7 @@ struct tEffectSource_005B7030
 class cSC4ParticlesEffect_005B7030
 {
 public:
-	void SetEmitterEdge(int edge);
+	void SetCitySideEmissionVolume(int edge);
 
 private:
 	unsigned char pad_0x00[0x24];
@@ -32,7 +32,7 @@ private:
 };
 
 #pragma code_seg(".text$005B7030")
-void cSC4ParticlesEffect_005B7030::SetEmitterEdge(int edge)
+void cSC4ParticlesEffect_005B7030::SetCitySideEmissionVolume(int edge)
 {
 	if (mFlags->RotateWithDirection())
 	{

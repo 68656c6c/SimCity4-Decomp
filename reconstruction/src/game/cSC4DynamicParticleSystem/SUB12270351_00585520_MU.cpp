@@ -108,7 +108,7 @@ inline int FloorToInt_00585520(float value)
 class cSC4DynamicParticleSystem_00585520
 {
 public:
-	void Simulate(uint32_t microseconds);
+	void DoAnimationTick(uint32_t microseconds);
 	void ActivateCells_00585520(int cellX, int cellZ, int radius);     // 0x00584BB0
 	void DeactivateCells_00585520(int cellX, int cellZ, int radius);   // 0x00584740
 
@@ -121,7 +121,7 @@ public:
 };
 
 #pragma code_seg(".text$00585520")
-void cSC4DynamicParticleSystem_00585520::Simulate(uint32_t microseconds)
+void cSC4DynamicParticleSystem_00585520::DoAnimationTick(uint32_t microseconds)
 {
 	float elapsed = (float)microseconds * 1e-06f;
 	cISTETerrain *terrain = gTerrain_00585520;

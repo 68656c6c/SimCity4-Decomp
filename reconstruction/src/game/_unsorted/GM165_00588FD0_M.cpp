@@ -13,10 +13,10 @@ struct G165_Eff_00588FD0 {
     char *decls;
     char unknown_0xbc[0x10c - 0xb8 - 4];
     G165_Str_00588FD0 str;
-    bool GetDesc(const char *name, G165_Dst_00588FD0 *dst);
+    bool GetLightDescription(const char *name, G165_Dst_00588FD0 *dst);
 };
 #pragma code_seg(".text$00588FD0")
-bool G165_Eff_00588FD0::GetDesc(const char *name, G165_Dst_00588FD0 *dst)
+bool G165_Eff_00588FD0::GetLightDescription(const char *name, G165_Dst_00588FD0 *dst)
 {
     str.Assign(name, name + strlen(name));
     G165_Xform_00588FD0(str.b, str.e, str.b, tolower);

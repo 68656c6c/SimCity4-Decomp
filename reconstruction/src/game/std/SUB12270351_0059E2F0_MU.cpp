@@ -73,11 +73,11 @@ public:
 	virtual void vfn_0x04_0059E2F0();
 	virtual void vfn_0x08_0059E2F0();
 	virtual void BeginBlock_0059E2F0(cScriptBase2_0059E2F0 *commands);    // +0x0c
-	void Execute(ArgumentList_0059E2F0 &args, cEffectScriptLoader_0059E2F0 *loader);
+	void Parse(ArgumentList_0059E2F0 &args, cEffectScriptLoader_0059E2F0 *loader);
 };
 
 #pragma code_seg(".text$0059E2F0")
-void cLightCommand_0059E2F0::Execute(ArgumentList_0059E2F0 &args, cEffectScriptLoader_0059E2F0 *loader)
+void cLightCommand_0059E2F0::Parse(ArgumentList_0059E2F0 &args, cEffectScriptLoader_0059E2F0 *loader)
 {
 	FindNonSwitchIndices_0059E2F0(&gArgumentIndices_0059E2F0, args, 1);
 	// char * iterators (the range constructor then calls 0x00408420, not the const char * copy 0x00407FA0); one

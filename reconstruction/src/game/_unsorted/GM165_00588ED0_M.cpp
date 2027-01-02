@@ -12,10 +12,10 @@ struct G165_Eff_00588ED0 {
     char *decls;
     char unknown_0x7c[0x10c - 0x78 - 4];
     G165_Str_00588ED0 str;
-    bool GetDesc(const char *name, G165_Dst_00588ED0 *dst);
+    bool GetDecalDescription(const char *name, G165_Dst_00588ED0 *dst);
 };
 #pragma code_seg(".text$00588ED0")
-bool G165_Eff_00588ED0::GetDesc(const char *name, G165_Dst_00588ED0 *dst)
+bool G165_Eff_00588ED0::GetDecalDescription(const char *name, G165_Dst_00588ED0 *dst)
 {
     str.Assign(name, name + strlen(name));
     G165_Xform_00588ED0(str.b, str.e, str.b, tolower);

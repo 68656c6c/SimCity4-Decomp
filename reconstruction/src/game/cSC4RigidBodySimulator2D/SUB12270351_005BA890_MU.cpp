@@ -33,7 +33,7 @@ struct Body_005BA890 {
 V2_005BA890 __cdecl FUN_005ba180_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA890 *p);
 V2_005BA890 __cdecl FUN_0080b680_005BA890(cRZRandom *rng_005BA890);
 #pragma code_seg(".text$005BA890")
-void __cdecl FUN_005ba890_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA890 *n, V2_005BA890 *p, V2_005BA890 *v)
+void __cdecl ResolveCollision(Body_005BA890 *a, Body_005BA890 *b, V2_005BA890 *n, V2_005BA890 *p, V2_005BA890 *v)
 {
     V2_005BA890 ra = *p - a->pos;
     V2_005BA890 rap = ra.Perp();

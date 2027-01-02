@@ -289,7 +289,7 @@ public:
 class cSC4ModelBasedParticlesEffect
 {
 public:
-	void ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform);
+	void ProcessModelParticle(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform);
 
 private:
 	uint8_t pad_0x000[0x24];
@@ -308,7 +308,7 @@ private:
 };
 
 #pragma code_seg(".text$005ACA30")
-void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
+void cSC4ModelBasedParticlesEffect::ProcessModelParticle(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
 {
 	// codegen-only: four locals that nothing reads (four or five fit, no other number from 0 to 9); found by trial, known only from
 	// the bytes. They leave no code but turn the operands of the products behind them.

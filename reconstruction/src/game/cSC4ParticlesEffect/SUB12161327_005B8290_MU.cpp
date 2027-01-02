@@ -19,7 +19,7 @@ struct Mgr873_005B8290 {
     virtual bool Get(const char* n, Ref873_005B8290** r); };
 extern Mgr873_005B8290* g_mgr873_005B8290;
 struct Owner873_005B8290 { char pad[0x160]; SS873_005B8290 name; };
-struct PE873_005B8290 { char pad[0x24]; Owner873_005B8290* o; void Trigger(const char* n, const cS3DVector3* pos); };
+struct PE873_005B8290 { char pad[0x24]; Owner873_005B8290* o; void TriggerEffect(const char* n, const cS3DVector3* pos); };
 #ifndef SC4_PLACEMENT_NEW
 #define SC4_PLACEMENT_NEW
 inline void *operator new(unsigned, void *p) { return p; }
@@ -31,7 +31,7 @@ extern unsigned DAT_00b22d68_005B8290_005B8290;
 void __cdecl Dtor_00A7B960_005B8290_005B8290();
 extern "C" int __cdecl atexit(void (__cdecl *)());
 #pragma code_seg(".text$005B8290")
-void PE873_005B8290::Trigger(const char* n, const cS3DVector3* pos)
+void PE873_005B8290::TriggerEffect(const char* n, const cS3DVector3* pos)
 {
     if (!(DAT_00b22d68_005B8290_005B8290 & 1)) {
         DAT_00b22d68_005B8290_005B8290 |= 1;

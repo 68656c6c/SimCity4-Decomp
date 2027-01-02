@@ -26,10 +26,10 @@ struct M90_5a2 {
 struct Parser_5a2 {
     char unknown_0x00[0x90]; M90_5a2* m90; char pad_0x94[0x44c - 0x94]; Vec_5a2 descs; char pad_0x458[0x4a0 - 0x458]; short m4a0;
     void Parse(int, Rec_5a2*);
-    void Add(int a, P2_5a2* p, bool f);
+    void AddAnonDescription(int a, P2_5a2* p, bool f);
 };
 #pragma code_seg(".text$005A2960")
-void Parser_5a2::Add(int a, P2_5a2* p, bool f)
+void Parser_5a2::AddAnonDescription(int a, P2_5a2* p, bool f)
 {
     if (m90 != 0)
     {

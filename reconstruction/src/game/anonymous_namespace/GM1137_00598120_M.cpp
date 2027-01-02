@@ -11,9 +11,9 @@ extern IdxV DAT_00b22d2c;
 char FUN_0067a7d0(IdxV*, Args*, const char*, int);
 float ParseFloat_0067BBA0(Arg*);
 float FUN_00597bf0(Arg*, float, float);
-struct cParticleCollisionCommand { void FUN_00598120(Args* args, Block* blk); };
+struct cParticleCollisionCommand { void Parse(Args* args, Block* blk); };
 #pragma code_seg(".text$00598120")
-void cParticleCollisionCommand::FUN_00598120(Args* args, Block* blk)
+void cParticleCollisionCommand::Parse(Args* args, Block* blk)
 {
     char* t = (char*)blk + 0xdc;
     StrV* s = t ? (StrV*)((char*)blk + 0xe0) : 0;

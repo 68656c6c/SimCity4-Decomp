@@ -68,11 +68,11 @@ public:
 	virtual void vfn_0x04();
 	virtual void vfn_0x08();
 	virtual void BeginBlock(cScriptBase2 *commands);    // +0x0c
-	void Execute(ArgumentList &args, cEffectScriptLoader *loader);
+	void Parse(ArgumentList &args, cEffectScriptLoader *loader);
 };
 
 #pragma code_seg(".text$0059DB00")
-void cDescriptionCommand::Execute(ArgumentList &args, cEffectScriptLoader *loader)
+void cDescriptionCommand::Parse(ArgumentList &args, cEffectScriptLoader *loader)
 {
 	if (args.size() <= 1)
 		throw cParseError("No name specified!");

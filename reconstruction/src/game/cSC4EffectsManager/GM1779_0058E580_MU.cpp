@@ -48,10 +48,10 @@ struct EfMgr_0058E580 {
     std::vector<Eff_0058E580*> arr;
     char pad_0xba0[0xbac - 0xba0];
     std::vector<int> list;
-    void Tick(unsigned);
+    void DoAnimationTick(unsigned);
 };
 #pragma code_seg(".text$0058E580")
-void EfMgr_0058E580::Tick(unsigned dt)
+void EfMgr_0058E580::DoAnimationTick(unsigned dt)
 {
     if (DAT_00b43d5c_0058E580)
         dt = (unsigned)(DAT_00b43d5c_0058E580->f32() * (float)dt);
