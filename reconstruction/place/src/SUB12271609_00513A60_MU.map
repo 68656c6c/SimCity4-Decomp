@@ -36,4 +36,4 @@ R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
 R ??0cRZString@@QAE@ABV0@II@Z
 R ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIUcExemplarIndexList_00513A60@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcExemplarIndexList_00513A60@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcExemplarIndexList_00513A60@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIUcExemplarIndexList_00513A60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcExemplarIndexList_00513A60@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIUcExemplarIndexList_00513A60@@@2@@Z
-R ?push_back@?$vector@UtExemplarData_00513A60@cISC4AutomataManager_00513A60@@V?$allocator@UtExemplarData_00513A60@cISC4AutomataManager_00513A60@@@_STL@@@_STL@@QAEXABUtExemplarData_00513A60@cISC4AutomataManager_00513A60@@@Z
+R ?push_back@?$vector@VtExemplarData@cISC4AutomataManager@@V?$allocator@VtExemplarData@cISC4AutomataManager@@@_STL@@@_STL@@QAEXABVtExemplarData@cISC4AutomataManager@@@Z

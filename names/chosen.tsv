@@ -4978,3 +4978,69 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	005DB3C0	G170Z_005DB3C0_005DB3C0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	005DB520	G137Rd_005DB520	operator>>	operatorGTGT	plain function, 64-bit Mac pair	estimated		4.cf51.3
 2027-01-02	005DB5D0	F_005DB5D0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004FBBE0	cSC4AutomataManager_004FBBE0::IsActive	cSC4AutomataManager::IsActive	cSC4AutomataManager::IsActive	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FBBF0	cSC4AutomataManager_004FBBF0::Pause	cSC4AutomataManager::Pause	cSC4AutomataManager::Pause	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FBC00	cSC4AutomataManager_004FBBF0::Resume	cSC4AutomataManager::Resume	cSC4AutomataManager::Resume	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FBC10	cSC4AutomataManager_004FBBE0::IsPaused	cSC4AutomataManager::IsPaused	cSC4AutomataManager::IsPaused	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FBC30	cSC4AutomataManager_004FBBE0::GetExemplarData	cSC4AutomataManager::GetExemplarData	cSC4AutomataManager::GetExemplarData	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FBC40	cSC4AutomataManager_004FBBE0::GetExemplarDataMap	cSC4AutomataManager::GetExemplarDataMap	cSC4AutomataManager::GetExemplarDataMap	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FD420	cSC4Airplane_004FD420::SetOrientation	cSC4Airplane::SetOrientation	cSC4Airplane::SetOrientation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00500D50	cSC4Airplane_004FD600::AI_FollowVectorAndTurn	cSC4Airplane::AI_FollowVectorAndTurn	cSC4Airplane::AI_FollowVectorAndTurn	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00501080	cSC4Airplane_00501080::TranslatePlayerDriveCommands	cSC4Airplane::TranslatePlayerDriveCommands	cSC4Airplane::TranslatePlayerDriveCommands	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00501C30	cSC4Airplane_00501C30::DetectCollisions	cSC4Airplane::DetectCollisions	cSC4Airplane::DetectCollisions	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00502520	cSC4Airplane_00502520::PickRunwayDirection	cSC4Airplane::PickRunwayDirection	cSC4Airplane::PickRunwayDirection	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00503B50	cSC4Airplane_00503B50::VisitFirstOccupant	cSC4Airplane::FindFireNearLocation	cSC4Airplane::FindFireNearLocation	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00505370	cSC4AutomataManager_00505370::CreateAutomaton	cSC4AutomataManager::CreateAutomaton	cSC4AutomataManager::CreateAutomaton	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00505410	cSC4AutomataManager_00505410::GetSourceBuildingCountForAutomataGroup	cSC4AutomataManager::GetSourceBuildingCountForAutomataGroup	cSC4AutomataManager::GetSourceBuildingCountForAutomataGroup	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	005066B0	cSC4AutomataManager_005066B0::Init	cSC4AutomataManager::Init	cSC4AutomataManager::Init	both Mac pairings and header	certain		4.cf51.3
+2027-01-02	00506CD0	cSC4AutomataManager_00506CD0_00506CD0::HandleViewChanged	cSC4AutomataManager::HandleViewChanged	cSC4AutomataManager::HandleViewChanged	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	00506DC0	cSC4AutomataManager_00506DC0::GetRandomCreationPoint	cSC4AutomataManager::GetRandomCreationPoint	cSC4AutomataManager::GetRandomCreationPoint	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00507120	cSC4AutomataManager_00507120::TranslateDispatchLocation	cSC4AutomataManager::TranslateDispatchLocation	cSC4AutomataManager::TranslateDispatchLocation	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	00507470	cSC4AutomataManager_00507470::UpdateCameraFollow	cSC4AutomataManager::UpdateCameraFollow	cSC4AutomataManager::UpdateCameraFollow	archive pair, other name proposed	disputed	0.825	4.cf51.3
+2027-01-02	0050A6B0	cSC4AutomataManager_0050A6B0::Activate	cSC4AutomataManager::Activate	cSC4AutomataManager::Activate	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050A7B0	cSC4AutomataManager_0050A7B0::DoAnimationTick	cSC4AutomataManager::DoAnimationTick	cSC4AutomataManager::DoAnimationTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050BE30	cSC4AutomataManager_0050BE30::GetSourceBuildingCount	cSC4AutomataManager::GetSourceBuildingCount	cSC4AutomataManager::GetSourceBuildingCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050BE90	cSC4AutomataManager_0050BE90::ChooseRandomExemplar	cSC4AutomataManager::ChooseRandomExemplar	cSC4AutomataManager::ChooseRandomExemplar	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050C990	cSC4AutomataManager_0050C990_0050C990::RemoveAutomaton	cSC4AutomataManager::RemoveAutomaton	cSC4AutomataManager::RemoveAutomaton	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050F2C0	cSC4AutomataManager_0050F2C0::HandlePostCityInit	cSC4AutomataManager::HandlePostCityInit	cSC4AutomataManager::HandlePostCityInit	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0050F930	cSC4AutomataManager_0050F930_0050F930::HandleOccupantGroupChanged	cSC4AutomataManager::SeedTrackedBuildingsMap	cSC4AutomataManager::SeedTrackedBuildingsMap	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0050F9C0	cSC4AutomataManager_0050F9C0::InitExemplarData	cSC4AutomataManager::InitExemplarData	cSC4AutomataManager::InitExemplarData	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0050FEB0	cSC4AutomataManager_0050FEB0::ReadInternal	cSC4AutomataManager::ReadInternal	cSC4AutomataManager::ReadInternal	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00510690	cSC4AutomataManager_00510690::CreateAutomatonInternal	cSC4AutomataManager::CreateAutomatonInternal	cSC4AutomataManager::CreateAutomatonInternal	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00513A60	cSC4AutomataManager_00513A60::EnumAutomatonExemplar	cSC4AutomataManager::EnumAutomatonExemplar	cSC4AutomataManager::EnumAutomatonExemplar	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00513C40	cSC4AutomataManager_00513C40::TrackAutomataGroupInstances	cSC4AutomataManager::TrackAutomataGroupInstances	cSC4AutomataManager::TrackAutomataGroupInstances	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00533DC0	Heli_3dc0::SetState	cSC4Helicopter::SetHelicopterState	cSC4Helicopter::SetHelicopterState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00533FA0	He227_00533FA0::OnTake	cSC4Helicopter::OnPlayerTakeOver	cSC4Helicopter::OnPlayerTakeOver	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005340A0	G178_C_005340A0::Load	cSC4Helicopter::LoadDriveParameters	cSC4Helicopter::LoadDriveParameters	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00534270	G186V_00534270::Load	cSC4Helicopter::LoadPlayerDriveParameters	cSC4Helicopter::LoadPlayerDriveParameters	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00534460	cSC4Helicopter_00534460::PlaceSelf	cSC4Helicopter::PlaceSelf	cSC4Helicopter::PlaceSelf	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	005348C0	cSC4Helicopter_005348C0::MoveYReal	cSC4Helicopter::MoveYReal	cSC4Helicopter::MoveYReal	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00534AB0	cSC4Helicopter_00534AB0::GetDrag	cSC4Helicopter::Get3dDrag	cSC4Helicopter::Get3dDrag	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00534E20	H34_00534E20::Run	cSC4Helicopter::AI_StartEngine	cSC4Helicopter::AI_StartEngine	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00534F70	cSC4Helicopter_00534F70::AI_ControlReset	cSC4Helicopter::AI_ControlReset	cSC4Helicopter::AI_ControlReset	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005353C0	Heli_535::Hover	cSC4Helicopter::AI_ControlHover	cSC4Helicopter::AI_ControlHover	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005354F0	cSC4Helicopter_005354F0::HandleExitState	cSC4Helicopter::HandleExitState	cSC4Helicopter::HandleExitState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00535820	cSC4Helicopter_00535820::GetNewDirection	cSC4Helicopter::GetNewDirection	cSC4Helicopter::GetNewDirection	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	005367C0	cSC4Helicopter_005367C0::ComputeRotorDrag	cSC4Helicopter::LiftCoeff	cSC4Helicopter::LiftCoeff	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00537130	Heli_00537130::Lift	cSC4Helicopter::AI_ControlLiftOverBuildings	cSC4Helicopter::AI_ControlLiftOverBuildings	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00539000	cSC4Helicopter_005367C0::MoveXZReal	cSC4Helicopter::MoveXZReal	cSC4Helicopter::MoveXZReal	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005397C0	cSC4Helicopter_005397C0::NextFrame	cSC4Helicopter::NextFrame	cSC4Helicopter::NextFrame	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005399D0	cSC4Helicopter_005399D0::TranslatePlayerDriveCommands	cSC4Helicopter::TranslatePlayerDriveCommands	cSC4Helicopter::TranslatePlayerDriveCommands	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0053AC50	cSC4Helicopter_0053AC50::DetectCollisions	cSC4Helicopter::DetectCollisions	cSC4Helicopter::DetectCollisions	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0053C840	cThing::GetValue	cSC4Helicopter::GetCallNumber	cSC4Helicopter::GetCallNumber	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0053CC00	cThing_0053CC00::Clear	cSC4TrafficAutomaton::RecalculatePathOffset	cSC4TrafficAutomaton::RecalculatePathOffset	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	0054D860	T_0054D860_0054D860::F	cSC4TrafficAutomaton::ChooseRandomPath	cSC4TrafficAutomaton::ChooseRandomPath	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054D8D0	C54_0054D8D0::F	cSC4TrafficAutomaton::GetEdgeFromVector	cSC4TrafficAutomaton::GetEdgeFromVector	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054DA00	S54_0054DA00::F	cSC4TrafficAutomaton::SlowDownForStopLight	cSC4TrafficAutomaton::SlowDownForStopLight	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054DA50	S54DA50_0054DA50::F	cSC4TrafficAutomaton::ReturnToDefaultSpeed	cSC4TrafficAutomaton::ReturnToDefaultSpeed	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054DAB0	S54DAB0::F	cSC4TrafficAutomaton::CloseEnoughToDispatchDestination	cSC4TrafficAutomaton::CloseEnoughToDispatchDestination	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054E410	cSC4ChainOccupant_0054E410::HasRoom	cSC4TrafficAutomaton::CheckIntersectionDensity	cSC4TrafficAutomaton::CheckIntersectionDensity	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054E5B0	C1a_0054E5B0::F	cSC4TrafficAutomaton::SetDestination	cSC4TrafficAutomaton::SetDestination	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054E690	G311O::F	cSC4TrafficAutomaton::SetPopulateLayer	cSC4TrafficAutomaton::SetPopulateLayer	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	0054EA30	G187P_0054EA30::Fn	cSC4TrafficAutomaton::ShouldKeepAlive	cSC4TrafficAutomaton::ShouldKeepAlive	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0054EA80	N54_0054EA80::F	cSC4TrafficAutomaton::UpdateOrientation	cSC4TrafficAutomaton::UpdateOrientation	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054EB20	FUN_0054eb20	cSC4TrafficAutomaton::SetDetectCollisions	cSC4TrafficAutomaton::SetDetectCollisions	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054EB90	C4eb9_0054EB90::Fn	cSC4TrafficAutomaton::GetStopPoint	cSC4TrafficAutomaton::GetStopPoint	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	006DA4F0	G148_C_006DA4F0::F	cSC4PlumbingSimulator_006DA4F0::WriteWaterProducer	cSC4PlumbingSimulator::WriteWaterProducer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006DA570	G201H_006DA570::F	cSC4PlumbingSimulator_006DA570::ReadWaterProducer	cSC4PlumbingSimulator::ReadWaterProducer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00725E80	cSC4WeatherSimulator_00725E80_00725E80::Write	cSC4WeatherSimulator_00725E80::Write	cSC4WeatherSimulator::Write	both Mac pairings	certain	0.980	4.cf51.3
