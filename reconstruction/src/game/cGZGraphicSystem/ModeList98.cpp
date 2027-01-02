@@ -25,7 +25,7 @@ public:
 	char pad_0x80[0x82 - 0x80];
 	unsigned char flag;   // +0x82
 	bool Has(const f98Key *k, const f98Key *sel);
-	bool Fit(f98Key *k, const f98Key *sel);
+	bool DowngradeToAvailableScreenSetting(f98Key *k, const f98Key *sel);
 };
 #pragma code_seg(".text$0098E1F0")
 bool f98Modes::Has(const f98Key *k, const f98Key *sel)
@@ -46,7 +46,7 @@ bool f98Modes::Has(const f98Key *k, const f98Key *sel)
 	return false;
 }
 #pragma code_seg(".text$0098E290")
-bool f98Modes::Fit(f98Key *k, const f98Key *sel)
+bool f98Modes::DowngradeToAvailableScreenSetting(f98Key *k, const f98Key *sel)
 {
 	f98List *l = list;
 	if (sel)

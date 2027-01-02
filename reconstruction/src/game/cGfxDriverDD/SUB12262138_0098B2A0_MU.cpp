@@ -311,7 +311,7 @@ public:
 	virtual void a63_0098B2A0() = 0;
 	virtual void a64_0098B2A0() = 0;
 	virtual void a65_0098B2A0() = 0;
-	virtual void a66() = 0;
+	virtual void OnCanvasInit() = 0;
 	virtual void a67_0098B2A0() = 0;
 	virtual void a68_0098B2A0() = 0;
 };
@@ -547,7 +547,7 @@ public:
 	virtual int a21_0098B2A0(cIGZStr_0098B2A0 *msg, cIGZStr_0098B2A0 *caption);
 	virtual uint32_t a24_0098B2A0(bool wantFree, int unused);
 	virtual bool a33_0098B2A0(int *x, int *y);
-	virtual void a66();
+	virtual void OnCanvasInit();
 	virtual void a67_0098B2A0();
 	virtual void a68_0098B2A0();
 	virtual cIGfxA_0098B2A0 * f03_0098B2A0();
@@ -575,7 +575,7 @@ public:
 };
 
 #pragma code_seg(".text$0098B2A0")
-void cGfxDriverDD_0098B2A0::a66()
+void cGfxDriverDD_0098B2A0::OnCanvasInit()
 {
 	cRZAutoRefCount<cIGfxWindowSource_0098B2A0> windowSource;
 	if (!m108 || !m108->QueryInterface(0xE46397DB, windowSource.AsPPVoid()))

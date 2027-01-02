@@ -23,10 +23,10 @@ struct G112_0082BF80 {
  virtual void d21();
  virtual void a(int); virtual void b(int); virtual void c(int); virtual void d(float);
  virtual void e(); virtual void f(); virtual void g(); virtual void h(); virtual void i();
- void Reset();
+ void ResetToDefaultState();
 };
 #pragma code_seg(".text$0082BF80")
-void G112_0082BF80::Reset()
+void G112_0082BF80::ResetToDefaultState()
 {
  a(0); b(0); c(0); d(1.0f); g(); i(); e();
 }

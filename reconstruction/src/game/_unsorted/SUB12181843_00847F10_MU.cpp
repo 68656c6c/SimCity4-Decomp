@@ -2,7 +2,7 @@
 #include "GZDrawSoftRender.h"
 
 #pragma code_seg(".text$00847F10")
-void __stdcall Fill_00847F10_00847F10(unsigned* spans, int n, cGZBufferSurfaceDesc* dst, nGZDrawSoftRender::cGradientInfo* g)
+void __stdcall RenderAlphaGradient_00847F10(unsigned* spans, int n, cGZBufferSurfaceDesc* dst, nGZDrawSoftRender::cGradientInfo* g)
 {
     int ib = g->bluePerX >> 4;
     int ig = g->greenPerX;

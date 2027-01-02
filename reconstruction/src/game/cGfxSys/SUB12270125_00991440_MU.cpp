@@ -69,7 +69,7 @@ public:
 class cGfxSys_00991440 : public cIGfxSystem_00991440
 {
 public:
-	bool CreateTextures(uint32_t arg);   // 0x00991440
+	bool InitCache(uint32_t arg);        // 0x00991440
 
 	uint32_t pad_0x04[3];       // two more interface bases and a count
 	cIGZSurface_00991440 *surface;       // +0x10
@@ -81,7 +81,7 @@ public:
 };
 
 #pragma code_seg(".text$00991440")
-bool cGfxSys_00991440::CreateTextures(uint32_t arg)
+bool cGfxSys_00991440::InitCache(uint32_t arg)
 {
 	ReleaseTextures_00991440();
 	{

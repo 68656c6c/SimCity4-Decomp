@@ -14,11 +14,11 @@ struct cOwner_0082C6B0
     uint8_t pad0[0x28];
     cTarget_0082C6B0 *target; // +0x28
 
-    void Forward();
+    void Lock();
 };
 
 #pragma code_seg(".text$0082C6B0")
-void cOwner_0082C6B0::Forward()
+void cOwner_0082C6B0::Lock()
 {
     target->Call();
 }

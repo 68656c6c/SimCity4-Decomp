@@ -20,10 +20,10 @@ struct IRenderer_0082B330 {
 struct C82B330_0082B330 {
     char unknown_0x00[0x10]; IRenderer_0082B330 *mRenderer;
     int Prepare_0082B330(unsigned a);
-    bool Render(unsigned a, int target);
+    bool Fill(unsigned a, int target);
 };
 #pragma code_seg(".text$0082B330")
-bool C82B330_0082B330::Render(unsigned a, int target)
+bool C82B330_0082B330::Fill(unsigned a, int target)
 {
     mRenderer->Begin();
     if (target)

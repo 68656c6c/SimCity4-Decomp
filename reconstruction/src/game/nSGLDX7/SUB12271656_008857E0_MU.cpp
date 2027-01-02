@@ -56,25 +56,25 @@ void cGDriver::DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count)
 		break;
 	case 6:   // quads
 		indexCount = (uint16_t)(count / 2 * 3);
-		indices = devState->IndexSpace(indexCount);
+		indices = devState->GetIndices(indexCount);
 		BuildQuadListIndices(count, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 7:   // quad strip
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices = devState->IndexSpace(indexCount);
+		indices = devState->GetIndices(indexCount);
 		QuadStripToTriangles(count, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 1:   // triangle strip
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices = devState->IndexSpace(indexCount);
+		indices = devState->GetIndices(indexCount);
 		TriangleStripToTriangles_0088B510(indexCount, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 2:   // triangle fan
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices = devState->IndexSpace(indexCount);
+		indices = devState->GetIndices(indexCount);
 		BuildTriangleFanIndices_0088B570(indexCount, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;

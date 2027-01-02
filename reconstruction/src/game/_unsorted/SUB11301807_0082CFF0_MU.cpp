@@ -19,10 +19,10 @@ struct G117E_Ctx_0082CFF0 {
     G117E_S_0082CFF0 cur;
     char pad_0x54[0x88 - 0x54];
     G117E_Vec_0082CFF0 vec;
-    void Push();
+    void PushState();
 };
 #pragma code_seg(".text$0082CFF0")
-void G117E_Ctx_0082CFF0::Push()
+void G117E_Ctx_0082CFF0::PushState()
 {
     vec.PushBack(cur);
 }

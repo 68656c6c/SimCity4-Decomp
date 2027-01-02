@@ -7,10 +7,10 @@ struct C82_00826AA0_00826AA0 {
     void *p3c;
     int p40;
     unsigned long flags;
-    bool Add(unsigned long f);
+    bool Lock(unsigned long f);
 };
 #pragma code_seg(".text$00826AA0")
-bool C82_00826AA0_00826AA0::Add(unsigned long f)
+bool C82_00826AA0_00826AA0::Lock(unsigned long f)
 {
     if (p3c) {
         if (f & 0x8000)

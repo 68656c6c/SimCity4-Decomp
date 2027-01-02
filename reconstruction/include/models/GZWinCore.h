@@ -232,8 +232,8 @@ public:
 	virtual void FillPolygon(int32_t floatCount, float *points, int32_t pointCount) = 0;   // slot 44
 };
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
-void RZDrawBevel(cIGZWinDraw *draw, const cRZRect *rect, uint32_t colorA, uint32_t colorB);   // 0x008D9470
-void RZDrawBevelRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDraw3DRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t colorA, uint32_t colorB);   // 0x008D9470
+void RZDrawRaisedRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 // (a buffer's drawing access: slot 4)
 class cIGZBufferPixels : public cIGZUnknown

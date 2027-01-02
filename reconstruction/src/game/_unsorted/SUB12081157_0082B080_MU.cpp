@@ -15,9 +15,9 @@ template <class T> struct RP_0082B080 {
     ~RP_0082B080() { if (p) p->Release(); }
     T *operator->() const { return p; }
 };
-struct C82B_0082B080 { int m0; Dev_0082B080 *dev; void Apply(cIGZUnknown *src); };
+struct C82B_0082B080 { int m0; Dev_0082B080 *dev; void SetBltShader(cIGZUnknown *src); };
 #pragma code_seg(".text$0082B080")
-void C82B_0082B080::Apply(cIGZUnknown *src)
+void C82B_0082B080::SetBltShader(cIGZUnknown *src)
 {
     RP_0082B080<IColor_0082B080> q;
     if (src->QueryInterface(0x86d72b57, (void **)&q)) {

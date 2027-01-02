@@ -12,11 +12,11 @@ struct cOwner_0082C6C0
 {
     uint8_t pad0[0x28];
     cIUnknown_0082C6C0 *obj; // +0x28
-    void Forward();
+    void Unlock();
 };
 
 #pragma code_seg(".text$0082C6C0")
-void cOwner_0082C6C0::Forward()
+void cOwner_0082C6C0::Unlock()
 {
     obj->Draw();
 }

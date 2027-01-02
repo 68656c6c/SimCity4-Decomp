@@ -91,11 +91,11 @@ public:
 	virtual void p1();
 	virtual void p2();
 	virtual cIDrv *Drv();
-	void Setup98EA30();
+	void SetUIRenderingMode();
 };
 
 #pragma code_seg(".text$0098EA30")
-void cGfxX::Setup98EA30()
+void cGfxX::SetUIRenderingMode()
 {
 	cIDrv *d = Drv();
 	if (d->Chk())

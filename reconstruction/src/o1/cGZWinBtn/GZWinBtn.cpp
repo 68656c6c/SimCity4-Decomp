@@ -72,7 +72,7 @@ public:
 };
 cIGZBtnSound *RZGetBtnSound();   // 0x00913C9E
 
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawRaisedRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);        // 0x008D9360
 cIGZBtnService *RZGetBtnService();   // 0x00913C72
 
@@ -950,7 +950,7 @@ bool cGZWinBtn::btn_paint_flat()
 			raised = true;
 		break;
 	}
-	RZDrawBevelRect(member6C, &rect24, GetFillColorRGB(), raised, 1);
+	RZDrawRaisedRect(member6C, &rect24, GetFillColorRGB(), raised, 1);
 	if (btnFlags & 0x2000)
 	{
 		cRZRect inner(rect24.left + 1, rect24.top + 1, rect24.right - 1, rect24.bottom - 1);

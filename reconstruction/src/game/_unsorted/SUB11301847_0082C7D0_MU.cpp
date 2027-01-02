@@ -29,10 +29,10 @@ struct G146D_0082C7D0_0082C7D0 {
     virtual void s64_0082C7D0(int);
     char pad[0x88 - 4];
     std::vector<G146E_0082C7D0_0082C7D0> v;
-    void Pop();
+    void PopState();
 };
 #pragma code_seg(".text$0082C7D0")
-void G146D_0082C7D0_0082C7D0::Pop()
+void G146D_0082C7D0_0082C7D0::PopState()
 {
     if (!v.empty())
     {

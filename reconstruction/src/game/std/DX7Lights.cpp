@@ -27,7 +27,7 @@ sLight7::sLight7()
 }
 
 #pragma code_seg(".text$00886B90")
-void cGDriver::Light(uint32_t light, uint32_t gdLightParam, const float *params)
+void cGDriver::LightColor(uint32_t light, uint32_t gdLightParam, const float *params)
 {
 	if (lights.size() <= light)
 		lights.resize(light + 1, sLight7());
@@ -49,7 +49,7 @@ void cGDriver::Light(uint32_t light, uint32_t gdLightParam, const float *params)
 }
 
 #pragma code_seg(".text$00886CA0")
-void cGDriver::Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular)
+void cGDriver::LightColor(uint32_t light, const float *ambient, const float *diffuse, const float *specular)
 {
 	if (lights.size() <= light)
 		lights.resize(light + 1, sLight7());

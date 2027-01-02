@@ -17,7 +17,7 @@ public:
 extern cG *g_obj98;   // 0x00BABF90
 
 #pragma code_seg(".text$00988C00")
-u32 Const988C00() { return 0x20; }
+u32 GetAlphaLevelCount() { return 0x20; }
 #pragma code_seg(".text$00988C80")
 u32 __stdcall InitAlphaSystem_00988C80(u32 a) { return Impl985D40(a); }
 #pragma code_seg(".text$00988C90")

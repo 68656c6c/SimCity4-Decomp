@@ -5,11 +5,11 @@ struct cThing_0082FE60
     uint8_t pad0[0xa4];
     uint8_t field;
 
-    void ClearField();
+    void ClearBltTiling();
 };
 
 #pragma code_seg(".text$0082FE60")
-void cThing_0082FE60::ClearField()
+void cThing_0082FE60::ClearBltTiling()
 {
     field = 0;
 }

@@ -5,7 +5,7 @@
 #include "cIGZLanguageUtility.h"
 
 cIGZLanguageManager *RZGetLanguageManager();   // 0x00913D7A
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawRaisedRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 #pragma code_seg(".text$009C4B19")
 bool cGZWinSpinner::set_caption_from_value()
@@ -54,15 +54,15 @@ void cGZWinSpinner::paint_btns_flat(int32_t x)
 	r.right = buttonWidth + r.left;
 	r.bottom = buttonHeight + r.top;
 	if (pressedButton == kMouseUpButton && hoverButton == kMouseUpButton)
-		RZDrawBevelRect(member6C, &r, bevelColor, false, 1);
+		RZDrawRaisedRect(member6C, &r, bevelColor, false, 1);
 	else
-		RZDrawBevelRect(member6C, &r, bevelColor, true, 1);
+		RZDrawRaisedRect(member6C, &r, bevelColor, true, 1);
 	r.top += buttonHeight;
 	r.bottom = rect24.bottom;
 	if (pressedButton == kMouseDownButton && hoverButton == kMouseDownButton)
-		RZDrawBevelRect(member6C, &r, bevelColor, false, 1);
+		RZDrawRaisedRect(member6C, &r, bevelColor, false, 1);
 	else
-		RZDrawBevelRect(member6C, &r, bevelColor, true, 1);
+		RZDrawRaisedRect(member6C, &r, bevelColor, true, 1);
 }
 
 #pragma code_seg()

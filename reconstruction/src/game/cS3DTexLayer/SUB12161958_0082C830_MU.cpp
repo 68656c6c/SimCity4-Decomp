@@ -79,12 +79,12 @@ struct cS3DTexLayer_0082C830
     bool m75;
     char p76[2];
     float m78;
-    void SetTexture(cS3DTextureBufferInfo *t);
+    void SetTarget(cS3DTextureBufferInfo *t);
 };
 template <class T> inline void Rel_prm_0082C830(T *&p) { if (p) { T *t = p; p = 0; t->Release(); } }
 __forceinline cIS3DTextureBinding_0082C830 **AsPP_0082C830(cIS3DTextureBinding_0082C830 *&p) { Rel_prm_0082C830(p); return &p; }
 #pragma code_seg(".text$0082C830")
-void cS3DTexLayer_0082C830::SetTexture(cS3DTextureBufferInfo *t)
+void cS3DTexLayer_0082C830::SetTarget(cS3DTextureBufferInfo *t)
 {
     if (mTexture != t)
     {

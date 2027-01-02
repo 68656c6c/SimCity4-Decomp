@@ -16,11 +16,11 @@ struct cGZDrawContextEA_0082EA60 {
     float mOffsetY;   // +0x30
     int pad34[24];
     cFloatVector_0082EA60 mPoints;  // +0x94
-    void DrawPoints(int kind, const float *pts, int count);
+    void Draw(int kind, const float *pts, int count);
 };
 
 #pragma code_seg(".text$0082EA60")
-void cGZDrawContextEA_0082EA60::DrawPoints(int kind, const float *pts, int count)
+void cGZDrawContextEA_0082EA60::Draw(int kind, const float *pts, int count)
 {
     mPoints.resize(count * 2, 0.0f);
     for (int i = 0; i < count; i++) {

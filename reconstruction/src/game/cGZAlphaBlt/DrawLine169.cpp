@@ -28,7 +28,7 @@ bool __cdecl ClipLine(int *x0, int *y0, int *x1, int *y1, int left, int top, int
 bool __cdecl DrawLinePrim(cLineSurf *surf, int x0, int y0, int x1, int y1, uint32_t color, int mode);   // 0x00985690
 
 #pragma code_seg(".text$00986670")
-bool DrawLineClipped(cLineSurf *surf, int x0, int y0, int x1, int y1, uint32_t color, int mode, const cRectL *clip)
+bool DrawLineAntialiased(cLineSurf *surf, int x0, int y0, int x1, int y1, uint32_t color, int mode, const cRectL *clip)
 {
 	if (mode == 1)
 	{

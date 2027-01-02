@@ -32,7 +32,7 @@ void cLayout1AA4::Update()
 	if (gamma == 1.0f && contrast == 0.0f)
 	{
 		table.EraseAll();
-		other.Reset();
+		other.Clear();
 	}
 	else
 	{
@@ -40,7 +40,7 @@ void cLayout1AA4::Update()
 		float p;
 		int i;
 		table.ResizeFill(0x100, zero);
-		other.Reset();
+		other.Clear();
 		p = (float)pow(1.0 + contrast, 1.0 / log10(2.0));
 		for (i = 0; i <= 255; i++)
 		{

@@ -1,10 +1,10 @@
 struct cGZBuffer_825F80_00825F80 {
     int pad[3];
     int mFormat;
-    bool ColorToRGB(unsigned int c, unsigned char* r, unsigned char* g, unsigned char* b);
+    bool ConvertNativeValueToRGB(unsigned int c, unsigned char* r, unsigned char* g, unsigned char* b);
 };
 #pragma code_seg(".text$00825F80")
-bool cGZBuffer_825F80_00825F80::ColorToRGB(unsigned int c, unsigned char* r, unsigned char* g, unsigned char* b)
+bool cGZBuffer_825F80_00825F80::ConvertNativeValueToRGB(unsigned int c, unsigned char* r, unsigned char* g, unsigned char* b)
 {
     switch (mFormat)
     {

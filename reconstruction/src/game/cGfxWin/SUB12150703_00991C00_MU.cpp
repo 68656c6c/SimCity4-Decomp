@@ -1,6 +1,6 @@
 // (default flags, /O2)
 // NM 00991BA0 cGfxWin_00991C00::Forward: orig 95 B, ours 95 B, 0 diff lines
-// MATCH 00991C00 cGfxWin_00991C00::FillRect(color, rect, flags)
+// MATCH 00991C00 cGfxWin_00991C00::Fill(color, rect, flags)
 // Window of the graphics system (vtable 0x00ADB418, name inferred): clear a rectangle.
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -68,13 +68,13 @@ public:
 	char pad3[0x78 - 0x40];
 	cTargetF_00991C00 *t78;
 	bool Blit(int a, const sRectF_00991C00 *r, int c, int d);   // 0x00826AD0
-	bool FillRect(uint32_t color, const sRectF_00991C00 *r, uint32_t flags);
+	bool Fill(uint32_t color, const sRectF_00991C00 *r, uint32_t flags);
 	bool Forward(int a, int b, int c, int d);
 };
 
 
 #pragma code_seg(".text$00991C00")
-bool cGfxWin_00991C00::FillRect(uint32_t color, const sRectF_00991C00 *r, uint32_t flags)
+bool cGfxWin_00991C00::Fill(uint32_t color, const sRectF_00991C00 *r, uint32_t flags)
 {
 	sRectF_00991C00 dst = { 0, 0, r->r - r->l, r->b - r->t };
 	sRectF_00991C00 rc = *r;

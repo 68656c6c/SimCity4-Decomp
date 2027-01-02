@@ -27,9 +27,9 @@ public:
 };
 
 uint32_t RZColorOffset(uint8_t a, uint8_t b, uint8_t c, int delta);   // 0x008D8760
-void RZDrawBevelEdges(cIGZWinDraw *draw, const cRZRect *rect, uint32_t light, uint32_t dark);   // 0x008D9470
+void RZDraw3DRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t light, uint32_t dark);   // 0x008D9470
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, uint32_t width);   // 0x008D9360
-void RZDrawBevelFilled(cIGZWinDraw *draw, const cRZRect *rect, uint8_t r, uint8_t g, uint8_t b, bool raised, int width);   // 0x008D9870
+void RZDrawRaisedRect(cIGZWinDraw *draw, const cRZRect *rect, uint8_t r, uint8_t g, uint8_t b, bool raised, int width);    // 0x008D9870
 
 #pragma code_seg(".text$008D9360")
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, uint32_t width)
@@ -46,7 +46,7 @@ void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t col
 }
 
 #pragma code_seg(".text$008D9470")
-void RZDrawBevelEdges(cIGZWinDraw *draw, const cRZRect *rect, uint32_t light, uint32_t dark)
+void RZDraw3DRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t light, uint32_t dark)
 {
 	draw->SetColor(light);
 	draw->FillRect(&cRZRect(rect->left, rect->top, rect->right, rect->top + 1));
@@ -57,18 +57,18 @@ void RZDrawBevelEdges(cIGZWinDraw *draw, const cRZRect *rect, uint32_t light, ui
 }
 
 #pragma code_seg(".text$008D9870")
-void RZDrawBevelFilled(cIGZWinDraw *draw, const cRZRect *rect, uint8_t r, uint8_t g, uint8_t b, bool raised, int width)
+void RZDrawRaisedRect(cIGZWinDraw *draw, const cRZRect *rect, uint8_t r, uint8_t g, uint8_t b, bool raised, int width)
 {
 	int delta = raised ? 0x38 : -0x38;
 	draw->SetColor(0xff000000 | (r << 16) | (g << 8) | b);
 	draw->FillRect(rect);
-	RZDrawBevelEdges(draw, rect, RZColorOffset(r, g, b, delta), RZColorOffset(r, g, b, -delta));
+	RZDraw3DRectangleOutline(draw, rect, RZColorOffset(r, g, b, delta), RZColorOffset(r, g, b, -delta));
 }
 
 #pragma code_seg(".text$008D9900")
-void RZDrawBevelRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int width)
+void RZDrawRaisedRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int width)
 {
-	RZDrawBevelFilled(draw, rect, color >> 16, color >> 8, color, raised, width);
+	RZDrawRaisedRect(draw, rect, color >> 16, color >> 8, color, raised, width);
 }
 
 #pragma code_seg()

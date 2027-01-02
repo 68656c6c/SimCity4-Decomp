@@ -9,7 +9,7 @@
 
 void RZDrawBltEdge(cIGZDrawContext *draw, cIGZBuffer *image, const cRZRect &cell, const cRZRect &area, bool fillCenter);   // 0x008D8800
 void RZDraw3DRectangleOutline(cIGZDrawContext *draw, const cRZRect &area, uint32_t light, uint32_t dark);   // 0x008D9470
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *area, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawRaisedRect(cIGZDrawContext *draw, const cRZRect *area, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 #pragma code_seg(".text$009995E7")
 bool cGZWinGen::GZPaint()
@@ -57,7 +57,7 @@ bool cGZWinGen::GZPaint()
 		else if (genFlags & 0x2000)
 			RZDraw3DRectangleOutline(member6C, rect24, 0xffffffff, 0xff000000);
 		else
-			RZDrawBevelRect(member6C, &rect24, GetFillColorRGB(), true, 1);
+			RZDrawRaisedRect(member6C, &rect24, GetFillColorRGB(), true, 1);
 	}
 	if (winProc)
 	{

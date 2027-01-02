@@ -1,8 +1,8 @@
 typedef unsigned int uint; typedef unsigned char byte;
-int __fastcall FUN_00825da0(int self, int _edx, byte param_2, byte param_3, byte param_4);
+int __fastcall ConvertRGBValueToNative(int self, int _edx, byte param_2, byte param_3, byte param_4);
 
 #pragma code_seg(".text$00825DA0")
-int __fastcall FUN_00825da0(int self, int _edx, byte param_2, byte param_3, byte param_4)
+int __fastcall ConvertRGBValueToNative(int self, int _edx, byte param_2, byte param_3, byte param_4)
 {
     unsigned iVar1;
     iVar1 = 0;

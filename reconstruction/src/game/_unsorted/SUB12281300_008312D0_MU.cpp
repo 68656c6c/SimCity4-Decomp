@@ -3,7 +3,7 @@
 #include "GZDrawSoftRender.h"
 
 #pragma code_seg(".text$008312D0")
-void __stdcall FillGradientSpans555_008312D0(unsigned int *spans, int count, cGZBufferSurfaceDesc *surface, nGZDrawSoftRender::cGradientInfo *gradient)
+void __stdcall RenderAlphaGradient(unsigned int *spans, int count, cGZBufferSurfaceDesc *surface, nGZDrawSoftRender::cGradientInfo *gradient)
 {
 	int blueStep = gradient->bluePerX >> 3;
 	int greenStep = gradient->greenPerX << 2;

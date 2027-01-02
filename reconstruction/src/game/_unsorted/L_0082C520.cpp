@@ -13,11 +13,11 @@ struct cOwner_0082C520
     uint8_t pad0[0x28];
     cTarget_0082C520 *target; // +0x28
 
-    void Forward();
+    void Flush();
 };
 
 #pragma code_seg(".text$0082C520")
-void cOwner_0082C520::Forward()
+void cOwner_0082C520::Flush()
 {
     target->Method();
 }

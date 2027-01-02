@@ -91,7 +91,7 @@ typedef std::set<cRZString> tNameSet_00895A1C;
 class cGZFontSys_00895A1C
 {
 public:
-	cGZFontRes_00895A1C *Make(const cIGZString &path, uint32_t type, uint32_t flags, bool keep);
+	cGZFontRes_00895A1C *FontAcquire(const cIGZString &path, uint32_t type, uint32_t flags, bool keep);
 
 	char pad_0x00[0x14];
 	uint32_t defaultAntialias;
@@ -106,7 +106,7 @@ public:
 };
 
 #pragma code_seg(".text$00895A1C")
-cGZFontRes_00895A1C *cGZFontSys_00895A1C::Make(const cIGZString &path, uint32_t type, uint32_t flags, bool keep)
+cGZFontRes_00895A1C *cGZFontSys_00895A1C::FontAcquire(const cIGZString &path, uint32_t type, uint32_t flags, bool keep)
 {
 	cGZFontRes_00895A1C *font = 0;
 	cRZString fullPath_00895A1C(path);

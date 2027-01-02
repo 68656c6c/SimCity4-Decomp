@@ -1,4 +1,4 @@
-// cGZDrawContextRenderToSimGL::CollectRects: walks the runs of an item list and collects one batch record per run and one
+// cGZDrawContextRenderToSimGL::HWGetImageFragments: walks the runs of an item list and collects one batch record per run and one
 // textured quad (target and source rectangle) per item. Class name from the Mac symbols, other names inferred.
 #include <vector>
 
@@ -72,11 +72,11 @@ struct cGZDrawContextRenderToSimGL_00993340
 	cIGZItemList_00993340 *list;       // +0xc0
 	char pad_0xc4[4];
 	cIGZModeSource_00993340 *modes;    // +0xc8
-	void CollectRects(std::vector<DrawBatch_00993340> *batches, std::vector<DrawQuad_00993340> *quads);
+	void HWGetImageFragments(std::vector<DrawBatch_00993340> *batches, std::vector<DrawQuad_00993340> *quads);
 };
 
 #pragma code_seg(".text$00993340")
-void cGZDrawContextRenderToSimGL_00993340::CollectRects(std::vector<DrawBatch_00993340> *batches, std::vector<DrawQuad_00993340> *quads)
+void cGZDrawContextRenderToSimGL_00993340::HWGetImageFragments(std::vector<DrawBatch_00993340> *batches, std::vector<DrawQuad_00993340> *quads)
 {
 	cIGZDrawTarget_00993340 *drawTarget = target;
 	drawTarget->SetMode(modes->GetMode());

@@ -32,7 +32,7 @@ struct SubW
 	Painter *p2c;
 	char unknown_0x30[8];
 	Ref m38;
-	cIGZUnknown *GetRef();
+	cIGZUnknown *ActiveDrawBuffer();
 	bool f9918B0();
 };
 
@@ -51,7 +51,7 @@ bool SubW::f9918B0()
 }
 
 #pragma code_seg(".text$00991AC0")
-cIGZUnknown *SubW::GetRef()
+cIGZUnknown *SubW::ActiveDrawBuffer()
 {
 	return m38.p ? m38 : Ref((cIGZUnknown *)((char *)this - 0x4c));
 }

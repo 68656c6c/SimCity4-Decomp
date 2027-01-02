@@ -57,7 +57,7 @@ public:
 	virtual void vfn_0x0C_009D86D9() = 0;
 };
 
-void __cdecl RZDrawBevelRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void __cdecl RZDrawRaisedRect(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 enum ScrollbarPart_009D86D9
 {
@@ -123,29 +123,29 @@ bool cGZWinScrollbar2_009D86D9::GZPaint()
         if (!(flags & 2))
         {
             color = 0xFF808080;
-            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
-            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &firstArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &lastArrow, color, true, 1);
         }
         else if (hoverPart == kPartFirstArrow)
         {
-            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &firstArrow, color, true, 1);
             if (pressedPart == kPartFirstArrow)
-                RZDrawBevelRect(member6C, &lastArrow, 0xFFB4B4FF, false, 1);
+                RZDrawRaisedRect(member6C, &lastArrow, 0xFFB4B4FF, false, 1);
             else
-                RZDrawBevelRect(member6C, &lastArrow, 0xFFDCDCFF, true, 1);
+                RZDrawRaisedRect(member6C, &lastArrow, 0xFFDCDCFF, true, 1);
         }
         else if (hoverPart == kPartLastArrow)
         {
-            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &lastArrow, color, true, 1);
             if (pressedPart == kPartLastArrow)
-                RZDrawBevelRect(member6C, &firstArrow, 0xFFB4B4FF, false, 1);
+                RZDrawRaisedRect(member6C, &firstArrow, 0xFFB4B4FF, false, 1);
             else
-                RZDrawBevelRect(member6C, &firstArrow, 0xFFDCDCFF, true, 1);
+                RZDrawRaisedRect(member6C, &firstArrow, 0xFFDCDCFF, true, 1);
         }
         else
         {
-            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
-            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &firstArrow, color, true, 1);
+            RZDrawRaisedRect(member6C, &lastArrow, color, true, 1);
         }
         member6C->SetColor(0xFF646482);
         float points[6];
@@ -171,11 +171,11 @@ bool cGZWinScrollbar2_009D86D9::GZPaint()
             member6C->FillRect(&thumb);
         }
         else if (pressedPart == kPartThumb)
-            RZDrawBevelRect(member6C, &thumb, 0xFFB4B4FF, false, 1);
+            RZDrawRaisedRect(member6C, &thumb, 0xFFB4B4FF, false, 1);
         else if (hoverPart == kPartThumb)
-            RZDrawBevelRect(member6C, &thumb, 0xFFDCDCFF, true, 1);
+            RZDrawRaisedRect(member6C, &thumb, 0xFFDCDCFF, true, 1);
         else
-            RZDrawBevelRect(member6C, &thumb, 0xFFC8C8FF, true, 1);
+            RZDrawRaisedRect(member6C, &thumb, 0xFFC8C8FF, true, 1);
         return true;
     }
     else if (!vertical)

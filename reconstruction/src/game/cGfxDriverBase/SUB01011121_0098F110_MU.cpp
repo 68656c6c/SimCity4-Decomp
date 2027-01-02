@@ -1,4 +1,4 @@
-// cGfxDriverBase_0098F110::Blit (0x0098F110): draws part of a surface on the screen, either straight
+// cGfxDriverBase_0098F110::RenderBufferToScreen (0x0098F110): draws part of a surface on the screen, either straight
 // through the driver's BitBlt/StretchBlt or as one textured quad per tile of the surface's
 // texture cache. Slot 13 of the interface at +0x20 of the graphics system class (vtable
 // 0x00ADAFF0), so `this` is that sub-object. Class and member names inferred; the driver
@@ -231,7 +231,7 @@ public:
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual bool Blit(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110
+	virtual bool RenderBufferToScreen(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110
 };
 
 // The blit interface is the base at +0x20, so the override gets the address of that base.
@@ -244,7 +244,7 @@ public:
 class cGfxDriverBase_0098F110 : public cGZGraphicSystemHead_0098F110, public cIGZGraphicSystem2D_0098F110
 {
 public:
-	virtual bool Blit(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110, slot 13 of the second base
+	virtual bool RenderBufferToScreen(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110, slot 13 of the second base
 
 private:
 	uint8_t pad_0x04[0x80 - 4];
@@ -259,7 +259,7 @@ private:
 // is inferred from the registers and the order of the loads; only the two differences are known.
 struct cPartSize_0098F110 { int32_t width, height; cPartSize_0098F110(int32_t w, int32_t h) : width(w), height(h) {} };
 #pragma code_seg(".text$0098F110")
-bool cGfxDriverBase_0098F110::Blit(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest)
+bool cGfxDriverBase_0098F110::RenderBufferToScreen(cIGZSurface_0098F110 *surface, const cRZRect &source, const cRZRect &dest)
 {
 	cIGZGDriver *driver = GetDriver_0098F110();
 	if (!driver)

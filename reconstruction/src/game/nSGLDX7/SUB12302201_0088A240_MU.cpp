@@ -18,7 +18,7 @@ struct cIndexVector
 class cPrimitiveManager
 {
 public:
-	uint16_t *IndexSpace(uint32_t count);
+	uint16_t *GetIndices(uint32_t count);
 
 private:
 	long Update();   // 0x00889BF0, draws what is pending
@@ -30,7 +30,7 @@ private:
 
 #pragma code_seg(".text$0088A240")
 // Returns room for count more indices; draws and starts over when the buffer would have to grow beyond its storage.
-uint16_t *cPrimitiveManager::IndexSpace(uint32_t count)
+uint16_t *cPrimitiveManager::GetIndices(uint32_t count)
 {
 	if (indexUsed + count > indices.size())
 	{

@@ -102,8 +102,8 @@ public:
 	virtual void EnableLighting(bool enable) = 0;
 	virtual void EnableLight(uint32_t light, bool enable) = 0;
 	virtual void LightModelAmbient(float r, float g, float b, float a) = 0;
-	virtual void Light(uint32_t light, uint32_t gdLightParam, const float *params) = 0;
-	virtual void Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular) = 0;
+	virtual void LightColor(uint32_t light, uint32_t gdLightParam, const float *params) = 0;
+	virtual void LightColor(uint32_t light, const float *ambient, const float *diffuse, const float *specular) = 0;
 	virtual void Unused08(uint32_t, uint32_t) = 0;
 	virtual void Unused09(uint32_t, uint32_t) = 0;
 	virtual void MaterialColor(uint32_t gdMaterialParam, const float *params) = 0;
@@ -224,8 +224,8 @@ public:
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
 	virtual void LightModelAmbient(float r, float g, float b, float a);
-	virtual void Light(uint32_t light, uint32_t gdLightParam, const float *params);
-	virtual void Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular);
+	virtual void LightColor(uint32_t light, uint32_t gdLightParam, const float *params);
+	virtual void LightColor(uint32_t light, const float *ambient, const float *diffuse, const float *specular);
 	virtual void MaterialColor(uint32_t gdMaterialParam, const float *params);
 	virtual void MaterialColor(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess);
 	virtual void Unused08(uint32_t, uint32_t);
