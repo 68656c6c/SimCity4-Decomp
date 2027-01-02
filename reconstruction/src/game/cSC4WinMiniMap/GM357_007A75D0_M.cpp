@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 template <int N> struct Idx_007A75D0 {};
 template <int N> struct Fill_007A75D0 : Fill_007A75D0<N - 1> { virtual void f(Idx_007A75D0<N>) = 0; };
 template <> struct Fill_007A75D0<0> {};
@@ -20,14 +21,14 @@ bool G_007A75D0::Shutdown()
         V6 *svc = DAT_00b43ccc;
         Sub_007a71a0();
         svc->s(SUB, 0xc53d10aa);
-        svc->s(SUB, 0x26d31ec2);
-        svc->s(SUB, 0x26d31ec1);
-        svc->s(SUB, 0xa6b79602);
-        svc->s(SUB, 0xa6b79612);
-        svc->s(SUB, 0x7699455);
-        svc->s(SUB, 0x278e6003);
-        svc->s(SUB, 0x678e6e3a);
-        svc->s(SUB, 0x89171496);
+        svc->s(SUB, kSC4MessagePreCityShutdown);
+        svc->s(SUB, kSC4MessagePostCityInit);
+        svc->s(SUB, kSC4MessageViewZRChange3);
+        svc->s(SUB, kSC4MessageViewTChange3);
+        svc->s(SUB, kSC4MessageZoningChange);
+        svc->s(SUB, kSC4MessageTerrainHeightsChanged);
+        svc->s(SUB, kSC4MessageWaterHeightsChanged);
+        svc->s(SUB, kSC4MessageSeaLevelChanged);
         void *o = f_0xf0;
         if (o) {
             ((V4 *)o)->s();

@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct IFw_007A8BD0 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual char GetSystemService(unsigned, unsigned, void*); };
 struct Fmt_007A8BD0 { int a, b; Fmt_007A8BD0(int x, int y) : a(x), b(y) {} Fmt_007A8BD0(const Fmt_007A8BD0& o) : a(o.a), b(o.b) {} };
 struct ITex_007A8BD0 : cIGZUnknown {
@@ -75,14 +76,14 @@ bool cSC4WinMiniMap_007A8BD0::Init() {
             return false;
         }
         IMsgSrv_007A8BD0* ms = DAT_00b43ccc_007A8BD0;
-        ms->Sub(mDC, 0x89171496);
-        ms->Sub(mDC, 0x678e6e3a);
-        ms->Sub(mDC, 0x278e6003);
-        ms->Sub(mDC, 0x07699455);
-        ms->Sub(mDC, 0xa6b79602);
-        ms->Sub(mDC, 0xa6b79612);
-        ms->Sub(mDC, 0x26d31ec1);
-        ms->Sub(mDC, 0x26d31ec2);
+        ms->Sub(mDC, kSC4MessageSeaLevelChanged);
+        ms->Sub(mDC, kSC4MessageWaterHeightsChanged);
+        ms->Sub(mDC, kSC4MessageTerrainHeightsChanged);
+        ms->Sub(mDC, kSC4MessageZoningChange);
+        ms->Sub(mDC, kSC4MessageViewZRChange3);
+        ms->Sub(mDC, kSC4MessageViewTChange3);
+        ms->Sub(mDC, kSC4MessagePostCityInit);
+        ms->Sub(mDC, kSC4MessagePreCityShutdown);
         ms->Sub(mDC, 0xc53d10aa);
         FUN_0090ffb1_007A8BD0(m160, 0, 0x400);
         FUN_0090ffb1_007A8BD0(m560, 0, 0x400);

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G224Q_W_0079E400 {
     virtual void s0();
     virtual void s1();
@@ -40,9 +41,9 @@ bool G224Q_S_0079E400::Init()
             f130->AddRef();
             char *q = (char *)this - 8;
 #define G224Q_BASE (q ? (char *)this - 4 : 0)
-            f130->Sub(G224Q_BASE, 0x26d31ec1);
-            f130->Sub(G224Q_BASE, 0x26d31ec2);
-            f130->Sub(G224Q_BASE, 0xa6b79602);
+            f130->Sub(G224Q_BASE, kSC4MessagePostCityInit);
+            f130->Sub(G224Q_BASE, kSC4MessagePreCityShutdown);
+            f130->Sub(G224Q_BASE, kSC4MessageViewZRChange3);
         }
         if (!f134) {
             void *m = operator new(0x50);

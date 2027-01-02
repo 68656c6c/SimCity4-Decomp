@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct cSC4Occupant_005E8B10 {
   virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
   virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -18,7 +19,7 @@ void cSC4Occupant_005E8B10::SetVisibility(char vis, char notify)
             flags |= 4;
             if (notify)
             {
-                V15(0x99ef1145, 0);
+                V15(kSC4MessageChangeOccupant, 0);
             }
         }
     }
@@ -29,7 +30,7 @@ void cSC4Occupant_005E8B10::SetVisibility(char vis, char notify)
             flags &= 0xfb;
             if (notify)
             {
-                V15(0x99ef1145, 0);
+                V15(kSC4MessageChangeOccupant, 0);
             }
         }
     }

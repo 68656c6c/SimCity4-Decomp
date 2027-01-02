@@ -9,6 +9,7 @@
 #include "cISC4AutomataManager.h"
 #include "cISC4Automaton.h"
 #include "cSC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
@@ -104,10 +105,10 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 		cSC4Occupant::Shutdown();
 		object_0x68.AsPPVoid();
 		object_0x6c.AsPPVoid();
-		DAT_00b43ccc_005D0CE0->RemoveNotification(this, 0x66956814);
-		DAT_00b43ccc_005D0CE0->RemoveNotification(this, 0xa6b79602);
-		DAT_00b43ccc_005D0CE0->RemoveNotification(this, 0x6cdb65b);
-		DAT_00b43ccc_005D0CE0->RemoveNotification(this, 0x26d31ec1);
+		DAT_00b43ccc_005D0CE0->RemoveNotification(this, kSC4MessageSimNewDay);
+		DAT_00b43ccc_005D0CE0->RemoveNotification(this, kSC4MessageViewZRChange3);
+		DAT_00b43ccc_005D0CE0->RemoveNotification(this, kSC4MessagePostViewFilterChange);
+		DAT_00b43ccc_005D0CE0->RemoveNotification(this, kSC4MessagePostCityInit);
 		GetTimer_005D0CE0()->RemoveTarget(this, 0x80);
 		if (!textures.empty())
 		{

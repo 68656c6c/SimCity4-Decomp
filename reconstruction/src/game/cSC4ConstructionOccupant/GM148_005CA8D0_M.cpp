@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G148_Q_005CA8D0;
 struct G148_P_005CA8D0 {  virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual float* GetPct(); virtual void SetPct(float* p); };
 struct G148_Q_005CA8D0 {
@@ -24,7 +25,7 @@ void G148_C_005CA8D0::F(float* p)
             void *m = G148_New_009133DA(0x2c);
             G148_Q_005CA8D0* q = m ? ((G148_Q_005CA8D0*)m)->Ctor_009134D6() : 0;
             q->AddRef();
-            q->Set(0x2977ae2f);
+            q->Set(kSC4MessageBuildingCompletionChange);
             q->X(f6c);
             q->Y(f6c);
             DAT_00b43ccc->Post(q, 0);

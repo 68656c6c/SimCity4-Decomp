@@ -2,6 +2,7 @@
 #include "cIGZMessage2Standard.h"
 #include "cISC4App.h"
 #include "cGZWin.h"
+#include "SC4MessageIDs.h"
 class cIGZMessageTarget2_007B0AF0
 {
 public:
@@ -65,7 +66,7 @@ bool cSC4WinRegionScreen_007B0AF0::DoMessage(cIGZMessage2Standard *message)
             mClouds->SetFlag(1, preferences->showClouds != 0);
         break;
     }
-    case 0x2b96b3ea:
+    case kSC4MessagePostAppServicesInit:
         mCameraControl->SendViewChangeMessage();
         mBackdrop->SetFlag(1, true);
         break;

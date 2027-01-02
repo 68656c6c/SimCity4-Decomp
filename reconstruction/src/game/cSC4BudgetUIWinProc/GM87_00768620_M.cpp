@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G87_Msg_00768620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type_00768620(); };
 struct G87_Out_00768620 { void Upd_00767990(); };
 struct G87_C_00768620 {
@@ -12,7 +13,7 @@ bool G87_C_00768620::DoMessage(G87_Msg_00768620 *m)
 	case 0x8dac3e8:
 		flag = 1;
 		break;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		if (flag) {
 			flag = 0;
 			((G87_Out_00768620 *)((char *)this - 0xc))->Upd_00767990();

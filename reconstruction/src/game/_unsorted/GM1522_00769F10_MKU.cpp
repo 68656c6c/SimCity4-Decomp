@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned long long ulonglong_00769F10;
 typedef signed char sbyte_00769F10;
 typedef int code(...);
@@ -33,11 +34,11 @@ struct Sub769F10_00769F10 { bool F_00769f10(Msg769F10_00769F10 *m); };
 bool Sub769F10_00769F10::F_00769f10(Msg769F10_00769F10 *m)
 {
   unsigned t = m->GetType();
-  if (t != 0x26d31ec1 && t != 0xa6b79602)
+  if (t != kSC4MessagePostCityInit && t != kSC4MessageViewZRChange3)
     return false;
   Id769F10_00769F10 *a = m->GetA();
   Id769F10_00769F10 *b = m->GetB();
-  if (t == 0x26d31ec1 || a->id != b->id)
+  if (t == kSC4MessagePostCityInit || a->id != b->id)
     ((Full769F10_00769F10 *)((char *)this - 0xc))->Upd_00769e20();
   return true;
 }

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
@@ -54,9 +55,9 @@ char __fastcall FUN_0079fc90(int *arg1)
         if (arg1[0x4c] != 0)
         {
             ((TC79_9fb *)(arg1 - 2))->FUN_0079fb20();
-            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,0xa6b79602);
-            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,0x26d31ec2);
-            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,0x26d31ec1);
+            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,kSC4MessageViewZRChange3);
+            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,kSC4MessagePreCityShutdown);
+            VC2((int *)arg1[0x4c],6,(arg1 - 2) ? arg1 - 1 : 0,kSC4MessagePostCityInit);
             VC0((int *)arg1[0x4c],2);
             arg1[0x4c] = 0;
         }

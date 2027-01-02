@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct G144R_00777760 {
   virtual void s0();
   virtual void s1();
@@ -36,7 +37,7 @@ void G144_00777760::F()
         if (r98) { G144R_00777760 *t = r98; r98 = 0; t->Release(); }
         if (r18) { G144R_00777760 *t = r18; r18 = 0; t->Release(); }
         if (r1c) { G144R_00777760 *t = r1c; r1c = 0; t->Release(); }
-        DAT_00b43ccc->Notify(this, 0x26d31ec0);
+        DAT_00b43ccc->Notify(this, kSC4MessagePreCityInit);
     }
 }
 #pragma code_seg()

@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 
 typedef unsigned int uint;
 typedef unsigned char uchar;
@@ -65,8 +66,8 @@ unsigned char Sign_005F73A0::Init()
         }
         f->s6(&k, b);
     }
-    DAT_00b43ccc_005F73A0->s5(((Full_005F73A0*)((char*)this - 0xc)) ? (XB5_005F73A0*)((char*)this - 4) : (XB5_005F73A0*)0, 0xa6b79602);
-    DAT_00b43ccc_005F73A0->s5(((Full_005F73A0*)((char*)this - 0xc)) ? (XB5_005F73A0*)((char*)this - 4) : (XB5_005F73A0*)0, 0x6cdb65b);
+    DAT_00b43ccc_005F73A0->s5(((Full_005F73A0*)((char*)this - 0xc)) ? (XB5_005F73A0*)((char*)this - 4) : (XB5_005F73A0*)0, kSC4MessageViewZRChange3);
+    DAT_00b43ccc_005F73A0->s5(((Full_005F73A0*)((char*)this - 0xc)) ? (XB5_005F73A0*)((char*)this - 4) : (XB5_005F73A0*)0, kSC4MessagePostViewFilterChange);
     static_cast<Full_005F73A0*>(this)->FUN_005f5ef0();
     static_cast<Full_005F73A0*>(this)->FUN_005f5fb0();
     return 1;

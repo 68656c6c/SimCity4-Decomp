@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G158L_007BEE50 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5();
     virtual void M18(void *o, unsigned id); };
 extern G158L_007BEE50 *DAT_00b43ccc;
@@ -14,7 +15,7 @@ bool G158S_007BEE50::Shutdown()
         if (l) {
             char *p = (char *)this - 4;
             l->M18(p ? (char *)this + 0xd8 : 0, 0x89efa536);
-            l->M18(p ? (char *)this + 0xd8 : 0, 0x66956814);
+            l->M18(p ? (char *)this + 0xd8 : 0, kSC4MessageSimNewDay);
         }
         return Sub99d2fe();
     }

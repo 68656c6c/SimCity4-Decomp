@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
@@ -71,10 +72,10 @@ char __fastcall FUN_00772a70(int arg1)
             *(unsigned char *)(arg1 + 0xd) = 0;
             if (pi2 != (int *)0x0)
             {
-                VC2(pi2,6,arg1,0x8a09fa65);
-                VC2(pi2,6,arg1,0x8a09fa67);
-                VC2(pi2,6,arg1,0x8a09fa64);
-                VC2(pi2,6,arg1,0xca09fa6c);
+                VC2(pi2,6,arg1,kSC4MessageAdvisors_AdviceRemoved);
+                VC2(pi2,6,arg1,kSC4MessageAdvisors_AdviceRemovedAll);
+                VC2(pi2,6,arg1,kSC4MessageAdvisors_AdviceAdded);
+                VC2(pi2,6,arg1,kSC4MessageAdviseList_RemoveCommand);
             }
             return 1;
         }

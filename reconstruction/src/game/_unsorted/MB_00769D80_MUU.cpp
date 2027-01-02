@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned long long ulonglong_00769D80_00769D80;
 typedef signed char sbyte_00769D80_00769D80;
 typedef int code(...);
@@ -27,7 +28,7 @@ extern Svc13_00769D80_00769D80 *DAT_00b43ccc_00769D80_00769D80;
 void __fastcall FUN_00769d80_00769D80_00769D80(X13_00769D80_00769D80 *p)
 {
   Svc13_00769D80_00769D80 *s = DAT_00b43ccc_00769D80_00769D80;
-  s->s5(p, 0x26d31ec1);
-  s->s5(p, 0xa6b79602);
+  s->s5(p, kSC4MessagePostCityInit);
+  s->s5(p, kSC4MessageViewZRChange3);
 }
 #pragma code_seg()

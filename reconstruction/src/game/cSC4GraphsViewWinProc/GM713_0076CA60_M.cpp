@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -65,7 +66,7 @@ char View::Init_0076CA60()
         w18->s68(0x800, 0);
         w1c->s68(0x800, 0);
         w20->s68(0x800, 0);
-        DAT_00b43ccc->s5(this, 0x66956816);
+        DAT_00b43ccc->s5(this, kSC4MessageSimNewMonth);
         init = 1;
     }
     w1c->s35(0xa8b7e01)->s86(w18);

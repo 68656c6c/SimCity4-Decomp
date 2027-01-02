@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Tm388p_0076B750 { virtual void v0(); virtual void v1(); virtual void Release();
     virtual void aaa(); virtual void aab(); virtual void aba(); virtual void abb();
     virtual void v7(int z); };
@@ -23,7 +24,7 @@ bool W388p_0076B750::F()
 {
     if (init) {
         init = 0;
-        DAT_00b43ccc->Rem(this, 0x66956816);
+        DAT_00b43ccc->Rem(this, kSC4MessageSimNewMonth);
         if (p20) p20->S16(p24);
         if (p24) {
             X388p_0076B750 *t = p24;

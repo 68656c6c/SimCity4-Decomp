@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -31,7 +32,7 @@ char __cdecl FUN_005dda40_007770B0(RZStr_007770B0*, AutoRef_007770B0*, AutoRef_0
 #pragma code_seg(".text$007770B0")
 char Prog_007770B0::DoMessage(Msg_007770B0* m)
 {
-    if (m->GetType() != 0x26d31ec0)
+    if (m->GetType() != kSC4MessagePreCityInit)
     {
         return 0;
     }

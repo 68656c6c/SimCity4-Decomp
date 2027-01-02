@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G174_A2_005F5E20 { virtual void a2(); };
 struct G174_MS_005F5E20 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void Unreg(G174_A2_005F5E20* o, unsigned id); };
@@ -26,8 +27,8 @@ bool G174_A3_005F5E20::Shutdown()
 {
     if (Chk()) {
         char* p = (char*)this - 0xc;
-        DAT_00b43ccc->Unreg(p ? (G174_A2_005F5E20*)((char*)this - 4) : 0, 0xa6b79602);
-        DAT_00b43ccc->Unreg(p ? (G174_A2_005F5E20*)((char*)this - 4) : 0, 0x6cdb65b);
+        DAT_00b43ccc->Unreg(p ? (G174_A2_005F5E20*)((char*)this - 4) : 0, kSC4MessageViewZRChange3);
+        DAT_00b43ccc->Unreg(p ? (G174_A2_005F5E20*)((char*)this - 4) : 0, kSC4MessagePostViewFilterChange);
         for (int i = 0; i < 10; i++) {
             G174_Tx_005F5E20* t = tex[i];
             if (t) { tex[i] = 0; t->Rel_008090E0(); }

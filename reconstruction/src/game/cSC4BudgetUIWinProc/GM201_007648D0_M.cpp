@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G201Sv_007648D0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void Reg(void *l, unsigned id); virtual void Unreg(void *l, unsigned id); };
 struct G201O_007648D0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void Reg(void *l, int v); virtual void Unreg(void *l, int v); };
 extern G201Sv_007648D0 *DAT_00b43ccc;
@@ -17,7 +18,7 @@ void G201T_007648D0::F(bool on)
             void *l = (char *)this + 0xc;
             s->Reg(l, 0x8dac3e8);
             s->Reg(l, 0x8dac3e7);
-            s->Reg(l, 0x86ad10ee);
+            s->Reg(l, kSC4MessageAnimationTick);
             o->Reg(l, 0xc0);
         }
     } else if (b19c) {
@@ -25,7 +26,7 @@ void G201T_007648D0::F(bool on)
         void *l = (char *)this + 0xc;
         s->Unreg(l, 0x8dac3e8);
         s->Unreg(l, 0x8dac3e7);
-        s->Unreg(l, 0x86ad10ee);
+        s->Unreg(l, kSC4MessageAnimationTick);
         o->Unreg(l, -1);
     }
 }

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G224B_N_00772760 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void Reg(void*, unsigned); virtual void Unreg(void*, unsigned); };
 extern G224B_N_00772760 *DAT_00b43ccc;
 struct G224B_S_00772760 {
@@ -12,19 +13,19 @@ void G224B_S_00772760::F(bool reg)
         if (!on) {
             on = true;
             if (n) {
-                n->Reg(this, 0x8a09fa65);
-                n->Reg(this, 0x8a09fa67);
-                n->Reg(this, 0x8a09fa64);
-                n->Reg(this, 0xca09fa6c);
+                n->Reg(this, kSC4MessageAdvisors_AdviceRemoved);
+                n->Reg(this, kSC4MessageAdvisors_AdviceRemovedAll);
+                n->Reg(this, kSC4MessageAdvisors_AdviceAdded);
+                n->Reg(this, kSC4MessageAdviseList_RemoveCommand);
             }
         }
     } else if (on) {
         on = false;
         if (n) {
-            n->Unreg(this, 0x8a09fa65);
-            n->Unreg(this, 0x8a09fa67);
-            n->Unreg(this, 0x8a09fa64);
-            n->Unreg(this, 0xca09fa6c);
+            n->Unreg(this, kSC4MessageAdvisors_AdviceRemoved);
+            n->Unreg(this, kSC4MessageAdvisors_AdviceRemovedAll);
+            n->Unreg(this, kSC4MessageAdvisors_AdviceAdded);
+            n->Unreg(this, kSC4MessageAdviseList_RemoveCommand);
         }
     }
 }

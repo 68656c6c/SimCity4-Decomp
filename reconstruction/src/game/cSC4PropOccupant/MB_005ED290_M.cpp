@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef unsigned char uchar;
@@ -106,7 +107,7 @@ void cSC4PropOccupant_005ED290::SetState(uint newState)
                 pi3 = (int *)0x0;
             }
             VC0(pi3,1);
-            VC1(pi3,5,0xe9c86ddb);
+            VC1(pi3,5,kSC4MessagePropStateChange);
             VC1(pi3,12,this);
             VC1(pi3,33,this);
             VC1(pi3,16,newState);

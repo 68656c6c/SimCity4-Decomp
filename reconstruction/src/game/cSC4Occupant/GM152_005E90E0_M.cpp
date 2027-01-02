@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G152_O_005E90E0 {
     virtual void a0();
     virtual void AddRef();
@@ -41,13 +42,13 @@ void G152_B_005E90E0::SetHighlight(int v, char quiet)
             if (DAT_00b23194 == 0)
                 DAT_00b23194 = DAT_00b43ccc;
             if (quiet) {
-                M3C(0x99ef1145, 0);
+                M3C(kSC4MessageChangeOccupant, 0);
                 return;
             }
             void *m = G152_New_009133DA(0x2c);
             G152_O_005E90E0 *o = m ? ((G152_M_005E90E0 *)m)->Ctor_009134D6() : 0;
             o->AddRef();
-            o->M14(0xe6e85114);
+            o->M14(kSC4MessageOccupantHighlightChange);
             o->M30(this);
             o->M84(this);
             o->M40(old);

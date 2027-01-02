@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWinProc.h"
+#include "SC4MessageIDs.h"
 
 class cIGZWin;
 struct cGZMessage
@@ -57,7 +58,7 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
-	case 0xaa25827c:
+	case kSC4MessageMySims_MySimsChanged:
 		if (field_0x58)
 		{
 			int previousSim = currentSim;
@@ -69,7 +70,7 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 				SetMySimMainWindow_007721A0();
 		}
 		break;
-	case 0x8a09fa64:
+	case kSC4MessageAdvisors_AdviceAdded:
 		{
 			cRZAutoRefCount<cISC4Advice> advice;
 			static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
@@ -84,7 +85,7 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 			updateBodyTextCtrl_007721A0();
 			break;
 		}
-	case 0xca09fa6c:
+	case kSC4MessageAdviseList_RemoveCommand:
 		{
 			cISC4MySim *sim = sims[currentSim];
 			if (!sim)
@@ -104,7 +105,7 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 			}
 		}
 		// fall through
-	case 0x8a09fa65:
+	case kSC4MessageAdvisors_AdviceRemoved:
 		updateBodyTextCtrl_007721A0();
 		break;
 	case 0xac08746e:

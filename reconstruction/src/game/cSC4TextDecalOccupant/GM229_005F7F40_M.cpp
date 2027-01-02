@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G229P_X0_005F7F40 { virtual void a0(); void F5f7c80_005F7C80(); };
 struct G229P_X1_005F7F40 { virtual void b0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();  virtual void V20(unsigned id); };
 struct G229P_X2_005F7F40 { virtual void c0(); };
@@ -37,9 +38,9 @@ bool G229P_X3_005F7F40::Init_005F7F40()
     }
     G229P_D_005F7F40* d = (G229P_D_005F7F40*)((char*)this - 0xc);
 #define X2P (d ? (G229P_X2_005F7F40*)((char*)this - 4) : (G229P_X2_005F7F40*)0)
-    DAT_00b43ccc->Send(X2P, 0xa6b79602);
-    DAT_00b43ccc->Send(X2P, 0x06cdb65b);
-    DAT_00b43ccc->Send(X2P, 0x26d31ec1);
+    DAT_00b43ccc->Send(X2P, kSC4MessageViewZRChange3);
+    DAT_00b43ccc->Send(X2P, kSC4MessagePostViewFilterChange);
+    DAT_00b43ccc->Send(X2P, kSC4MessagePostCityInit);
     return true;
 }
 #pragma code_seg()

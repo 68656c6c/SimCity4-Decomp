@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G192Rf_005F11A0 {
   virtual void v0();
   virtual void v1();
@@ -42,9 +43,9 @@ bool G192T_005F11A0::Shutdown()
   if (sub.V5()) {
     sub.F5e8980();
     if (f37 & 1) F5f1010(0);
-    DAT_00b43ccc->V6(f4, 0xa6b79602);
-    DAT_00b43ccc->V6(f4, 0x6cdb65b);
-    DAT_00b43ccc->V6(f4, 0x26d31ec1);
+    DAT_00b43ccc->V6(f4, kSC4MessageViewZRChange3);
+    DAT_00b43ccc->V6(f4, kSC4MessagePostViewFilterChange);
+    DAT_00b43ccc->V6(f4, kSC4MessagePostCityInit);
     G192F_00602600()->V6(f4, 0x80);
     if (f150 != 0) {
       G192F_00604690(DAT_00b43ca4, f150);

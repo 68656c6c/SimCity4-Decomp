@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -68,7 +69,7 @@ void cSC4Occupant_005E9010::PostOccupantMessage(int type, int data)
     VC1(pi3,16,(unsigned char)VC1(this,32,4));
     VC1(pi3,21,VC0(this,7));
     VC1(pi3,26,data);
-    if ((type == -0x6610eeba) && (unknown_0x30 != 0))
+    if ((type == static_cast<int>(kSC4MessageMoveOccupant)) && (unknown_0x30 != 0))
     {
         VC1(*(uint**)&DAT_00b23194,3,pi3);
     }
