@@ -7,10 +7,10 @@ struct G95W_007AC110 {
 };
 struct G95_007AC110 {
     char unknown_0x00[0xe0]; G95W_007AC110 *w; char pad_0xe4[0x1a0 - 0xe4]; char flag; char unknown_0x1a1[7]; int mode;
-    void Restore();
+    void RestoreSignposts();
 };
 #pragma code_seg(".text$007AC110")
-void G95_007AC110::Restore()
+void G95_007AC110::RestoreSignposts()
 {
     w->A(1);
     switch (mode) {

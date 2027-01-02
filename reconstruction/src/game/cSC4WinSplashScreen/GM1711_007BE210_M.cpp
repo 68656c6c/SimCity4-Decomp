@@ -1,4 +1,4 @@
-char __fastcall FUN_007be210(int *arg1);
+char __fastcall SetupScriptWindow(int *arg1);
 int FUN_005f9390(...);
 
 
@@ -9,7 +9,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 
 struct G3 { unsigned a, b, c; G3(unsigned x, unsigned y, unsigned z) : a(x), b(y), c(z) {} };
 #pragma code_seg(".text$007BE210")
-char __fastcall FUN_007be210(int *arg1)
+char __fastcall SetupScriptWindow(int *arg1)
 {
     int *pi1;
     int i2;

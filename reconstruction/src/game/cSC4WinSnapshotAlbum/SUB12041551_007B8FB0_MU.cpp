@@ -12,9 +12,9 @@ bool __cdecl G1017k_FileExists_007B8FB0(ZRS_007B8FB0_007B8FB0 *);
 bool __cdecl G1017k_AnyMatch_007B8FB0(ZRS_007B8FB0_007B8FB0 *);
 extern const char *g1017k_b0dbd4_007B8FB0;
 extern const char *g1017k_b0dbd8_007B8FB0;
-struct G1017k_Alb_007B8FB0 { char unknown_0x00[0x40]; ZRS_007B8FB0_007B8FB0 f40; bool HasEntries(ZRS_007B8FB0_007B8FB0 *dir, bool check); };
+struct G1017k_Alb_007B8FB0 { char unknown_0x00[0x40]; ZRS_007B8FB0_007B8FB0 f40; bool album_directory_has_album_entries(ZRS_007B8FB0_007B8FB0 *dir, bool check); };
 #pragma code_seg(".text$007B8FB0")
-bool G1017k_Alb_007B8FB0::HasEntries(ZRS_007B8FB0_007B8FB0 *dir, bool check)
+bool G1017k_Alb_007B8FB0::album_directory_has_album_entries(ZRS_007B8FB0_007B8FB0 *dir, bool check)
 {
     ZRS_007B8FB0_007B8FB0 *src = &f40;
     ZRS_007B8FB0_007B8FB0 path(*static_cast<std::string *>(src));

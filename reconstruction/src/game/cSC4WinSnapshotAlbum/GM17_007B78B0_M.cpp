@@ -1,8 +1,8 @@
 struct G17It { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();  virtual bool Test(void *a, int b); };
 struct G17Nd { G17Nd *next; int pad; G17It it; };
-struct G17Al { char pad[0x74]; G17Nd *sent; char r[1]; void F007b7230(unsigned idx, unsigned n); void Upd(); };
+struct G17Al { char pad[0x74]; G17Nd *sent; char r[1]; void F007b7230(unsigned idx, unsigned n); void set_image_count_text(); };
 #pragma code_seg(".text$007B78B0")
-void G17Al::Upd()
+void G17Al::set_image_count_text()
 {
     unsigned idx = 0;
     G17Nd *n = sent->next;

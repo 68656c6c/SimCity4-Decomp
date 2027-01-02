@@ -18,10 +18,10 @@ char __cdecl FUN_005f9480_007BCE40(WinKey_007BCE40 *, int, uint, uint, IHolder_0
 struct Album_007BCE40 {
     char pad_u1[0xc]; IWin_007BCE40 *m0c; char pad_0x10[0xc8 - 0x10]; IHolder_007BCE40 *mc8;
     char on_init_007BC350_007BCE40(IWin_007BCE40 *);
-    char Create(IWin_007BCE40 **out);
+    char CreateSnapshotAlbumWindow(IWin_007BCE40 **out);
 };
 #pragma code_seg(".text$007BCE40")
-char Album_007BCE40::Create(IWin_007BCE40 **out)
+char Album_007BCE40::CreateSnapshotAlbumWindow(IWin_007BCE40 **out)
 {
     *out = 0;
     WinKey_007BCE40 k;

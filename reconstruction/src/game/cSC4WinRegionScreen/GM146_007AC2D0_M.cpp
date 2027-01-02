@@ -105,10 +105,10 @@ struct G146W_007AC2D0 {
     virtual int Xa8();
     char pad_0x4[0x178 - 4];
     float f178, f17c;
-    void Save();
+    void SetUserPreferencesToCurrentPosition();
 };
 #pragma code_seg(".text$007AC2D0")
-void G146W_007AC2D0::Save()
+void G146W_007AC2D0::SetUserPreferencesToCurrentPosition()
 {
     G146S_007AC2D0 *s = DAT_00b43c94;
     s->Get88()->Sub()->Go();

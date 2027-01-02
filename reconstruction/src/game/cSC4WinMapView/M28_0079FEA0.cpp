@@ -25,7 +25,7 @@ int * __fastcall FUN_007a1310(int *arg1, int _edx, int arg2);
 void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007a6220(int arg1, int _edx, int arg2);
 void __fastcall FUN_007a64d0(int *arg1);
-unsigned int  FUN_007a6580();
+unsigned int  GZCOM_cSC4WinMiniMapCLSID();
 unsigned int  FUN_007a6590(int *arg1);
 void  FUN_007a65d0(unsigned int arg1, int arg2, int *arg3, int *arg4);
 unsigned char __fastcall FUN_007a6690(int arg1);
@@ -119,7 +119,7 @@ void cSC4WinMapView_007A6270::SetBaseView(uint newBaseView)
 }
 
 #pragma code_seg(".text$007A6580")
-unsigned int  FUN_007a6580()
+unsigned int  GZCOM_cSC4WinMiniMapCLSID()
 {
   return 0xca318388;
 }

@@ -36,10 +36,10 @@ struct A1View_007A17B0 {
     int mode;
     char pad_0x148[0x9bc - 0x148];
     A1Vec_007A17B0 v;
-    void FUN_007a17b0();
+    void HookUpdateMessages();
 };
 #pragma code_seg(".text$007A17B0")
-void A1View_007A17B0::FUN_007a17b0()
+void A1View_007A17B0::HookUpdateMessages()
 {
     char *s = sub;
     if (mode == 0x4c)

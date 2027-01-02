@@ -3,7 +3,7 @@ struct G91Svc_007BE480 { virtual void v0(); virtual void v1(); virtual void v2()
 extern G91Svc_007BE480 *DAT_00b43ccc;
 void *__cdecl G91New_009133DA(unsigned n);
 #pragma code_seg(".text$007BE480")
-void G91_007BE480(char *p)
+void TransitionTimerCallback(char *p)
 {
     G91Svc_007BE480 *s = DAT_00b43ccc;
     if (s) {

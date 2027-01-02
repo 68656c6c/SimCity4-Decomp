@@ -5,7 +5,7 @@ struct G32 {
   void F657730(int,int,int);
   int F5053E0(int,int,int,int,int,int,int);
   unsigned GetPropTimerBitfield();
-  float F7AA3B0(int);
+  float GetAltitude(int);
   bool F7BFBD0(int,int,int,int);
   void F49DA10(int,int,int*,int*);
   void F55B7C0(int);
@@ -14,5 +14,5 @@ struct G32 {
   bool F5E5E50();
 };
 #pragma code_seg(".text$007AA3B0")
-float G32::F7AA3B0(int) { return *(float*)((char*)this + 0xc); }
+float G32::GetAltitude(int) { return *(float*)((char*)this + 0xc); }
 #pragma code_seg()

@@ -52,11 +52,11 @@ struct MsgFilter79_0079F7F0 {
     bool mbInvertTypes;
     bool mbInvertIds;
     bool mbDefault;
-    bool Test(Msg79_0079F7F0* msg);
+    bool IsOccupantIncluded(Msg79_0079F7F0* msg);
 };
 #pragma code_seg(".text$0079F7F0")
 
-bool MsgFilter79_0079F7F0::Test(Msg79_0079F7F0* msg)
+bool MsgFilter79_0079F7F0::IsOccupantIncluded(Msg79_0079F7F0* msg)
 {
     unsigned long type = msg->GetType();
     if (type == 0x497f6d9d)

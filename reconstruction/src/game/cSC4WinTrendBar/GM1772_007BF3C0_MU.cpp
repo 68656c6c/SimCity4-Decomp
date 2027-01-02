@@ -13,10 +13,10 @@ struct C_7BF3C0_007BF3C0 {
     char pad_0xf0[0xf8 - 0xf0];
     Curve_7BF3C0_007BF3C0 curve;
     void Step_007BF3C0(float dt);   // 0x7BEFF0
-    void Update2(float x);
+    void UpdateTrend(float x);
 };
 #pragma code_seg(".text$007BF3C0")
-void C_7BF3C0_007BF3C0::Update2(float x)
+void C_7BF3C0_007BF3C0::UpdateTrend(float x)
 {
     float oldv = e4;
     float oldd = ec;

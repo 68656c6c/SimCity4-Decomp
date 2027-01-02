@@ -85,9 +85,9 @@ struct G133_007B6510W_007B6510 {
   virtual void d66();
   virtual bool F10C(int f);
 };
-struct G133_007B6510Self_007B6510 { bool End(G133_007B6510W_007B6510 *w, int a); };
+struct G133_007B6510Self_007B6510 { bool end_dialog(G133_007B6510W_007B6510 *w, int a); };
 #pragma code_seg(".text$007B6510")
-bool G133_007B6510Self_007B6510::End(G133_007B6510W_007B6510 *w, int a)
+bool G133_007B6510Self_007B6510::end_dialog(G133_007B6510W_007B6510 *w, int a)
 {
     if (w) {
         G133_007B6510Ob_007B6510 *o = w->F18();

@@ -171,7 +171,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	int GetOrCreateRegionalCity_007AEDD0(sRegionCityInfo_007AEDD0 *info, bool create);   // 0x007AEA00
-	void CreateRegionFromBitmap();
+	void MakeWholeRegion();
 
 private:
 	cIRegionWindow_007AEDD0 *mWindow;                                           // +0x04
@@ -182,7 +182,7 @@ private:
 };
 
 #pragma code_seg(".text$007AEDD0")
-void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
+void cSC4WinRegionScreen_007AEDD0::MakeWholeRegion()
 {
 	cISC4Region_007AEDD0 *region = DAT_00b43c94_007AEDD0->GetNation()->GetRegion(mRegionID);
 	cRZString path;

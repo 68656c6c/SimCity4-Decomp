@@ -3,10 +3,10 @@ struct P131_0079BB70 { virtual void p0(); virtual void p1(); virtual void p2(); 
 P131_0079BB70 *Get_0079BB70();
 struct S131_0079BB70 {
   char unknown_0x00[0x114]; void *snd[8];
-  bool Play(int i);
+  bool PlaySoundA(int i);
 };
 #pragma code_seg(".text$0079BB70")
-bool S131_0079BB70::Play(int i) {
+bool S131_0079BB70::PlaySoundA(int i) {
   if (snd[i]) {
     P131_0079BB70 *p = Get_0079BB70();
     if (p) {

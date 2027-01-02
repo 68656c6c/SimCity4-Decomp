@@ -5,10 +5,10 @@ struct G89G_D_00798630 : G89G_P_00798630, G89G_S_00798630 {
     char unknown_0x08[0x114];
     G89G_R_00798630 rc;
     unsigned flags;
-    void Set(const G89G_R_00798630 *p);
+    void SetAvoidanceRect(const G89G_R_00798630 *p);
 };
 #pragma code_seg(".text$00798630")
-void G89G_D_00798630::Set(const G89G_R_00798630 *p)
+void G89G_D_00798630::SetAvoidanceRect(const G89G_R_00798630 *p)
 {
     if (rc.l != p->l || rc.t != p->t || rc.r != p->r || rc.b != p->b) {
         rc = *p;

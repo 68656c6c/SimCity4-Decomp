@@ -4,10 +4,10 @@ struct G196C_007B3A80 { char unknown_0x00[0x1c]; G196I_007B3A80 *w; char pad_0x2
 struct G196V_007B3A80 {
     char unknown_0x00[0x100]; G196C_007B3A80 **b; G196C_007B3A80 **e;
     void F7b3030(G196C_007B3A80 *c, int *x, int *y);
-    G196C_007B3A80 *Get(int px, int py);
+    G196C_007B3A80 *GetCityAtPoint(int px, int py);
 };
 #pragma code_seg(".text$007B3A80")
-G196C_007B3A80 *G196V_007B3A80::Get(int px, int py)
+G196C_007B3A80 *G196V_007B3A80::GetCityAtPoint(int px, int py)
 {
     for (int i = (int)(e - b) - 1; i >= 0; i--) {
         G196C_007B3A80 *c = b[i];

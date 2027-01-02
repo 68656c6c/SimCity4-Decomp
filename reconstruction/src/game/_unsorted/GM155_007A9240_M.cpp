@@ -1,9 +1,9 @@
 struct G155_007A9240 {
     virtual void v0(); virtual void AddRef();
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$007A9240")
-bool G155_007A9240::QI(unsigned id, void **out)
+bool G155_007A9240::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 0x452294aa:

@@ -9,10 +9,10 @@ struct G137Mini_007A71A0 {
     unsigned flags;
     char pad_0xe4[0x101 - 0xe4];
     char hooked;
-    void Unhook();
+    void UnhookOccupantMessages();
 };
 #pragma code_seg(".text$007A71A0")
-void G137Mini_007A71A0::Unhook() {
+void G137Mini_007A71A0::UnhookOccupantMessages() {
     if (hooked) {
         G137Svc_007A71A0* s = DAT_00b43ccc;
         if (flags & 2) {

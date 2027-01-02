@@ -1,5 +1,5 @@
 typedef unsigned int uint;
-void __fastcall FUN_007984d0(int arg1, int _edx, int *arg2, int arg3, float arg4);
+void __fastcall SetIconMeter(int arg1, int _edx, int *arg2, int arg3, float arg4);
 int FUN_00913c1a(...);
 
 
@@ -25,7 +25,7 @@ struct gm1224_ARC {
     }
 };
 #pragma code_seg(".text$007984D0")
-void __fastcall FUN_007984d0(int arg1, int _edx, int *arg2, int arg3, float arg4)
+void __fastcall SetIconMeter(int arg1, int _edx, int *arg2, int arg3, float arg4)
 {
     int i1;
     int *pi2;

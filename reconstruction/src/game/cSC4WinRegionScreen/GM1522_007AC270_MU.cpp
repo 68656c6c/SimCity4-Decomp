@@ -12,7 +12,7 @@ virtual void d35_007AC270(); virtual void d36_007AC270(); virtual void d37_007AC
 
 extern M *DAT_00b43c94_007AC270;
 #pragma code_seg(".text$007AC270")
-void Go_007AC270_007AC270()
+void SetUserPreferencesToCurrentRegion()
 {
     M *m = DAT_00b43c94_007AC270;
     Z *z = m->GetX()->GetY()->GetZ();
