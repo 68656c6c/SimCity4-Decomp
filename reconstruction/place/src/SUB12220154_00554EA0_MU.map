@@ -2,10 +2,10 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??4?$cRZAutoRefCount@VcISC4NeighborConnection@@@@QAEAAV0@PAVcISC4NeighborConnection@@@Z
-R ?size@?$deque@UtRouteStep@cSC4TrafficAutomaton@@V?$allocator@UtRouteStep@cSC4TrafficAutomaton@@@_STL@@@_STL@@QBEIXZ
+R ?size@?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QBEIXZ
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAE@XZ
-R ?clear@?$deque@UtRouteStep@cSC4TrafficAutomaton@@V?$allocator@UtRouteStep@cSC4TrafficAutomaton@@@_STL@@@_STL@@QAEXXZ
-R ??0?$deque@UtRouteStep@cSC4TrafficAutomaton@@V?$allocator@UtRouteStep@cSC4TrafficAutomaton@@@_STL@@@_STL@@QAE@ABV?$allocator@UtRouteStep@cSC4TrafficAutomaton@@@1@@Z
-R ??1?$deque@UtRouteStep@cSC4TrafficAutomaton@@V?$allocator@UtRouteStep@cSC4TrafficAutomaton@@@_STL@@@_STL@@QAE@XZ
+R ?clear@?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAEXXZ
+R ??0?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAE@ABV?$allocator@URouteData@cISC4PathFinder@@@1@@Z
+R ??1?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAE@XZ
 R ??$insert@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@_STL@@@_STL@@@?$list@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXU?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@_STL@@@1@00@Z

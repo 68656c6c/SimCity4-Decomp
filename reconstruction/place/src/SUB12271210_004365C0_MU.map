@@ -11,9 +11,9 @@ R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4TrafficAutomaton_004365C0@@@@QAEPAPAXXZ
 R ??0cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAE@XZ
 R ??4cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAEAAV01@ABV01@@Z
-R ?size@?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QBEIXZ
-R ??0?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAE@ABV?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@1@@Z
+R ?size@?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QBEIXZ
+R ??0?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAE@ABV?$allocator@URouteData@cISC4PathFinder@@@1@@Z
 R ?pop_front@?$deque@VcLocation_004365C0@cSC4MySimDispatch_004365C0@@V?$allocator@VcLocation_004365C0@cSC4MySimDispatch_004365C0@@@_STL@@@_STL@@QAEXXZ
-R ??A?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAEAAURouteData_004365C0@cISC4PathFinder_004365C0@@I@Z
-R ??1?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAE@XZ
-R ?push_back@?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@QAEXABURouteData_004365C0@cISC4PathFinder_004365C0@@@Z
+R ??A?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAEAAURouteData@cISC4PathFinder@@I@Z
+R ??1?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$deque@URouteData@cISC4PathFinder@@V?$allocator@URouteData@cISC4PathFinder@@@_STL@@@_STL@@QAEXABURouteData@cISC4PathFinder@@@Z

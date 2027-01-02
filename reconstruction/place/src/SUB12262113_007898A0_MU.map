@@ -21,7 +21,7 @@ R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
-R ?erase@?$vector@UcSC4BudgetSliderItem_007898A0@@V?$allocator@UcSC4BudgetSliderItem_007898A0@@@_STL@@@_STL@@QAEPAUcSC4BudgetSliderItem_007898A0@@PAU3@0@Z
+R ?erase@?$vector@USliderInfo@cSC4SubBudgetWindow@@V?$allocator@USliderInfo@cSC4SubBudgetWindow@@@_STL@@@_STL@@QAEPAUSliderInfo@cSC4SubBudgetWindow@@PAU34@0@Z
 R __real@41400000
 R __real@42c80000
 R ??_C@_02DPKJAMEF@?$CFd?$AA@

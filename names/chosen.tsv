@@ -6854,3 +6854,64 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	00739490	G46A_00739490::M	cSTEOverlayManager::Update	cSTEOverlayManager::Update	archive pair	likely	0.927	4.cf51.3
 2027-01-02	0073C0B0	C70_0073C0B0::M	cSTEOverlayManager::AddDecal	cSTEOverlayManager::AddDecal	calls or slot order, class fits neighbours	likely		4.cf51.3
 2027-01-02	0073CB60	cSTEOverlayManager_0073CB60::Init	cSTEOverlayManager::Init	cSTEOverlayManager::Init	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00486D30	cSC4WinLotConfigurationChooser::OpenEditor	cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration	cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	004B48B0	NetMap_004B48B0_004B48B0::Rebuild	NetMap_004B48B0_004B48B0::HandlePostCityInit	cSC4TrafficNetworkMap::HandlePostCityInit	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	004E94E0	cSC4AudioAmbienceManager_0049CB10::UpdateLayers	cSC4AudioAmbienceManager_0049CB10::_DoStageUpdate	cSC4AudioAmbienceManager::_DoStageUpdate	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004EABF0	M::Start	M::_HandleInitMessage	cSC4AudioAmbienceManager::_HandleInitMessage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00505020	d26G_00505020	cSC4EmergencyVehicle::GetDispatchState	cSC4EmergencyVehicle::GetDispatchState	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	00505040	cSC4EmergencyVehicle_00505040::SetCallNumber	cSC4EmergencyVehicle::SetCallNumber	cSC4EmergencyVehicle::SetCallNumber	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00505110	FUN_00505110	cSC4Vehicle::SetPathPos	cSC4Vehicle::SetPathPos	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	00505520	cSC4Automaton_00505520::GetPosition	cSC4Automaton::GetPosition	cSC4Automaton::GetPosition	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00505580	cSC4Automaton_00505580::GetBoundingBox	cSC4Automaton::GetBoundingBox	cSC4Automaton::GetBoundingBox	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0052F380	FUN_0052f380	cSC4EmergencyVehicle::Shutdown	cSC4EmergencyVehicle::Shutdown	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	0052F3F0	cSC4EmergencyVehicle_0052F3F0::DoAnimationTick	cSC4EmergencyVehicle::DoAnimationTick	cSC4EmergencyVehicle::DoAnimationTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0052F7C0	cSC4EmergencyVehicle_0052F7C0::HandleEnterState	cSC4EmergencyVehicle::HandleEnterState	cSC4EmergencyVehicle::HandleEnterState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0052F9A0	cSC4EmergencyVehicle_0052F9A0_0052F9A0::CloseEnoughToDispatchDestination	cSC4EmergencyVehicle::CloseEnoughToDispatchDestination	cSC4EmergencyVehicle::CloseEnoughToDispatchDestination	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0052FD50	cSC4EmergencyVehicle_0052FD50::DoEnRouteTick	cSC4EmergencyVehicle::DoEnRouteTick	cSC4EmergencyVehicle::DoEnRouteTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0052FF60	cSC4EmergencyVehicle_0052FF60::SetDispatchState	cSC4EmergencyVehicle::SetDispatchState	cSC4EmergencyVehicle::SetDispatchState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	005304B0	cSC4EmergencyVehicle_005304B0::ShouldCollide	cSC4EmergencyVehicle::ShouldCollide	cSC4EmergencyVehicle::ShouldCollide	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	00530AF0	cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights	cSC4EmergencyVehicle::ShowEmergencyLights	cSC4EmergencyVehicle::ShowEmergencyLights	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0054EC60	G90C_0054EC60_0054EC60::F	cSC4TrafficEffectManager::UpdateAreas	cSC4TrafficEffectManager::UpdateAreas	plain function, similar body, class does not fit neighbours	doubtful		4.cf51.3
+2027-01-02	0054ECC0	M_0054ECC0::F	cSC4TrafficEffectManager::ShutdownEffect	cSC4TrafficEffectManager::ShutdownEffect	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00551630	L121_00551630::F	cSC4TrafficEffectManager::GetPopulateFlags	cSC4TrafficEffectManager::GetPopulateFlags	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00552A20	G85_00552A20::M	cSC4TrafficEffectManager::Shutdown	cSC4TrafficEffectManager::Shutdown	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00552A80	FUN_00552a80	cSC4TrafficEffectManager::Write	cSC4TrafficEffectManager::Write	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	00554040	FUN_00554040_00554040	cSC4TrafficEffectManager::CreateAccident	cSC4TrafficEffectManager::CreateAccident	plain function, similar body, class does not fit neighbours	doubtful		4.cf51.3
+2027-01-02	005CFA60	cSC4ConstructionOccupant::PlaceAutomata	cSC4ConstructionOccupant::CreateConstructionCrew	cSC4ConstructionOccupant::CreateConstructionCrew	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006DF750	FUN_006df750	cSC4PoliceHelicopterDispatchSource::GetGZCLSID	cSC4PoliceHelicopterDispatchSource::GetGZCLSID	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	006DF820	G1519S_006DF820_006DF820::SetFlag	cSC4PoliceHelicopterDispatchSource::ReturnDispatchToStation	cSC4PoliceHelicopterDispatchSource::ReturnDispatchToStation	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006DFA00	cSC4PoliceHelicopterDispatchSource_006DFA00::DispatchFromStation	cSC4PoliceHelicopterDispatchSource::DispatchFromStation	cSC4PoliceHelicopterDispatchSource::DispatchFromStation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006DFAC0	cSC4PoliceHelicopterDispatchSource_006DFAC0::GetDispatchAutomataProperties	cSC4PoliceHelicopterDispatchSource::GetDispatchAutomataProperties	cSC4PoliceHelicopterDispatchSource::GetDispatchAutomataProperties	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006DFD20	S::F	cSC4PoliceHelicopterDispatchSource::DoOccupantInserted	cSC4PoliceHelicopterDispatchSource::DoOccupantInserted	archive pair, other name proposed	disputed	0.825	4.cf51.3
+2027-01-02	007352A0	cSTEOverlayManager_007352A0::GetStatsString	cSTEOverlayManager::GetStatsString	cSTEOverlayManager::GetStatsString	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	007354E0	cSTEOverlayManager_007354E0::CalcShadowTerrainRect	cSTEOverlayManager::CalcShadowTerrainRect	cSTEOverlayManager::CalcShadowTerrainRect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007356D0	G125O_007356D0::F	cSTEOverlayManager::DrawMixedWaterAndLandRect	cSTEOverlayManager::DrawMixedWaterAndLandRect	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00735CB0	gm299X_00735CB0	__copy		nothing	none		4.cf51.3
+2027-01-02	00735D10	copy48_00735D10	__copy		nothing	none		4.cf51.3
+2027-01-02	00736210	FUN_00736210	cSC4SlotArray::RemoveSlot		nothing	none		4.cf51.3
+2027-01-02	00736280	FUN_00736280	_Construct		nothing	none		4.cf51.3
+2027-01-02	007362E0	G56F_007362E0	__uninitialized_copy		nothing	none		4.cf51.3
+2027-01-02	00736320	G248_00736320	__uninitialized_fill_n		nothing	none		4.cf51.3
+2027-01-02	00736350	UCopy_00736350_00736350	__uninitialized_copy		nothing	none		4.cf51.3
+2027-01-02	007363D0	UFill_007363D0_007363D0_007363D0	__uninitialized_fill_n		nothing	none		4.cf51.3
+2027-01-02	00736790	cSTEOverlayManager_00736790::DrawDecals	cSTEOverlayManager::DrawDecals	cSTEOverlayManager::DrawDecals	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00737870	cSTEOverlayManager_00737870::DrawShadowsRough	cSTEOverlayManager::DrawShadowsRough	cSTEOverlayManager::DrawShadowsRough	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00737E10	F00737E10	__destroy_aux	cSC4SlotArray::Clear	plain function, second 64-bit table, candidate	none		4.cf51.3
+2027-01-02	007394B0	cSTEOverlayManager_007394B0::UpdateRingOverlay	cSTEOverlayManager::UpdateRingDecalOverlays	cSTEOverlayManager::UpdateRingDecalOverlays	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00739EC0	Pool739_00739EC0::Add	cSC4SlotArray::AddSlot	cSC4SlotArray::AddSlot	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00739FC0	T739_00739FC0::Add	cSC4SlotArray::AddSlot	cSC4SlotArray::AddSlot	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0073A070	gm1254_V73A::Ovf	cOverlayVector::InsertOverflow		nothing	none		4.cf51.3
+2027-01-02	0073AEC0	V73A_0073AEC0::Add	cSC4SlotArray::AddSlot	cSC4SlotArray::AddSlot	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	007795A0	F007795A0	cSC4SubBudgetWindow::set_window_indiv_item	cSC4SubBudgetWindow::set_window_indiv_item	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	00779600	G128F_00779600	cSC4SubBudgetWindow::get_window_indiv_item	cSC4SubBudgetWindow::get_window_indiv_item	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	007798C0	cSC4SubBudgetWindow_007798C0::add_comboBox	cSC4SubBudgetWindow::add_comboBox	cSC4SubBudgetWindow::add_comboBox	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00779CA0	FUN_00779ca0_00779CA0	cSC4SubBudgetWindow::add_text_button	cSC4SubBudgetWindow::add_text_button	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0077A1A0	cSC4SubBudgetWindow_0077A1A0::DestroySubBudgetWindow	cSC4SubBudgetWindow::DestroySubBudgetWindow	cSC4SubBudgetWindow::DestroySubBudgetWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077A480	cSC4SubBudgetWindow_0077A480::SetupWindow	cSC4SubBudgetWindow::SetupWindow	cSC4SubBudgetWindow::SetupWindow	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0077A6F0	cSC4SubBudgetWindow_0077A6F0::SetupWindowBig	cSC4SubBudgetWindow::SetupWindowBig	cSC4SubBudgetWindow::SetupWindowBig	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0077A960	cSC4SubBudgetWindow_0077A960::SetupWindowIndiv	cSC4SubBudgetWindow::SetupWindowIndiv	cSC4SubBudgetWindow::SetupWindowIndiv	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0077ADA0	cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget	cSC4SubBudgetWindow::updateOrdinanceBudget	cSC4SubBudgetWindow::updateOrdinanceBudget	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077BC90	cSC4SubBudgetWindow_0077BC90::SetOccupantFundingLevel	cSC4SubBudgetWindow::SetOccupantFundingLevel	cSC4SubBudgetWindow::SetOccupantFundingLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077C660	cSC4SubBudgetWindow_0077C660::initOrdinanceBudget	cSC4SubBudgetWindow::initOrdinanceBudget	cSC4SubBudgetWindow::initOrdinanceBudget	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007898A0	cSC4SubBudgetWindow_007898A0::UpdateValues	cSC4SubBudgetWindow::UpdateValues	cSC4SubBudgetWindow::UpdateValues	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078BCA0	cSC4SubBudgetWindow_0078BCA0::DoWinMsg	cSC4SubBudgetWindow::DoWinMsg	cSC4SubBudgetWindow::DoWinMsg	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
