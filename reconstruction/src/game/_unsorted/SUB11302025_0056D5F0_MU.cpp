@@ -1,25 +1,20 @@
 #include <vector>
-struct cSC4WatercraftWaypoint_0056D5F0 { float x, z; unsigned char flags; char unknown_0x09[7]; };
-class cSC4Watercraft_0056D5F0 {
-public:
-    char unknown_0x00[0x2a4];
-    std::vector<cSC4WatercraftWaypoint_0056D5F0> waypoints;
-    unsigned char GetWaypointFlagBit_0056D5F0(int index);  // 0x005684C0
-    bool TruncatePathAt(int index);
-};
+#include "cSC4Watercraft.h"
+
+// Forgets the cells after this one and remembers that its direction was tried.
 #pragma code_seg(".text$0056D5F0")
-bool cSC4Watercraft_0056D5F0::TruncatePathAt(int index)
+bool cSC4Watercraft::InvalidateLookaheadCell(int32_t index)
 {
-    if (index >= 0 && (unsigned)index < waypoints.size()) {
-        std::vector<cSC4WatercraftWaypoint_0056D5F0>::iterator it = waypoints.begin();
-        for (int i = 0; i < index; i++)
-            ++it;
-        unsigned char bit = GetWaypointFlagBit_0056D5F0(index);
-        it->flags |= (unsigned char)(1 << bit);
-        ++it;
-        waypoints.erase(it, waypoints.end());
-        return true;
-    }
-    return false;
+	if (index >= 0 && static_cast<uint32_t>(index) < travelPoints.size()) {
+		std::vector<TravelPoint>::iterator point = travelPoints.begin();
+		for (int32_t i = 0; i < index; i++)
+			++point;
+		uint8_t tried = static_cast<uint8_t>(Assist_DirLookup(index));
+		point->triedDirections |= (uint8_t)(1 << tried);
+		++point;
+		travelPoints.erase(point, travelPoints.end());
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

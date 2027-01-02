@@ -1,72 +1,70 @@
+#include "cSC4Watercraft.h"
+
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl atan(double);
 #pragma intrinsic(tan, atan)
-struct Cm_00567080_00567080 { char unknown_0x00[0x35c]; float a35c, a360; char pad_0x364[0x3bc - 0x364]; float a3bc, a3c0; char pad_0x3c4[0xdac - 0x3c4]; int dac; float Fn(float *p); };
+
 #pragma code_seg(".text$00567080")
-float Cm_00567080_00567080::Fn(float *p)
+float cSC4Watercraft::AccelerationFunction(const float &throttle)
 {
-    static float k1 = -(*(float *)0xb0a14c * 0.5f);
-    static float k2 = (float)tan(*(float *)0xb0a14c * 1.5707964f);
-    static float k3 = (float)atan(k1 * 1.5707964f);
-    float lo = a3bc;
-    float hi;
-    hi = a3c0;
-    float t;
-    float v = *p;
-    if (v < lo)
+    static float negativeRange = -(*(float *)0xb0a14c * 0.5f);
+    static float positiveScale = (float)tan(*(float *)0xb0a14c * 1.5707964f);
+    static float negativeScale = (float)atan(negativeRange * 1.5707964f);
+    float low = minThrottle;
+    float high;
+    high = maxThrottle;
+    float result;
+    float value = throttle;
+    if (value < low)
     {
-        t = lo;
+        result = low;
     }
     else
     {
-        if (v > hi)
+        if (value > high)
         {
-            t = hi;
+            result = high;
         }
         else
         {
-            t = v;
+            result = value;
         }
     }
-    if (t > 0.0f)
+    if (result > 0.0f)
     {
-        t *= *(float *)0xb0a14c;
-        t /= a3c0;
+        result *= *(float *)0xb0a14c;
+        result /= maxThrottle;
     }
     else
     {
-        t *= k1;
-        t /= a3bc;
+        result *= negativeRange;
+        result /= minThrottle;
     }
-    t = t * 1.5707964f;
-    t = dac == 2 ? (float)tan(t) : (float)atan(t);
-    if (t > 0.0f)
+    result = result * 1.5707964f;
+    result = driveDirection == kDriveForward ? (float)tan(result) : (float)atan(result);
+    if (result > 0.0f)
     {
-        t *= a360;
-        t /= k2;
-    }
-    else
-    {
-        t *= a35c;
-        t /= k3;
-    }
-    float h2 = a360;
-    float l2 = a35c;
-    if (t < l2)
-    {
-        return l2;
-    }
-    if (t > h2)
-    {
-        return h2;
+        result *= maxSpeed;
+        result /= positiveScale;
     }
     else
     {
-        return t;
+        result *= minSpeed;
+        result /= negativeScale;
+    }
+    float maximum = maxSpeed;
+    float minimum = minSpeed;
+    if (result < minimum)
+    {
+        return minimum;
+    }
+    if (result > maximum)
+    {
+        return maximum;
+    }
+    else
+    {
+        return result;
     }
 }
 #pragma code_seg()
-
-
-
-
