@@ -1,8 +1,9 @@
 # More pairs with the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1), by alfrothull (issue #169, pairs_without_position.tsv of 1 Jan 2027).
 # Found from texts, constants, calls, callers and size only, without the source file, the neighbours and the table slot, and with a lower limit than
 # names/mac64_pairs.tsv. Only the rows that those tables do not have, or have only as a candidate or a position-only pair.
-# Left out: templates, and 18 rows that turned out wrong when they were compared with their code:
-# 00557290 00602190 006D5AE0 00700E60 007C2EB0 0084BD40 00876894 0087C4C0 0087D670 0088FF4E 00892EA0 008DBBE0 008DBF70 008FBDBD 0090AE54 0090B9E7 0090FD90 0094309C.
+# Left out: templates, and 22 rows that turned out wrong when they were compared with their code:
+# 00557290 00602190 006D5AE0 00700E60 007C2EB0 0084BD40 00876894 0087C4C0 0087D670 0088FF4E 00892EA0 008DBBE0 008DBF70 008FBDBD 0090AE54 0090B9E7 0090FD90 0094309C
+# 004FA960 00626860 007C3230 008CD710.
 # A candidate for the directory only, not for names.
 va	mac_name	source_file	score	clues
 0040B760	LUAExtension_unlock_reward_building(lua_State*)	SC4000/SC4Advisors/source/SC4AdviceAPI.cpp	29.7	calls,text
@@ -30,7 +31,6 @@ va	mac_name	source_file	score	clues
 004F44C0	cSC4AudioPreferencesWinProc::InitDialog()	SC4000/SC4Audio/source/SC4AudioPreferences.cpp	53.4	callers,calls,constant
 004FA260	tSound::SetPosition(cS3DVector3 const&)	SC4000/SC4Audio/source/SC4AudioSoundManager.cpp	15.1	calls
 004FA850	cSC4Aircraft::DoAnimationTick(unsigned int, float)	SC4000/SC4Automata/source/SC4Aircraft.cpp	9.7	calls
-004FA960	cSC4Automaton::TweenStruct::SetDesired(float, float)	SC4000/SC4Automata/source/SC4Pedestrian.cpp	30.1	callers
 00518A00	cSC4AutomataAttractor::SetAutomataGroups(std::__1::vector<unsigned int, std::__1::allocator<unsigned int>> const&)	SC4000/SC4Automata/source/SC4AutomataController.cpp	16.0	calls,constant
 00518A20	cSC4AutomataGenerator::SetAutomataGroups(std::__1::vector<unsigned int, std::__1::allocator<unsigned int>> const&)	SC4000/SC4Automata/source/SC4AutomataController.cpp	16.0	calls,constant
 0051D510	cSC4AutomataScriptSystem::sAttachController(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4AutomataScripts.cpp	14.5	calls,constant
@@ -66,7 +66,6 @@ va	mac_name	source_file	score	clues
 00604350	Bit1_RectTestAny(unsigned int const*, int, cRZRect const&)	SC4000/SC4Lib/source/SUBitmaps.cpp	18.8	callers
 00605450	GZCOM_CreatecSC4NetworkBridgeOccupant()	SC4000/SC4Networks/source/SC4NetworkBridgeOccupant.cpp	9.2	calls
 00619970	cSC4NetworkOccupant::GetComplexPieceOrigin(int&, int&)	SC4000/SC4Networks/source/SC4NetworkOccupant.cpp	12.2	constant
-00626860	cSC4NetworkTool::GetPlacementParams(cISC4NetworkTool::tPlacementParams&)	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	11.9	calls
 0063CBE0	cSC4NetworkTypeInfo::LoadPlacementParams(unsigned int)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	90.5	calls,constant
 00642220	(anonymous namespace)::ReadBridgeTypeInfo(cRZString const&, cRZString const&, void*)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	105.7	calls,constant
 00643580	cSC4NetworkTypeInfo::LoadBridgeTypes(cRZIniFile&, char const*, unsigned int, int)	SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	54.4	calls,text
@@ -108,7 +107,6 @@ va	mac_name	source_file	score	clues
 007AE7B0	cSC4RegionViewCity::cSC4RegionViewCity(cSC4RegionViewCity const&)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	15.0	callers
 007BFEE0	cWinBMPView::QueryInterface(unsigned int, void**)	SC4000/SC4UI/source/WinBMPView.cpp	13.3	constant
 007C2610	cSC43DRender::SetBackgroundPicture(cIGZBuffer*, bool)	SC4000/SC4000App/source/SC43DRender.cpp	16.9	calls
-007C3230	SC4ViewUtilities::ProjectBoundingBoxToViewportRectangle(float const*, float const*, int*, int*)	SC4000/SC4000App/source/SC4ViewUtilities.cpp	12.2	callers,constant
 007C95B0	cSC43DRender::AddDirtyRectangle(int, cRZRect const&, cIS3DModelInstance*, int)	SC4000/SC4000App/source/SC43DRender.cpp	14.6	callers
 007DB4D0	CreateColorMap(unsigned int, cImageARGB8**)	SC4000/SC4000App/source/SC4LightingManager.cpp	28.7	callers,calls,constant
 007E59B0	cSC4View3DWin::UpdateSpeedButtons()	SC4000/SC4000App/source/SC4View3DWin.cpp	11.5	callers,constant
@@ -163,7 +161,6 @@ va	mac_name	source_file	score	clues
 008C9CA0	next	GZFrame/Script/GZLua5/Lib/lua/lparser.c	52.3	callers,calls,constant
 008C9DD0	init_exp	GZFrame/Script/GZLua5/Lib/lua/lparser.c	11.3	callers
 008CA630	lastlistfield	GZFrame/Script/GZLua5/Lib/lua/lparser.c	22.6	callers,calls
-008CD710	check	GZFrame/Script/GZLua5/Lib/lua/lparser.c	31.9	callers
 008CFC30	luaK_goiffalse	GZFrame/Script/GZLua5/Lib/lua/lcode.c	50.8	callers,calls
 008D1E70	void (anonymous namespace)::expand_2<unsigned short>(unsigned short*, long, unsigned int, unsigned short const*)	GZFrame/Graphic/SimGLHelp/source/RZGHImageUtil.cpp	20.7	callers
 0091016F	UTF8IsStringValid(unsigned char const*, unsigned int)	GZFrame/Rizzo/source/RZXGlobal.cpp	9.6	callers

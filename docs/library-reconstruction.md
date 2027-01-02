@@ -156,27 +156,27 @@ is our own folder; neither is an original path.
 
 ## Which directory each source belongs in
 
-`work/libmap/sources.py` gives every integrated source the original directory of its functions, for tasks LR08 to LR21:
+`work/libmap/sources.py` gives every integrated source the original directory of its functions, for tasks LR08 to LR21, and the original file (next section):
 
-- `work/libmap/sources.tsv`: one row per source: directory, task, evidence, confidence, the original file where a content pair names it, and a remark.
+- `work/libmap/sources.tsv`: one row per source: directory, task, evidence, confidence, the original file with its own evidence and confidence, and a remark.
 - `work/libmap/sources_open.tsv`: function by function, the sources with a reason for a look, whatever their confidence: functions in several libraries or directories, edges, no library known, a pair that
   contradicts its surroundings. Most sources of low confidence are not in it, so check both before a move.
 - `work/libmap/segments.tsv`: the stretches of one directory in link order. It is finer than `libs.tsv`, which needs 31 neighbouring pairs for a block.
 
 `./sc4 filetree where` answers for one address and takes its pair first. This table answers for a whole source and compares each pair with its surroundings. It has its own rules
-for that, because `filetree` gives no answer by position where an address has a pair. Of the 16,047 sources both give the same directory for 15,385 and another directory of the same library
-for 30. `filetree` gives none for 533. They name different libraries for 99, mostly where a pair contradicts its surroundings.
+for that, because `filetree` gives no answer by position where an address has a pair. When the table was made (1 January 2027), of its 16,047 sources both gave the same directory for 15,385 and another directory of the same library
+for 30. `filetree` gave none for 533. They named different libraries for 99, mostly where a pair contradicts its surroundings.
 
 Only the evidence "content pair" says something about the source itself. Every other kind is a guess. All directories and files in the tables are in
 `mac64_tree.tsv`. Run the script again when sources or pairs change; `--check` shows whether the tables are current.
 
 | Confidence | Sources of LR08 to LR21 | Evidence |
 |---|---|---|
-| high | 7,734 | content pair in the library of its surroundings |
-| medium | 6,569 | content pair of a template or of a body that several functions share, low-limit pair (`more_pairs.tsv`), position-only pair, or at most 30 unpaired functions between two content pairs of one directory |
-| low | 1,744 | longer runs without pairs, weaker clues (class names, position-only pairs, shared headers), between two directories or libraries, functions in several libraries or partly without one, no function in `decompiled.txt` |
+| high | 7,743 | content pair in the library of its surroundings |
+| medium | 6,573 | content pair of a template or of a body that several functions share, low-limit pair (`more_pairs.tsv`), position-only pair, or at most 30 unpaired functions between two content pairs of one directory |
+| low | 1,762 | longer runs without pairs, weaker clues (class names, position-only pairs, shared headers), between two directories or libraries, functions in several libraries or partly without one, no function in `decompiled.txt` |
 
-425 sources have no library yet; 627 are third-party or Intel code (LR01 to LR07) and 42 belong to GZLua5 (LR23).
+407 sources have no library yet; 627 are third-party or Intel code (LR01 to LR07) and 42 belong to GZLua5 (LR23).
 
 920 of the sources of LR08 to LR21 have only template code or code that the compiler makes by itself; the remark says so. For them the directory means: the linker
 took the copy from an object of this library. The code itself can come from a header of another one.
@@ -225,6 +225,64 @@ functions, 108 lie in the library of their Mac file, which is only one of those 
 | 94A079-94AEAE | 13 | an MP3 decoder and wave streams |
 | 984F9A-985690 | 8 | `cGZThreadService` |
 | other edges and single functions | 19 | |
+
+## Which file each source belongs in
+
+`sources.tsv` also names the original file, for tasks LR22 to LR24: `file`, `file_evidence` and `file_confidence`. Only "content pair" is evidence. It says that the Mac edition has the function in this file;
+every other kind is a guess: `medium` if the kind is right in at least 95% of the measured cases, otherwise `low`. LR22 asks for content pairs only: these are the rows with `file_evidence` "content pair". Look at those of confidence `low` before a move: most have functions of several files or libraries.
+
+| Task | Library | Sources | high | medium | low | Not known | No file of its own |
+|---|---|---|---|---|---|---|---|
+| LR22 | SC4Networks | 1,144 | 537 | 445 | 41 | 49 | 72 |
+| LR22 | SC4Advisors | 601 | 305 | 180 | 21 | 38 | 57 |
+| LR22 | SC4Audio | 406 | 214 | 113 | 25 | 51 | 3 |
+| LR22 | SC4Disasters | 250 | 161 | 63 | 7 | 16 | 3 |
+| LR23 | GZLua5 | 42 | 28 | 13 | 0 | 1 | 0 |
+| LR24 | SC4000App | 3,214 | 1,665 | 1,037 | 96 | 251 | 165 |
+| LR24 | SC4Sim | 2,098 | 1,000 | 894 | 46 | 23 | 135 |
+| LR24 | SC4Automata | 1,405 | 862 | 397 | 52 | 29 | 65 |
+| LR24 | SC4Lib | 1,225 | 564 | 408 | 67 | 128 | 58 |
+| LR24 | GZDraw | 1,024 | 77 | 73 | 65 | 806 | 3 |
+| LR24 | SC4UI | 928 | 562 | 276 | 30 | 30 | 30 |
+| LR24 | SC4Effects | 751 | 281 | 275 | 42 | 94 | 59 |
+| LR24 | SC4Res | 520 | 230 | 200 | 16 | 28 | 46 |
+| LR24 | GZWin | 511 | 295 | 144 | 33 | 9 | 30 |
+| LR24 | EASnd | 298 | 122 | 78 | 37 | 61 | 0 |
+| LR24 | S3DLib | 290 | 95 | 137 | 16 | 17 | 25 |
+| LR24 | 21 smaller libraries | 1,413 | 583 | 437 | 178 | 131 | 84 |
+|  | All | 16,120 | 7,581 | 5,170 | 772 | 1,762 | 835 |
+
+| `file_evidence` | Confidence | What it means | Right file when hidden |
+|---|---|---|---|
+| content pair | high; medium if the functions around it, or its class, are in another file, if it is the only pair of its file there and breaks the name order, or if part of the source has no file | the pair names the file | - |
+| content pair, low limit | low | a pair of `more_pairs.tsv` | not measured; of 234 such pairs 22 turned out wrong and were taken out |
+| between content pairs of one file | medium; low if its class or its pair names another file | the nearest fixed points on both sides are in this file | 99.8% of 8,769; low: 44 of 47 |
+| class of one file | medium; low if the functions around it are in other files | the Mac edition has all functions of its class in this file | 220 of 220; low: 9 of 11 |
+| class mostly of one file | low | the same for at least four fifths of them | 24 of 26 |
+| between weaker clues | medium | beside such a class, at the end of a file | 47 of 48 |
+| position-only pair | low | the pair names the file, but it was found by its place only; the remark says if the functions around it are in other files | not measured |
+| callers of one file | low | all callers with a content pair are in one of the two files around it | 88 of 103 |
+| between two files | no file | the remark names one or both | one of the two in 92.9% of 1,058 |
+| no file of its own | no file | template code, or code that the compiler makes; it can come from a header | - |
+
+- **Measured** with `work/libmap/measure_sources.py`: one content pair in five hidden and placed from the others. Many class names in our sources come from the Mac pairs, so the hidden functions have the names of 29 December 2026 (`4396a9d9f`), before that. With nothing but the independent pairs (found without file, neighbours and table slot) as fixed points, "between content pairs of one file" is right for 99.8% of 4,835. When stretches of 20 pairs are hidden at once, the kinds of medium confidence are right in at least 98.5%, but between two files one of the two is right in only 70.2% of 1,380.
+- **Small functions:** the hidden pairs are mostly larger functions. Of 1,212 unpaired functions between content pairs of one file whose class is in one Mac file, 94.5% agree; without 38 methods in GZLua5, whose class name `cSCLua` is probably wrong there, 97.5%. Most of the rest have less than 50 bytes and can be inline functions of a header.
+- **Low in a good place:** a source is also `low` if its own functions are in several libraries, or in several files of one library (194 sources, with the reason "several files" in `sources_open.tsv`), if its directory is `low` and the file is not "between content pairs of one file" (two fixed points of one file settle the directory too), or, for a guess, if its class or its pair names another file than the functions around it.
+- **Several files:** the row names the file of its directory with the most functions, and guesses count too. The remark names the others, which can have content pairs of their own.
+- **Templates:** where our source has a template but the paired Mac function is an ordinary one, the pair names the file, and the remark says "no template in the Mac program".
+- **Inline functions:** for an inline function the Mac file is only one of its users, and the lists do not say which functions are inline. The remark "perhaps inline" marks content pairs whose class is mostly in another file.
+- **Fixed points** are the content pairs and the placed Lua objects. File names ascend from one file to the next in 82.6% of 569 steps, but in only 68.5% of the 92 steps where a file has a single fixed point. This is a check only: nothing is placed by it, but a single pair that breaks the order is `medium`. It can be an inline function.
+- **Not known:** 806 of the 1,762 are in GZDraw: 445 in the area 0x8480C0-0x864A90, which has no content pair, the others mostly in other long runs without one.
+
+**LR32:** the pairing without position has a file for 330 addresses that the published tables lack. By the interpolation of `tools/filetree.py`, 177 agree with the functions around them, 70 name another file, and 83 lie where the neighbours name none. `sources.py` finds one more that disagrees (0048EEA0). `work/libmap/pairs_against_neighbours.tsv` has the 71, judged one by one:
+
+| Result | Addresses |
+|---|---|
+| the Windows copy lies in the file around it; 56 of these are templates, and the Mac file is one of their users | 59 |
+| wrong pair (7 known before; new: 004FA960, 00626860, 007C3230, 008CD710) | 11 |
+| open (00896D2F) | 1 |
+
+For 48 of the 56 templates a known caller lies in the file around it. The other 8 rest on the position. The four new wrong pairs are taken out of `more_pairs.tsv` and `filetree_mac.tsv`.
 
 ## Rules for moving files
 
@@ -284,13 +342,13 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR20 | Sound libraries and EASnd | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
 | LR21 | Persist, Net, Game, Tools, Gimex | Mac pairs, link order | list ready: `work/libmap/sources.tsv` |
 | **Individual files** | | | |
-| LR22 | Files of SC4Advisors, SC4Disasters, SC4Networks, SC4Audio (direct content pairs only) | Mac pairs | open |
-| LR23 | Files of GZLua5 | Mac pairs, placed objects | open |
-| LR24 | Files of the other libraries, one library per claim (`LR24-SC4Sim`) | Mac pairs | open |
+| LR22 | Files of SC4Advisors, SC4Disasters, SC4Networks, SC4Audio (direct content pairs only) | Mac pairs | list ready: `work/libmap/sources.tsv` |
+| LR23 | Files of GZLua5 | Mac pairs, placed objects | list ready: `work/libmap/sources.tsv` |
+| LR24 | Files of the other libraries | Mac pairs | list ready: `work/libmap/sources.tsv`; 1,607 sources without a file, half of them in GZDraw |
 | LR25 | Interpolated functions, marked as guesses, in a generated table | link order | open |
 | **More evidence** | | | |
 | LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)) | - | done (1 Jan 2027, alfrothull) |
-| LR32 | Files for the 330 addresses that only the independent pairing has (17 of them were wrong and are taken out, see `more_pairs.tsv`); look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
+| LR32 | Files for the 330 addresses that only the independent pairing has (21 of them were wrong and are taken out, see `more_pairs.tsv`); look at the 70 where it disagrees with interpolation | attached lists, issue #169 | done, see above; 00896D2F is open |
 | LR33 | Shared headers at their Mac paths (`Interface/` first) | `mac64_tree.tsv` | open |
 | LR27 | Check the `external/` material for file or library information | - | open |
 | **Unassigned areas** | | | |
