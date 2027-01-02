@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_0048EAD0
-{
-    uint8_t pad0[0xa4];
-    uint8_t field;
-    void SetByte(uint32_t value);
-};
+#include "cSC4ModelMaker.h"
 
 #pragma code_seg(".text$0048EAD0")
-void cThing_0048EAD0::SetByte(uint32_t value)
+void cSC4ModelMaker::LoadForZoomLevelCompleted(int32_t zoom)
 {
-    field = 0;
+	backgroundLoadActive = false;
 }
 #pragma code_seg()

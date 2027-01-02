@@ -1,18 +1,15 @@
-struct G127_MM_00495970 {
-    char unknown_0x00[0xe4];
-    int p;
-    int q;
-    char pad_0xec[0xf0 - 0xec];
-    int cnt;
-    void Sub();
-    void F(bool inc);
-};
+#include "cSC4ModelMaker.h"
+
 #pragma code_seg(".text$00495970")
-void G127_MM_00495970::F(bool inc)
+void cSC4ModelMaker::EnableDeferredOccupantOperations(bool enable)
 {
-    bool was = cnt > 0;
-    if (inc) cnt++; else cnt--;
-    bool now = cnt > 0;
-    if (now != was && !now && p != q) Sub();
+	bool wasDeferring = deferCount > 0;
+	if (enable)
+		deferCount++;
+	else
+		deferCount--;
+	bool isDeferring = deferCount > 0;
+	if (isDeferring != wasDeferring && !isDeferring && !deferredOperations.empty())
+		CommitDeferredOccupantOperations();
 }
 #pragma code_seg()

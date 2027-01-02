@@ -73,8 +73,8 @@ public:
 	virtual void SetTransform(const cS3DTransform &transform);
 	virtual bool Pick(cSC4PickContext *context);
 	virtual int32_t Draw(SC4DrawContext *context, bool highlighted);
-	virtual int16_t GetProperties();
-	virtual void SetProperties(int16_t properties);
+	virtual int32_t GetProperties();
+	virtual void SetProperties(int32_t properties);
 	virtual SC4DrawAttributes GetDrawAttributes() const;
 	virtual void SetDrawAttributes(SC4DrawAttributes &attributes);
 	virtual void GetSortValue(uint32_t &value) const;

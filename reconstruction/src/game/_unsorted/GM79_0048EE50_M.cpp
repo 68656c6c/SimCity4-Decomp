@@ -1,12 +1,15 @@
-struct Sa79_0048EE50 { int cap; void *heap; int inl[10]; void *New(unsigned n); };
+#include "cSC4ModelMaker.h"
+
 #pragma code_seg(".text$0048EE50")
-void *Sa79_0048EE50::New(unsigned n)
+template <> cIS3DModelInstance **SC4ModelArray::New(uint32_t newCount)
 {
-	if (cap == -1) {
-		cap = n;
-		if (n < 10) return inl;
-		return heap = operator new(n * 4);
+	if (count == -1)
+	{
+		count = newCount;
+		if (newCount < 10)
+			return local;
+		return heap = (cIS3DModelInstance **)operator new(newCount * 4);
 	}
-	return operator new(n * 4);
+	return (cIS3DModelInstance **)operator new(newCount * 4);
 }
 #pragma code_seg()

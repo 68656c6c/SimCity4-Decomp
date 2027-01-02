@@ -1,4 +1,8 @@
-struct G73A_004967B0 { char unknown_0x00[0xc]; int f; void F(int a, int b); };
+#include "cSC4ModelMaker.h"
+
 #pragma code_seg(".text$004967B0")
-void G73A_004967B0::F(int a, int b) { f = (1 << (a + 2)) + (1 << (b + 7)); }
+void cSC4ZoomRotationModelChangeOccupantFilter::SetZoomAndRotation(int32_t zoom, int32_t rotation)
+{
+	flags = (1 << (zoom + 2)) + (1 << (rotation + 7));
+}
 #pragma code_seg()

@@ -1,16 +1,16 @@
-#include <list>
-#include <new>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
+#include "cSC4ModelMaker.h"
+#include "SC4ViewUtilities.h"
+#include <list>
+#include <new>
 #include "cGZAllocatorServiceSTLAllocator.h"
-#include "SC4Rect.h"
 
-struct cCellPoint_00495B00
+// Declared here: one more function in SC4ViewUtilities.h changes the code of 0x00753E00.
+class SC4ViewUtilities_00495B00 : public SC4ViewUtilities
 {
-	int x, z;
+public:
+	void GetCameraViewAnglesForRotation(int32_t rotation, int32_t zoom, float &yaw, float &pitch, float &projectedPitch);   // 0x007F7780
 };
 
 // The destructor is a call to 0x00413FE0 in the binary.
@@ -21,11 +21,11 @@ public:
 };
 
 // Flushes the input queue at the end of its scope if at least interval ms have passed.
-class cSC4AutoFlushInputMessageQueue_00495B00
+class cSC4AutoFlushInputMessageQueue
 {
 public:
-	cSC4AutoFlushInputMessageQueue_00495B00(uint32_t interval);   // 0x005F8630
-	~cSC4AutoFlushInputMessageQueue_00495B00();              // 0x005F90D0
+	cSC4AutoFlushInputMessageQueue(uint32_t newInterval);   // 0x005F8630
+	~cSC4AutoFlushInputMessageQueue();                      // 0x005F90D0
 
 private:
 	uint32_t interval;
@@ -33,165 +33,84 @@ private:
 };
 
 // Shows another cursor while it lives.
-class cRZAutoCursor_00495B00
+class cRZAutoCursor
 {
 public:
-	cRZAutoCursor_00495B00(int cursor);   // 0x00891D9A
-	~cRZAutoCursor_00495B00();            // 0x00891DCA
+	cRZAutoCursor(int cursor);   // 0x00891D9A
+	~cRZAutoCursor();            // 0x00891DCA
 
 private:
 	bool isSet;
 };
 
-class SC4ViewUtilities_00495B00
-{
-public:
-	void GetCameraViewAnglesForRotation(int rotation, int zoom, float &yaw, float &pitch, float &projectedPitch);   // 0x007F7780
-
-	char pad_0x00[0x1c];
-	float rotationAngle;   // +0x1c
-};
-
-class cISC4OccupantFilter : public cIGZUnknown
-{
-public:
-	void SetZoomAndRotation(int zoom, int rotation);   // 0x004967B0
-};
-
-class cSC4ModelBackgroundLoader_00495B00 : public cIGZUnknown
-{
-public:
-	void StartLoadingForZoomAndRotation(int zoom, int rotation, const SC4Rect<int32_t> &cells, const cCellPoint_00495B00 &center);   // 0x0048DAE0
-	void CancelAllLoadTasks();   // 0x0048CD60
-};
-
-class cS3DTextureBinding_00495B00;
-void FillTextures_00495B00(cS3DTextureBinding_00495B00 **first, cS3DTextureBinding_00495B00 **last, cS3DTextureBinding_00495B00 *const *texture);   // 0x0048EEA0
+void FillTextures_0048EEA0(cRZAutoRefCount<cS3DTextureBinding> *first, cRZAutoRefCount<cS3DTextureBinding> *last, cS3DTextureBinding *const *texture);   // 0x0048EEA0
 void SC4FlushInputMessageQueue_00495B00();   // 0x005F8610
 
-class cSC4ModelMaker_00495B00
-{
-public:
-	void DoZoomAndRotationChange(int fromZoom, int fromRotation, int toZoom, int toRotation);
-
-private:
-	void RemoveModelsInappropriateForRotation(int rotation);   // 0x00492780
-	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation);   // 0x00495430
-	bool DoTerrainHidingForCells(const SC4Rect<int32_t> &area, bool clear);   // 0x00491CD0
-
-	char pad_0x00[0x18];
-	SC4ViewUtilities_00495B00 *camera;                                                  // +0x18
-	char pad_0x1c[0x0c];
-	int cityWidth;                                                             // +0x28
-	int cityDepth;                                                             // +0x2c
-	SC4Rect<int32_t> visibleCells;                                                      // +0x30
-	char pad_0x40[0x10];
-	bool updatingModels;                                                       // +0x50
-	char pad_0x51[3];
-	cRZAutoRefCount<cISC4OccupantManager> occupants;                           // +0x54
-	char pad_0x58[0x0c];
-	cRZAutoRefCount<cISC4OccupantFilter> changeFilter;   // +0x64
-	char pad_0x68[8];
-	cRZAutoRefCount<cISTETerrain> terrain;                                     // +0x70
-	char pad_0x74[0x18];
-	SC4Rect<int32_t> loadCells;                                                         // +0x8c
-	cCellPoint_00495B00 center;                                                         // +0x9c
-	bool loading;                                                              // +0xa4
-	char pad_0xa5[3];
-	cCellPoint_00495B00 lastCenter;                                                     // +0xa8
-	char pad_0xb0[8];
-	bool useBackgroundLoader;                                                  // +0xb8
-	char pad_0xb9[3];
-	cRZAutoRefCount<cSC4ModelBackgroundLoader_00495B00> loader;                         // +0xbc
-	bool loaderDisabled;                                                       // +0xc0
-	char pad_0xc1;
-	bool zoomOrRotationChanged;                                                // +0xc2
-	char pad_0xc3[0x0d];
-	cS3DTextureBinding_00495B00 *textures[5];                                           // +0xd0
-	char pad_0xe4[0x10];
-	float yaw;                                                                 // +0xf4
-	float viewAngle;                                                           // +0xf8
-	float pitch;                                                               // +0xfc
-	float projectedPitch;                                                      // +0x100
-	int oldZoom;                                                               // +0x104
-	int oldRotation;                                                           // +0x108
-	int zoom;                                                                  // +0x10c
-	int rotation;                                                              // +0x110
-};
-
-// Reloads the occupant models for a new zoom and rotation, in the background or at once.
-// Origin of the names: symbols of the Mac edition (issue #169) for this method, LoadOccupantModelsForZoomAndRotation, DoTerrainHidingForCells,
-// SetZoomAndRotation, GetCameraViewAnglesForRotation, StartLoadingForZoomAndRotation and CancelAllLoadTasks. Members are descriptive.
+// Loads the models of the occupants again for a new zoom and rotation, in the background or at once.
 #pragma code_seg(".text$00495B00")
-void cSC4ModelMaker_00495B00::DoZoomAndRotationChange(int fromZoom, int fromRotation, int toZoom, int toRotation)
+void cSC4ModelMaker::DoZoomAndRotationChange(int32_t fromZoom, int32_t fromRotation, int32_t toZoom, int32_t toRotation)
 {
-	cSC4AutoFlushInputMessageQueue_00495B00 flushAll(1000);
+	cSC4AutoFlushInputMessageQueue flushAll(1000);
 	bool changed = true;
 	if (fromZoom != toZoom)
 	{
-		cS3DTextureBinding_00495B00 *noTexture = 0;
-		FillTextures_00495B00(textures, textures + 5, &noTexture);
+		cS3DTextureBinding *noTexture = 0;
+		FillTextures_0048EEA0(effectTextures, effectTextures + 5, &noTexture);
 	}
 	else if (fromRotation == toRotation)
 	{
 		changed = false;
 	}
-
 	if (changed)
 	{
-		zoomOrRotationChanged = true;
-		if (occupants)
+		canUnloadModels = true;
+		if (occupantManager)
 		{
-			cRZAutoCursor_00495B00 cursor(0xf);
-			cSC4AutoFlushInputMessageQueue_00495B00 flush(1000);
-
+			cRZAutoCursor cursor(0xf);
+			cSC4AutoFlushInputMessageQueue flush(1000);
 			oldZoom = fromZoom;
 			oldRotation = fromRotation;
-			zoom = toZoom;
-			rotation = toRotation;
-			camera->GetCameraViewAnglesForRotation(toRotation, toZoom, yaw, pitch, projectedPitch);
-			viewAngle = camera->rotationAngle;
-
+			newZoom = toZoom;
+			newRotation = toRotation;
+			static_cast<SC4ViewUtilities_00495B00 *>(viewUtilities)->GetCameraViewAnglesForRotation(toRotation, toZoom, yaw, pitch, projectedPitch);
+			viewAngle = viewUtilities->rotationAngle;
 			// The decision is saved and used again after RemoveModelsInappropriateForRotation. The binary has no second branch, but its
 			// block order shows it: the shared end (0x00495C2B) follows the background arm, and the arm that lists the occupants
 			// (0x00495C55) stands behind the return and jumps back. With one decision and two arms cl gives another order.
 			// The contributor reports a second test after that call in the Mac edition as well.
-			const bool loadInBackground = useBackgroundLoader && !loaderDisabled;
+			const bool loadInBackground = usesBackgroundLoader && !saving;
 			if (loadInBackground && fromRotation != toRotation)
 				RemoveModelsInappropriateForRotation(toRotation);
-
 			if (!loadInBackground)
 			{
-				if (useBackgroundLoader)
+				if (usesBackgroundLoader)
 				{
-					loader->CancelAllLoadTasks();
-					loading = false;
+					backgroundLoader->CancelAllLoadTasks();
+					backgroundLoadActive = false;
 				}
-
 				cOccupantList_00495B00 changedOccupants;
-				changeFilter->SetZoomAndRotation(zoom, rotation);
-				occupants->GetOccupantsByOccupantManagerCells(reinterpret_cast<std::list<cISC4Occupant *> &>(changedOccupants), 0, 0, changeFilter, -1);
+				zoomRotationFilter->SetZoomAndRotation(newZoom, newRotation);
+				occupantManager->GetOccupantsByOccupantManagerCells(reinterpret_cast<std::list<cISC4Occupant *> &>(changedOccupants), 0, 0, zoomRotationFilter, -1);
 				if (!changedOccupants.empty())
 				{
-					updatingModels = true;
+					changesManyModels = true;
 					for (cOccupantList_00495B00::iterator it = changedOccupants.begin(), last = changedOccupants.end(); it != last; ++it)
 					{
 						cISC4Occupant *occupant = *it;
-						LoadOccupantModelsForZoomAndRotation(occupant, zoom, rotation);
+						LoadOccupantModelsForZoomAndRotation(occupant, newZoom, newRotation);
 						occupant->Release();
 					}
-					updatingModels = false;
-
-					SC4Rect<int32_t> area(0, 0, cityWidth - 1, cityDepth - 1);
-					DoTerrainHidingForCells(area, false);
-					terrain->RedisplayTerrain(false, false, visibleCells, 0);
+					changesManyModels = false;
+					SC4Rect<int32_t> cells(0, 0, cityWidth - 1, cityDepth - 1);
+					DoTerrainHidingForCells(cells, false);
+					terrain->RedisplayTerrain(false, false, cityCells, 0);
 				}
 			}
 			else
 			{
-				loading = true;
-				loader->StartLoadingForZoomAndRotation(zoom, rotation, loadCells, center);
-				lastCenter = center;
+				backgroundLoadActive = true;
+				backgroundLoader->StartLoadingForZoomAndRotation(newZoom, newRotation, modelLoadRect, viewCenter);
+				lastLoadCenter = viewCenter;
 			}
 			SC4FlushInputMessageQueue_00495B00();
 		}

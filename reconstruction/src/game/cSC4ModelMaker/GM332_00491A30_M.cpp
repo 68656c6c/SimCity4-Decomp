@@ -1,17 +1,13 @@
- typedef unsigned short wchar_t;
-#define true 1
-#define false 0
-char FUN_004965f0(int a);
-struct S91_00491A30 {
-  bool M_00490C70(int a, int b, int c, int d);
-  void M_00491230(int a, int b, int c);
-  bool LoadPropModels(int a, int b, int c, int d);
-};
+#include "cSC4ModelMaker.h"
+
 #pragma code_seg(".text$00491A30")
-bool S91_00491A30::LoadPropModels(int a, int b, int c, int d) {
-  if (FUN_004965f0(a)) {
-    if (M_00490C70(a, b, c, d)) { M_00491230(a, b, c); }
-  }
-  return true;
+bool cSC4ModelMaker::LoadPropModels(cISC4Occupant *occupant, int32_t zoom, int32_t rotation, uint32_t occupantType)
+{
+	if (cSC4ModelMakerUtility::OccupantUsesBuildingStyleModels(occupant))
+	{
+		if (LoadModelsCommon(occupant, zoom, rotation, occupantType))
+			CreateOccupantShadow(occupant, zoom, rotation);
+	}
+	return true;
 }
 #pragma code_seg()

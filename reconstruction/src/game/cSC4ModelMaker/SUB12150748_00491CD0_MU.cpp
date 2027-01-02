@@ -1,326 +1,284 @@
-#include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
+#include "cSC4ModelMaker.h"
+#include "SC4LoadSave.h"
 
-struct G603Rc_00491CD0 { int x0, y0, x1, y1; };
-struct G603Pt_00491CD0 { int x, y; };
-
-struct G603Base_00491CD0 {
-    virtual bool QI(unsigned, void *);
-    virtual void vfn_0x04();
-    virtual void Release();
-};
-struct G603Grid_00491CD0 {
-    V64 V16 V1
-    virtual void Set(int, int, unsigned);
-    virtual unsigned Get(int, int);
-};
-struct G603Occ_00491CD0 : G603Base_00491CD0 {
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual unsigned GetType();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetRect(G603Rc_00491CD0 *);
-};
-struct G603Bld_00491CD0 : G603Base_00491CD0 {
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c();
-    virtual bool Has(unsigned);
-};
-struct G603Fl_00491CD0 : G603Base_00491CD0 {
-    V64 V16 V4 V4 V1
-    virtual void Flags(bool *, bool *, bool *);
-};
-struct G603Lot_00491CD0 : G603Base_00491CD0 {
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual int Kind();
-};
-struct G603Zn_00491CD0 : G603Base_00491CD0 {
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual bool Cell(int, int, bool *);
-};
-struct G603Thing_00491CD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual unsigned Bits();
-};
-struct G603Lk_00491CD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual G603Thing_00491CD0 *At(int, int, int);
-};
-struct G603Node_00491CD0 { G603Node_00491CD0 *next, *prev; G603Occ_00491CD0 *val; };
-struct G603List_00491CD0 {
-    G603Node_00491CD0 *head;
-    void FUN_00413e60(); };
-struct G603Mgr_00491CD0 {
-    V16 V16 V4 V4
-    virtual void Find(G603List_00491CD0 *, G603Pt_00491CD0 *, G603Pt_00491CD0 *, int, int);
-};
-struct G603Alloc_00491CD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-    virtual void *Alloc(unsigned);
-    virtual void Free(void *);
-};
-struct G603Sys_00491CD0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void Get(unsigned, unsigned, void *);
-};
-struct G603Tmp_00491CD0 {
-    G603Alloc_00491CD0 *p;
-    short FUN_00411870();
-};
-G603Sys_00491CD0 *FUN_008793ec_00491CD0();
-extern G603Alloc_00491CD0 *DAT_00b207e4_00491CD0;
-
-__forceinline const int &G603Max_00491CD0(const int &a, const int &b) { return a > b ? a : b; }
-__forceinline const int &G603Min_00491CD0(const int &a, const int &b) { return a < b ? a : b; }
-
-struct G603T_00491CD0 {
-    char pad[0x54];
-    G603Mgr_00491CD0 *m54;
-    int m58;
-    char pad2[0x68 - 0x5c];
-    G603Lk_00491CD0 *m68;
-    int pad6c;
-    G603Grid_00491CD0 *m70;
-    bool DoTerrainHidingForCells(G603Rc_00491CD0 *r, bool flag);
-};
-
-#pragma code_seg(".text$00491CD0")
-bool G603T_00491CD0::DoTerrainHidingForCells(G603Rc_00491CD0 *r, bool flag)
+class cHidesTriangles_00491CD0   // interface 0x4A10AFC2: cSC4UndergroundOccupant, class table 0x00AAAD40
 {
-    if (flag)
-    {
-        for (int x = r->x0; x <= r->x1; ++x)
-        {
-            for (int y = r->y0; y <= r->y1; ++y)
-            {
-                unsigned v = m70->Get(x, y);
-                unsigned n = (v & ~4u) | 3;
-                if (n != v)
-                {
-                    m70->Set(x, y, n);
-                }
-            }
-        }
-    }
-    int nx = r->x1 - r->x0 + 1;
-    int ny = r->y1 - r->y0 + 1;
-    std::vector<unsigned> buf(ny * nx, 0);
-    int i, j;
-    for (i = 0; i < nx; ++i)
-    {
-        for (j = 0; j < ny; j++)
-        {
-            buf[i * ny + j] = m70->Get(r->x0 + i, r->y0 + j) & ~7u;
-        }
-    }
-    G603Pt_00491CD0 p1, p0;
-    p0.x = r->x0;
-    p0.y = r->y0;
-    p1.x = r->x1;
-    p1.y = r->y1;
-    G603List_00491CD0 list;
-    list.head = 0;
-    if (!DAT_00b207e4_00491CD0)
-    {
-        G603Tmp_00491CD0 t;
-        t.p = 0;
-        G603Sys_00491CD0 *s = FUN_008793ec_00491CD0();
-        if (s)
-        {
-            s->Get(0x3ae4bea3, 0x3ae4beab, &t);
-        }
-        DAT_00b207e4_00491CD0 = t.p;
-        t.FUN_00411870();
-    }
-    {
-        G603Node_00491CD0 *h = (G603Node_00491CD0 *)DAT_00b207e4_00491CD0->Alloc(0xc);
-        h->next = h;
-        h->prev = h;
-        list.head = h;
-    }
-    m54->Find(&list, &p0, &p1, m58, -1);
-    G603Node_00491CD0 *it = list.head->next;
-    G603Node_00491CD0 *end = list.head;
-    for (; it != end; it = it->next)
-    {
-        G603Occ_00491CD0 *occ = it->val;
-        unsigned type = occ->GetType();
-        {
-            G603Rc_00491CD0 rc;
-            G603Fl_00491CD0 *f;
-            unsigned andMask = 0xffffffff;
-            unsigned orMask = 0;
-            occ->GetRect(&rc);
-            int rx = rc.x0;
-            int ry = rc.y0;
-            if (type == 0xc772bf98)
-            {
-                G603Bld_00491CD0 *b = 0;
-                if (occ->QI(0xa821ef94, &b) && b->Has(0x4000) == 0)
-                {
-                    andMask = 0xfffffff7;
-                    if (b->Has(0x1000000))
-                    {
-                        orMask = 8;
-                    }
-                    if (!b->Has(0x8000000))
-                    {
-                        if (!b->Has(0x2000000))
-                        {
-                            orMask |= 1;
-                        }
-                        if (!b->Has(0x4000000))
-                        {
-                            orMask |= 2;
-                        }
-                    }
-                }
-                {
-                    f = 0;
-                    if (occ->QI(0x4a10afc2, &f))
-                    {
-                        bool f0 = 0, f1 = 0, f2 = 0;
-                        f->Flags(&f0, &f1, &f2);
-                        if (f1)
-                        {
-                            orMask |= 1;
-                        }
-                        if (f2)
-                        {
-                            orMask |= 2;
-                        }
-                    }
-                    if (f != 0)
-                    {
-                        f->Release();
-                    }
-                }
-                if (b)
-                {
-                    b->Release();
-                }
-            }
-            else
-            {
-                if (type == 0x68fd0c69)
-                {
-                    G603Lot_00491CD0 *l = 0;
-                    if (occ->QI(0xc8fce101, &l) && l->Kind() == 2)
-                    {
-                        G603Thing_00491CD0 *th = m68->At(rx, ry, 0);
-                        if (th)
-                        {
-                            unsigned bits = th->Bits();
-                            if ((bits & 1))
-                            {
-                                if ((bits & 6))
-                                {
-                                    orMask = 3;
-                                }
-                            }
-                        }
-                    }
-                    if (l)
-                    {
-                        l->Release();
-                    }
-                }
-                else
-                {
-                    if (type == 0x497f6d9d)
-                    {
-                        G603Zn_00491CD0 *z = 0;
-                        if (occ->QI(0x97f6d98, &z))
-                        {
-                            int xa = G603Max_00491CD0(rc.x0 - r->x0, 0);
-                            int ya = G603Max_00491CD0(rc.y0 - r->y0, 0);
-                            int xe = G603Min_00491CD0(rc.x1 - r->x0 + 1, nx);
-                            int ye = G603Min_00491CD0(rc.y1 - r->y0 + 1, ny);
-                            for (int a = xa; a < xe; ++a)
-                            {
-                                unsigned *row = &buf[a * ny];
-                                for (int c = ya; c < ye; ++c)
-                                {
-                                    bool hit = 0;
-                                    if (z->Cell(a, c, &hit) && hit)
-                                    {
-                                        row[c] |= 4;
-                                    }
-                                }
-                            }
-                        }
-                        if (z)
-                        {
-                            z->Release();
-                        }
-                    }
-                    else
-                    {
-                        if (type == 0x2a183167 || type == 0x8a13918a)
-                        {
-                            orMask = 3;
-                        }
-                    }
-                }
-            }
-            if (orMask || ~andMask)
-            {
-                int xa = G603Max_00491CD0(rc.x0 - r->x0, 0);
-                int ya = G603Max_00491CD0(rc.y0 - r->y0, 0);
-                int xe = G603Min_00491CD0(rc.x1 - r->x0 + 1, nx);
-                int ye = G603Min_00491CD0(rc.y1 - r->y0 + 1, ny);
-                for (int a = xa; a < xe; ++a)
-                {
-                    unsigned *row = &buf[a * ny];
-                    for (int c = ya; c < ye; ++c)
-                    {
-                        row[c] = (row[c] & andMask) | orMask;
-                    }
-                }
-            }
-        }
-        occ->Release();
-    }
-    flag = false;
-    for (i = 0; i < nx; ++i)
-    {
-        for (j = 0; j < ny; ++j)
-        {
-            unsigned cur = m70->Get(r->x0 + i, r->y0 + j);
-            unsigned want = buf[i * ny + j];
-            if (want != cur)
-            {
-                m70->Set(r->x0 + i, r->y0 + j, want);
-                flag = true;
-            }
-        }
-    }
-    list.FUN_00413e60();
-    {
-        G603Node_00491CD0 *h = list.head;
-        if (!DAT_00b207e4_00491CD0)
-        {
-            G603Tmp_00491CD0 t;
-            t.p = 0;
-            G603Sys_00491CD0 *s = FUN_008793ec_00491CD0();
-            if (s)
-            {
-                s->Get(0x3ae4bea3, 0x3ae4beab, &t);
-            }
-            DAT_00b207e4_00491CD0 = t.p;
-            t.FUN_00411870();
-        }
-        DAT_00b207e4_00491CD0->Free(h);
-    }
-    return flag;
+public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual void vfn_0x24() = 0;
+	virtual void vfn_0x28() = 0;
+	virtual void vfn_0x2c() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
+	virtual void vfn_0x38() = 0;
+	virtual void vfn_0x3c() = 0;
+	virtual void vfn_0x40() = 0;
+	virtual void vfn_0x44() = 0;
+	virtual void vfn_0x48() = 0;
+	virtual void vfn_0x4c() = 0;
+	virtual void vfn_0x50() = 0;
+	virtual void vfn_0x54() = 0;
+	virtual void vfn_0x58() = 0;
+	virtual void vfn_0x5c() = 0;
+	virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0;
+	virtual void vfn_0x68() = 0;
+	virtual void vfn_0x6c() = 0;
+	virtual void vfn_0x70() = 0;
+	virtual void vfn_0x74() = 0;
+	virtual void vfn_0x78() = 0;
+	virtual void vfn_0x7c() = 0;
+	virtual void vfn_0x80() = 0;
+	virtual void vfn_0x84() = 0;
+	virtual void vfn_0x88() = 0;
+	virtual void vfn_0x8c() = 0;
+	virtual void vfn_0x90() = 0;
+	virtual void vfn_0x94() = 0;
+	virtual void vfn_0x98() = 0;
+	virtual void vfn_0x9c() = 0;
+	virtual void vfn_0xa0() = 0;
+	virtual void vfn_0xa4() = 0;
+	virtual void vfn_0xa8() = 0;
+	virtual void vfn_0xac() = 0;
+	virtual void vfn_0xb0() = 0;
+	virtual void vfn_0xb4() = 0;
+	virtual void vfn_0xb8() = 0;
+	virtual void vfn_0xbc() = 0;
+	virtual void vfn_0xc0() = 0;
+	virtual void vfn_0xc4() = 0;
+	virtual void vfn_0xc8() = 0;
+	virtual void vfn_0xcc() = 0;
+	virtual void vfn_0xd0() = 0;
+	virtual void vfn_0xd4() = 0;
+	virtual void vfn_0xd8() = 0;
+	virtual void vfn_0xdc() = 0;
+	virtual void vfn_0xe0() = 0;
+	virtual void vfn_0xe4() = 0;
+	virtual void vfn_0xe8() = 0;
+	virtual void vfn_0xec() = 0;
+	virtual void vfn_0xf0() = 0;
+	virtual void vfn_0xf4() = 0;
+	virtual void vfn_0xf8() = 0;
+	virtual void vfn_0xfc() = 0;
+	virtual void vfn_0x100() = 0;
+	virtual void vfn_0x104() = 0;
+	virtual void vfn_0x108() = 0;
+	virtual void vfn_0x10c() = 0;
+	virtual void vfn_0x110() = 0;
+	virtual void vfn_0x114() = 0;
+	virtual void vfn_0x118() = 0;
+	virtual void vfn_0x11c() = 0;
+	virtual void vfn_0x120() = 0;
+	virtual void vfn_0x124() = 0;
+	virtual void vfn_0x128() = 0;
+	virtual void vfn_0x12c() = 0;
+	virtual void vfn_0x130() = 0;
+	virtual void vfn_0x134() = 0;
+	virtual void vfn_0x138() = 0;
+	virtual void vfn_0x13c() = 0;
+	virtual void vfn_0x140() = 0;
+	virtual void vfn_0x144() = 0;
+	virtual void vfn_0x148() = 0;
+	virtual void vfn_0x14c() = 0;
+	virtual void vfn_0x150() = 0;
+	virtual void vfn_0x154() = 0;
+	virtual void vfn_0x158() = 0;
+	virtual void vfn_0x15c() = 0;
+	virtual void vfn_0x160() = 0;
+	virtual void vfn_0x164() = 0;
+	virtual void vfn_0x168() = 0;
+	virtual void vfn_0x16c() = 0;
+	virtual void GetHiddenTriangles(bool *, bool *evenHidden, bool *oddHidden) = 0;   // +0x170, 0x0065A6F0
+};
+
+class cFoundation_00491CD0 : public cIGZUnknown   // interface 0xC8FCE101, which cSC4FoundationOccupant answers
+{
+public:
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual int32_t GetKind() = 0;   // +0x24, our name
+};
+
+class cCoveredCells_00491CD0 : public cIGZUnknown   // interface 0x097F6D98 of a base texture
+{
+public:
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual bool IsCellCovered(int32_t x, int32_t z, bool *covered) = 0;   // +0x1c, the name is a guess
+};
+
+__forceinline const int &Larger(const int &a, const int &b) { return a > b ? a : b; }
+__forceinline const int &Smaller(const int &a, const int &b) { return a < b ? a : b; }
+
+// Sets the flags of the terrain cells from the occupants on them: bits 0 and 1 hide the two triangles of a cell, bit 2 marks a cell that a base
+// texture covers, bit 3 belongs to networks. With hide, all cells are hidden first. Returns whether a cell was changed by the second part.
+#pragma code_seg(".text$00491CD0")
+bool cSC4ModelMaker::DoTerrainHidingForCells(const SC4Rect<int32_t> &cells, bool hide)
+{
+	if (hide)
+	{
+		for (int x = cells.left; x <= cells.right; ++x)
+		{
+			for (int z = cells.top; z <= cells.bottom; ++z)
+			{
+				unsigned oldFlags = terrain->GetTerrainCellFlags(x, z);
+				unsigned newFlags = (oldFlags & ~4u) | 3;
+				if (newFlags != oldFlags)
+					terrain->SetTerrainCellFlags(x, z, newFlags);
+			}
+		}
+	}
+	int width = cells.right - cells.left + 1;
+	int depth = cells.bottom - cells.top + 1;
+	std::vector<unsigned> flags(depth * width, 0);
+	int i, j;
+	for (i = 0; i < width; ++i)
+	{
+		for (j = 0; j < depth; j++)
+			flags[i * depth + j] = terrain->GetTerrainCellFlags(cells.left + i, cells.top + j) & ~7u;
+	}
+	SC4Point<int32_t> last, first;
+	first.x = cells.left;
+	first.y = cells.top;
+	last.x = cells.right;
+	last.y = cells.bottom;
+	SC4OccupantList occupants;
+	occupantManager->GetOccupantsByStandardCityCells((std::list<cISC4Occupant *> &)occupants, &first, &last, viewFilter, -1);
+	for (SC4OccupantList::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
+	{
+		cISC4Occupant *occupant = *it;
+		unsigned occupantType = occupant->GetType();
+		SC4Rect<int32_t> area;
+		unsigned keep = 0xffffffff;
+		unsigned set = 0;
+		occupant->GetBoundingCityCells(area);
+		int x = area.left;
+		int z = area.top;
+		if (occupantType == 0xc772bf98)
+		{
+			cISC4NetworkOccupant *network = 0;
+			if (occupant->QueryInterface(0xa821ef94, (void **)&network) && network->HasNetworkFlag(0x4000) == 0)
+			{
+				keep = 0xfffffff7;
+				if (network->HasNetworkFlag(0x1000000))
+					set = 8;
+				if (!network->HasNetworkFlag(0x8000000))
+				{
+					if (!network->HasNetworkFlag(0x2000000))
+						set |= 1;
+					if (!network->HasNetworkFlag(0x4000000))
+						set |= 2;
+				}
+			}
+			cHidesTriangles_00491CD0 *transition = 0;
+			if (occupant->QueryInterface(0x4a10afc2, (void **)&transition))
+			{
+				bool unused = false, evenHidden = false, oddHidden = false;
+				transition->GetHiddenTriangles(&unused, &evenHidden, &oddHidden);
+				if (evenHidden)
+					set |= 1;
+				if (oddHidden)
+					set |= 2;
+			}
+			if (transition != 0)
+				transition->Release();
+			if (network)
+				network->Release();
+		}
+		else if (occupantType == 0x68fd0c69)
+		{
+			cFoundation_00491CD0 *foundation = 0;
+			if (occupant->QueryInterface(0xc8fce101, (void **)&foundation) && foundation->GetKind() == 2)
+			{
+				cISC4Lot *lot = lotManager->GetLot(x, z, false);
+				if (lot)
+				{
+					unsigned lotFlags = lot->GetFlags();
+					if (lotFlags & 1)
+					{
+						if (lotFlags & 6)
+							set = 3;
+					}
+				}
+			}
+			if (foundation)
+				foundation->Release();
+		}
+		else if (occupantType == 0x497f6d9d)
+		{
+			cCoveredCells_00491CD0 *baseTexture = 0;
+			if (occupant->QueryInterface(0x97f6d98, (void **)&baseTexture))
+			{
+				int firstX = Larger(area.left - cells.left, 0);
+				int firstZ = Larger(area.top - cells.top, 0);
+				int endX = Smaller(area.right - cells.left + 1, width);
+				int endZ = Smaller(area.bottom - cells.top + 1, depth);
+				for (int column = firstX; column < endX; ++column)
+				{
+					unsigned *columnFlags = &flags[column * depth];
+					for (int row = firstZ; row < endZ; ++row)
+					{
+						bool covered = false;
+						if (baseTexture->IsCellCovered(column, row, &covered) && covered)
+							columnFlags[row] |= 4;
+					}
+				}
+			}
+			if (baseTexture)
+				baseTexture->Release();
+		}
+		else if (occupantType == 0x2a183167 || occupantType == 0x8a13918a)
+		{
+			set = 3;
+		}
+		if (set || ~keep)
+		{
+			int firstX = Larger(area.left - cells.left, 0);
+			int firstZ = Larger(area.top - cells.top, 0);
+			int endX = Smaller(area.right - cells.left + 1, width);
+			int endZ = Smaller(area.bottom - cells.top + 1, depth);
+			for (int column = firstX; column < endX; ++column)
+			{
+				unsigned *columnFlags = &flags[column * depth];
+				for (int row = firstZ; row < endZ; ++row)
+					columnFlags[row] = (columnFlags[row] & keep) | set;
+			}
+		}
+		occupant->Release();
+	}
+	hide = false;
+	for (i = 0; i < width; ++i)
+	{
+		for (j = 0; j < depth; ++j)
+		{
+			unsigned oldFlags = terrain->GetTerrainCellFlags(cells.left + i, cells.top + j);
+			unsigned newFlags = flags[i * depth + j];
+			if (newFlags != oldFlags)
+			{
+				terrain->SetTerrainCellFlags(cells.left + i, cells.top + j, newFlags);
+				hide = true;
+			}
+		}
+	}
+	return hide;
 }
 #pragma code_seg()

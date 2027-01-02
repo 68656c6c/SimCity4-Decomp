@@ -1,56 +1,52 @@
-struct X361d_0048F4D0 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct R361d_0048F4D0 { virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void M14(X361d_0048F4D0 *p); };
-struct C361d_0048F4D0 {
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-	virtual void v32();
-	virtual void M84(unsigned a, unsigned b, X361d_0048F4D0 **arr, int cnt, int *n);
-};
-struct B361d_0048F4D0 {
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16();
-	virtual void M44(unsigned a, unsigned b, X361d_0048F4D0 **arr, int cnt, int *n);
-};
-struct O361d_0048F4D0 {
-	virtual bool Q(unsigned id, C361d_0048F4D0 **out);
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-	virtual unsigned M1C();
-	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18();
-	virtual R361d_0048F4D0 *M4C();
-};
-struct K361d_0048F4D0 { bool F(O361d_0048F4D0 *o, unsigned a, unsigned b); };
-#pragma code_seg(".text$0048F4D0")
-bool K361d_0048F4D0::F(O361d_0048F4D0 *o, unsigned a, unsigned b)
+#include "cIS3DModelInstance.h"
+#include "cISC4NetworkOccupant.h"
+#include "cSC4ModelMaker.h"
+
+// The first base of the power poles (type 0x2890D4DE, cISC4PowerPoleOccupant, class table 0x00AA9EB0); their cISC4Occupant is at +8.
+class cBase_2890D4DE
 {
-	X361d_0048F4D0 *arr[10];
-	int n = 0;
-	if (o->M1C() == 0x2890d4de) {
-		B361d_0048F4D0 *p = (B361d_0048F4D0 *)((char *)o - 8);
-		p->M44(a, b, arr, 10, &n);
-	} else {
-		C361d_0048F4D0 *c;
-		if (o->Q(0xa821ef94, &c)) {
-			c->M84(a, b, arr, 10, &n);
-			((X361d_0048F4D0 *)c)->Release();
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void GetModelInstances(int32_t zoom, int32_t rotation, cIS3DModelInstance **models, int32_t capacity, int32_t *count);   // +0x44, 0x00649D00
+};
+
+#pragma code_seg(".text$0048F4D0")
+bool cSC4ModelMaker::LoadNetworkModels(cISC4Occupant *occupant, int32_t zoom, int32_t rotation)
+{
+	cIS3DModelInstance *instances[10];
+	int32_t count = 0;
+	if (occupant->GetType() == 0x2890d4de)
+	{
+		cBase_2890D4DE *object = (cBase_2890D4DE *)((char *)occupant - 8);
+		object->GetModelInstances(zoom, rotation, instances, 10, &count);
+	}
+	else
+	{
+		cISC4NetworkOccupant *network;
+		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
+		{
+			network->GetModelInstances(zoom, rotation, instances, 10, &count);
+			network->Release();
 		}
 	}
-	R361d_0048F4D0 *r = o->M4C();
-	if (r) r->AddRef();
-	int i = 0;
-	if (n > 0) {
-		do {
-			r->M14(arr[i]);
-			arr[i]->Release();
+	cISC43DPlaceableObject *models = occupant->GetPlaceableObject();
+	if (models)
+		models->AddRef();
+	int32_t i = 0;
+	if (count > 0)
+	{
+		do
+		{
+			models->AddModel(instances[i]);
+			instances[i]->Release();
 			++i;
-		} while (i < n);
+		} while (i < count);
 	}
-	bool ok = n > 0;
-	if (r) r->Release();
-	return ok;
+	bool result = count > 0;
+	if (models)
+		models->Release();
+	return result;
 }
 #pragma code_seg()
-

@@ -1,105 +1,68 @@
+#include "cIGZMessageServer2.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC43DRender.h"
+#include "cISC4View3DWin.h"
+#include "cSC4ModelMaker.h"
+#include "cSC4View3DWin.h"
 #include "SC4MessageIDs.h"
-struct G200Obj_00494800 {
-    virtual void u0();
-    virtual void AddRef();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void u5();
-    virtual void u6();
-    virtual void u7();
-    virtual int V20();
-};
-struct G200V3_00494800 {
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual G200Obj_00494800 *V10();
-    virtual void u5();
-    virtual void u6();
-    virtual void u7();
-    virtual void u8();
-    virtual void u9();
-    virtual void u10();
-    virtual void u11();
-    virtual void u12();
-    virtual void u13();
-    virtual void u14();
-    virtual void u15();
-    virtual void u16();
-    virtual void u17();
-    virtual void V48(void **out);
-};
-struct G200Ms_00494800 {
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void V14(void *o, unsigned id);
-};
-struct G200Rm_00494800 {
-    virtual void u0();
-    virtual void AddRef();
-};
-struct G200Rp_00494800 {
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void u5();
-    virtual void u6();
-    virtual int V1C(int k);
-};
-extern G200V3_00494800 *DAT_00b43dc4;
-extern G200Ms_00494800 *DAT_00b43ccc;
-extern G200Rm_00494800 *DAT_00b43ca8;
-extern G200Rp_00494800 *DAT_00b43cc4;
-extern int DAT_00b216fc;
-struct G200_00494800 {
-    char unknown_0x00[8]; bool inited; char unknown_0x09[7]; G200Rm_00494800 *rm; G200Obj_00494800 *o14; int f18;
-    char pad_0x1c[0x58 - 0x1c]; void *f58; char pad_0x5c[0xc4 - 0x5c]; int c4, c8, cc;
-    void Filters_00493EF0();
-    void Load_0048EB50();
-    bool Init();
-};
-#pragma code_seg(".text$00494800")
-bool G200_00494800::Init()
+
+class cIGZProperties   // another view of cSC4RenderProperties; the name of the method is a guess
 {
-    if (!inited) {
-    if (f58 == 0) {
-        void *p = 0;
-        DAT_00b43dc4->V48(&p);
-        if (p != 0) f58 = p;
-    }
-    Filters_00493EF0();
-    G200Ms_00494800 *ms = DAT_00b43ccc;
-    if (ms != 0) {
-        ms->V14(this, kSC4MessagePostCityInit);
-        ms->V14(this, kSC4MessagePreSave);
-        ms->V14(this, kSC4MessagePostSave);
-    }
-    if (rm == 0) {
-        rm = (G200Rm_00494800 *)DAT_00b43ca8;
-        rm->AddRef();
-    }
-    if (o14 == 0) {
-        o14 = DAT_00b43dc4->V10();
-        o14->AddRef();
-    }
-    if (o14 != 0) f18 = o14->V20();
-    c4 = 0;
-    c8 = 0;
-    cc = 0;
-    int k = DAT_00b43cc4->V1C(0x16);
-    if (k < 0) k = 0;
-    else if (k > 2) k = 2;
-    DAT_00b216fc = k;
-    Load_0048EB50();
-        inited = true;
-    }
-    return true;
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual int32_t GetInt(int32_t index);   // +0x1c
+};
+
+extern cISC4View3DWin *gView3DWin;
+extern cIGZMessageServer2 *gMessageServer;
+extern cIGZPersistResourceManager *gResourceManager;
+extern cIGZProperties *gRenderProperties;
+extern int32_t DAT_00b216fc;   // nModelLODOffset
+
+#pragma code_seg(".text$00494800")
+bool cSC4ModelMaker::Init()
+{
+	if (!initialized)
+	{
+		if (!viewFilter)
+		{
+			cSC4ViewFilterInformation info;
+			info.filter = 0;
+			gView3DWin->GetCurrentViewFilterInfo(info);
+			if (info.filter)
+				viewFilter = info.filter;
+		}
+		CreateOccupantFilters();
+		cIGZMessageServer2 *server = gMessageServer;
+		if (server)
+		{
+			server->AddNotification(this, kSC4MessagePostCityInit);
+			server->AddNotification(this, kSC4MessagePreSave);
+			server->AddNotification(this, kSC4MessagePostSave);
+		}
+		if (!resourceManager)
+		{
+			resourceManager = gResourceManager;
+			resourceManager->AddRef();
+		}
+		if (!renderer)
+		{
+			renderer = gView3DWin->GetRenderer();
+			renderer->AddRef();
+		}
+		if (renderer)
+			viewUtilities = (SC4ViewUtilities *)renderer->GetViewUtilities();
+		textureLight.Set(0.0f, 0.0f, 0.0f);
+		int32_t offset = gRenderProperties->GetInt(0x16);
+		if (offset < 0)
+			offset = 0;
+		else if (offset > 2)
+			offset = 2;
+		DAT_00b216fc = offset;
+		DetermineLoadRadiusAroundVisibleArea();
+		initialized = true;
+	}
+	return true;
 }
 #pragma code_seg()

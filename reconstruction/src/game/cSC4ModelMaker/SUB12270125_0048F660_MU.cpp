@@ -1,89 +1,61 @@
-#include "cS3DVector3.h"
 #include "cISC43DRender.h"
-#include "SC4Rect.h"
+#include "cSC4ModelMaker.h"
+#include "SC4ViewUtilities.h"
 
-struct cFloatRect_0048F660 { float left, top, right, bottom; };
-class cSC4ModelBackgroundLoader_0048F660 { public: void ExpandLoadRect(SC4Rect<int32_t> *rect, int zoom); };   // 0x0048CA40
-class cSC4CameraControl_0048F660
-{
-public:
-	char pad_0x00[0xc];
-	int mZoom;                    // +0x0c
-	char pad_0x10[0x3cc];
-	cS3DVector3 mTarget;          // +0x3dc
-	float field_0x3e8;
-	cFloatRect_0048F660 mViewRect;         // +0x3ec
-};
-extern cSC4CameraControl_0048F660 *DAT_00b43dd8_0048F660;
-extern cISC43DRender *DAT_00b43dd0_0048F660;
+struct cTerrainRect { float minX, minZ, maxX, maxZ; };   // four members of SC4ViewUtilities; the original copies them as one
+
+extern SC4ViewUtilities *DAT_00b43dd8;
+extern cISC43DRender *g3DRender;
 extern float DAT_00b216f8_0048F660;   // 0xB216F8, not in the image: set at start-up
 
 // codegen-only: __forceinline; with plain inline cl calls both helpers out of line (415 B, rel 0.51)
-__forceinline int FloorToInt_0048F660(float value)
+__forceinline int32_t FloorToInt(float value)
 {
 	float biased = (value - 0.5f) + 12582912.0f;
-	int result = reinterpret_cast<int &>(biased) - 0x4b400000;
+	int32_t result = reinterpret_cast<int32_t &>(biased) - 0x4b400000;
 	if (value == static_cast<float>(result + 1))
 		result = result + 1;
 	return result;
 }
-__forceinline int CeilToInt_0048F660(float value)
+__forceinline int32_t CeilToInt(float value)
 {
 	float biased = (value + 0.5f) + 12582912.0f;
-	int result = reinterpret_cast<int &>(biased) - 0x4b400000;
+	int32_t result = reinterpret_cast<int32_t &>(biased) - 0x4b400000;
 	if (value == static_cast<float>(result - 1))
 		result = result - 1;
 	return result;
 }
 
-class cSC4ModelMaker_0048F660
-{
-public:
-	void UpdateModelLoadRect();
-private:
-	char pad_0x00[0x28];
-	int mCityWidth, mCityDepth;                     // +0x28
-	char pad_0x30[0x48];
-	int mLimits[5];                                 // +0x78
-	SC4Rect<int32_t> mUpdateRect;                   // +0x8c
-	int field_0x9c, field_0xa0;
-	bool field_0xa4;
-	int field_0xa8, field_0xac;
-	uint32_t mLimitMask;                            // +0xb0
-	uint32_t mActiveMask;                           // +0xb4
-	bool field_0xb8;
-	cSC4ModelBackgroundLoader_0048F660 *field_0xbc;
-};
 #pragma code_seg(".text$0048F660")
-void cSC4ModelMaker_0048F660::UpdateModelLoadRect()
+void cSC4ModelMaker::UpdateModelLoadRect()
 {
-	cSC4CameraControl_0048F660 *camera = DAT_00b43dd8_0048F660;
-	cISC43DRender *render = DAT_00b43dd0_0048F660;
-	if (camera && render)
+	SC4ViewUtilities *view = DAT_00b43dd8;
+	cISC43DRender *render = g3DRender;
+	if (view && render)
 	{
-		int zoom = camera->mZoom;
-		cFloatRect_0048F660 view = camera->mViewRect;
-		mUpdateRect.left = FloorToInt_0048F660(view.left * 0.0625f);
-		mUpdateRect.right = CeilToInt_0048F660(view.right * 0.0625f);
-		mUpdateRect.top = FloorToInt_0048F660(view.top * 0.0625f);
-		mUpdateRect.bottom = CeilToInt_0048F660(view.bottom * 0.0625f);
-		cS3DVector3 target = camera->mTarget;
-		target += cS3DVector3(DAT_00b216f8_0048F660 * 2.0f, 0.0f, DAT_00b216f8_0048F660 * 2.0f);
+		int32_t viewZoom = view->zoom;
+		cTerrainRect rect = *reinterpret_cast<cTerrainRect *>(&view->terrainMinX);
+		modelLoadRect.left = FloorToInt(rect.minX * 0.0625f);
+		modelLoadRect.right = CeilToInt(rect.maxX * 0.0625f);
+		modelLoadRect.top = FloorToInt(rect.minZ * 0.0625f);
+		modelLoadRect.bottom = CeilToInt(rect.maxZ * 0.0625f);
+		cS3DVector3 center = view->terrainCentre;
+		center += cS3DVector3(DAT_00b216f8_0048F660 * 2.0f, 0.0f, DAT_00b216f8_0048F660 * 2.0f);
 		render->GetCameraControl();
-		field_0x9c = FloorToInt_0048F660(target.x * 0.0625f);
-		field_0xa0 = FloorToInt_0048F660(target.z * 0.0625f);
-		if (field_0xb8 && field_0xbc)
-			field_0xbc->ExpandLoadRect(&mUpdateRect, zoom);
+		viewCenter.x = FloorToInt(center.x * 0.0625f);
+		viewCenter.y = FloorToInt(center.z * 0.0625f);
+		if (usesBackgroundLoader && backgroundLoader)
+			backgroundLoader->ExpandLoadRect(modelLoadRect, viewZoom);
 		else
-			mUpdateRect.Inflate(mLimits[zoom]);
-		if (mUpdateRect.left < 0)
-			mUpdateRect.left = 0;
-		if (mUpdateRect.top < 0)
-			mUpdateRect.top = 0;
-		if (mUpdateRect.right >= mCityWidth)
-			mUpdateRect.right = mCityWidth - 1;
-		if (mUpdateRect.bottom >= mCityDepth)
-			mUpdateRect.bottom = mCityDepth - 1;
+			modelLoadRect.Inflate(loadRadius[viewZoom]);
+		if (modelLoadRect.left < 0)
+			modelLoadRect.left = 0;
+		if (modelLoadRect.top < 0)
+			modelLoadRect.top = 0;
+		if (modelLoadRect.right >= cityWidth)
+			modelLoadRect.right = cityWidth - 1;
+		if (modelLoadRect.bottom >= cityDepth)
+			modelLoadRect.bottom = cityDepth - 1;
 	}
 }
 #pragma code_seg()
