@@ -17,7 +17,7 @@ __forceinline uint32_t GetBigEndian_00933058(const uint8_t *p, int count)
 }
 
 #pragma code_seg(".text$00933058")
-uint32_t RefPackUncompressedSize_00933058(const uint8_t *src)
+uint32_t sizeref(const uint8_t *src)
 {
 	uint32_t size;
 	if (GetBigEndian_00933058(src, 2) == 0x10fb)

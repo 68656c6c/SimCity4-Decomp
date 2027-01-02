@@ -191,7 +191,7 @@ public:
 	bool ExpandTo16(const GImage *image, const char *pixels, cIGimexSurface *surf);      // 0x0090B49C
 	bool ExpandTo32(const GImage *image, const char *pixels, cIGimexSurface *surf);      // 0x0090B5F1
 	bool Dither(const GImage *image, const char *pixels, cIGimexSurface *surf);          // 0x0090BF3C
-	bool WriteSurface(const GImage *image, const char *pixels, cIGimexSurface *surf);    // 0x0090C1D4
+	bool TranslateGimexToGZBuffer(const GImage *image, const char *pixels, cIGimexSurface *surf);   // 0x0090C1D4
 	bool ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc *desc, void *buf);   // 0x0090BA37
 };
 
@@ -276,7 +276,7 @@ bool cClassA2FFB5D3::ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDe
 
 // writes a decoded image into the surface, converting 32-bit pixels to the format of the surface
 #pragma code_seg(".text$0090C1D4")
-bool cClassA2FFB5D3::WriteSurface(const GImage *image, const char *pixels, cIGimexSurface *surf)
+bool cClassA2FFB5D3::TranslateGimexToGZBuffer(const GImage *image, const char *pixels, cIGimexSurface *surf)
 {
 	if (!surf || !image || !pixels)
 		return false;

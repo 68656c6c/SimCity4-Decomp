@@ -77,7 +77,7 @@ void lib_A0F730_00A0FAA0_00A0FAA0(unsigned char *src, unsigned char *dst, int wi
 
 #pragma code_seg(".text$00A0FAA0")
 // Writes the image at 'src' as a JPEG file to the instance's stream. Returns 0 if there is no memory for a row.
-int __stdcall lib_A0FAA0_00A0FAA0_00A0FAA0(GimexInstance_00A0FAA0 *instance, GimexInfo_00A0FAA0 *info, unsigned char *src, int pitch)
+int __stdcall JPG_write(GimexInstance_00A0FAA0 *instance, GimexInfo_00A0FAA0 *info, unsigned char *src, int pitch)
 {
 	jpeg_compress_struct_00A0FAA0 cinfo;
 	jpeg_error_mgr_00A0FAA0 jerr;

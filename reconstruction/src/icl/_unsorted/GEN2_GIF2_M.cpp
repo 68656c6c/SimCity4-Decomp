@@ -105,7 +105,7 @@ int __stdcall gen2_A08160(void *g)
 	return r;
 }
 #pragma code_seg(".text$00A081D0")
-int __stdcall gen2_A081D0(GINSTANCE **out, void *g, const char *path, int flag)
+int __stdcall GIF_open(GINSTANCE **out, void *g, const char *path, int flag)
 {
 	int r = 0;
 	GINSTANCE *x = (GINSTANCE *)gen2_Alloc_90CD3D(0x18);

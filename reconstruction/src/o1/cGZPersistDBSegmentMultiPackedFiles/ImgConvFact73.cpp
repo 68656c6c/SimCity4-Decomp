@@ -39,7 +39,7 @@ struct tConv3        // 0x20 bytes, same layout as the converter object
 };
 
 #pragma code_seg(".text$0097D833")
-bool __stdcall CreateConvA(uint32_t iid, uint32_t a, void **out)
+bool __stdcall CreateInstance(uint32_t iid, uint32_t a, void **out)
 {
 	if (iid != 0x62B9DA24)
 		return false;
@@ -53,7 +53,7 @@ bool __stdcall CreateConvA(uint32_t iid, uint32_t a, void **out)
 }
 
 #pragma code_seg(".text$0097E23C")
-bool __stdcall CreateConvB(uint32_t iid, uint32_t a, void **out)
+bool __stdcall CreateInstance_0097E23C(uint32_t iid, uint32_t a, void **out)
 {
 	if (iid != 0x686AA4B0)
 		return false;

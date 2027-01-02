@@ -114,7 +114,7 @@ void lib_A10820_00A102B0_00A102B0(jpeg_decompress_struct_00A102B0 *cinfo);
 
 #pragma code_seg(".text$00A102B0")
 // Reads through the JPEG file at the instance's stream and returns a new description of the image, or 0.
-GimexInfo_00A102B0 *__stdcall lib_A102B0_00A102B0_00A102B0(GimexInstance_00A102B0 *instance, int frame)
+GimexInfo_00A102B0 *__stdcall JPG_info(GimexInstance_00A102B0 *instance, int frame)
 {
 	jpeg_decompress_struct_00A102B0 cinfo;
 	GimexInfo_00A102B0 *info = 0;

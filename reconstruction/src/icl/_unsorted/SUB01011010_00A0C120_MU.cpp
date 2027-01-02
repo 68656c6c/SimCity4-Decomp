@@ -25,7 +25,7 @@ __forceinline int BMP_PixelBytes(int bpp)
 	return 4;
 }
 
-int BMP_ReadRow_00A0C120(void *stream, unsigned char *dst, unsigned char *rowbuf, int bpp, const GINFO *info,
+int BMPreadline(void *stream, unsigned char *dst, unsigned char *rowbuf, int bpp, const GINFO *info,
 	int alphamask, int redmask, int greenmask, int bluemask)
 {
 	int yes = 1;   // codegen-only: see the shifts below

@@ -116,7 +116,7 @@ void lib_A10820_00A10640_00A10640(jpeg_decompress_struct_00A10640 *cinfo);
 
 #pragma code_seg(".text$00A10640")
 // Reads the JPEG file at the instance's stream into 'dst'. Returns 0 if libjpeg reports an error.
-int __stdcall lib_A10640_00A10640_00A10640(GimexInstance_00A10640 *instance, GimexInfo_00A10640 *info, unsigned char *dst, int pitch)
+int __stdcall JPG_read(GimexInstance_00A10640 *instance, GimexInfo_00A10640 *info, unsigned char *dst, int pitch)
 {
 	jpeg_decompress_struct_00A10640 cinfo;
 	int ok = 1;
