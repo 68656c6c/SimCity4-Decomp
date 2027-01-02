@@ -1,0 +1,428 @@
+# The objects that the build places from public libraries (work/libmap/sources.py). Directories and files are those of the 64-bit Mac edition, a candidate for the original ones.
+# file: [gimex] and [libircmt] are paths of the compile records; other names in brackets are object names, not original paths. For scion, whose object names are its own, the Mac file, a guess.
+library	object	functions	first	last	file	evidence	confidence
+ircmt	vecmem	9	00A58430	00A58A10	[libircmt]/vecmem.c	placed object and compile record	high
+ircmt	cpu_disp_mt	3	00A58A30	00A58AB0	[libircmt]/cpu_disp.c	placed object and compile record	high
+j6a	jerror	6	00A1BD40	00A1BEC0	[gimex]/jpeg/jerror.c	placed object and compile record	high
+j6a	jcapimin	5	00A1BF10	00A1C1A0	[gimex]/jpeg/jcapimin.c	placed object and compile record	high
+j6a	jcparam	9	00A1C300	00A1C7A0	[gimex]/jpeg/jcparam.c	placed object and compile record	high
+j6a	jcapistd	2	00A1CAF0	00A1CB70	[gimex]/jpeg/jcapistd.c	placed object and compile record	high
+j6a	jdapimin	6	00A1CC30	00A1D070	[gimex]/jpeg/jdapimin.c	placed object and compile record	high
+j6a	jdapistd	3	00A1D290	00A1D470	[gimex]/jpeg/jdapistd.c	placed object and compile record	high
+j6a	jcomapi	4	00A37280	00A372F0	[gimex]/jpeg/jcomapi.c	placed object and compile record	high
+j6a	jmemmgr	15	00A37310	00A37F50	[gimex]/jpeg/jmemmgr.c	placed object and compile record	high
+j6a	jcmarker	17	00A38090	00A38A00	[gimex]/jpeg/jcmarker.c	placed object and compile record	high
+j6a	jcinit	1	00A38A70	00A38A70	[gimex]/jpeg/jcinit.c	placed object and compile record	high
+j6a	jdmarker	17	00A38B40	00A3AA80	[gimex]/jpeg/jdmarker.c	placed object and compile record	high
+j6a	jdinput	8	00A3AB80	00A3B1B0	[gimex]/jpeg/jdinput.c	placed object and compile record	high
+j6a	jdmaster	7	00A3B200	00A3BA10	[gimex]/jpeg/jdmaster.c	placed object and compile record	high
+j6a	jmemansi	7	00A45E20	00A45F20	[gimex]/jpeg/jmemansi.c	placed object and compile record	high
+j6a	jutils	5	00A45F90	00A46030	[gimex]/jpeg/jutils.c	placed object and compile record	high
+j6a	jcmaster	8	00A46040	00A46CA0	[gimex]/jpeg/jcmaster.c	placed object and compile record	high
+j6a	jcdctmgr	4	00A46D80	00A47700	[gimex]/jpeg/jcdctmgr.c	placed object and compile record	high
+j6a	jchuff	14	00A477A0	00A48730	[gimex]/jpeg/jchuff.c	placed object and compile record	high
+j6a	jccoefct	6	00A48790	00A49030	[gimex]/jpeg/jccoefct.c	placed object and compile record	high
+j6a	jcmainct	3	00A49140	00A49250	[gimex]/jpeg/jcmainct.c	placed object and compile record	high
+j6a	jcphuff	15	00A492F0	00A4A020	[gimex]/jpeg/jcphuff.c	placed object and compile record	high
+j6a	jccolor	7	00A4A060	00A4A6E0	[gimex]/jpeg/jccolor.c	placed object and compile record	high
+j6a	jcsample	9	00A4A960	00A4B360	[gimex]/jpeg/jcsample.c	placed object and compile record	high
+j6a	jcprepct	6	00A4B520	00A4BB20	[gimex]/jpeg/jcprepct.c	placed object and compile record	high
+j6a	jquant2	17	00A4BBF0	00A4DB10	[gimex]/jpeg/jquant2.c	placed object and compile record	high
+j6a	jdcolor	6	00A4DC40	00A4E0D0	[gimex]/jpeg/jdcolor.c	placed object and compile record	high
+j6a	jdsample	10	00A4E2C0	00A4E8C0	[gimex]/jpeg/jdsample.c	placed object and compile record	high
+j6a	jdpostct	5	00A4EB40	00A4EDC0	[gimex]/jpeg/jdpostct.c	placed object and compile record	high
+j6a	jddctmgr	2	00A4EE50	00A4F230	[gimex]/jpeg/jddctmgr.c	placed object and compile record	high
+j6a	jdhuff	7	00A4F2C0	00A4FFF0	[gimex]/jpeg/jdhuff.c	placed object and compile record	high
+j6a	jdcoefct	10	00A50040	00A51270	[gimex]/jpeg/jdcoefct.c	placed object and compile record	high
+j6a	jdmainct	9	00A513C0	00A51C40	[gimex]/jpeg/jdmainct.c	placed object and compile record	high
+j6a	jquant1	16	00A51D20	00A52EC0	[gimex]/jpeg/jquant1.c	placed object and compile record	high
+j6a	jdmerge	7	00A52F60	00A534E0	[gimex]/jpeg/jdmerge.c	placed object and compile record	high
+j6a	jdphuff	7	00A53560	00A54580	[gimex]/jpeg/jdphuff.c	placed object and compile record	high
+j6a	jfdctfst	1	00A55D00	00A55D00	[gimex]/jpeg/jfdctfst.c	placed object and compile record	high
+j6a	jfdctflt	1	00A55EF0	00A55EF0	[gimex]/jpeg/jfdctflt.c	placed object and compile record	high
+j6a	jfdctint	1	00A560F0	00A560F0	[gimex]/jpeg/jfdctint.c	placed object and compile record	high
+j6a	jidctred	3	00A563F0	00A56A80	[gimex]/jpeg/jidctred.c	placed object and compile record	high
+j6a	jidctfst	1	00A56AC0	00A56AC0	[gimex]/jpeg/jidctfst.c	placed object and compile record	high
+j6a	jidctflt	1	00A56FE0	00A56FE0	[gimex]/jpeg/jidctflt.c	placed object and compile record	high
+j6a	jidctint	1	00A57770	00A57770	[gimex]/jpeg/jidctint.c	placed object and compile record	high
+libcmt	m686_seterrm	1	0088FF19	0088FF19	[libcmt]/seterrm.obj	placed object	high
+libcmt	m206_memmove	1	009EEB70	009EEB70	[libcmt]/memmove.obj	placed object	high
+libcmt	m68_fpinit	2	009EEEAD	009EEEE5	[libcmt]/fpinit.obj	placed object	high
+libcmt	m38_ftol2	1	009EEF04	009EEF04	[libcmt]/ftol2.obj	placed object	high
+libcmt	m388_onexit	4	009EEF79	009EF059	[libcmt]/onexit.obj	placed object	high
+libcmt	m633_trnsctrl	12	009EF06B	009EF3ED	[libcmt]/trnsctrl.obj	placed object	high
+libcmt	m446_exsup	1	009EF448	009EF448	[libcmt]/exsup.obj	placed object	high
+libcmt	m242_sscanf	1	009EF536	009EF536	[libcmt]/sscanf.obj	placed object	high
+libcmt	m722__ctype	10	009EF56A	009EF788	[libcmt]/_ctype.obj	placed object	high
+libcmt	m717_atox	2	009EF7C2	009EF84A	[libcmt]/atox.obj	placed object	high
+libcmt	m645_throw	1	009EF84F	009EF84F	[libcmt]/throw.obj	placed object	high
+libcmt	m335_chkstk	1	009EF890	009EF890	[libcmt]/chkstk.obj	placed object	high
+libcmt	m444_exsup3	1	009EF8D0	009EF8D0	[libcmt]/exsup3.obj	placed object	high
+libcmt	m98_localtim	1	009EF9D9	009EF9D9	[libcmt]/localtim.obj	placed object	high
+libcmt	m93_time	1	009EFB59	009EFB59	[libcmt]/time.obj	placed object	high
+libcmt	m383_rand	2	009EFB92	009EFB9F	[libcmt]/rand.obj	placed object	high
+libcmt	m229_vsnprint	1	009EFBC1	009EFBC1	[libcmt]/vsnprint.obj	placed object	high
+libcmt	m22_pow	1	009EFC20	009EFC20	[libcmt]/pow.obj	placed object	high
+libcmt	m561_lldiv	1	009EFEB0	009EFEB0	[libcmt]/lldiv.obj	placed object	high
+libcmt	m16_floor_pentium4	1	009EFF60	009EFF60	[libcmt]/floor_pentium4.obj	placed object	high
+libcmt	m29_acos	1	009F0090	009F0090	[libcmt]/acos.obj	placed object	high
+libcmt	m586_free	1	009F015B	009F015B	[libcmt]/free.obj	placed object	high
+libcmt	m708_strtol	2	009F01CC	009F038B	[libcmt]/strtol.obj	placed object	high
+libcmt	m30_asin	1	009F03B0	009F03B0	[libcmt]/asin.obj	placed object	high
+libcmt	m705_tolower	2	009F047B	009F0543	[libcmt]/tolower.obj	placed object	high
+libcmt	m642_typinfo	2	009F0565	009F05AB	[libcmt]/typinfo.obj	placed object	high
+libcmt	m578_malloc	3	009F05C7	009F066E	[libcmt]/malloc.obj	placed object	high
+libcmt	m55_87fmod	1	009F0680	009F0680	[libcmt]/87fmod.obj	placed object	high
+libcmt	m243_sprintf	1	009F06B2	009F06B2	[libcmt]/sprintf.obj	placed object	high
+libcmt	m555_ulldiv	1	009F0710	009F0710	[libcmt]/ulldiv.obj	placed object	high
+libcmt	m97_mktime	2	009F0778	009F0938	[libcmt]/mktime.obj	placed object	high
+libcmt	m203_strchr	1	009F0950	009F0950	[libcmt]/strchr.obj	placed object	high
+libcmt	m15_ceil_pentium4	1	009F0A20	009F0A20	[libcmt]/ceil_pentium4.obj	placed object	high
+libcmt	m211_memchr	1	009F0B40	009F0B40	[libcmt]/memchr.obj	placed object	high
+libcmt	m704_toupper	2	009F0BED	009F0CB6	[libcmt]/toupper.obj	placed object	high
+libcmt	m718_atof	1	009F0CD8	009F0CD8	[libcmt]/atof.obj	placed object	high
+libcmt	m559_llmul	1	009F0D10	009F0D10	[libcmt]/llmul.obj	placed object	high
+libcmt	m280_fclose	2	009F0D44	009F0D90	[libcmt]/fclose.obj	placed object	high
+libcmt	m275_fprintf	1	009F0DE1	009F0DE1	[libcmt]/fprintf.obj	placed object	high
+libcmt	m276_fopen	2	009F0E3F	009F0E9B	[libcmt]/fopen.obj	placed object	high
+libcmt	m709_strtod	1	009F0EAE	009F0EAE	[libcmt]/strtod.obj	placed object	high
+libcmt	m693_xtoa	3	009F0F3C	009F0FA4	[libcmt]/xtoa.obj	placed object	high
+libcmt	m556_llshr	1	009F0FC0	009F0FC0	[libcmt]/llshr.obj	placed object	high
+libcmt	m194_strncpy	1	009F0FF0	009F0FF0	[libcmt]/strncpy.obj	placed object	high
+libcmt	m195_strncmp	1	009F1120	009F1120	[libcmt]/strncmp.obj	placed object	high
+libcmt	m271_fseek	2	009F1159	009F11E8	[libcmt]/fseek.obj	placed object	high
+libcmt	m274_fread	2	009F1231	009F131A	[libcmt]/fread.obj	placed object	high
+libcmt	m189_strrchr	1	009F1370	009F1370	[libcmt]/strrchr.obj	placed object	high
+libcmt	m185_strstr	1	009F13A0	009F13A0	[libcmt]/strstr.obj	placed object	high
+libcmt	m99_gmtime	1	009F1426	009F1426	[libcmt]/gmtime.obj	placed object	high
+libcmt	m257_printf	1	009F152D	009F152D	[libcmt]/printf.obj	placed object	high
+libcmt	m317_wincrt0	3	009F1593	009F15DC	[libcmt]/wincrt0.obj	placed object	high
+libcmt	m39_ftol	1	009F17B4	009F17B4	[libcmt]/ftol.obj	placed object	high
+libcmt	m197_strlen	1	009F17E0	009F17E0	[libcmt]/strlen.obj	placed object	high
+libcmt	m205_memset	1	009F1870	009F1870	[libcmt]/memset.obj	placed object	high
+libcmt	m635_ehprolog	1	009F18D0	009F18D0	[libcmt]/ehprolog.obj	placed object	high
+libcmt	m210_memcmp	1	009F18F0	009F18F0	[libcmt]/memcmp.obj	placed object	high
+libcmt	m212_memcpy	1	009F19B0	009F19B0	[libcmt]/memcpy.obj	placed object	high
+libcmt	m21_sqrt	1	009F1CF0	009F1CF0	[libcmt]/sqrt.obj	placed object	high
+libcmt	m333_crt0dat	10	009F1DAA	009F1F62	[libcmt]/crt0dat.obj	placed object	high
+libcmt	m437_sehprolg	1	009F1F74	009F1F74	[libcmt]/sehprolg.obj	placed object	high
+libcmt	m201_strcspn	1	009F1FC0	009F1FC0	[libcmt]/strcspn.obj	placed object	high
+libcmt	m204_strcat	1	009F2010	009F2010	[libcmt]/strcat.obj	placed object	high
+libcmt	m247_snprintf	1	009F2108	009F2108	[libcmt]/snprintf.obj	placed object	high
+libcmt	m23_log10	1	009F2160	009F2160	[libcmt]/log10.obj	placed object	high
+libcmt	m442_longjmp	1	009F22B0	009F22B0	[libcmt]/longjmp.obj	placed object	high
+libcmt	m576_realloc	1	009F2329	009F2329	[libcmt]/realloc.obj	placed object	high
+libcmt	m434_setjmp3	1	009F24D8	009F24D8	[libcmt]/setjmp3.obj	placed object	high
+libcmt	m202_strcmp	1	009F2560	009F2560	[libcmt]/strcmp.obj	placed object	high
+libcmt	m375_strerror	1	009F25E8	009F25E8	[libcmt]/strerror.obj	placed object	high
+libcmt	m677_dosmap	3	009F2638	009F264A	[libcmt]/dosmap.obj	placed object	high
+libcmt	m235_ungetc	2	009F26BD	009F2729	[libcmt]/ungetc.obj	placed object	high
+libcmt	m308_fgetc	1	009F276E	009F276E	[libcmt]/fgetc.obj	placed object	high
+libcmt	m293__file	6	009F27BE	009F28FC	[libcmt]/_file.obj	placed object	high
+libcmt	m306_fgets	1	009F291F	009F291F	[libcmt]/fgets.obj	placed object	high
+libcmt	m300_fputs	1	009F29A5	009F29A5	[libcmt]/fputs.obj	placed object	high
+libcmt	m5_frexp	1	009F2A16	009F2A16	[libcmt]/frexp.obj	placed object	high
+libcmt	m3_ldexp	1	009F2AC2	009F2AC2	[libcmt]/ldexp.obj	placed object	high
+libcmt	m190_strpbrk	1	009F2CB0	009F2CB0	[libcmt]/strpbrk.obj	placed object	high
+libcmt	m236_tmpfile	4	009F2CF0	009F2E52	[libcmt]/tmpfile.obj	placed object	high
+libcmt	m272_fscanf	1	009F2F6C	009F2F6C	[libcmt]/fscanf.obj	placed object	high
+libcmt	m265_fwrite	2	009F2FB6	009F30BD	[libcmt]/fwrite.obj	placed object	high
+libcmt	m268_ftell	2	009F3109	009F326B	[libcmt]/ftell.obj	placed object	high
+libcmt	m278_fflush	5	009F32AC	009F345C	[libcmt]/fflush.obj	placed object	high
+libcmt	m611_system	1	009F3465	009F3465	[libcmt]/system.obj	placed object	high
+libcmt	m665_unlink	1	009F3507	009F3507	[libcmt]/unlink.obj	placed object	high
+libcmt	m670_rename	1	009F3531	009F3531	[libcmt]/rename.obj	placed object	high
+libcmt	m409_getenv	2	009F355F	009F35E0	[libcmt]/getenv.obj	placed object	high
+libcmt	m105_clock	2	009F361F	009F3662	[libcmt]/clock.obj	placed object	high
+libcmt	m96_strftime	7	009F3699	009F3F19	[libcmt]/strftime.obj	placed object	high
+libcmt	m102_difftime	1	009F3F34	009F3F34	[libcmt]/difftime.obj	placed object	high
+libcmt	m378_setlocal	11	009F3F45	009F48E2	[libcmt]/setlocal.obj	placed object	high
+libcmt	m196_strncat	1	009F4A40	009F4A40	[libcmt]/strncat.obj	placed object	high
+libcmt	m184_strcoll	1	009F4B75	009F4B75	[libcmt]/strcoll.obj	placed object	high
+libcmt	m703_towlower	2	009F4BD4	009F4C35	[libcmt]/towlower.obj	placed object	high
+libcmt	m702_towupper	2	009F4C80	009F4CE1	[libcmt]/towupper.obj	placed object	high
+libcmt	m615_spawnv	1	009F4D24	009F4D24	[libcmt]/spawnv.obj	placed object	high
+libcmt	m46_fabs	1	009F4D3B	009F4D3B	[libcmt]/fabs.obj	placed object	high
+libcmt	m24_log	1	009F4DF0	009F4DF0	[libcmt]/log.obj	placed object	high
+libcmt	m168_wcslen	1	009F4F40	009F4F40	[libcmt]/wcslen.obj	placed object	high
+libcmt	m674_getcwd	4	009F4F56	009F50BE	[libcmt]/getcwd.obj	placed object	high
+libcmt	m676_drive	1	009F5105	009F5105	[libcmt]/drive.obj	placed object	high
+libcmt	m669_rmdir	1	009F51EA	009F51EA	[libcmt]/rmdir.obj	placed object	high
+libcmt	m672_mkdir	1	009F5214	009F5214	[libcmt]/mkdir.obj	placed object	high
+libcmt	m323_threadex	3	009F5240	009F5306	[libcmt]/threadex.obj	placed object	high
+libcmt	m493_mbctype	7	009F5391	009F58C4	[libcmt]/mbctype.obj	placed object	high
+libcmt	m399_labs	1	009F58E2	009F58E2	[libcmt]/labs.obj	placed object	high
+libcmt	m26_cos	1	009F58F0	009F58F0	[libcmt]/cos.obj	placed object	high
+libcmt	m27_sin	1	009F59A0	009F59A0	[libcmt]/sin.obj	placed object	high
+libcmt	m25_tan	1	009F5A50	009F5A50	[libcmt]/tan.obj	placed object	high
+libcmt	m59_87ctriga	1	009F5B10	009F5B10	[libcmt]/87ctriga.obj	placed object	high
+libcmt	m643_stdexcpt	10	009F5B24	009F5C37	[libcmt]/stdexcpt.obj	placed object	high
+libcmt	m427_abort	1	009F5C53	009F5C53	[libcmt]/abort.obj	placed object	high
+libcmt	m554_ulldvrm	1	009F5C70	009F5C70	[libcmt]/ulldvrm.obj	placed object	high
+libcmt	m560_lldvrm	1	009F5D10	009F5D10	[libcmt]/lldvrm.obj	placed object	high
+libcmt	m648_ehvecdtr	2	009F5DEF	009F5E4D	[libcmt]/ehvecdtr.obj	placed object	high
+libcmt	m650_ehvecctr	1	009F5EAD	009F5EAD	[libcmt]/ehvecctr.obj	placed object	high
+libcmt	m538_ioinit	1	009F5F0F	009F5F0F	[libcmt]/ioinit.obj	placed object	high
+libcmt	m531_osfinfo	6	009F610D	009F630B	[libcmt]/osfinfo.obj	placed object	high
+libcmt	m557_llshl	1	009F6490	009F6490	[libcmt]/llshl.obj	placed object	high
+libcmt	m552_ullshr	1	009F64B0	009F64B0	[libcmt]/ullshr.obj	placed object	high
+libcmt	m4_ieeemisc	4	009F64CF	009F6533	[libcmt]/ieeemisc.obj	placed object	high
+libcmt	m716_fcvt	3	009F65CF	009F666D	[libcmt]/fcvt.obj	placed object	high
+libcmt	m248_setvbuf	1	009F66B8	009F66B8	[libcmt]/setvbuf.obj	placed object	high
+libcmt	m309_feoferr	1	009F6794	009F6794	[libcmt]/feoferr.obj	placed object	high
+libcmt	m301_fputc	1	009F679F	009F679F	[libcmt]/fputc.obj	placed object	high
+libcmt	m277_fgetpos	1	009F67F7	009F67F7	[libcmt]/fgetpos.obj	placed object	high
+libcmt	m269_fsetpos	1	009F6819	009F6819	[libcmt]/fsetpos.obj	placed object	high
+libcmt	m69_cvt	11	009F6831	009F6BDF	[libcmt]/cvt.obj	placed object	high
+libcmt	m310_fp8	1	009F6C30	009F6C30	[libcmt]/fp8.obj	placed object	high
+libcmt	m31_testfdiv	2	009F6C42	009F6C82	[libcmt]/testfdiv.obj	placed object	high
+libcmt	m577_msize	1	009F6CAB	009F6CAB	[libcmt]/msize.obj	placed object	high
+libcmt	m647_frame	11	009F6D21	009F7529	[libcmt]/frame.obj	placed object	high
+libcmt	m322_tidtable	7	009F75CB	009F77EB	[libcmt]/tidtable.obj	placed object	high
+libcmt	m646_hooks	2	009F78DA	009F790F	[libcmt]/hooks.obj	placed object	high
+libcmt	m634_lowhelpr	1	009F7940	009F7940	[libcmt]/lowhelpr.obj	placed object	high
+libcmt	m260_input	2	009F798C	009F79A2	[libcmt]/input.obj	placed object	high
+libcmt	m714_isctype	1	009F871E	009F871E	[libcmt]/isctype.obj	placed object	high
+libcmt	m639_unhandld	3	009F8795	009F87F6	[libcmt]/unhandld.obj	placed object	high
+libcmt	m447_eh3valid	1	009F8803	009F8803	[libcmt]/eh3valid.obj	placed object	high
+libcmt	m91_tzset	6	009F8A2C	009F9094	[libcmt]/tzset.obj	placed object	high
+libcmt	m292__flsbuf	1	009F90D2	009F90D2	[libcmt]/_flsbuf.obj	placed object	high
+libcmt	m259_output	4	009F91EB	009F9279	[libcmt]/output.obj	placed object	high
+libcmt	m18_cpu_disp	2	009F9A73	009F9AA8	[libcmt]/cpu_disp.obj	placed object	high
+libcmt	m9_pow_pentium4	1	009F9B80	009F9B80	[libcmt]/pow_pentium4.obj	placed object	high
+libcmt	m53_87tran	1	009FA6D0	009FA6D0	[libcmt]/87tran.obj	placed object	high
+libcmt	m57_87disp	1	009FA8E0	009FA8E0	[libcmt]/87disp.obj	placed object	high
+libcmt	m37_genexcep	1	009FAAB0	009FAAB0	[libcmt]/genexcep.obj	placed object	high
+libcmt	m47_common	1	009FAB10	009FAB10	[libcmt]/common.obj	placed object	high
+libcmt	m32_powhlp	2	009FAC9C	009FAD0A	[libcmt]/powhlp.obj	placed object	high
+libcmt	m8_libm_error	1	009FAE6C	009FAE6C	[libcmt]/libm_error.obj	placed object	high
+libcmt	m43_floor	1	009FB0FA	009FB0FA	[libcmt]/floor.obj	placed object	high
+libcmt	m583_heapinit	2	009FB1CD	009FB1E7	[libcmt]/heapinit.obj	placed object	high
+libcmt	m327_mlock	5	009FB238	009FB38B	[libcmt]/mlock.obj	placed object	high
+libcmt	m575_sbheap	7	009FB3BC	009FBBE3	[libcmt]/sbheap.obj	placed object	high
+libcmt	m429_a_map	1	009FBEDF	009FBEDF	[libcmt]/a_map.obj	placed object	high
+libcmt	m574_handler	1	009FC29B	009FC29B	[libcmt]/handler.obj	placed object	high
+libcmt	m61_87cdisp	1	009FC2C0	009FC2C0	[libcmt]/87cdisp.obj	placed object	high
+libcmt	m49_adj_fdiv	1	009FC540	009FC540	[libcmt]/adj_fdiv.obj	placed object	high
+libcmt	m48_ceil	1	009FD2CB	009FD2CB	[libcmt]/ceil.obj	placed object	high
+libcmt	m72_cfin	1	009FD39E	009FD39E	[libcmt]/cfin.obj	placed object	high
+libcmt	m550_close	2	009FD433	009FD4B6	[libcmt]/close.obj	placed object	high
+libcmt	m290__freebuf	1	009FD551	009FD551	[libcmt]/_freebuf.obj	placed object	high
+libcmt	m287__sftbuf	2	009FD57C	009FD604	[libcmt]/_sftbuf.obj	placed object	high
+libcmt	m288__open	1	009FD62E	009FD62E	[libcmt]/_open.obj	placed object	high
+libcmt	m241_stream	1	009FD796	009FD796	[libcmt]/stream.obj	placed object	high
+libcmt	m535_lseek	2	009FD8B8	009FD92C	[libcmt]/lseek.obj	placed object	high
+libcmt	m295__filbuf	1	009FD9D7	009FD9D7	[libcmt]/_filbuf.obj	placed object	high
+libcmt	m529_read	2	009FDAB8	009FDC93	[libcmt]/read.obj	placed object	high
+libcmt	m330_crt0msg	2	009FDD3E	009FDEB5	[libcmt]/crt0msg.obj	placed object	high
+libcmt	m363_winxfltr	1	009FDEEE	009FDEEE	[libcmt]/winxfltr.obj	placed object	high
+libcmt	m318_wincmdln	1	009FE052	009FE052	[libcmt]/wincmdln.obj	placed object	high
+libcmt	m325_stdenvp	1	009FE0AF	009FE0AF	[libcmt]/stdenvp.obj	placed object	high
+libcmt	m326_stdargv	2	009FE176	009FE2E2	[libcmt]/stdargv.obj	placed object	high
+libcmt	m431_a_env	1	009FE384	009FE384	[libcmt]/a_env.obj	placed object	high
+libcmt	m10_log10_pentium4	1	009FE530	009FE530	[libcmt]/log10_pentium4.obj	placed object	high
+libcmt	m436_sehsupp	1	009FE7C0	009FE7C0	[libcmt]/sehsupp.obj	placed object	high
+libcmt	m289__getbuf	1	009FE802	009FE802	[libcmt]/_getbuf.obj	placed object	high
+libcmt	m588_calloc	1	009FE846	009FE846	[libcmt]/calloc.obj	placed object	high
+libcmt	m285_closeall	1	009FE901	009FE901	[libcmt]/closeall.obj	placed object	high
+libcmt	m1_util	3	009FE99C	009FEA21	[libcmt]/util.obj	placed object	high
+libcmt	m6_fpexcept	9	009FEADD	009FF203	[libcmt]/fpexcept.obj	placed object	high
+libcmt	m42_fpctrl	4	009FF2CC	009FF307	[libcmt]/fpctrl.obj	placed object	high
+libcmt	m673_getpid	1	009FF35D	009FF35D	[libcmt]/getpid.obj	placed object	high
+libcmt	m462_mbsrchr	1	009FF363	009FF363	[libcmt]/mbsrchr.obj	placed object	high
+libcmt	m252_rmtmp	1	009FF3CE	009FF3CE	[libcmt]/rmtmp.obj	placed object	high
+libcmt	m680_access	1	009FF470	009FF470	[libcmt]/access.obj	placed object	high
+libcmt	m200_strdup	1	009FF4B6	009FF4B6	[libcmt]/strdup.obj	placed object	high
+libcmt	m532_open	2	009FF4E1	009FF7C8	[libcmt]/open.obj	placed object	high
+libcmt	m524_write	2	009FF81D	009FF9EB	[libcmt]/write.obj	placed object	high
+libcmt	m549_commit	1	009FFA96	009FFA96	[libcmt]/commit.obj	placed object	high
+libcmt	m612_spawnvpe	1	009FFB52	009FFB52	[libcmt]/spawnvpe.obj	placed object	high
+libcmt	m614_spawnve	2	009FFCBB	009FFD0E	[libcmt]/spawnve.obj	placed object	high
+libcmt	m475_mbsnbico	1	009FFE57	009FFE57	[libcmt]/mbsnbico.obj	placed object	high
+libcmt	m352_wtombenv	1	009FFEA5	009FFEA5	[libcmt]/wtombenv.obj	placed object	high
+libcmt	m199__stricmp	1	009FFF40	009FFF40	[libcmt]/_stricmp.obj	placed object	high
+libcmt	m589_resetstk	1	009FFF8E	009FFF8E	[libcmt]/resetstk.obj	placed object	high
+libcmt	m400_inittime	3	00A00071	00A00568	[libcmt]/inittime.obj	placed object	high
+libcmt	m401_initnum	2	00A005C7	00A00626	[libcmt]/initnum.obj	placed object	high
+libcmt	m402_initmon	2	00A007F3	00A008CC	[libcmt]/initmon.obj	placed object	high
+libcmt	m404_initctyp	1	00A00B0B	00A00B0B	[libcmt]/initctyp.obj	placed object	high
+libcmt	m407_getqloc	15	00A00CF5	00A01434	[libcmt]/getqloc.obj	placed object	high
+libcmt	m441_secchk	2	00A015E9	00A0161A	[libcmt]/secchk.obj	placed object	high
+libcmt	m428_a_str	1	00A01628	00A01628	[libcmt]/a_str.obj	placed object	high
+libcmt	m432_a_cmp	2	00A017E2	00A017FE	[libcmt]/a_cmp.obj	placed object	high
+libcmt	m368_w_map	1	00A01B82	00A01B82	[libcmt]/w_map.obj	placed object	high
+libcmt	m713_iswctype	1	00A01DDB	00A01DDB	[libcmt]/iswctype.obj	placed object	high
+libcmt	m696_wctomb	2	00A01E32	00A01E92	[libcmt]/wctomb.obj	placed object	high
+libcmt	m11_log_pentium4	1	00A01EC0	00A01EC0	[libcmt]/log_pentium4.obj	placed object	high
+libcmt	m51_87triga	1	00A02130	00A02130	[libcmt]/87triga.obj	placed object	high
+libcmt	m364_winsig	4	00A021D8	00A02436	[libcmt]/winsig.obj	placed object	high
+libcmt	m405_initcrit	2	00A025AF	00A025BF	[libcmt]/initcrit.obj	placed object	high
+libcmt	m721__fptostr	1	00A0264A	00A0264A	[libcmt]/_fptostr.obj	placed object	high
+libcmt	m71_cfout	2	00A026C1	00A0277B	[libcmt]/cfout.obj	placed object	high
+libcmt	m267_ftelli64	2	00A027E7	00A0297C	[libcmt]/ftelli64.obj	placed object	high
+libcmt	m270_fseeki64	2	00A029C3	00A02A56	[libcmt]/fseeki64.obj	placed object	high
+libcmt	m67_intrncvt	11	00A02AA2	00A02E03	[libcmt]/intrncvt.obj	placed object	high
+libcmt	m332_crt0fp	1	00A02E40	00A02E40	[libcmt]/crt0fp.obj	placed object	high
+libcmt	m34_ieee87	4	00A02E49	00A02F9B	[libcmt]/ieee87.obj	placed object	high
+libcmt	m637_validate	1	00A02FE9	00A02FE9	[libcmt]/validate.obj	placed object	high
+libcmt	m710_mbtowc	2	00A03001	00A030C1	[libcmt]/mbtowc.obj	placed object	high
+libcmt	m537_isatty	1	00A030EC	00A030EC	[libcmt]/isatty.obj	placed object	high
+libcmt	m56_87except	1	00A03116	00A03116	[libcmt]/87except.obj	placed object	high
+libcmt	m41_frnd	1	00A0320E	00A0320E	[libcmt]/frnd.obj	placed object	high
+libcmt	m373_convrtcp	2	00A0321F	00A03262	[libcmt]/convrtcp.obj	placed object	high
+libcmt	m65_strgtold	1	00A0342B	00A0342B	[libcmt]/strgtold.obj	placed object	high
+libcmt	m418_crtmbox	1	00A0385F	00A0385F	[libcmt]/crtmbox.obj	placed object	high
+libcmt	m509_ismbbyte	2	00A03958	00A0398B	[libcmt]/ismbbyte.obj	placed object	high
+libcmt	m551_chsize	1	00A0399C	00A0399C	[libcmt]/chsize.obj	placed object	high
+libcmt	m534_lseeki64	2	00A03ADD	00A03B60	[libcmt]/lseeki64.obj	placed object	high
+libcmt	m408_getpath	1	00A03C1E	00A03C1E	[libcmt]/getpath.obj	placed object	high
+libcmt	m491_mbschr	1	00A03C8D	00A03C8D	[libcmt]/mbschr.obj	placed object	high
+libcmt	m630_dospawn	1	00A03D08	00A03D08	[libcmt]/dospawn.obj	placed object	high
+libcmt	m632_cenvarg	1	00A03EE2	00A03EE2	[libcmt]/cenvarg.obj	placed object	high
+libcmt	m379_setenv	3	00A040DD	00A0418B	[libcmt]/setenv.obj	placed object	high
+libcmt	m403_inithelp	1	00A04360	00A04360	[libcmt]/inithelp.obj	placed object	high
+libcmt	m198_stricmp	1	00A04487	00A04487	[libcmt]/stricmp.obj	placed object	high
+libcmt	m193_strnicmp	1	00A044F0	00A044F0	[libcmt]/strnicmp.obj	placed object	high
+libcmt	m440_seccinit	1	00A0456F	00A0456F	[libcmt]/seccinit.obj	placed object	high
+libcmt	m438_secfail	1	00A045D5	00A045D5	[libcmt]/secfail.obj	placed object	high
+libcmt	m367_w_str	1	00A0471D	00A0471D	[libcmt]/w_str.obj	placed object	high
+libcmt	m63_x10fout	1	00A04942	00A04942	[libcmt]/x10fout.obj	placed object	high
+libcmt	m66_mantold	5	00A04BD0	00A04CAA	[libcmt]/mantold.obj	placed object	high
+libcmt	m64_tenpow	2	00A04D88	00A04FBA	[libcmt]/tenpow.obj	placed object	high
+libcmt	m528_setmode	1	00A05040	00A05040	[libcmt]/setmode.obj	placed object	high
+libcmt	m369_w_loc	1	00A050AC	00A050AC	[libcmt]/w_loc.obj	placed object	high
+libcmt	m430_a_loc	1	00A051DC	00A051DC	[libcmt]/a_loc.obj	placed object	high
+libcmt	m192__strnicm	1	00A05320	00A05320	[libcmt]/_strnicm.obj	placed object	high
+libcmt	m668_stat	3	00A6E1DD	00A6E307	[libcmt]/stat.obj	placed object	high
+libcmt	m170_wcsicmp	1	00A6E64E	00A6E64E	[libcmt]/wcsicmp.obj	placed object	high
+libcmt	m542_fstat	1	00A6E6FB	00A6E6FB	[libcmt]/fstat.obj	placed object	high
+libcmt	m273_freopen	1	00A6E9B7	00A6E9B7	[libcmt]/freopen.obj	placed object	high
+libcmt	m486_mbsicmp	1	00A6EA1D	00A6EA1D	[libcmt]/mbsicmp.obj	placed object	high
+libcmt	m101_dtoxtime	1	00A6EB68	00A6EB68	[libcmt]/dtoxtime.obj	placed object	high
+libcmt	m675_fullpath	1	00A6EC76	00A6EC76	[libcmt]/fullpath.obj	placed object	high
+libcmt	m452_mbtolwr	1	00A6ED20	00A6ED20	[libcmt]/mbtolwr.obj	placed object	high
+libcmt	m463_mbspbrk	2	00A6EDA5	00A6EE21	[libcmt]/mbspbrk.obj	placed object	high
+lua	ldebug	28	008B96F0	008BA4F0	GZFrame/Script/GZLua5/Lib/lua/ldebug.c	placed object, and a file of the Mac tree	high
+lua	lapi	63	008BA540	008BB760	GZFrame/Script/GZLua5/Lib/lua/lapi.c	placed object, and a file of the Mac tree	high
+lua	ldo	21	008BB7A0	008BC380	GZFrame/Script/GZLua5/Lib/lua/ldo.c	placed object, and a file of the Mac tree	high
+lua	lauxlib	38	008BD8B0	008BE900	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	placed object, and a file of the Mac tree	high
+lua	ltablib	10	008BF270	008BFAA0	GZFrame/Script/GZLua5/Lib/lua/ltablib.c	placed object, and a file of the Mac tree	high
+lua	ldblib	12	008BFAC0	008C0450	GZFrame/Script/GZLua5/Lib/lua/ldblib.c	placed object, and a file of the Mac tree	high
+lua	lmathlib	25	008C04A0	008C0B40	GZFrame/Script/GZLua5/Lib/lua/lmathlib.c	placed object, and a file of the Mac tree	high
+lua	lstrlib	31	008C0BB0	008C2470	GZFrame/Script/GZLua5/Lib/lua/lstrlib.c	placed object, and a file of the Mac tree	high
+lua	liolib	41	008C2490	008C3C30	GZFrame/Script/GZLua5/Lib/lua/liolib.c	placed object, and a file of the Mac tree	high
+lua	lbaselib	38	008C3D10	008C4F30	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	placed object, and a file of the Mac tree	high
+lua	lfunc	8	008C53C0	008C5640	GZFrame/Script/GZLua5/Lib/lua/lfunc.c	placed object, and a file of the Mac tree	high
+lua	lobject	7	008C5690	008C5B10	GZFrame/Script/GZLua5/Lib/lua/lobject.c	placed object, and a file of the Mac tree	high
+lua	ltm	3	008C5C60	008C5CF0	GZFrame/Script/GZLua5/Lib/lua/ltm.c	placed object, and a file of the Mac tree	high
+lua	lvm	19	008C5D40	008C6A20	GZFrame/Script/GZLua5/Lib/lua/lvm.c	placed object, and a file of the Mac tree	high
+lua	lgc	19	008C7BB0	008C8630	GZFrame/Script/GZLua5/Lib/lua/lgc.c	placed object, and a file of the Mac tree	high
+lua	lstring	5	008C8660	008C8850	GZFrame/Script/GZLua5/Lib/lua/lstring.c	placed object, and a file of the Mac tree	high
+lua	ltable	18	008C8890	008C9410	GZFrame/Script/GZLua5/Lib/lua/ltable.c	placed object, and a file of the Mac tree	high
+lua	lzio	5	008C9460	008C95C0	GZFrame/Script/GZLua5/Lib/lua/lzio.c	placed object, and a file of the Mac tree	high
+lua	ldump	7	008C9600	008C9B60	GZFrame/Script/GZLua5/Lib/lua/ldump.c	placed object, and a file of the Mac tree	high
+lua	lmem	2	008C9BA0	008C9C30	GZFrame/Script/GZLua5/Lib/lua/lmem.c	placed object, and a file of the Mac tree	high
+lua	lundump	13	008CCBC0	008CD610	GZFrame/Script/GZLua5/Lib/lua/lundump.c	placed object, and a file of the Mac tree	high
+lua	llex	12	008CD670	008CE500	GZFrame/Script/GZLua5/Lib/lua/llex.c	placed object, and a file of the Mac tree	high
+lua	lcode	41	008CECF0	008D01A0	GZFrame/Script/GZLua5/Lib/lua/lcode.c	placed object, and a file of the Mac tree	high
+pa_um	png	10	00A12160	00A123E0	[gimex]/png/png.c	placed object and compile record	high
+pa_um	pngerror	8	00A123F0	00A12620	[gimex]/png/pngerror.c	placed object and compile record	high
+pa_um	pngwrite	10	00A12640	00A13360	[gimex]/png/pnglwrite.c	placed object and compile record	high
+pa_um	pngwio	5	00A13AB0	00A13B60	[gimex]/png/pngwio.c	placed object and compile record	high
+pa_um	pngset	15	00A13BD0	00A142A0	[gimex]/png/pngset.c	placed object and compile record	high
+pa_um	pngtrans	7	00A14300	00A148C0	[gimex]/png/pngtrans.c	placed object and compile record	high
+pa_um	pngread	7	00A14BE0	00A15940	[gimex]/png/pnglread.c	placed object and compile record	high
+pa_um	pngrio	3	00A15C30	00A15CA0	[gimex]/png/pngrio.c	placed object and compile record	high
+pa_um	pngget	3	00A15D00	00A15D70	[gimex]/png/pngget.c	placed object and compile record	high
+pa_um	pngrtran	19	00A15DF0	00A1B330	[gimex]/png/pngrtran.c	placed object and compile record	high
+pa_um	pngmem	9	00A2DFB0	00A2E140	[gimex]/png/pngmem.c	placed object and compile record	high
+pa_um	pngwutil	31	00A2E270	00A31590	[gimex]/png/pngwutil.c	placed object and compile record	high
+pa_um	pngwtran	5	00A31670	00A31ED0	[gimex]/png/pngwtran.c	placed object and compile record	high
+pa_um	pngrutil	28	00A33D30	00A37000	[gimex]/png/pngrutil.c	placed object and compile record	high
+scion_o1	cGZMouseMessage	1	0040D3A0	0040D3A0	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZDBReadRecordPackedFile	4	00456A20	0097598D	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	1 of 4 functions, by class or content pair	low
+scion_o1	cGZPersistResourceKeyFilterByGroup	1	00459DA0	00459DA0	SC4000/SC4000App/source/SC4City.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZFramework	16	00472E30	009CFF7A	GZFrame/Gonzo/source/GZFrame.cpp	9 of 16 functions, by class or content pair	medium
+scion_o1	cGZDBSegmentPackedFile	22	00473110	009CFA36	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	10 of 22 functions, by class or content pair	low
+scion_o1	cGZMessageServer2	12	004F20C0	0093B776	GZFrame/Rizzo/source/GZMessage2.cpp	6 of 12 functions, by class or content pair	medium
+scion_o1	cGZPersistResourceKeyList	8	005061E0	00974F5B	GZFrame/Persist/GZPersist/source/GZPersistResKeyList.cpp	1 of 8 functions, by class or content pair	low
+scion_o1	cGZPersistResource	1	005FF100	005FF100	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZMessageServer	5	007D0410	009CC8E2	SC4000/SC4Lib/source/SC4ResponseCurve.cpp	1 of 5 functions, by class or content pair	low
+scion_o1	cGZApp	3	0087B0DC	00934104	GZFrame/Gonzo/source/GZApp.cpp	2 of 3 functions, by class or content pair	medium
+scion_o1	cGZCOMDirector	1	0087B1F6	0087B1F6	GZFrame/Gonzo/source/GZCOMDirector.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZCOM	3	0087B446	0098129C			
+scion_o1	cRZKeyboard	7	00891AD9	00891C52			
+scion_o1	cRZExceptionNotification	1	00892A51	00892A51	GZFrame/Rizzo/RizzoUnix/source/RZExceptionNotification.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZMessageQueue	11	008FDE8D	009406B5	GZFrame/Rizzo/source/GZMessage.cpp	9 of 11 functions, by class or content pair	medium
+scion_o1	RZStatics	1	0090DDF1	0090DDF1	GZFrame/Rizzo/source/RZCOMDirector.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZCOMDllDirector	2	0090DE02	0090DE43	GZFrame/Rizzo/source/RZCOMDirector.cpp	2 of 2 functions, by class or content pair	medium
+scion_o1	cRZDate	9	009126F3	00913113	GZFrame/Rizzo/source/RZDate.cpp	9 of 9 functions, by class or content pair	medium
+scion_o1	cGZDate	15	009128BF	00968B60	GZFrame/Rizzo/source/RZDate.cpp	14 of 15 functions, by class or content pair	medium
+scion_o1	cRZMessage2Standard	16	009132F3	009D858F	GZFrame/Rizzo/source/RZMessage.cpp	16 of 16 functions, by class or content pair	medium
+scion_o1	cRZRandom	2	00913667	0091386B	GZFrame/Rizzo/source/RZRandom.cpp	2 of 2 functions, by class or content pair	medium
+scion_o1	cRZCmdLine	4	00913E8A	0093E536	GZFrame/Rizzo/source/RZCmdLine.cpp	3 of 4 functions, by class or content pair	medium
+scion_o1	cRZVariant	1	00916649	00916649	GZFrame/Rizzo/source/RZVariant.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZFile	5	00918324	00918374	GZFrame/Rizzo/source/RZFile.cpp	5 of 5 functions, by class or content pair	medium
+scion_o1	RZFindFileUtil	2	0091ADD8	0091AE66			
+scion_o1	cRZDirectory	4	0091AE1E	0099CC80	GZFrame/Rizzo/source/RZDirectory.cpp	3 of 4 functions, by class or content pair	medium
+scion_o1	cRZSystemService	1	0091DD67	0091DD67	GZFrame/Rizzo/source/RZSysSer.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZThread	1	009205A0	009205A0	GZFrame/Rizzo/source/RZThread.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZThreadSignal	1	00920A1C	00920A1C	GZFrame/Rizzo/source/RZThreadSignal.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZIStream	3	0092B25B	0092B309	GZFrame/Rizzo/source/RZStream.cpp	3 of 3 functions, by class or content pair	medium
+scion_o1	cRZOStream	1	0092B294	0092B294	GZFrame/Rizzo/source/RZStream.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZNullIStream	3	0092B33F	0092B351	GZFrame/Rizzo/source/RZStream.cpp	3 of 3 functions, by class or content pair	medium
+scion_o1	cRZTextOStream	1	0092B355	0092B355	GZFrame/Rizzo/source/RZStream.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZOFStream	31	0092B42C	0092CE2D	GZFrame/Rizzo/source/RZStream.cpp	3 of 31 functions, by class or content pair	low
+scion_o1	cGZMessageQueue2	5	0092CFC1	0092D78B	GZFrame/Rizzo/source/GZMessage2.cpp	5 of 5 functions, by class or content pair	medium
+scion_o1	cRZHashStringCRCInitializer	1	00932F06	00932F06	GZFrame/Rizzo/source/RZHashString.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cGZPersistResourceFactory	4	0093FF03	0097553B	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	4 of 4 functions, by class or content pair	medium
+scion_o1	cGZDBSerialRecordAsIGZFile	9	0094C4B1	0096EC7C	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	9 of 9 functions, by class or content pair	medium
+scion_o1	cGZPersistDBRecord	5	0096D80C	009759C5			
+scion_o1	cGZPersistCacheStrategyBasic	5	0096F290	0097C452	GZFrame/Persist/GZPersist/source/GZPersistCacheStrategyBasic.cpp	4 of 5 functions, by class or content pair	medium
+scion_o1	cGZPersistResourceKeyFilterByType	1	00973194	00973194			
+scion_o1	GZResourceD	2	0097516B	00975309	GZFrame/Persist/GZPersist/source/GZResManCOMDirector.cpp	2 of 2 functions, by class or content pair	medium
+scion_o1	cGZPersistDBSegment	14	009756CF	00975982	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	14 of 14 functions, by class or content pair	medium
+scion_o1	cGZPersistDBSerialRecord	13	00975A78	00975C34	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	13 of 13 functions, by class or content pair	medium
+scion_o1	cGZKeyMessage	7	00995D62	009B2970	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	7 of 7 functions, by class or content pair	medium
+scion_o1	cGZDBWriteRecordPackedFile	1	009A1ADD	009A1ADD			
+scion_o1	cRZCriticalSection	1	009C2E3B	009C2E3B	GZFrame/Rizzo/source/RZCriticalSection.cpp	1 of 1 functions, by class or content pair	low
+scion_o1	cRZFastCompression3	4	00A6D962	00A6E193	GZFrame/Rizzo/source/RZFastCompression3.cpp	4 of 4 functions, by class or content pair	medium
+stlport453	locale_catalog	5	00407990	0063C4D0	[stlport453]/locale_catalog.obj	placed object	high
+stlport453	collate	2	00407A50	00423260	[stlport453]/collate.obj	placed object	high
+stlport453	dll_main	4	00407A80	00821680	[stlport453]/dll_main.obj	placed object	high
+stlport453	facets_byname	13	00407E10	0079FA90	[stlport453]/facets_byname.obj	placed object	high
+stlport453	fstream	6	00408A70	0092C686	[stlport453]/fstream.obj	placed object	high
+stlport453	istream	1	0044A4B0	0044A4B0	[stlport453]/istream.obj	placed object	high
+stlport453	ios	3	00463DF0	009B35A1	[stlport453]/ios.obj	placed object	high
+stlport453	num_get	2	004F6230	00578900	[stlport453]/num_get.obj	placed object	high
+stlport453	complex_io	5	005D16B0	00920C3F	[stlport453]/complex_io.obj	placed object	high
+stlport453	monetary	1	0079C9B0	0079C9B0	[stlport453]/monetary.obj	placed object	high
+stlport453_vc70	vc70_locale_impl	204	009DC730	00A6FB40	[stlport453]/vc70_locale_impl.obj	placed object	high
+stlport453_vc70	vc70_dll_main	38	009DC770	00A6F310	[stlport453]/vc70_dll_main.obj	placed object	high
+stlport453_vc70	vc70_ios	11	009E89D0	00A6FBF0	[stlport453]/vc70_ios.obj	placed object	high
+stlport453_vc70	vc70_fstream	73	009E89E0	00A6FD00	[stlport453]/vc70_fstream.obj	placed object	high
+stlport453_vc70	vc70_streambuf	10	009EAFD0	00A6FD30	[stlport453]/vc70_streambuf.obj	placed object	high
+stlport453_vc70	vc70_ctype	25	009EB310	009EB880	[stlport453]/vc70_ctype.obj	placed object	high
+stlport453_vc70	vc70_iostream	10	009EB8B0	00A6FDA0	[stlport453]/vc70_iostream.obj	placed object	high
+stlport453_vc70	vc70_numpunct	12	009EC140	00A6FE70	[stlport453]/vc70_numpunct.obj	placed object	high
+stlport453_vc70	vc70_monetary	23	009EC1A0	00A6FEB0	[stlport453]/vc70_monetary.obj	placed object	high
+stlport453_vc70	vc70_codecvt	9	009EC320	009EC440	[stlport453]/vc70_codecvt.obj	placed object	high
+stlport453_vc70	vc70_collate	10	009EC4B0	009EC750	[stlport453]/vc70_collate.obj	placed object	high
+stlport453_vc70	vc70_num_get	3	009EC780	009EC890	[stlport453]/vc70_num_get.obj	placed object	high
+stlport453_vc70	vc70_num_put	5	009EC8E0	009ECAB0	[stlport453]/vc70_num_put.obj	placed object	high
+stlport453_vc70	vc70_time_facets	3	009ECAF0	009ED150	[stlport453]/vc70_time_facets.obj	placed object	high
+stlport453_vc70	vc70_num_get_float	10	009ED300	009EDC80	[stlport453]/vc70_num_get_float.obj	placed object	high
+stlport453_vc70	vc70_messages	17	009EDF30	00A6FED0	[stlport453]/vc70_messages.obj	placed object	high
+stlport453_vc70	vc70_num_put_float	8	009EE1E0	009EE780	[stlport453]/vc70_num_put_float.obj	placed object	high
+stlport453_vc70	vc70_stdio_streambuf	11	009EE860	009EEB20	[stlport453]/vc70_stdio_streambuf.obj	placed object	high
+z	crc32	1	00A2E170	00A2E170	[gimex]/png/crc32.c	placed object and compile record	high
+z	deflate	13	00A320C0	00A331A0	[gimex]/png/deflate.c	placed object and compile record	high
+z	inflate	5	00A33690	00A33870	[gimex]/png/inflate.c	placed object and compile record	high
+z	trees	20	00A38380	00A44CF0	[gimex]/png/trees.c	placed object and compile record	high
+z	zutil	1	00A42860	00A42860	[gimex]/png/zutil.c	placed object and compile record	high
+z	adler32	1	00A42880	00A42880	[gimex]/png/adler32.c	placed object and compile record	high
+z	infblock	4	00A44D90	00A45DE0	[gimex]/png/infblock.c	placed object and compile record	high
+z	infcodes	3	00A54600	00A55130	[gimex]/png/infcodes.c	placed object and compile record	high
+z	infutil	1	00A55150	00A55150	[gimex]/png/infutil.c	placed object and compile record	high
+z	inftrees	4	00A552B0	00A55CD0	[gimex]/png/inftrees.c	placed object and compile record	high
+z	inffast	1	00A57DF0	00A57DF0	[gimex]/png/inffast.c	placed object and compile record	high

@@ -57,15 +57,22 @@ def anchors():
     for i, (src, lib, _) in enumerate(MODULES):
         if src.startswith(('png\\', 'jpeg\\')) or lib == 'libircmt':
             idx[stem(src)] = i
-    out = {}
+    placed = []
     for l in open(os.path.join(D, 'reconstruction', 'place', 'libs', 'ranges.txt')):
         m = re.match(r'([0-9A-F]{8}) ([0-9A-F]+) text\s+#\s+(\S+) ([^:]+):', l)
         if not m or m.group(3) not in PLACED_LIBS:
             continue
         va, size, name = int(m.group(1), 16), int(m.group(2), 16), ALIAS.get(m.group(4), m.group(4))
         if REGION[0] <= va < REGION[1] and name in idx:
-            a, b = out.get(idx[name], (va, va + size))
-            out[idx[name]] = (min(a, va), max(b, va + size))
+            placed.append((va, va + size, idx[name]))
+    placed.sort()
+    out = {}
+    for i, (a, b, mod) in enumerate(placed):
+        # one function inside another object is that object's: two objects have the same code (A38380, in jcmarker and trees)
+        if 0 < i < len(placed) - 1 and placed[i - 1][2] == placed[i + 1][2] != mod:
+            continue
+        first, last = out.get(mod, (a, b))
+        out[mod] = (min(first, a), max(last, b))
     return out
 
 
