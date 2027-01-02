@@ -1,17 +1,19 @@
-#include "cS3DVector3.h"
+#include "cSC4TrafficAutomaton.h"
 #pragma intrinsic(sqrt)
+
 extern const float DAT_00b0a07c_0054EA80;
 extern const float DAT_00a9bcd8_54EA80;
-struct N54_0054EA80 { char unknown_0x00[0x40]; cS3DVector3 pos; void F(const cS3DVector3 &in, cS3DVector3 &out); };
+
 #pragma code_seg(".text$0054EA80")
-void N54_0054EA80::F(const cS3DVector3 &in, cS3DVector3 &out)
+void cSC4TrafficAutomaton::UpdateOrientation(const cS3DVector3 &newPosition, float *newDirection)
 {
-    cS3DVector3 d(in.x - pos.x, in.y - pos.y, in.z - pos.z);
-    float len = d.Length();
-    if (len <= DAT_00a9bcd8_54EA80) {
-        out.y = 0.0f; out.x = 0.0f; out.z = 1.0f;
+    cS3DVector3 offset(newPosition.x - position.x, newPosition.y - position.y, newPosition.z - position.z);
+    float length = offset.Length();
+    cS3DVector3 &result = *reinterpret_cast<cS3DVector3 *>(newDirection);
+    if (length <= DAT_00a9bcd8_54EA80) {
+        result.y = 0.0f; result.x = 0.0f; result.z = 1.0f;
         return;
     }
-    float inv = DAT_00b0a07c_0054EA80 / len; out = d * inv;
+    float scale = DAT_00b0a07c_0054EA80 / length; result = offset * scale;
 }
 #pragma code_seg()

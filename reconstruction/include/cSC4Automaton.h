@@ -20,7 +20,11 @@
 class cIGZCommandParameterSet;
 class cISC4GameDataRegistry;
 class cISC4LightingManager;
+class cISC4NetworkOccupant;
 class cISC4VisualEffect;
+class cSC4DynamicParticle;
+class cSC4DynamicParticleSystem;
+class cSC4TrafficEffect;
 class cSC4AutomataManager;
 class cSC4Automaton;
 class cSC4OccupantGroupTemplate;
@@ -170,12 +174,12 @@ public:
 class tAutomataStatePlummet : public tAutomataState
 {
 public:
-	float field_0x28;
-	float field_0x2c;
-	float startSlope;                             // +0x30, height part of the direction
-	float duration;                               // +0x34
-	float field_0x38;
-	uint32_t field_0x3c;
+	float fallSpeed;                              // +0x28, per millisecond; this one and the next ones: cSC4Vehicle::DoPlummetTick() (0x0055E1F0)
+	float rockSpeed;                              // +0x2c, changes its sign at each end
+	float startSlope;                             // +0x30, height part of the direction, it rocks about this value
+	float rockTime;                               // +0x34, milliseconds left before it falls
+	float sinkTime;                               // +0x38, milliseconds left before it goes away in the water
+	cISC4VisualEffect *splash;                    // +0x3c, counted
 };
 
 // State 0xf (0x30 bytes), DoPlopJumpTick().
@@ -199,18 +203,21 @@ public:
 class tAutomataStatePlayerDrive : public tAutomataState
 {
 public:
-	float field_0x28;
-	float field_0x2c;
-	float field_0x30;
-	float field_0x34;
+	float field_0x28;                             // +0x28, throttle of a vehicle, 0x0055C600; pitch of a helicopter, 0x005399D0
+	float field_0x2c;                             // +0x2c, speed that a vehicle goes to, 0x0055EA20; throttle or brake of an airplane, 0x00501080; lift of a helicopter
+	float field_0x30;                             // +0x30, 0 for a vehicle and an airplane, -100 for a helicopter
+	float field_0x34;                             // +0x34, greatest speed of a vehicle from its automata group, 1 when the group has no drive parameters, 0x0055B6D0; 1 for an airplane, 100 for a helicopter
 	cS3DVector3 driveDirection;                   // +0x38, starts as the direction of the automaton
 	cS3DVector3 rearPosition;                     // +0x44, starts half a radius behind the position
 	cS3DVector3 previousDirection;                // +0x50
-	float field_0x5c;
-	float field_0x60;
-	char pad_0x64[0x10];
-	float field_0x74;
-	char pad_0x78[4];
+	float field_0x5c;                             // +0x5c, turn angle of a vehicle, 0x0055C600; roll that the controls of an airplane or a helicopter ask for
+	uint32_t damage;                              // +0x60, 0x0055F3F0 compares it with the hit points of the automata group
+	cSC4TrafficEffect *trafficEffect;             // +0x64, effect in the cSC4TrafficEffectManager of the automata manager, HandleExitState() stops it
+	cSC4TrafficEffect *accident;                  // +0x68, another effect there, set when the damage is too much (0x0055F3F0)
+	cSC4DynamicParticleSystem *particleSystem;    // +0x6c, the shared particle system, counted by its users, cSC4TrafficAutomaton::HandleEnterState() gets it
+	cSC4DynamicParticle *particle;                // +0x70, particle in that system
+	cISC4VisualEffect *effect;                    // +0x74, counted, udriveit_injured or udriveit_crash, 0x0055F3F0, HandleExitState() stops and releases it
+	cISC4NetworkOccupant *lastFlaggedOccupant;    // +0x78, counted, the last piece of network with the flag 0x80000, 0x0055C030
 	float commandTimes[13];                       // +0x7c, time since each command, -1 when it is not given, DoPlayerDriveTick()
 	char pad_0xb0[0x34];
 	bool field_0xe4[13];
@@ -226,7 +233,7 @@ public:
 	uint32_t field_0x214;
 	uint32_t field_0x218;
 	cS3DVector3 field_0x21c;                      // +0x21c, for a helicopter the place its search light points at
-	bool field_0x228;
+	bool offRoad;                                 // +0x228, 0x0054AAE0
 	bool field_0x229;
 	int32_t field_0x22c;
 	int32_t field_0x230;

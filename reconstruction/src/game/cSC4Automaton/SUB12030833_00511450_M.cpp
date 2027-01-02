@@ -35,12 +35,12 @@ bool cSC4Automaton::HandleEnterState(tAutomataState *state)
 		case 0xe:
 		{
 			tAutomataStatePlummet *plummet = static_cast<tAutomataStatePlummet *>(state);
-			plummet->field_0x38 = 0.0f;
-			plummet->duration = (float)(DAT_00b21d78.RandomDoubleRangeUniform(1.0, 2.5) * 1000.0);
+			plummet->sinkTime = 0.0f;
+			plummet->rockTime = (float)(DAT_00b21d78.RandomDoubleRangeUniform(1.0, 2.5) * 1000.0);
 			plummet->startSlope = direction.y;
-			plummet->field_0x28 = -15.0f * 0.0002777778f;
-			plummet->field_0x2c = 0.5f;
-			plummet->field_0x3c = 0;
+			plummet->fallSpeed = -15.0f * 0.0002777778f;
+			plummet->rockSpeed = 0.5f;
+			plummet->splash = 0;
 			break;
 		}
 		case 0x10:
@@ -54,8 +54,8 @@ bool cSC4Automaton::HandleEnterState(tAutomataState *state)
 			drive->field_0x2c = 0.0f;
 			drive->field_0x214 = 0;
 			drive->field_0x218 = 0;
-			drive->field_0x228 = false;
-			drive->field_0x60 = 0.0f;
+			drive->offRoad = false;
+			drive->damage = 0;
 			drive->field_0x229 = false;
 			drive->field_0x22c = -1;
 			drive->field_0x230 = -1;
@@ -81,7 +81,7 @@ bool cSC4Automaton::HandleEnterState(tAutomataState *state)
 				drive->keepEffect[i] = false;
 			}
 			drive->commandTimes[4] = 0.0f;
-			drive->field_0x74 = 0.0f;
+			drive->effect = 0;
 			break;
 		}
 		case 0x14:

@@ -1,40 +1,26 @@
-// 0054D8D0: FP1 V3 dir table; dot written d.x*p.x + p.y*d.y + d.z*p.z (operand order inside the middle product decides sum order)
-#include "cS3DVector3.h"
-#define P54_0054D8D0(n) virtual void p##n();
-struct Obj54_0054D8D0 {
-    P54_0054D8D0(0) P54_0054D8D0(1) P54_0054D8D0(2) P54_0054D8D0(3) P54_0054D8D0(4) P54_0054D8D0(5) P54_0054D8D0(6) P54_0054D8D0(7) P54_0054D8D0(8) P54_0054D8D0(9)
-    P54_0054D8D0(10) P54_0054D8D0(11) P54_0054D8D0(12) P54_0054D8D0(13) P54_0054D8D0(14) P54_0054D8D0(15) P54_0054D8D0(16) P54_0054D8D0(17) P54_0054D8D0(18) P54_0054D8D0(19)
-    P54_0054D8D0(20) P54_0054D8D0(21) P54_0054D8D0(22) P54_0054D8D0(23) P54_0054D8D0(24) P54_0054D8D0(25) P54_0054D8D0(26) P54_0054D8D0(27) P54_0054D8D0(28) P54_0054D8D0(29)
-    P54_0054D8D0(30) P54_0054D8D0(31) P54_0054D8D0(32) P54_0054D8D0(33) P54_0054D8D0(34) P54_0054D8D0(35) P54_0054D8D0(36) P54_0054D8D0(37) P54_0054D8D0(38) P54_0054D8D0(39)
-    P54_0054D8D0(40) P54_0054D8D0(41) P54_0054D8D0(42) P54_0054D8D0(43) P54_0054D8D0(44) P54_0054D8D0(45) P54_0054D8D0(46) P54_0054D8D0(47) P54_0054D8D0(48) P54_0054D8D0(49)
-    P54_0054D8D0(50) P54_0054D8D0(51) P54_0054D8D0(52)
-    virtual bool Allowed(int dir, int mask, unsigned char i);
-};
-struct C54_0054D8D0 {
-    unsigned char unknown_0x00[0x1f7];
-    unsigned char flags;
-    int F(Obj54_0054D8D0* o, cS3DVector3* p, unsigned char* out, char check);
-};
+// 0054D8D0: the dot product is written d.x*p.x + p.y*d.y + d.z*p.z (operand order inside the middle product decides sum order)
+#include "cSC4TrafficAutomaton.h"
+
 #pragma code_seg(".text$0054D8D0")
-int C54_0054D8D0::F(Obj54_0054D8D0* o, cS3DVector3* p, unsigned char* out, char check)
+int32_t cSC4TrafficAutomaton::GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, bool onlyConnected)
 {
-    cS3DVector3 d[4];
-    d[0] = cS3DVector3(-1.0f, 0.0f, 0.0f);
-    d[1] = cS3DVector3(0.0f, 0.0f, -1.0f);
-    d[2] = cS3DVector3(1.0f, 0.0f, 0.0f);
-    d[3] = cS3DVector3(0.0f, 0.0f, 1.0f);
+    cS3DVector3 directions[4];
+    directions[0] = cS3DVector3(-1.0f, 0.0f, 0.0f);
+    directions[1] = cS3DVector3(0.0f, 0.0f, -1.0f);
+    directions[2] = cS3DVector3(1.0f, 0.0f, 0.0f);
+    directions[3] = cS3DVector3(0.0f, 0.0f, 1.0f);
     float best = -2.0f;
-    *out = 0xff;
-    for (unsigned char i = 0; i < 4; i++)
+    edge = 0xff;
+    for (uint8_t i = 0; i < 4; i++)
     {
-        float v = d[i].x * p->x + p->y * d[i].y + d[i].z * p->z;
-        if (v > best && (!check || o->Allowed(flags & 0xf, 0xff, i)))
+        float cosine = directions[i].x * vector.x + vector.y * directions[i].y + directions[i].z * vector.z;
+        if (cosine > best && (!onlyConnected || occupant->PathConnectionExists((pathKey >> 24) & 0xf, 0xff, i)))
         {
-            *out = i;
-            best = v;
+            edge = i;
+            best = cosine;
         }
     }
-    if (*out != 0xff && best >= 0.6f)
+    if (edge != 0xff && best >= 0.6f)
         return 1;
     return 0;
 }

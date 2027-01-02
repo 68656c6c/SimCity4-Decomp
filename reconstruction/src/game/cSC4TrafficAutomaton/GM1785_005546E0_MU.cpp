@@ -1,14 +1,7 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V8 V4 V4
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-#define FLD_005546E0(T,p,o) (*(T*)((char*)(p)+(o)))
-#define GV(T,a) (*(T*)(a))
+#include "cSC4TrafficAutomaton.h"
+
 struct OD_005546E0 {
-    int a0, a4, a8, ac, a10; float a14, a18, a1c, a20, a24, a28, a2c; int a30, a34; float a38;
+    float a0, a4; int a8, ac; float a10; float a14, a18, a1c, a20, a24, a28, a2c; int a30, a34; float a38;
     unsigned char b3c;
     char pad_0x3d[3];
     float a40, a44; int a48, a4c, a50, a54, a58; float a5c;
@@ -16,40 +9,35 @@ struct OD_005546E0 {
 };
 extern int DAT_00a952e0_005546E0;
 struct EM_005546E0 { int FUN_00554160(int, int, int, void *); };
-struct S174_005546E0 { char unknown_0x00[0xab8]; EM_005546E0 em; };
+class cSC4TrafficAutomataManager
+{
+public:
+    char pad_0x000[0xab8];
+    EM_005546E0 em;
+};
 struct PS_005546E0 { int FUN_00584250(OD_005546E0 *, int); };
 int FUN_00585110_005546E0();
-struct DQ1_005546E0 { void FUN_006db440(); };
-struct DQ2_005546E0 { void FUN_00554280(); };
 struct ARC_005546E0 { unsigned FUN_0054db10(void *); };
-struct IW_005546E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual char s8(int); virtual char s9(int); };
-struct TA_005546E0 {
-    V4 V1 virtual void *s5_005546E0(); V16 V8 virtual void s30_005546E0(int, int); V4 V1 virtual void s36_005546E0(int, float); V64 V64 V8 V1 virtual S174_005546E0 *s174_005546E0();
-    char HandleEnterState(char *st);
-    char HandleEnterState_00511450_005546E0(char *st);
-};
 #pragma code_seg(".text$005546E0")
-char TA_005546E0::HandleEnterState(char *st)
+bool cSC4TrafficAutomaton::HandleEnterState(tAutomataState *state)
 {
-    if (st) {
-        switch (FLD_005546E0(int, st, 4)) {
+    if (state) {
+        switch (state->stateType) {
         case 0x1e:
-            s36_005546E0(0, 0.5f);
+            SetSpeed(0.0f, 0.5f);
             break;
         case 0x10: {
-            void *a = s5_005546E0();
-            S174_005546E0 *p = s174_005546E0();
-            FLD_005546E0(int, st, 0x64) = p->em.FUN_00554160(0, 0, 5, a);
-            FLD_005546E0(int, st, 0x6c) = FUN_00585110_005546E0();
-            if (FLD_005546E0(int, st, 0x6c)) {
+            tAutomataStatePlayerDrive *drive = static_cast<tAutomataStatePlayerDrive *>(state);
+            cISC4Occupant *occupant = AsOccupant();
+            cSC4TrafficAutomataManager *manager = GetTrafficAutomataManager();
+            drive->trafficEffect = reinterpret_cast<cSC4TrafficEffect *>(manager->em.FUN_00554160(0, 0, 5, occupant));
+            drive->particleSystem = reinterpret_cast<cSC4DynamicParticleSystem *>(FUN_00585110_005546E0());
+            if (drive->particleSystem) {
                 OD_005546E0 d;
                 d.FUN_0054e380();
-                d.a0 = FLD_005546E0(int, this, 0x40);
-                d.a4 = FLD_005546E0(int, this, 0x48);
-                d.a10 = FLD_005546E0(int, this, 0x44);
+                d.a0 = position.x;
+                d.a4 = position.z;
+                d.a10 = position.y;
                 d.a14 = 0.0f;
                 d.a18 = 0.0f;
                 d.a1c = 0.0f;
@@ -62,23 +50,23 @@ char TA_005546E0::HandleEnterState(char *st)
                 d.a5c = 0.0f;
                 d.a40 = 0.0f;
                 d.a44 = 0.0f;
-                FLD_005546E0(int, st, 0x70) = FLD_005546E0(PS_005546E0 *, st, 0x6c)->FUN_00584250(&d, 0);
+                drive->particle = reinterpret_cast<cSC4DynamicParticle *>(reinterpret_cast<PS_005546E0 *>(drive->particleSystem)->FUN_00584250(&d, 0));
             }
-            s30_005546E0(0x40, 0);
-            ((DQ1_005546E0 *)((char *)this + 0x22c))->FUN_006db440();
-            ((DQ2_005546E0 *)((char *)this + 0x204))->FUN_00554280();
-            HandleEnterState_00511450_005546E0(st);
-            IW_005546E0 **w = (IW_005546E0 **)((char *)this + 0x1ec);
-            if (*w && (*w)->s9(0x403c1004)) {
-                if ((*w)->s8(0x80000))
-                    ((ARC_005546E0 *)(st + 0x78))->FUN_0054db10(w);
-                FLD_005546E0(char, st, 0x228) = 0;
-                FLD_005546E0(int, st, 0x8c) = DAT_00a952e0_005546E0;
+            SetAutomataFlag(0x40, false);
+            route.clear();
+            lookahead.clear();
+            cSC4Automaton::HandleEnterState(state);
+            if (networkOccupant && networkOccupant->HasAnyNetworkFlag(0x403c1004)) {
+                if (networkOccupant->HasNetworkFlag(0x80000))
+                    reinterpret_cast<ARC_005546E0 *>(&drive->lastFlaggedOccupant)->FUN_0054db10(&networkOccupant);
+                drive->offRoad = false;
+                // the float -1, "not given"; copied as an integer, like the original does
+                reinterpret_cast<int &>(drive->commandTimes[4]) = DAT_00a952e0_005546E0;
             }
             break;
         }
         }
     }
-    return HandleEnterState_00511450_005546E0(st);
+    return cSC4Automaton::HandleEnterState(state);
 }
 #pragma code_seg()
