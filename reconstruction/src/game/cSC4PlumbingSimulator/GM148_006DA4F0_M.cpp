@@ -1,25 +1,35 @@
-struct G148_S_006DA4F0 {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void W32(int v); virtual void W32b(int v);
-};
-struct G148_D_006DA4F0 { int f[12]; };
-void __cdecl G148_Tail_005D99A0(G148_S_006DA4F0*, int);
-struct G148_C_006DA4F0 {
-    bool F(G148_S_006DA4F0* s, G148_D_006DA4F0* d);
-};
-#pragma code_seg(".text$006DA4F0")
-bool G148_C_006DA4F0::F(G148_S_006DA4F0* s, G148_D_006DA4F0* d)
+#include "cIGZOStream.h"
+#include "cISC4Occupant.h"
+#include "cSC4PlumbingSimulator.h"
+#include "SC4LoadSave.h"
+
+class cSC4PlumbingSimulator_006DA4F0 : public cSC4PlumbingSimulator
 {
-    s->W32(d->f[0]);
-    s->W32(d->f[1]);
-    s->W32(d->f[2]);
-    s->W32(d->f[3]);
-    s->W32(d->f[4]);
-    s->W32(d->f[5]);
-    s->W32b(d->f[7]);
-    s->W32b(d->f[8]);
-    G148_Tail_005D99A0(s, d->f[11]);
-    return true;
+public:
+	struct WaterProducer
+	{
+		int32_t field_0x00, field_0x04, field_0x08, field_0x0c, field_0x10, field_0x14;
+		char pad_0x18[4];
+		uint32_t field_0x1c, field_0x20;
+		char pad_0x24[8];
+		cISC4Occupant *occupant;   // +0x2c
+	};
+
+	bool WriteWaterProducer(cIGZOStream &stream, const WaterProducer &producer) const;
+};
+
+#pragma code_seg(".text$006DA4F0")
+bool cSC4PlumbingSimulator_006DA4F0::WriteWaterProducer(cIGZOStream &stream, const WaterProducer &producer) const
+{
+	stream.SetSint32(producer.field_0x00);
+	stream.SetSint32(producer.field_0x04);
+	stream.SetSint32(producer.field_0x08);
+	stream.SetSint32(producer.field_0x0c);
+	stream.SetSint32(producer.field_0x10);
+	stream.SetSint32(producer.field_0x14);
+	stream.SetUint32(producer.field_0x1c);
+	stream.SetUint32(producer.field_0x20);
+	SC4WriteGZSerializable(stream, producer.occupant);
+	return true;
 }
 #pragma code_seg()

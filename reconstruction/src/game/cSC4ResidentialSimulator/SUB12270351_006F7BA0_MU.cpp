@@ -1,9 +1,8 @@
 #include "cIGZIStream.h"
 #include "cSC4ResidentialSimulator.h"
+#include "SC4LoadSave.h"
 // Reads the saved data of one budget department (006F7BA0). Member names are inferred from use;
 // before version 5 (member +0x10: version 6) the fractions were saved as percentages.
-bool __cdecl SC4ReadGZSerializable_006F7BA0(cIGZIStream &stream, uint32_t interfaceID, void **object, bool);   // 0x005D9730
-
 #pragma code_seg(".text$006F7BA0")
 bool cSC4ResidentialSimulator::ReadDepartmentData(cIGZIStream &stream, tDepartmentData &data, uint16_t version)
 {
@@ -39,8 +38,8 @@ bool cSC4ResidentialSimulator::ReadDepartmentData(cIGZIStream &stream, tDepartme
 	}
 	stream.GetUint8(reinterpret_cast<uint8_t &>(data.isOnStrike));
 	stream.GetSint32(data.strikeStart);
-	SC4ReadGZSerializable_006F7BA0(stream, 0x223e2b67, reinterpret_cast<void **>(&data.budgets[0]), false);
-	SC4ReadGZSerializable_006F7BA0(stream, 0x223e2b67, reinterpret_cast<void **>(&data.budgets[1]), false);
+	SC4ReadGZSerializable(stream, 0x223e2b67, reinterpret_cast<void **>(&data.budgets[0]), false);
+	SC4ReadGZSerializable(stream, 0x223e2b67, reinterpret_cast<void **>(&data.budgets[1]), false);
 	if (version >= 5)
 	{
 		stream.GetFloat32(value);

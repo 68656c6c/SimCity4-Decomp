@@ -1,96 +1,123 @@
+#include <vector>
 #include "cIGZOStream.h"
-struct WA_00725E80_00725E80 { int a, b, c; };
-struct WB_00725E80_00725E80 { int a, b, c; };
-struct WC_00725E80_00725E80 { int a, b, c, d; };
-struct WD_00725E80_00725E80 { char d[0x30]; };
-struct WE_00725E80_00725E80 { int a, b; };
-struct WF_00725E80_00725E80 { char d[0x18]; };
-struct WV_00725E80_00725E80 { WC_00725E80_00725E80 *b, *e, *c; int size() const { return e - b; } WC_00725E80_00725E80& operator[](int i) { return b[i]; } };
-cIGZOStream& operator<<(cIGZOStream&, const WA_00725E80_00725E80&);
-cIGZOStream& operator<<(cIGZOStream&, const WB_00725E80_00725E80&);
-cIGZOStream& operator<<(cIGZOStream&, const WC_00725E80_00725E80&);
-cIGZOStream& operator<<(cIGZOStream&, const WD_00725E80_00725E80&);
-cIGZOStream& operator<<(cIGZOStream&, const WE_00725E80_00725E80&);
-cIGZOStream& operator<<(cIGZOStream&, const WF_00725E80_00725E80&);
-struct cSC4WeatherSimulator_00725E80_00725E80 {
-    char unknown_0x00[0x20];
-    long i20, i24;
-    float f28, f2c, f30, f34, f38, f3c;
-    long i40, i44, i48, i4c, i50, i54;
-    float f58, f5c, f60, f64;
-    WA_00725E80_00725E80 a68;
-    WB_00725E80_00725E80 b74;
-    WV_00725E80_00725E80 v80;
-    WD_00725E80_00725E80 d8c;
-    long ibc, ic0;
-    float fc4, fc8, fcc;
-    WA_00725E80_00725E80 ad0, adc;
-    float fe8, fec, ff0, ff4, ff8, ffc, f100;
-    unsigned long u104;
-    int pad108;
-    float f10c;
-    WE_00725E80_00725E80 e110; float f118;
-    WE_00725E80_00725E80 e11c; float f124;
-    WE_00725E80_00725E80 e128; float f130;
-    WE_00725E80_00725E80 e134;
-    WF_00725E80_00725E80 f13c;
-    long i154;
-    bool Write(cIGZOStream &s);
-};
-#pragma code_seg(".text$00725E80")
-bool cSC4WeatherSimulator_00725E80_00725E80::Write(cIGZOStream &s)
+#include "cRZRandom.h"
+#include "cRZRect.h"
+#include "cS3DVector2.h"
+#include "cSC4WeatherSimulator.h"
+#include "RandomIterator.h"
+#include "SC4LoadSave.h"
+
+class cSC4WeatherSimulator_00725E80 : public cSC4WeatherSimulator
 {
-    s.SetUint16(2);
-    s.SetSint32(i20);
-    s.SetSint32(i24);
-    s.SetFloat32(f28);
-    s.SetFloat32(f2c);
-    s.SetFloat32(f30);
-    s.SetFloat32(f34);
-    s.SetFloat32(f38);
-    s.SetFloat32(f3c);
-    s.SetSint32(i40);
-    s.SetSint32(i44);
-    s.SetSint32(i48);
-    s.SetSint32(i4c);
-    s.SetSint32(i50);
-    s.SetSint32(i54);
-    s.SetFloat32(f58);
-    s.SetFloat32(f5c);
-    s.SetFloat32(f60);
-    s.SetFloat32(f64);
-    s << a68;
-    s << b74;
-    s.SetUint32(v80.size());
-    int n = v80.size();
-    for (int i = 0; i < n; i++)
-        s << v80[i];
-    s << d8c;
-    s.SetSint32(ibc);
-    s.SetSint32(ic0);
-    s.SetFloat32(fc4);
-    s.SetFloat32(fc8);
-    s.SetFloat32(fcc);
-    s << ad0;
-    s << adc;
-    s.SetFloat32(fe8);
-    s.SetFloat32(fec);
-    s.SetFloat32(ff0);
-    s.SetFloat32(ff4);
-    s.SetFloat32(ff8);
-    s.SetFloat32(ffc);
-    s.SetFloat32(f100);
-    s.SetUint32(u104);
-    s.SetFloat32(f10c);
-    s << e110;
-    s.SetFloat32(f118);
-    s << e11c;
-    s.SetFloat32(f124);
-    s << e128;
-    s.SetFloat32(f130);
-    s << e134;
-    s << f13c;
-    s.SetSint32(i154);
-    return !s.GetError();
+public:
+	virtual bool Write(cIGZOStream &stream);
+
+private:
+	char pad_0x10[0x1c];
+	int32_t field_0x2c;
+	int32_t field_0x30;
+	float field_0x34;
+	float field_0x38;
+	float field_0x3c;
+	float field_0x40;
+	float field_0x44;
+	float field_0x48;
+	int32_t field_0x4c;
+	int32_t field_0x50;
+	int32_t field_0x54;
+	int32_t field_0x58;
+	int32_t field_0x5c;
+	int32_t field_0x60;
+	float field_0x64;
+	float field_0x68;
+	float field_0x6c;
+	float field_0x70;
+	std::vector<std::vector<uint8_t> > rows_0x74;
+	std::vector<std::vector<bool> > rows_0x80;
+	std::vector<cRZRect> rects;   // +0x8c
+	RandomIterator iterator;   // +0x98
+	int32_t field_0xc8;
+	int32_t field_0xcc;
+	float field_0xd0;
+	float field_0xd4;
+	float field_0xd8;
+	std::vector<std::vector<uint8_t> > rows_0xdc;
+	std::vector<std::vector<uint8_t> > rows_0xe8;
+	float field_0xf4;
+	float field_0xf8;
+	float field_0xfc;
+	float field_0x100;
+	float field_0x104;
+	float field_0x108;
+	float field_0x10c;
+	uint32_t field_0x110;
+	char pad_0x114[0x4];
+	float field_0x118;
+	cS3DVector2 vector_0x11c;
+	float field_0x124;
+	cS3DVector2 vector_0x128;
+	float field_0x130;
+	cS3DVector2 vector_0x134;
+	float field_0x13c;
+	cS3DVector2 vector_0x140;
+	cRZRandom random;   // +0x148
+	int32_t field_0x160;
+};
+
+#pragma code_seg(".text$00725E80")
+bool cSC4WeatherSimulator_00725E80::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(2);
+	stream.SetSint32(field_0x2c);
+	stream.SetSint32(field_0x30);
+	stream.SetFloat32(field_0x34);
+	stream.SetFloat32(field_0x38);
+	stream.SetFloat32(field_0x3c);
+	stream.SetFloat32(field_0x40);
+	stream.SetFloat32(field_0x44);
+	stream.SetFloat32(field_0x48);
+	stream.SetSint32(field_0x4c);
+	stream.SetSint32(field_0x50);
+	stream.SetSint32(field_0x54);
+	stream.SetSint32(field_0x58);
+	stream.SetSint32(field_0x5c);
+	stream.SetSint32(field_0x60);
+	stream.SetFloat32(field_0x64);
+	stream.SetFloat32(field_0x68);
+	stream.SetFloat32(field_0x6c);
+	stream.SetFloat32(field_0x70);
+	stream << rows_0x74;
+	stream << rows_0x80;
+	stream.SetUint32(rects.size());
+	int32_t rectCount = rects.size();
+	for (int32_t i = 0; i < rectCount; i++)
+		stream << rects[i];
+	stream << iterator;
+	stream.SetSint32(field_0xc8);
+	stream.SetSint32(field_0xcc);
+	stream.SetFloat32(field_0xd0);
+	stream.SetFloat32(field_0xd4);
+	stream.SetFloat32(field_0xd8);
+	stream << rows_0xdc;
+	stream << rows_0xe8;
+	stream.SetFloat32(field_0xf4);
+	stream.SetFloat32(field_0xf8);
+	stream.SetFloat32(field_0xfc);
+	stream.SetFloat32(field_0x100);
+	stream.SetFloat32(field_0x104);
+	stream.SetFloat32(field_0x108);
+	stream.SetFloat32(field_0x10c);
+	stream.SetUint32(field_0x110);
+	stream.SetFloat32(field_0x118);
+	stream << vector_0x11c;
+	stream.SetFloat32(field_0x124);
+	stream << vector_0x128;
+	stream.SetFloat32(field_0x130);
+	stream << vector_0x134;
+	stream.SetFloat32(field_0x13c);
+	stream << vector_0x140;
+	stream << random;
+	stream.SetSint32(field_0x160);
+	return !stream.GetError();
 }
 #pragma code_seg()

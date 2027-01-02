@@ -1,63 +1,71 @@
-typedef unsigned short ushort; typedef unsigned int uint;
-struct St_006A3C50 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void s7(ushort*); virtual void vfn_0x20(); virtual void s9(uint*); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void s12(void*);
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual void vfn_0x44();
-    virtual char s18(); };
-struct DM_006A3C50 { int* FUN_00497a00(uint* key); };
-struct FM_006A3C50 { int* FUN_006a3170(uint* key); };
-struct DS_006A3C50 {
-  char pad_u1[4]; char f4; char pad_0x5[0x20 - 5]; FM_006A3C50 f20; char pad_0x21[0x48 - 0x21]; DM_006A3C50 f48; char pad_0x49[0x98 - 0x49];
-  int f98; int f9c; int fa0; int fa4;
-  char Read(St_006A3C50* s);
-};
-char FUN_005d9730_006A3C50(St_006A3C50* s, uint id, int* p, int z);
-#pragma code_seg(".text$006A3C50")
-char DS_006A3C50::Read(St_006A3C50* s)
+#include <map>
+#include "cIGZIStream.h"
+#include "cSC4DemandSimulator.h"
+#include "SC4LoadSave.h"
+
+class cSC4DemandSimulator_006A3C50 : public cSC4DemandSimulator
 {
-  char r = 0;
-  if (!s->s18()) {
-    ushort ver;
-    s->s7(&ver);
-    if (ver > 2)
-      return 0;
-    f4 = 1;
-    if (ver < 2) {
-      uint u;
-      s->s9(&u);
-      s->s9(&u);
-      s->s9(&u);
-      s->s9(&u);
-    }
-    uint t;
-    s->s12(&f98);
-    s->s12(&f9c);
-    s->s12(&fa0);
-    s->s12(&fa4);
-    s->s9(&t);
-    uint i;
-    for (i = 0; i < t; i++) {
-      uint key;
-      s->s9(&key);
-      int d = 0;
-      FUN_005d9730_006A3C50(s, 0x797a4e8, &d, 0);
-      *f48.FUN_00497a00(&key) = d;
-    }
-    s->s9(&t);
-    for (i = 0; i < t; i++) {
-      uint key;
-      int val;
-      s->s9(&key);
-      s->s12(&val);
-      *f20.FUN_006a3170(&key) = val;
-    }
-    r = s->s18() == 0;
-  }
-  return r;
+public:
+	virtual bool Read(cIGZIStream &stream);
+
+private:
+	bool isLoaded;   // +0x0c
+	char pad_0x0d[0x1b];
+	std::map<uint32_t, float> values;   // +0x28
+	char pad_0x34[0x1c];
+	std::map<uint32_t, cIGZUnknown *> demands;   // +0x50
+	char pad_0x5c[0x44];
+	float field_0xa0;
+	float field_0xa4;
+	float field_0xa8;
+	float field_0xac;
+};
+
+#pragma code_seg(".text$006A3C50")
+bool cSC4DemandSimulator_006A3C50::Read(cIGZIStream &stream)
+{
+	bool result = false;
+	if (!stream.GetError())
+	{
+		uint16_t version;
+		stream.GetUint16(version);
+		if (version > 2)
+			return false;
+		isLoaded = true;
+		if (version < 2)
+		{
+			uint32_t unused;
+			stream.GetUint32(unused);
+			stream.GetUint32(unused);
+			stream.GetUint32(unused);
+			stream.GetUint32(unused);
+		}
+		uint32_t count;
+		stream.GetFloat32(field_0xa0);
+		stream.GetFloat32(field_0xa4);
+		stream.GetFloat32(field_0xa8);
+		stream.GetFloat32(field_0xac);
+		stream.GetUint32(count);
+		uint32_t i;
+		for (i = 0; i < count; i++)
+		{
+			uint32_t key;
+			stream.GetUint32(key);
+			cIGZUnknown *demand = 0;
+			SC4ReadGZSerializable(stream, 0x0797a4e8, reinterpret_cast<void **>(&demand), false);
+			demands[key] = demand;
+		}
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			uint32_t key;
+			float value;
+			stream.GetUint32(key);
+			stream.GetFloat32(value);
+			values[key] = value;
+		}
+		result = !stream.GetError();
+	}
+	return result;
 }
 #pragma code_seg()
-
-
-

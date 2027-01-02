@@ -1,34 +1,48 @@
-struct G172St_00702290 {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
-    virtual void vfn_0x14(unsigned char v); virtual void vfn_0x18(); virtual void vfn_0x1c(unsigned v); virtual void vfn_0x20(unsigned v);
-    virtual void vfn_0x24(unsigned v);
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual bool vfn_0x48();
-};
-void FUN_005d9fd0(G172St_00702290* s, unsigned char v);
-void FUN_005da1a0(G172St_00702290* s, void* d);
-struct G172Sim_00702290 {
-    char pad_u1[0x29]; unsigned char b29; unsigned char b2a; char p1; unsigned f2c; char pad_0x30[0x38-0x30];
-    unsigned f38; unsigned f3c; char pad_0x40[0x74-0x40]; unsigned f74; char pad_0x78[0xac-0x78]; unsigned a[11];
-    unsigned char c[11]; char pad_u2[0xe4-0xac-44-11];
-    bool Write(G172St_00702290* s);
-};
-#pragma code_seg(".text$00702290")
-bool G172Sim_00702290::Write(G172St_00702290* s)
+#include "cIGZSerializable.h"
+#include "cIGZOStream.h"
+#include "cISC4Simulator.h"
+#include "cRZDate.h"
+#include "SC4LoadSave.h"
+
+class cSC4Simulator_00702290 : public cISC4Simulator, public cIGZSerializable
 {
-    s->vfn_0x1c(4);
-    s->vfn_0x14(b29);
-    s->vfn_0x14(b2a);
-    s->vfn_0x20(f2c);
-    s->vfn_0x20(f38);
-    s->vfn_0x20(f3c);
-    s->vfn_0x24(f74);
-    for (int i = 0; i < 11; i++) {
-        s->vfn_0x24(a[i]);
-        FUN_005d9fd0(s, c[i]);
-    }
-    FUN_005da1a0(s, (char*)this + 0xe4);
-    return !s->vfn_0x48();
+public:
+	virtual bool Write(cIGZOStream &stream);
+
+private:
+	char pad_0x08[0x25];
+	uint8_t field_0x2d;
+	uint8_t field_0x2e;
+	char pad_0x2f[0x1];
+	int32_t field_0x30;
+	char pad_0x34[0x8];
+	int32_t field_0x3c;
+	int32_t field_0x40;
+	char pad_0x44[0x34];
+	uint32_t field_0x78;
+	char pad_0x7c[0x34];
+	uint32_t field_0xb0[11];
+	bool field_0xdc[11];
+	char pad_0xe7[0x1];
+	cRZDate date;   // +0xe8
+};
+
+#pragma code_seg(".text$00702290")
+bool cSC4Simulator_00702290::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(4);
+	stream.SetUint8(field_0x2d);
+	stream.SetUint8(field_0x2e);
+	stream.SetSint32(field_0x30);
+	stream.SetSint32(field_0x3c);
+	stream.SetSint32(field_0x40);
+	stream.SetUint32(field_0x78);
+	for (int32_t i = 0; i < 11; i++)
+	{
+		stream.SetUint32(field_0xb0[i]);
+		stream << field_0xdc[i];
+	}
+	stream << date;
+	return !stream.GetError();
 }
 #pragma code_seg()
