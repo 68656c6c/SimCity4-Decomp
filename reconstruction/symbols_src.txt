@@ -39891,3 +39891,4 @@
 00000000 X _QuantizeEndPoints  # src/icl/_unsorted/SUB01020657_00A5D570_M.CPP
 00000000 X ?BuildPixelPipeline@@YAHPAEIIPAH@Z  # src/game/_unsorted/SUB01020740_008EFFF0_M.CPP
 00000000 X ?DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z  # src/game/cSTETerrainView3D/SUB01020740_00757650_M.CPP
+00000000 X ?SynthMmx@MpegDecoder@@QAEXPAFPBF@Z  # src/o1/_unsorted/SUB01020912_00A6A25B_M.CPP

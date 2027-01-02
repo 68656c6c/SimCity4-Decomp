@@ -42314,3 +42314,4 @@
 00B4C860 1 bss  # ?sStateIsSet@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4_NA  src/game/cSTETerrainView3D/SUB01020740_00757650_M.CPP
 00B4C864 8 bss  # ?sState@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4UcSC4PackedRenderState@@A  src/game/cSTETerrainView3D/SUB01020740_00757650_M.CPP
 00B4C86C 4 bss  # ?$S1@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4IA  src/game/cSTETerrainView3D/SUB01020740_00757650_M.CPP
+00A6A25B 1654 text  # ?SynthMmx@MpegDecoder@@QAEXPAFPBF@Z  src/o1/_unsorted/SUB01020912_00A6A25B_M.CPP

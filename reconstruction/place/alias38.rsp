@@ -301,6 +301,7 @@
 "/alternatename:?Sync@cSC4GraphsViewWinProc_0076CC80@@QAEXXZ=?RefreshGraph@cSC4GraphsViewWinProc_0076BE70@@QAEXXZ"
 "/alternatename:?SyncBars@cGZWinTreeView_009D354F@@QAEXXZ=?SyncBars@cGZWinF2@@QAEXXZ"
 "/alternatename:?Synth@cMp3Decoder_0094A5ED@@QAEHPAPAXI@Z=?Synth@cMp3Decoder_0094A0E4@@QAEHPAPAFH@Z"
+"/alternatename:?SynthesisMatrix@@YAXPAF0PBF@Z=_SynthesisMatrix"
 "/alternatename:?T10@cTabStrip152@@UAEXXZ=?GetSelectedID@cTabsF31@@QAE_NPAH@Z"
 "/alternatename:?T10@cTabWin2_152@@UAEXXZ=?SetObjE4@cTabsB@@QAEXPAVcIGZUnknown@@@Z"
 "/alternatename:?T11@cTabStrip152@@UAEXXZ=?SelectByID@cTabsF31@@QAE_NH@Z"
@@ -989,4 +990,3 @@
 "/alternatename:?Unused06@cGZPersistResourceImpl@@UAE_NXZ=?Key@cGZKeyMessage@@UBEIXZ"
 "/alternatename:?Unused07@cGZPersistResourceImpl@@UAE_NXZ=?GetData2@cRZMessage2Standard@@UBEIXZ"
 "/alternatename:?Unused08@cGDriver@nSGLDX7@@UAEXII@Z=?DisplayTerrainPickDebugString@cSC4View3DWin@@QAEXHH@Z"
-"/alternatename:?Unused08@cGDriver@nSGLGL@@UAEXII@Z=?DisplayTerrainPickDebugString@cSC4View3DWin@@QAEXHH@Z"

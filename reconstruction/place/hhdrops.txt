@@ -53375,6 +53375,7 @@ $L8431
 ?Sync@cSC4GraphsViewWinProc_0076CC80@@QAEXXZ
 ?SyncBars@cGZWinTreeView_009D354F@@QAEXXZ
 ?Synth@cMp3Decoder_0094A5ED@@QAEHPAPAXI@Z
+?SynthesisMatrix@@YAXPAF0PBF@Z
 ?T10@cTabStrip152@@UAEXXZ
 ?T10@cTabWin2_152@@UAEXXZ
 ?T11@cTabStrip152@@UAEXXZ
@@ -77569,7 +77570,11 @@ _g_dctCos8_00B00A50_00A6B918
 _g_e0_00867730
 _g_imp_00a805d4
 _g_on_a78_00867730
+_g_stereoWindowDown
+_g_stereoWindowUp
 _g_synthWindow_00B00160_00A6B918
+_g_windowDown
+_g_windowUp
 _galloc@4
 _galloc_90CD3D_00A27A30@4
 _gen1_Alloc_90CD3D@4

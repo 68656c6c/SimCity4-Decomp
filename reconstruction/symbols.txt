@@ -61591,3 +61591,8 @@
 00B49034 D ?gNoPercentage_00B49034@@3USC4Percentage@@A
 00B49114 D ?DAT_00b49114@@3USC4Percentage@@A
 00B4B3C8 D ?DAT_00b4b3c8@@3MA
+00407000 F ?SynthesisMatrix@@YAXPAF0PBF@Z
+00AFF920 D _g_windowDown
+00AFFD20 D _g_windowUp
+00BB47A8 D _g_stereoWindowDown
+00BB65A8 D _g_stereoWindowUp
