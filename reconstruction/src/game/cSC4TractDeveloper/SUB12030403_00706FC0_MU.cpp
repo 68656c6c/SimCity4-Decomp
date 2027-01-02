@@ -1,109 +1,70 @@
-#include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V8 V4 V4
-#define V16 V8 V8
-#define V64 V16 V16 V16 V16
-struct FP830_00706FC0 { float a, b; };
-struct Var830_00706FC0 {
-    V4 virtual int Count();                 // 0x10
-    V64 V16 V16 V1 V1 virtual unsigned long *UInts();   // 0x19c
-    V4 V1 V1 V1 virtual FP830_00706FC0 *Pair();      // 0x1bc
-};
-struct Prp830_00706FC0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Var830_00706FC0 *GetVariant(); };
-struct Props830_00706FC0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual Prp830_00706FC0 *GetProperty(unsigned); };
-struct Res830_00706FC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual Props830_00706FC0 *GetProps(); };
-struct K830_00706FC0 { unsigned t, g, i; };
-struct RM830_00706FC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(K830_00706FC0 *, unsigned, Res830_00706FC0 **, int, int); };
-extern RM830_00706FC0 *DAT_00b43ca8_00706FC0;
-bool FUN_005fd4f0_00706FC0(Props830_00706FC0 *, unsigned, float *);
-bool FUN_005fd390_00706FC0(Props830_00706FC0 *, unsigned, bool *);
-bool FUN_005fd450_00706FC0(Props830_00706FC0 *, unsigned, int *);
-struct TD830_00706FC0 {
-    char unknown_0x00[0x40];
-    float f40;
-    FP830_00706FC0 f44;
-    float f4c;
-    FP830_00706FC0 f50, f58;
-    float f60;
-    FP830_00706FC0 f64;
-    bool f6c;
-    std::vector<unsigned long> v70;
-    int f7c;
-    char pad_0x80[0x118 - 0x80];
-    std::vector<unsigned long> v118;
-    unsigned f124;
-    void ReadSimulatorTunableValues();
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZVariant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
+#include "cSC4TractDeveloper.h"
+#include "cSCPropertyHelp.h"
+
+extern cIGZPersistResourceManager *DAT_00b43ca8;
+
+// Two numbers that stand in one property.
+struct tTunablePair { float first, second; };
+#define SC4_READ_PAIR(member, id) property = properties->GetProperty(id); \
+	if (property) \
+		reinterpret_cast<tTunablePair &>(member) = *reinterpret_cast<const tTunablePair *>(static_cast<const cISCProperty *>(property)->GetPropertyValue()->RefFloat32());
+
 #pragma code_seg(".text$00706FC0")
-void TD830_00706FC0::ReadSimulatorTunableValues()
+void cSC4TractDeveloper::ReadSimulatorTunableValues()
 {
-    K830_00706FC0 key;
-    key.t = 0x6534284a;
-    key.g = 0xe7e2c2db;
-    key.i = 0xe8da7677;
-    Res830_00706FC0 *res;
-    if (DAT_00b43ca8_00706FC0->Get(&key, 0xa52160f5, &res, 0, 0)) {
-        Props830_00706FC0 *pr = res->GetProps();
-        Prp830_00706FC0 *p;
-        f40 = 1.5f;
-        FUN_005fd4f0_00706FC0(pr, 0x47e2c500, &f40);
-        f44.a = 0.0f;
-        f44.b = 1.2f;
-        p = pr->GetProperty(0x47e2c501);
-        if (p)
-            f44 = *p->GetVariant()->Pair();
-        f4c = 1.5f;
-        FUN_005fd4f0_00706FC0(pr, 0x47e2c502, &f4c);
-        f50.a = 1.0f;
-        f50.b = 0.2f;
-        p = pr->GetProperty(0x47e2c510);
-        if (p)
-            f50 = *p->GetVariant()->Pair();
-        f58.a = 10.0f;
-        f58.b = 5.0f;
-        p = pr->GetProperty(0x47e2c511);
-        if (p)
-            f58 = *p->GetVariant()->Pair();
-        f60 = 0.2f;
-        FUN_005fd4f0_00706FC0(pr, 0x47e2c530, &f60);
-        f64.a = 0.01f;
-        f64.b = 0.1f;
-        p = pr->GetProperty(0x47e2c531);
-        if (p)
-            f64 = *p->GetVariant()->Pair();
-        f6c = true;
-        FUN_005fd390_00706FC0(pr, 0x47e2c540, &f6c);
-        v70.clear();
-        p = pr->GetProperty(0x47e2c550);
-        if (p) {
-            Var830_00706FC0 *v = p->GetVariant();
-            unsigned long *a = v->UInts();
-            int n = v->Count();
-            v70.insert(v70.end(), a, a + n);
-        }
-        if (v118.empty()) {
-            f124 = 0;
-            v118 = v70;
-        }
-        if (f124 >= v118.size())
-            f124 = 0;
-        if (f7c == 0) {
-            f7c = 40;
-            FUN_005fd450_00706FC0(pr, 0x47e2c551, &f7c);
-        }
-        res->Release();
-    }
+	cISCResExemplar *exemplar;
+	if (DAT_00b43ca8->GetResource(cGZPersistResourceKey(0x6534284a, 0xe7e2c2db, 0xe8da7677), 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
+	{
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+		cISCProperty *property;
+		mMaxCapacityFactor = 1.5f;
+		cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c500, mMaxCapacityFactor);
+		field_0x44[0] = 0.0f;
+		field_0x44[1] = 1.2f;
+		SC4_READ_PAIR(field_0x44[0], 0x47e2c501)
+		field_0x4c = 1.5f;
+		cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c502, field_0x4c);
+		mExistingCapacityWeight = 1.0f;
+		mAbandonedCapacityWeight = 0.2f;
+		SC4_READ_PAIR(mExistingCapacityWeight, 0x47e2c510)
+		mAggregationWeight = 10.0f;
+		mSubdivisionWeight = 5.0f;
+		SC4_READ_PAIR(mAggregationWeight, 0x47e2c511)
+		mPopulationVariation = 0.2f;
+		cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c530, mPopulationVariation);
+		mMinVacancy = 0.01f;
+		mMaxVacancy = 0.1f;
+		SC4_READ_PAIR(mMinVacancy, 0x47e2c531)
+		mbMayReplaceLowerWealth = true;
+		cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c540, mbMayReplaceLowerWealth);
+		mDefaultStyles.clear();
+		property = properties->GetProperty(0x47e2c550);
+		if (property)
+		{
+			const cIGZVariant *value = static_cast<const cISCProperty *>(property)->GetPropertyValue();
+			const uint32_t *styles = value->RefUint32();
+			uint32_t count = value->GetCount();
+			mDefaultStyles.insert(mDefaultStyles.end(), styles, styles + count);
+		}
+		if (mActiveStyles.empty())
+		{
+			mCurrentStyleIndex = 0;
+			mActiveStyles = mDefaultStyles;
+		}
+		if (mCurrentStyleIndex >= mActiveStyles.size())
+			mCurrentStyleIndex = 0;
+		if (mYearsBetweenStyleChanges == 0)
+		{
+			mYearsBetweenStyleChanges = 40;
+			cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c551, mYearsBetweenStyleChanges);
+		}
+		exemplar->Release();
+	}
 }
 #pragma code_seg()

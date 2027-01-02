@@ -1,72 +1,33 @@
-#include <vector>
-#include "gzcom.h"
+#include "cISC4GrowthDeveloper.h"
 #include "cISC4LotConfiguration.h"
-struct cISC4ZoneDeveloper
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int GetZoneType();                        // +0x1c, the name is a guess
-	virtual int GetWealthType();                      // +0x20, the name is a guess
-};
-struct tDeveloperStatistics_00704C00
-{
-	char pad_0x00[0x54];
-	std::vector<int> configurationCounts;             // +0x54, one counter per result code
-	std::vector<int> resultCounts;                    // +0x60
-};
-struct cSC4TractDeveloper_00704C00
-{
-	char pad_0x00[0x80];
-	cISC4ZoneDeveloper *zoneDeveloper;                // +0x80
-	char pad_0x84[8];
-	int maximumStage;                                 // +0x8c
-	char pad_0x90[0xb4 - 0x90];
-	int capacity;                                     // +0xb4
-	int minimumCapacity;                              // +0xb8
-	int capacityTolerance;                            // +0xbc
-	char pad_0xc0[8];
-	bool ignoreMinimumCapacity;                       // +0xc8
-	char pad_0xc9[0x118 - 0xc9];
-	std::vector<int> styles;                          // +0x118
-	int currentStyle;                                 // +0x124
-	char pad_0x128[4];
-	bool useCurrentStyle;                             // +0x12c
-	char pad_0x12d[0x170 - 0x12d];
-	tDeveloperStatistics_00704C00 *statistics;                 // +0x170
+#include "cSC4TractDeveloper.h"
 
-	int Count_00704C00(int result)
-	{
-		++statistics->configurationCounts[result];
-		return result;
-	}
-	int CheckConfiguration(cISC4LotConfiguration *configuration);
-};
 #pragma code_seg(".text$00704C00")
-int cSC4TractDeveloper_00704C00::CheckConfiguration(cISC4LotConfiguration *configuration)
+cSC4TractDeveloper::Outcome cSC4TractDeveloper::IsLotConfigurationSuitable(cISC4LotConfiguration *lotConfiguration)
 {
-	int zoneType = zoneDeveloper->GetZoneType();
-	if (!configuration->IsCompatibleWithPurposeType(zoneType))
-		return Count_00704C00(7);
-	int wealthType = zoneDeveloper->GetWealthType();
-	if (!configuration->IsCompatibleWithWealthType(wealthType))
-		return Count_00704C00(8);
-	uint8_t stage = configuration->GetGrowthStage();
-	if (stage > maximumStage)
-		return Count_00704C00(14);
-	if (!styles.empty() && zoneType > 0 && zoneType <= 3)
+	int32_t purpose = mState.developer->GetPurpose();
+	if (!lotConfiguration->IsCompatibleWithPurposeType(purpose))
+		return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeWrongPurpose);
+	int32_t wealth = mState.developer->GetWealth();
+	if (!lotConfiguration->IsCompatibleWithWealthType(wealth))
+		return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeWrongWealth);
+	uint8_t stage = lotConfiguration->GetGrowthStage();
+	if (stage > mState.growthStage)
+		return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeStageTooBig);
+	if (!mActiveStyles.empty() && purpose > 0 && purpose <= 3)
 	{
 		bool compatible = false;
-		if (useCurrentStyle)
+		if (mbUseOneStyleAtATime)
 		{
-			int style = styles[currentStyle];
-			compatible = configuration->IsCompatibleWithStyleType(style);
+			uint32_t style = mActiveStyles[mCurrentStyleIndex];
+			compatible = lotConfiguration->IsCompatibleWithStyleType(style);
 		}
 		else
 		{
-			for (std::vector<int>::iterator it = styles.begin(); it != styles.end(); ++it)
+			for (std::vector<uint32_t>::iterator it = mActiveStyles.begin(); it != mActiveStyles.end(); ++it)
 			{
-				int style = *it;
-				if (configuration->IsCompatibleWithStyleType(style))
+				uint32_t style = *it;
+				if (lotConfiguration->IsCompatibleWithStyleType(style))
 				{
 					compatible = true;
 					break;
@@ -74,18 +35,18 @@ int cSC4TractDeveloper_00704C00::CheckConfiguration(cISC4LotConfiguration *confi
 			}
 		}
 		if (!compatible)
-			return Count_00704C00(9);
+			return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeWrongStyle);
 	}
-	if (configuration->GetPrimaryBuildingConfigurationObject())
+	if (lotConfiguration->GetPrimaryBuildingConfigurationObject())
 	{
-		uint16_t minimum = stage == 1 ? 0 : configuration->GetMinBuildingCapacity();
-		uint16_t maximum = configuration->GetMaxBuildingCapacity();
-		if (!ignoreMinimumCapacity && maximum < minimumCapacity && configuration->GetGrowthStage() < maximumStage)
-			return Count_00704C00(11);
-		if (minimum > capacityTolerance + capacity)
-			return Count_00704C00(13);
-		return Count_00704C00(27);
+		uint16_t minCapacity = stage == 1 ? 0 : lotConfiguration->GetMinBuildingCapacity();
+		uint16_t maxCapacity = lotConfiguration->GetMaxBuildingCapacity();
+		if (!mState.isNotFussy && maxCapacity < mState.wantedCapacity && lotConfiguration->GetGrowthStage() < mState.growthStage)
+			return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeNoBuildingBigEnough);
+		if (minCapacity > mState.maxWantedCapacity + mState.existingCapacity)
+			return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeBuildingsTooBig);
+		return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeSuccess);
 	}
-	return Count_00704C00(0);
+	return CountOutcome(kStepIsLotConfigurationSuitable, kOutcomeUnknownFailure);
 }
 #pragma code_seg()

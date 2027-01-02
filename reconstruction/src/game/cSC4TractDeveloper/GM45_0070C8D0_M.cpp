@@ -1,21 +1,10 @@
-#include <vector>
-
-class cSC4TractDeveloper_0070C8D0
-{
-public:
-	int GetCurrentStyle();
-
-private:
-	char pad_0x00[0x118];
-	std::vector<int> styles;   // +0x118
-	int currentIndex;          // +0x124
-};
+#include "cSC4TractDeveloper.h"
 
 #pragma code_seg(".text$0070C8D0")
-int cSC4TractDeveloper_0070C8D0::GetCurrentStyle()
+uint32_t cSC4TractDeveloper::GetCurrentStyle() const
 {
-	if (styles.empty())
+	if (mActiveStyles.empty())
 		return 0;
-	return styles[currentIndex];
+	return mActiveStyles[mCurrentStyleIndex];
 }
 #pragma code_seg()

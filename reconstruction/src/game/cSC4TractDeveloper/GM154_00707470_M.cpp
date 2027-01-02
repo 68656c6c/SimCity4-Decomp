@@ -1,20 +1,20 @@
-struct G154_Vec_00707470 { int *b, *e, *c; void Assign_00462C10(const G154_Vec_00707470 *o); };
-struct cSC4TractDeveloper_00707470 {
-    char unknown_0x00[0x118];
-    G154_Vec_00707470 v;
-    unsigned idx;
-    void SetActiveStyles(const G154_Vec_00707470 *o);
-};
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$00707470")
-void cSC4TractDeveloper_00707470::SetActiveStyles(const G154_Vec_00707470 *o)
+// Keeps the current style if it is in the new list.
+void cSC4TractDeveloper::SetActiveStyles(const std::vector<uint32_t> &styles)
 {
-    unsigned keep = idx;
-    unsigned n = o->e - o->b;
-    if (keep >= n) keep = 0;
-    int cur = v.b[idx];
-    for (unsigned i = 0; i < n; i++)
-        if (o->b[i] == cur) keep = i;
-    v.Assign_00462C10(o);
-    idx = keep;
+	uint32_t newIndex = mCurrentStyleIndex;
+	uint32_t count = styles.size();
+	if (newIndex >= count)
+		newIndex = 0;
+	uint32_t currentStyle = mActiveStyles[mCurrentStyleIndex];
+	for (uint32_t i = 0; i < count; i++)
+	{
+		if (styles[i] == currentStyle)
+			newIndex = i;
+	}
+	mActiveStyles = styles;
+	mCurrentStyleIndex = newIndex;
 }
 #pragma code_seg()
