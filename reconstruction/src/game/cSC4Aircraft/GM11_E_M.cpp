@@ -1,4 +1,5 @@
 #include "cSC4Aircraft.h"
+#include "SC4MessageIDs.h"
 
 struct G11Out { void Copy(const void*); };
 struct G11E1 { char p[0x44]; int loc; void GetCityLocations(G11Out* o); };
@@ -27,7 +28,7 @@ bool cSC4Aircraft::HandleExitState(const tAutomataState *state)
 #pragma code_seg(".text$00620EC0")
 bool G11E4::HasConnectionOnEdge(unsigned e) { return ((v >> (e * 8)) & 3) != 0; }
 #pragma code_seg(".text$00700F20")
-void G11E5::SendAdvisorUpgradeMessage(int) { if (G11gflag) { A(); return; } B(0x8a394dc4); }
+void G11E5::SendAdvisorUpgradeMessage(int) { if (G11gflag) { A(); return; } B(kSC4MessageGrowSeaport); }
 #pragma code_seg(".text$00464180")
 unsigned G11E6::set(unsigned a, unsigned b) { unsigned x = v; v = G11bs(b, x, a); return a; }
 #pragma code_seg(".text$0049A430")

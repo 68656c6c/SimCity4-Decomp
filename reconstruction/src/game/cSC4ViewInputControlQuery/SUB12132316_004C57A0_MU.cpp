@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -111,9 +112,9 @@ char Query5_004C57A0::Init()
         {
             d->Add(f28, 0xa456d95);
             d->Add(f28, 0xa456d96);
-            d->Add(f28, 0x26d31ec2);
-            d->Add(f28, 0xa6b79602);
-            d->Add(f28, 0x66956814);
+            d->Add(f28, kSC4MessagePreCityShutdown);
+            d->Add(f28, kSC4MessageViewZRChange3);
+            d->Add(f28, kSC4MessageSimNewDay);
             d->Add(f28, 0x69247dc7);
         }
         timer.Set((void*)FUN_004c4e70_004C57A0, this);

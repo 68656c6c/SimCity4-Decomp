@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef long long longlong;
 typedef unsigned char uchar;
@@ -157,9 +158,9 @@ char cSC4ViewInputControlQuery_004CBA80::Shutdown()
             i1 = (int)&unknown_0x28;
             VC2(pi5,6,i1,0xa456d95);
             VC2(pi5,6,i1,0xa456d96);
-            VC2(pi5,6,i1,0x26d31ec2);
-            VC2(pi5,6,i1,0xa6b79602);
-            VC2(pi5,6,i1,0x66956814);
+            VC2(pi5,6,i1,kSC4MessagePreCityShutdown);
+            VC2(pi5,6,i1,kSC4MessageViewZRChange3);
+            VC2(pi5,6,i1,kSC4MessageSimNewDay);
             VC2(pi5,6,i1,0x69247dc7);
         }
         c2 = VC0((int *)(&unknown_0x50),8);

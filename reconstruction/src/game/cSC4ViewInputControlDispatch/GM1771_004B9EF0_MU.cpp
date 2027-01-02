@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct U_4B9_004B9EF0 {
     virtual bool QueryInterface(unsigned id, void **pp) = 0;
     virtual unsigned AddRef() = 0;
@@ -42,7 +43,7 @@ bool cSC4ViewInputControlDispatch_004B9EF0::Shutdown()
         G1_4B9_004B9EF0 *g = g_b43ccc_004B9EF0;
         if (g)
         {
-            g->V6(m28, 0x9c8b8ea);
+            g->V6(m28, kSC4MessageChangeInputControl);
             g->V6(m28, 0xe94671eb);
             g->V6(m28, 0xe94671ec);
             g->V6(m28, 0xe94671ed);

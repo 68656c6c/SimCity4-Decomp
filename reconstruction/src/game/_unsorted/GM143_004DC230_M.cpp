@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G143R_004DC230 { virtual void r0(); virtual void r1(); virtual void Release(); };
 struct G143X_004DC230 {
     virtual void x0(); virtual void x1(); virtual void Rel(); virtual void x3();
@@ -20,7 +21,7 @@ bool G143_004DC230::Shutdown()
     if (init) {
         init = 0;
         if (p18) {
-            p18->Remove(&sub, 0x99ef1142);
+            p18->Remove(&sub, kSC4MessageInsertOccupant);
             p18->y2();
             p18 = 0;
         }

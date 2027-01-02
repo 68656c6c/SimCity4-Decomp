@@ -4,6 +4,7 @@
 #include "cISC4App.h"
 #include "cISC4City.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4MessageIDs.h"
 
 
 #ifndef VP
@@ -63,13 +64,13 @@ char F6City_004ABD40::DoMessage(F6Msg_004ABD40 *message)
 {
     unsigned long type = message->f4();
     cISC4City *sim = DAT_00b43cec_004ABD40;
-    if (type != 0x26c63342 && (type != 0x26d31ec3 || sim != message->f10()))
+    if (type != kSC4MessagePostLoad && (type != kSC4MessagePostCityShutdown || sim != message->f10()))
     {
         void *currentCity = DAT_00b43c94_004ABD40->GetRegionalCity();
         F6City_004ABD40 *city = this;
         switch (type)
         {
-        case 0xca63d517:
+        case kSC4MessageTerrainReconcilation:
             if (currentCity == city && sim)
             {
                 message->f9();
@@ -89,14 +90,14 @@ char F6City_004ABD40::DoMessage(F6Msg_004ABD40 *message)
                 return 1;
             }
             break;
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
             if (currentCity == city && sim)
             {
                 city->f24(sim);
                 return 1;
             }
             break;
-        case 0x26c63343:
+        case kSC4MessagePreSave:
             if (currentCity == city && sim)
             {
                 city->f24(sim);

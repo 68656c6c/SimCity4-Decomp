@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct M_007CDB20 {
     virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4();
     virtual void SetType(unsigned t);
@@ -76,7 +77,7 @@ bool C_007CDB20::Init(int *a1, int a2)
             {
                 m->AddRef();
             }
-            m->SetType(0xa6b79620);
+            m->SetType(kSC4MessagePostViewInit);
             m->SetC(&f100);
             m->SetD(&f110);
             sp.p->Add(m);

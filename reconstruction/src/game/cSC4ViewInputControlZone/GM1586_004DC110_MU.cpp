@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G156M_004DC110_004DC110 {
     virtual void d0_004DC110();
     virtual void d1_004DC110();
@@ -60,12 +61,12 @@ bool G156T2_004DC110_004DC110::F(G156M_004DC110_004DC110 *m)
     if (!*((char *)this - 0x24)) return false;
     unsigned t = m->Type();
     switch (t) {
-    case 0x86ad10ee: {
+    case kSC4MessageAnimationTick: {
         int v = m->Val();
         f2c += *(float *)&v;
         ((G156X_004DC110_004DC110 *)((char *)this - 0x28))->Upd();
     break; }
-    case 0x277a9364:
+    case kSC4MessageToggleTerrainGridDisplay:
         ((G156B_004DC110_004DC110 *)((char *)this + 0x68))->Set(!s->Chk() && !f18);
     break;
     }

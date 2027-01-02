@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G154_Msg_00761F80 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual unsigned GetId();
@@ -22,13 +23,13 @@ struct G154_Sec_00761F80 {
 bool G154_Sec_00761F80::DoMessage(G154_Msg_00761F80 *m)
 {
     switch (m->GetId()) {
-    case 0x278e6003:
+    case kSC4MessageTerrainHeightsChanged:
         P()->F00760E10(m);
         break;
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         P()->F00761E70(m->GetData());
         break;
-    case 0x89171496:
+    case kSC4MessageSeaLevelChanged:
         sub.F00761870();
         P()->F00761B70();
         P()->F00761CF0();

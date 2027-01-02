@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned long long ulonglong_004D8DD0;
 typedef signed char sbyte_004D8DD0;
 typedef int code(...);
@@ -65,8 +66,8 @@ bool C_004D8DD0_004D8DD0::Shutdown()
         }
         G_004D8DD0_004D8DD0 *g = *(G_004D8DD0_004D8DD0 **)&DAT_00b43ccc_004D8DD0;
         if (g) {
-            g->Unreg(m28, 0xa6b79602);
-            g->Unreg(m28, 0xa6b79612);
+            g->Unreg(m28, kSC4MessageViewZRChange3);
+            g->Unreg(m28, kSC4MessageViewTChange3);
         }
         if (mE8) {
             if (mE8->M14()) {

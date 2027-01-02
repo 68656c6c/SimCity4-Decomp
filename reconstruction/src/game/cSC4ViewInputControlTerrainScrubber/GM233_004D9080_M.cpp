@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G233B_004D9080 { virtual void d0(); virtual void AddRef(); };
 struct G233M_004D9080 {
   virtual void d0();
@@ -188,8 +189,8 @@ bool G233C_004D9080::Init()
     if (f70) f70->AddRef();
     G233N_004D9080 *n = DAT_00b43ccc;
     if (n) {
-      n->Reg(&f28, 0xa6b79602);
-      n->Reg(&f28, 0xa6b79612);
+      n->Reg(&f28, kSC4MessageViewZRChange3);
+      n->Reg(&f28, kSC4MessageViewTChange3);
     }
     M_004D8F50(0);
     V20(f100);

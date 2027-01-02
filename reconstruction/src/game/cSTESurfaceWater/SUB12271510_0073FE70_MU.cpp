@@ -6,6 +6,7 @@
 #include "SC4CellRegion.h"
 #include "cSTETerrain.h"
 #include "cSTESurfaceWater.h"
+#include "SC4MessageIDs.h"
 
 // the game's vectors take the fill value of resize by reference
 class cWaterVertexVector_0073FE70 : public std::vector<cSTEWaterVertex>
@@ -85,12 +86,12 @@ bool cSTESurfaceWater_0073FE70::Init()
 		cIGZMessageServer2 *messageServer = DAT_00b43ccc_0073FE70;
 		if (messageServer)
 		{
-			messageServer->AddNotification(this, 0x26d31ec1);
-			messageServer->AddNotification(this, 0x26d31ec4);
-			messageServer->AddNotification(this, 0x26d31ec5);
-			messageServer->AddNotification(this, 0x89d3e9f3);
-			messageServer->AddNotification(this, 0x99ef1142);
-			messageServer->AddNotification(this, 0x99ef1143);
+			messageServer->AddNotification(this, kSC4MessagePostCityInit);
+			messageServer->AddNotification(this, kSC4MessageCityEstablished);
+			messageServer->AddNotification(this, kSC4MessageCityObliterated);
+			messageServer->AddNotification(this, kSC4MessageNetworkOccupantUsableChange);
+			messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
 		}
 		cISC4Simulator *simulator = DAT_00b43d5c_0073FE70;
 		if (simulator)

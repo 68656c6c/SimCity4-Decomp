@@ -24,6 +24,7 @@
 #include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "SC4MessageIDs.h"
 
 #define SLOT_004DD780(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_004DD780(n) SLOT_004DD780(n##0) SLOT_004DD780(n##4) SLOT_004DD780(n##8) SLOT_004DD780(n##c)
@@ -343,7 +344,7 @@ checked:
 
 				cSC4ZoneMessage_004DD780 *message = new cSC4ZoneMessage_004DD780;
 				message->AddRef();
-				message->SetType(0x7699455);
+				message->SetType(kSC4MessageZoningChange);
 				message->SetVoid1(this);
 				message->SetIGZUnknown(this);
 				message->SetVoid2(changed);

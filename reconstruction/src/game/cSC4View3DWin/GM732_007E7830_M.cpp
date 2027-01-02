@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -72,7 +73,7 @@ void View::HandleAdviceLinkMessage(AMsg* msg)
     loc->f5(1, 1);
     S4 s;
     switch (msg->a) {
-    case 0xea5bdfbc: {
+    case kSC4MessageAdvisors_BudgetWindow: {
         Obj* o = m2e8->m10->f3();
         if (o)
             o->add();
@@ -103,7 +104,7 @@ void View::HandleAdviceLinkMessage(AMsg* msg)
         }
         break;
     }
-    case 0x6a720993:
+    case kSC4MessageAdvisors_GraphWindow:
         if (m374 == 0) {
             CloseTb();
             CloseAdv();
@@ -118,7 +119,7 @@ void View::HandleAdviceLinkMessage(AMsg* msg)
         if (m2f8)
             m2f8->FUN_0076e4b0(msg->b);
         break;
-    case 0x6a5bdfcd:
+    case kSC4MessageAdvisors_DataMapWindow:
         if (m374 == 0) {
             CloseTb();
             CloseAdv();

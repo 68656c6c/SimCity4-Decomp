@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G194S_0075FBB0 {
     virtual void v0();
     virtual void v1();
@@ -27,8 +28,8 @@ bool G194_0075FBB0::M()
         b10 = 0;
         G194S_0075FBB0 *s = DAT_00b43ccc;
         if (s) {
-            s->S18(f0c, 0x278e6003);
-            s->S18(f0c, 0x89171496);
+            s->S18(f0c, kSC4MessageTerrainHeightsChanged);
+            s->S18(f0c, kSC4MessageSeaLevelChanged);
         }
         G194S_0075FBB0 *t = FUN_00602600();
         if (t) t->S18(f0c, 0xc0);

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -201,11 +202,11 @@ char View650_0075C420::Init(Terr650_0075C420* arg)
         if (post)
         {
             void* me = (char*)this + 0x10;
-            post->v14(me, 0x277a9364);
-            post->v14(me, 0x278e6003);
-            post->v14(me, 0x678e6e3a);
-            post->v14(me, 0xa6b79601);
-            post->v14(me, 0xa6b79611);
+            post->v14(me, kSC4MessageToggleTerrainGridDisplay);
+            post->v14(me, kSC4MessageTerrainHeightsChanged);
+            post->v14(me, kSC4MessageWaterHeightsChanged);
+            post->v14(me, kSC4MessageViewZRChange2);
+            post->v14(me, kSC4MessageViewTChange2);
             post->v14(me, 0xc9da96ea);
         }
     }

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -202,14 +203,14 @@ void cSTETerrain_007417D0::StartAccumulatingTextureUpdates()
 #pragma code_seg(".text$00743B40")
 void  BeginLongTerrainOperation_00743B40()
 {
-  FUN_00743380(0xea3b0af1,0,0,0,0);
+  FUN_00743380(kSC4MessageLongTerrainOperationBegin,0,0,0,0);
   return;
 }
 
 #pragma code_seg(".text$007443A0")
 void  EndLongTerrainOperation_007443A0()
 {
-  FUN_00743380(0x6a3b0afd,0,0,0,0);
+  FUN_00743380(kSC4MessageLongTerrainOperationEnd,0,0,0,0);
   return;
 }
 #pragma code_seg()

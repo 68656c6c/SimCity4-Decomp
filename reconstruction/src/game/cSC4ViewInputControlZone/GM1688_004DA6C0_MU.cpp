@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -59,7 +60,7 @@ bool Zone_4DA_004DA6C0::Init()
         }
         if (DAT_00b43ccc_004DA6C0)
         {
-            DAT_00b43ccc_004DA6C0->s5(&f28, 0x277a9364);
+            DAT_00b43ccc_004DA6C0->s5(&f28, kSC4MessageToggleTerrainGridDisplay);
         }
         if ((RC_4DA_004DA6C0*)f94 == 0)
         {

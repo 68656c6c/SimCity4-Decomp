@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -49,8 +50,8 @@ bool Obj_004AE4E0::Init()
         if (!mA50) { mA50 = (IU_004AE4E0*)new FltB_004AE4E0; mA50->AddRef(); }
         Msg_004AE4E0* g = g_pMsg_004AE4E0;
         if (g) {
-            g->Reg(&tgt, 0xa6b79602); g->Reg(&tgt, 0xa6b79612); g->Reg(&tgt, 0x99ef1142); g->Reg(&tgt, 0x89d3e9f3); g->Reg(&tgt, 0x99ef1143);
-            g->Reg(&tgt, 0x69247dc7); g->Reg(&tgt, 0x26d31ec1); g->Reg(&tgt, 0xcad61e00); g->Reg(&tgt, 0xead61e16);
+            g->Reg(&tgt, kSC4MessageViewZRChange3); g->Reg(&tgt, kSC4MessageViewTChange3); g->Reg(&tgt, kSC4MessageInsertOccupant); g->Reg(&tgt, kSC4MessageNetworkOccupantUsableChange); g->Reg(&tgt, kSC4MessageRemoveOccupant);
+            g->Reg(&tgt, 0x69247dc7); g->Reg(&tgt, kSC4MessagePostCityInit); g->Reg(&tgt, kSC4MessageMouseScrollBegin); g->Reg(&tgt, kSC4MessageMouseScrollEnd);
         }
         Msg_004AE4E0* s = G19A_004AE4E0();
         if (s) s->Reg(&tgt, 0xc0);
