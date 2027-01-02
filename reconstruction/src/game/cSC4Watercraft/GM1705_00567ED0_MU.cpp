@@ -1,29 +1,33 @@
-#include "cS3DVector3.h"
+#include "cSC4Watercraft.h"
 
 extern "C" double acos(double);
 #pragma intrinsic(sqrt, acos)
-extern const float DAT_00b0a18c_00567ED0;
-inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DVector3& o) { return cS3DVector3(v.x * o.x, v.y * o.y, v.z * o.z); }
-inline void Normalize(cS3DVector3 &v) { float inv = DAT_00b0a18c_00567ED0 / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; }
-struct V567_00567ED0 {
-    char unknown_0x00[0x58];
-    cS3DVector3 v;
-    int F(cS3DVector3 a);
-    int G_00567ED0(float ax, float ay, float az);
-};
-#pragma code_seg(".text$00567ED0")
-extern const float DAT_00a9da5c_00567ED0;
-int V567_00567ED0::F(cS3DVector3 a)
+extern const float DAT_00b0a18c_00567ED0;   // 1.0f
+extern const float DAT_00a9da5c_00567ED0;   // degrees for each radian
+
+__forceinline void Normalize(cS3DVector3 &vector)
 {
-    float inv = DAT_00b0a18c_00567ED0 / a.Length();
-    a *= inv;
-    Normalize(v);
-    float d = a.x * v.x + a.y * v.y + a.z * v.z;
-    float c;
-    if (d < -1.0f) c = -1.0f;
-    else if (d > 1.0f) c = 1.0f;
-    else c = d;
-    float r = acos(c) * DAT_00a9da5c_00567ED0;
-    return r < 2.0f;
+	float scale = DAT_00b0a18c_00567ED0 / vector.Length();
+	vector.x *= scale;
+	vector.y *= scale;
+	vector.z *= scale;
+}
+
+#pragma code_seg(".text$00567ED0")
+bool cSC4Watercraft::Helper_OrientationCloseEnough(cS3DVector3 other)
+{
+	float scale = DAT_00b0a18c_00567ED0 / other.Length();
+	other *= scale;
+	Normalize(direction);
+	float dot = other.x * direction.x + other.y * direction.y + other.z * direction.z;
+	float cosine;
+	if (dot < -1.0f)
+		cosine = -1.0f;
+	else if (dot > 1.0f)
+		cosine = 1.0f;
+	else
+		cosine = dot;
+	float degrees = acos(cosine) * DAT_00a9da5c_00567ED0;
+	return degrees < 2.0f;
 }
 #pragma code_seg()

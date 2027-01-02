@@ -1,107 +1,105 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Grp_7310_00567310 { float* GetDriveParams(); };
-struct Occ_7310_00567310 { char pad_u1[0xc]; Grp_7310_00567310* grp; char pad_0x10[0x60 - 0x10]; float* params; };
-struct cSC4Watercraft_00567310 {
-    V64 V1 V1 V1 virtual Occ_7310_00567310* GetOcc_00567310();
-    char pad_0x4[0x344 - 4];
-    float d[40];
-    void LoadDriveParameters();
+#include "cSC4Watercraft.h"
+
+struct cAutomataGroup_00567310
+{
+	float *GetDriveParams();
+
+	char pad_0x00[0xc];
+	cAutomataGroup_00567310 *parent;   // +0x0c
+	char pad_0x10[0x60 - 0x10];
+	float *driveParameters;            // +0x60
 };
 
-__forceinline float Def7310_00567310(float v, float d) { return v != 0.0f ? v : d; }
+__forceinline float ValueOr_00567310(float value, float standard) { return value != 0.0f ? value : standard; }
+
 #pragma code_seg(".text$00567310")
-void cSC4Watercraft_00567310::LoadDriveParameters()
+void cSC4Watercraft::LoadDriveParameters()
 {
-    Occ_7310_00567310* o = GetOcc_00567310();
-    float* p;
-    if (o && ((p = o->params) != 0 || (o->grp && (p = o->grp->GetDriveParams()) != 0)))
-    {
-        d[0] = Def7310_00567310(p[0], 0.1f);
-        d[1] = Def7310_00567310(p[1], 0.001f);
-        d[2] = Def7310_00567310(p[2], 1.0f);
-        d[3] = Def7310_00567310(p[3], 0.05f);
-        d[4] = Def7310_00567310(p[4], 0.2f);
-        d[5] = Def7310_00567310(p[5], 5.0f);
-        d[6] = Def7310_00567310(p[6], -0.1f);
-        d[7] = Def7310_00567310(p[7], 0.3f);
-        d[9] = Def7310_00567310(p[9], 2.0f);
-        d[8] = Def7310_00567310(p[8], -d[9]);
-        d[10] = Def7310_00567310(p[10], 0.001f);
-        d[11] = Def7310_00567310(p[11], 50.0f);
-        d[12] = Def7310_00567310(p[12], 5.0f);
-        d[13] = Def7310_00567310(p[13], 0.001f);
-        d[14] = Def7310_00567310(p[14], 0.001f);
-        d[15] = Def7310_00567310(p[15], 0.1f);
-        d[16] = Def7310_00567310(p[16], 0.5f);
-        d[18] = Def7310_00567310(p[18], 0.31415927f);
-        d[17] = Def7310_00567310(p[17], d[18] / d[7]);
-        d[20] = Def7310_00567310(p[20], 0.2617994f);
-        d[19] = Def7310_00567310(p[19], d[20] / d[9]);
-        d[21] = Def7310_00567310(p[21], 8000.0f);
-        d[22] = Def7310_00567310(p[22], 0.7853975f);
-        d[23] = Def7310_00567310(p[23], 0.95f);
-        d[24] = Def7310_00567310(p[24], 2.1816616f);
-        d[25] = Def7310_00567310(p[25], 1.0471976f);
-        d[26] = Def7310_00567310(p[26], 10.0f);
-        d[27] = Def7310_00567310(p[27], 0.5f);
-        d[28] = Def7310_00567310(p[28], 0.25f);
-        d[29] = Def7310_00567310(p[29], 0.75f);
-        d[30] = Def7310_00567310(p[30], -2000.0f);
-        d[31] = Def7310_00567310(p[31], 3000.0f);
-        d[32] = Def7310_00567310(p[32], 150.0f);
-        d[33] = Def7310_00567310(p[33], 0.0f);
-        d[34] = Def7310_00567310(p[34], 2.0f);
-        d[35] = Def7310_00567310(p[35], 100.0f);
-        d[36] = Def7310_00567310(p[36], 300.0f);
-        d[37] = Def7310_00567310(p[37], 90.0f);
-        d[38] = Def7310_00567310(p[38], 1.0f);
-        d[39] = Def7310_00567310(p[39], 1.0f);
-        return;
-    }
-    d[0] = 0.1f;
-    d[1] = 0.001f;
-    d[2] = 1.0f;
-    d[3] = 0.05f;
-    d[4] = 0.2f;
-    d[5] = 5.0f;
-    d[6] = -0.1f;
-    d[7] = 0.3f;
-    d[9] = 2.0f;
-    d[8] = -d[9];
-    d[10] = 0.001f;
-    d[11] = 50.0f;
-    d[12] = 5.0f;
-    d[13] = 0.001f;
-    d[14] = 0.001f;
-    d[15] = 0.1f;
-    d[16] = 0.5f;
-    d[18] = 0.31415927f;
-    d[17] = d[18] / d[7];
-    d[20] = 0.2617994f;
-    d[19] = d[20] / d[9];
-    d[21] = 8000.0f;
-    d[22] = 0.7853975f;
-    d[23] = 0.95f;
-    d[24] = 2.1816616f;
-    d[25] = 1.0471976f;
-    d[26] = 10.0f;
-    d[27] = 0.5f;
-    d[28] = 0.25f;
-    d[29] = 0.75f;
-    d[30] = -2000.0f;
-    d[31] = 3000.0f;
-    d[32] = 150.0f;
-    d[33] = 0.0f;
-    d[34] = 2.0f;
-    d[35] = 100.0f;
-    d[36] = 300.0f;
-    d[37] = 90.0f;
-    d[38] = 1.0f;
-    d[39] = 1.0f;
+	cAutomataGroup_00567310 *group = reinterpret_cast<cAutomataGroup_00567310 *>(GetAutomataGroup());
+	float *values;
+	if (group && ((values = group->driveParameters) != 0 || (group->parent && (values = group->parent->GetDriveParams()) != 0)))
+	{
+		brakeFactor = ValueOr_00567310(values[0], 0.1f);
+		playerTurnRate = ValueOr_00567310(values[1], 0.001f);
+		playerTurnReturn = ValueOr_00567310(values[2], 1.0f);
+		drag = ValueOr_00567310(values[3], 0.05f);
+		distanceFactor = ValueOr_00567310(values[4], 0.2f);
+		playerTurnBrake = ValueOr_00567310(values[5], 5.0f);
+		minSpeed = ValueOr_00567310(values[6], -0.1f);
+		maxSpeed = ValueOr_00567310(values[7], 0.3f);
+		maxSteering = ValueOr_00567310(values[9], 2.0f);
+		minSteering = ValueOr_00567310(values[8], -maxSteering);
+		playerAcceleration = ValueOr_00567310(values[10], 0.001f);
+		forwardTurnRadius = ValueOr_00567310(values[11], 50.0f);
+		backwardTurnRadius = ValueOr_00567310(values[12], 5.0f);
+		acceleration = ValueOr_00567310(values[13], 0.001f);
+		steeringAcceleration = ValueOr_00567310(values[14], 0.001f);
+		boatCrashRatio = ValueOr_00567310(values[15], 0.1f);
+		obstacleCrashRatio = ValueOr_00567310(values[16], 0.5f);
+		maxPitch = ValueOr_00567310(values[18], 0.31415927f);
+		pitchPerSpeed = ValueOr_00567310(values[17], maxPitch / maxSpeed);
+		maxRoll = ValueOr_00567310(values[20], 0.2617994f);
+		rollPerSteering = ValueOr_00567310(values[19], maxRoll / maxSteering);
+		crashDuration = ValueOr_00567310(values[21], 8000.0f);
+		maxSinkAngle = ValueOr_00567310(values[22], 0.7853975f);
+		slideFriction = ValueOr_00567310(values[23], 0.95f);
+		maxRunAgroundAngle = ValueOr_00567310(values[24], 2.1816616f);
+		runAgroundAngle = ValueOr_00567310(values[25], 1.0471976f);
+		maxSlideStep = ValueOr_00567310(values[26], 10.0f);
+		playerBoatCrashRatio = ValueOr_00567310(values[27], 0.5f);
+		playerObstacleCrashRatio = ValueOr_00567310(values[28], 0.25f);
+		bumpSlowdown = ValueOr_00567310(values[29], 0.75f);
+		minThrottle = ValueOr_00567310(values[30], -2000.0f);
+		maxThrottle = ValueOr_00567310(values[31], 3000.0f);
+		minBackwardTime = ValueOr_00567310(values[32], 150.0f);
+		minForwardTime = ValueOr_00567310(values[33], 0.0f);
+		field_0x3cc = ValueOr_00567310(values[34], 2.0f);
+		maxTickTime = ValueOr_00567310(values[35], 100.0f);
+		dockRequestDistance = ValueOr_00567310(values[36], 300.0f);
+		dockingDistance = ValueOr_00567310(values[37], 90.0f);
+		guidedTurnRate = ValueOr_00567310(values[38], 1.0f);
+		guidedSpeed = ValueOr_00567310(values[39], 1.0f);
+		return;
+	}
+	brakeFactor = 0.1f;
+	playerTurnRate = 0.001f;
+	playerTurnReturn = 1.0f;
+	drag = 0.05f;
+	distanceFactor = 0.2f;
+	playerTurnBrake = 5.0f;
+	minSpeed = -0.1f;
+	maxSpeed = 0.3f;
+	maxSteering = 2.0f;
+	minSteering = -maxSteering;
+	playerAcceleration = 0.001f;
+	forwardTurnRadius = 50.0f;
+	backwardTurnRadius = 5.0f;
+	acceleration = 0.001f;
+	steeringAcceleration = 0.001f;
+	boatCrashRatio = 0.1f;
+	obstacleCrashRatio = 0.5f;
+	maxPitch = 0.31415927f;
+	pitchPerSpeed = maxPitch / maxSpeed;
+	maxRoll = 0.2617994f;
+	rollPerSteering = maxRoll / maxSteering;
+	crashDuration = 8000.0f;
+	maxSinkAngle = 0.7853975f;
+	slideFriction = 0.95f;
+	maxRunAgroundAngle = 2.1816616f;
+	runAgroundAngle = 1.0471976f;
+	maxSlideStep = 10.0f;
+	playerBoatCrashRatio = 0.5f;
+	playerObstacleCrashRatio = 0.25f;
+	bumpSlowdown = 0.75f;
+	minThrottle = -2000.0f;
+	maxThrottle = 3000.0f;
+	minBackwardTime = 150.0f;
+	minForwardTime = 0.0f;
+	field_0x3cc = 2.0f;
+	maxTickTime = 100.0f;
+	dockRequestDistance = 300.0f;
+	dockingDistance = 90.0f;
+	guidedTurnRate = 1.0f;
+	guidedSpeed = 1.0f;
 }
 #pragma code_seg()

@@ -1,93 +1,66 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
+#include "cS3DTransform.h"
+#include "cSC4Watercraft.h"
 #pragma intrinsic(sqrt)
-__forceinline void Normalize(cS3DVector3& a) { float il = 1.0f / a.Length(); a.x *= il; a.y *= il; a.z *= il; }
-__forceinline float Clamp(float x, float lo, float hi) { if (x < lo) return lo; if (x > hi) return hi; return x; }
-struct Xf {
-    unsigned char cnt; unsigned char flags; short pad; float m[9]; cS3DVector3 t; float scale;
-    __forceinline Xf() {
-        m[0] = 1.0f; m[3] = 0.0f; m[6] = 0.0f;
-        m[1] = 0.0f; m[4] = 1.0f; m[7] = 0.0f;
-        m[2] = 0.0f; m[5] = 0.0f; m[8] = 1.0f;
-        scale = 1.0f;
-        t.x = 0.0f; t.y = 0.0f; t.z = 0.0f;
-        flags = 0; cnt = 0;
-    }
-};
-struct cSC4Watercraft {
-    V4 V4 V4
-    virtual void GetTransform(Xf *);
-    V16 V16 V4 V4 V4
-    virtual void FindState(int);
-    V16 V1
-    virtual void SetTransform(Xf *);
-    V16 V4 V4
-    virtual void FinishMove(int, int);
-    V1 V1 V1
-    virtual void F104();
-    V1 V1
-    virtual void F107();
-    char _4[0x3c]; cS3DVector3 pos; char _4c[0xc]; cS3DVector3 dir;
-    char _64[0x2dc - 0x64]; float rot; float spd; char _2e4[4];
-    cS3DVector3 prevPos; cS3DVector3 cur; cS3DVector3 prevDir; cS3DVector3 dir2;
-    char _318[0x35c - 0x318]; float rotMin, rotMax, spdMin, spdMax;
-    void MoveTurn(int, Xf *, cS3DVector3 *, Xf *);
-    void Movement_PositionStraight(int, Xf *, cS3DVector3 *);
-    void Movement_Rotation(Xf *);
-    void Movement_PositionNew(int *p);
-};
-#pragma code_seg(".text$0056C430")
-void cSC4Watercraft::Movement_PositionNew(int *p)
+
+__forceinline void Normalize(cS3DVector3 &vector)
 {
-    Xf T;
-    GetTransform(&T);
-    cS3DVector3 np;
-    np = cur;
-    float r1 = Clamp(spd, spdMin, spdMax);
-    spd = r1;
-    float r2 = Clamp(rot, rotMin, rotMax);
-    rot = r2;
-    if (r1 != 0.0f)
-    {
-        if (r2 != 0.0f)
-        {
-            Xf T2;
-            MoveTurn(*p, &T, &np, &T2);
-            prevDir = dir2;
-            cS3DVector3 nd;
-            nd.x = T2.m[0] * dir2.x + T2.m[1] * dir2.y + T2.m[2] * dir2.z;
-            nd.y = T2.m[3] * dir2.x + T2.m[4] * dir2.y + T2.m[5] * dir2.z;
-            nd.z = T2.m[6] * dir2.x + T2.m[7] * dir2.y + T2.m[8] * dir2.z;
-            dir2 = nd;
-            Normalize(dir2);
-            goto done;
-        }
-    }
-    else
-    {
-        if (r2 != 0.0f)
-        {
-            Movement_PositionStraight(*p, &T, &np);
-            goto done;
-        }
-    }
-    FindState(0x10);
-    done:
-    prevPos = cur;
-    cur = np;
-    if (rot != 0.0f || spd != 0.0f)
-    {
-        Movement_Rotation(&T);
-    }
-    SetTransform(&T);
-    pos = cur;
-    dir = dir2;
-    FinishMove(1, 1);
-    F104();
-    F107();
+	float scale = 1.0f / vector.Length();
+	vector.x *= scale;
+	vector.y *= scale;
+	vector.z *= scale;
+}
+__forceinline float Clamp(float value, float low, float high)
+{
+	if (value < low)
+		return low;
+	if (value > high)
+		return high;
+	return value;
+}
+
+#pragma code_seg(".text$0056C430")
+void cSC4Watercraft::Movement_PositionNew(const float &elapsed)
+{
+	cS3DTransform transform;
+	GetTransform(transform);
+	cS3DVector3 newPosition;
+	newPosition = currentPosition;
+	float newSteering = Clamp(steering, minSteering, maxSteering);
+	steering = newSteering;
+	float newSpeed = Clamp(speed, minSpeed, maxSpeed);
+	speed = newSpeed;
+	if (newSteering != 0.0f) {
+		if (newSpeed != 0.0f) {
+			cS3DTransform turn;
+			Movement_PositionTurning(elapsed, transform, newPosition, turn);
+			previousDirection = currentDirection;
+			cS3DVector3 newDirection;
+			// written out: cS3DMatrix3::operator*() adds the products in another order
+			newDirection.x = turn.rotation.rows[0].x * currentDirection.x + (turn.rotation.rows[0].y * currentDirection.y + turn.rotation.rows[0].z * currentDirection.z);
+			newDirection.y = turn.rotation.rows[1].x * currentDirection.x + (turn.rotation.rows[1].y * currentDirection.y + turn.rotation.rows[1].z * currentDirection.z);
+			newDirection.z = turn.rotation.rows[2].x * currentDirection.x + (turn.rotation.rows[2].y * currentDirection.y + turn.rotation.rows[2].z * currentDirection.z);
+			currentDirection = newDirection;
+			Normalize(currentDirection);
+			goto moved;
+		}
+	}
+	else {
+		if (newSpeed != 0.0f) {
+			Movement_PositionStraight(elapsed, transform, newPosition);
+			goto moved;
+		}
+	}
+	FindState(0x10);
+moved:
+	previousPosition = currentPosition;
+	currentPosition = newPosition;
+	if (speed != 0.0f || steering != 0.0f)
+		Movement_Rotation(transform);
+	SetTransform(transform);
+	position = currentPosition;
+	direction = currentDirection;
+	FinishMove(true, true);
+	UpdateEffects();
+	UpdateLighting();
 }
 #pragma code_seg()

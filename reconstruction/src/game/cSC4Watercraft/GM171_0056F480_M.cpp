@@ -1,18 +1,13 @@
 #include <math.h>
+#include "cSC4Watercraft.h"
 #pragma intrinsic(fabs)
-struct G171_FS_0056F480 { char d[0x34]; G171_FS_0056F480 *Copy(const G171_FS_0056F480 *src); };
-struct G171_W_0056F480 {
-  char unknown_0x00[0x1f4]; float x0, y0, z0; char pad_0x200[0x218 - 0x200]; char fsb[0x20];
-  char pad_0x238[0x25c - 0x238]; float x1, y1, z1;
-  G171_FS_0056F480 *Get(G171_FS_0056F480 *out);
-};
+
 #pragma code_seg(".text$0056F480")
-G171_FS_0056F480 *G171_W_0056F480::Get(G171_FS_0056F480 *out)
+FerryStationInformation cSC4Watercraft::Ferry_OtherStationInformation()
 {
-  if (fabs(x1 - x0) < 0.0001f && fabs(y1 - y0) < 0.0001f && fabs(z1 - z0) < 0.0001f) {
-    out->Copy((G171_FS_0056F480*)((char*)this + 0x218)); return out;
-  }
-  out->Copy((G171_FS_0056F480*)((char*)this + 0x1e4));
-  return out;
+	if (fabs(currentRoute.position.x - stations[0].position.x) < 0.0001f && fabs(currentRoute.position.y - stations[0].position.y) < 0.0001f &&
+		fabs(currentRoute.position.z - stations[0].position.z) < 0.0001f)
+		return stations[1];
+	return stations[0];
 }
 #pragma code_seg()
