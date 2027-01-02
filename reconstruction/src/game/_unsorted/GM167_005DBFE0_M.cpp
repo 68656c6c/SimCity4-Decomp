@@ -6,7 +6,7 @@ struct G167O_5DBFE0_005DBFE0 {
 struct G167N_5DBFE0_005DBFE0 : G167O_5DBFE0_005DBFE0 { char pad_0x4[0x1dc - 4]; G167N_5DBFE0_005DBFE0(); };
 unsigned __cdecl G167Q_005DBF30(G167O_5DBFE0_005DBFE0 *p);
 #pragma code_seg(".text$005DBFE0")
-G167O_5DBFE0_005DBFE0 *__cdecl G167F_5DBFE0(int a, char b, bool c)
+G167O_5DBFE0_005DBFE0 *__cdecl SC4OpenSaveGame(int a, char b, bool c)
 {
     G167O_5DBFE0_005DBFE0 *o = (new G167N_5DBFE0_005DBFE0)->V3();
     o->AddRef();

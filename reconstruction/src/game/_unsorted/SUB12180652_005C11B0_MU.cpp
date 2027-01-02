@@ -64,7 +64,7 @@ struct IFontMgr_005C11B0 {
 IFontMgr_005C11B0* RZ_FO_005C11B0();
 void* RZ_WCM_005C11B0();
 #pragma code_seg(".text$005C11B0")
-IStyle_005C11B0* FUN_005c11b0_005C11B0(const cRZString* spec, unsigned int* outId)
+IStyle_005C11B0* CreateFontStyleFromSpecification(const cRZString* spec, unsigned int* outId)
 {
     IFontMgr_005C11B0* fm = RZ_FO_005C11B0();
     if (fm != 0)

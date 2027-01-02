@@ -37,10 +37,10 @@ struct ConstructionOccupant_005D0890_005CEC20 {
     float xMax, yMax, zMax;
     char pad_0xd8[0x130 - 0xd8];
     std::vector<Eff_5CE_005CEC20*> effects;
-    void FUN_005cec20_005D0890();
+    void CreateSparks();
 };
 #pragma code_seg(".text$005CEC20")
-void ConstructionOccupant_005D0890_005CEC20::FUN_005cec20_005D0890()
+void ConstructionOccupant_005D0890_005CEC20::CreateSparks()
 {
     float dx = xMax - xMin;
     float dz = zMax - zMin;

@@ -9,9 +9,9 @@ struct P {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
     virtual void vfn_0x20() = 0;
-    virtual char S9(unsigned) = 0; virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual char S26(U *) = 0; char flag; Tgt *tg; char F_005D1CE0(A2 *a); };
+    virtual char S9(unsigned) = 0; virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual char S26(U *) = 0; char flag; Tgt *tg; char WriteVariant(A2 *a); };
 #pragma code_seg(".text$005D1CE0")
-char P::F_005D1CE0(A2 *a)
+char P::WriteVariant(A2 *a)
 {
 	char r;
 	int k = ((A *)a)->Kind();

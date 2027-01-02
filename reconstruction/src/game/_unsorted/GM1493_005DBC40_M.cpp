@@ -1,5 +1,5 @@
 typedef unsigned int uint;
-int  FUN_005dbc40(int *arg1, unsigned int arg2, unsigned int arg3);
+int  SC4ReadBinaryRecord(int *arg1, unsigned int arg2, unsigned int arg3);
 int FUN_00918352(...);
 int FUN_009183ad(...);
 int FUN_009188a5(...);
@@ -27,7 +27,7 @@ struct RZFile5 {
   void FUN_00918c70();
 };
 #pragma code_seg(".text$005DBC40")
-int  FUN_005dbc40(int *arg1, unsigned int arg2, unsigned int arg3)
+int  SC4ReadBinaryRecord(int *arg1, unsigned int arg2, unsigned int arg3)
 {
   int loc_88;
   char loc_81;

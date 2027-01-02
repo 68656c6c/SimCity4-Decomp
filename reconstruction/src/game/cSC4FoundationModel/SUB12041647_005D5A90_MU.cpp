@@ -13,9 +13,9 @@ struct Ter5D_005D5A90 {
 extern Ter5D_005D5A90 *g_ter5d_005D5A90;
 __forceinline int Rnd5D_005D5A90(float f) { float t = f * 0.0625f + 12582912.0f; return *(int *)&t - 0x4b400000; }
 __forceinline const float &Max5D_005D5A90(const float &a, const float &b) { return a < b ? b : a; }
-struct Fm5D_005D5A90 { char pad_u1[0x30]; float x0, y0, z0, x1, y1, z1; void SetupVertices_005D5A90(int, int, int); char Fit(char force); };
+struct Fm5D_005D5A90 { char pad_u1[0x30]; float x0, y0, z0, x1, y1, z1; void SetupVertices_005D5A90(int, int, int); char AdjustHeightToTerrain(char force); };
 #pragma code_seg(".text$005D5A90")
-char Fm5D_005D5A90::Fit(char force)
+char Fm5D_005D5A90::AdjustHeightToTerrain(char force)
 {
     int ix0 = Rnd5D_005D5A90(x0);
     int iz0 = Rnd5D_005D5A90(z0);

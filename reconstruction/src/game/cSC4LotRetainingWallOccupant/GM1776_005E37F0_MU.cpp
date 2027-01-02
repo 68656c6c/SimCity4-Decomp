@@ -24,7 +24,7 @@ bool A1_Edge_005E37F0(A1Occ_005E37F0* o, float h, A1Rect_005E37F0* r, int* f, in
 bool A1_AddModel_005E37F0(A1Lot_005E37F0* l, A1Wall_005E37F0* w, int i, int a, int b);
 bool A1_AddOcc_005E37F0(A1Occ_005E37F0* o, int a);
 #pragma code_seg(".text$005E37F0")
-void A1_Update_005E37F0(A1Occ_005E37F0* occ)
+void UpdateRetainingWalls(A1Occ_005E37F0* occ)
 {
     if (occ->Flags() & 1)
     {

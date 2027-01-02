@@ -1,7 +1,7 @@
 struct S_005D9820 { virtual bool QI(unsigned id, void **out); virtual int v1(); virtual int Rel(); };
 bool F_005d97a0(S_005D9820 *s, int a, void **out);
 #pragma code_seg(".text$005D9820")
-bool F_005D9820(S_005D9820 *p, int a, void **out)
+bool SC4ReadGZPersistRef(S_005D9820 *p, int a, void **out)
 {
     if (!out) return false;
     *out = 0;

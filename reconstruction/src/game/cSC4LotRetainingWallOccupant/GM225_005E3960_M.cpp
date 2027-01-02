@@ -11,7 +11,7 @@ void *RZSTLAlloc(unsigned size);
 void RZSTLFree(void *block);
 void __cdecl FUN_005e37f0(G225U_005E3960* p);
 #pragma code_seg(".text$005E3960")
-void __cdecl G225_005E3960(int a)
+void __cdecl UpdateSurroundingRetainingWalls(int a)
 {
     G225S_005E3960* s = DAT_00b43d08;
     G225N_005E3960* head = 0;

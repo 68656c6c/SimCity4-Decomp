@@ -1,10 +1,10 @@
 struct E111_005DF310_005DF310 { char pad_u1[4]; unsigned char a; unsigned char b; char pad_u2[5]; unsigned char f; char pad_u3[4]; };
 struct C111_005DF310_005DF310 {
     char unknown_0x00[0x54]; E111_005DF310_005DF310 *beg; E111_005DF310_005DF310 *end;
-    bool Cov(unsigned x, unsigned y, bool *out);
+    bool IsCellCovered(unsigned x, unsigned y, bool *out);
 };
 #pragma code_seg(".text$005DF310")
-bool C111_005DF310_005DF310::Cov(unsigned x, unsigned y, bool *out)
+bool C111_005DF310_005DF310::IsCellCovered(unsigned x, unsigned y, bool *out)
 {
     bool r = false;
     if (out)

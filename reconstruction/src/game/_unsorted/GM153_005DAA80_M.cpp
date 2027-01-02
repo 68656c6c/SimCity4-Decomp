@@ -15,7 +15,7 @@ struct G153St_005DAA80 {
 };
 void __cdecl F005da680_153(G153St_005DAA80 *s, void *p);
 #pragma code_seg(".text$005DAA80")
-void __cdecl S3DTransformLegacySave_153(G153St_005DAA80 *s, const int *t)
+void __cdecl S3DTransformLegacySave(G153St_005DAA80 *s, const int *t)
 {
     F005da680_153(s, (void *)(t + 1));
     s->W30(t[10]);

@@ -26,7 +26,7 @@ struct HgtC {
 extern HgtC* DAT_00b43cf4;
 extern GridC* DAT_00b43d08;
 #pragma code_seg(".text$005E2CE0")
-char FUN_005e2ce0(int a1, float a2, int a3, uint* a4, float* a5)
+char GetLotWallEdgeFlags(int a1, float a2, int a3, uint* a4, float* a5)
 {
     *a5 = a2 + 0.1f;
     HgtC* hg = DAT_00b43cf4;

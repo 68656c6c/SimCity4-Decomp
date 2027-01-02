@@ -143,7 +143,7 @@ struct G177_M_005E8F70_005E8F70 {
 };
 extern G177_M_005E8F70_005E8F70 *DAT_00b43ca8_005E8F70;
 #pragma code_seg(".text$005E8F70")
-bool __cdecl F_005E8F70_005E8F70(unsigned g, unsigned id)
+bool __cdecl IsOccupantGroup(unsigned g, unsigned id)
 {
     G177_B_005E8F70_005E8F70 *b = 0;
     bool r = false;

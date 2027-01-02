@@ -52,11 +52,11 @@ struct G133_005DED90Sec_005DED90 {
   virtual G133_005DED90Obj_005DED90* F4C();
   char pad_0x4[0x2f-4];
   unsigned char fl;
-  void SetAll00(unsigned f);
+  void SetAllFlags(unsigned f);
   void SetBase005e8b90(unsigned f);
 };
 #pragma code_seg(".text$005DED90")
-void G133_005DED90Sec_005DED90::SetAll00(unsigned f)
+void G133_005DED90Sec_005DED90::SetAllFlags(unsigned f)
 {
     if (((fl ^ f) & 2) && (f & 2)) {
         F18();

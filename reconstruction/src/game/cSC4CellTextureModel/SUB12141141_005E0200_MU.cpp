@@ -45,9 +45,9 @@ extern char DAT_00b230a0, DAT_00b23090, DAT_00b23098_005E0200;
 extern char DAT_00b0a878_005E0200;
 extern float DAT_00b2305c_005E0200;
 #define BY_005E0200(o) (*(unsigned char*)((char*)this-(o)))
-struct TS_005E0200_005E0200 { int FUN_005e0200(Ctx_005E0200* ctx, char flag); };
+struct TS_005E0200_005E0200 { int Draw(Ctx_005E0200* ctx, char flag); };
 #pragma code_seg(".text$005E0200")
-int TS_005E0200_005E0200::FUN_005e0200(Ctx_005E0200* ctx, char flag)
+int TS_005E0200_005E0200::Draw(Ctx_005E0200* ctx, char flag)
 {
     if (flag)
         return 1;

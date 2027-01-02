@@ -4,7 +4,7 @@ struct L { virtual int vfn_0x0(); virtual int vfn_0x4(); virtual int vfn_0x8(); 
 #pragma code_seg(".text$005E2FC0")
 struct QR_2FC0_005E2FC0 { U *p; QR_2FC0_005E2FC0() : p(0) {} ~QR_2FC0_005E2FC0() { if (p) p->Release(); } };
 inline U *Get_2FC0_005E2FC0(U *src) { QR_2FC0_005E2FC0 q; src->QI(0xa9e2831e, (void**)&q.p); U *c = q.p; if (c) c->AddRef(); return c; }
-bool __cdecl FUN_005e2fc0_005E2FC0(L* p, int val, O** out)
+bool __cdecl FindRetainingWallModel(L* p, int val, O** out)
 {
     unsigned n = 16;
     U* arr[16];

@@ -36,10 +36,10 @@ struct Sup_005C62B0 {
     cIGZMouse_005C62B0 *mouse;         // +0x20
     cIGZMsgTarget_005C62B0 *target;    // +0x24
     void FUN_005c4480_005C62B0(int, int);
-    void FUN_005c62b0(int kind, int sub, int a3, int a4, int a5);
+    void GenerateInputEvent(int kind, int sub, int a3, int a4, int a5);
 };
 #pragma code_seg(".text$005C62B0")
-void Sup_005C62B0::FUN_005c62b0(int kind, int sub, int a3, int a4, int a5)
+void Sup_005C62B0::GenerateInputEvent(int kind, int sub, int a3, int a4, int a5)
 {
     int pt2[2];
     int pt5[2];
@@ -69,9 +69,9 @@ void Sup_005C62B0::FUN_005c62b0(int kind, int sub, int a3, int a4, int a5)
                 else
                     c = FUN_009f0543_005C62B0(a3);
             }
-            FUN_005c62b0(1, 3, a3, 0, a5);
-            FUN_005c62b0(3, 1, c, 0, a5);
-            FUN_005c62b0(1, 2, a3, 0, a5);
+            GenerateInputEvent(1, 3, a3, 0, a5);
+            GenerateInputEvent(3, 1, c, 0, a5);
+            GenerateInputEvent(1, 2, a3, 0, a5);
             return;
         }
     case 2:
@@ -95,8 +95,8 @@ void Sup_005C62B0::FUN_005c62b0(int kind, int sub, int a3, int a4, int a5)
         }
         else
         {
-            FUN_005c62b0(2, 3, a3, 0, a5);
-            FUN_005c62b0(2, 2, a3, 0, a5);
+            GenerateInputEvent(2, 3, a3, 0, a5);
+            GenerateInputEvent(2, 2, a3, 0, a5);
             return;
         }
     }

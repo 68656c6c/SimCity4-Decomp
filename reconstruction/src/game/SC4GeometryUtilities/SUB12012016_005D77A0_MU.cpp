@@ -1,7 +1,7 @@
 #include <math.h>
 #include "cS3DVector2.h"
 #pragma code_seg(".text$005D77A0")
-void G409_005D77A0_005D77A0(const cS3DVector2 *c, const cS3DVector2 *p, float a, cS3DVector2 *out)
+void RotatePoint2D(const cS3DVector2 *c, const cS3DVector2 *p, float a, cS3DVector2 *out)
 {
     cS3DVector2 d;
     d.x = p->x - c->x;

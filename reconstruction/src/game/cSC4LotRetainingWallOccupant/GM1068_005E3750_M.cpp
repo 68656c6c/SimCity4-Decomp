@@ -14,7 +14,7 @@ struct G5E_Occ { virtual bool QI(unsigned, void**);
     virtual G5E_Obj* F4c(); };
 bool FUN_005e3400(G5E_Occ*, G5E_Wall*, int, bool, int);
 #pragma code_seg(".text$005E3750")
-bool G5E_Update(G5E_Occ* o, bool add, int p3)
+bool AddRetainingWallModels(G5E_Occ* o, bool add, int p3)
 {
     if (add) {
         G5E_Wall* w;

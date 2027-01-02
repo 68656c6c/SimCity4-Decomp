@@ -7,7 +7,7 @@ struct G94O_005DC1A0 {
   ~G94O_005DC1A0();
 };
 #pragma code_seg(".text$005DC1A0")
-bool F005DC1A0(int k, G94S_005DC1A0 *s)
+bool SC4WriteRegionalCity(int k, G94S_005DC1A0 *s)
 {
   bool r = false;
   G94O_005DC1A0 o(k, 0xca027edb, 0xca027ee1, 0, 1);

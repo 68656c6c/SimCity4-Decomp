@@ -2,7 +2,7 @@ typedef unsigned int uint; typedef unsigned char byte;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
 unsigned int * __fastcall FUN_005e01a0(unsigned int *arg1, int _edx, byte arg2);
-unsigned int __fastcall FUN_005e0200(int arg1, int _edx, int arg2, char arg3);
+unsigned int __fastcall Draw(int arg1, int _edx, int arg2, char arg3);
 int * __fastcall FUN_005e0550(int *arg1, int _edx, int arg2, int arg3);
 unsigned int  FUN_005e0620();
 /* WARNING: Removing unreachable block (ram,0x005e0a2c) */ /* WARNING: Removing unreachable block (ram,0x005e0a30) */ int __fastcall FUN_005e0a00(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
@@ -88,7 +88,7 @@ extern unsigned char PTR_PTR_00aa2e84;
 extern unsigned char PTR_PTR_00aa2f30;
 
 unsigned int * __fastcall FUN_005e01a0(unsigned int *arg1, int _edx, byte arg2);
-unsigned int __fastcall FUN_005e0200(int arg1, int _edx, int arg2, char arg3);
+unsigned int __fastcall Draw(int arg1, int _edx, int arg2, char arg3);
 int * __fastcall FUN_005e0550(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Removing unreachable block (ram,0x005e0a2c) */ /* WARNING: Removing unreachable block (ram,0x005e0a30) */ int __fastcall FUN_005e0a00(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 void __fastcall FUN_005e1020(int *arg1, int _edx, uint arg2);
