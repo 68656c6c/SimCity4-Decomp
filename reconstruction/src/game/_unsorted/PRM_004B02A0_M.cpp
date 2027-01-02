@@ -12,10 +12,10 @@ struct Mgr4B {
     virtual void vfn_0x54();
     virtual unsigned short* Count2(unsigned b, unsigned k);
     virtual unsigned short* Count3(unsigned b, int k, unsigned c);
-    bool Remove(Item4B* a, unsigned b, unsigned c);
+    bool ExitNetwork(Item4B* a, unsigned b, unsigned c);
 };
 #pragma code_seg(".text$004B02A0")
-bool Mgr4B::Remove(Item4B* a, unsigned b, unsigned c)
+bool Mgr4B::ExitNetwork(Item4B* a, unsigned b, unsigned c)
 {
     bool r = false;
     Cell4B *x;

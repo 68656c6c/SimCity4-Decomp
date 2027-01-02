@@ -6,7 +6,7 @@ unsigned int * __fastcall FUN_004be0c0(unsigned int *arg1, int _edx, unsigned ch
 unsigned int * __fastcall FUN_004be100(unsigned int *arg1, int _edx, unsigned int arg2);
 short  FUN_004beef0(...);
 int *  DoUserBuildingTypePick_004BF2F0(...);
-/* WARNING: Removing unreachable block (ram,0x004c16e7) */ char __fastcall FUN_004c13e0(int *arg1);
+/* WARNING: Removing unreachable block (ram,0x004c16e7) */ char __fastcall Init(int *arg1);
 uint FUN_004c0680(...);
 uint Init_005FB1D0(...);
 uint FUN_005fb340(...);
@@ -37,7 +37,7 @@ __forceinline void AssignAR2(int **d, int *p) { *d = p; VC0(*d,1); }
 typedef std::vector<int> VecP;
 __forceinline int *ReleasePP(int **pp) { if (*pp) { int *t = *pp; *pp = 0; VC0(t,2); } return (int *)pp; }
 #pragma code_seg(".text$004C13E0")
-char __fastcall FUN_004c13e0(int *self)
+char __fastcall Init(int *self)
 {
     if ((char)self[1] == 0)
     {

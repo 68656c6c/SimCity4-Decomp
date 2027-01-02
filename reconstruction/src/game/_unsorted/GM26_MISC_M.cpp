@@ -1,10 +1,10 @@
 struct G26I13 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void v13(); };
 struct G26I11 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void v11(); };
-struct G26X { char unknown_0x00[0xa8]; int a, b; char unknown_0xb0[0x4c]; G26I13 sub; bool Get(int *pa, int *pb); void Call(); };
+struct G26X { char unknown_0x00[0xa8]; int a, b; char unknown_0xb0[0x4c]; G26I13 sub; bool GetOriginalLanguageAndCountry(int *pa, int *pb); void Call(); };
 struct G26Y { char unknown_0x00[0x8]; int a, b; bool Get(int *pa, int *pb); };
 struct G26Z { char unknown_0x00[0x18c]; G26I11 sub; void Call(); };
 #pragma code_seg(".text$004ABAF0")
-bool G26X::Get(int *pa, int *pb)
+bool G26X::GetOriginalLanguageAndCountry(int *pa, int *pb)
 {
 	*pa = a; *pb = b;
 	return true;

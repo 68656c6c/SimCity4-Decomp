@@ -18,9 +18,9 @@ struct H8List { H8Node* head; H8It erase(H8It); };
 struct H8Pair { int a, b; };
 struct H8Cfg { int p[3]; int mc; };
 struct H8Q { V16 V16 V4 V4 virtual bool Query(H8List*, H8Pair*, H8Pair*, H8Cfg*, int); };
-struct H8Obj { char p[0x14]; H8Q* m14; int m18; H8Cfg* m1c; bool Prune(H8List*, int, int); };
+struct H8Obj { char p[0x14]; H8Q* m14; int m18; H8Cfg* m1c; bool GetStreetProps(H8List*, int, int); };
 #pragma code_seg(".text$004A3150")
-bool H8Obj::Prune(H8List* lst, int a2, int a3)
+bool H8Obj::GetStreetProps(H8List* lst, int a2, int a3)
 {
   if (!m14) goto done;
   {

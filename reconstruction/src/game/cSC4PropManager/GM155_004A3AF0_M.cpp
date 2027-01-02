@@ -15,10 +15,10 @@ struct G155_004A3AF0 {
     virtual void v20(); virtual void v21(); virtual void v22();
     virtual bool Op(G155List_004A3AF0 *l, int a, int b);
     void Use(G155List_004A3AF0 *l);
-    bool Run(int a, int b);
+    bool RemoveLotProps(int a, int b);
 };
 #pragma code_seg(".text$004A3AF0")
-bool G155_004A3AF0::Run(int a, int b)
+bool G155_004A3AF0::RemoveLotProps(int a, int b)
 {
     G155List_004A3AF0 l;
     l.h = 0;

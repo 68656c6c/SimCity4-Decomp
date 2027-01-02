@@ -5,7 +5,7 @@ struct Node_0049E5E0 { Node_0049E5E0* next; Node_0049E5E0* prev; unsigned int va
 struct Row_0049E5E0 { void** begin; void** end; void** cap; };
 struct Grid_0049E5E0 {
   char unknown_0x00[0xc]; char enabled; char unknown_0x0d[7]; IMutex_0049E5E0 mutex; char pad_0x18[0x38-0x18]; Row_0049E5E0* rows;
-  bool Find(IObj_0049E5E0** out, int x, int y, IFilter_0049E5E0* filter);
+  bool GetFirstOccupant(IObj_0049E5E0** out, int x, int y, IFilter_0049E5E0* filter);
 };
 struct Guard_0049E5E0 { IMutex_0049E5E0* m; Guard_0049E5E0(IMutex_0049E5E0* p) : m(p) { m->Lock(); } ~Guard_0049E5E0() { m->Unlock(); } };
 struct It { Node_0049E5E0* p; It(Node_0049E5E0* n):p(n){} Node_0049E5E0* operator->() const {return p;} void operator++(){p=p->next;} bool operator!=(const It& o) const {return p!=o.p;} };
@@ -13,7 +13,7 @@ struct Guard2_0049E5E0 { IMutex_0049E5E0* m; bool f; Guard2_0049E5E0(IMutex_0049
 struct Guard3_0049E5E0 { bool f; IMutex_0049E5E0* m; Guard3_0049E5E0(IMutex_0049E5E0* q) : f(true), m(q) { m->Lock(); } ~Guard3_0049E5E0() { m->Unlock(); } };
 struct Guard4_0049E5E0 { IMutex_0049E5E0* m; IMutex_0049E5E0* m2_0049E5E0; Guard4_0049E5E0(IMutex_0049E5E0* q) : m(q), m2_0049E5E0(q) { m->Lock(); } ~Guard4_0049E5E0() { m2_0049E5E0->Unlock(); } };
 #pragma code_seg(".text$0049E5E0")
-bool Grid_0049E5E0::Find(IObj_0049E5E0** out, int x, int y, IFilter_0049E5E0* filter)
+bool Grid_0049E5E0::GetFirstOccupant(IObj_0049E5E0** out, int x, int y, IFilter_0049E5E0* filter)
 {
   bool found = false;
   Guard3_0049E5E0 g(&mutex);

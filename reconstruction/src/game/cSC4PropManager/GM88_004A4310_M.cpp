@@ -4,9 +4,9 @@ struct G88Q2_004A4310 { virtual void q0(); virtual void q1(); virtual void Relea
 struct G88G_004A4310 {  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual int Get(void **out, unsigned id); };
 extern G88G_004A4310 *DAT_00b43ca8;
 void G88Cb_004A42A0();
-struct G88X_004A4310 { void Fn_004A2730(); void Load(); };
+struct G88X_004A4310 { void Fn_004A2730(); void LoadAllStandardPropExemplarData(); };
 #pragma code_seg(".text$004A4310")
-void G88X_004A4310::Load()
+void G88X_004A4310::LoadAllStandardPropExemplarData()
 {
     G88G_004A4310 *g = DAT_00b43ca8;
     if (g) {

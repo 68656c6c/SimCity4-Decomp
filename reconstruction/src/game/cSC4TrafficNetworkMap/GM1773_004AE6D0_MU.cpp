@@ -126,10 +126,10 @@ struct G230W_X_004AE6D0 {
     int b0, b1, b2, b3;
     char pad_0x70[0xa84 - 0x70];
     int cx, cy;
-    void Fn_004AE6D0();
+    void GarbageCollectPathInfo();
 };
 #pragma code_seg(".text$004AE6D0")
-void G230W_X_004AE6D0::Fn_004AE6D0()
+void G230W_X_004AE6D0::GarbageCollectPathInfo()
 {
     if (cx < 0 || cx >= w)
     {

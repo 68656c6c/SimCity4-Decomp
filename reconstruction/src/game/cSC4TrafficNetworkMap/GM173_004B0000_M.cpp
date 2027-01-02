@@ -160,10 +160,10 @@ struct G173_004B0000 {
     virtual void v14();
     virtual void v15();
     virtual G173_O_004B0000 *Get(int a);
-    unsigned short Count(int a, int b);
+    unsigned short GetAutomataCountForLane(int a, int b);
 };
 #pragma code_seg(".text$004B0000")
-unsigned short G173_004B0000::Count(int a, int b)
+unsigned short G173_004B0000::GetAutomataCountForLane(int a, int b)
 {
     unsigned short n = 0;
     G173_O_004B0000 *o = Get(a);

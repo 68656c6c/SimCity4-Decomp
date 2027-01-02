@@ -19,10 +19,10 @@ struct OccupantGrid49_0049FB30 {
     char pad_0x18[0x38 - 0x18];
     Row49_0049FB30 *rows;
     Cell49_0049FB30 *CellOf_0049FB30(Occupant49_0049FB30 *o, int *x, int *y);
-    bool Contains(Occupant49_0049FB30 *o, bool searchAll, int *outX, int *outY);
+    bool FindOccupant(Occupant49_0049FB30 *o, bool searchAll, int *outX, int *outY);
 };
 #pragma code_seg(".text$0049FB30")
-bool OccupantGrid49_0049FB30::Contains(Occupant49_0049FB30 *o, bool searchAll, int *outX, int *outY)
+bool OccupantGrid49_0049FB30::FindOccupant(Occupant49_0049FB30 *o, bool searchAll, int *outX, int *outY)
 {
     bool found = false;
     LockHold49_0049FB30 hold(&lock);

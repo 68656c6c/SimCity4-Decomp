@@ -15,10 +15,10 @@ struct GGrid_004AF000 {
     virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual GCell_004AF000** At(int x, int z);
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual float Height(float x, float z);
-    bool FindNearest(cS3DVector3* pos, int arg);
+    bool ConstrainPointToNetworkTile(cS3DVector3* pos, int arg);
 };
 #pragma code_seg(".text$004AF000")
-bool GGrid_004AF000::FindNearest(cS3DVector3* pos, int arg)
+bool GGrid_004AF000::ConstrainPointToNetworkTile(cS3DVector3* pos, int arg)
 {
     cS3DVector3 best(gGInit_004AF000, gGInit_004AF000, gGInit_004AF000);
     float minD = 3.4028235e38f;

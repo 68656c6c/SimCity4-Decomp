@@ -58,7 +58,7 @@ public:
 class cOccupantGroupHandler
 {
 public:
-	bool AddOccupant(cISC4PropertySource *source, cISC4Occupant *occupant);
+	bool AddBuildingProp(cISC4PropertySource *source, cISC4Occupant *occupant);
 private:
 	void SetOccupantUsage(cISC4Occupant *occupant, int usage);   // 0x004A1F00
 
@@ -80,7 +80,7 @@ void cOccupantGroupHandler::SetOccupantUsage(cISC4Occupant *occupant, int usage)
 }
 
 #pragma code_seg(".text$004A3B90")
-bool cOccupantGroupHandler::AddOccupant(cISC4PropertySource *source, cISC4Occupant *occupant)
+bool cOccupantGroupHandler::AddBuildingProp(cISC4PropertySource *source, cISC4Occupant *occupant)
 {
 	bool added = false;
 	if (mManager)

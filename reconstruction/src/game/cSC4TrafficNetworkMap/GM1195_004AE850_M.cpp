@@ -1,5 +1,5 @@
 typedef unsigned int uint; typedef unsigned char byte;
-void __stdcall FUN_004ae850(unsigned int arg1, int arg2, char arg3);
+void __stdcall UpdateIntersectionProps(unsigned int arg1, int arg2, char arg3);
 extern unsigned char DAT_00b43cec;
 
 
@@ -9,7 +9,7 @@ struct V1 { virtual int s0(int); virtual int s1(int); virtual int s2(int); virtu
 #define VC1(o,n,a0) ((V1*)(o))->s##n((int)(a0))
 
 #pragma code_seg(".text$004AE850")
-void __stdcall FUN_004ae850(unsigned int arg1, int arg2, char arg3)
+void __stdcall UpdateIntersectionProps(unsigned int arg1, int arg2, char arg3)
 {
     float f1;
     int *pi2;

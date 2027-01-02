@@ -216,7 +216,7 @@ bool GetPropertyValue_004C0680(cISCPropertyHolder *properties, uint32_t property
 class cSC4ViewInputControlPlaceLot_004C0680
 {
 public:
-	void CreatePreview();
+	void GetBuildingPreviewModel();
 private:
 	void SetMaterialValue_004C0680(void *materials, const cPreviewMaterialValue_004C0680 &value, int index);   // 0x004BE180
 
@@ -252,7 +252,7 @@ private:
 
 #pragma code_seg(".text$004C0680")
 // Creates the preview model of the lot's building, of its props, and the texture that shows the lot's footprint.
-void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
+void cSC4ViewInputControlPlaceLot_004C0680::GetBuildingPreviewModel()
 {
 	cISC4LotConfiguration_004C0680 *configuration = mpLotConfigurations->GetLotConfiguration(mLotID);
 	cISC4PropManager_004C0680 *propManager = DAT_00b43d10_004C0680;

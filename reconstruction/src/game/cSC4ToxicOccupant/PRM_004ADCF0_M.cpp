@@ -7,9 +7,9 @@ struct KCEff {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void SetXf(KCXf *t); };
-struct KCOcc { char unknown_0x00[0x4c]; KCEff *eff; cS3DVector3 pos; void Update(); };
+struct KCOcc { char unknown_0x00[0x4c]; KCEff *eff; cS3DVector3 pos; void UpdateVisualEffectTransform(); };
 #pragma code_seg(".text$004ADCF0")
-void KCOcc::Update()
+void KCOcc::UpdateVisualEffectTransform()
 {
     if (eff)
     {

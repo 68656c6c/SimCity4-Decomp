@@ -79,10 +79,10 @@ struct G146V_004C3060 {
     unsigned char b94, b95;
     unsigned char Chk();
     void Draw(unsigned char a, unsigned char b, int *s);
-    bool Key(int p2, int p3);
+    bool OnKeyDown(int p2, int p3);
 };
 #pragma code_seg(".text$004C3060")
-bool G146V_004C3060::Key(int p2, int p3)
+bool G146V_004C3060::OnKeyDown(int p2, int p3)
 {
     if (Chk()) {
         G146K_004C3060 *k = h->Get();

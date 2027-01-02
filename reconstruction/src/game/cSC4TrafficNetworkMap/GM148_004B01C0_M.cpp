@@ -18,7 +18,7 @@ struct G148_C_004B01C0 {
     float acc;
     void Fn_004AFCE0(void* o, G148_T_004B01C0* t);
     void Fn_004AFE50(void* o, G148_T_004B01C0* t);
-    void Fn_004AE6D0();
+    void GarbageCollectPathInfo();
     void F(unsigned a, float f);
 };
 #pragma code_seg(".text$004B01C0")
@@ -42,7 +42,7 @@ void G148_C_004B01C0::F(unsigned a, float f)
     acc = f + acc;
     if (acc >= 1000.0f) {
         acc = 0;
-        Fn_004AE6D0();
+        GarbageCollectPathInfo();
     }
 }
 #pragma code_seg()

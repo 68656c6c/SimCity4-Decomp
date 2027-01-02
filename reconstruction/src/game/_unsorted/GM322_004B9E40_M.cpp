@@ -3,7 +3,7 @@ struct IB_004B9E40 { virtual bool QI(unsigned id, void** out); virtual void AddR
  virtual int vfn_0x54(); virtual int vfn_0x58(); virtual int vfn_0x5c(); virtual int vfn_0x60(); virtual int vfn_0x64(); virtual int vfn_0x68(); virtual int vfn_0x6c(); virtual int vfn_0x70(); virtual int vfn_0x74(); virtual int vfn_0x78(); virtual int vfn_0x7c(); virtual int vfn_0x80(); virtual int vfn_0x84(); virtual int vfn_0x88(); virtual int vfn_0x8c(); virtual int vfn_0x90(); virtual int vfn_0x94(); virtual int vfn_0x98(); virtual int vfn_0x9c(); virtual int vfn_0xa0();
  virtual int vfn_0xa4(); virtual int vfn_0xa8(); virtual int vfn_0xac(); virtual int vfn_0xb0(); virtual int vfn_0xb4(); virtual int vfn_0xb8(); virtual int vfn_0xbc(); virtual int vfn_0xc0(); virtual int vfn_0xc4(); virtual int vfn_0xc8(); };
 #pragma code_seg(".text$004B9E40")
-bool __stdcall FUN_004b9e40(IA_004B9E40* p)
+bool __stdcall IsOccupantIncluded(IA_004B9E40* p)
 {
     bool r = false;
     IA_004B9E40* a;

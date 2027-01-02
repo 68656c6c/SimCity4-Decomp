@@ -14,10 +14,10 @@ struct G112_004B27E0 {
         return p;
     }
     void Call_004b2640(unsigned k, int *v);
-    void Update(unsigned k);
+    void UpdateIntersection(unsigned k);
 };
 #pragma code_seg(".text$004B27E0")
-void G112_004B27E0::Update(unsigned k)
+void G112_004B27E0::UpdateIntersection(unsigned k)
 {
     G112_Node_004B27E0 *p = Find(k);
     if (p)

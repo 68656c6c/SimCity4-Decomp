@@ -10,9 +10,9 @@ struct ESrc {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual R4CF0 *Find(int a); short *Get(int a, int idx, unsigned id); };
+    virtual R4CF0 *Find(int a); short *GetAutomataCount(int a, int idx, unsigned id); };
 #pragma code_seg(".text$004B4CF0")
-short *ESrc::Get(int a, int p2, unsigned id)
+short *ESrc::GetAutomataCount(int a, int p2, unsigned id)
 {
     R4CF0* r = Find(a);
     if (r)

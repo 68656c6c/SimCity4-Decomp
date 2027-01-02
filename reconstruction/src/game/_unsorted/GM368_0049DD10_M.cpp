@@ -6,10 +6,10 @@ struct O49C_0049DD10 {
     D16(a) D16(b) D1(c0) D1(c1)
     virtual bool S(int a1, int a2, int a3, T49C_0049DD10 *a4);
     char pad[8]; char flag; char unknown_0x0d[0x27]; T49C_0049DD10 *t;
-    bool Run(int a1, int a2, int a3, T49C_0049DD10 *a4);
+    bool GetFirstOccupantByStandardCityCells(int a1, int a2, int a3, T49C_0049DD10 *a4);
 };
 #pragma code_seg(".text$0049DD10")
-bool O49C_0049DD10::Run(int a1, int a2, int a3, T49C_0049DD10 *a4)
+bool O49C_0049DD10::GetFirstOccupantByStandardCityCells(int a1, int a2, int a3, T49C_0049DD10 *a4)
 {
     if (flag) {
         t->f = a4;

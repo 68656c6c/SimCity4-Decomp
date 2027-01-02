@@ -19,12 +19,12 @@ struct Map {
   virtual void vfn_0x30();
   virtual char* s13(int, int);
   virtual void vfn_0x38(); virtual int* s15(Tract*, Dir, int, int);
-  void FUN_004aee70(Tract* t, Dir dir, uchar depth, ushort* out);
+  void WalkNeighborOccupancy(Tract* t, Dir dir, uchar depth, ushort* out);
 };
 extern uchar DAT_00b21c98;
 __forceinline const uint& Min_(const uint& a, const uint& b) { return b < a ? b : a; }
 #pragma code_seg(".text$004AEE70")
-void Map::FUN_004aee70(Tract* t, Dir dir, uchar depth, ushort* out)
+void Map::WalkNeighborOccupancy(Tract* t, Dir dir, uchar depth, ushort* out)
 {
     if (t)
     {
@@ -64,7 +64,7 @@ void Map::FUN_004aee70(Tract* t, Dir dir, uchar depth, ushort* out)
                         Tract* nx = (Tract*)*n;
                         if (nx)
                         {
-                            FUN_004aee70(nx, i, depth, out);
+                            WalkNeighborOccupancy(nx, i, depth, out);
                         }
                         return;
                     }

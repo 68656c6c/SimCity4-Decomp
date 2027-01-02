@@ -15,9 +15,9 @@ struct Lk_0049F240 { virtual void vfn_0x00(); virtual void Lock(); virtual void 
 struct Cell_0049F240 : std::list<unsigned> { void Destroy(); };
 struct Row_0049F240 { Cell_0049F240** b; Cell_0049F240** e; Cell_0049F240** c; };
 struct Pred_0049F240 { unsigned o; Pred_0049F240(unsigned x) : o(x) {} bool operator()(unsigned v) const { return o == (v & ~1u); } };
-struct C49_0049F240 { char pad_0x0[0x38]; Row_0049F240* f_0x38;  char Remove(Ob_0049F240* o, char flag, unsigned a); };
+struct C49_0049F240 { char pad_0x0[0x38]; Row_0049F240* f_0x38;  char RemoveOccupant(Ob_0049F240* o, char flag, unsigned a); };
 #pragma code_seg(".text$0049F240")
-char C49_0049F240::Remove(Ob_0049F240* o, char flag, unsigned a)
+char C49_0049F240::RemoveOccupant(Ob_0049F240* o, char flag, unsigned a)
 {
     char ok = 0;
     if (o)

@@ -11,11 +11,11 @@ struct G126Q_004A1F30 {
 struct G126T_004A1F30 {
   char unknown_0x00[0x14];
   G126Q_004A1F30 *q;
-  bool Fn_004A1F30(G126P_004A1F30 *p);
+  bool AddCityProp(G126P_004A1F30 *p);
   void F_004A1F00(G126P_004A1F30 *p, int x);
 };
 #pragma code_seg(".text$004A1F30")
-bool G126T_004A1F30::Fn_004A1F30(G126P_004A1F30 *p)
+bool G126T_004A1F30::AddCityProp(G126P_004A1F30 *p)
 {
     bool r = false;
     if (q) {

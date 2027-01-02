@@ -29,7 +29,7 @@ extern cISC4City *DAT_00b43cec_004BCB00;
 extern cISC4OccupantGrid_004BCB00 *DAT_00b43d54_004BCB00;
 
 #pragma code_seg(".text$004BCB00")
-void __stdcall FUN_004bcb00_004BCB00(cS3DVector3 *pos, int *orientation)
+void __stdcall FindRoadCenterAndOrientation(cS3DVector3 *pos, int *orientation)
 {
 	int cellX, cellZ;
 	bool has[4];

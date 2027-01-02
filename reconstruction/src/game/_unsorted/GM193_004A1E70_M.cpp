@@ -27,10 +27,10 @@ struct G193_004A1E70 {
 	virtual bool s15(int id, G193P_004A1E70 **out);
 	char pad_0x4[0x14 - 4];
 	G193M_004A1E70 *m14;
-	bool Add(G193P_004A1E70 *p, int b, int c);
+	bool AddCityProp(G193P_004A1E70 *p, int b, int c);
 };
 #pragma code_seg(".text$004A1E70")
-bool G193_004A1E70::Add(G193P_004A1E70 *p, int b, int c)
+bool G193_004A1E70::AddCityProp(G193P_004A1E70 *p, int b, int c)
 {
 	bool r = false;
 	if (s15((int)p, &p)) {

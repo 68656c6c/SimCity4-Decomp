@@ -11,9 +11,9 @@ struct Obj4BF0_s004B4AF0_004B4AF0 {
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual R4BF0_s004B4AF0_004B4AF0* Get(int);
-    int* Lookup(int, int, int, unsigned char, unsigned char); };
+    int* GetLaneTick(int, int, int, unsigned char, unsigned char); };
 #pragma code_seg(".text$004B4AF0")
-int* Obj4BF0_s004B4AF0_004B4AF0::Lookup(int p1, int p2, int p3, unsigned char p4, unsigned char p5)
+int* Obj4BF0_s004B4AF0_004B4AF0::GetLaneTick(int p1, int p2, int p3, unsigned char p4, unsigned char p5)
 {
     R4BF0_s004B4AF0_004B4AF0* r = Get(p1);
     if (r)

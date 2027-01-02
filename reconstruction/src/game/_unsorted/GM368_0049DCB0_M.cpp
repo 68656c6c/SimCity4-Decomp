@@ -10,10 +10,10 @@ struct O49A_0049DCB0 {
     virtual void vfn_0x70(); virtual void vfn_0x74();
     virtual bool S(int a1, int a2, int a3, T49A_0049DCB0 *a4);
     char pad[8]; char flag; char unknown_0x0d[0x27]; T49A_0049DCB0 *t;
-    bool Run(int a1, int a2, int a3, T49A_0049DCB0 *a4);
+    bool GetFirstOccupant(int a1, int a2, int a3, T49A_0049DCB0 *a4);
 };
 #pragma code_seg(".text$0049DCB0")
-bool O49A_0049DCB0::Run(int a1, int a2, int a3, T49A_0049DCB0 *a4)
+bool O49A_0049DCB0::GetFirstOccupant(int a1, int a2, int a3, T49A_0049DCB0 *a4)
 {
     if (flag) {
         t->f = a4;

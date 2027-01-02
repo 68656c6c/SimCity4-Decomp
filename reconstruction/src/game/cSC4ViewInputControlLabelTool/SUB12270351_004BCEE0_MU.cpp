@@ -15,7 +15,7 @@ extern cISC4TrafficNetworkMap *DAT_00b43d54_004BCEE0;
 #pragma code_seg(".text$004BCEE0")
 // chooses the orientation for a piece on a network 6 tile and moves the position
 // from the tile's centre to the middle of the sides that the network uses
-void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3 *pos, int *orientation)
+void __stdcall FindAvenueCenterAndOrientation(cS3DVector3 *pos, int *orientation)
 {
 	*orientation = 1;
 	int cellX, cellZ;
