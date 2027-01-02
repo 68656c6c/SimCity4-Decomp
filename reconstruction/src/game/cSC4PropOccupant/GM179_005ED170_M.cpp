@@ -3,10 +3,10 @@ struct G179_S_005ED170 { virtual void d0(); virtual void d1(); virtual void d2()
 struct G179_C_005ED170 {
     char unknown_0x00[8]; G179_S_005ED170 sub; char pad_0xc[0x37 - 12]; unsigned char f0 : 1; unsigned char f1 : 1;
     void F1A0(int a);
-    bool Set(bool b);
+    bool PlaceInRenderer(bool b);
 };
 #pragma code_seg(".text$005ED170")
-bool G179_C_005ED170::Set(bool b)
+bool G179_C_005ED170::PlaceInRenderer(bool b)
 {
 bool r = false; if (f1 != (unsigned char)b) { G179_O_005ED170* o = sub.Get(); if (o) { o->AddRef(); if (b) { if (!f0) F1A0(1); f1 = 1; } else { f1 = 0; } o->Set(b);  r = true; o->Release(); } } else r = true; return r;
 }

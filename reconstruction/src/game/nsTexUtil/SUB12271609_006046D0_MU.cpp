@@ -55,7 +55,7 @@ inline int NextPowerOfTwo_006046D0(int size)
 	return power;
 }
 #pragma code_seg(".text$006046D0")
-bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint32_t *texture, bool alpha, const cRZRect *area, int *textureWidth, int *textureHeight)
+bool __cdecl SetupTexture(cIGZBuffer *image, cIGZGDriver *driver, uint32_t *texture, bool alpha, const cRZRect *area, int *textureWidth, int *textureHeight)
 {
 	if (image->Lock(0x8040))
 	{
@@ -90,7 +90,7 @@ bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint3
 						square->Blt(image, image->GetBufferArea(), image->GetBufferArea(), 0);
 						square->Unlock(0x8010);
 					}
-					result = FUN_006046d0_006046D0(square, driver, texture, alpha, 0, textureWidth, textureHeight);
+					result = SetupTexture(square, driver, texture, alpha, 0, textureWidth, textureHeight);
 				}
 				square->Release();
 			}

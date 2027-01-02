@@ -9,7 +9,7 @@ class cSC4EffectsMgr_00602180 { public:
 extern cSC4EffectsMgr_00602180 *gEffectsMgr;
 
 #pragma code_seg(".text$00602180")
-void UpdateEffectsMgr_00602180()
+void ViewManager()
 {
     gEffectsMgr->Update();
 }

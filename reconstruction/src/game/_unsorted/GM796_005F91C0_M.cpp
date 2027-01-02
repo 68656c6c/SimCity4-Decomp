@@ -43,7 +43,7 @@ struct PC { C *p; void FUN_005f8f20(); };
 struct PD { D *p; void FUN_005f8f20(); };
 Svc *__cdecl FUN_008793ec();
 #pragma code_seg(".text$005F91C0")
-void __cdecl FUN_005f91c0(char pause, char a, char b, char c, char d) {
+void __cdecl SC4GamePause(char pause, char a, char b, char c, char d) {
     if (a) {
         PA s;
         s.p = 0;

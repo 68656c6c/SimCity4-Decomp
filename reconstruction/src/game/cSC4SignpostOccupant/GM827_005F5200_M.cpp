@@ -13,7 +13,7 @@ struct Obj5f {
     virtual int** GetTex(); };
 extern char DAT_00b0a960;
 #pragma code_seg(".text$005F5200")
-int __fastcall FUN_005f5200(char* p, int edx_, DC5f* dc, int a2)
+int __fastcall Draw(char* p, int edx_, DC5f* dc, int a2)
 {
   if (((Base5f*)(p - 0x580))->IsVisible()) {
     dc->FUN_007d3400(p - 0x4d8);

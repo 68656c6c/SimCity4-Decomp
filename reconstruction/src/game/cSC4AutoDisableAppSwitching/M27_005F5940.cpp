@@ -16,7 +16,7 @@ void  FUN_005f4d10(float *arg1, float arg2, float arg3, float arg4, float arg5, 
 void __fastcall FUN_005f4e90(int *arg1, int _edx, float *arg2);
 void  FUN_005f5050();
 void  FUN_005f51b0(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3);
-unsigned int __fastcall FUN_005f5200(int arg1);
+unsigned int __fastcall Draw(int arg1);
 void  FUN_005f5380(unsigned int *arg1);
 unsigned int  FUN_005f5940();
 int __fastcall FUN_005f5a00(int arg1);
@@ -51,7 +51,7 @@ unsigned int  FUN_005f88d0(int *arg1, uint arg2);
 void  FUN_005f8970(int *arg1, int *arg2, uint arg3);
 void __fastcall FUN_005f8ac0(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 unsigned int __fastcall GZOnKeyDown_005F8AE0(uint arg1, int _edx, int arg2);
-uint  FUN_005f8bb0(unsigned int arg1);
+uint  SC4GetResourceIDFromString(unsigned int arg1);
 unsigned int  FUN_005f8bd0(unsigned int arg1);
 int FUN_005f7810(...);
 int FUN_00932f76(...);
@@ -109,7 +109,7 @@ void  FUN_005f4d10(float *arg1, float arg2, float arg3, float arg4, float arg5, 
 void __fastcall FUN_005f4e90(int *arg1, int _edx, float *arg2);
 void  FUN_005f5050();
 void  FUN_005f51b0(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3);
-unsigned int __fastcall FUN_005f5200(int arg1);
+unsigned int __fastcall Draw(int arg1);
 void  FUN_005f5380(unsigned int *arg1);
 int __fastcall FUN_005f5a00(int arg1);
 void  FUN_005f5a90(unsigned int *arg1);
@@ -186,7 +186,7 @@ void __fastcall FUN_005f8ac0(int arg1, int _edx, unsigned int *arg2, unsigned in
 }
 
 #pragma code_seg(".text$005F8BB0")
-uint  FUN_005f8bb0(unsigned int arg1)
+uint  SC4GetResourceIDFromString(unsigned int arg1)
 {
   uint u1;
   

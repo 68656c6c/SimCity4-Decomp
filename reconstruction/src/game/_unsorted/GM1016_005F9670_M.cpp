@@ -17,7 +17,7 @@ struct RM5F { V16 V16 V4 V1 virtual bool F94(const void *, void **, unsigned); }
 extern RM5F *DAT_00b43ca8;
 Com5F *__cdecl FUN_0090ddf1();
 #pragma code_seg(".text$005F9670")
-char __cdecl FUN_005f9670(const void *key, void **out, unsigned iid)
+char __cdecl SC4GetResourceAsFile(const void *key, void **out, unsigned iid)
 {
     U5F *res = 0;
     if (DAT_00b43ca8->F94(key, (void **)&res, iid)) {

@@ -19,12 +19,12 @@ char __cdecl Setup_006046d0_005F12D0(ITex_005F12D0 *t, void *g, void *s, int a, 
 struct Buf_005F12D0 { int v; ITex_005F12D0 *tex; char pad[0x28]; void Ctor_602b70(uint g, uint t, int i, int n, int f); void Dtor_602be0(); char Load_6027c0(); };
 extern int DAT_00aa4f58_005F12D0[];
 extern void *DAT_00b43ca4_005F12D0;
-struct Pyl_005F12D0 { char Build(); 
+struct Pyl_005F12D0 { char BuildMySimTexture(); 
     char unknown_0x00[0x70]; int field_0x70; char unknown_0x74[0xd4]; int field_0x148; char unknown_0x14c[0x5c]; int field_0x1a8;
     int field_0x1ac;
 };
 #pragma code_seg(".text$005F12D0")
-char Pyl_005F12D0::Build()
+char Pyl_005F12D0::BuildMySimTexture()
 {
     int dp = 0;
     Buf_005F12D0 b1;

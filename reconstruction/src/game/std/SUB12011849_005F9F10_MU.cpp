@@ -88,7 +88,7 @@ struct ListGrid733_005F9F10 : public Grid733_005F9F10 {
 extern App733_005F9F10* GetApp733_005F9F10();
 extern FontMgr733_005F9F10* GetFontMgr733_005F9F10();
 #pragma code_seg(".text$005F9F10")
-int FUN_005f9f10_005F9F10(Win733_005F9F10* parent, int x, int y, const std::vector<cRZString>& v, cRZString* result, int id)
+int SC4DoPopupStringListMenu(Win733_005F9F10* parent, int x, int y, const std::vector<cRZString>& v, cRZString* result, int id)
 {
     Win733_005F9F10* mainWin = GetApp733_005F9F10()->MainWindow();
     if (parent || (parent = mainWin) != 0)

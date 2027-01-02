@@ -4,10 +4,10 @@ struct G119_V_005F4760 { G119_P_005F4760 *b, *e; int c;
 struct G119_Q_005F4760 { int a, b, c, d, e; };
 struct G119_C_005F4760 {
     G119_Q_005F4760 *pts; int pad[2]; int n;
-    void Get(G119_V_005F4760 *out);
+    void GetResponseCurveData(G119_V_005F4760 *out);
 };
 #pragma code_seg(".text$005F4760")
-void G119_C_005F4760::Get(G119_V_005F4760 *out)
+void G119_C_005F4760::GetResponseCurveData(G119_V_005F4760 *out)
 {
     int k = n;
     if (out->e - out->b != k)

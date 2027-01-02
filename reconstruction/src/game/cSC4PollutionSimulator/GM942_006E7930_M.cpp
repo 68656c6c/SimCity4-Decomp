@@ -12,7 +12,7 @@ struct F6Curve { float* data; char unknown_0x04[12]; F6Curve(); __forceinline ~F
 void RZSTLFree(void *block);
 __forceinline F6Curve::~F6Curve() { if (data) RZSTLFree(data); }
 extern F6Srv* DAT_00b43dc0;
-extern "C" char FUN_005f98c0(unsigned, int, int, int, int, int);
+extern "C" char SC4PostMessage2(unsigned, int, int, int, int, int);
 struct F6Sim {
     char unknown_0x00[0xd8]; F6Air* m_d8; char pad_0xdc[0x100 - 0xdc];
     unsigned m_100, m_104, m_108, m_10c, m_110, m_114, m_118, m_11c, m_120, m_124; unsigned short m_128; char pad_0x12a[0x138 - 0x12a]; char m_138; char unknown_0x139[3]; unsigned m_13c;
@@ -56,13 +56,13 @@ void F6Sim::EndOfCycle()
     m_10c = 0;
     m_108 = 0;
     if (m_208)
-        FUN_005f98c0(0xda6dd35d, 0, 0, 0, 0, 0);
+        SC4PostMessage2(0xda6dd35d, 0, 0, 0, 0, 0);
     if (m_209)
-        FUN_005f98c0(0xfa6dd0bb, 0, 0, 0, 0, 0);
+        SC4PostMessage2(0xfa6dd0bb, 0, 0, 0, 0, 0);
     if (m_20a)
-        FUN_005f98c0(0x5a6dd1aa, 0, 0, 0, 0, 0);
+        SC4PostMessage2(0x5a6dd1aa, 0, 0, 0, 0, 0);
     if (m_20b)
-        FUN_005f98c0(0xda6dd2cb, 0, 0, 0, 0, 0);
+        SC4PostMessage2(0xda6dd2cb, 0, 0, 0, 0, 0);
     m_208 = 0;
     m_209 = 0;
     m_20a = 0;
@@ -75,7 +75,7 @@ void F6Sim::EndOfCycle()
     c.Setup(key, 0x6911e2df);
     float g = c.Get(*m_d8->Value() * 100.0f);
     m_228 = g * 0.01f;
-    FUN_005f98c0(0xea418d8f, 8, 0, 0, 0, 0);
+    SC4PostMessage2(0xea418d8f, 8, 0, 0, 0, 0);
 }
 #pragma code_seg()
 

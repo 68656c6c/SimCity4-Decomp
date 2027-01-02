@@ -78,7 +78,7 @@ __forceinline void RangeInit_005FC510(StrB_005FC510& s, const char* f, const cha
     *d = 0;
 }
 #pragma code_seg(".text$005FC510")
-int FUN_005fc510_005FC510(int group, char* path)
+int UpdateResourcesFromDirectory(int group, char* path)
 {
     {
         SP_005FC510 sp;

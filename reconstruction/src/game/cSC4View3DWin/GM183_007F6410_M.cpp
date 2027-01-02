@@ -33,11 +33,11 @@ extern G183_S_007F6410 *DAT_00b43cc4;
 extern G183_A_007F6410 *DAT_00b43c94;
 extern G183_Q_007F6410 *DAT_00b43ddc;
 extern char DAT_00b0e27c[];
-void __cdecl FUN_005f98c0(unsigned a, int b, int c, int d, int e, int f);
+void __cdecl SC4PostMessage2(unsigned a, int b, int c, int d, int e, int f);
 #pragma code_seg(".text$007F6410")
 void G183_W_007F6410::DoScrollBegin()
 {
-    FUN_005f98c0(0xcad61e00, 0, 0, 0, 0, 0);
+    SC4PostMessage2(0xcad61e00, 0, 0, 0, 0, 0);
     if (DAT_00b43cc4->p->on) {
         G183_R_007F6410 *r = (G183_R_007F6410 *)DAT_00b43c94->Get();
         f388 = ((G183_Sec_007F6410 *)r)->f4;

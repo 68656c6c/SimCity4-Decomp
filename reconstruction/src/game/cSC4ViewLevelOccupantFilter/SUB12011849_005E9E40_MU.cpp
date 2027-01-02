@@ -13,7 +13,7 @@ struct Occ_005E9CA0 { virtual bool QI(unsigned, void*);
     virtual bool IsType(unsigned); };
 char __cdecl FUN_005fd390_005E9CA0(PH_005E9CA0*, unsigned, bool*);
 #pragma code_seg(".text$005E9CA0")
-static __declspec(noinline) int FUN_005e9ca0_005E9CA0(Occ_005E9CA0* o)
+static __declspec(noinline) int SC4GetOccupantViewLevel(Occ_005E9CA0* o)
 {
     int lvl = 1;
     PH_005E9CA0* ph = o->Props();
@@ -96,7 +96,7 @@ struct Lvl_005E9E40_005E9CA0 { char unknown_0x00[0xc]; int m0c; bool IsOccupantI
 #pragma code_seg(".text$005E9E40")
 bool Lvl_005E9E40_005E9CA0::IsOccupantIncluded(Occ_005E9CA0* o)
 {
-    int l = FUN_005e9ca0_005E9CA0(o);
+    int l = SC4GetOccupantViewLevel(o);
     return l == m0c;
 }
 #pragma code_seg()
@@ -146,7 +146,7 @@ bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occ
     }
     if (!levels.empty())
     {
-        int level = FUN_005e9ca0_005E9CA0(reinterpret_cast<Occ_005E9CA0 *>(occupant));
+        int level = SC4GetOccupantViewLevel(reinterpret_cast<Occ_005E9CA0 *>(occupant));
         for (unsigned i = 0, count = levels.size(); i < count; ++i)
         {
             if (level == levels[i])

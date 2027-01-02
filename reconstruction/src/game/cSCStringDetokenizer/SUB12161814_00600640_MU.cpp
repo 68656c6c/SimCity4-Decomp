@@ -16,7 +16,7 @@ struct IStr_600640_00600640 {
 // source copy; the unused words around the string reproduce the original frame (slots at 0x18 and 0x28)
 struct SrcCopy_600640_00600640 { int unused0; std::string text; int unused1; SrcCopy_600640_00600640(const char *b, const char *e) : text(b, e) {} };
 #pragma code_seg(".text$00600640")
-void EscapeXml_600640_00600640(IStr_600640_00600640 *s)
+void MakeHTMLClean(IStr_600640_00600640 *s)
 {
     unsigned len = s->Strlen();
     const char *d = s->Data();

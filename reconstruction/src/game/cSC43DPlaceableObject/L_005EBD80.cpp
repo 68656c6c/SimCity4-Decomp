@@ -5,11 +5,11 @@ struct cThing_005EBD80
     uint8_t pad0[0x2c];
     uint32_t field;
 
-    uint32_t Get() const;
+    uint32_t GetRotationsCreatedFor() const;
 };
 
 #pragma code_seg(".text$005EBD80")
-uint32_t cThing_005EBD80::Get() const
+uint32_t cThing_005EBD80::GetRotationsCreatedFor() const
 {
     return (field >> 7) & 0xf;
 }

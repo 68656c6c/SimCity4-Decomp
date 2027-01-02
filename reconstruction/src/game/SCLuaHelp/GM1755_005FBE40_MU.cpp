@@ -15,7 +15,7 @@ struct G994_Lua_005FBE40 {
 };
 struct G213V_006BDF10_005FBE40 { int *start, *finish, *eos; void resize(unsigned n, const int &v); };
 #pragma code_seg(".text$005FBE40")
-bool __cdecl G994_ReadTableAsArray_005FBE40(G994_Lua_005FBE40* L, G994_VecUL_005FBE40& v, int idx)
+bool __cdecl ReadTableAsArray(G994_Lua_005FBE40* L, G994_VecUL_005FBE40& v, int idx)
 {
     if (!L->IsTable(idx))
     {

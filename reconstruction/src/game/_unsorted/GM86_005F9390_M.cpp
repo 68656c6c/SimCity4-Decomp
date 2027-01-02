@@ -2,9 +2,9 @@ struct T86_005F9390 { virtual void a0(); virtual void a1(); virtual void a2(); v
 struct Ref86_005F9390 { T86_005F9390 *p; void Rel(); };
 struct Q86_005F9390 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void V5(unsigned a, unsigned b, Ref86_005F9390 *o); };
 Q86_005F9390 *F86_008793EC();
-int F86_005F9390(int a, int b, int c);
+int SC4CreateWindowFromScript(int a, int b, int c);
 #pragma code_seg(".text$005F9390")
-int F86_005F9390(int a, int b, int c)
+int SC4CreateWindowFromScript(int a, int b, int c)
 {
     Ref86_005F9390 r;
     r.p = 0;

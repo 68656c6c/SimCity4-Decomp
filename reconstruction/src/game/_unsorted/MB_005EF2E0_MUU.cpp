@@ -4,7 +4,7 @@ struct G144V_005EF2E0_005EF2E0_005EF2E0 {
 };
 extern G144V_005EF2E0_005EF2E0_005EF2E0 DAT_00b231a4_005EF2E0_005EF2E0;
 #pragma code_seg(".text$005EF2E0")
-unsigned short G144_005EF2E0_005EF2E0_005EF2E0(int x)
+unsigned short GetPropTypeIndex(int x)
 {
     int *e = DAT_00b231a4_005EF2E0_005EF2E0.e;
     int n = e - DAT_00b231a4_005EF2E0_005EF2E0.b;

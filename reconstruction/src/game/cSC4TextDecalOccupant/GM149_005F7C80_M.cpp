@@ -56,10 +56,10 @@ struct G149Decal_005F7C80 {
     char pad_0x8d[0xb4 - 0x8d];
     G149Ref_005F7C80 r1, r2;
     void Redo_005f7810();
-    void Update();
+    void UpdateOverlayManager();
 };
 #pragma code_seg(".text$005F7C80")
-void G149Decal_005F7C80::Update()
+void G149Decal_005F7C80::UpdateOverlayManager()
 {
     if (id1 != -1) { r1.p->Remove(id1); id1 = -1; }
     if (id2 != -1) { r2.p->Remove(id2); id2 = -1; }
