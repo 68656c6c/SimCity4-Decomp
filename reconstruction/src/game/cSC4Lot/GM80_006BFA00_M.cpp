@@ -1,10 +1,10 @@
-struct G80B_006BFA00 { virtual void b0(); virtual void b1(); virtual void b2(); virtual int Get(); };
-struct G80X_006BFA00 { char unknown_0x00[0x34]; G80B_006BFA00 *p; int pad3; int cached;
-  int GetBuildingType(bool f); };
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006BFA00")
-int G80X_006BFA00::GetBuildingType(bool f)
+uint32_t cSC4Lot::GetBuildingType(bool bForceCalculation) const
 {
-    if (f && cached == 0) { G80B_006BFA00 *q = p; if (q != 0 && ((char *)this)[0x7f] != 6) return q->Get(); }
-    return cached;
+	if (bForceCalculation && mBuildingType == 0 && mConfiguration && mState != 6)
+		return mConfiguration->GetID();
+	return mBuildingType;
 }
 #pragma code_seg()

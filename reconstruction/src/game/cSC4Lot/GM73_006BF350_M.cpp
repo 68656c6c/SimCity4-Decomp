@@ -1,5 +1,18 @@
-extern const float DAT_00a81054;
-struct cSC4Lot_006BF350 { char unknown_0x00[0x6c]; float a, b, c; float GetTravelJobs(int id); };
+#include "cSC4Lot.h"
+extern const float DAT_00a81054;   // 0
+
 #pragma code_seg(".text$006BF350")
-float cSC4Lot_006BF350::GetTravelJobs(int id) { switch (id) { case 1: return a; case 2: return b; case 3: return c; } return DAT_00a81054; }
+float cSC4Lot::GetTravelJobs(int32_t eWealthType) const
+{
+	switch (eWealthType)
+	{
+	case 1:
+		return mTravelJobs[0];
+	case 2:
+		return mTravelJobs[1];
+	case 3:
+		return mTravelJobs[2];
+	}
+	return DAT_00a81054;
+}
 #pragma code_seg()

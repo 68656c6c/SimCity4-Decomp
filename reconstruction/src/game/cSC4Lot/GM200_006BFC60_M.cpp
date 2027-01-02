@@ -1,21 +1,18 @@
-struct G200I_006BFC60 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual unsigned char S18(int a, int b);
-};
-extern G200I_006BFC60 *DAT_00b43d88;
-struct G200_006BFC60 {
-    char unknown_0x00[0x20];
-    unsigned char x0, y0, x1, y1;
-    long long GetLandValue();
-};
+#include "cSC4Lot.h"
+#include "cISC4LandValueSimulator.h"
+
+extern cISC4LandValueSimulator *DAT_00b43d88;
+
 #pragma code_seg(".text$006BFC60")
-long long G200_006BFC60::GetLandValue()
+int64_t cSC4Lot::GetLandValue() const
 {
-    G200I_006BFC60 *s = DAT_00b43d88;
-    long long sum = 0;
-    for (int y = y0; y <= y1; y++)
-        for (int x = x0; x <= x1; x++)
-            sum += s->S18(y, x);
-    return sum;
+	cISC4LandValueSimulator *simulator = DAT_00b43d88;
+	int64_t sum = 0;
+	for (int32_t z = mCells.top; z <= mCells.bottom; z++)
+	{
+		for (int32_t x = mCells.left; x <= mCells.right; x++)
+			sum += simulator->GetLandValue(z, x);   // the row comes first in the original too (0x006BFC9A)
+	}
+	return sum;
 }
 #pragma code_seg()
