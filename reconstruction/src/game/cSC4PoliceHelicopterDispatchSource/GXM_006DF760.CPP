@@ -1,15 +1,9 @@
-#include "gzcom.h"
-
-struct cThing_006DF760
-{
-    uint8_t pad0[0x14];
-    uint32_t field;
-    char CanHandleDispatchType(uint32_t v);
-};
+#include "cSC4FirePlaneDispatchSource.h"
 
 #pragma code_seg(".text$006DF760")
-char cThing_006DF760::CanHandleDispatchType(uint32_t v)
+bool cSC4FirePlaneDispatchSource::CanHandleDispatchType(uint32_t type)
 {
-    return v == field;
+	bool canHandle = type == dispatchType;
+	return canHandle;
 }
 #pragma code_seg()

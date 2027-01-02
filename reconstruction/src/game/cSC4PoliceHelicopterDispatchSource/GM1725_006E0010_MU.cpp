@@ -1,5 +1,8 @@
-// 006E0010: thiscall to a sibling member on the same this, unsigned result > 0
-struct G1725T_6E0010_006E0010 { char unknown_0x00[0x1c]; int f; unsigned U_6DFC70_006E0010(int a, void *p); /* 0x6DFC70 */ bool GetStations(int a); };
+#include "cSC4FirePlaneDispatchSource.h"
+
 #pragma code_seg(".text$006E0010")
-bool G1725T_6E0010_006E0010::GetStations(int a) { return U_6DFC70_006E0010(a, &f) > 0; }
+bool cSC4FirePlaneDispatchSource::GetStations(SC4OccupantList &list)
+{
+	return CopyOccupants(list, stations) > 0;
+}
 #pragma code_seg()

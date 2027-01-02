@@ -1,4 +1,4 @@
-typedef unsigned int uint32_t;
+#include "cSC4FirePlaneDispatchSource.h"
 
 struct G75_00574830_005E06D0 {
 	char p_005E06D0[0x10]; int n_005E06D0;
@@ -1457,16 +1457,14 @@ bool C70_00652AA0_00647170_005E06D0::QueryInterface(unsigned iid_00647170, void 
 }
 
 
-struct G96R_006F5A40_006ACAF0_005E06D0 { int p0_006ACAF0[2]; int f8_006ACAF0; int p1_006ACAF0[3]; int p2_006ACAF0[2]; int f20_006ACAF0; int p3_006ACAF0[2]; };
-struct G96G_006F5A40_006ACAF0_005E06D0 { virtual void d0_006ACAF0(); virtual void d1_006ACAF0(); virtual void d2_006ACAF0(); virtual void d3_006ACAF0(); virtual void d4_006ACAF0(); virtual void d5_006ACAF0(); virtual void d6_006ACAF0(); virtual void d7_006ACAF0(); virtual void d8_006ACAF0(); virtual void d9_006ACAF0(); virtual bool Get_006ACAF0(int a_006ACAF0, G96R_006F5A40_006ACAF0_005E06D0 *r_006ACAF0); };
-extern G96G_006F5A40_006ACAF0_005E06D0 *DAT_00b43d04_006ACAF0;
-struct G96P_006F5A40_006ACAF0_005E06D0 { void F_006ACAF0(int a_006ACAF0, int b_006ACAF0); void End_006ACAF0(int a_006ACAF0); };
+extern cISC4DispatchManager *gDispatchManager_00B43D04;
+
 #pragma code_seg(".text$006ACAF0")
-void G96P_006F5A40_006ACAF0_005E06D0::End_006ACAF0(int a_006ACAF0)
+void cSC4FirePlaneDispatchSource::DoDispatchEnd(uint32_t dispatchID)
 {
-    G96R_006F5A40_006ACAF0_005E06D0 r_006ACAF0;
-    if (DAT_00b43d04_006ACAF0 && DAT_00b43d04_006ACAF0->Get_006ACAF0(a_006ACAF0, &r_006ACAF0))
-        F_006ACAF0(r_006ACAF0.f20_006ACAF0, r_006ACAF0.f8_006ACAF0);
+	cISC4DispatchManager::DispatchInfo info;
+	if (gDispatchManager_00B43D04 && gDispatchManager_00B43D04->GetDispatchInfo(dispatchID, info))
+		ReturnDispatchToStation(info.station, info.callNumber);
 }
 
 
