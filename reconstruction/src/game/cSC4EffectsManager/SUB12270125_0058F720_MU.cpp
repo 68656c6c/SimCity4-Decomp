@@ -1,14 +1,10 @@
-// cSC4EffectsManager::sCreateEffect_0058F720: script function (name, x, y, z): starts the named effect at the given place.
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
-#include <string.h>
-#include <string>
-#include "gzcom.h"
-
-#include "cRZAutoRefCount.h"
+#include "cSC4EffectsManager.h"
+#include "cIGZCommandParameterSet.h"
+#include "cISC4GameDataRegistry.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
-#include "cISC4VisualEffect.h"
 
 extern float DAT_00b22c5c_0058F720;          // fill value of an unset vector component
 
@@ -35,14 +31,14 @@ struct cS3DMatrix3_0058F720
 	}
 	void SetColumn_0058F720(int i, const cS3DVector3_0058F720 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 };
-struct cS3DTransform
+struct cS3DTransform_0058F720
 {
 	unsigned char changeCount_0058F720;
 	unsigned char changeFlags_0058F720;      // 1: moved, 2: scaled, 4: rotated
 	cS3DMatrix3_0058F720 rotation;           // +0x04
 	cS3DVector3_0058F720 position;           // +0x28
 	float scale;                    // +0x34
-	__forceinline cS3DTransform() : changeCount_0058F720(0), changeFlags_0058F720(0) { SetIdentity(); }
+	__forceinline cS3DTransform_0058F720() : changeCount_0058F720(0), changeFlags_0058F720(0) { SetIdentity(); }
 	void SetIdentity()
 	{
 		rotation.SetIdentity();
@@ -59,58 +55,31 @@ struct cS3DTransform
 	}
 };
 
-class cISC4VisualEffectCreator_0058F720
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
-};
-class cIGZScriptValues_0058F720
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual cIGZVariant *GetValue(int index);                               // +0x14
-	virtual void vfn_0x18();
-	virtual void SetValue(int index, const cRZVariant &value);              // +0x1c
-};
-class cIGZScriptContext_0058F720
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void *GetFunction(void *state);                                 // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual cISC4VisualEffectCreator_0058F720 *GetOwner(void *function);             // +0x48
-};
-
 #pragma code_seg(".text$0058F720")
-bool sCreateEffect_0058F720(void *state, cIGZScriptValues_0058F720 *arguments, cIGZScriptValues_0058F720 *results, cIGZScriptContext_0058F720 *context)
+// A function of the game data registry (name, x, y, z): starts the named effect at the given place.
+bool cSC4EffectsManager::sCreateEffect(void *state, cIGZCommandParameterSet *arguments, cIGZCommandParameterSet *results, cISC4GameDataRegistry *registry)
 {
-	cISC4VisualEffectCreator_0058F720 *effects = context->GetOwner(context->GetFunction(state));
+	cISC4EffectsManager *effects = static_cast<cISC4EffectsManager *>(registry->GetEntryContext(registry->GetEntryID(state)));
 	bool created = false;
 	cRZAutoRefCount<cISC4VisualEffect> effect;
 	if (effects)
 	{
 		cRZString name;
 		cS3DVector3_0058F720 position;
-		arguments->GetValue(0)->GetValString(name);
-		arguments->GetValue(1)->GetValFloat32(position.x);
-		arguments->GetValue(2)->GetValFloat32(position.y);
-		arguments->GetValue(3)->GetValFloat32(position.z);
-		if (effects->CreateVisualEffect(name.ToChar(), effect.AsPPVoid()))
+		(*arguments)[0]->GetValString(name);
+		(*arguments)[1]->GetValFloat32(position.x);
+		(*arguments)[2]->GetValFloat32(position.y);
+		(*arguments)[3]->GetValFloat32(position.z);
+		if (effects->CreateVisualEffect(name.ToChar(), reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
 		{
 			created = true;
-			cS3DTransform transform;
+			cS3DTransform_0058F720 transform;
 			transform.SetPosition(position);
-			effect->SetSourceTransform(transform);
+			effect->SetSourceTransform(reinterpret_cast<cS3DTransform &>(transform));
 			effect->Start(0);
 		}
 	}
-	results->SetValue(1, cRZVariant(created));
+	results->SetParameter(1, cRZVariant(created));
 	return true;
 }
 #pragma code_seg()

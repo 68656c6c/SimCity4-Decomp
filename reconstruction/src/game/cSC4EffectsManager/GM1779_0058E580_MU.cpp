@@ -1,80 +1,51 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Spd_0058E580 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-    virtual float f32(); };
-struct Win { V16 V16 V1 virtual void f33(int*,int*); };
-struct WinPtr_0058E580 { Win* p; WinPtr_0058E580() : p(0) {} ~WinPtr_0058E580(); Win* operator->() const { return p; } };
-struct Fac_0058E580 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void f5(unsigned,int,WinPtr_0058E580*); };
-Fac_0058E580* __cdecl FUN_008793ec_0058E580();
-struct Vp_0058E580 { char FUN_007f9080(int,int,cS3DVector3*,cS3DVector3*); };
-extern Spd_0058E580* DAT_00b43d5c_0058E580;
-extern Vp_0058E580* DAT_00b43dd8_0058E580;
-extern float DAT_00b22c5c_0058E580;
-struct Sub_0058E580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void f4(float); };
-struct Eff_0058E580 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual char f5();
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void f11(int,cS3DVector3*,int);
-    Sub_0058E580 s;
-    char pad_u1[0x20];
-    unsigned b0 : 5;
-    unsigned b5 : 1;
-    bool B5() const { return b5; }
-};
-#include <vector>
-struct EfMgr_0058E580 {
-    char pad_u2[0x1b8];
-    unsigned ticks;
-    float time;
-    char pad_0x1c0[0xb94 - 0x1c0];
-    std::vector<Eff_0058E580*> arr;
-    char pad_0xba0[0xbac - 0xba0];
-    std::vector<int> list;
-    void DoAnimationTick(unsigned);
-};
-#pragma code_seg(".text$0058E580")
-void EfMgr_0058E580::DoAnimationTick(unsigned dt)
+#include "cSC4EffectsManager.h"
+#include "cIGZFramework.h"
+#include "cIGZWinMgr.h"
+#include "cISC4Simulator.h"
+#include "SC4ViewUtilities.h"
+
+// The flags of an effect as bits. The name of the bit is ours. With a shift and a mask cl takes other registers.
+struct cEffectFlags_0058E580 { uint32_t pad_bit0 : 5; uint32_t followsPointer : 1; bool FollowsPointer() const { return followsPointer; } };
+
+// cRZSysServPtr<cIGZWinMgr, 0x5A4, 0xA417445E> of the game
+struct WinPtr_0058E580
 {
-    if (DAT_00b43d5c_0058E580)
-        dt = (unsigned)(DAT_00b43d5c_0058E580->f32() * (float)dt);
-    ticks += dt;
-    time = (float)((double)ticks * 1e-06);
-    WinPtr_0058E580 win;
-    Fac_0058E580* f = FUN_008793ec_0058E580();
-    if (f)
-        f->f5(0xa417445e, 0x5a4, &win);
-    cS3DVector3 A(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
-    cS3DVector3 B(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
-    int x, y;
-    win->f33(&x, &y);
-    DAT_00b43dd8_0058E580->FUN_007f9080(x, y, &A, &B);
-    for (unsigned i = 0; i < list.size(); i++)
-    {
-        int idx = list[i];
-        if (arr[idx]->f5())
-        {
-            if (arr[idx]->B5())
-                arr[idx]->f11(9, &A, 2);
-            arr[idx]->s.f4((float)((double)dt * 1e-06));
-        }
-    }
+	WinPtr_0058E580() : p(0) {}
+	~WinPtr_0058E580();                                    // 0x004177F0
+	cIGZWinMgr *operator->() const { return p; }
+	cIGZWinMgr *p;
+};
+cIGZFramework *RZGetFramework();                       // 0x008793EC
+extern cISC4Simulator *gSimulator_0058E580;            // 0x00B43D5C
+extern SC4ViewUtilities *DAT_00b43dd8_0058E580;
+extern float DAT_00b22c5c_0058E580;                    // value of an unset vector component, as in 0x0058F720
+
+#pragma code_seg(".text$0058E580")
+// Gives the time to the effects that run. The ones with flag 5 of their description also get the ray through the mouse pointer.
+void cSC4EffectsManager::DoAnimationTick(uint32_t microseconds)
+{
+	if (gSimulator_0058E580)
+		microseconds = (uint32_t)(gSimulator_0058E580->GetAnimationTimeDilation() * (float)microseconds);
+	pendingTicks += microseconds;
+	pendingTime = (float)((double)pendingTicks * 1e-06);
+	WinPtr_0058E580 winMgr;
+	cIGZFramework *framework = RZGetFramework();
+	if (framework)
+		framework->GetSystemService(0xa417445e, 0x5a4, reinterpret_cast<void **>(&winMgr));
+	cS3DVector3 origin(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
+	cS3DVector3 direction(DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580, DAT_00b22c5c_0058E580);
+	int32_t x, y;
+	winMgr->GetCursorScreenPosition(x, y);
+	DAT_00b43dd8_0058E580->ViewportPositionToRay(x, y, &origin.x, &direction.x);
+	for (uint32_t i = 0; i < activeVisualEffects.size(); i++)
+	{
+		int index = activeVisualEffects[i];
+		if (visualEffects[index]->IsStarted())
+		{
+			if (reinterpret_cast<const cEffectFlags_0058E580 &>(visualEffects[index]->flags).FollowsPointer())
+				visualEffects[index]->SetVectorParams(9, &origin, 2);
+			visualEffects[index]->ApplyEffect((float)((double)microseconds * 1e-06));
+		}
+	}
 }
 #pragma code_seg()

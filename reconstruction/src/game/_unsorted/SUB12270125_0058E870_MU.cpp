@@ -1,12 +1,11 @@
-// cSC4EffectsManager_0058E870: advances the running screen animation and draws it as a full-screen rectangle.
-// Class and member names as in 0x005908A0; the camera and driver members are inferred from their use.
-#include <vector>
-#include "cS3DVector3.h"
-#include "cS3DVector2.h"
-#include "gzcom.h"
-#include "SC4Rect.h"
+// Draws the flash over the whole picture, with the color and the strength that it has after the elapsed time.
+#include "cSC4EffectsManager.h"
+#include "cISC43DRender.h"
+#include "cRZRect.h"
+#include "SC4ViewUtilities.h"
 
 inline cS3DVector3 operator*(float factor, const cS3DVector3 &v) { return cS3DVector3(factor * v.x, factor * v.y, factor * v.z); }
+
 struct cS3DVector4_0058E870
 {
 	float x, y, z, w;
@@ -40,118 +39,51 @@ template <class T> __forceinline T EvaluateCurve_0058E870(const std::vector<T> &
 	return values[index];
 }
 
-struct cScreenAnimation_0058E870                                         // 0x1c bytes
-{
-	std::vector<cS3DVector3> colors;                            // +0x00
-	std::vector<float> alphas;                                  // +0x0c
-	float duration;                                             // +0x18
-};
-struct cS3DMaterialState_0058E870
-{
-	int low, high;
-};
-class cS3DCamera_0058E870
-{
-public:
-	cS3DVector3 GetTarget() const { return target; }
-
-	char pad_0x000[0x150];
-	float viewScale;                                            // +0x150
-	char pad_0x154[0x3dc - 0x154];
-	cS3DVector3 target;                                         // +0x3dc
-};
-class cIGZRenderTarget_0058E870
-{
-public:
-	virtual void vfn_0x00_0058E870(); virtual void vfn_0x04_0058E870(); virtual void vfn_0x08_0058E870(); virtual void vfn_0x0c_0058E870();
-	virtual void vfn_0x10_0058E870(); virtual void vfn_0x14_0058E870(); virtual void vfn_0x18_0058E870(); virtual void vfn_0x1c_0058E870();
-	virtual void vfn_0x20_0058E870(); virtual void vfn_0x24_0058E870(); virtual void vfn_0x28_0058E870();
-	virtual void GetSize(int &width, int &height);              // +0x2c
-	virtual void vfn_0x30_0058E870(); virtual void vfn_0x34_0058E870(); virtual void vfn_0x38_0058E870(); virtual void vfn_0x3c_0058E870();
-	virtual void vfn_0x40_0058E870(); virtual void vfn_0x44_0058E870(); virtual void vfn_0x48_0058E870(); virtual void vfn_0x4c_0058E870();
-	virtual void vfn_0x50_0058E870(); virtual void vfn_0x54_0058E870(); virtual void vfn_0x58_0058E870(); virtual void vfn_0x5c_0058E870();
-	virtual void vfn_0x60_0058E870(); virtual void vfn_0x64_0058E870(); virtual void vfn_0x68_0058E870(); virtual void vfn_0x6c_0058E870();
-	virtual void vfn_0x70_0058E870(); virtual void vfn_0x74_0058E870(); virtual void vfn_0x78_0058E870(); virtual void vfn_0x7c_0058E870();
-	virtual void vfn_0x80_0058E870(); virtual void vfn_0x84_0058E870(); virtual void vfn_0x88_0058E870(); virtual void vfn_0x8c_0058E870();
-	virtual void vfn_0x90_0058E870(); virtual void vfn_0x94_0058E870(); virtual void vfn_0x98_0058E870(); virtual void vfn_0x9c_0058E870();
-	virtual void vfn_0xa0_0058E870(); virtual void vfn_0xa4_0058E870(); virtual void vfn_0xa8_0058E870(); virtual void vfn_0xac_0058E870();
-	virtual void vfn_0xb0_0058E870(); virtual void vfn_0xb4_0058E870(); virtual void vfn_0xb8_0058E870(); virtual void vfn_0xbc_0058E870();
-	virtual void vfn_0xc0_0058E870();
-	virtual void FillRect(const SC4Rect<int32_t> &rect, const cS3DVector4_0058E870 &color, int unused, int count);   // +0xc4
-};
-class SC4DrawContext_0058E870
-{
-public:
-	void SetRenderState(const cS3DMaterialState_0058E870 *state);        // 0x007D4530
-
-	char pad_0x00[0x24];
-	cS3DCamera_0058E870 *camera;                                         // +0x24
-	char pad_0x28[0x34 - 0x28];
-	cIGZRenderTarget_0058E870 *target;                                   // +0x34
-};
 extern const cS3DVector3 gWhite_0058E870_0058E870;                       // 0x00B0A270 (1, 1, 1)
 
-class cSC4EffectsManager_0058E870
-{
-public:
-	void DrawScreenAnimation(SC4DrawContext_0058E870 *context, float elapsed);
-
-private:
-	char pad_0x000[0xc80];
-	int detailLevel;                                            // +0xc80
-	char pad_0xc84[0xd28 - 0xc84];
-	cScreenAnimation_0058E870 animation;                                 // +0xd28
-	float animationTime;                                        // +0xd44
-	float animationRate;                                        // +0xd48
-	bool animationPositioned;                                   // +0xd4c
-	cS3DVector2 animationPosition;                              // +0xd50
-	float animationRadius;                                      // +0xd58
-	cS3DMaterialState_0058E870 blendState;                               // +0xd5c
-	cS3DMaterialState_0058E870 subtractState;                            // +0xd64
-};
-
 #pragma code_seg(".text$0058E870")
-void cSC4EffectsManager_0058E870::DrawScreenAnimation(SC4DrawContext_0058E870 *context, float elapsed)
+void cSC4EffectsManager::DrawScreenFlashes(SC4DrawContext *context, float elapsed)
 {
-	float time = elapsed * animationRate + animationTime;
-	animationTime = time;
+	float time = elapsed * flashRate + flashTime;
+	flashTime = time;
 	if (time > 1.0f)
 	{
-		animationRate = 0.0f;
+		flashRate = 0.0f;
 		return;
 	}
-	cS3DVector3 color = EvaluateCurve_0058E870(animation.colors, time);
-	float alpha = EvaluateCurve_0058E870(animation.alphas, time);
-	if (animationPositioned)
+	cS3DVector3 color = EvaluateCurve_0058E870(flash.colors, time);
+	float alpha = EvaluateCurve_0058E870(flash.strengths, time);
+	if (flashHasPosition)
 	{
-		cS3DVector3 center = context->camera->GetTarget();
-		cS3DVector2 offset(animationPosition.x - center.x, animationPosition.y - center.z);
-		float radius = context->camera->viewScale * animationRadius;
+		cS3DVector3 center = context->viewUtilities->terrainCentre;
+		cS3DVector2 offset(flashPosition.x - center.x, flashPosition.y - center.z);
+		float radius = context->viewUtilities->pixelSize * flashRadius;
 		float falloff = 1.0f - offset.LengthSquared() / (radius * radius);
 		if (falloff < 0.0f)
 			return;
-		for (int level = 4; level > detailLevel; --level)
+		for (int level = 4; level > zoom; --level)
 			falloff *= 0.6f;
 		alpha *= falloff;
 	}
-	cIGZRenderTarget_0058E870 *target = context->target;
-	int width, height;
-	target->GetSize(width, height);
-	SC4Rect<int32_t> rect(0, 0, width, height);
+	// +0x34 of the draw context. The two calls fit the slots 11 and 49 of cISC43DRender.
+	cISC43DRender *target = *reinterpret_cast<cISC43DRender **>(context->pad_0x34);
+	uint32_t width, height;
+	target->GetViewportSize(width, height);
+	cRZRect rect(0, 0, width, height);
 	cS3DVector4_0058E870 fill;
 	if (alpha >= 0.0f)
 	{
 		fill.x = color.x; fill.y = color.y; fill.z = color.z;
 		fill.w = std::min(1.0f, alpha);
-		context->SetRenderState(&blendState);
+		context->SetRenderState(flashMaterial);
 	}
 	else
 	{
 		cS3DVector3 difference = (color - gWhite_0058E870_0058E870) * alpha;
 		fill.x = difference.x; fill.y = difference.y; fill.z = difference.z;
 		fill.w = -alpha;
-		context->SetRenderState(&subtractState);
+		context->SetRenderState(darkFlashMaterial);
 	}
-	target->FillRect(rect, fill, 0, 1);
+	target->DrawViewportRectangle(rect, &fill.x, false, true);
 }
 #pragma code_seg()
