@@ -7,6 +7,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4VisualEffect.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "SC4MessageIDs.h"
 
 struct cS3DVector3
 {
@@ -241,7 +242,7 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 				mSplashEffect->Stop(1);
 			if (field_0x2A0 > 0 && !mTriggerSent)
 			{
-				SendTrigger_00549A50(0xa9e3b6e2, this, 1, 0x50, 0, 0);
+				SendTrigger_00549A50(kSC4MessageCrowdReactionEvent, this, 1, 0x50, 0, 0);
 				mTriggerSent = true;
 			}
 			if (mTruck)

@@ -1,6 +1,7 @@
 // cSC4CitySituationManager::ActivateSituation (005276A0)
 #include <vector>
 #include "cSC4CitySituationManager.h"
+#include "SC4MessageIDs.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_005276A0(n) virtual void vfn_0x##n();
@@ -89,7 +90,7 @@ void cSC4CitySituationManager::ActivateSituation()
 		}
 		timeLimit = GetTimeLimitSecondsFromScript();
 		currentTime = 0;
-		SendSituationMessage(0xabbbca64, activeSituation, 1);
+		SendSituationMessage(kSC4MessageCitySituationActivationChange, activeSituation, 1);
 		InitiatePlayerDriveMode(true);
 		field_0xa98 = true;
 	}

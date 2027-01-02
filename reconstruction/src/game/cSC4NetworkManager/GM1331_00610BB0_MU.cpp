@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
  typedef unsigned short wchar_t;
 #define true 1
 #define false 0
@@ -15,7 +16,7 @@ bool FUN_00610bb0_00610BB0(C61_00610BB0 *p)
   IU_00610BB0 *u = 0;
   p->QI(0xa821ef94, (void **)&u);
   if (u->Chk(0x40000) && p->vfn_0x80(4)) {
-    p->vfn_0x3c(0x99ef1145, 0);
+    p->vfn_0x3c(kSC4MessageChangeOccupant, 0);
   }
   if (u) u->Rel();
   return 1;

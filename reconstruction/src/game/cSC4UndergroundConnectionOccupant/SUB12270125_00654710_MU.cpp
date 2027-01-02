@@ -5,6 +5,7 @@
 #include "cISC4NetworkTool.h"
 #include "cISTETerrain.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 
 class cISC4App_00654710
 {
@@ -308,10 +309,10 @@ bool cSC4UndergroundConnectionOccupant_00654710::Init(int newPieceID, int newRot
 
 	UpdateBounds_00654710(boxMin, boxMax);
 	cIGZMessageServer *server = gMessageServer_00654710;
-	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b87a974);
-	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b87a975);
-	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0x8b8b2cee);
-	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), 0xa6b79602);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), kSC4MessageInsertUndergroundOccupant);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), kSC4MessageRemoveUndergroundOccupant);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), kSC4MessageRemoveBuildingOccupant);
+	server->AddNotification(reinterpret_cast<cIGZMessageTarget *>(messageTarget), kSC4MessageViewZRChange3);
 	return true;
 }
 #pragma code_seg()

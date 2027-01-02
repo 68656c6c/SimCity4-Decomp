@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G201_Sv_0055B7E0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void Do(void *, unsigned); };
 extern G201_Sv_0055B7E0 *DAT_00b43ccc;
 struct cSC4VehicleManager_0055B7E0 {
@@ -15,12 +16,12 @@ bool cSC4VehicleManager_0055B7E0::Init()
         G201_Sv_0055B7E0 *s = DAT_00b43ccc;
         if (s) {
             s->Do(&f0c, 0xc53d10aa);
-            s->Do(&f0c, 0xa6b79601);
-            s->Do(&f0c, 0xa6b79611);
+            s->Do(&f0c, kSC4MessageViewZRChange2);
+            s->Do(&f0c, kSC4MessageViewTChange2);
             s->Do(&f0c, 0xc9da96e8);
             s->Do(&f0c, 0xc9da96e9);
             s->Do(&f0c, 0x44778234);
-            s->Do(&f0c, 0x772fad4);
+            s->Do(&f0c, kSC4MessageFundsChanged);
         }
         A60();
         AE8();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -95,7 +96,7 @@ void cSC4SimFireCrew_00547D90::Shutdown()
   int i3;
   c2 = VC0((int *)(&unknown_0x004),5);
   if (c2 != '\0') {
-    reinterpret_cast<T547*>(this)->F546d20(0xa9e3b6e2,(int)(&unknown_0x004),0,0,0,0);
+    reinterpret_cast<T547*>(this)->F546d20(kSC4MessageCrowdReactionEvent,(int)(&unknown_0x004),0,0,0,0);
     if (unknown_0x27c != (int *)0x0) {
       VC1(unknown_0x27c,4,1);
       pi1 = unknown_0x27c;
@@ -143,7 +144,7 @@ void cSC4SimFireCrew_00547D90::Shutdown()
       VC1(unknown_0x294,5,i3);
     }
     if (*(int*)&DAT_00b43ccc != 0) {
-      VC2(*(uint**)&DAT_00b43ccc,6,&unknown_0x038,0x99ef1143);
+      VC2(*(uint**)&DAT_00b43ccc,6,&unknown_0x038,kSC4MessageRemoveOccupant);
     }
     pi1 = unknown_0x298;
     if (pi1 != (int *)0x0) {

@@ -1,4 +1,5 @@
 #include "cSC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 #pragma code_seg(".text$0061B750")
 void cSC4NetworkOccupant::SetTranslucency(bool translucent, uint8_t alpha)
@@ -16,6 +17,6 @@ void cSC4NetworkOccupant::SetTranslucency(bool translucent, uint8_t alpha)
 		corners[corner].alpha = newAlpha;
 	attributes.opacity = corners[0].alpha * (1.0f / 255.0f);
 	SetDrawAttributes(attributes);
-	PostOccupantMessage(0x99ef1145, 0);
+	PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 }
 #pragma code_seg()

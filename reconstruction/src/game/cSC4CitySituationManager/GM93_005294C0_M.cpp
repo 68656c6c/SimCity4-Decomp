@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G93Ref_005294C0 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G93Sub_005294C0 { void F526050(); };
 struct G93Sit_005294C0 {
@@ -18,7 +19,7 @@ void G93Sit_005294C0::Clear()
     a48 = 4;
     a5c = 0;
     F525800(0);
-    F524D80(0xabbbca64, p9f4, 0);
+    F524D80(kSC4MessageCitySituationActivationChange, p9f4, 0);
     a98 = 0;
     Rl(p9f4);
     a64 = 0;

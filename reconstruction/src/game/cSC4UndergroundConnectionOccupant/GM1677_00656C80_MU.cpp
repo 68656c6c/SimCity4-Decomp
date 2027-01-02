@@ -1,5 +1,6 @@
 #include "cS3DVector3.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -40,7 +41,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
     {
         switch (t)
         {
-            case 0x8b87a975:
+            case kSC4MessageRemoveUndergroundOccupant:
             {
                 void* d = m->GetData1();
                 if (d && GetOcc_00656C80(d, &o))
@@ -59,7 +60,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
                 }
                 break;
             }
-            case 0x8b87a974:
+            case kSC4MessageInsertUndergroundOccupant:
             {
                 void* d = m->GetData1();
                 if (d && GetOcc_00656C80(d, &o))
@@ -87,7 +88,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
                 }
                 break;
             }
-            case 0x8b8b2cee:
+            case kSC4MessageRemoveBuildingOccupant:
             {
                 {
                     void* d = m->GetData1();
@@ -103,7 +104,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
                 }
                 break;
             }
-            case 0xa6b79602:
+            case kSC4MessageViewZRChange3:
             {
                 a = (MD_00656C80*)m->GetData1();
                 MD_00656C80* b = (MD_00656C80*)m->GetData2();

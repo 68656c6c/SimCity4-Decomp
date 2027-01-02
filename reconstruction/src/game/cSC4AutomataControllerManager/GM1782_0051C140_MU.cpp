@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 void RZSTLFree(void *block);
 extern void *PTR_00a80810_0051C140[];
 struct RZS51_0051C140 {
@@ -64,18 +65,18 @@ bool C51_0051C140::Init()
         IMsgSvr_0051C140 *ms = DAT_00b43ccc_0051C140;
         if (ms)
         {
-            ms->Add(f8, 0x99ef1142);
-            ms->Add(f8, 0x99ef1143);
-            ms->Add(f8, 0x26d31ec1);
-            ms->Add(f8, 0x89d3e9f3);
+            ms->Add(f8, kSC4MessageInsertOccupant);
+            ms->Add(f8, kSC4MessageRemoveOccupant);
+            ms->Add(f8, kSC4MessagePostCityInit);
+            ms->Add(f8, kSC4MessageNetworkOccupantUsableChange);
             ms->Add(f8, 0x44778230);
             ms->Add(f8, 0xaa1d07f3);
-            ms->Add(f8, 0xa6b79602);
-            ms->Add(f8, 0xa6b79612);
+            ms->Add(f8, kSC4MessageViewZRChange3);
+            ms->Add(f8, kSC4MessageViewTChange3);
             ms->Add(f8, 0xaa375fe8);
-            ms->Add(f8, 0xcad61e00);
-            ms->Add(f8, 0xead61e16);
-            ms->Add(f8, 0xebff18a3);
+            ms->Add(f8, kSC4MessageMouseScrollBegin);
+            ms->Add(f8, kSC4MessageMouseScrollEnd);
+            ms->Add(f8, kSC4MessageOccupantGroupChanged);
         }
         IMsgSvr_0051C140 *m2 = FUN_00602600_0051C140();
         if (m2)

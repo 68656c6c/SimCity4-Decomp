@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G192R_0064A560 {
   virtual void v0();
   virtual void v1();
@@ -113,7 +114,7 @@ void G192T_0064A560::Remove(G192L_0064A560 *l, bool f)
   l->head->next = l->head;
   l->head->prev = l->head;
   l->b8 = 0;
-  if (l->b9 != 0 && f == 0) { sub.V15(0x99ef1145, 0); }
+  if (l->b9 != 0 && f == 0) { sub.V15(kSC4MessageChangeOccupant, 0); }
   fd0 = 1;
 }
 #pragma code_seg()

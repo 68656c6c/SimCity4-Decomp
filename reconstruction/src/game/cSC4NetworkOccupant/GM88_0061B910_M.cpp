@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 inline void *operator new(unsigned, void *p) { return p; }
 struct X88_0061B910 { virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void V5(unsigned id); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void V33(int v); X88_0061B910(); };
 struct S88_0061B910 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void V4(X88_0061B910 *x, int z); };
@@ -22,7 +23,7 @@ void C88_0061B910::SetLit(bool v)
             X88_0061B910 *n;
             if (p) n = new (p) X88_0061B910(); else n = 0;
             n->AddRef();
-            n->V5(0x9d8e0b6);
+            n->V5(kSC4MessageBuildingVisualStateChange);
             n->V33(Col());
             DAT_00b43ccc->V4(n, 0);
             n->Release();

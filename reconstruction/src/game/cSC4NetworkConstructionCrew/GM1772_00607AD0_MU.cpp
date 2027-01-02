@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 template <class T> struct W_prmw_00607AD0 { T v; W_prmw_00607AD0() {} W_prmw_00607AD0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00607AD0 &operator=(T x) { v = x; return *this; } };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -80,7 +81,7 @@ bool NCC879_00607AD0::MoveConstructionCrewToNextCell(Crew879_00607AD0* c)
         if (old)
             id = old->f12();
         if (x18)
-            Send_00607AD0(0x89f10866, 0, 0, id);
+            Send_00607AD0(kSC4MsgConstructionRoadCrewStart, 0, 0, id);
         Stop_00607AD0(c, 1);
         c->x4 = -1;
     }

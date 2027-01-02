@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4MessageIDs.h"
 extern unsigned DAT_00aa835c[];
 #pragma code_seg(".text$00623E60")
 int __cdecl G151_First_00623E60(unsigned f)
@@ -389,7 +390,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 			cIGZMessageServer2 *messageServer = DAT_00b43ccc;
 			{
 				cAutoRefCount_0062A5C0<cIGZMessage2> message(new cIGZMessage2());
-				message->SetType(0xaa7a014d);
+				message->SetType(kSC4MessagePreDemolishNetworkOccupant);
 				message->vfn_0x30(occupant->AsOccupant());
 				message->vfn_0x84(occupant->AsOccupant());
 				messageServer->MessageSend(message);

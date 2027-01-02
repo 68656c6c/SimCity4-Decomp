@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -64,7 +65,7 @@ bool Tool::Init()
             m4c->Set16(m1C);
             m4c->Do7();
         }
-        DAT_00b43ccc->Reg(&m28, 0x9c8b8ea);
+        DAT_00b43ccc->Reg(&m28, kSC4MessageChangeInputControl);
         Grid* g = DAT_00b43cf4;
         if (g)
         {

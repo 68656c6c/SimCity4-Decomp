@@ -4,6 +4,7 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4Occupant.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 class cSC4AutomataController_0051A530 : public cIGZUnknown
 {
@@ -68,7 +69,7 @@ bool cSC4AutomataControllerManager_0051A530::RemoveController(cISC4Occupant *occ
 				cIGZMessageServer2 *server = gMessageServer2_0051A530;
 				cRZMessage2Standard *message = new cRZMessage2Standard;
 				message->AddRef();
-				message->SetType(0xea298d50);
+				message->SetType(kSC4MessageRemoveAutomataController);
 				message->SetVoid1(controller);
 				server->MessageSend(message);
 				message->Release();

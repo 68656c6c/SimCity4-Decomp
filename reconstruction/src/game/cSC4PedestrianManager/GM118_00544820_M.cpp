@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G118_Sv_00544820 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void Do(void *, unsigned); };
 extern G118_Sv_00544820 *DAT_00b43ccc;
 struct cSC4PedestrianManager {
@@ -12,7 +13,7 @@ bool cSC4PedestrianManager::Init()
 {
     if (b34 == 0) {
         Base54dba0();
-        if (DAT_00b43ccc) DAT_00b43ccc->Do(&f0c, 0xa9e3b6e2);
+        if (DAT_00b43ccc) DAT_00b43ccc->Do(&f0c, kSC4MessageCrowdReactionEvent);
         A60();
         AE8();
     }

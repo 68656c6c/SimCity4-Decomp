@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G180_X_00575500 { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool Has(unsigned k); };
 struct G180_Ob_00575500 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -29,7 +30,7 @@ int G180_Sec_00575500::DoMessage(G180_Msg_00575500 *m)
 		flag = 1;
 		b = true;
 		break;
-	case 0x99ef1142: {
+	case kSC4MessageInsertOccupant: {
 		G180_Ob_00575500 *o = m->Obj();
 		if (o) {
 			if (!o->Get()->Has(0x29244db))
@@ -38,7 +39,7 @@ int G180_Sec_00575500::DoMessage(G180_Msg_00575500 *m)
 		b = true;
 		break;
 	}
-	case 0x99ef1143: {
+	case kSC4MessageRemoveOccupant: {
 		G180_Ob_00575500 *o = m->Obj();
 		if (!o->Get()->Has(0x29244db))
 			((G180_Pri_00575500 *)((char *)this - 0xc))->A(o);

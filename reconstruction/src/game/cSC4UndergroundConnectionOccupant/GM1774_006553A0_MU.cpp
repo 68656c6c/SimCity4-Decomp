@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct cS3DTextureBinding_006553A0 { void Release(); };
 struct IRefObj_006553A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct IMsgServ_006553A0 {
@@ -83,10 +84,10 @@ bool cSC4UndergroundConnectionOccupant_006553A0::Shutdown()
     if (IsInWorld_006553A0())
     {
         IMsgServ_006553A0* s = g_pMsgServ_b43ccc_006553A0;
-        s->Unsubscribe(m34, 0x8b87a974);
-        s->Unsubscribe(m34, 0x8b87a975);
-        s->Unsubscribe(m34, 0x8b8b2cee);
-        s->Unsubscribe(m34, 0xa6b79602);
+        s->Unsubscribe(m34, kSC4MessageInsertUndergroundOccupant);
+        s->Unsubscribe(m34, kSC4MessageRemoveUndergroundOccupant);
+        s->Unsubscribe(m34, kSC4MessageRemoveBuildingOccupant);
+        s->Unsubscribe(m34, kSC4MessageViewZRChange3);
     }
     return ((cSC4Occupant__006553A0*)this)->Shutdown();
 }

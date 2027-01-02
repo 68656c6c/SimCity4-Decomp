@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4MessageIDs.h"
 struct G1519Ob_00607890_00607890 {
     virtual void v00_00607890(); virtual void AddRef(); virtual void v08_00607890(); virtual void v0c_00607890(); virtual void v10_00607890(); virtual void v14_00607890(); virtual void v18_00607890(); virtual void v1c_00607890();
     virtual void v20_00607890(); virtual void v24_00607890(); virtual void v28_00607890(); virtual void v2c_00607890(); virtual unsigned v30(); virtual void v34_00607890(); virtual void v38_00607890(); virtual void v3c_00607890();
@@ -42,7 +43,7 @@ void G1519NCC_00607890_00607890::CreateConstructionCrewParticleEffect(G1519Cr_00
             CreateAutomata_00607890(c);
             if (m18)
             {
-                Send_00607890(0x89f10866, c->lead->vc0(), 1, c->lead->v30());
+                Send_00607890(kSC4MsgConstructionRoadCrewStart, c->lead->vc0(), 1, c->lead->v30());
             }
             PlaceLeadVehicle_00607890(&c->vehicles, c->lead, &c->m3c, c->b38);
         }

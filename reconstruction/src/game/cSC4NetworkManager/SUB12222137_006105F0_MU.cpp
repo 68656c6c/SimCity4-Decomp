@@ -6,6 +6,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISTETerrain.h"
+#include "SC4MessageIDs.h"
 
 struct tCellPoint_006105F0
 {
@@ -231,7 +232,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 {
 	switch (message->GetType())
 	{
-	case 0x26d31ec2:
+	case kSC4MessagePreCityShutdown:
 	{
 		fn_00610B80_006105F0();
 		cIGZUnknown *none = 0;   // a local of this case: the original keeps it in a slot that later blocks reuse; a literal 0 got its own
@@ -239,7 +240,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		return true;
 	}
 
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		fn_00612820_006105F0();
 		if (!gService_00B43DBC_006105F0->vfn_0x70())
 			break;
@@ -254,7 +255,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		break;
 	}
 
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 	{
 		uint32_t firstData = message->GetData1();
 		uint32_t secondData = message->GetData2();
@@ -325,7 +326,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		if (mCollecting)
 			break;
 	}
-	case 0x6a3b0afd:
+	case kSC4MessageLongTerrainOperationEnd:
 		if (mDirtyCells.first.x <= mDirtyCells.last.x && mDirtyCells.first.z <= mDirtyCells.last.z)
 		{
 			{
@@ -391,11 +392,11 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		mCollecting = false;
 		return true;
 
-	case 0x6ab97795:
+	case kSC4MessageWaterSurfaceStateChanged:
 		gOccupantManager_006105F0->ForEachOccupant(RefreshOccupant_006105F0, 0, 0, 0, 0xc772bf98);
 		return true;
 
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		cIGZToolSource_006105F0 *source = message->GetVoid1();
 		cISC4NetworkTool_006105F0 *tool = 0;
@@ -412,7 +413,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		break;
 	}
 
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 	{
 		cIGZToolSource_006105F0 *from = message->GetVoid1();
 		cIGZToolSource_006105F0 *to = message->GetVoid2();
@@ -424,7 +425,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		break;
 	}
 
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		cIGZToolSource_006105F0 *source = message->GetVoid1();
 		cISC4NetworkTool_006105F0 *tool = 0;
@@ -459,7 +460,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 		break;
 	}
 
-	case 0xea3b0af1:
+	case kSC4MessageLongTerrainOperationBegin:
 		mDirtyCells.first.x = mDirtyCells.first.z = 0x7fffffff;
 		mDirtyCells.last.z = mDirtyCells.last.x = -1;
 		mCollecting = true;

@@ -15,6 +15,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkLotManager.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer_00610120;                       // 0x00B43CCC
 
@@ -83,10 +84,10 @@ bool cSC4NetworkLotManager_00610120::Init()
 	if (!mInitialized)
 	{
 		mInitialized = true;
-		gMessageServer_00610120->AddNotification(this, 0x89d3e9f3);
-		gMessageServer_00610120->AddNotification(this, 0x99ef1143);
+		gMessageServer_00610120->AddNotification(this, kSC4MessageNetworkOccupantUsableChange);
+		gMessageServer_00610120->AddNotification(this, kSC4MessageRemoveOccupant);
 		gMessageServer_00610120->AddNotification(this, 0xa9b6c2d6);
-		gMessageServer_00610120->AddNotification(this, 0x07699455);
+		gMessageServer_00610120->AddNotification(this, kSC4MessageZoningChange);
 		gMessageServer_00610120->AddNotification(this, 0xe8bda2e7);
 		gMessageServer_00610120->AddNotification(this, 0x69247dc8);
 

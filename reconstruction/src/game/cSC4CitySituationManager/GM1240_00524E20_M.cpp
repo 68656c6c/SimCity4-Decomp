@@ -1,4 +1,5 @@
 #include "cSC4CitySituationManager.h"
+#include "SC4MessageIDs.h"
 struct G143O_00524E20 {
     virtual void a0(); virtual void AddRef(); virtual void Release(); virtual void a3(); virtual void a4();
     virtual void M14(unsigned v);
@@ -17,7 +18,7 @@ void cSC4CitySituationManager::StartJoyride(cISC4Automaton *automaton, bool unkn
     void *m = G143New_009133DA(0x2c);
     G143O_00524E20 *o = m ? ((G143M_00524E20 *)m)->Ctor_009134D6() : 0;
     o->AddRef();
-    o->M14(0xabbbca64);
+    o->M14(kSC4MessageCitySituationActivationChange);
     o->M2C(1);
     DAT_00b43ccc->M0C(o);
     o->Release();

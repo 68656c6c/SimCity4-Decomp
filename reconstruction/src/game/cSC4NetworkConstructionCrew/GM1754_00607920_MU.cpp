@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 struct Disp990_00607920 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -47,8 +48,8 @@ bool NCC990_00607920::Shutdown()
         Disp990_00607920* d = g_disp990_00607920;
         if (d)
         {
-            d->f6(this, 0x99ef1143);
-            d->f6(this, 0x26d31ec2);
+            d->f6(this, kSC4MessageRemoveOccupant);
+            d->f6(this, kSC4MessagePreCityShutdown);
         }
         if (m15)
         {

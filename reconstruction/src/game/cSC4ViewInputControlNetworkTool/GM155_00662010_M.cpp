@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int);
 struct G155H_00662010 { static __forceinline int G155H_00662010::K(int v){ return (v != 0) + 1; } };
@@ -19,7 +20,7 @@ struct G155_00662010 {
 #pragma code_seg(".text$00662010")
 bool G155_00662010::DoMessage(G155Msg_00662010 *m)
 {
-    if (m->Type() == 0x9c8b8ea) {
+    if (m->Type() == kSC4MessageChangeInputControl) {
     G155Obj_00662010 *t = m->Target();
     if ((void *)t == (void *)((char *)this - 0x28)) {
         if (f2c) {

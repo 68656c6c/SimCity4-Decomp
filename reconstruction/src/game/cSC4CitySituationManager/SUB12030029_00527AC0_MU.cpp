@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 #define AT(T,o) (*(T*)((char*)this+(o)))
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -70,16 +71,16 @@ unsigned char Mgr_00527AC0::Shutdown()
             if (ms != 0)
             {
                 void* me = (char*)this + 4;
-                ms->Unreg(me, 0x99ef1142);
-                ms->Unreg(me, 0x99ef1143);
+                ms->Unreg(me, kSC4MessageInsertOccupant);
+                ms->Unreg(me, kSC4MessageRemoveOccupant);
                 ms->Unreg(me, 0x6bb350e4);
-                ms->Unreg(me, 0xebb67ef7);
-                ms->Unreg(me, 0x8a09fa64);
-                ms->Unreg(me, 0x8a09fa65);
-                ms->Unreg(me, 0x8a09fa67);
-                ms->Unreg(me, 0xcc0d905f);
+                ms->Unreg(me, kSC4MessageShowSituationPopup);
+                ms->Unreg(me, kSC4MessageAdvisors_AdviceAdded);
+                ms->Unreg(me, kSC4MessageAdvisors_AdviceRemoved);
+                ms->Unreg(me, kSC4MessageAdvisors_AdviceRemovedAll);
+                ms->Unreg(me, kSC4MessageMissionEffectStarted);
                 ms->Unreg(me, 0xac1045ef);
-                ms->Unreg(me, 0x26d31ec1);
+                ms->Unreg(me, kSC4MessagePostCityInit);
             }
             Pre_00527AC0();
             FUN_00526e60_00527AC0();

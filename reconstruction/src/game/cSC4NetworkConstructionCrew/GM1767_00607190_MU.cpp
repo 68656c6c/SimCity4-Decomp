@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct I { virtual void vfn_0x00(); virtual void AddRef(); };
 struct NMg_00607190 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -72,8 +73,8 @@ bool CC::Init(int a0, float a1, float a2, int a3, int a4, int a5)
         Disp_00607190* ds = g_b43ccc_00607190;
         if (ds != 0)
         {
-            ds->Reg(this, 0x99ef1143);
-            ds->Reg(this, 0x26d31ec2);
+            ds->Reg(this, kSC4MessageRemoveOccupant);
+            ds->Reg(this, kSC4MessagePreCityShutdown);
         }
         f14 = 1;
         return true;

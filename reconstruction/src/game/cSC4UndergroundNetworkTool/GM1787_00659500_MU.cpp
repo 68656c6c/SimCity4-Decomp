@@ -9,6 +9,7 @@ extern Sb_00659500 *g_B207E4_00659500;
 #define GETALLOC_00659500() if (!g_B207E4_00659500) { Hold_00659500 h; h.p = 0; Sa_00659500 *s = GetSrv_8793EC_00659500(); if (s) s->Create(0x3ae4bea3, 0x3ae4beab, &h.p); g_B207E4_00659500 = h.p; h.F00411870_00659500(); }
 void *RZSTLAlloc(unsigned size);
 #include <list>
+#include "SC4MessageIDs.h"
 #include <stddef.h>
 #include <new>
 template <class T> class A659_00659500
@@ -97,7 +98,7 @@ void Th_00659500::F(int p1, int p2)
             {
                 qq->Set(0x4000);
                 qq->Two(1, 0x40);
-                qq->GetR()->Set(0x99ef1145, 0);
+                qq->GetR()->Set(kSC4MessageChangeOccupant, 0);
                 lst.push_back(qq);
             }
             else
