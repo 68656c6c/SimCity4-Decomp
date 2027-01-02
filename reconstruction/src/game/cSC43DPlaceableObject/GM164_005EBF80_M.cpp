@@ -1,23 +1,34 @@
-struct G164Sv_005EBF80 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void SetVis(unsigned id, bool v); };
-struct G164V_005EBF80 { unsigned *b; unsigned *e;
-    bool empty() const { return b == e; }
-    unsigned size() const { return e - b; }
-    unsigned &operator[](unsigned i) { return b[i]; } };
-struct G164O_005EBF80 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual bool IsOn();
-    char unknown_0x04[0xc]; G164V_005EBF80 ids; int padx; G164Sv_005EBF80 *sv; char unknown_0x20[0x0c]; unsigned char flags;
-    void DoOverlay();
+#include <vector>
+#include "cISTEOverlayManager.h"
+
+// The order of the slots is that of the class table 0x00AA4468; names of the fields are ours. Only what the function uses.
+class cSC43DPlaceableObject
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual bool IsVisible();                     // +0x28, 0x005EBC50, our name
+	void DoOverlayVisibilityChange();
+
+	char pad_0x04[0x10 - 0x04];
+	std::vector<uint32_t> overlays;               // +0x10, ids
+	cISTEOverlayManager *overlayManager;          // +0x1c
+	char pad_0x20[0x2c - 0x20];
+	uint8_t flags;                                // +0x2c, the low byte of a dword, 1: overlays visible
 };
 #pragma code_seg(".text$005EBF80")
-void G164O_005EBF80::DoOverlay()
+void cSC43DPlaceableObject::DoOverlayVisibilityChange()
 {
-    bool vis;
-    if (IsOn() && (flags & 1)) vis = true; else vis = false;
-    if (!ids.empty()) {
-        for (unsigned i = 0; i < ids.size(); i++)
-            sv->SetVis(ids[i], vis);
-    }
+	bool visible;
+	if (IsVisible() && (flags & 1))
+		visible = true;
+	else
+		visible = false;
+	if (!overlays.empty())
+	{
+		for (uint32_t i = 0; i < overlays.size(); i++)
+			overlayManager->SetOverlayEnabled(overlays[i], visible);
+	}
 }
 #pragma code_seg()

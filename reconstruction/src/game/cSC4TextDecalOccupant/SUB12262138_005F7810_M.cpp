@@ -5,27 +5,16 @@
 #include "cISC4OccupantManager.h"
 #include "cIGZMessageTarget2.h"
 #include "cS3DVector2.h"
+#include "cISTEOverlayManager.h"
 #include "cISTETerrain.h"
 #include "cSC4Occupant.h"
 
 struct cTextureSize { unsigned int width, height; };
 
-class cIGZTexture : public cIGZUnknown
+class cISC4CachedStringTexture : public cIGZUnknown
 {
 public:
 	virtual void GetDimensions(cTextureSize &size);                                  // +0x0c
-};
-class cISTEOverlayManager : public cIGZUnknown
-{
-public:
-	virtual int AddDecal(cIGZTexture *texture, const cS3DVector2 &position, float width, float height);   // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void RemoveDecal(int id);                                                // +0x3c
-	virtual void vfn_0x40();
-	virtual void SetDecalFlags(int id, int flags);                                   // +0x44
-	virtual void SetDecalColor(int id, const cS3DVector3 &color);                    // +0x48
 };
 struct cSC4ViewInfo { int pad_0x00[6]; long zoom; };
 class cISC4View { public:
@@ -36,7 +25,7 @@ class cISC4View { public:
 extern cISTETerrain *gTerrain;
 extern cISC4View *gView;
 extern cISC4OccupantManager *gOccupantManager;
-extern float gDecalHeights[][4];
+extern float gDecalTurns[][4];
 
 class cISC4TextDecalOccupant : public cIGZUnknown {};
 class cTextDecalPart : public cIGZUnknown {};      // 24 slots, class table 0x00AA5620
@@ -50,17 +39,17 @@ public:
 	cS3DVector3 boundsMax;
 	char pad_0x58[0x80 - 0x58];
 	float size;                                // +0x80
-	int decalId;
-	int shadowId;
-	int field_0x8c;
+	uint32_t decalId;
+	uint32_t waterDecalId;
+	bool dynamic;                              // +0x8c, 0x005F7C80 then takes the overlay managers for decals that move
 	float width;                               // +0x90
 	cS3DVector2 position;
 	cS3DVector3 color;                         // +0x9c
-	int flags;
+	float opacity;
 	int orientation;
-	cRZAutoRefCount<cIGZTexture> texture;      // +0xb0
+	cRZAutoRefCount<cISC4CachedStringTexture> texture;      // +0xb0
 	cRZAutoRefCount<cISTEOverlayManager> decals;
-	cRZAutoRefCount<cISTEOverlayManager> shadows;
+	cRZAutoRefCount<cISTEOverlayManager> waterDecals;
 };
 typedef char sc4_assert_size[offsetof(cSC4TextDecalOccupant, texture) == 0xb0 ? 1 : -1];
 
@@ -69,13 +58,13 @@ void cSC4TextDecalOccupant::UpdateDecal()
 {
 	if (decalId != -1)
 	{
-		decals->RemoveDecal(decalId);
+		decals->RemoveOverlay(decalId);
 		decalId = -1;
 	}
-	if (shadowId != -1)
+	if (waterDecalId != -1)
 	{
-		shadows->RemoveDecal(shadowId);
-		shadowId = -1;
+		waterDecals->RemoveOverlay(waterDecalId);
+		waterDecalId = -1;
 	}
 	if (texture && IsFlagSet(2))
 	{
@@ -87,20 +76,20 @@ void cSC4TextDecalOccupant::UpdateDecal()
 		float altitude = gTerrain->GetAltitude(position.x, position.y);
 		if (orientation == 0)
 			std::swap(halfWidth, halfDepth);
-		float height = gDecalHeights[gView->GetInfo()->zoom][orientation];
+		float turns = gDecalTurns[gView->GetInfo()->zoom][orientation];
 		boundsMin.Set(position.x - halfWidth, altitude - 0.1f, position.y - halfDepth);
 		boundsMax.Set(position.x + halfWidth, altitude + 0.1f, position.y + halfDepth);
-		decalId = decals->AddDecal(texture, position, width, height);
+		decalId = decals->AddDecal(texture, position, width, turns);
 		if (decalId != -1)
 		{
-			decals->SetDecalColor(decalId, color);
-			decals->SetDecalFlags(decalId, flags);
+			decals->SetOverlayColor(decalId, color);
+			decals->SetOverlayAlpha(decalId, opacity);
 		}
-		shadowId = shadows->AddDecal(texture, position, width, height);
-		if (shadowId != -1)
+		waterDecalId = waterDecals->AddDecal(texture, position, width, turns);
+		if (waterDecalId != -1)
 		{
-			shadows->SetDecalColor(shadowId, color);
-			shadows->SetDecalFlags(shadowId, flags);
+			waterDecals->SetOverlayColor(waterDecalId, color);
+			waterDecals->SetOverlayAlpha(waterDecalId, opacity);
 		}
 		gOccupantManager->MoveOccupant(this, 0);
 	}

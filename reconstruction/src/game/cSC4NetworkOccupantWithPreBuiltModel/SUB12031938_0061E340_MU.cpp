@@ -3,21 +3,12 @@
 #include "cISC4City.h"
 #include "cISC4LightingManager.h"
 #include "cISC4NetworkManager.h"
+#include "cISTEOverlayManager.h"
 #include "cISTETerrain.h"
 #include "cISTETerrainView.h"
 #include "cS3DVector2.h"
 #include "cSC4NetworkOccupant.h"
 
-// Class table 0x00AB39E8. Only slots 9, 10 and 15 are named; cl puts the overload that is declared last first.
-class cISTEOverlayManager : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual int32_t AddShadowDecal(uint32_t texture, const cS3DVector2 &position, float size, float turns, bool flipped);   // +0x28, 0x00735480
-	virtual int32_t AddShadowDecal(const cGZPersistResourceKey &texture, const cS3DVector2 &position, float size, float turns, bool flipped);   // +0x24, 0x0073B3B0
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void RemoveOverlay(uint32_t id);   // +0x3c
-};
 struct tPreferenceValues { char pad_0x00[0x1fc]; int32_t shadowDetail; };                    // the names of the two types are ours
 struct tPreferences { char pad_0x00[0x18]; tPreferenceValues *values; };
 extern tPreferences *DAT_00b43cc4;
