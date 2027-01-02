@@ -1,79 +1,47 @@
-// cSC4EmergencyVehicle_0052FE50::DoRepathingTick (0052FE50)
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vfn_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cSC4EmergencyVehicle_0052FE50;
-// TODO(layout): path request/result records as seen from the stack frame
-struct PathPoint_0052FE50 { int x, y, z; };
-struct PathRequest_0052FE50 { int type; PathPoint_0052FE50 start; int pad_0x10; };
-struct PathResult_0052FE50 { int first, second; int pad_0x8[3]; };
-struct cISC4PathFinder_0052FE50 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40();
-    virtual int FindPath(cSC4EmergencyVehicle_0052FE50 *vehicle, PathResult_0052FE50 *result, PathRequest_0052FE50 *request, int flags, int mode); // +0x44
-};
-struct cISC4Simulator_0052FE50 {
-    V16 V16 V4 V4 V1 V1 V1
-    virtual cISC4PathFinder_0052FE50 *GetPathFinder(); // +0xac
-};
-extern cISC4Simulator_0052FE50 *g_simulator_0052FE50;
-extern float g_repathDelay_0052FE50;
-extern unsigned char g_maxRepathTries_0052FE50;
-struct cSC4EmergencyVehicle_0052FE50 {
-    V4 V4 V4 V1
-    virtual void Remove(int flags);              // +0x34
-    V4 V4 V1 V1 V1
-    virtual void SetDispatchState_0052FE50(int state);    // +0x64
-    V16 V4 V1 V1 V4
-    virtual void PushState_0052FE50(int state, int a, float delay, int b, int c, int d, int e); // +0xd0
-    virtual void PopState_0052FE50();                     // +0xd4
-    char pad_0x4[0x2b8 - 4];
-    PathPoint_0052FE50 position;
-    int pad_0x2c4;
-    unsigned char repathTries;
-    bool Validate_0052FE50();
-    void SendBlocked_0052FE50();
-    bool DoRepathingTick(int ticks);
-};
+#include "cISC4City.h"
+#include "cSC4AutomataManager.h"
+#include "cSC4EmergencyVehicle.h"
+
+extern cISC4City *DAT_00b43cec_0052FE50;
+extern float DAT_00b21cb4_0052FE50;   // seconds to wait before it looks for another route
+extern unsigned char DAT_00b21cb9_0052FE50;   // how often it waits and tries again
+
+// Looks for another route to where it was sent. It is removed after too many attempts, and when it is on no piece of network after the first one.
+// A start without an occupant stands for its own position, cSC4TrafficAutomataManager::Dispatch() (0x00551730).
 #pragma code_seg(".text$0052FE50")
-bool cSC4EmergencyVehicle_0052FE50::DoRepathingTick(int)
+bool cSC4EmergencyVehicle::DoRepathingTick(float elapsed)
 {
-    cISC4PathFinder_0052FE50 *pathFinder = g_simulator_0052FE50->GetPathFinder();
-    if (!Validate_0052FE50() && repathTries > 0)
-    {
-        Remove(0);
-        return true;
-    }
-    if (pathFinder)
-    {
-        PathRequest_0052FE50 request;
-        PathResult_0052FE50 result;
-        request.start.x = position.x;
-        request.start.y = position.y;
-        request.start.z = position.z;
-        request.type = 1;
-        result.first = 0;
-        result.second = 0;
-        if (pathFinder->FindPath(this, &result, &request, 0, 3))
-        {
-            SetDispatchState_0052FE50(3);
-            PopState_0052FE50();
-            repathTries = 0;
-            return true;
-        }
-    }
-    if (++repathTries <= g_maxRepathTries_0052FE50)
-    {
-        SendBlocked_0052FE50();
-        PushState_0052FE50(7, 0, g_repathDelay_0052FE50 * 1000.0f, 0, 0, 0, 0);
-    }
-    else
-        Remove(0);
-    return true;
+	cISC4AutomataManager *manager = DAT_00b43cec_0052FE50->GetVehicleManager();
+	if (!ValidateNetworkOccupant() && repathAttempts > 0)
+	{
+		Remove(false);
+		return true;
+	}
+	if (manager)
+	{
+		cISC4AutomataManager::tDispatchLocation destination;
+		cISC4AutomataManager::tDispatchLocation from;
+		destination.position.x = dispatchDestination.x;
+		destination.position.y = dispatchDestination.y;
+		destination.position.z = dispatchDestination.z;
+		destination.type = 1;
+		from.type = 0;
+		from.occupant = 0;
+		if (manager->Dispatch(this, from, destination, 0, 3))
+		{
+			SetDispatchState(cISC4DispatchManager::kDispatchEnRoute);
+			PopState();
+			repathAttempts = 0;
+			return true;
+		}
+	}
+	if (++repathAttempts <= DAT_00b21cb9_0052FE50)
+	{
+		SendPathBlockedMessage();
+		PushState(7, 0, DAT_00b21cb4_0052FE50 * 1000.0f, false, 0, 0, 0);
+	}
+	else
+		Remove(false);
+	return true;
 }
 #pragma code_seg()
