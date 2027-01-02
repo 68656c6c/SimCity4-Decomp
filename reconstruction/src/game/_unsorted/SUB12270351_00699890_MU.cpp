@@ -1,119 +1,77 @@
-#include <map>
 #include <list>
+#include <map>
 #include <vector>
-#include "cRZRandom.h"
+#include "cIGZDate.h"
 #include "cISC4Demand.h"
 #include "cISC4Simulator.h"
-#include "cIGZDate.h"
+#include "cRZRandom.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
 
-// slots are named after their vtable offset
-
-struct tCell_00699890 { int x, z; };
-struct tDevelopmentSite_00699890
-{
-	tCell_00699890 cell;
-	int field_0x08;
-};
-typedef std::vector<tDevelopmentSite_00699890> tDevelopmentSiteList_00699890;
-class cISC4Developer_00699890
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int GetDeveloperType();                        // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual tDevelopmentSiteList_00699890 *GetSites();              // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual cISC4Demand *GetDemand();                      // +0x48
-};
-extern cISC4Simulator *DAT_00b43d5c_00699890;
-extern cRZRandom DAT_00b485f0_00699890;
-
-struct tScheduledDevelopment_00699890
-{
-	unsigned int day;
-	tCell_00699890 cell;
-	cISC4Developer_00699890 *developer;
-	bool done;
-};
-// Member and method names are inferred from their use here.
-class cSC4BuildingDevelopmentSimulator_00699890
-{
-public:
-	void ScheduleDevelopment();
-
-private:
-	typedef std::map<unsigned long, cISC4Developer_00699890 *> tDeveloperMap_00699890;
-	char pad_0x00[0x5c];
-	tDeveloperMap_00699890 mDevelopers;                             // +0x5c
-	char pad_0x68[0x80 - 0x68];
-	std::list<tScheduledDevelopment_00699890> mSchedule;            // +0x80
-	char pad_0x84[0xcc - 0x84];
-	int mDemandBias;                                  // +0xcc
-};
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
+extern cRZRandom DAT_00b485f0_00699890;   // random numbers for this class
 
 #pragma code_seg(".text$00699890")
-// Draws the sites of all developers with enough surplus in random order, weighted by that surplus, and queues them.
-void cSC4BuildingDevelopmentSimulator_00699890::ScheduleDevelopment()
+// Draws the tracts of all developers with enough surplus in random order, weighted by that surplus, and plans one for each day.
+void cSC4BuildingDevelopmentSimulator::PlanDecline()
 {
-	mSchedule.clear();
-	std::map<cISC4Developer_00699890 *, const tDevelopmentSite_00699890 *> nextSites;
+	declinePlan.clear();
+	std::map<cISC4GrowthDeveloper *, const cISC4GrowthDeveloper::GrowthItem *> nextItems;
 	int count = 0;
 	int total = 0;
-	tDeveloperMap_00699890::iterator it;
-	for (it = mDevelopers.begin(); it != mDevelopers.end(); ++it)
+	tDeveloperMap::iterator it;
+	for (it = developers.begin(); it != developers.end(); ++it)
 	{
-		cISC4Developer_00699890 *developer = it->second;
-		if (developer->GetDeveloperType() != 5)
+		cISC4GrowthDeveloper *developer = it->second;
+		if (developer->GetPurpose() != 5)
 		{
-			int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
+			int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
 			if (demand < -20)
-				total += mDemandBias - demand;
-			nextSites[developer] = developer->GetSites()->begin();
+				total += developerWeightOffset - demand;
+			nextItems[developer] = developer->GetDeclineList().begin();
 		}
 	}
-	unsigned int today = DAT_00b43d5c_00699890->GetSimDate()->DayNumber();
+	uint32_t today = gSimulator->GetSimDate()->DayNumber();
 	bool more;
 	do
 	{
 		int pick = DAT_00b485f0_00699890.RandomUint32Uniform(total);
-		for (it = mDevelopers.begin(); it != mDevelopers.end(); ++it)
+		for (it = developers.begin(); it != developers.end(); ++it)
 		{
-			cISC4Developer_00699890 *developer = it->second;
-			if (developer->GetDeveloperType() != 5)
+			cISC4GrowthDeveloper *developer = it->second;
+			if (developer->GetPurpose() != 5)
 			{
-				int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
+				int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
 				if (demand < -20)
 				{
-					if (pick < mDemandBias - demand)
+					if (pick < developerWeightOffset - demand)
 					{
-						tDevelopmentSiteList_00699890 *sites = developer->GetSites();
-						const tDevelopmentSite_00699890 *&site = nextSites[developer];
-						if (site != sites->end())
+						std::vector<cISC4GrowthDeveloper::GrowthItem> &items = developer->GetDeclineList();
+						const cISC4GrowthDeveloper::GrowthItem *&item = nextItems[developer];
+						if (item != items.end())
 						{
-							tScheduledDevelopment_00699890 entry;
-							entry.cell = site->cell;
-							entry.day = count++;
-							entry.developer = developer;
-							entry.done = false;
-							mSchedule.push_back(entry);
-							++site;
+							Plan plan;
+							plan.tractX = item->tractX;
+							plan.tractZ = item->tractZ;
+							plan.day = count++;
+							plan.developer = developer;
+							plan.stage = 0;
+							declinePlan.push_back(plan);
+							++item;
 						}
 						break;
 					}
-					pick -= mDemandBias - demand;
+					pick -= developerWeightOffset - demand;
 				}
 			}
 		}
 		more = false;
-		for (it = mDevelopers.begin(); it != mDevelopers.end(); ++it)
+		for (it = developers.begin(); it != developers.end(); ++it)
 		{
-			cISC4Developer_00699890 *developer = it->second;
-			if (developer->GetDeveloperType() != 5)
+			cISC4GrowthDeveloper *developer = it->second;
+			if (developer->GetPurpose() != 5)
 			{
-				int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
-				if (demand < -20 && nextSites[developer] != developer->GetSites()->end())
+				int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
+				if (demand < -20 && nextItems[developer] != developer->GetDeclineList().end())
 				{
 					more = true;
 					break;
@@ -124,8 +82,8 @@ void cSC4BuildingDevelopmentSimulator_00699890::ScheduleDevelopment()
 	while (more);
 	if (count > 0)
 	{
-		for (std::list<tScheduledDevelopment_00699890>::iterator entry = mSchedule.begin(); entry != mSchedule.end(); ++entry)
-			entry->day += (float)today;
+		for (std::list<Plan>::iterator plan = declinePlan.begin(); plan != declinePlan.end(); ++plan)
+			plan->day += static_cast<float>(today);
 	}
 }
 #pragma code_seg()

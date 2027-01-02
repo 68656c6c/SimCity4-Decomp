@@ -1,20 +1,19 @@
 // NM 00695610: code bytes identical with the 0.0625f scale as a TU-static float (static float DAT_00b0d1dc = 0.0625f; same header static as gCellsPerUnit 0xB07F28). check.py UNPLACED: non-COMDAT .data static (tool limitation). Before: 10 diff lines; after: 0 (UNPLACED).
-static float DAT_00b0d1dc = 0.0625f;
-struct W_00695610_00695610 {
-    char unknown_0x00[0x40];
-    int w, h;
-    void F(float *in, int *out);
-};
+#include "SC4Rect.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+static float DAT_00b0d1dc = 0.0625f;   // cells per unit of length
+
 #pragma code_seg(".text$00695610")
-void W_00695610_00695610::F(float *in, int *out)
+void cSC4BuildingDevelopmentSimulator::GetStandardCityCellArea(const SC4Rect<float> &area, SC4Rect<int32_t> &cells) const
 {
-    out[0] = (int)(DAT_00b0d1dc * in[0]);
-    out[1] = (int)(DAT_00b0d1dc * in[1]);
-    out[2] = (int)(DAT_00b0d1dc * in[2]);
-    out[3] = (int)(DAT_00b0d1dc * in[3]);
-    if (out[0] < 0) out[0] = 0;
-    if (out[1] < 0) out[1] = 0;
-    if (out[2] >= w) out[2] = w - 1;
-    if (out[3] >= h) out[3] = h - 1;
+	cells.left = static_cast<int>(DAT_00b0d1dc * area.left);
+	cells.top = static_cast<int>(DAT_00b0d1dc * area.top);
+	cells.right = static_cast<int>(DAT_00b0d1dc * area.right);
+	cells.bottom = static_cast<int>(DAT_00b0d1dc * area.bottom);
+	if (cells.left < 0) cells.left = 0;
+	if (cells.top < 0) cells.top = 0;
+	if (cells.right >= cellCountX) cells.right = cellCountX - 1;
+	if (cells.bottom >= cellCountZ) cells.bottom = cellCountZ - 1;
 }
 #pragma code_seg()

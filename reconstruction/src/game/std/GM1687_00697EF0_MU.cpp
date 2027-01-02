@@ -1,40 +1,41 @@
 #include <vector>
-typedef std::vector<unsigned long> UV697_00697EF0;
-struct N697_00697EF0 { N697_00697EF0* next; unsigned long key; UV697_00697EF0 v; };
-extern N697_00697EF0** g_b4859c_00697EF0;
-extern N697_00697EF0** g_b485a0_00697EF0;
-extern N697_00697EF0** g_b4854c_00697EF0;
-extern N697_00697EF0** g_b48550_00697EF0;
-__forceinline N697_00697EF0* Find697_00697EF0(N697_00697EF0** b, N697_00697EF0** e, unsigned long key)
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+typedef std::vector<uint32_t> TypeList_00697EF0;
+struct FamilyNode_00697EF0 { FamilyNode_00697EF0 *next; uint32_t key; TypeList_00697EF0 types; };
+extern FamilyNode_00697EF0 **g_b4859c_00697EF0;   // the buckets of mBuildingFamilyMap (name not certain)
+extern FamilyNode_00697EF0 **g_b485a0_00697EF0;   // their end
+extern FamilyNode_00697EF0 **g_b4854c_00697EF0;   // the buckets of mBuildingExemplarKeyMap; only the keys of its nodes are used here
+extern FamilyNode_00697EF0 **g_b48550_00697EF0;   // their end
+__forceinline FamilyNode_00697EF0 *Find_00697EF0(FamilyNode_00697EF0 **first, FamilyNode_00697EF0 **last, uint32_t key)
 {
-    N697_00697EF0* n;
-    n = b[key % (unsigned)(e - b)];
-    while (n && n->key != key) n = n->next;
-    return n;
+	FamilyNode_00697EF0 *node;
+	node = first[key % static_cast<uint32_t>(last - first)];
+	while (node && node->key != key) node = node->next;
+	return node;
 }
-struct It697_00697EF0 { N697_00697EF0 *n; void *ht_00697EF0; It697_00697EF0(N697_00697EF0 *a, void *h) : n(a), ht_00697EF0(h) {} };
+struct Iterator_00697EF0 { FamilyNode_00697EF0 *node; void *table; Iterator_00697EF0(FamilyNode_00697EF0 *newNode, void *newTable) : node(newNode), table(newTable) {} };
+
 #pragma code_seg(".text$00697EF0")
-int __stdcall F697EF0_00697EF0(UV697_00697EF0* out, unsigned long key)
+// A family or, if there is none with this number, the single building type of that number, which is not counted in the result.
+size_t cSC4BuildingDevelopmentSimulator::GetBuildingTypesByFamily(std::vector<uint32_t> &types, uint32_t family)
 {
-    unsigned r = 0;
-    N697_00697EF0* n = Find697_00697EF0(g_b4859c_00697EF0, g_b485a0_00697EF0, key);
-    if (n)
-    {
-        r = n->v.size();
-        *out = n->v;
-    }
-    else
-    {
-        It697_00697EF0 it(Find697_00697EF0(g_b4854c_00697EF0, g_b48550_00697EF0, key), &g_b4854c_00697EF0);
-        if (0 != it.n)
-        {
-            out->clear();
-            out->push_back(key);
-        }
-    }
-    return r;
+	size_t count = 0;
+	FamilyNode_00697EF0 *node = Find_00697EF0(g_b4859c_00697EF0, g_b485a0_00697EF0, family);
+	if (node)
+	{
+		count = node->types.size();
+		types = node->types;
+	}
+	else
+	{
+		Iterator_00697EF0 it(Find_00697EF0(g_b4854c_00697EF0, g_b48550_00697EF0, family), &g_b4854c_00697EF0);
+		if (0 != it.node)
+		{
+			types.clear();
+			types.push_back(family);
+		}
+	}
+	return count;
 }
 #pragma code_seg()
-
-
-

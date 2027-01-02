@@ -76,6 +76,10 @@ public:
 	class Plan
 	{
 	public:
+		Plan() {}
+		Plan(uint32_t newDay, int32_t x, int32_t z, cISC4GrowthDeveloper *newDeveloper, uint8_t newStage)
+			: day(newDay), tractX(x), tractZ(z), developer(newDeveloper), stage(newStage) {}
+
 		uint32_t day;               // +0x00, date from which it is due
 		int32_t tractX;             // +0x04
 		int32_t tractZ;             // +0x08
@@ -226,9 +230,11 @@ public:
 	tDeveloperMap::iterator updatedDeveloper;                   // +0x78, 0x00699EA0
 	std::list<Plan> growthPlan;                                 // +0x7c, 0x00699440
 	std::list<Plan> declinePlan;                                // +0x80, 0x00699890
-	std::map<uint32_t, uint32_t> field_0x84;                    // no function here uses it; the value may have another type of 4 bytes or less
-	std::map<uint32_t, uint32_t> field_0x90;                    // the same
-	std::hash_map<GrowthProfile, uint32_t, GrowthProfileHashFunction> failedGrowth;   // +0x9c, day of the last try, 0x00699270
+	// No function found so far puts anything into the next two; Shutdown() and the destructor empty them with 0x00695D90, as PlanGrowth() (0x00699440) does
+	// with a local map. They have the type of that map.
+	std::map<cISC4GrowthDeveloper *, const cISC4GrowthDeveloper::GrowthItem *> field_0x84;
+	std::map<cISC4GrowthDeveloper *, const cISC4GrowthDeveloper::GrowthItem *> field_0x90;
+	std::hash_map<GrowthProfile, uint32_t, GrowthProfileHashFunction> failedGrowth;   // +0x9c, day of the last try, 0x00699270; operator[] is called at 0x00698970
 	std::map<long, long> lastBuildDays;                         // +0xb0, by developer type, 0x00696CC0. long: operator[] is called at 0x00429760
 	uint32_t failedGrowthDelay;                                 // +0xbc, days before a tract in failedGrowth is planned again: the length of the last plan, 0x00699440
 	uint32_t minConstructionResources;                          // +0xc0, this and the next four: 0x006959E0

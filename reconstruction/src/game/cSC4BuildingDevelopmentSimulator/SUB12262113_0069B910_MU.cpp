@@ -7,54 +7,12 @@
 #include <map>
 #include <hash_map>
 #include <algorithm>
+#include "cIGZVariant.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISCProperty.h"
 #include "cISCPropertyHolder.h"
-
-struct tCostEntry_0069B910 { uint32_t pad[4]; int64_t amount; uint32_t pad2[2]; };
-
-struct cIGZVariant {
-    virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910();
-    virtual uint32_t GetCount() const;   // slot 4 (+0x10)
-    virtual void vfn_0x14_0069B910(); virtual void vfn_0x18_0069B910(); virtual void vfn_0x1c_0069B910(); virtual void vfn_0x20_0069B910(); virtual void vfn_0x24_0069B910(); virtual void vfn_0x28_0069B910();
-    virtual void vfn_0x2c_0069B910(); virtual void vfn_0x30_0069B910();
-    virtual bool GetValUint8(uint8_t& out) const;   // slot 13 (+0x34)
-    virtual void vfn_0x38_0069B910(); virtual void vfn_0x3c_0069B910(); virtual void vfn_0x40_0069B910(); virtual void vfn_0x44_0069B910(); virtual void vfn_0x48_0069B910(); virtual void vfn_0x4c_0069B910();
-    virtual void vfn_0x50_0069B910(); virtual void vfn_0x54_0069B910(); virtual void vfn_0x58_0069B910(); virtual void vfn_0x5c_0069B910(); virtual void vfn_0x60_0069B910(); virtual void vfn_0x64_0069B910();
-    virtual void vfn_0x68_0069B910(); virtual void vfn_0x6c_0069B910(); virtual void vfn_0x70_0069B910(); virtual void vfn_0x74_0069B910(); virtual void vfn_0x78_0069B910(); virtual void vfn_0x7c_0069B910();
-    virtual void vfn_0x80_0069B910(); virtual void vfn_0x84_0069B910(); virtual void vfn_0x88_0069B910(); virtual void vfn_0x8c_0069B910(); virtual void vfn_0x90_0069B910(); virtual void vfn_0x94_0069B910();
-    virtual void vfn_0x98_0069B910(); virtual void vfn_0x9c_0069B910(); virtual void vfn_0xa0_0069B910(); virtual void vfn_0xa4_0069B910(); virtual void vfn_0xa8_0069B910(); virtual void vfn_0xac_0069B910();
-    virtual void vfn_0xb0_0069B910(); virtual void vfn_0xb4_0069B910(); virtual void vfn_0xb8_0069B910(); virtual void vfn_0xbc_0069B910(); virtual void vfn_0xc0_0069B910(); virtual void vfn_0xc4_0069B910();
-    virtual void vfn_0xc8_0069B910(); virtual void vfn_0xcc_0069B910(); virtual void vfn_0xd0_0069B910(); virtual void vfn_0xd4_0069B910(); virtual void vfn_0xd8_0069B910();
-    virtual bool GetValString(cIGZString& out) const;   // slot 55 (+0xdc)
-    virtual void vfn_0xe0_0069B910(); virtual void vfn_0xe4_0069B910(); virtual void vfn_0xe8_0069B910(); virtual void vfn_0xec_0069B910(); virtual void vfn_0xf0_0069B910(); virtual void vfn_0xf4_0069B910();
-    virtual bool AsBool() const;   // slot 62 (+0xf8)
-    virtual void vfn_0xfc_0069B910(); virtual void vfn_0x100_0069B910(); virtual void vfn_0x104_0069B910(); virtual void vfn_0x108_0069B910(); virtual void vfn_0x10c_0069B910(); virtual void vfn_0x110_0069B910();
-    virtual void vfn_0x114_0069B910(); virtual void vfn_0x118_0069B910(); virtual void vfn_0x11c_0069B910(); virtual void vfn_0x120_0069B910(); virtual void vfn_0x124_0069B910(); virtual void vfn_0x128_0069B910();
-    virtual void vfn_0x12c_0069B910(); virtual void vfn_0x130_0069B910(); virtual void vfn_0x134_0069B910(); virtual void vfn_0x138_0069B910(); virtual void vfn_0x13c_0069B910(); virtual void vfn_0x140_0069B910();
-    virtual void vfn_0x144_0069B910(); virtual void vfn_0x148_0069B910(); virtual void vfn_0x14c_0069B910(); virtual void vfn_0x150_0069B910(); virtual void vfn_0x154_0069B910(); virtual void vfn_0x158_0069B910();
-    virtual void vfn_0x15c_0069B910(); virtual void vfn_0x160_0069B910(); virtual void vfn_0x164_0069B910(); virtual void vfn_0x168_0069B910(); virtual void vfn_0x16c_0069B910(); virtual void vfn_0x170_0069B910();
-    virtual void vfn_0x174_0069B910(); virtual void vfn_0x178_0069B910(); virtual void vfn_0x17c_0069B910(); virtual void vfn_0x180_0069B910(); virtual void vfn_0x184_0069B910(); virtual void vfn_0x188_0069B910();
-    virtual void vfn_0x18c_0069B910(); virtual void vfn_0x190_0069B910(); virtual void vfn_0x194_0069B910(); virtual void vfn_0x198_0069B910();
-    virtual const uint32_t* RefUint32() const;   // slot 103 (+0x19c)
-    virtual void vfn_0x1a0_0069B910(); virtual void vfn_0x1a4_0069B910(); virtual void vfn_0x1a8_0069B910(); virtual void vfn_0x1ac_0069B910(); virtual void vfn_0x1b0_0069B910(); virtual void vfn_0x1b4_0069B910();
-    virtual void vfn_0x1b8_0069B910();
-    virtual const uint32_t* RefFloat32() const;   // slot 111 (+0x1bc)
-};
-struct cISCProperty {
-    virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910();
-    virtual cIGZVariant* GetPropertyValue();   // slot 5 (+0x14)
-};
-struct cISC4BuildingCostSource_0069B910 {
-    virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910(); virtual void vfn_0x14_0069B910();
-    virtual void vfn_0x18_0069B910(); virtual void vfn_0x1c_0069B910(); virtual void vfn_0x20_0069B910(); virtual void vfn_0x24_0069B910(); virtual void vfn_0x28_0069B910(); virtual void vfn_0x2c_0069B910();
-    virtual void vfn_0x30_0069B910(); virtual void vfn_0x34_0069B910(); virtual void vfn_0x38_0069B910(); virtual void vfn_0x3c_0069B910(); virtual void vfn_0x40_0069B910(); virtual void vfn_0x44_0069B910();
-    virtual void vfn_0x48_0069B910(); virtual void vfn_0x4c_0069B910(); virtual void vfn_0x50_0069B910(); virtual void vfn_0x54_0069B910(); virtual void vfn_0x58_0069B910(); virtual void vfn_0x5c_0069B910();
-    virtual void vfn_0x60_0069B910(); virtual void vfn_0x64_0069B910(); virtual void vfn_0x68_0069B910(); virtual void vfn_0x6c_0069B910(); virtual void vfn_0x70_0069B910(); virtual void vfn_0x74_0069B910();
-    virtual void vfn_0x78_0069B910(); virtual void vfn_0x7c_0069B910(); virtual void vfn_0x80_0069B910(); virtual void vfn_0x84_0069B910(); virtual void vfn_0x88_0069B910(); virtual void vfn_0x8c_0069B910();
-    virtual void vfn_0x90_0069B910(); virtual void vfn_0x94_0069B910(); virtual void vfn_0x98_0069B910(); virtual void vfn_0x9c_0069B910(); virtual void vfn_0xa0_0069B910(); virtual void vfn_0xa4_0069B910();
-    virtual void vfn_0xa8_0069B910(); virtual void vfn_0xac_0069B910(); virtual void vfn_0xb0_0069B910(); virtual void vfn_0xb4_0069B910(); virtual void vfn_0xb8_0069B910(); virtual void vfn_0xbc_0069B910();
-    virtual void vfn_0xc0_0069B910(); virtual void vfn_0xc4_0069B910();
-    virtual bool GetCosts(cISCPropertyHolder* holder, std::vector<tCostEntry_0069B910>* out);   // slot 50 (+0xc8)
-};
+#include "cSC4BuildingDevelopmentSimulator.h"
+#include "cSCPropertyHelp.h"
 
 typedef std::map<unsigned long, unsigned short> tCapacityMap_0069B910;
 
@@ -62,14 +20,14 @@ struct tBuildingInfo_0069B910 {
 	int purpose;
 	int wealth;
 	uint16_t capacity;
-	uint8_t value499afa38;
+	uint8_t field_0x0a;
 	std::vector<tCapacityMap_0069B910> capacities;
-	bool flag27812836;
-	uint32_t groupFlags_0069B910;
+	bool field_0x18;
+	uint32_t categoryFlags;
 	uint32_t size[3];
-	int64_t value49cac341;
+	int64_t field_0x30;
 	int64_t totalCost;
-	tBuildingInfo_0069B910() : purpose(0), wealth(0), capacity(0), value499afa38(0), flag27812836(false), groupFlags_0069B910(0), value49cac341(0), totalCost(0) {
+	tBuildingInfo_0069B910() : purpose(0), wealth(0), capacity(0), field_0x0a(0), field_0x18(false), categoryFlags(0), field_0x30(0), totalCost(0) {
 		size[2] = 0; size[1] = 0; size[0] = 0;
 	}
 };
@@ -86,29 +44,21 @@ typedef std::hash_map<uint32_t, tIdList_0069B910> tListMap_0069B910;
 typedef std::hash_map<uint32_t, cRZString> tNameMap_0069B910;
 typedef std::hash_map<uint32_t, tBuildingInfo_0069B910> tInfoMap_0069B910;
 
-extern cISC4BuildingCostSource_0069B910* gCostSource_0069B910;
-bool GetLocalizedString_0069B910(cIGZString& out, cISCPropertyHolder* holder, uint32_t id, int flags);
-bool GetPropertyValue(cISCPropertyHolder* holder, uint32_t id, int64_t& out);
-int GetCapacityKey_0069B910(int purpose, int wealth);
-void LoadOccupantGroupFlags_0069B910(tBuildingInfo_0069B910* info, cISCPropertyHolder* holder);
-
-class cSC4BuildingDevelopmentSimulator_0069B910 {
-public:
-	static void LoadBuildingProperties(cISCPropertyHolder* holder, uint32_t id, bool reloading);
-	static tNameMap_0069B910 sNames;
-	static tNameMap_0069B910 sExemplarNames;
-	static tInfoMap_0069B910 sInfo;
-	static tListMap_0069B910 sLists;
-};
+extern cISC4BudgetSimulator *gCostSource_0069B910;
+extern tNameMap_0069B910 gBuildingNames;      // mBuildingNameMap
+extern tNameMap_0069B910 gExemplarNames;      // mExemplarNameMap
+extern tInfoMap_0069B910 gBuildingRecords;             // mBuildingProfileMap
+extern tListMap_0069B910 gBuildingFamilyLists;   // mBuildingFamilyMap, name not certain
+bool GetLocalizedString_0069B910(cIGZString& out, cISCPropertyHolder* holder, uint32_t propertyID, int flags);
 
 #pragma code_seg(".text$0069B910")
-void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPropertyHolder* holder, uint32_t id, bool reloading)
+void cSC4BuildingDevelopmentSimulator::LoadBuildingProperties(cISCPropertyHolder *holder, uint32_t buildingType, bool isNew)
 {
-	tBuildingInfo_0069B910 info;
+	tBuildingInfo_0069B910 profile;
 	cRZString name;
 	cRZString exemplarName;
 
-	cISCProperty* prop = holder->GetProperty(0x20);
+	const cISCProperty *prop = holder->GetProperty(0x20);
 	if (prop)
 		prop->GetPropertyValue()->GetValString(exemplarName);
 	else
@@ -126,28 +76,28 @@ void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPrope
 	if (prop) {
 		uint8_t wealth;
 		prop->GetPropertyValue()->GetValUint8(wealth);
-		info.wealth = wealth;
-		if (info.wealth < 0 || info.wealth >= 4) {
+		profile.wealth = wealth;
+		if (profile.wealth < 0 || profile.wealth >= 4) {
 			cRZString msg;
 			msg.Sprintf("Building %s has a bad wealth property.", name.ToChar());
-			info.wealth = 0;
+			profile.wealth = 0;
 		}
 	}
 	else
-		info.wealth = 0;
+		profile.wealth = 0;
 
 	prop = holder->GetProperty(0x27812833);
 	if (prop) {
 		uint8_t purpose;
 		prop->GetPropertyValue()->GetValUint8(purpose);
-		info.purpose = purpose;
+		profile.purpose = purpose;
 	}
 	else
-		info.purpose = 0;
+		profile.purpose = 0;
 
 	prop = holder->GetProperty(0x27812834);
 	if (prop) {
-		cIGZVariant* v = prop->GetPropertyValue();
+		const cIGZVariant *v = prop->GetPropertyValue();
 		uint32_t count = v->GetCount();
 		const uint32_t* data = v->RefUint32();
 		tCapacityMap_0069B910 capacities;
@@ -156,90 +106,90 @@ void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPrope
 			uint16_t value = (uint16_t)data[++i];
 			capacities[key] = value;
 		}
-		info.capacities.push_back(capacities);
-		info.capacity = capacities[GetCapacityKey_0069B910(info.purpose, info.wealth)];
+		profile.capacities.push_back(capacities);
+		profile.capacity = capacities[GetDeveloperType_Static(profile.purpose, profile.wealth)];
 	}
 	else
-		info.capacity = 0;
+		profile.capacity = 0;
 
-	info.flag27812836 = false;
+	profile.field_0x18 = false;
 	prop = holder->GetProperty(0x27812836);
 	if (prop)
-		info.flag27812836 = prop->GetPropertyValue()->AsBool();
+		profile.field_0x18 = prop->GetPropertyValue()->AsBool();
 
 	prop = holder->GetProperty(0x499afa38);
 	if (prop)
-		prop->GetPropertyValue()->GetValUint8(info.value499afa38);
+		prop->GetPropertyValue()->GetValUint8(profile.field_0x0a);
 	else
-		info.value499afa38 = 30;
+		profile.field_0x0a = 30;
 
-	LoadOccupantGroupFlags_0069B910(&info, holder);
+	SetBuildingCategoryFlags(reinterpret_cast<cISC4BuildingOccupant::BuildingProfile &>(profile), holder);
 
 	prop = holder->GetProperty(0x27812810);
 	if (prop) {
-		cIGZVariant* v = prop->GetPropertyValue();
+		const cIGZVariant *v = prop->GetPropertyValue();
 		uint32_t count = v->GetCount();
-		const uint32_t* data = v->RefFloat32();
+		const uint32_t *data = reinterpret_cast<const uint32_t *>(v->RefFloat32());
 		for (uint32_t i = 0; i < count; i++)
-			info.size[i] = data[i];
+			profile.size[i] = data[i];
 	}
 	else {
-		memset(info.size, 0, sizeof info.size);
+		memset(profile.size, 0, sizeof profile.size);
 	}
 
-	if (!GetPropertyValue(holder, 0x49cac341, info.value49cac341))
-		info.value49cac341 = 0;
+	if (!cSCPropertyHelp::GetPropertyValue(holder, 0x49cac341, profile.field_0x30))
+		profile.field_0x30 = 0;
 
-	info.totalCost = 0;
-	std::vector<tCostEntry_0069B910> costs;
-	gCostSource_0069B910->GetCosts(holder, &costs);
-	for (std::vector<tCostEntry_0069B910>::iterator it = costs.begin(); it != costs.end(); ++it)
-		info.totalCost += it->amount;
+	profile.totalCost = 0;
+	std::vector<cISC4BudgetSimulator::BudgetItem> costs;
+	gCostSource_0069B910->GetBudgetItemInfo(holder, costs);
+	for (std::vector<cISC4BudgetSimulator::BudgetItem>::iterator it = costs.begin(); it != costs.end(); ++it)
+		profile.totalCost += it->cost;
 
-	if (!reloading) {
+	if (!isNew) {
 		{
-			tNameMap_0069B910::iterator it = sNames.find(id);
-			if (it != sNames.end())
-				sNames.erase(it);
+			tNameMap_0069B910::iterator it = gBuildingNames.find(buildingType);
+			if (it != gBuildingNames.end())
+				gBuildingNames.erase(it);
 		}
 		{
-			tNameMap_0069B910::iterator it = sExemplarNames.find(id);
-			if (it != sExemplarNames.end())
-				sExemplarNames.erase(it);
+			tNameMap_0069B910::iterator it = gExemplarNames.find(buildingType);
+			if (it != gExemplarNames.end())
+				gExemplarNames.erase(it);
 		}
 		{
-			tInfoMap_0069B910::iterator it = sInfo.find(id);
-			if (it != sInfo.end())
-				sInfo.erase(it);
+			tInfoMap_0069B910::iterator it = gBuildingRecords.find(buildingType);
+			if (it != gBuildingRecords.end())
+				gBuildingRecords.erase(it);
 		}
-		for (tListMap_0069B910::iterator it = sLists.begin(); it != sLists.end(); ++it) {
+		for (tListMap_0069B910::iterator it = gBuildingFamilyLists.begin(); it != gBuildingFamilyLists.end(); ++it) {
 			tIdList_0069B910& v = (*it).second;
-			std::vector<uint32_t>::iterator f = std::find(v.begin(), v.end(), id);
+			std::vector<uint32_t>::iterator f = std::find(v.begin(), v.end(), buildingType);
 			if (f != v.end())
 				v.erase(f);
 		}
 	}
 
-	sNames[id] = name;
-	sExemplarNames[id] = exemplarName;
-	sInfo[id] = info;
+	gBuildingNames[buildingType] = name;
+	gExemplarNames[buildingType] = exemplarName;
+	gBuildingRecords[buildingType] = profile;
 
 	prop = holder->GetProperty(0x27812870);
 	if (prop) {
-		cIGZVariant* v = prop->GetPropertyValue();
+		const cIGZVariant *v = prop->GetPropertyValue();
 		uint32_t count = v->GetCount();
 		const uint32_t* data = v->RefUint32();
 		for (uint32_t i = 0; i < count; i++) {
 			uint32_t key = data[i];
-			tListMap_0069B910::iterator it = sLists.find(key);
-			if (it == sLists.end()) {
+			tListMap_0069B910::iterator it = gBuildingFamilyLists.find(key);
+			if (it == gBuildingFamilyLists.end()) {
 				tListMap_0069B910::value_type entry(key, tIdList_0069B910());	// freed only after the second find
-				sLists.insert(entry);
-				it = sLists.find(key);
+				gBuildingFamilyLists.insert(entry);
+				it = gBuildingFamilyLists.find(key);
 			}
 			tIdList_0069B910& list = it->second;
-			if (std::find(list.begin(), list.end(), id) == list.end())
-				list.push_back(id);
+			if (std::find(list.begin(), list.end(), buildingType) == list.end())
+				list.push_back(buildingType);
 		}
 	}
 }

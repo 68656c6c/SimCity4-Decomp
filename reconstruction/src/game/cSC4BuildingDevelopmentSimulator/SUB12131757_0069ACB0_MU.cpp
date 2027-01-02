@@ -1,150 +1,90 @@
-struct Str753_0069ACB0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void GetU8(unsigned char* v); virtual void vfn_0x18(); virtual void GetU16(unsigned short* v);
-    virtual void GetF(float* v); virtual void GetU(unsigned* v);
-        virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-        virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-        virtual char Err();
-};
-struct Ref753_0069ACB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
-struct Node753_0069ACB0 { Node753_0069ACB0* next; Node753_0069ACB0* prev; void* val; };
-struct Alloc753_0069ACB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node753_0069ACB0* Alloc(int n); };
-struct Loc753_0069ACB0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void Get(unsigned a, unsigned b, Alloc753_0069ACB0** out); };
-struct AllocRef_0069ACB0 { Alloc753_0069ACB0* p; void Release(); };
-struct Key753_0069ACB0 { Ref753_0069ACB0* occ; float f1; float f2; unsigned char d; };
-struct Pair753_0069ACB0 { Key753_0069ACB0 k; int v; };
-struct FPair_0069ACB0 { float a; float b; };
-struct KO753_0069ACB0 { void* it; bool ok; };
-struct Curve753_0069ACB0 { void Add(KO753_0069ACB0* o, const FPair_0069ACB0* k); };
-struct Mgr753_0069ACB0 { Curve753_0069ACB0* Find(const unsigned* k); };
-struct M1753_0069ACB0 { void*& At(const unsigned* k); };
-struct M2753_0069ACB0 { unsigned char& At(const unsigned* k); };
-struct HN753_0069ACB0 { char p[0x14]; int v; };
-struct H753_0069ACB0 { HN753_0069ACB0* Find(const Key753_0069ACB0* k); Pair753_0069ACB0* Ins(const Pair753_0069ACB0* p); };
-struct Sim753_0069ACB0 {
-    unsigned p0; char ok; char pad_u1[0x37]; char a3c[4]; Node753_0069ACB0* lst; M2753_0069ACB0 m2; char pad_0x45[0xb]; M1753_0069ACB0 m1; char pad_0x51[0x13]; char a64[0x2c]; H753_0069ACB0 h; char pad_0x91[0x40]; char d1; char d2; char d3;
-    char Read(Str753_0069ACB0* s);
-};
-extern Alloc753_0069ACB0* g_b207e4_0069ACB0;
-extern Mgr753_0069ACB0 g_b485e0_0069ACB0;
-char __cdecl Rd753_0069ACB0(Str753_0069ACB0* s, unsigned id, void* out, int f);
-int __cdecl GrS753_0069ACB0(Str753_0069ACB0* s, char* v);
-Loc753_0069ACB0* __cdecl Loc0753_0069ACB0();
+#include <map>
+#include <set>
+#include "cIGZIStream.h"
+#include "SC4LoadSave.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+typedef std::map<uint32_t, std::set<std::pair<int, int> > > GrowthMarkMap_0069ACB0;
+extern GrowthMarkMap_0069ACB0 DAT_00b485e0_0069B0B0;   // mGrowthMarks: the tracts already tried, by developer type
+
 #pragma code_seg(".text$0069ACB0")
-char Sim753_0069ACB0::Read(Str753_0069ACB0* s)
+bool cSC4BuildingDevelopmentSimulator::Read(cIGZIStream &stream)
 {
-    unsigned char b;
-    char r = 0;
-    if (!s->Err())
-    {
-        unsigned short ver;
-        unsigned n;
-        unsigned i;
-        s->GetU16(&ver);
-        if (ver != 4)
-            return 0;
-        ok = 1;
-        Rd753_0069ACB0(s, 0xc9bd939a, a3c, 0);
-        Rd753_0069ACB0(s, 0x797a4e8, a64, 0);
-        s->GetU(&n);
-        for (i = 0; i < n; i++)
-        {
-            unsigned k;
-            s->GetU(&k);
-            void* p = 0;
-            Rd753_0069ACB0(s, 0xe7cdd662, &p, 0);
-            m1.At(&k) = p;
-        }
-        s->GetU(&n);
-        for (i = 0; i < n; i++)
-        {
-            void* q = 0;
-            Rd753_0069ACB0(s, 0x26bb767e, &q, 0);
-            Node753_0069ACB0* head = lst;
-            if (g_b207e4_0069ACB0 == 0)
-            {
-                AllocRef_0069ACB0 al;
-                al.p = 0;
-                Loc753_0069ACB0* l = Loc0753_0069ACB0();
-                if (l != 0)
-                    l->Get(0x3ae4bea3, 0x3ae4beab, &al.p);
-                g_b207e4_0069ACB0 = al.p;
-                al.Release();
-            }
-            Node753_0069ACB0* nd = g_b207e4_0069ACB0->Alloc(0xc);
-            if (&nd->val != 0)
-                nd->val = q;
-            Node753_0069ACB0* pr = head->prev;
-            nd->next = head;
-            nd->prev = pr;
-            pr->next = nd;
-            head->prev = nd;
-        }
-        s->GetU(&n);
-        for (i = 0; i < n; i++)
-        {
-            unsigned t;
-            s->GetU(&t);
-            unsigned key = t;
-            s->GetU8(&b);
-            m2.At(&key) = b;
-        }
-        s->GetU(&n);
-        for (i = 0; i < n; i++)
-        {
-            unsigned id;
-            unsigned m;
-            s->GetU(&id);
-            Curve753_0069ACB0* c = g_b485e0_0069ACB0.Find(&id);
-            s->GetU(&m);
-            for (unsigned j = 0; j < m; j++)
-            {
-                float a, b;
-                s->GetF(&a);
-                s->GetF(&b);
-                FPair_0069ACB0 fp;
-                fp.a = a;
-                fp.b = b;
-                KO753_0069ACB0 out;
-                c->Add(&out, &fp);
-            }
-        }
-        s->GetU(&n);
-        for (i = 0; i < n; i++)
-        {
-            Ref753_0069ACB0* q = 0;
-            Key753_0069ACB0 key;
-            int val;
-            Rd753_0069ACB0(s, 0xe7cdd662, &q, 0);
-            key.occ = q;
-            s->GetF(&key.f1);
-            s->GetF(&key.f2);
-            s->GetU8(&key.d);
-            s->GetU((unsigned*)&val);
-            HN753_0069ACB0* hn = h.Find(&key);
-            int* pv;
-            if (hn == 0)
-            {
-                Pair753_0069ACB0 pair;
-                pair.k = key;
-                pair.v = 0;
-                pv = &h.Ins(&pair)->v;
-            }
-            else
-                pv = &hn->v;
-            *pv = val;
-            if (q != 0)
-                q->Release();
-        }
-        GrS753_0069ACB0(s, &d1);
-        GrS753_0069ACB0(s, &d2);
-        GrS753_0069ACB0(s, &d3);
-        r = !s->Err();
-    }
-    return r;
+	bool read = false;
+	if (!stream.GetError())
+	{
+		uint16_t version;
+		uint32_t count;
+		uint32_t i;
+		stream.GetUint16(version);
+		if (version != 4)
+			return false;
+		isLoaded = true;
+		SC4ReadGZSerializable(stream, 0xc9bd939a, reinterpret_cast<void **>(&buildingMap), false);
+		SC4ReadGZSerializable(stream, 0x0797a4e8, reinterpret_cast<void **>(&constructionResources), false);
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			uint32_t developerType;
+			stream.GetUint32(developerType);
+			cISC4GrowthDeveloper *developer = 0;
+			SC4ReadGZSerializable(stream, 0xe7cdd662, reinterpret_cast<void **>(&developer), false);
+			developers[developerType] = developer;
+		}
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			cISC4Occupant *occupant = 0;
+			SC4ReadGZSerializable(stream, 0x26bb767e, reinterpret_cast<void **>(&occupant), false);
+			specialBuildings.push_back(occupant);
+		}
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			uint32_t developerType;
+			uint8_t stage;
+			stream.GetUint32(developerType);
+			int32_t key = developerType;
+			stream.GetUint8(stage);
+			highestStages[key] = stage;
+		}
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			uint32_t developerType;
+			uint32_t tractCount;
+			stream.GetUint32(developerType);
+			std::set<std::pair<int, int> > &marks = DAT_00b485e0_0069B0B0[developerType];
+			stream.GetUint32(tractCount);
+			for (uint32_t j = 0; j < tractCount; j++)
+			{
+				int32_t tractX, tractZ;
+				stream.GetSint32(tractX);
+				stream.GetSint32(tractZ);
+				marks.insert(std::pair<int, int>(tractX, tractZ));
+			}
+		}
+		stream.GetUint32(count);
+		for (i = 0; i < count; i++)
+		{
+			cISC4GrowthDeveloper *developer = 0;
+			GrowthProfile profile;
+			uint32_t day;
+			SC4ReadGZSerializable(stream, 0xe7cdd662, reinterpret_cast<void **>(&developer), false);
+			profile.developer = developer;
+			stream.GetSint32(profile.tractX);
+			stream.GetSint32(profile.tractZ);
+			stream.GetUint8(profile.stage);
+			stream.GetUint32(day);
+			failedGrowth[profile] = day;
+			if (developer)
+				developer->Release();
+		}
+		stream >> cheatIgnorePlumbing;
+		stream >> cheatIgnorePower;
+		stream >> cheatIgnoreCaps;
+		read = !stream.GetError();
+	}
+	return read;
 }
 #pragma code_seg()

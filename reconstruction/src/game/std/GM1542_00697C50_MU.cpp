@@ -1,22 +1,19 @@
+#include <hash_map>
 #include <vector>
-#include <hash_set>
-struct Id_00697C50_00697C50;
-extern std::hash_set<unsigned int> g_set_B48548_00697C50_00697C50;
-struct Mgr_00697C50_00697C50 {
-    void GetAll(std::vector<Id_00697C50_00697C50 *> &out);
-};
-#pragma code_seg(".text$00697C50")
-void Mgr_00697C50_00697C50::GetAll(std::vector<Id_00697C50_00697C50 *> &out)
-{
-    out.clear();
-    for (std::hash_set<unsigned int>::iterator it = g_set_B48548_00697C50_00697C50.begin(); it != g_set_B48548_00697C50_00697C50.end(); ++it)
-    {
-        Id_00697C50_00697C50 *v = (Id_00697C50_00697C50 *)*it;
-        out.push_back(v);
-    }
+#include "cGZPersistResourceKey.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
 
+typedef std::hash_map<uint32_t, cGZPersistResourceKey> BuildingKeyMap_00697C50;
+extern BuildingKeyMap_00697C50 gBuildingKeys;   // 0x00B48548, mBuildingExemplarKeyMap
+
+#pragma code_seg(".text$00697C50")
+void cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes(std::vector<uint32_t> &types)
+{
+	types.clear();
+	for (BuildingKeyMap_00697C50::iterator it = gBuildingKeys.begin(); it != gBuildingKeys.end(); ++it)
+	{
+		uint32_t buildingType = it->first;
+		types.push_back(buildingType);
+	}
 }
 #pragma code_seg()
-
-
-
