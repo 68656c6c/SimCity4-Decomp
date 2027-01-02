@@ -16,7 +16,7 @@ struct M3_0080B830 {
     void SetCol(int i, const V3_0080B830& v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
 };
 #pragma code_seg(".text$0080B830")
-void __cdecl F0080B830_0080B830(const V3_0080B830* d, M3_0080B830* o)
+void __cdecl AlignZToDirWithYUp(const V3_0080B830* d, M3_0080B830* o)
 {
     o->SetCol(2, *d);
     V3_0080B830 n(-d->z, 0.0f, d->x);

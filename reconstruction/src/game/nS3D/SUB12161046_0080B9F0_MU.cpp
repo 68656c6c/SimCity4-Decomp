@@ -15,7 +15,7 @@ struct M {
     V_0080B9F0 r[3];
 };
 #pragma code_seg(".text$0080B9F0")
-void __cdecl F0080B9F0_0080B9F0(const V_0080B9F0* d, M* o)
+void __cdecl AlignDirToZWithYUp(const V_0080B9F0* d, M* o)
 {
     o->r[2] = *d;
     V_0080B9F0 n(-d->z, 0.0f, d->x);

@@ -1,6 +1,6 @@
 unsigned int __fastcall FUN_00801850(int arg1);
 unsigned int __fastcall FUN_00801890(int arg1);
-unsigned int __fastcall FUN_008018e0(int arg1);
+unsigned int __fastcall GetProperties(int arg1);
 int __fastcall FUN_00801ad0(int arg1);
 int __fastcall FUN_00801af0(int arg1, int _edx, int arg2);
 unsigned int __fastcall FUN_00801b40(int arg1);
@@ -25,7 +25,7 @@ unsigned int __fastcall FUN_00801890(int arg1)
 }
 
 #pragma code_seg(".text$008018E0")
-unsigned int __fastcall FUN_008018e0(int arg1)
+unsigned int __fastcall GetProperties(int arg1)
 {
   return *(unsigned int *)(arg1 + -0x1c);
 }

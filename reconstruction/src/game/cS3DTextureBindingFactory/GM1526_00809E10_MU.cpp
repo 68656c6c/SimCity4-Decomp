@@ -3,9 +3,9 @@ struct Obj19_00809E10 { int p0, p4, p8; int f0c; int f10; int p14; int f18; int 
 struct Out19_00809E10 { int a, b, c, d, e; char f, g, h, i, j; };
 struct Hash19_00809E10 { size_t operator()(unsigned long k) const { return k >> 2; } };
 typedef std::hash_map<unsigned long, Obj19_00809E10*, Hash19_00809E10> HT19_00809E10;
-struct Self19_00809E10 { char unknown_0x00[0x28]; HT19_00809E10 ht; void Get(unsigned long k, Out19_00809E10* o); };
+struct Self19_00809E10 { char unknown_0x00[0x28]; HT19_00809E10 ht; void GetBindingInfo(unsigned long k, Out19_00809E10* o); };
 #pragma code_seg(".text$00809E10")
-void Self19_00809E10::Get(unsigned long k, Out19_00809E10* o)
+void Self19_00809E10::GetBindingInfo(unsigned long k, Out19_00809E10* o)
 {
     HT19_00809E10::const_iterator it = ht.find(k);
     HT19_00809E10::const_iterator e = ht.end();

@@ -7,10 +7,10 @@ struct G107_007FC170 {
     G107M_007FC170 *m;
     char pad_0x34[0xbc - 0x34];
     float speed;
-    int SetSpeed(float f);
+    int SetAutoFrameRate(float f);
 };
 #pragma code_seg(".text$007FC170")
-int G107_007FC170::SetSpeed(float f) {
+int G107_007FC170::SetAutoFrameRate(float f) {
     if (f == DAT_00abd0e0) {
         speed = (float)m->Get()->v * DAT_00a867a4;
     } else {

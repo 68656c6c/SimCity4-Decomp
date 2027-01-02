@@ -10,10 +10,10 @@ struct G195T_0080A4D0_0080A4D0 {
     std::list<G195B_0080A4D0_0080A4D0 *> free;
     int c54, c58, c5c, c60;
     void Upd_0080A0A0_0080A4D0();
-    void Free(unsigned long key);
+    void FreeBinding(unsigned long key);
 };
 #pragma code_seg(".text$0080A4D0")
-void G195T_0080A4D0_0080A4D0::Free(unsigned long key)
+void G195T_0080A4D0_0080A4D0::FreeBinding(unsigned long key)
 {
     G195HM_0080A4D0_0080A4D0::const_iterator it = map.find(key);
     if (it != map.end())

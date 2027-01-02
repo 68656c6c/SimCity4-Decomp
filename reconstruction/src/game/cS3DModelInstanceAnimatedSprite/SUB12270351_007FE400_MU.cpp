@@ -1,4 +1,4 @@
-// cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners: places the four corners of the sprite quad for the current view and
+// cS3DModelInstanceAnimatedSprite_007FE400::UpdateView: places the four corners of the sprite quad for the current view and
 // rebuilds the bounding box. Class and context as in 007FEA90 (cS3DModelInstanceAnimatedSprite_007FE400::Draw).
 #include "cS3DTransform.h"
 #include "cS3DBox3.h"
@@ -74,7 +74,7 @@ struct sSpriteFrame_007FE400                    // size and origin in pixels
 class cS3DModelInstanceAnimatedSprite_007FE400
 {
 public:
-	void UpdateCorners(SC4DrawContext_007FE400 *context);
+	void UpdateView(SC4DrawContext_007FE400 *context);
 
 	char pad_0x00[0x70];
 	cS3DBox3 bounds;          // +0x70
@@ -85,7 +85,7 @@ public:
 };
 
 #pragma code_seg(".text$007FE400")
-void cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners(SC4DrawContext_007FE400 *context)
+void cS3DModelInstanceAnimatedSprite_007FE400::UpdateView(SC4DrawContext_007FE400 *context)
 {
 	cS3DCamera_007FE400 *camera = context->camera;
 	float magnification = context->cameraControl->GetCustomMagnification();

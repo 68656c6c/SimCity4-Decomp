@@ -13,10 +13,10 @@ struct Fac881 {
   char pad_0x4[0x3c - 4]; HMap881 map; List881 lst; int m54, m58, m5c, m60; char pad_0x64[0x7c - 0x64]; RM881* rm;
   Ent881* GetFreeBinding(void*);
   Ent881* CreateNewBinding(void*);
-  bool Get(Res881* key, Bnd881** out);
+  bool GetBinding(Res881* key, Bnd881** out);
 };
 #pragma code_seg(".text$0080A380")
-bool Fac881::Get(Res881* key, Bnd881** out)
+bool Fac881::GetBinding(Res881* key, Bnd881** out)
 {
     Key881 k;
     Bnd881* b = 0;

@@ -20,10 +20,10 @@ struct Obj120_007FD120 {
     int fb0[5];
     TB120_007FD120* fc4;
     Anim120_007FD120* anims[5];
-    bool Load(Src120_007FD120* src);
+    bool LoadSpriteResource(Src120_007FD120* src);
 };
 #pragma code_seg(".text$007FD120")
-bool Obj120_007FD120::Load(Src120_007FD120* src)
+bool Obj120_007FD120::LoadSpriteResource(Src120_007FD120* src)
 {
     Mgr120_007FD120* mgr = g_mgr120_007FD120;
     if (src) {
