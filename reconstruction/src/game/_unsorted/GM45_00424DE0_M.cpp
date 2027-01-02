@@ -1,5 +1,15 @@
-#include "cRZTimer.h"
-struct G45U { char pad_u1[8]; void *o8; char pad_0xc[0x1e4 - 0xc]; unsigned last; cRZTimer tm; bool F(); };
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$00424DE0")
-bool G45U::F() { unsigned t = tm.GetElapsedTime(); if (o8 && t - last > 4) { last = t; return true; } return false; }
+// True for a Sim in the city whose last sound was more than four seconds ago. Only then the time is kept, as that of the new sound.
+bool cSC4MySim::RequestToPlaySound()
+{
+	uint32_t time = mSoundTimer.GetElapsedTime();
+	if (mState && time - mLastSoundTime > 4)
+	{
+		mLastSoundTime = time;
+		return true;
+	}
+	return false;
+}
 #pragma code_seg()

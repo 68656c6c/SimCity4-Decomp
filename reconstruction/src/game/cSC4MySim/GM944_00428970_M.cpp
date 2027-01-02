@@ -1,68 +1,84 @@
-struct Holder {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void f1c(void*); };
-struct Reader {
-  void* m0; void* m4; Holder* m8; char mc; char unknown_0x0d[3]; int m10; char* m14; char unknown_0x18[0xc];
-  void FUN_004084e0(void*, const char*, int);
-  char FUN_00424a40(const char*);
-  int FUN_004079a0(const char*);
-};
-struct Balloon {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void f14(int); virtual void f18(int); virtual void f1c(int); };
-struct Trip { char unknown_0x00[0x14]; int m14; int m18; int m1c; int m20; int m24; };
-extern const char* DAT_00b07d58;
-extern const char* DAT_00b07d5c;
-extern const char* DAT_00b07d60;
-extern const char* DAT_00b07d64;
-extern const char* DAT_00b07d68;
-extern const char* DAT_00b07d6c;
-extern const char* DAT_00b07d70;
-extern const char* DAT_00b07d74;
-extern const char* DAT_00b07d78;
-extern const char* DAT_00b07d7c;
-void RZSTLFree(void *block);
-struct cSC4MySim {
-  char unknown_0x00[0x1f0]; void* m1f0; char unknown_0x1f4[0x18]; Trip* m20c; char unknown_0x210[0x28]; Balloon* m238; int m23c; int m240;
-  char InitFromTuning();
-};
-#pragma code_seg(".text$00428970")
-char cSC4MySim::InitFromTuning()
+#include <string>
+#include "cISCLua.h"
+#include "cSC4MySim.h"
+
+// cTablePropertyReader, reads the fields of a Lua table; no shared header yet
+class cTablePropertyReader_00428970
 {
-  Reader r;
-  r.FUN_004084e0(m1f0, "tuning_constants", 0);
-  Balloon* b;
-  Trip* t;
-  if (r.FUN_00424a40(DAT_00b07d58)) { b = m238; b->f1c(r.FUN_004079a0(DAT_00b07d58)); }
-  else m238->f1c(300);
-  if (r.FUN_00424a40(DAT_00b07d5c)) { b = m238; b->f18(r.FUN_004079a0(DAT_00b07d5c)); }
-  else m238->f18(0x5dc);
-  if (r.FUN_00424a40(DAT_00b07d60)) { b = m238; b->f14(r.FUN_004079a0(DAT_00b07d60)); }
-  else m238->f14(300);
-  if (r.FUN_00424a40(DAT_00b07d64)) { t = m20c; t->m20 = r.FUN_004079a0(DAT_00b07d64); }
-  else m20c->m20 = 1;
-  if (r.FUN_00424a40(DAT_00b07d68)) { t = m20c; t->m24 = r.FUN_004079a0(DAT_00b07d68); }
-  else m20c->m24 = 1;
-  if (r.FUN_00424a40(DAT_00b07d6c)) { t = m20c; t->m1c = r.FUN_004079a0(DAT_00b07d6c); }
-  else m20c->m1c = 1;
-  if (r.FUN_00424a40(DAT_00b07d74)) { t = m20c; t->m18 = r.FUN_004079a0(DAT_00b07d74); }
-  else m20c->m18 = 10;
-  if (r.FUN_00424a40(DAT_00b07d70)) m240 = r.FUN_004079a0(DAT_00b07d70);
-  else m240 = 10;
-  if (r.FUN_00424a40(DAT_00b07d78)) { t = m20c; t->m14 = r.FUN_004079a0(DAT_00b07d78); }
-  else m20c->m14 = 10;
-  if (r.FUN_00424a40(DAT_00b07d7c)) m23c = r.FUN_004079a0(DAT_00b07d7c);
-  else m23c = 0;
-  if (r.mc) r.m8->f1c(r.m0);
-  if (r.m14) RZSTLFree(r.m14);
-  return 1;
+public:
+	cTablePropertyReader_00428970(cISCLua *lua, const char *table, int32_t unknown);   // 0x004084E0
+	~cTablePropertyReader_00428970()
+	{
+		if (mRestoreTop)
+			mLua->SetTop(mTop);
+	}
+	int32_t GetNumber(const char *field);       // 0x004079A0
+	bool HasField(const char *field);           // 0x00424A40
+
+	int32_t mTop;
+	char pad_0x04[0x08 - 0x04];
+	cISCLua *mLua;
+	bool mRestoreTop;
+	int32_t mField_0x10;
+	std::string mText;
+	char pad_0x20[0x24 - 0x20];
+};
+
+extern const char *DAT_00b07d58;   // "MYSIM_BALLOON_FADE_DURATION"
+extern const char *DAT_00b07d5c;   // "MYSIM_BALLOON_SHOWN_DURATION"
+extern const char *DAT_00b07d60;   // "MYSIM_BALLOON_HIDDEN_DURATION"
+extern const char *DAT_00b07d64;   // "MYSIM_TRIP_MIN_TIME_AT_LOCATION"
+extern const char *DAT_00b07d68;   // "MYSIM_TRIP_MIN_TIME_AT_TRANSIT_SWITCH"
+extern const char *DAT_00b07d6c;   // "MYSIM_TRIP_MIN_TIME_IDLE"
+extern const char *DAT_00b07d70;   // "MYSIM_TRIP_LOCAL_AREA_SIZE"
+extern const char *DAT_00b07d74;   // "MYSIM_TRIP_DESTINATION_PROXIMITY_MIN"
+extern const char *DAT_00b07d78;   // "MYSIM_TRIP_APPROACH_DISTANCE"
+extern const char *DAT_00b07d7c;   // "MYSIM_TRIP_DEFAULT_CAR_MODEL"
+
+#pragma code_seg(".text$00428970")
+bool cSC4MySim::InitFromTuning()
+{
+	cTablePropertyReader_00428970 reader(mLua, "tuning_constants", 0);
+	if (reader.HasField(DAT_00b07d58))
+		mBalloonWinProc->SetFadeDuration(reader.GetNumber(DAT_00b07d58));
+	else
+		mBalloonWinProc->SetFadeDuration(300);
+	if (reader.HasField(DAT_00b07d5c))
+		mBalloonWinProc->SetShownDuration(reader.GetNumber(DAT_00b07d5c));
+	else
+		mBalloonWinProc->SetShownDuration(1500);
+	if (reader.HasField(DAT_00b07d60))
+		mBalloonWinProc->SetHiddenDuration(reader.GetNumber(DAT_00b07d60));
+	else
+		mBalloonWinProc->SetHiddenDuration(300);
+	if (reader.HasField(DAT_00b07d64))
+		mDispatch->mMinTimeAtLocation = reader.GetNumber(DAT_00b07d64);
+	else
+		mDispatch->mMinTimeAtLocation = 1;
+	if (reader.HasField(DAT_00b07d68))
+		mDispatch->mMinTimeAtTransitSwitch = reader.GetNumber(DAT_00b07d68);
+	else
+		mDispatch->mMinTimeAtTransitSwitch = 1;
+	if (reader.HasField(DAT_00b07d6c))
+		mDispatch->mMinIdleTime = reader.GetNumber(DAT_00b07d6c);
+	else
+		mDispatch->mMinIdleTime = 1;
+	if (reader.HasField(DAT_00b07d74))
+		mDispatch->mDestinationProximity = reader.GetNumber(DAT_00b07d74);
+	else
+		mDispatch->mDestinationProximity = 10;
+	if (reader.HasField(DAT_00b07d70))
+		mLocalAreaSize = reader.GetNumber(DAT_00b07d70);
+	else
+		mLocalAreaSize = 10;
+	if (reader.HasField(DAT_00b07d78))
+		mDispatch->mApproachDistance = reader.GetNumber(DAT_00b07d78);
+	else
+		mDispatch->mApproachDistance = 10;
+	if (reader.HasField(DAT_00b07d7c))
+		mDefaultCarModel = reader.GetNumber(DAT_00b07d7c);
+	else
+		mDefaultCarModel = 0;
+	return true;
 }
 #pragma code_seg()
-
-
-
-
-
-
