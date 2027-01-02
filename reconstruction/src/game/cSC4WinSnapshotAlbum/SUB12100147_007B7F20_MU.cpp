@@ -1,34 +1,26 @@
-#include <string>
 #include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
 
+// Scrambles the text of source, or makes it readable again.
 #pragma code_seg(".text$007B7F20")
-// Scrambles the text of source into dest.
-bool FUN_007b7f20(cRZString *source, cRZString *dest)
+bool cSC4WinSnapshotAlbum::UnObfuscateData(const cRZString &source, cRZString &result)
 {
-	cRZString text(*source);
-	for (unsigned i = 0; i < text.size(); i++)
+	cRZString text(source);
+	for (uint32_t i = 0; i < text.size(); i++)
 		text[i] ^= 0x7b;
-	*dest = text;
+	result = text;
 	return true;
 }
 #pragma code_seg()
 
-class cSC4WinSnapshotAlbum
-{
-public:
-	void FUN_007b9140(cRZString *name, cRZString *path);
-	bool Save(cRZString *name, cRZString *text);
-};
-
 #pragma code_seg(".text$007BA030")
-bool cSC4WinSnapshotAlbum::Save(cRZString *name, cRZString *text)
+bool cSC4WinSnapshotAlbum::SaveInformationOfStandardFile(const cRZString &path, const cRZString &information)
 {
-	cRZString path;
+	cRZString infoPath;
 	cRZString scrambled;
-	FUN_007b9140(name, &path);
-	FUN_007b7f20(text, &scrambled);
-
-	cRZFile file(path);
+	get_path_for_info_file(path, infoPath);
+	UnObfuscateData(information, scrambled);
+	cRZFile file(infoPath);
 	if (file.Open(2, 3, 1))
 	{
 		file.SetLength(0);

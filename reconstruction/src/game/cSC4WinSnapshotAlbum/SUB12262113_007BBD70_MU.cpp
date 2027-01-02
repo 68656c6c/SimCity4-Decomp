@@ -1,63 +1,37 @@
 // cSC4WinSnapshotAlbum::RefreshGraphicList: reads the picture files of the
 // current album again, sorts them and drops the ones without a known extension.
-#include "gzcom.h"
-#include <list>
-#include <vector>
 #include <algorithm>
-#include <string>
-#include "cRZString.h"
+#include "cGZWinListBox.h"
 #include "cIGZWin.h"
 #include "cRZDirectory.h"
-#include "cGZWinListBox.h"
+#include "cSC4WinSnapshotAlbum.h"
 
 struct cGraphicFileLess_007BBD70_007BBD70
 {
 	cGraphicFileLess_007BBD70_007BBD70() {}
 	bool operator()(const cRZString &left, const cRZString &right) const;
 };
-bool RZGetFileExtension_00918417_007BBD70(const cIGZString &path, cIGZString &extension);
+bool RZGetPathExtension_007BBD70(const cIGZString &path, cIGZString &extension);   // 0x00918417
 extern "C" int __cdecl _strnicmp_00A044F0_007BBD70(const char *left, const char *right, unsigned int count);
 
-class cSC4WinSnapshotAlbum_007BBD70_007BBD70
-{
-public:
-	bool RefreshGraphicList(bool *changed);
-
-	void SetToNoImageFile_007B72D0_007BBD70(bool unknown);
-	bool DeleteAlbum_007BB5C0_007BBD70(uint32_t album);
-	void UpdateSelection_007B78B0_007BBD70();
-
-	uint8_t pad_0x00[0x0c];
-	cIGZWin *mpWin;
-	uint8_t pad_0x10[0x24 - 0x10];
-	cIGZWinListBox *mpAlbumList;        // +0x24
-	uint8_t pad_0x28[0x40 - 0x28];
-	cRZString mAlbumRoot;                        // +0x40
-	std::vector<cRZString> mAlbums;              // +0x54
-	cRZString mCurrentAlbum;                     // +0x60
-	std::list<cRZString> mGraphicFiles;          // +0x74
-	uint8_t pad_0x78[0xbc - 0x78];
-	std::vector<cRZString> mExtensions;          // +0xbc
-};
-
 #pragma code_seg(".text$007BBD70")
-bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
+bool cSC4WinSnapshotAlbum::RefreshGraphicList(bool *changed)
 {
-	cIGZWin *win = mpWin;   // read before the first test
-	if (!mAlbumRoot.empty() && (!win || win->IsVisible()))
+	cIGZWin *win = window;   // read before the first test
+	if (!albumRoot.empty() && (!win || win->IsVisible()))
 	{
 		cRZDirectory directory(cRZString(), false, false, false);
 		std::list<cRZString> oldFiles;
 
-		if (mCurrentAlbum.empty())
+		if (currentAlbum.empty())
 		{
-			if (mpAlbumList)
+			if (albumList)
 			{
-				if (mpAlbumList->GetCount() != 0)
-					mCurrentAlbum = mAlbums[mpAlbumList->GetSelection()];
+				if (albumList->GetCount() != 0)
+					currentAlbum = albumDirectories[albumList->GetSelection()];
 				else
 				{
-					SetToNoImageFile_007B72D0_007BBD70(true);
+					set_to_no_image_file(true);
 					return false;
 				}
 			}
@@ -67,50 +41,50 @@ bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
 		if (changed)
 		{
 			*changed = false;
-			oldFiles = mGraphicFiles;
+			oldFiles = images;
 		}
-		mGraphicFiles.clear();
+		images.clear();
 
-		cRZString path(mAlbumRoot);
-		path += mCurrentAlbum;
+		cRZString path(albumRoot);
+		path += currentAlbum;
 		directory.ChangeDirectory(path, false);
-		directory.ReadDirectoryFileEntriesIntoStringList(mGraphicFiles);
-		mGraphicFiles.sort(cGraphicFileLess_007BBD70_007BBD70());
+		directory.ReadDirectoryFileEntriesIntoStringList(images);
+		images.sort(cGraphicFileLess_007BBD70_007BBD70());
 
-		if (mGraphicFiles.empty())
+		if (images.empty())
 		{
-			if (mpAlbumList)
-				DeleteAlbum_007BB5C0_007BBD70(mpAlbumList->GetSelection());
-			SetToNoImageFile_007B72D0_007BBD70(true);
+			if (albumList)
+				DeleteAlbum(albumList->GetSelection());
+			set_to_no_image_file(true);
 		}
 		else
 		{
 			cRZString extension;
-			std::list<cRZString>::iterator file = mGraphicFiles.begin();
-			while (file != mGraphicFiles.end())
+			std::list<cRZString>::iterator file = images.begin();
+			while (file != images.end())
 			{
-				RZGetFileExtension_00918417_007BBD70(*file, extension);
-				int i = 0, count = mExtensions.size();
+				RZGetPathExtension_007BBD70(*file, extension);
+				int i = 0, count = imageExtensions.size();
 				for (; i < count; i++)
 				{
-					if (_strnicmp_00A044F0_007BBD70(mExtensions[i].c_str(), extension.c_str(),
-							std::min(mExtensions[i].size(), extension.size())) == 0)
+					if (_strnicmp_00A044F0_007BBD70(imageExtensions[i].c_str(), extension.c_str(),
+							std::min(imageExtensions[i].size(), extension.size())) == 0)
 						break;
 				}
 				if (i >= count)
-					file = mGraphicFiles.erase(file);
+					file = images.erase(file);
 				else
 					++file;
 			}
-			UpdateSelection_007B78B0_007BBD70();
+			set_image_count_text();
 		}
 
 		if (changed)
 		{
-			if (oldFiles.size() != mGraphicFiles.size())
+			if (oldFiles.size() != images.size())
 				*changed = true;
 			else
-				*changed = (oldFiles == mGraphicFiles);
+				*changed = (oldFiles == images);   // as in the game: true if nothing changed
 		}
 		return true;
 	}

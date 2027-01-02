@@ -1,22 +1,15 @@
-#include <string>
 #include <stdlib.h>
-struct __declspec(novtable) ZIS_007B9140 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class ZRS_007B9140 : public ZIS_007B9140, public std::string {
-public:
-    ZRS_007B9140(const char *src) : std::string(src), refCount(0) {}
-    ZRS_007B9140 &operator=(const ZRS_007B9140 &src) { std::string::operator=(src); return *this; }
-    virtual ~ZRS_007B9140() {}
-    unsigned refCount;
-};
-extern const char *DAT_00b0dbe4;
-struct X7B { void F(ZRS_007B9140 *a, ZRS_007B9140 *s); };
+#include "cSC4WinSnapshotAlbum.h"
+
+extern const char *DAT_00b0dbe4;   // extension of the files with information about the city
+
 #pragma code_seg(".text$007B9140")
-void X7B::F(ZRS_007B9140 *a, ZRS_007B9140 *s)
+void cSC4WinSnapshotAlbum::get_path_for_info_file(const cRZString &path, cRZString &infoPath)
 {
-    char drive[260], dir[260], fname[260], ext[260];
-    _splitpath(a->c_str(), drive, dir, fname, ext);
-    *s = ZRS_007B9140(drive);
-    *s += dir;
-    *s += fname;
-    *s += DAT_00b0dbe4;
+	char drive[260], directory[260], name[260], extension[260];
+	_splitpath(path.c_str(), drive, directory, name, extension);
+	infoPath = cRZString(drive);
+	infoPath += directory;
+	infoPath += name;
+	infoPath += DAT_00b0dbe4;
 }

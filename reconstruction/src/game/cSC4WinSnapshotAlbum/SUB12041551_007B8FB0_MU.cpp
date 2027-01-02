@@ -1,33 +1,24 @@
-#include <string>
-struct __declspec(novtable) ZIS_007B8FB0_007B8FB0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class ZRS_007B8FB0_007B8FB0 : public ZIS_007B8FB0_007B8FB0, public std::string {
-public:
-    ZRS_007B8FB0_007B8FB0() : refCount(0) {}
-    ZRS_007B8FB0_007B8FB0(const std::string &s) : std::string(s, 0, std::string::npos), refCount(0) {}
-    ZRS_007B8FB0_007B8FB0 &operator=(const ZRS_007B8FB0_007B8FB0 &o) { std::string::operator=(o); return *this; }
-    virtual ~ZRS_007B8FB0_007B8FB0() {}
-    unsigned refCount;
-};
-bool __cdecl G1017k_FileExists_007B8FB0(ZRS_007B8FB0_007B8FB0 *);
-bool __cdecl G1017k_AnyMatch_007B8FB0(ZRS_007B8FB0_007B8FB0 *);
-extern const char *g1017k_b0dbd4_007B8FB0;
-extern const char *g1017k_b0dbd8_007B8FB0;
-struct G1017k_Alb_007B8FB0 { char unknown_0x00[0x40]; ZRS_007B8FB0_007B8FB0 f40; bool album_directory_has_album_entries(ZRS_007B8FB0_007B8FB0 *dir, bool check); };
+#include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
+
+bool RZAnyFileMatches_007B8FB0(const cIGZString &pattern);   // 0x0091B312
+extern const char *DAT_00b0dbd4_007B8FB0;   // name of the file that marks an album
+extern const char *DAT_00b0dbd8_007B8FB0;   // pattern for the pictures
+
 #pragma code_seg(".text$007B8FB0")
-bool G1017k_Alb_007B8FB0::album_directory_has_album_entries(ZRS_007B8FB0_007B8FB0 *dir, bool check)
+bool cSC4WinSnapshotAlbum::album_directory_has_album_entries(const cRZString &directory, bool needsPictures)
 {
-    ZRS_007B8FB0_007B8FB0 *src = &f40;
-    ZRS_007B8FB0_007B8FB0 path(*static_cast<std::string *>(src));
-    ZRS_007B8FB0_007B8FB0 file;
-    path += *static_cast<std::string *>(dir);
-    file = path;
-    file += g1017k_b0dbd4_007B8FB0;
-    path += g1017k_b0dbd8_007B8FB0;
-    if (G1017k_FileExists_007B8FB0(&file))
-    {
-        if (!check || G1017k_AnyMatch_007B8FB0(&path))
-            return true;
-    }
-    return false;
+	cRZString path(albumRoot);
+	cRZString file;
+	path += directory;
+	file = path;
+	file += DAT_00b0dbd4_007B8FB0;
+	path += DAT_00b0dbd8_007B8FB0;
+	if (cRZFile::FileExists(file))
+	{
+		if (!needsPictures || RZAnyFileMatches_007B8FB0(path))
+			return true;
+	}
+	return false;
 }
 #pragma code_seg()

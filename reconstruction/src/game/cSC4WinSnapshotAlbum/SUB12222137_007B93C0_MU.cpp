@@ -4,37 +4,28 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
 #include "cRZDate.h"
 #include "cIGZLanguageManager.h"
 #include "cIGZLanguageUtility.h"
 #include "cGZDate.h"
 
-class cRZTime_007B93C0;
 
-// cRZDate and cGZDate as in GZDate.cpp
 
 extern "C" int __cdecl atoi(const char *text);
 cIGZLanguageManager *RZGetLanguageManager_007B93C0();                                               // 0x913D7A
 bool RZPathStem_007B93C0(const cIGZString &path, cIGZString &out, bool withExtension);              // 0x91A93D
-bool UnObfuscateData_007B93C0(const cRZString &in, cRZString &out);                                 // 0x7B7F20
 bool SC4LoadString_007B93C0(cIGZString &out, uint32_t group, uint32_t instance, const char *fallback);   // 0x603040
 void SC4MakeMoneyString_007B93C0(__int64 amount, cIGZString &out);                                  // 0x5F9AB0
 void GetSimStartDate_007B93C0(cIGZDate &date);                                                      // 0x7020C0
 extern const char *gInformationFileVersion_00B0DBF8_007B93C0;
 
-class cSC4WinSnapshotAlbum_007B93C0
-{
-public:
-	bool GetInformationOfStandardFile(const cRZString &path, cRZString &information);
-	void GetInformationPath_007B93C0(const cRZString &path, cRZString &informationPath);            // 0x7B9140
-};
-
 #pragma code_seg(".text$007B93C0")
-bool cSC4WinSnapshotAlbum_007B93C0::GetInformationOfStandardFile(const cRZString &path, cRZString &information)
+bool cSC4WinSnapshotAlbum::GetInformationOfStandardFile(const cRZString &path, cRZString &information)
 {
 	cRZString informationPath;
 	bool found = false;
-	GetInformationPath_007B93C0(path, informationPath);
+	get_path_for_info_file(path, informationPath);
 	information.clear();
 	cRZFile file(informationPath);
 	if (file.Open(1, 2, 1))
@@ -48,7 +39,7 @@ bool cSC4WinSnapshotAlbum_007B93C0::GetInformationOfStandardFile(const cRZString
 			byteCount = 0x200;
 		}
 		file.Close();
-		UnObfuscateData_007B93C0(data, data);
+		UnObfuscateData(data, data);
 
 		cRZString version, line2, cityName, mayorName, dateNumber, line6, population, funds, line9, line10, line11;
 		version = data.SplitToken("\n");
