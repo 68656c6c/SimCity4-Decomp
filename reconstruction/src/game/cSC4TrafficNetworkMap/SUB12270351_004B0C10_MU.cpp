@@ -1,100 +1,53 @@
-#include <list>
-#include <vector>
-#include <hash_map>
-#include "cISC4Occupant.h"
-#include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
+#include "SC4ViewUtilities.h"
 #include "cIGZMessage2Standard.h"
 #include "cISC4City.h"
-#include "cISC4OccupantFilter.h"
-#include "cISC4Automaton.h"
 #include "cISC4NetworkOccupant.h"
-#include "SC4MessageIDs.h"
+#include "cISC4Occupant.h"
+#include "cSC4TrafficAutomaton.h"
+#include "cSC4TrafficNetworkMap.h"
 
 extern cISC4City *DAT_00b43cec_004B0C10;
-struct cSC4ViewCamera_004B0C10 { char pad_0x00[0xc]; int zoom; char pad_0x10[0x3c - 0x10]; cS3DVector3 position; };   // zoom +0x0c, position +0x3c
-extern cSC4ViewCamera_004B0C10 *DAT_00b43dd8_004B0C10;
-extern float DAT_00a8fe8c_004B0C10[];        // squared distance that triggers a refresh, per zoom level
+extern SC4ViewUtilities *DAT_00b43dd8_004B0C10;
+extern float DAT_00a8fe8c_004B0C10[];        // kScrollGranularitySquared in the Mac build, squared distance that triggers a refresh, per zoom level
 extern float DAT_00b217f0_004B0C10;
 float LengthOfLineSquared_004B0C10(const cS3DVector3 *a, const cS3DVector3 *b);   // 0x5D6F90
 
-struct tEdgeState_004B0C10 { uint32_t id; bool enabled; bool dirty; float x, y, z; };
-struct tOccupantTraffic_004B0C10
-{
-	tEdgeState_004B0C10 edges[4];
-	bool active;                                // +0x50
-	std::vector<uint32_t> counts;               // +0x54
-	std::list<cISC4Automaton *> vehicles;       // +0x60
-	bool pending;                               // +0x64
-};
-typedef std::hash_map<uint32_t, tOccupantTraffic_004B0C10> tTrafficMap_004B0C10;
-
-struct cISC4TrafficNetworkMap_004B0C10
-{
-	virtual void vfn_0x00_004B0C10(); virtual void vfn_0x04_004B0C10(); virtual void vfn_0x08_004B0C10(); virtual void vfn_0x0c_004B0C10(); virtual void vfn_0x10_004B0C10(); virtual void vfn_0x14_004B0C10(); virtual void vfn_0x18_004B0C10(); virtual void vfn_0x1c_004B0C10(); virtual void vfn_0x20_004B0C10(); virtual void vfn_0x24_004B0C10(); virtual void vfn_0x28_004B0C10();
-	virtual uint32_t GetNetworkKey_004B0C10(int cellX, int cellZ);         // +0x2c
-	virtual void vfn_0x30_004B0C10(); virtual void vfn_0x34_004B0C10(); virtual void vfn_0x38_004B0C10(); virtual void vfn_0x3c_004B0C10(); virtual void vfn_0x40_004B0C10(); virtual void vfn_0x44_004B0C10(); virtual void vfn_0x48_004B0C10(); virtual void vfn_0x4c_004B0C10(); virtual void vfn_0x50_004B0C10(); virtual void vfn_0x54_004B0C10(); virtual void vfn_0x58_004B0C10(); virtual void vfn_0x5c_004B0C10(); virtual void vfn_0x60_004B0C10(); virtual void vfn_0x64_004B0C10(); virtual void vfn_0x68_004B0C10(); virtual void vfn_0x6c_004B0C10(); virtual void vfn_0x70_004B0C10(); virtual void vfn_0x74_004B0C10(); virtual void vfn_0x78_004B0C10(); virtual void vfn_0x7c_004B0C10(); virtual void vfn_0x80_004B0C10(); virtual void vfn_0x84_004B0C10(); virtual void vfn_0x88_004B0C10(); virtual void vfn_0x8c_004B0C10(); virtual void vfn_0x90_004B0C10(); virtual void vfn_0x94_004B0C10(); virtual void vfn_0x98_004B0C10(); virtual void vfn_0x9c_004B0C10(); virtual void vfn_0xa0_004B0C10(); virtual void vfn_0xa4_004B0C10(); virtual void vfn_0xa8_004B0C10(); virtual void vfn_0xac_004B0C10(); virtual void vfn_0xb0_004B0C10(); virtual void vfn_0xb4_004B0C10();
-	virtual void HandleViewChanged_004B0C10();                                       // +0xb8
-	virtual void HandleInsertNetworkOccupant_004B0C10(cISC4NetworkOccupant *occupant);              // +0xbc
-	virtual void InsertIntersection_004B0C10(cISC4NetworkOccupant *occupant, int flag);      // +0xc0
-	virtual void RemoveOccupant_004B0C10(cISC4NetworkOccupant *occupant);              // +0xc4
-	virtual void Rebuild_004B0C10();                                       // +0xc8
-	virtual void UpdateRegion_004B0C10(uint32_t first, uint32_t second);   // +0xcc
-	int field_0x04;
-};
-struct cIGZMessageTarget2_004B0C10
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cIGZMessage2Standard *message);
-};
-class cSC4TrafficNetworkMap_004B0C10 : public cISC4TrafficNetworkMap_004B0C10, public cIGZMessageTarget2_004B0C10
-{
-public:
-	virtual bool DoMessage(cIGZMessage2Standard *message);
-	void UpdateEntry_004B0C10(uint32_t key, tOccupantTraffic_004B0C10 &traffic, bool enabled);   // 0x4AE850
-
-	char pad_0x0c[0x28 - 0x0c];
-	tTrafficMap_004B0C10 traffic;                        // +0x28
-	char pad_0x3c[0x5c - 0x3c];
-	bool field_0x5c;
-	char pad_0x5d[0x70 - 0x5d];
-	cS3DVector3 lastViewPosition;               // +0x70
-	char pad_0x7c[0xa4c - 0x7c];
-	cISC4OccupantFilter *networkFilter;         // +0xa4c
-	cISC4OccupantFilter *occupantFilter;        // +0xa50
-	bool refreshSuspended;                      // +0xa54
-};
 #pragma code_seg(".text$004B0C10")
-bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
+bool cSC4TrafficNetworkMap::DoMessage(cIGZMessage2 *pMessage)
 {
+	cIGZMessage2Standard *message = static_cast<cIGZMessage2Standard *>(pMessage);
 	uint32_t type = message->GetType();
 	switch (type)
 	{
 	case 0x69247dc7:
-		field_0x5c = true;
+		occupancyChanged = true;
 		break;
+
 	case kSC4MessagePostCityInit:
-		Rebuild_004B0C10();
+		HandlePostCityInit();
 		break;
+
 	case kSC4MessageAnimationTick:
 	{
-		uint32_t first = message->GetData2();
-		uint32_t second = message->GetData3();
-		UpdateRegion_004B0C10(first, second);
+		uint32_t time = message->GetData2();
+		uint32_t elapsed = message->GetData3();
+		DoAnimationTick(time, reinterpret_cast<float &>(elapsed));
 		break;
 	}
+
 	case kSC4MessageNetworkOccupantUsableChange:
 	{
 		cISC4NetworkOccupant *occupant = reinterpret_cast<cISC4NetworkOccupant *>(message->GetIGZUnknown());
-		bool inserted = message->GetData1() != 0;
-		if (occupant && inserted)
+		bool usable = message->GetData1() != 0;
+		if (occupant && usable)
 		{
 			if (networkFilter->IsOccupantIncluded(occupant->AsOccupant()))
-				InsertIntersection_004B0C10(occupant, 1);
+				HandleNetworkOccupantUsable(occupant, true);
 		}
 		break;
 	}
+
 	case kSC4MessageInsertOccupant:
 	case kSC4MessageRemoveOccupant:
 	{
@@ -106,36 +59,36 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 			{
 				if (type == kSC4MessageInsertOccupant)
 				{
-					cISC4Occupant *intersection = 0;
+					cIGZUnknown *tunnel = 0;
 					if (network->IsOfType(7))
-						InsertIntersection_004B0C10(network, 1);
-					else if (network->QueryInterface(0x8a4bd52b, (void **)&intersection))
+						HandleNetworkOccupantUsable(network, true);
+					else if (network->QueryInterface(0x8a4bd52b, (void **)&tunnel))
 					{
-						intersection->Release();
-						InsertIntersection_004B0C10(network, 1);
+						tunnel->Release();
+						HandleNetworkOccupantUsable(network, true);
 					}
 					else
-						HandleInsertNetworkOccupant_004B0C10(network);
+						HandleInsertNetworkOccupant(network);
 				}
 				else if (type == kSC4MessageRemoveOccupant)
-					RemoveOccupant_004B0C10(network);
+					HandleRemoveNetworkOccupant(network);
 				network->Release();
 			}
 		}
 		else if (type == kSC4MessageInsertOccupant)
 		{
-			if (occupantFilter->IsOccupantIncluded(occupant))
+			if (stoplightFilter->IsOccupantIncluded(occupant))
 			{
 				cS3DVector3 position(DAT_00b217f0_004B0C10, DAT_00b217f0_004B0C10, DAT_00b217f0_004B0C10);
 				occupant->GetPosition(&position);
 				int cellX, cellZ;
 				DAT_00b43cec_004B0C10->PositionToCell(position.x, position.z, cellX, cellZ);
-				uint32_t key = GetNetworkKey_004B0C10(cellX, cellZ);
-				if (key)
+				cISC4NetworkOccupant *network = FindNetworkOccupant(cellX, cellZ);
+				if (network)
 				{
-					tTrafficMap_004B0C10::iterator entry = traffic.find(key);
-					if (entry != traffic.end())
-						UpdateEntry_004B0C10(key, (*entry).second, true);
+					IntersectionMap::iterator it = intersections.find(network);
+					if (it != intersections.end())
+						UpdateIntersectionProps(network, (*it).second, true);
 				}
 			}
 		}
@@ -143,50 +96,54 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 		{
 			if (occupant->GetType() == 0xc7cc75f1 && occupant->IsOccupantGroup(0x4005))
 			{
-				tTrafficMap_004B0C10::iterator entry;
-				for (entry = traffic.begin(); entry != traffic.end(); ++entry)
+				IntersectionMap::iterator it;
+				for (it = intersections.begin(); it != intersections.end(); ++it)
 				{
-					tOccupantTraffic_004B0C10 &info = (*entry).second;
-					std::list<cISC4Automaton *>::iterator it = info.vehicles.begin();
-					std::list<cISC4Automaton *>::iterator last = info.vehicles.end();
-					while (it != last)
+					IntersectionArray &intersection = (*it).second;
+					std::list<cSC4TrafficAutomaton *>::iterator train = intersection.trains.begin();
+					std::list<cSC4TrafficAutomaton *>::iterator last = intersection.trains.end();
+					while (train != last)
 					{
-						cISC4Automaton *automaton = *it;
+						cISC4Automaton *automaton = *train;
 						if (automaton->AsOccupant() == occupant)
 						{
 							automaton->Release();
-							it = info.vehicles.erase(it);
-							if (info.vehicles.empty())
-								info.pending = true;
+							train = intersection.trains.erase(train);
+							if (intersection.trains.empty())
+								intersection.needsPropUpdate = true;
 						}
 						else
-							++it;
+							++train;
 					}
 				}
 			}
 		}
 		break;
 	}
+
 	case kSC4MessageViewTChange3:
-		if (!refreshSuspended)
+		if (!isScrolling)
 		{
-			cSC4ViewCamera_004B0C10 *camera = DAT_00b43dd8_004B0C10;
-			if (LengthOfLineSquared_004B0C10(&lastViewPosition, &camera->position) > DAT_00a8fe8c_004B0C10[camera->zoom])
+			SC4ViewUtilities *viewUtilities = DAT_00b43dd8_004B0C10;
+			if (LengthOfLineSquared_004B0C10(&viewPosition, &viewUtilities->position) > DAT_00a8fe8c_004B0C10[viewUtilities->zoom])
 			{
-				lastViewPosition = camera->position;
-				HandleViewChanged_004B0C10();
+				viewPosition = viewUtilities->position;
+				HandleViewChanged();
 			}
 		}
 		break;
+
 	case kSC4MessageViewZRChange3:
-		HandleViewChanged_004B0C10();
+		HandleViewChanged();
 		break;
+
 	case kSC4MessageMouseScrollBegin:
-		refreshSuspended = true;
+		isScrolling = true;
 		break;
+
 	case kSC4MessageMouseScrollEnd:
-		refreshSuspended = false;
-		HandleViewChanged_004B0C10();
+		isScrolling = false;
+		HandleViewChanged();
 		break;
 	}
 	return true;

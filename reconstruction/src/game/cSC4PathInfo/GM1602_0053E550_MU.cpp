@@ -1,8 +1,8 @@
 #include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053E550")
-int32_t cSC4PathInfo::GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const
+uint32_t cSC4PathInfo::GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const
 {
-    int count = 0;
+    uint32_t count = 0;
     unsigned wildcards = 0;
     if (pathType == 0)
     {

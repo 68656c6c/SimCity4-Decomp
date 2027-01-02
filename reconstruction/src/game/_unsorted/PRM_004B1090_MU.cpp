@@ -1,34 +1,14 @@
-#include <hash_set>
-typedef std::hash_set<unsigned int> HS_4B1090_004B1090;
-struct It_4B1090_004B1090 { void *n; void *h; It_4B1090_004B1090(const HS_4B1090_004B1090::iterator &i) : n(i._M_cur), h((void *)i._M_ht) {} };
-struct C_4B1090_004B1090 {
-    char unknown_0x00[0x28];
-    HS_4B1090_004B1090 s;
-    void Init(unsigned int key, It_4B1090_004B1090 it);
-    char HandleTuningParametersChanged();
-};
+#include "cSC4TrafficNetworkMap.h"
+
 #pragma code_seg(".text$004B1090")
-char C_4B1090_004B1090::HandleTuningParametersChanged()
+bool cSC4TrafficNetworkMap::HandleTuningParametersChanged()
 {
-    HS_4B1090_004B1090::iterator it;
-    unsigned int k;
-    {
-        it = s.begin();
-        if (it != s.end())
-        {
-            do
-            {
-                k = *it;
-                Init(k, it);
-                ++it;
-            }
-            while (it != s.end());
-            return true;
-        }
-        else
-        {
-            return true;
-        }
-    }
+	IntersectionMap::iterator it;
+	for (it = intersections.begin(); it != intersections.end(); ++it)
+	{
+		cISC4NetworkOccupant *occupant = (*it).first;
+		InitializeIntersection(occupant, it);
+	}
+	return true;
 }
 #pragma code_seg()

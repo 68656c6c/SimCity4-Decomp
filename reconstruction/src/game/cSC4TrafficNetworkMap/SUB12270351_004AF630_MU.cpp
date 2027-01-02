@@ -1,13 +1,11 @@
-// cSC4TrafficNetworkMap_004AF630::GetRoadAltitude (004AF630). Method names without a string in the binary are inferred from use.
-#include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
-#include "cISTETerrain.h"
 #include "cISC4PathInfo.h"
+#include "cISTETerrain.h"
+#include "cSC4TrafficNetworkMap.h"
 
 extern float DAT_00b217f0_004AF630;   // initial value of every component of the queried point
-
 extern cISC4City *DAT_00b43cec_004AF630;
 
 inline int FloorToInt_004AF630(float value)
@@ -21,23 +19,15 @@ inline int FloorToInt_004AF630(float value)
 	return result;
 }
 
-class cSC4TrafficNetworkMap_004AF630
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4NetworkOccupant *FindNetworkTile_004AF630(int cellX, int cellZ, int networkMask, int) const;   // +0x20
-	float GetRoadAltitude(float x, float z) const;
-};
 #pragma code_seg(".text$004AF630")
-float cSC4TrafficNetworkMap_004AF630::GetRoadAltitude(float x, float z) const
+float cSC4TrafficNetworkMap::GetRoadAltitude(float x, float z) const
 {
 	float altitude = 0.0f;
 	if (DAT_00b43cec_004AF630->LocationIsInBounds(x, z))
 	{
 		int cellX = FloorToInt_004AF630(x * 0.0625f);
 		int cellZ = FloorToInt_004AF630(z * 0.0625f);
-		cISC4NetworkOccupant *network = FindNetworkTile_004AF630(cellX, cellZ, 0x1f4f, 1);
+		cISC4NetworkOccupant *network = FindNetworkOccupant(cellX, cellZ, 0x1f4f, true);
 		if (network)
 		{
 			if (network->HasAnyNetworkFlag(0x304))

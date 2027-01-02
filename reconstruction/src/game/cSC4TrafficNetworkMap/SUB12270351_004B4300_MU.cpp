@@ -1,85 +1,39 @@
-#include <hash_map>
-#include <vector>
-#include <list>
+#include "SC4Point.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4PathInfo.h"
-#include "SC4Rect.h"
+#include "cSC4TrafficNetworkMap.h"
 
-
-// the traffic an occupant sends over its four edges; the types as in 0x004B4DE0
-struct tEdgeState_004B4300
-{
-	uint32_t id;
-	bool enabled;
-	bool dirty;
-	float x, y, z;
-};
-struct tOccupantTraffic_004B4300
-{
-	tEdgeState_004B4300 edges[4];
-	bool active;                                          // +0x50
-	std::vector<uint32_t> counts;                         // +0x54
-	std::list<int> vehicles;                              // +0x60; int is the element of the integrated destructor 0x005650A0, the true one is a pointer or an id
-	bool pending;                                         // +0x64
-};
-struct cOccupantHash_004B4300
-{
-	size_t operator()(cISC4NetworkOccupant *occupant) const { return reinterpret_cast<size_t>(occupant); }
-};
-typedef std::hash_map<cISC4NetworkOccupant *, tOccupantTraffic_004B4300, cOccupantHash_004B4300> OccupantTrafficMap_004B4300;
-
-struct tNetworkTile_004B4300
-{
-	cISC4NetworkOccupant *occupant;
-	char pad_0x04[0x50];
-	tNetworkTile_004B4300 *next;                                   // +0x54
-};
-struct tCellOffset_004B4300 { short x, z; };
-extern const tCellOffset_004B4300 DAT_00a8fdc4_004B4300[4];                 // the cell offsets of the four neighbors
-
-class cSC4TrafficNetworkMap_004B4300
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30_004B4300(); virtual void vfn_0x34_004B4300();
-	virtual tNetworkTile_004B4300 *SafeGetTileInfoAtCell_004B4300(int x, int z);          // +0x38
-	void UpdateEdges_004B4300(cISC4NetworkOccupant *occupant, OccupantTrafficMap_004B4300::iterator entry);   // 0x004AFC20
-	void AddOccupant(cISC4NetworkOccupant *occupant);
-
-	char pad_0x04[0x28 - 0x04];
-	OccupantTrafficMap_004B4300 traffic;                           // +0x28
-};
+extern const SC4Point<int16_t> DAT_00a8fdc4_004B4300[4];   // kEdgeDeltas in the Mac build, the cell offsets of the four neighbors
 
 #pragma code_seg(".text$004B4300")
-// adds an occupant that carries traffic and refreshes the edges of its neighbors
-void cSC4TrafficNetworkMap_004B4300::AddOccupant(cISC4NetworkOccupant *occupant)
+// adds an intersection and sets up the signals of its neighbors again
+void cSC4TrafficNetworkMap::AddIntersection(cISC4NetworkOccupant *occupant)
 {
 	if (occupant)
 	{
 		cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 		if (pathInfo && (pathInfo->IsIntersection(1) || pathInfo->IsIntersection(3)))
 		{
-			std::pair<OccupantTrafficMap_004B4300::iterator, bool> result = traffic.insert(OccupantTrafficMap_004B4300::value_type(occupant, tOccupantTraffic_004B4300()));
+			std::pair<IntersectionMap::iterator, bool> result = intersections.insert(IntersectionMap::value_type(occupant, IntersectionArray()));
 			if (result.second)
 			{
 				occupant->AddRef();
-				UpdateEdges_004B4300(occupant, result.first);
+				InitializeIntersection(occupant, result.first);
 			}
 		}
+
 		SC4Rect<int32_t> cells;
 		occupant->AsOccupant()->GetBoundingCityCells(cells);
-		const tCellOffset_004B4300 *offset = DAT_00a8fdc4_004B4300;
+		const SC4Point<int16_t> *offset = DAT_00a8fdc4_004B4300;
 		for (int side = 0; side < 4; ++side, ++offset)
 		{
-			for (tNetworkTile_004B4300 *tile = SafeGetTileInfoAtCell_004B4300(cells.left + offset->x, cells.top + offset->z); tile; tile = tile->next)
+			for (TileInfo *tile = SafeGetTileInfoAtCell(cells.left + offset->x, cells.top + offset->y); tile; tile = tile->next)
 			{
 				cISC4NetworkOccupant *neighbor = tile->occupant;
-				OccupantTrafficMap_004B4300::iterator entry = traffic.find(neighbor);
-				if (entry != traffic.end())
-					UpdateEdges_004B4300(neighbor, entry);
+				IntersectionMap::iterator it = intersections.find(neighbor);
+				if (it != intersections.end())
+					InitializeIntersection(neighbor, it);
 			}
 		}
 	}

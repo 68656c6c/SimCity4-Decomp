@@ -1,146 +1,78 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-typedef unsigned int uint;
-typedef unsigned char uchar;
-struct Edge_004AE9E0 { V16 V16 V1 V1 virtual uint s34(int, uchar, int, int); };
-struct Occ_004AE9E0 {
-  V16 V4 V1 V1 virtual char s22(int);
-  V16 V4 V1 V1 V1 V1 virtual char s47(int, int);
-  V1 virtual Edge_004AE9E0* s49();
-};
-struct LN_004AE9E0 { LN_004AE9E0* next; };
-struct Ctx_004AE9E0 { char _0[0x60]; LN_004AE9E0* l60; };
-struct Out_004AE9E0 { int kind; char b4; char b5; short _6; long f8; int fc; int f10; };
-extern int g_b21c74, g_b21c78, g_b21c7c, g_b21c80_004AE9E0;
-struct Map_004AE9E0 {
-  char _0[0xa60]; float a60; unsigned char a64; char _a65[3]; float a68; unsigned char a6c;
-  void FUN_004AE9E0(Occ_004AE9E0* a1, Occ_004AE9E0* a2, Ctx_004AE9E0* a3, Out_004AE9E0* o, uchar a5);
-};
+#include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
+#include "cSC4TrafficNetworkMap.h"
+
+// times of the signals
+extern float g_b21c74, g_b21c78;
+extern float g_b21c7c;              // for roads
+extern float g_b21c80_004AE9E0;     // for network type 6
+
 #pragma code_seg(".text$004AE9E0")
-void Map_004AE9E0::FUN_004AE9E0(Occ_004AE9E0* a1, Occ_004AE9E0* a2, Ctx_004AE9E0* a3, Out_004AE9E0* o, uchar a5)
+void cSC4TrafficNetworkMap::InitializeIntersectionEdge(cISC4NetworkOccupant *occupant, cISC4NetworkOccupant *neighbor, IntersectionArray &intersection, IntersectionInfo &side, uint8_t edge)
 {
-    char has = 1;
-    uchar c_10 = a5;
-    if (!a1->s47(c_10, 0) && !a1->s47(c_10, 3) && !a1->s47(c_10, 1) &&
-      !a1->s47(c_10, 7) && !a1->s47(c_10, 8) && !a1->s47(c_10, 6))
-    {
-        has = 0;
-    }
-    o->b5 = 0;
-    o->kind = 0;
-    o->b4 = 1;
-    if (a1->s49()->s34(0, c_10, 0xff, 0xff) > 0 && has)
-    {
-        if (a1->s22(1) || a1->s22(8))
-        {
-            o->kind = 3;
-            o->fc = 0;
-            o->f8 = 0;
-        }
-        else if (a2 && a2->s22(3))
-        {
-            o->kind = 1;
-            o->fc = g_b21c74;
-            o->f8 = g_b21c78;
-        }
-        else
-        {
-        o->kind = 2;
-        if (a1->s22(3))
-        {
-            o->fc = g_b21c78;
-        }
-        else
-        {
-            if (a1->s22(0))
-            {
-                o->fc = g_b21c7c;
-            }
-            else
-            {
-                if (a1->s22(6))
-                {
-                    o->fc = g_b21c80_004AE9E0;
-                }
-            }
-        }
-        if (!a2)
-        {
-            o->f8 = g_b21c7c;
-        }
-        else
-        {
-            if (a2->s22(0))
-            {
-                o->f8 = g_b21c7c;
-            }
-            else
-            {
-                if (a2->s22(6))
-                {
-                    o->f8 = g_b21c80_004AE9E0;
-                }
-            }
-        }
-        }
-        if (o->kind == 3)
-        {
-            LN_004AE9E0* l = a3->l60;
-            o->b4 = (l->next == l);
-            o->f10 = 0;
-            return;
-        }
-        if (o->kind == 1)
-        {
-            o->b4 = 0;
-            o->f10 = o->fc;
-            return;
-        }
-        char ff;
-        if (c_10 != 1 && c_10 != 3)
-        {
-            ff = 0;
-        }
-        else
-        {
-            ff = 1;
-        }
-        if (a1->s22(0))
-        {
-            int r;
-            if (ff)
-            {
-                r = a64;
-            }
-            else
-            {
-                r = !a64;
-            }
-            o->b4 = (char)r;
-            *(float*)&o->f10 = *(float*)&g_b21c7c - a60;
-            return;
-        }
-        if (a1->s22(6))
-        {
-            int r;
-            if (ff)
-            {
-                r = a6c;
-            }
-            else
-            {
-                r = !a6c;
-            }
-            o->b4 = (char)r;
-            *(float*)&o->f10 = *(float*)&g_b21c80_004AE9E0 - a68;
-        }
-    }
+	bool connects = true;
+	if (!occupant->ConnectsToNeighbor(edge, 0) && !occupant->ConnectsToNeighbor(edge, 3) && !occupant->ConnectsToNeighbor(edge, 1) &&
+		!occupant->ConnectsToNeighbor(edge, 7) && !occupant->ConnectsToNeighbor(edge, 8) && !occupant->ConnectsToNeighbor(edge, 6))
+	{
+		connects = false;
+	}
+	side.isChanging = false;
+	side.type = 0;
+	side.isOpen = true;
+	if (occupant->GetPathInfo()->GetStopPointCount(0, edge, 0xff, 0xff) > 0 && connects)
+	{
+		if (occupant->IsOfType(1) || occupant->IsOfType(8))
+		{
+			side.type = 3;
+			side.closedTime = 0;
+			side.openTime = 0;
+		}
+		else if (neighbor && neighbor->IsOfType(3))
+		{
+			side.type = 1;
+			side.closedTime = g_b21c74;
+			side.openTime = g_b21c78;
+		}
+		else
+		{
+			side.type = 2;
+			if (occupant->IsOfType(3))
+				side.closedTime = g_b21c78;
+			else if (occupant->IsOfType(0))
+				side.closedTime = g_b21c7c;
+			else if (occupant->IsOfType(6))
+				side.closedTime = g_b21c80_004AE9E0;
+			if (!neighbor)
+				side.openTime = g_b21c7c;
+			else if (neighbor->IsOfType(0))
+				side.openTime = g_b21c7c;
+			else if (neighbor->IsOfType(6))
+				side.openTime = g_b21c80_004AE9E0;
+		}
+		if (side.type == 3)
+		{
+			side.isOpen = intersection.trains.empty();
+			side.timeLeft = 0;
+			return;
+		}
+		if (side.type == 1)
+		{
+			side.isOpen = false;
+			side.timeLeft = side.closedTime;
+			return;
+		}
+		bool isCrossDirection = edge == 1 || edge == 3;
+		if (occupant->IsOfType(0))
+		{
+			side.isOpen = isCrossDirection ? roadPhase : !roadPhase;
+			side.timeLeft = g_b21c7c - roadTimer;
+			return;
+		}
+		if (occupant->IsOfType(6))
+		{
+			side.isOpen = isCrossDirection ? avenuePhase : !avenuePhase;
+			side.timeLeft = g_b21c80_004AE9E0 - avenueTimer;
+		}
+	}
 }
 #pragma code_seg()
-
-
-
-

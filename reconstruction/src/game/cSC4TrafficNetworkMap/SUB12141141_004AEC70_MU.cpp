@@ -1,160 +1,136 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Info745_004AEC70 { int type; unsigned kind; };
-struct Sub745_004AEC70 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual Info745_004AEC70 *f11(); };
-struct Occ745_004AEC70 {
-    V16 V16 V4 V1 virtual char f37();
-    V1 V1 V1 virtual int f41();
-    V4 V1 V1 virtual Sub745_004AEC70 *f48();
-    V4 V1 V1 V1 virtual unsigned short f56(int);
-};
-struct Map745_004AEC70 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual Occ745_004AEC70 *f6(int, int, int); };
-struct App745_004AEC70 { V16 V16 V1 virtual Map745_004AEC70 *f33(); };
-struct Mgr745_004AEC70 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74();
-    virtual int f30(int, int); };
-struct Out745_004AEC70 { int pad[8]; unsigned f20; unsigned f24; unsigned f28; unsigned short f2c[8]; };
-extern App745_004AEC70 *DAT_00b43cec_004AEC70;
-extern Mgr745_004AEC70 *DAT_00b43d68_004AEC70;
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cSC4LotDeveloper.h"
+#include "cSC4TrafficNetworkMap.h"
+
+extern cISC4City *DAT_00b43cec_004AEC70;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_004AEC70;
 extern unsigned DAT_00b21ca0_004AEC70;
 extern unsigned DAT_00b21c9c_004AEC70;
-struct Grid745_004AEC70 {
-    int pad[7]; int w; int h;
-    char F(int x, int y, unsigned char idx, Out745_004AEC70 *out);
-};
 union FI745_004AEC70 { float f; int i; unsigned u; };
 __forceinline int FtoI745_004AEC70(float f) { FI745_004AEC70 u; u.f = f + 12582912.0f; return u.i - 0x4B400000; }
+
 #pragma code_seg(".text$004AEC70")
-char Grid745_004AEC70::F(int x, int y, unsigned char idx, Out745_004AEC70 *out)
+// Adds the building on the cell to the masks of the tile. If these have one of the chosen purposes and zones, what its people travel becomes the
+// traffic of that side, 0xffff at most. True if there is a building.
+bool cSC4TrafficNetworkMap::CheckCellOccupancy(int32_t x, int32_t z, uint8_t edge, TileInfo &tile)
 {
-    char ok;
-    Occ745_004AEC70 *o;
-    ok = 0;
-    if (x >= 0 && x < w && 0 <= y && y < h)
-    {
-        o = DAT_00b43cec_004AEC70->f33()->f6(x, y, 0);
-        if (o != 0 && o->f37())
-        {
-            Sub745_004AEC70 *s = o->f48();
-            if (s)
-            {
-                ok = 1;
-                Info745_004AEC70 *i = s->f11();
-                switch (i->kind)
-                {
-                    case 3:
-                    out->f24 |= 4;
-                    break;
-                    case 2:
-                    out->f24 |= 2;
-                    break;
-                    case 1:
-                    out->f24 |= 1;
-                    break;
-                }
-                switch (i->type)
-                {
-                    case 1:
-                    {
-                        unsigned a = out->f28, b = out->f20;
-                        a |= 1;
-                        out->f28 = a;
-                        b |= 1;
-                        out->f20 = b;
-                        break;
-                    }
-                    case 2:
-                    {
-                        unsigned a = out->f28, b = out->f20;
-                        a |= 2;
-                        b |= 2;
-                        out->f28 = a;
-                        out->f20 = b;
-                        break;
-                    }
-                    case 3:
-                    {
-                        unsigned a = out->f28, b = out->f20;
-                        b |= 2;
-                        a |= 4;
-                        out->f28 = a;
-                        out->f20 = b;
-                        break;
-                    }
-                    case 4:
-                    {
-                        unsigned a = out->f28, b = out->f20;
-                        a |= 8;
-                        b |= 2;
-                        out->f28 = a;
-                        out->f20 = b;
-                        break;
-                    }
-                    case 5:
-                    {
-                        {
-                            unsigned a = out->f28 | 0x10;
-                            out->f28 = a;
-                        }
-                        out->f20 |= 4;
-                        break;
-                    }
-                    case 6:
-                    {
-                        unsigned a = out->f28 | 0x20;
-                        out->f28 = a;
-                        out->f20 |= 4;
-                        break;
-                    }
-                    case 7:
-                    {
-                        int a;
-                        a = out->f28 | 0x40;
-                        out->f28 = a;
-                        out->f20 |= 4;
-                        break;
-                    }
-                    case 8:
-                    {
-                        unsigned a = out->f28 | 0x80;
-                        out->f28 = a;
-                        out->f20 |= 4;
-                        break;
-                    }
-                }
-                if (i->type != 0)
-                {
-                    if ((out->f28 & DAT_00b21ca0_004AEC70) && (out->f20 & DAT_00b21c9c_004AEC70))
-                    {
-                        Mgr745_004AEC70 *m = DAT_00b43d68_004AEC70;
-                        int wealth = o->f41();
-                        int a = m->f30(i->type, wealth); y = 0xffff; x = FtoI745_004AEC70((float)o->f56(a)); out->f2c[idx] = *(unsigned short *)(*(unsigned *)&x > 0xffff ? &y : &x);
-                    }
-                }
-            }
-        }
-        return ok;
-    }
-    else
-    {
-        return 0;
-    }
+	bool hasBuilding;
+	cISC4Lot *lot;
+	hasBuilding = false;
+	if (x >= 0 && x < cellCountX && 0 <= z && z < cellCountZ)
+	{
+		lot = DAT_00b43cec_004AEC70->GetLotManager()->GetLot(x, z, false);
+		if (lot != 0 && lot->IsInLivableState())
+		{
+			cISC4BuildingOccupant *building = lot->GetBuilding();
+			if (building)
+			{
+				hasBuilding = true;
+				cISC4BuildingOccupant::BuildingProfile &profile = building->GetBuildingProfile();
+				switch (profile.wealth)
+				{
+				case 3:
+					tile.wealthMask |= 4;
+					break;
+				case 2:
+					tile.wealthMask |= 2;
+					break;
+				case 1:
+					tile.wealthMask |= 1;
+					break;
+				}
+				switch (profile.purpose)
+				{
+				case 1:
+				{
+					unsigned purposes = tile.purposeMask, zones = tile.zoneMask;
+					purposes |= 1;
+					tile.purposeMask = purposes;
+					zones |= 1;
+					tile.zoneMask = zones;
+					break;
+				}
+				case 2:
+				{
+					unsigned purposes = tile.purposeMask, zones = tile.zoneMask;
+					purposes |= 2;
+					zones |= 2;
+					tile.purposeMask = purposes;
+					tile.zoneMask = zones;
+					break;
+				}
+				case 3:
+				{
+					unsigned purposes = tile.purposeMask, zones = tile.zoneMask;
+					zones |= 2;
+					purposes |= 4;
+					tile.purposeMask = purposes;
+					tile.zoneMask = zones;
+					break;
+				}
+				case 4:
+				{
+					unsigned purposes = tile.purposeMask, zones = tile.zoneMask;
+					purposes |= 8;
+					zones |= 2;
+					tile.purposeMask = purposes;
+					tile.zoneMask = zones;
+					break;
+				}
+				case 5:
+				{
+					{
+						unsigned purposes = tile.purposeMask | 0x10;
+						tile.purposeMask = purposes;
+					}
+					tile.zoneMask |= 4;
+					break;
+				}
+				case 6:
+				{
+					unsigned purposes = tile.purposeMask | 0x20;
+					tile.purposeMask = purposes;
+					tile.zoneMask |= 4;
+					break;
+				}
+				case 7:
+				{
+					int purposes;
+					purposes = tile.purposeMask | 0x40;
+					tile.purposeMask = purposes;
+					tile.zoneMask |= 4;
+					break;
+				}
+				case 8:
+				{
+					unsigned purposes = tile.purposeMask | 0x80;
+					tile.purposeMask = purposes;
+					tile.zoneMask |= 4;
+					break;
+				}
+				}
+				if (profile.purpose != 0)
+				{
+					if ((tile.purposeMask & DAT_00b21ca0_004AEC70) && (tile.zoneMask & DAT_00b21c9c_004AEC70))
+					{
+						cISC4BuildingDevelopmentSimulator *simulator = DAT_00b43d68_004AEC70;
+						int wealth = lot->GetOccupantWealth();
+						int developerType = simulator->GetDeveloperType(profile.purpose, wealth);
+						z = 0xffff;
+						x = FtoI745_004AEC70((float)lot->GetTravelPopulation(developerType));
+						tile.traffic[edge] = *(unsigned short *)(*(unsigned *)&x > 0xffff ? &z : &x);
+					}
+				}
+			}
+		}
+		return hasBuilding;
+	}
+	else
+	{
+		return false;
+	}
 }
 #pragma code_seg()

@@ -1,32 +1,22 @@
-#include <vector>
-#include <hash_map>
-struct cISC4NetworkOccupant_004B1B60;
-struct JunctionKeys_004B1B60_004B1B60 { std::vector<unsigned long> keys; unsigned short count; };
-struct Junction_004B1B60_004B1B60 { JunctionKeys_004B1B60_004B1B60 dir[4]; };
-class cSC4TrafficNetworkMap_004B1B60_004B1B60 {
-public:
-    virtual void vfn_0x00_004B1B60();
-    char pad_0x04[0x3c];
-    std::hash_map<unsigned long, Junction_004B1B60_004B1B60> junctions;
-    int GetTrainJunctionKeys(cISC4NetworkOccupant_004B1B60 *occupant, unsigned char dir,
-                             std::vector<unsigned long> &keys, unsigned short &count) const;
-};
+#include "cSC4TrafficNetworkMap.h"
+
 #pragma code_seg(".text$004B1B60")
-int cSC4TrafficNetworkMap_004B1B60_004B1B60::GetTrainJunctionKeys(cISC4NetworkOccupant_004B1B60 *occupant, unsigned char dir,
-                                                         std::vector<unsigned long> &keys, unsigned short &count) const
+int32_t cSC4TrafficNetworkMap::GetTrainJunctionKeys(cISC4NetworkOccupant *occupant, uint8_t edge, std::vector<uint32_t> &keys, uint16_t &current) const
 {
-    keys.clear();
-    count = 0;
-    std::hash_map<unsigned long, Junction_004B1B60_004B1B60>::const_iterator it = junctions.find((unsigned long)occupant);
-    if (it != junctions.end()) {
-        const JunctionKeys_004B1B60_004B1B60 &j = (*it).second.dir[dir];
-        if (!j.keys.empty()) {
-            keys = j.keys;
-            int n = keys.size();
-            count = j.count;
-            return n;
-        }
-    }
-    return 0;
+	keys.clear();
+	current = 0;
+	TrainJunctionMap::const_iterator it = trainJunctions.find(occupant);
+	if (it != trainJunctions.end())
+	{
+		const TrainJunctionSide &side = (*it).second.sides[edge];
+		if (!side.pathKeys.empty())
+		{
+			keys = side.pathKeys;
+			int count = keys.size();
+			current = side.current;
+			return count;
+		}
+	}
+	return 0;
 }
 #pragma code_seg()

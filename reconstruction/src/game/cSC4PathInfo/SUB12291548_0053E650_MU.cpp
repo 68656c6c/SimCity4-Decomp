@@ -2,9 +2,9 @@
 
 #pragma code_seg(".text$0053E650")
 // Counts the stop points whose key matches; 0xff in a byte of either key is a wildcard for that byte.
-int32_t cSC4PathInfo::GetStopPointCount(uint32_t key) const
+uint32_t cSC4PathInfo::GetStopPointCount(uint32_t key) const
 {
-    int count = 0;
+    uint32_t count = 0;
     uint32_t keyMask = 0;
     if ((uint8_t)(key >> 16) == 0xff)
         keyMask |= 0xff0000;
