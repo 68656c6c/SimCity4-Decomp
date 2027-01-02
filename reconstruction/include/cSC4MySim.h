@@ -22,6 +22,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
+#include "cIGZWinProc.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Lot.h"
 #include "cISC4MySim.h"
@@ -45,7 +46,6 @@ class cIGZWin;
 class cSC4MySim;
 struct cRZPoint;
 struct cRZRect;
-class cSC4MySimBalloonWinProc;
 
 // An advice that a Sim shows in a balloon over its head (interface ID 0x6B70E6D9). 15 slots: the table 0x00A855E0 of cSC4MySimBalloonAdvice.
 // The Mac build has the names but not their slots: what the functions do gives the slots of 5 to 14, the order of the Mac functions agrees.
@@ -111,6 +111,15 @@ public:
 	virtual const cRZRect &GetConstraintRect() const = 0;                       // slot 20, 0x00798060
 };
 
+// What cSC4MySim uses of cSC4MySimBalloonWinProc, which draws the balloons: table 0x00A8576C, 8 slots. The constructor is 0x00430B60.
+class cSC4MySimBalloonWinProc : public cIGZWinProc
+{
+public:
+	virtual void SetHiddenDuration(int32_t milliseconds) = 0;                    // slot 5, 0x004302C0
+	virtual void SetShownDuration(int32_t milliseconds) = 0;                     // 0x004302D0
+	virtual void SetFadeDuration(int32_t milliseconds) = 0;                      // slot 7, 0x006CE0F0
+};
+
 // What cSC4MySim uses of cSC4MySimDispatch, the object that sends a Sim through the city: 0x18C bytes, constructor 0x00433A60. It is no base of
 // cSC4MySim and has no header of its own yet. The members that are not listed are the reason why there is no check of its size here.
 class cSC4MySimDispatch : public cRZUnknown,     // vtable 0x00A857CC, 9 slots
@@ -164,6 +173,7 @@ public:
 	bool Init();                                           // 0x00433EB0
 	bool Shutdown();                                       // 0x00434670
 	bool CheckFlags(int32_t flags);                        // 0x00431260
+	int32_t GetState();                                    // 0x0068D1B0, the name is not certain
 	cLocation &GetCurrentLocation();                       // 0x00698CD0
 	cLocation &GetCurrentDestination();                    // 0x00431290
 	cLocation &GetCurrentDefaultDestination();             // 0x004312A0
@@ -186,6 +196,7 @@ public:
 	int32_t mMinTimeAtTransitSwitch;   // +0x24
 	char pad_0x28[0x3C - 0x28];
 	int32_t mTrackHandle;          // +0x3C, cSC4MySim::get_track_handle
+	int32_t mState;                // +0x40, GetState
 };
 
 class cSC4MySim : public cSC4Advisor, public cISC4MySim
@@ -306,7 +317,7 @@ public:
 	bool FindNewJob();                                                       // 0x00425A30
 	void RemoveHomeSound();                                                  // 0x00426000
 	bool ReleasePylon();                                                     // 0x00426480, our name
-	cGZPersistResourceKey GetRandomWalkModelKey();                           // 0x00426760
+	cGZPersistResourceKey GetRandomWalkModelKey();                           // 0x00426760, the name is not certain
 	bool CreateChangeHouseTool();                                            // 0x004268C0
 	bool CreateChangeJobTool();                                              // 0x00426970
 	bool MoveOut();                                                          // 0x00426BA0
@@ -316,7 +327,7 @@ public:
 	void LeaveCity();                                                        // 0x00426FA0
 	void StartGhostEffect();                                                 // 0x00427030
 	bool pop_balloon_queue(int32_t queue, int32_t flags);                    // 0x00427490
-	cISC4MySimBalloonAdvice *get_next_balloon(int32_t queue);                // 0x00427540
+	cISC4MySimBalloonAdvice *get_next_balloon(int32_t queue);                // 0x00427540, the name is not certain
 	void empty_all_balloon_queues();                                         // 0x00427690
 	void push_balloon_queue(int32_t queue, int32_t index);                   // 0x004276E0
 	void UpdateTripVariables(int32_t fromX, int32_t fromZ, int32_t toX, int32_t toZ, bool unknown);   // 0x00427770

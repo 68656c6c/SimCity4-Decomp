@@ -1,30 +1,26 @@
-// 00427410 / 00427440: cSC4MySim GetCurrentBalloonAdvice / GetCurrentBalloonEventAdvice
-// lever: the front element read through a named list iterator local
-#include <list>
-struct G1725BRec3_00427410 { int a, b, c; };
-struct G1725MySim_00427410 {
-    char unknown_0x00[0x15c]; G1725BRec3_00427410 *recs; char pad_0x160[0x174 - 0x160];
-    std::list<int> balloon; std::list<int> balloonEvent;
-    int GetCurrentBalloonAdvice(); int GetCurrentBalloonEventAdvice();
-};
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$00427410")
-int G1725MySim_00427410::GetCurrentBalloonAdvice()
+cISC4MySimBalloonAdvice *cSC4MySim::GetCurrentBalloonAdvice() const
 {
-    int r = 0;
-    if (!balloon.empty()) {
-        std::list<int>::iterator it = balloon.begin();
-        r = recs[*it].a;
-    }
-    return r;
+	cISC4MySimBalloonAdvice *advice = 0;
+	if (!mAdviceQueue.empty())
+	{
+		std::list<int32_t>::const_iterator it = mAdviceQueue.begin();
+		advice = mBalloons[*it].advice;
+	}
+	return advice;
 }
+
 #pragma code_seg(".text$00427440")
-int G1725MySim_00427410::GetCurrentBalloonEventAdvice()
+cISC4MySimBalloonAdvice *cSC4MySim::GetCurrentBalloonEventAdvice() const
 {
-    int r = 0;
-    if (!balloonEvent.empty()) {
-        std::list<int>::iterator it = balloonEvent.begin();
-        r = recs[*it].a;
-    }
-    return r;
+	cISC4MySimBalloonAdvice *advice = 0;
+	if (!mEventQueue.empty())
+	{
+		std::list<int32_t>::const_iterator it = mEventQueue.begin();
+		advice = mBalloons[*it].advice;
+	}
+	return advice;
 }
 #pragma code_seg()

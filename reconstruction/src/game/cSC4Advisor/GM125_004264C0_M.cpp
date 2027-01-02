@@ -1,39 +1,21 @@
-struct G125Sim_004264C0 { int GetSimTime(); };
-struct G125Disp_004264C0 { int GetCurrentDestination(); };
-struct G125Rel_004264C0 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct G125Loc_004264C0 {
-    G125Rel_004264C0 *p;
-    char unknown_0x04[0x18];
-    char flag;
-    char unknown_0x1d[0x27 - 0x1d + 1];
-    G125Loc_004264C0(int);
-};
-struct G125My_004264C0 {
-    char unknown_0x00[0x20c];
-    G125Disp_004264C0 *disp;
-    char pad_0x210[0x244 - 0x210];
-    char f244;
-    char f245;
-    char unknown_0x246[2];
-    G125Sim_004264C0 *sim;
-    bool Pylon(G125Loc_004264C0 *);
-    void Destroy();
-    bool F();
-};
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$004264C0")
-bool G125My_004264C0::F()
+// Takes the pylon away unless the Sim has been sent to it.
+bool cSC4MySim::DispatchToolEnd()
 {
-    if (f244 && !f245 && disp) {
-        if (sim && ((G125Sim_004264C0*)disp)->GetSimTime() == 2) {
-            G125Loc_004264C0 loc(disp->GetCurrentDestination());
-            if (!Pylon(&loc) || !loc.flag)
-                Destroy();
-            if (loc.p) loc.p->Release();
-        } else {
-            Destroy();
-        }
-    }
-    f244 = 0;
-    return true;
+	if (mDispatchToolActive && !mPylonLocked && mDispatch)
+	{
+		if (mPylon && mDispatch->GetState() == 2)
+		{
+			cSC4MySimDispatch::cLocation location(mDispatch->GetCurrentDestination());
+			if (!is_pylon_location(location) || !location.mInThisCity)
+				ReleasePylon();
+		}
+		else
+			ReleasePylon();
+	}
+	mDispatchToolActive = false;
+	return true;
 }
 #pragma code_seg()

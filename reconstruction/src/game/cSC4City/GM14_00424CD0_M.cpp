@@ -1,5 +1,9 @@
-extern char DAT_00a8281c;
-struct G14C { char pad_u1[0xc4]; float f; bool F(int* t); };
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$00424CD0")
-bool G14C::F(int* t) { int* vt = (int*)*t; int n = (int)f; ((void (__cdecl*)(int*, char*, int))vt[0x6c/4])(t, &DAT_00a8281c, n); return true; }
+bool cSC4MySim::GetEQAsText(cIGZString &text)
+{
+	text.Sprintf("%d", (int32_t)mEQ);
+	return true;
+}
 #pragma code_seg()

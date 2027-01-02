@@ -1,12 +1,10 @@
-struct G72_P_00426EC0 { void M_00426DF0(unsigned id); };
-struct G72_00426EC0 {
-	char unknown_0x00[8]; int mode; char pad_0xc[0x5b-0xc]; char flag;
-	void M();
-};
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$00426EC0")
-void G72_00426EC0::M()
+// Only a Sim that is at home is heard at night.
+void cSC4MySim::PlayNightSound()
 {
-	if (mode == 2)
-		((G72_P_00426EC0*)((char*)this - 0xb8))->M_00426DF0(flag ? 0x6a5fc4f2u : 0x4a5fc52au);
+	if (mState == 2)
+		PlayHomeSound(mIsMale ? 0x6a5fc4f2 : 0x4a5fc52a);
 }
 #pragma code_seg()
