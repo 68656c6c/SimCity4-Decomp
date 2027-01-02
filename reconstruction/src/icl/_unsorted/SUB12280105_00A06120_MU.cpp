@@ -19,7 +19,7 @@ int __stdcall gen1_Wr_90CD8C_00A06120(void *h, const void *buf, int n);
 int gen1_A060B0_00A06120(void *h);
 int gen1_A06660_00A06120(int v, void *h);
 #pragma code_seg(".text$00A06120")
-int gen1_A06120_00A06120(GifFile_00A06120 *f, int w, int h, int res, int bg, int bpp, unsigned char *cmap)
+int EGifPutScreenDesc(GifFile_00A06120 *f, int w, int h, int res, int bg, int bpp, unsigned char *cmap)
 {
 	GifPriv_00A06120 *p = f->Private;
 	unsigned char buf[3];

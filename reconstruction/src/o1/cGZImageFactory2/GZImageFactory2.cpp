@@ -1,7 +1,7 @@
 // flags: o1
 // Resource factory of the second image family (inferred name cGZImageFactory2;
 // vtable 0x00AD9774, interface vtable 0x00AD9740 at +0x10): creates the image
-// converters (CreateConvA), reads/writes them through serial records (PutA/PutB
+// converters (CreateInstance), reads/writes them through serial records (PutA/PutB
 // of f73_bmp.cpp), and holds the image loading front ends (interface at +0x10:
 // load/save through files, resources and streams) with a queue of requests.
 #include <stddef.h>

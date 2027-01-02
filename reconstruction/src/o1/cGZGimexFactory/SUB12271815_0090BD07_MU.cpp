@@ -46,7 +46,7 @@ class cClassA2FFB5D3_0090BD07
 {
 public:
 	bool ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc_0090BD07 *desc, void *buf);   // 0x0090BA37
-	bool SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e);   // 0x0090BD07 (SaveWithWriter in the Mac build)
+	bool SaveWithWriter(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e);   // 0x0090BD07 (SaveWithWriter in the Mac build)
 
 	char pad_0x00[0x18];       // two interface bases and the reference count
 	unsigned field18;          // +0x18
@@ -56,7 +56,7 @@ public:
 };
 
 #pragma code_seg(".text$0090BD07")
-bool cClassA2FFB5D3_0090BD07::SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e)
+bool cClassA2FFB5D3_0090BD07::SaveWithWriter(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e)
 {
 	bool result = false;
 	if (p->Begin(kind, 1))

@@ -21,7 +21,7 @@ int __stdcall gen1_Wr_90CD8C_00A062A0(void *h, const void *buf, int n);
 int gen1_A06660_00A062A0(int v, void *h);
 int gen1_A066F0_00A062A0(GifFile_00A062A0 *f);
 #pragma code_seg(".text$00A062A0")
-int gen1_A062A0_00A062A0(GifFile_00A062A0 *f, int left, int top, int width, int height, int interlace, int bpp, unsigned char *cmap)
+int EGifPutImageDesc(GifFile_00A062A0 *f, int left, int top, int width, int height, int interlace, int bpp, unsigned char *cmap)
 {
 	GifPriv_00A062A0 *p = f->Private;
 	unsigned char buf[3];

@@ -42,7 +42,7 @@ __forceinline void *NewHashTable_00A05FA0()
 #pragma code_seg(".text$00A05FA0")
 // Allocates the file record and the encoder state and writes the signature. Returns 0 on failure; when the encoder state or
 // its hash table cannot be allocated, the original leaks what it has allocated so far.
-GifFile_00A05FA0 *GIF_OpenWrite_A05FA0_00A05FA0(void *stream)
+GifFile_00A05FA0 *EGifOpenFileHandle(void *stream)
 {
 	GifFile_00A05FA0 *gif;
 	GifWriter_00A05FA0 *writer;

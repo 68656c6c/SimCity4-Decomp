@@ -6,7 +6,7 @@
 // NM 00977856 cBmpConv::Rgb24To32: orig 162 B, ours 146 B, 24 diff lines
 // NM 0097822A cBmpConv::Rgb24To16Dither: orig 545 B, ours 516 B, 16 diff lines
 // NM 0097844B cBmpConv::Argb32To4444Dither: orig 575 B, ours 525 B, 20 diff lines
-// NM 0097868A cBmpConv::Convert: orig 258 B, ours 254 B, 30 diff lines
+// NM 0097868A cBmpConv::bmp_translate: orig 258 B, ours 254 B, 30 diff lines
 // NM 0097878C cBmpConv::LoadBmpFile: orig 733 B, ours 705 B, 21 diff lines
 // NM 00978A69 cBmpConv::LoadTga: orig 972 B, ours 822 B, 26 diff lines
 // NM 00978E35 cBmpConv::LoadBmpStream: orig 696 B, ours 664 B, 18 diff lines
@@ -84,7 +84,7 @@ public:
 	bool Rgb24To32(const sBmpInfo *info, const uint8_t *src);
 	bool Rgb24To16Dither(const sBmpInfo *info, const uint8_t *src);
 	bool Argb32To4444Dither(uint32_t w, uint32_t h, const uint8_t *src, uint32_t srcStride);
-	bool Convert(const sBmpInfo *info, const uint8_t *src);
+	bool bmp_translate(const sBmpInfo *info, const uint8_t *src);
 	bool LoadBmpFile(struct cStrS *path, uint32_t unk, uint32_t fmt, uint32_t flag);
 	bool ParseInfo(sBmpInfo *info);   // 0x00977372
 	bool LoadTga(struct cStreamR *s, uint32_t a, uint32_t b);
@@ -101,7 +101,7 @@ public:
 };
 
 #pragma code_seg(".text$0097868A")
-bool cBmpConv::Convert(const sBmpInfo *info, const uint8_t *src)
+bool cBmpConv::bmp_translate(const sBmpInfo *info, const uint8_t *src)
 {
 	uint32_t dst = surf->GetBitsPerPixel();
 	uint32_t sb = info->bitCount;

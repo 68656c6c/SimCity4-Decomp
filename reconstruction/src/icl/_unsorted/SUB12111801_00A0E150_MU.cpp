@@ -7,7 +7,7 @@ void png_read_image_00A0E150(png_struct *p, unsigned char **rows);
 void *__stdcall gen1_Alloc_90CD3D_00A0E150(int n);
 unsigned char __stdcall gen1_Free_90CD4A_00A0E150(void *p);
 #pragma code_seg(".text$00A0E150")
-int gimex_png_A0E150_00A0E150(GBMP_00A0E150 *bm, png_info *info, png_struct *png, unsigned char *dst, int pitch)
+int PNG_read_gimex(GBMP_00A0E150 *bm, png_info *info, png_struct *png, unsigned char *dst, int pitch)
 {
 	unsigned char **rows;
 	unsigned char *buf;

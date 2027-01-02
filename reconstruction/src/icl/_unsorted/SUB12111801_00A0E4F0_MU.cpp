@@ -18,7 +18,7 @@ void gimex_png_free_A0DCF0_00A0E4F0(png_struct *p, void *m);
 void gimex_png_read_A0E110_00A0E4F0(png_struct *p, unsigned char *d, unsigned n);
 extern const char png_libpng_ver_AED3E8_00A0E4F0[];
 #pragma code_seg(".text$00A0E4F0")
-int __stdcall gimex_png_A0E4F0_00A0E4F0(GINSTANCE_00A0E4F0 **out, void *stream, void *b, void *c)
+int __stdcall PNG_open(GINSTANCE_00A0E4F0 **out, void *stream, void *b, void *c)
 {
 	int ret = 0;
 	GINSTANCE_00A0E4F0 *g = (GINSTANCE_00A0E4F0 *)gen1_Alloc_90CD3D_00A0E4F0(sizeof(GINSTANCE_00A0E4F0));

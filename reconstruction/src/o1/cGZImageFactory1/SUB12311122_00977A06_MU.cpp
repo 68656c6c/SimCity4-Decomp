@@ -1,5 +1,5 @@
 // flags: o1
-// cGZImageFactory1::Slot5 (inferred class name; vtable 0x00AD8EE0, interface vtable 0x00AD8EBC at +0x10): loads a
+// cGZImageFactory1::LoadFromResourceId (inferred class name; vtable 0x00AD8EE0, interface vtable 0x00AD8EBC at +0x10): loads a
 // bitmap resource of the program into a new drawing buffer. The interface at +0x10 holds the image loading functions
 // of the factory.
 #include <windows.h>
@@ -35,7 +35,7 @@ public:
 	virtual uint32_t Release() = 0;
 	virtual bool LoadByName(const cIGZUnknown *name, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // +0x0C
 	virtual bool Slot4(void *a, void *b) = 0;                          // +0x10
-	virtual bool Slot5(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6) = 0;   // +0x14
+	virtual bool LoadFromResourceId(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6) = 0;   // +0x14
 	virtual bool Slot6(void *a, void *b, uint32_t c) = 0;              // +0x18
 	virtual bool Slot7(void *a, void *b, uint32_t c) = 0;              // +0x1C
 	virtual void SetSize(int32_t w, int32_t h) = 0;                    // +0x20
@@ -60,7 +60,7 @@ public:
 
 	virtual bool LoadByName(const cIGZUnknown *name, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // 0x009790ED
 	virtual bool Slot4(void *a, void *b);                          // 0x0093877E
-	virtual bool Slot5(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6);   // 0x00977A06
+	virtual bool LoadFromResourceId(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6);   // 0x00977A06
 	bool ConvertBits(cIGZBuffer *buf, void *bits, int32_t w, int32_t h);   // 0x0097723F
 	virtual bool Slot6(void *a, void *b, uint32_t c);              // 0x00977ADC
 	virtual bool Slot7(void *a, void *b, uint32_t c);              // 0x00977E93
@@ -86,7 +86,7 @@ struct cBitmapHolder
 #pragma code_seg(".text$00977A06")
 // Loads a bitmap resource as a DIB section and converts it into a new drawing buffer. Only 24 bit bitmaps and 16 bit
 // targets are supported. A bitmap that cannot be described counts as loaded, *out then stays as it is.
-bool cGZImageFactory1::Slot5(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6)
+bool cGZImageFactory1::LoadFromResourceId(uint16_t id, void **out, uint32_t a3, tFmt format, uint32_t a6)
 {
 	DIBSECTION dib;
 	HANDLE bitmap = LoadImageA(GetModuleHandleA(0), MAKEINTRESOURCEA(id), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE);

@@ -168,7 +168,7 @@ unsigned cClass2A316C02::GetFrameInfo(unsigned x)
 }
 
 #pragma code_seg(".text$0090C7A6")
-__declspec(naked) bool cClass2A316C02::FreeBuffer(void *p)
+__declspec(naked) bool cClass2A316C02::FreeGInfo(void *p)
 {
 	__asm jmp Gimex_Free
 }

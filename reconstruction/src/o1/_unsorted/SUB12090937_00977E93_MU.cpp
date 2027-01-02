@@ -1,6 +1,6 @@
 // flags: o1
 // NM 00977ADC LoadSurface: orig 951 B, ours 944 B, 32 diff lines
-// NM 00977E93 SaveSurface_00977E93: orig 474 B, ours 478 B, 15 diff lines
+// NM 00977E93 SaveToSerialRecord: orig 474 B, ours 478 B, 15 diff lines
 // Surface (de)serialiser helpers of the graphics system (names inferred).
 #include <string.h>
 #include "sCodec.h"
@@ -51,7 +51,7 @@ struct cStreamW_00977E93 : Fill<0x94 / 4>
 };
 
 #pragma code_seg(".text$00977E93")
-bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *s, bool compress)
+bool __stdcall SaveToSerialRecord(cSurface_00977E93 *surf, cStreamW_00977E93 *s, bool compress)
 {
     if (!surf)
     {

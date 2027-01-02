@@ -1,5 +1,5 @@
 // flags: o1
-// cBmpConv::LoadTga: reads a true-colour TGA (raw or RLE) from a stream and blits it into the surface (names inferred).
+// cBmpConv::LoadTGAFromRecord: reads a true-colour TGA (raw or RLE) from a stream and blits it into the surface (names inferred).
 #include <vector>
 #include "gzcom.h"
 
@@ -101,11 +101,11 @@ public:
 	uint32_t fmt;     // +0x24
 	uint32_t flag;    // +0x28
 	bool Argb32To4444Dither(uint32_t w, uint32_t h, const uint8_t *src, int srcStride);   // 0x0097844B
-	bool LoadTga(cStreamR_00978A69 *s, uint32_t unused);
+	bool LoadTGAFromRecord(cStreamR_00978A69 *s, uint32_t unused);
 };
 
 #pragma code_seg(".text$00978A69")
-bool cBmpConv_00978A69::LoadTga(cStreamR_00978A69 *s, uint32_t unused)
+bool cBmpConv_00978A69::LoadTGAFromRecord(cStreamR_00978A69 *s, uint32_t unused)
 {
 	sTgaHdr_00978A69 h;
 	if (!s->SetMode(0))

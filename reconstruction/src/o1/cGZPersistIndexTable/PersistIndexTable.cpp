@@ -73,7 +73,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool ForEach(cIGZIndexVisitor *visitor);
+	virtual bool RegisterResources(cIGZIndexVisitor *visitor);
 	virtual bool ReadText(void *stream);
 	virtual bool WriteText(void *stream);
 	virtual ~cGZPersistIndexTable();
@@ -118,7 +118,7 @@ uint32_t cGZPersistIndexTable::Release()
 }
 
 #pragma code_seg(".text$009842EE")
-bool cGZPersistIndexTable::ForEach(cIGZIndexVisitor *visitor)
+bool cGZPersistIndexTable::RegisterResources(cIGZIndexVisitor *visitor)
 {
 	for (tIndexMap::iterator it = entries.begin(); it != entries.end(); ++it)
 		visitor->Visit(it->first, &it->second);

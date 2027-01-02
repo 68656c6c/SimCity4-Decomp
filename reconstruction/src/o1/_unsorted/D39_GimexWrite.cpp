@@ -32,7 +32,7 @@ public:
 
 
 #pragma code_seg(".text$0090CD8C")
-int __stdcall Gimex_Write(cIGimexStream *s, void *buf, int n)
+int __stdcall gwrite(cIGimexStream *s, void *buf, int n)
 {
 	if (n < 0)
 		return 0;

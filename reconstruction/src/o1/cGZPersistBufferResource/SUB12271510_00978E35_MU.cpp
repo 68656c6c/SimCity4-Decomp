@@ -1,5 +1,5 @@
 // flags: o1
-// cBmpConv_00978E35::LoadBmpStream: reads a .bmp (raw or RLE8) from a stream and converts it into the surface (names inferred).
+// cBmpConv_00978E35::LoadBMPFromRecord: reads a .bmp (raw or RLE8) from a stream and converts it into the surface (names inferred).
 #include <vector>
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -60,13 +60,13 @@ public:
 	uint32_t flag;    // +0x28
 	bool Convert(const sBmpInfo_00978E35 *info, const uint8_t *src);   // 0x0097868A
 	bool ParseInfo_00978E35(sBmpInfo_00978E35 *info);   // 0x00977372
-	bool LoadBmpStream(cStreamR_00978E35 *s, uint32_t unused);
+	bool LoadBMPFromRecord(cStreamR_00978E35 *s, uint32_t unused);
 };
 void *RZNew_00978E35(uint32_t n);    // 0x005E55E0
 void RZDelete_00978E35(void *p);     // 0x005E5620
 
 #pragma code_seg(".text$00978E35")
-bool cBmpConv_00978E35::LoadBmpStream(cStreamR_00978E35 *s, uint32_t unused)
+bool cBmpConv_00978E35::LoadBMPFromRecord(cStreamR_00978E35 *s, uint32_t unused)
 {
 	bool ok;
 	sBmpFileHdr_00978E35 hdr;

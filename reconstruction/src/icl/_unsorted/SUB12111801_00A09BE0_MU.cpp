@@ -14,7 +14,7 @@ int __stdcall gimex_90CDCC_00A09BE0(void *s);
 int __stdcall gimex_read_90CD65_00A09BE0(void *s, void *buf, int n);
 }
 #pragma code_seg(".text$00A09BE0")
-int __stdcall gimex_tga_A09BE0_00A09BE0(void *stream)
+int __stdcall TGA_is(void *stream)
 {
 	TGAHDR_00A09BE0 h;
 	int r;

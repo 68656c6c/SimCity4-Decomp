@@ -24,7 +24,7 @@ int lib_A07CD0_00A07D30(void *stream);
 int lib_A07530_00A07D30(GifFile *gif);
 }
 #pragma code_seg(".text$00A07D30")
-GifFile *GIF_getinfo_A07D30(void *stream, int wanted, unsigned char *image, int stride)
+GifFile *GIFgetinfo(void *stream, int wanted, unsigned char *image, int stride)
 {
 	int ok = 1;
 	int frame = -1;

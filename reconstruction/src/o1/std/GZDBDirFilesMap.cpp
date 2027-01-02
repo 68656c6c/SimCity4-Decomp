@@ -46,11 +46,11 @@ struct tExtOwner
 	void *vptr;
 	uint32_t refCount;
 	tExtMapT map;
-	bool Add(uint32_t typeId, const cIGZString &extension);
+	bool AddRESIDtoExtensionAssociation(uint32_t typeId, const cIGZString &extension);
 };
 
 #pragma code_seg(".text$0097B612")
-bool tExtOwner::Add(uint32_t typeId, const cIGZString &extension)
+bool tExtOwner::AddRESIDtoExtensionAssociation(uint32_t typeId, const cIGZString &extension)
 {
 	tNameTmp name(extension);
 	std::pair<const uint32_t, cRZString> entry(typeId, *reinterpret_cast<cRZString *>(&name));

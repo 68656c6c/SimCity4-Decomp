@@ -20,7 +20,7 @@ public:
 	virtual bool SetMode(int mode, unsigned x);
 	virtual unsigned GetFrameInfo(unsigned x);
 	virtual bool Call3(unsigned a, unsigned b, unsigned c);
-	virtual bool FreeBuffer(void *p);
+	virtual bool FreeGInfo(void *p);
 	virtual bool EndRead();
 	virtual ~cClass2A316C02() {}
 	virtual void FinalRelease();

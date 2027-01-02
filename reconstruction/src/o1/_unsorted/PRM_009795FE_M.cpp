@@ -21,7 +21,7 @@ public:
 	bool Check14(uint32_t a, uint32_t b);      // 0x0097956F
 	bool Check16(uint32_t a, uint32_t b);      // 0x0097959A
 	uint32_t Pass15(uint32_t a, uint32_t b);   // 0x009795CC
-	uint32_t Pass17(uint32_t a, uint32_t b);   // 0x009795FE
+	uint32_t Write(uint32_t a, uint32_t b);    // 0x009795FE
 private:
 	char unknown_0x00[0x44];
 	unsigned char flag44;      // +0x44
@@ -34,7 +34,7 @@ private:
 };
 
 #pragma code_seg(".text$009795FE")
-uint32_t h13RdFamA_009795FE::Pass17(uint32_t a, uint32_t b)
+uint32_t h13RdFamA_009795FE::Write(uint32_t a, uint32_t b)
 {
     if (!flag44)
     {

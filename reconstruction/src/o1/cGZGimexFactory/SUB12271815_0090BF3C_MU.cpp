@@ -1,6 +1,6 @@
 // flags: o1
 // Gimex codec: writes a 32-bit image into a 4444 surface with error diffusion. The surface and image types are as in F170_gimexpix.cpp;
-// the caller is 0x0090C1D4 (WriteSurface there). Mac name: cGZGimexFactory::TranslateGimex24ToGZBufferARGB4444Dither.
+// the caller is 0x0090C1D4 (TranslateGimexToGZBuffer there). Mac name: cGZGimexFactory::TranslateGimex24ToGZBufferARGB4444Dither.
 // The local `offset` has support in the binary: the channel indices 1, 2, 3 are loaded as constants into a register
 // (0x0090C050, 0x0090C06C, 0x0090C082); with src[x * 4 + n] or a pixel pointer they become displacements (0.66).
 #include <algorithm>
@@ -33,11 +33,11 @@ public:
 	char pad_0x1d[0x2c - 0x1d];
 	cErrorRow_0090BF3C errors;    // +0x2C, two rows with a spare entry at each end
 
-	bool Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf);
+	bool TranslateGimex24ToGZBufferARGB4444Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf);
 };
 
 #pragma code_seg(".text$0090BF3C")
-bool cClassA2FFB5D3_0090BF3C::Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf)
+bool cClassA2FFB5D3_0090BF3C::TranslateGimex24ToGZBufferARGB4444Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf)
 {
 	int width = image->width;
 	int height = image->height;
