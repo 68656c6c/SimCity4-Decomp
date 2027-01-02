@@ -1,8 +1,8 @@
-#include <vector>
 #include <list>
-#include "cS3DVector3.h"
+#include <vector>
 #include "cISC4BudgetSimulator.h"
 #include "cISC4BuildingOccupant.h"
+#include "cISC4City.h"
 #include "cISC4DepartmentBudget.h"
 #include "cISC4LineItem.h"
 #include "cISC4Lot.h"
@@ -11,71 +11,24 @@
 #include "cISC4Occupant.h"
 #include "cISC4PowerLineOccupant.h"
 #include "cISC4PowerPoleOccupant.h"
+#include "cS3DVector3.h"
+#include "cSC4PowerSimulator.h"
+#include "cSCPropertyHelp.h"
 #include "SC4Rect.h"
-#include "cISC4City.h"
 
-struct cISCPropertyHolder;
 struct cS3DBoundingBox_006ECC50
 {
 	cS3DVector3 minimum, maximum;
 	cS3DBoundingBox_006ECC50() : minimum(1.0f, 1.0f, 1.0f), maximum(0.0f, 0.0f, 0.0f) {}
 };
 
-bool ReadInt64_006ECC50(cISCPropertyHolder *properties, uint32_t id, __int64 *out);     // 0x5FD4B0
-bool ReadUint32_006ECC50(cISCPropertyHolder *properties, uint32_t id, uint32_t *out);   // 0x5FD480
-bool ReadInt32_006ECC50(cISCPropertyHolder *properties, uint32_t id, int *out);         // 0x5FD450
-void WriteInt64_006ECC50(cISCPropertyHolder *properties, uint32_t id, __int64 value);   // 0x5FE450
-
-extern cISC4LotManager *gLotManager_006ECC50;                  // 0xB43D08
-extern cISC4BudgetSimulator *gBudgetSimulator_006ECC50;        // 0xB43D64
-
-// f0x00: codegen-only: true type not known; float, because an int zero is merged with the other
-// zeros into a register while the original stores an immediate here
-struct tPowerSource_006ECC50 { float f0x00; cISC4Occupant *occupant; };
-
-#pragma pack(push, 4)
-struct cSC4PowerSimulator_006ECC50
-{
-	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50(); virtual void vfn_0x08_006ECC50(); virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50();
-	virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50(); virtual void vfn_0x20_006ECC50(); virtual void vfn_0x24_006ECC50();
-	virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50(); virtual void vfn_0x34(); virtual void vfn_0x38_006ECC50();
-	virtual void vfn_0x3c_006ECC50(); virtual void vfn_0x40_006ECC50(); virtual void vfn_0x44_006ECC50(); virtual void vfn_0x48(); virtual void vfn_0x4c_006ECC50();
-	virtual void vfn_0x50_006ECC50(); virtual void vfn_0x54_006ECC50(); virtual void vfn_0x58(); virtual void vfn_0x5c_006ECC50(); virtual void vfn_0x60_006ECC50();
-	virtual void vfn_0x64_006ECC50(); virtual void vfn_0x68_006ECC50(); virtual void vfn_0x6c_006ECC50(); virtual void vfn_0x70_006ECC50(); virtual void vfn_0x74_006ECC50();
-	virtual void vfn_0x78_006ECC50(); virtual void vfn_0x7c_006ECC50(); virtual void vfn_0x80_006ECC50(); virtual void vfn_0x84_006ECC50(); virtual void vfn_0x88_006ECC50();
-	virtual void vfn_0x8c_006ECC50(); virtual void vfn_0x90_006ECC50();
-	virtual bool vfn_0x94_006ECC50(int x, int z);
-	char pad_0x04[0x0c - 0x04];
-	bool enabled;                                     // +0x0c
-	char pad_0x0d[0x18 - 0x0d];
-	cISC4City *city;                            // +0x18
-	char pad_0x1c[0x68 - 0x1c];
-	int consumerCount;                                // +0x68
-	char pad_0x6c[8];
-	int totalConsumed;                                // +0x74
-	__int64 totalPoleCost;                            // +0x78
-	char pad_0x80[4];
-	std::vector<std::vector<short> > consumption;     // +0x84
-	char pad_0x90[0x298 - 0x90];
-	std::list<tPowerSource_006ECC50> powerSources;             // +0x298, push_back 0x6EC530
-	std::vector<cISC4PowerPoleOccupant *> poles;    // +0x29c, push_back 0x7EBD30
-	char pad_0x2a8[0x2b8 - 0x2a8];
-	int poleCount;                               // +0x2b8
-	char pad_0x2bc[0x2dc - 0x2bc];
-	int powerSourceCount;                             // +0x2dc
-	int powerSourceCountByType[22];                   // +0x2e0
-	bool dirty;                                       // +0x338
-
-	void ExpandRectToIncludeNeighborhood(SC4Rect<int32_t> &cells) const;               // 0x6EAE20
-	void MarkCells_006ECC50(const SC4Rect<int32_t> *cells);           // 0x6EAFD0
-	void DoOccupantInserted(cISC4Occupant *occupant);
-};
-#pragma pack(pop)
+extern cISC4LotManager *gLotManager_00B43D08;
+extern cISC4BudgetSimulator *gBudgetSimulator_00B43D64;
 
 #pragma code_seg(".text$006ECC50")
-void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
+void cSC4PowerSimulator::DoOccupantInserted(cISC4Occupant *occupant)
 {
-	if (!enabled)
+	if (!isActive)
 		return;
 	uint32_t type = occupant->GetType();
 	SC4Rect<int32_t> cells;
@@ -91,14 +44,14 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 				cells.right = cells.left = x;
 				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
-				MarkCells_006ECC50(&cells);
-				poles.push_back(pole);
-				++poleCount;
+				SetWireBits(cells);
+				powerPoles.push_back(pole);
+				++powerPoleCount;
 				cISCPropertyHolder *properties = occupant->AsPropertyHolder();
-				__int64 cost = 0;
-				ReadInt64_006ECC50(properties, 0x09132de8, &cost);
-				totalPoleCost += cost;
-				dirty = true;
+				int64_t cost = 0;
+				cSCPropertyHelp::GetPropertyValue(properties, 0x09132de8, cost);
+				infrastructureCost += cost;
+				isUpdateNeeded = true;
 			}
 			else
 				pole->Release();
@@ -116,8 +69,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 				cells.right = cells.left = x;
 				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
-				MarkCells_006ECC50(&cells);
-				dirty = true;
+				SetWireBits(cells);
+				isUpdateNeeded = true;
 			}
 			line->Release();
 		}
@@ -133,8 +86,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 				network->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
 				cells.right = cells.left = x;
 				cells.bottom = cells.top = z;
-				MarkCells_006ECC50(&cells);
-				dirty = true;
+				SetWireBits(cells);
+				isUpdateNeeded = true;
 			}
 			network->Release();
 		}
@@ -150,22 +103,22 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 		int z = (int)(centerZ / city->CellWidthZ());
 		occupant->GetBoundingCityCells(cells);
 		ExpandRectToIncludeNeighborhood(cells);
-		MarkCells_006ECC50(&cells);
+		SetWireBits(cells);
 
 		uint32_t consumed = 0;
 		uint32_t produced = 0;
-		ReadUint32_006ECC50(properties, 0x27812854, &consumed);
-		ReadUint32_006ECC50(properties, 0x27812852, &produced);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x27812854, consumed);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x27812852, produced);
 		if (consumed > 0 && consumed > produced)
 		{
-			consumption[x][z] += (short)consumed;
+			consumptionMap[x][z] += (int16_t)consumed;
 			if (consumed > 0)
 			{
 				++consumerCount;
-				totalConsumed += consumed;
-				if (vfn_0x94_006ECC50(x, z))
+				monthlyRequirement += consumed;
+				if (IsPowered(x, z))
 				{
-					cISC4Lot *lot = gLotManager_006ECC50->GetOccupantLot(occupant);
+					cISC4Lot *lot = gLotManager_00B43D08->GetOccupantLot(occupant);
 					if (lot)
 						lot->SetHasPower(1);
 				}
@@ -173,22 +126,22 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 		}
 		if (produced > 0 && produced > consumed)
 		{
-			int sourceType = 0;
-			ReadInt32_006ECC50(properties, 0x27812853, &sourceType);
+			int powerType = 0;
+			cSCPropertyHelp::GetPropertyValue(properties, 0x27812853, powerType);
 			{
-				tPowerSource_006ECC50 source;
-				source.occupant = occupant;
-				source.f0x00 = 0.0f;
+				PowerPlantNode node;
+				node.plant = occupant;
+				node.state = 0;
 				occupant->AddRef();
-				powerSources.push_back(source);
+				powerPlants.push_back(node);
 			}
-			++powerSourceCount;
-			++powerSourceCountByType[sourceType];
-			dirty = true;
+			++powerPlantCount;
+			++powerPlantCountByType[powerType];
+			isUpdateNeeded = true;
 
 			{
 				cISC4BudgetSimulator::BudgetItem cost;
-				cISC4BudgetSimulator *budget = gBudgetSimulator_006ECC50;
+				cISC4BudgetSimulator *budget = gBudgetSimulator_00B43D64;
 				cISC4BuildingOccupant *building;
 				if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, cost) && occupant->QueryInterface(0x87dda3a9, (void **)&building))
 				{
@@ -208,7 +161,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 						}
 						department->AddLocallyFundedObject(properties, 0xca58e540);
 						item->SetSecondaryInfoField(item->GetSecondaryInfoField() + 1);
-						WriteInt64_006ECC50(properties, 0x2a58d350, cost.cost);
+						cSCPropertyHelp::SetPropertyValue(properties, 0x2a58d350, cost.cost);
 					}
 					building->Release();
 				}

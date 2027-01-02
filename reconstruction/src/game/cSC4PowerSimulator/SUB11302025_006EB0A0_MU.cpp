@@ -1,17 +1,11 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct IView_006EB0A0 { V16 V16 V16 V16 V16 V4 V4 V4 V1 virtual int Get(); };
-char __cdecl FUN_00603dd0_006EB0A0(int, int, int, int);
-struct cSC4PowerSimulator_006EB0A0 {
-    char pad_u1[0x18]; IView_006EB0A0 *m18; char pad_0x1c[0x2c8 - 0x1c]; int m2c8;
-    void IsWired(int a, int b);
-};
+#include "cISC4City.h"
+#include "cSC4PowerSimulator.h"
+
+bool Bit1_PixelTest(const uint32_t *bits, int32_t width, int32_t x, int32_t z);   // 0x00603DD0
+
 #pragma code_seg(".text$006EB0A0")
-void cSC4PowerSimulator_006EB0A0::IsWired(int a, int b)
+bool cSC4PowerSimulator::IsWired(int32_t x, int32_t z) const
 {
-    FUN_00603dd0_006EB0A0(m2c8, m18->Get(), a, b);
+	return Bit1_PixelTest(wireBits, city->CellCountX(), x, z);
 }
 #pragma code_seg()

@@ -1,5 +1,10 @@
-extern unsigned DAT_00b4a5b0;
-struct G19A { void Get(unsigned* p); };
+#include "cSC4PowerSimulator.h"
+
+extern SC4Percentage gFullPercentage_00B4A5B0;   // 100%
+
 #pragma code_seg(".text$006EB130")
-void G19A::Get(unsigned* p) { *p = DAT_00b4a5b0; }
+SC4Percentage cSC4PowerSimulator::GetChanceOfStrike()
+{
+	return gFullPercentage_00B4A5B0;
+}
 #pragma code_seg()

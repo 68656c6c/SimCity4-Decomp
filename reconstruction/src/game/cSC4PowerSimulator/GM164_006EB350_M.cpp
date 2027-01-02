@@ -1,20 +1,22 @@
-struct G164Rc_006EB350 { unsigned l, t, r, b; };
-struct G164Q_006EB350 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual bool M30(unsigned a, unsigned b); };
-struct G164P_006EB350 {
-    char unknown_0x00[0x2c]; G164Q_006EB350 *q;
-    void Exp_006eae20(G164Rc_006EB350 *r);
-    void Exp_006eafd0(G164Rc_006EB350 *r);
-    void Exp_006eb230(G164Rc_006EB350 *r);
-    bool CellChanged(unsigned a, unsigned b, unsigned c, unsigned d);
-};
+#include "cISC4ZoneManager.h"
+#include "cSC4PowerSimulator.h"
+
 #pragma code_seg(".text$006EB350")
-bool G164P_006EB350::CellChanged(unsigned a, unsigned b, unsigned c, unsigned d)
+bool cSC4PowerSimulator::CellChanged(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
-    G164Rc_006EB350 r;
-    r.l = a; r.r = c; r.t = b; r.b = d;
-    Exp_006eae20(&r);
-    if (q->M30(a, b)) { Exp_006eafd0(&r); Exp_006eb230(&r); return true; }
-    Exp_006eb230(&r);
-    return true;
+	SC4Rect<int32_t> cells;
+	cells.left = left;
+	cells.right = right;
+	cells.top = top;
+	cells.bottom = bottom;
+	ExpandRectToIncludeNeighborhood(cells);
+	if ((int8_t)zoneManager->GetZoneType(left, top))   // only the low byte is tested
+	{
+		SetWireBits(cells);
+		AddChangedCells(cells);
+		return true;
+	}
+	AddChangedCells(cells);
+	return true;
 }
 #pragma code_seg()

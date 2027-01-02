@@ -1,34 +1,26 @@
 #include <list>
 #include <new>
 #include <stddef.h>
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4PowerLineOccupant.h"
 #include "cRZAutoRefCount.h"
 #include "cSC4PowerPoleOccupant.h"
-#include "cISC4Occupant.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cSC4PowerSimulator.h"
 
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006EDDA0;
-struct cISC4OccupantManager_006EDDA0
-{
-	virtual void vfn_0x00_006EDDA0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c_006EDDA0(); virtual void vfn_0x10_006EDDA0(); virtual void vfn_0x14_006EDDA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EDDA0();
-	virtual void vfn_0x20_006EDDA0(); virtual void vfn_0x24_006EDDA0(); virtual void vfn_0x28_006EDDA0(); virtual void vfn_0x2c_006EDDA0(); virtual void vfn_0x30_006EDDA0(); virtual void vfn_0x34_006EDDA0(); virtual void vfn_0x38_006EDDA0(); virtual void vfn_0x3c_006EDDA0();
-	virtual void vfn_0x40_006EDDA0(); virtual void vfn_0x44_006EDDA0(); virtual void vfn_0x48_006EDDA0(); virtual void vfn_0x4c_006EDDA0(); virtual void vfn_0x50_006EDDA0();
-	virtual void RemoveOccupant(cISC4Occupant *occupant, int flags, int unknown);   // +0x54
-	virtual void vfn_0x58_006EDDA0(); virtual void vfn_0x5c_006EDDA0();
-	virtual void vfn_0x60_006EDDA0(); virtual void vfn_0x64_006EDDA0(); virtual void vfn_0x68_006EDDA0(); virtual void vfn_0x6c_006EDDA0(); virtual void vfn_0x70_006EDDA0(); virtual void vfn_0x74_006EDDA0(); virtual void vfn_0x78_006EDDA0(); virtual void vfn_0x7c_006EDDA0();
-	virtual void vfn_0x80_006EDDA0(); virtual void vfn_0x84_006EDDA0(); virtual void vfn_0x88_006EDDA0(); virtual void vfn_0x8c_006EDDA0(); virtual void vfn_0x90_006EDDA0(); virtual void vfn_0x94_006EDDA0(); virtual void vfn_0x98_006EDDA0(); virtual void vfn_0x9c_006EDDA0();
-	virtual bool GetOccupants(OccupantList_006EDDA0 *list, const int *cellMin, const int *cellMax, void *filter, int maxCount);   // +0xa0
-};
-extern cISC4OccupantManager_006EDDA0 *gOccupantManager_006EDDA0;   // 0xB43D0C
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList;
+extern cISC4OccupantManager *gOccupantManager_00B43D0C;
+
 #pragma code_seg(".text$006EDDA0")
-void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *cellMax)
+void cSC4PowerSimulator::DoTerrainHeightsChanged(int32_t *firstCell, int32_t *lastCell)
 {
-	cRZAutoRefCount<cISC4OccupantManager_006EDDA0> manager_006EDDA0(gOccupantManager_006EDDA0);
-	OccupantList_006EDDA0 occupants;
-	if (manager_006EDDA0->GetOccupants(&occupants, cellMin, cellMax, 0, -1))
+	cRZAutoRefCount<cISC4OccupantManager> manager(gOccupantManager_00B43D0C);
+	OccupantList occupants;
+	if (manager->GetOccupantsByStandardCityCells(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), reinterpret_cast<SC4Point<int32_t> *>(firstCell), reinterpret_cast<SC4Point<int32_t> *>(lastCell), static_cast<cISC4OccupantFilter *>(0), -1))
 	{
-		OccupantList_006EDDA0::iterator end = occupants.end();
-		for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
+		OccupantList::iterator end = occupants.end();
+		for (OccupantList::iterator it = occupants.begin(); it != end; ++it)
 		{
 			cISC4Occupant *occupant = *it;
 			cISC4PowerPoleOccupant *pole;
@@ -37,20 +29,20 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 				bool inside = false;
 				int x, z;
 				pole->GetCell(x, z);
-				if (x >= cellMin[0] && x <= cellMax[0] && z >= cellMin[1] && z <= cellMax[1])
+				if (x >= firstCell[0] && x <= lastCell[0] && z >= firstCell[1] && z <= lastCell[1])
 				{
 					pole->BreakAllConnectionsAtDestination(true);
 					inside = true;
 				}
 				pole->Release();
 				if (inside)
-					manager_006EDDA0->RemoveOccupant(occupant, 1, 0);
+					manager->RemoveOccupant(occupant, 1, 0);
 			}
 		}
 	}
 	std::list<cISC4PowerLineOccupant *> lines;
-	OccupantList_006EDDA0::iterator end = occupants.end();
-	for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
+	OccupantList::iterator end = occupants.end();
+	for (OccupantList::iterator it = occupants.begin(); it != end; ++it)
 	{
 		cISC4Occupant *occupant = *it;
 		cISC4PowerLineOccupant *line;

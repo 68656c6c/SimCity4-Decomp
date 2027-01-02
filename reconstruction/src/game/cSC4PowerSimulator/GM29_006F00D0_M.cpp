@@ -1,12 +1,10 @@
-void *g29New(unsigned);
-struct G29B_006F00D0 { G29B_006F00D0 *Ctor(); };
+#include "cSC4PowerSimulator.h"
+
+// Name is ours.
+
 #pragma code_seg(".text$006F00D0")
-char *g29Make006F00D0()
+cSC4PowerSimulator *CreatePowerSimulator()
 {
-	G29B_006F00D0 *p = (G29B_006F00D0 *)g29New(0x3c8);
-	if (p) {
-		return (char *)p->Ctor();
-	}
-	return 0;
+	return new cSC4PowerSimulator;
 }
 #pragma code_seg()

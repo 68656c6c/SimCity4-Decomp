@@ -3,40 +3,23 @@
 #include <new>
 #include <stddef.h>
 #include <vector>
-#include "cRZAutoRefCount.h"
-#include "cS3DVector3.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4City.h"
+#include "cISC4NeighborDeal.h"
+#include "cISC4NeighborsSimulator.h"
 #include "cISC4Occupant.h"
 #include "cISC4PowerSimulator.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
-#include "cISC4NeighborDeal.h"
+#include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cSC4PowerSimulator.h"
 #include "SC4Rect.h"
 
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006EE110;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList;
 
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0C_006EE110();
-	virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110(); virtual void vfn_0x1C_006EE110();
-	virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110(); virtual void vfn_0x28_006EE110(); virtual void vfn_0x2C_006EE110();
-	virtual void vfn_0x30_006EE110();
-	virtual void vfn_0x34_006EE110();
-	virtual void vfn_0x38_006EE110();
-	virtual void vfn_0x3C_006EE110();
-	virtual void vfn_0x40_006EE110();
-	virtual void vfn_0x44_006EE110();
-	virtual void vfn_0x48_006EE110(); virtual void vfn_0x4C_006EE110(); virtual void vfn_0x50_006EE110(); virtual void vfn_0x54_006EE110();
-	virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110(); virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110();
-	virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110(); virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110();
-	virtual void FindDeals(uint32_t type, DealList_006EE110 *consumers);   // +0x78
-};
-
-
-void ClearCellBits_006EE110(uint32_t *bits, int pitch);                                                         // 0x00603E00
-int FloodFillCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, int maxSteps, int *minZ, int *maxZ);  // 0x00604570
-bool TestCellBits_006EE110(const uint32_t *bits, int pitch, const SC4Rect<int32_t> *rect);                             // 0x00604350
-void CopyCellBits_006EE110(uint32_t *bits, const uint32_t *source, int pitch, const SC4Rect<int32_t> *rect);           // 0x00604440
+void Bit1_Clear(uint32_t *bits, int pitch);   // 0x00603E00
+int Bit1_SelectionGrow(uint32_t *bits, const uint32_t *source, int pitch, int maxSteps, int *minZ, int *maxZ);   // 0x00604570
+bool Bit1_RectTestAny(const uint32_t *bits, int pitch, const SC4Rect<int32_t> *rect);   // 0x00604350
+void Bit1_RectOr(uint32_t *bits, const uint32_t *source, int pitch, const SC4Rect<int32_t> *rect);   // 0x00604440
 
 // Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
 class cRandomCellIterator_006EE110
@@ -107,74 +90,27 @@ private:
 	int mStep_006EE110;                      // +0x2C
 };
 
-struct cPowerPlantEntry_006EE110 { int state; cISC4Occupant *plant; };
-struct cPowerPeriod_006EE110 { int field_0x00, field_0x04, field_0x08, field_0x0C, field_0x10, field_0x14, field_0x18, field_0x1C, field_0x20, field_0x24; };
-
-enum { kPeriods = 12 };
-
-class cSC4PowerSimulator_006EE110 : public cISC4PowerSimulator
-{
-public:
-	void UpdatePowerGrid(uint32_t x, int z);
-
-private:
-	uint32_t GetCurrentPowerProduced_006EE110(cISC4Occupant *plant);                     // 0x006EB1C0
-	bool IsNeighborConnectedToCurrentGrid_006EE110(cISC4RegionalCity *neighbor, bool notify, bool mark);    // 0x006EDB40
-	void SetPlantUsage_006EE110(uint32_t used, uint32_t capacity);                       // 0x006EBC10
-
-	// same index arithmetic as the test in 0x006EDB40
-	bool IsCellInCurrentGrid_006EE110(int x, int z)
-	{
-		int index = (mCity->CellCountX() / 32) * z + ((uint32_t)x >> 5);
-		return (mCurrentGrid[index] & (1 << (x & 31))) != 0;
-	}
-
-	char pad_0x04[0x10];
-	bool mbInitialized;                      // +0x14
-	cISC4City *mCity;                        // +0x18
-	char pad_0x1C[0x14];
-	cISC4OccupantManager *mOccupantManager;  // +0x30
-	char pad_0x34[4];
-	int mPeriod;                             // +0x38
-	int mProduced;                           // +0x3C
-	int mConsumed;                           // +0x40
-	int mLocalConsumed;                      // +0x44
-	int mExported;                           // +0x48
-	int mCellDemand;                         // +0x4C
-	char pad_0x50[0x1c];
-	int mPoweredCellCount;                   // +0x6C
-	char pad_0x70[0x14];
-	std::vector<std::vector<short> > mCellConsumption;  // +0x84
-	cPowerPeriod_006EE110 mHistory[kPeriods + 1];     // +0x90
-	std::list<cPowerPlantEntry_006EE110> mPlants;     // +0x298
-	char pad_0x29C[0x10];
-	float mConsumptionScale;                 // +0x2AC
-	char pad_0x2B0[0x14];
-	uint32_t *mCurrentGrid;                  // +0x2C4
-	uint32_t *mWireCells;                    // +0x2C8
-	char pad_0x2CC[4];
-	uint32_t *mPoweredCells;                 // +0x2D0
-};
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal> > StandardDealList;   // what cISC4NeighborsSimulator.h declares
 
 #pragma code_seg(".text$006EE110")
-void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
+void cSC4PowerSimulator::UpdatePowerGrid(uint32_t x, uint32_t z)
 {
-	ClearCellBits_006EE110(mCurrentGrid, mCity->CellCountX());
-	mCurrentGrid[(mCity->CellCountX() / 32) * z + (x >> 5)] |= 1 << (x & 31);
+	Bit1_Clear(currentGridBits, city->CellCountX());
+	currentGridBits[(city->CellCountX() / 32) * z + (x >> 5)] |= 1 << (x & 31);
 
 	int minZ = z;
 	int maxZ = z + 1;
-	FloodFillCellBits_006EE110(mCurrentGrid, mWireCells, mCity->CellCountX(), 600, &minZ, &maxZ);
+	Bit1_SelectionGrow(currentGridBits, wireBits, city->CellCountX(), 600, &minZ, &maxZ);
 	if (minZ > maxZ)
 	{
 		minZ = z;
 		maxZ = z + 1;
 	}
-	if (maxZ >= mCity->CellCountZ())
-		maxZ = mCity->CellCountZ() - 1;
+	if (maxZ >= city->CellCountZ())
+		maxZ = city->CellCountZ() - 1;
 
 	uint32_t produced = 0;
-	for (std::list<cPowerPlantEntry_006EE110>::iterator it = mPlants.begin(), end = mPlants.end(); it != end; ++it)
+	for (std::list<PowerPlantNode>::iterator it = powerPlants.begin(), end = powerPlants.end(); it != end; ++it)
 	{
 		if ((*it).state == 0)
 		{
@@ -185,42 +121,42 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 			PositionToCell(minimum.x, minimum.z, left, top);
 			PositionToCell(maximum.x, maximum.z, right, bottom);
 			SC4Rect<int32_t> rect(left, top, right, bottom);
-			if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &rect))
+			if (Bit1_RectTestAny(currentGridBits, city->CellCountX(), &rect))
 			{
-				produced += GetCurrentPowerProduced_006EE110(plant);
+				produced += GetCurrentPowerProduced(plant);
 				(*it).state = 1;
 			}
 		}
 	}
-	mProduced += produced;
+	currentProduction += produced;
 
 	int demand = 0;
-	DealList_006EE110 consumers;
-	mOccupantManager->FindDeals(0x4773ffe0, &consumers);
-	DealList_006EE110::iterator it;   // one variable for the three loops: they share the slot at +0x10
+	DealList consumers;
+	neighborsSimulator->FindDeals(0x4773ffe0, reinterpret_cast<StandardDealList &>(consumers));
+	DealList::iterator it;   // one variable for the three loops: they share the slot at +0x10
 	for (it = consumers.begin(); it != consumers.end(); ++it)
 	{
 		cISC4NeighborDeal *deal = *it;
 		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
-		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, true, false))
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid(neighbor, true, false))
 			demand += deal->GetAmount() - deal->GetAmountUsed();
 	}
 
 	uint32_t supply = demand - (uint32_t)(produced * -1.1f);
-	uint32_t available = (uint32_t)(supply / mConsumptionScale);
+	uint32_t available = (uint32_t)(supply / consumptionFactor.value);
 
-	DealList_006EE110 importers;
-	mOccupantManager->FindDeals(0x4773ffe1, &importers);
+	DealList importers;
+	neighborsSimulator->FindDeals(0x4773ffe1, reinterpret_cast<StandardDealList &>(importers));
 	for (it = importers.begin(); it != importers.end(); ++it)
 	{
 		cISC4NeighborDeal *deal = *it;
 		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
-		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, false, available > 0))
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid(neighbor, false, available > 0))
 		{
 			int amount = std::min<int>(available, deal->GetAmount() - deal->GetAmountUsed());
 			if (amount > 0)
 			{
-				mExported += amount;
+				currentExport += amount;
 				available -= amount;
 				deal->SetAmountUsed(deal->GetAmountUsed() + amount);
 			}
@@ -232,7 +168,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	// the grid is served in random order, in tiles_006EE110 of 8 x 8 cells
 	SC4Rect<int32_t> tileArea;
 	tileArea.left = 0;
-	tileArea.right = (uint32_t)mCity->CellCountX() / 8 - 1;
+	tileArea.right = (uint32_t)city->CellCountX() / 8 - 1;
 	tileArea.top = (uint32_t)minZ / 8;
 	tileArea.bottom = (uint32_t)maxZ / 8;
 	cRandomCellIterator_006EE110 tiles_006EE110(tileArea, false);
@@ -241,7 +177,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	while (tiles_006EE110.GetNext(&tileX, &tileZ))
 	{
 		SC4Rect<int32_t> tile(tileX * 8, tileZ * 8, tileX * 8 + 7, tileZ * 8 + 7);
-		if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &tile))
+		if (Bit1_RectTestAny(currentGridBits, city->CellCountX(), &tile))
 		{
 			uint32_t consumption = 0;
 			int cellCount = 0;
@@ -249,9 +185,9 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 			{
 				for (int cellZ = tile.top; cellZ <= tile.bottom; ++cellZ)
 				{
-					if (IsCellInCurrentGrid_006EE110(cellX, cellZ))
+					if (IsCellInCurrentGrid(cellX, cellZ))
 					{
-						short cellConsumption = mCellConsumption[cellX][cellZ];
+						short cellConsumption = consumptionMap[cellX][cellZ];
 						if (cellConsumption > 0)
 						{
 							consumption += cellConsumption;
@@ -261,11 +197,11 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 				}
 			}
 			bool served = available > 0 && consumption <= available;
-			mCellDemand += consumption;
+			currentDemand += consumption;
 			if (served)
 			{
-				CopyCellBits_006EE110(mPoweredCells, mCurrentGrid, mCity->CellCountX(), &tile);
-				mPoweredCellCount += cellCount;
+				Bit1_RectOr(newPoweredBits, currentGridBits, city->CellCountX(), &tile);
+				poweredConsumerCount += cellCount;
 				available -= consumption;
 			}
 			else
@@ -275,23 +211,23 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	if (overloaded)
 		available = 0;
 
-	uint32_t unused = (uint32_t)(available * mConsumptionScale);
-	mConsumed += supply - unused;
+	uint32_t unused = (uint32_t)(available * consumptionFactor.value);
+	currentConsumption += supply - unused;
 	int used = supply - unused;
 
-	mOccupantManager->FindDeals(0x4773ffe0, &consumers);
+	neighborsSimulator->FindDeals(0x4773ffe0, reinterpret_cast<StandardDealList &>(consumers));
 	for (it = consumers.begin(); it != consumers.end(); ++it)
 	{
 		cISC4NeighborDeal *deal = *it;
 		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
-		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, false, false))
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid(neighbor, false, false))
 		{
 			int amount = std::min(used, deal->GetAmount() - deal->GetAmountUsed());
-			mLocalConsumed += amount;
+			currentImport += amount;
 			used -= amount;
 			deal->SetAmountUsed(deal->GetAmountUsed() + amount);
 		}
 	}
-	SetPlantUsage_006EE110(used, std::max<int>(produced, used));
+	MarkPowerPlantsAsVisited(used, std::max<int>(produced, used));
 }
 #pragma code_seg()

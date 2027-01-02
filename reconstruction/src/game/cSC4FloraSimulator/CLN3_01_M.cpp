@@ -1,3 +1,7 @@
+#include "cISC4BudgetSimulator.h"
+#include "cISC4Occupant.h"
+#include "cSC4PowerSimulator.h"
+
 struct G119_N_0040EB00_004E3F80 { int color_004E3F80; G119_N_0040EB00_004E3F80 *parent_004E3F80; G119_N_0040EB00_004E3F80 *left_004E3F80; G119_N_0040EB00_004E3F80 *right_004E3F80; };
 struct G119_T_0040EB00_004E3F80 {
     G119_N_0040EB00_004E3F80 *head_004E3F80; int count_004E3F80;
@@ -1353,23 +1357,18 @@ bool G128P_004A2E10_00697E70::Valid_00697E70(unsigned k_00697E70)
 }
 
 
-struct G140U_Occ_006DA640_006EB2F0 { virtual void x0_006EB2F0(); virtual void x1_006EB2F0(); virtual void x2_006EB2F0(); virtual void x3_006EB2F0(); virtual void x4_006EB2F0(); virtual void x5_006EB2F0(); virtual unsigned GetId_006EB2F0(); };
-struct G140U_Svc_006DA640_006EB2F0 { virtual void x0_006EB2F0(); virtual void x1_006EB2F0(); virtual void x2_006EB2F0(); virtual void x3_006EB2F0(); virtual void x4_006EB2F0(); virtual void x5_006EB2F0(); virtual void x6_006EB2F0(); virtual void x7_006EB2F0(); virtual void x8_006EB2F0(); virtual void x9_006EB2F0(); virtual void x10_006EB2F0(); virtual void x11_006EB2F0(); virtual void x12_006EB2F0(); virtual void x13_006EB2F0(); virtual void x14_006EB2F0(); virtual void x15_006EB2F0(); virtual void x16_006EB2F0(); virtual void x17_006EB2F0(); virtual void x18_006EB2F0(); virtual void x19_006EB2F0(); virtual void x20_006EB2F0(); virtual void x21_006EB2F0(); virtual void x22_006EB2F0(); virtual void x23_006EB2F0(); virtual void x24_006EB2F0(); virtual void x25_006EB2F0(); virtual void x26_006EB2F0(); virtual void x27_006EB2F0(); virtual void x28_006EB2F0(); virtual void x29_006EB2F0(); virtual void x30_006EB2F0(); virtual void x31_006EB2F0(); virtual void x32_006EB2F0(); virtual void x33_006EB2F0(); virtual void x34_006EB2F0(); virtual void x35_006EB2F0(); virtual void x36_006EB2F0(); virtual void x37_006EB2F0(); virtual void x38_006EB2F0(); virtual void x39_006EB2F0(); virtual void x40_006EB2F0(); virtual void x41_006EB2F0(); virtual void x42_006EB2F0(); virtual void x43_006EB2F0(); virtual void x44_006EB2F0(); virtual void x45_006EB2F0(); virtual void x46_006EB2F0(); virtual void x47_006EB2F0(); virtual void x48_006EB2F0(); virtual void x49_006EB2F0(); virtual void x50_006EB2F0(); virtual bool Lookup_006EB2F0(unsigned,unsigned,void*); };
-struct G140U_Buf_006DA640_006EB2F0 { unsigned w_006EB2F0[8]; };
-struct G140U_Out_006DA640_006EB2F0 { unsigned a_006EB2F0, b_006EB2F0; };
-extern G140U_Svc_006DA640_006EB2F0 *DAT_00b43d64_006EB2F0;
-struct G140U_Sim_006DA640_006EB2F0 { bool GetMonthlyPowerGenerationCost(G140U_Occ_006DA640_006EB2F0 *o_006EB2F0, G140U_Out_006DA640_006EB2F0 *out_006EB2F0); };
+extern cISC4BudgetSimulator *gBudgetSimulator_00B43D64;
 #pragma code_seg(".text$006EB2F0")
-bool G140U_Sim_006DA640_006EB2F0::GetMonthlyPowerGenerationCost(G140U_Occ_006DA640_006EB2F0 *o_006EB2F0, G140U_Out_006DA640_006EB2F0 *out_006EB2F0)
+bool cSC4PowerSimulator::GetMonthlyPowerGenerationCost(cISC4Occupant *occupant, int64_t &cost)
 {
-    G140U_Buf_006DA640_006EB2F0 buf_006EB2F0;
-    unsigned id_006EB2F0 = o_006EB2F0->GetId_006EB2F0();
-    if (DAT_00b43d64_006EB2F0->Lookup_006EB2F0((buf_006EB2F0.w_006EB2F0[7] = 0, id_006EB2F0), 0xca58e540, &buf_006EB2F0)) {
-        out_006EB2F0->a_006EB2F0 = buf_006EB2F0.w_006EB2F0[4];
-        out_006EB2F0->b_006EB2F0 = buf_006EB2F0.w_006EB2F0[5];
-        return true;
-    }
-    return false;
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
+	cISC4BudgetSimulator::BudgetItem item;
+	if (gBudgetSimulator_00B43D64->GetBudgetItemForPurpose(properties, 0xca58e540, item))
+	{
+		cost = item.cost;
+		return true;
+	}
+	return false;
 }
 
 
