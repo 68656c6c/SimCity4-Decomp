@@ -7,7 +7,7 @@ R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@D@_STL@@QAE@XZ
-R ?AsPPVoid@?$cRZAutoRefCount@VcI206077D2_0043EC30@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4AdviceSubject@@@@QAEPAPAXXZ
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@

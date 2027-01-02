@@ -7313,3 +7313,37 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	0077BEC0	cSC4SubBudgetWindow_0077BEC0::SetEmptyWindow	cSC4SubBudgetWindow::SetEmptyWindow	cSC4SubBudgetWindow::SetEmptyWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	00786690	cSC4SubBudgetWindow_00786690::initIndividualBudget	cSC4SubBudgetWindow::initIndividualBudget	cSC4SubBudgetWindow::initIndividualBudget	unique text or constant	likely	0.953	4.cf51.3
 2027-01-02	0078B120	cSC4SubBudgetWindow_0078B120::on_button_activated	cSC4SubBudgetWindow::on_button_activated	cSC4SubBudgetWindow::on_button_activated	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004187B0	G74Q_Adv_004187B0::Fn	cSC4AdvisorSystem::startAdvisorWindow	cSC4AdvisorSystem::startAdvisorWindow	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	00418810	H1::ShowAdvisorWindow	cSC4AdvisorSystem::IsAdvisorWindowVisible	cSC4AdvisorSystem::ShowAdvisorWindow	calls or slot order, class fits neighbours	none		4.cf51.3
+2027-01-02	00418820	cOwner_00418820::FUN_00418820	cSC4AdvisorSystem::ShowAdvisorWindow	cSC4AdvisorSystem::ShowAdvisorWindow	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	00418830	cOwner_00418830::Foo	cSC4AdvisorSystem::HideAdvisorWindow	cSC4AdvisorSystem::HideAdvisorWindow	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	00418840	GM23T_00418840::F	cSC4AdvisorSystem::RemoveWinProcs	cSC4AdvisorSystem::IsAdvisorWindowVisible	archive pair, other name proposed	none		4.cf51.3
+2027-01-02	00418870	G148_C_00418870_00418870::F	cSC4AdvisorSystem::SetGlobalValue	cSC4AdvisorSystem::SetGlobalValue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	00418C80	G175_T_00418C80::F	cSC4AdvisorSystem::simulate_all_advisors	cSC4AdvisorSystem::simulate_all_advisors	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00419BC0	cSC4AdvisorSystem_00419BC0::RemoveAdvisor	cSC4AdvisorSystem::RemoveAdvisor	cSC4AdvisorSystem::RemoveAdvisor	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0041B220	d26Make_0041B220	GZCOM_CreatecSC4AdvisorSystem	GZCOM_CreatecSC4AdvisorSystem	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0041B370	cSC4AdvisorSystem_0041B370::SubscribeToEvent	cSC4AdvisorSystem::SubscribeToEvent	cSC4AdvisorSystem::SubscribeToEvent	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0041B3A0	cSC4AdvisorSystem_0041B3A0::init_advice_popup_priority_thresholds	cSC4AdvisorSystem::init_advice_popup_priority_thresholds	cSC4AdvisorSystem::init_advice_popup_priority_thresholds	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	004F51E0	G67_004F51E0::F	cSC4AudioScapeManager::InsertInstance	cSC4AudioScapeManager::InsertInstance	interface header, the others name another slot	likely		4.cf51.3
+2027-01-02	004F5520	RunningAverage_004F5520::Add	tGroup::CenterAddPosition	tGroup::CenterAddPosition	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004F55A0	S004F55A0_004F55A0::F	tGroup::CenterRemovePosition		nothing	none		4.cf51.3
+2027-01-02	004F5610	FUN_004f5610	_PostStart	PostStart	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004F5700	cSC4AudioScapeManager_004F5700::Shutdown	cSC4AudioScapeManager::Shutdown	cSC4AudioScapeManager::Shutdown	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	004F5860	IsUnused_004F5860	cSC4AudioScapeManager::IsNewInstance	cSC4AudioScapeManager::_IsUniqueInstance	plain function, similar body, class fits neighbours	none		4.cf51.3
+2027-01-02	004F5900	S_004F5900::F	tGroup::UpdatePositions	tGroup::UpdatePositions	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004F5970	L388j_004F5970::F	tGroup::IsPlaying		nothing	none		4.cf51.3
+2027-01-02	004F5A20	cSC4AudioScapeManager_004F5A20::UnregisterLayerSound	cSC4AudioScapeManager::UnregisterLayerSound	cSC4AudioScapeManager::UnregisterLayerSound	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	004F5AB0	G37C6::Clr	tLayer::UnregisterAllSounds	tLayer::UnregisterAllSounds	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004F5AF0	S_004F5AF0::F	tGroup::_Stop	tGroup::_Stop	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004F5B80	S_4F5B80_004F5B80::Clear	tGroup::StopAllSounds	tGroup::StopAllSounds	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004F5BF0	Obj5BF0::F	tGroup::RemoveAllInstances	tGroup::RemoveAllInstances	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004F5C70	G65C_004F5C70::Remove	tGroup::RemoveInstance	tGroup::RemoveInstance	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004F5F20	cSC4AudioScapeManager_004F5F20::PurgeScapes	tLayer::Clear	tLayer::Clear	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004F6050	tGroup_004F6050::AddInstance	tGroup::_Start		nothing	none		4.cf51.3
+2027-01-02	004F6620	cSC4AudioScapeManager_004F6620::ClearAllLayers	cSC4AudioScapeManager::ClearAllLayers	cSC4AudioScapeManager::ClearAllLayers	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	004F6AB0	F_004f6ab0_004F6AB0	cSC4AudioScapeManager::_UpdateLayerGroup		nothing	none		4.cf51.3
+2027-01-02	004F6B30	cSC4AudioScapeManager_004F6B30::RemoveInstance	cSC4AudioScapeManager::RemoveInstance	cSC4AudioScapeManager::RemoveInstance	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	004F6C80	cSC4AudioScapeManager_004F6C80::AddSource	cSC4AudioScapeManager::_AddInstanceToCorrectGroup	cSC4AudioScapeManager::_AddInstanceToCorrectGroup	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004F6E60	cSC4AudioScapeManager_004F6E60::GetClusteredPositions	cSC4AudioScapeManager::_GetDistributedGroupPositionsAvg	cSC4AudioScapeManager::_GetDistributedGroupPositionsAvg	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	004F7300	cSC4AudioScapeManager_004F7300::InsertInstance	cSC4AudioScapeManager::InsertInstance	cSC4AudioScapeManager::InsertInstance	both Mac pairings and header	certain		4.cf51.3
+2027-01-02	004F7510	cSC4AudioScapeManager_004F7510::UpdateInstance	cSC4AudioScapeManager::UpdateInstance	cSC4AudioScapeManager::UpdateInstance	one Mac pairing and header	likely	0.957	4.cf51.3

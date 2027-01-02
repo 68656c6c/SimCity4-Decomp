@@ -8,7 +8,7 @@
 class cTablePropertyReader
 {
 public:
-	// The constructor is 0x004084E0. Its body stands here, not expanded, so that cl knows the reader does not escape and may keep mLua in a
+	// codegen-only: the constructor is 0x004084E0. Its body stands here, not expanded, so that cl knows the reader does not escape and may keep mLua in a
 	// register.
 	__declspec(noinline) cTablePropertyReader(cISCLua *lua, const char *tableName, int row)
 		: mTop(lua->GetTop()), mRow(row), mLua(lua), mValid(false)

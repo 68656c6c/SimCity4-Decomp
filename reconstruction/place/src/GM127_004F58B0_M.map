@@ -3,9 +3,9 @@ R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
 R ??1?$allocator@D@_STL@@QAE@XZ
-R ??1?$_List_base@PAUEnt_004F7850@@V?$allocator@PAUEnt_004F7850@@@_STL@@@_STL@@QAE@XZ
-R ??1?$_List_base@PAUtLayerSound_004F5E30@@V?$allocator@PAUtLayerSound_004F5E30@@@_STL@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAUtGroup@cSC4AudioScapeManager@@V?$allocator@PAUtGroup@cSC4AudioScapeManager@@@_STL@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAUtSoundDef@cSC4AudioScapeManager@@V?$allocator@PAUtSoundDef@cSC4AudioScapeManager@@@_STL@@@_STL@@QAE@XZ
 R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
-R ??_7RZS_004F7850@@6B@
+R ??_7cRZString@@6B@
