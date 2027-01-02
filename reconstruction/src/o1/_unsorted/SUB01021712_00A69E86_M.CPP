@@ -1,13 +1,8 @@
 // flags: o1
-// Plain text, no artificial part. Not a match. Left are only the two places where the original has inline assembly: the byte
-// swap in ReadBits (the value goes through a stack slot first) and the fistp of a word (00A6A192).
-// With RZSwap32Result of sc4_asm.h and a 16-bit RoundToInt there, this text is byte-identical (see the note on 00A69E86).
-// RoundToShort stands for the fistp; it gives the same results, in other instructions.
 // Origin: resembles the Layer III decode function of the maplay MP3 decoder (GPL-2.0-or-later); written from the binary, not compared with its source.
 #include <stddef.h>
-#include <stdlib.h>
+#include "sc4_asm.h"
 #include <mmintrin.h>
-#pragma intrinsic(_byteswap_ulong)
 
 // Ring buffer that holds the main data of the last frames.
 struct MpegBitReservoir {
@@ -82,7 +77,7 @@ extern int g_useMmx_00BB46C4;
 __forceinline unsigned MpegDecoder::ReadBits(int count)
 {
     unsigned long word = *reinterpret_cast<const unsigned long *>(data + (bitPos >> 3));
-    word = _byteswap_ulong(word);
+    word = RZSwap32Result(word);
     int shift = -count - (bitPos & 7);
     unsigned value = (word >> shift) & g_bitMask_00AF3560[count];
     bitPos += count;
@@ -98,25 +93,6 @@ __forceinline void MpegBitReservoir::PutByte(unsigned value)
 __forceinline unsigned MpegBitReservoir::BitsRead() const
 {
     return pos * 8 - bitsLeft;
-}
-
-union FloatBits {
-    float value;
-    unsigned bits;
-    short low;
-};
-
-// Rounds to the nearest integer (ties to even). Like the FPU's 16-bit integer
-// store, it gives -32768 for a value that does not fit.
-__forceinline short RoundToShort(float value)
-{
-    FloatBits sample, rounded;
-    sample.value = value;
-    // Adding 1.5 * 2^23 leaves the integer in the low bits of the mantissa.
-    rounded.value = value + 12582912.0f;
-    if ((sample.bits & 0x7fffffff) >= 0x47000000)  // 32768.0f
-        return -32768;
-    return rounded.low;
 }
 
 // Decodes the current Layer III frame to interleaved PCM at out. Returns 0, or
@@ -217,7 +193,3 @@ int MpegDecoder::DecodeLayer3(short *out)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: 68656c6c; model claude-opus-5-6
-// improves: 00A69E86
-// cleaner: the work arrays of a granule stand in the granule loop, which gives the stack layout of the original

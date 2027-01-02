@@ -47,6 +47,18 @@ inline int RoundToInt(float value)
 	return result;
 }
 
+// RoundToInt with a 16-bit result: -32768 for a value that does not fit.
+inline short RoundToShort(float value)
+{
+	short result;
+	__asm
+	{
+		fld value
+		fistp result
+	}
+	return result;
+}
+
 // Reverse the byte order (between little and big endian). (_byteswap_ulong keeps the value in a register; the original
 // sends it through a stack slot.)
 inline unsigned RZSwap32(unsigned value)
@@ -121,6 +133,22 @@ inline int RoundToInt(float value)
 	if (rest > 0.5 || (rest == 0.5 && (result & 1)))
 		result++;
 	return result;
+}
+
+inline short RoundToShort(float value)
+{
+	union
+	{
+		float value;
+		unsigned bits;
+		short low;
+	} sample, rounded;
+	sample.value = value;
+	// Adding 1.5 * 2^23 leaves the integer in the low bits of the mantissa.
+	rounded.value = value + 12582912.0f;
+	if ((sample.bits & 0x7fffffff) >= 0x47000000)   // 32768.0f and above, infinities and NaN
+		return -32768;
+	return rounded.low;
 }
 
 inline unsigned RZSwap32(unsigned value)

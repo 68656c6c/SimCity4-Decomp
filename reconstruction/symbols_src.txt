@@ -39902,3 +39902,5 @@
 00000000 X ?gBitStream@nEAMad@@3PAGA  # src/Gimex/cmn/maddeca.cpp
 00000000 X ?gBitBuffer@nEAMad@@3IA  # src/Gimex/cmn/maddeca.cpp
 00000000 X ?gBitCount@nEAMad@@3HA  # src/Gimex/cmn/maddeca.cpp
+00000000 X ?DecodeLayer3@MpegDecoder@@QAEHPAF@Z  # src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
+00000000 X __real@46800000  # src/o1/_unsorted/SUB01021712_00A69E86_M.CPP

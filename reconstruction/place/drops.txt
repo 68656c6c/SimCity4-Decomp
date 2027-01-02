@@ -22102,6 +22102,7 @@ $L8431
 ?AnimateVehicle_00607C30@cSC4NetworkConstructionCrew_00607C30@@QAEXHPAXPAUCrew_00607C30@@@Z
 ?AnimateWater@cSTESurfaceWater@@QAEXXZ
 ?AnnounceMoveIn@cSC4MySim@@UAEXXZ
+?Antialias@MpegDecoder@@QAEXHHPAM@Z
 ?Antialias@cMp3Decoder_00A69889@@QAEXHHPAM@Z
 ?AnyPlaying@SV@@QAE_NXZ
 ?App@S40@@QAEXPBD0PAD@Z
@@ -33035,6 +33036,7 @@ $L8431
 ?DecodeFrame@cSC4MadCowPlayerWin_00810690@@QAE_NI_N@Z
 ?DecodeFrame_0094A0E4@cMp3Decoder_0094A0E4@@QAEHPAF@Z
 ?DecodeHTTPCommandLine@cRZNetCommandGenerator_0081EBD0@@SGXPBVcRZString@@PAV2@@Z
+?DecodeLayer3@MpegDecoder@@QAEHPAF@Z
 ?DecodeLayer3_00A66B32@cMpegX_00A66B32@@QAEHH@Z
 ?DecodeMacroblock@nEAMad@@YAXPAH0H@Z
 ?DecodeMono@cStmRaw63@@QAE_NPAX0@Z
@@ -48879,6 +48881,7 @@ $L8431
 ?GetBit@MpegBitReservoir_00A69AD0@@QAEIXZ
 ?GetBit@cMpegBitReader_00A67541@@QAEIXZ
 ?GetBitmapBuffer@MySim859_0042BDB0@@QAE_NPAPAUIUnk859_0042BDB0@@@Z
+?GetBits@MpegBitReservoir@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A6832D@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A69AD0@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A69C99@@QAEII@Z
@@ -50940,6 +50943,7 @@ $L8431
 ?GetLowestOrHighestAreaAltitude@cSC4LotDeveloper@@UAEMABU?$SC4Rect@M@@_N1@Z
 ?GetLowestOrHighestAreaAltitude@cSC4LotDeveloper_006C5620_006C5620@@QAEMABU?$SC4Rect@H@@_N1@Z
 ?GetLsfScaleData_00A68AFB@cMp3Decoder_00A68AFB@@QAEXHH@Z
+?GetLsfScaleFactors@MpegDecoder@@QAEXHH@Z
 ?GetLsfScaleFactors@cMp3Decoder_00A68AFB@@QAEXHH@Z
 ?GetLua@cSCLua@@UAEPAVcLuaHost@@XZ
 ?GetLuaInterpreter@cSC4App@@UAEPAVcISCLua@@XZ
@@ -53855,7 +53859,9 @@ $L8431
 ?Hue2RGB98A9A0@@YAHMMM@Z
 ?Hue2RGB98A9A0_0098A9A0@@YAHMMM@Z
 ?Hue2RGB98A9A0_0098AA90@@YAHMMM@Z
+?HuffmanDecode@MpegDecoder@@QAEXHHPAHH@Z
 ?HuffmanDecode@MpegDecoder_00A69C99@@QAEXHHPAHH@Z
+?Hybrid@MpegDecoder@@QAEXHHPAM@Z
 ?Hybrid@MpegDecoder_00A69936@@QAEXHHPAM@Z
 ?I376r@@YAHH@Z
 ?I9ParseBool_00596630_00596630@@YA_NPBUI9Item_00596630_00596630@@@Z
@@ -64134,6 +64140,7 @@ $L8431
 ?ReadRoot@cGZPersistBinaryReader_00983A4F@@UAEXPAVcIGZPersistResource2_00983A4F@@PAVcIGZIStream@@@Z
 ?ReadSamples@cStmXA@@QAEIPAXI@Z
 ?ReadSamples_0086E740_0086E740@@YAHPAUDecodeStream_0086E740_0086E740@@HHPAH@Z
+?ReadScaleFactors@MpegDecoder@@QAEXHH@Z
 ?ReadScaleFactors@MpegDecoder_00A6832D@@QAEXHH@Z
 ?ReadScriptDataIntoGrid@cDbgWinX_008B2C80@@QAEXPAVcIGZWinGrid@@PAVcRZString@@@Z
 ?ReadSegment_0089AA77@@YAXPAUInputStream_0089AA77@@PAEJ@Z
@@ -66118,6 +66125,7 @@ $L8431
 ?ReoccupyBuilding@cSC4LotDeveloper@@UAE_NPAVcISC4Lot@@H@Z
 ?Reopen@cWinDrv77@@QAE_NXZ
 ?Reopen_008E1A70@cWinDrv77_008E1A70@@QAE_NXZ
+?Reorder@MpegDecoder@@QAEXPAMHH0@Z
 ?Reorder@cMp3Decoder_00A68EC5@@QAEXPAMHH0@Z
 ?RepaintForObliterationProgress@cProg_00777220@@QAEXXZ
 ?Repair@cSC4NeighborConnection_006CF250@@QAEXI@Z
@@ -66604,6 +66612,7 @@ $L8431
 ?Rewind@cStmX@@UAE_NXZ
 ?RewindBits@MpegBitReservoir_00A69C99@@QAEXI@Z
 ?RewindBits@cMpegBitReader_00A67541_00A67579@@QAEXI@Z
+?RewindBytes@MpegBitReservoir@@QAEXI@Z
 ?Rewind_InputStream@@YAXPAUInputStream@@@Z
 ?Rewind_InputStream_0089AFD4@@YAXPAUInputStream_0089AFD4@@@Z
 ?Rgb24SwapRB@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
@@ -72731,9 +72740,11 @@ $L8431
 ?Sync@cSC4GraphsViewWinProc_0076CC80@@QAEXXZ
 ?SyncBars@cGZWinF2@@QAEXXZ
 ?SyncBars@cGZWinTreeView_009D354F@@QAEXXZ
+?Synth@MpegDecoder@@QAEXPAFPAM@Z
 ?Synth@MpegDecoder_00A6B918@@QAEXPAFPAM@Z
 ?Synth@cMp3Decoder_0094A0E4@@QAEHPAPAFH@Z
 ?Synth@cMp3Decoder_0094A5ED@@QAEHPAPAXI@Z
+?SynthMmx@MpegDecoder@@QAEXPAF0@Z
 ?SynthMmx@MpegDecoder@@QAEXPAFPBF@Z
 ?SynthesisMatrix@@YAXPAF0PBF@Z
 ?SystemBMP@Obj@@QAEPAXI@Z
@@ -85531,6 +85542,7 @@ $L8431
 ?g_unsetComponent_00B46874_0065C330@@3MA
 ?g_unsetComponent_00B4E658_007F6DF0@@3MA
 ?g_unset_b22c58_005888A0@@3MA
+?g_useMmx_00BB46C4@@3HA
 ?g_v3_b09904_004FCFE0@@3UV3_004FCFE0@@A
 ?g_v3_b09a04_004FCFE0@@3UV3_004FCFE0@@A
 ?g_valueC@@3IA
@@ -99363,6 +99375,7 @@ __real@45e10000
 __real@45fa0000
 __real@461c4000
 __real@462be000
+__real@46800000
 __real@46ea6000
 __real@46fffe00
 __real@4733426172c74d82

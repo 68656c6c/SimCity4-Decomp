@@ -4,7 +4,7 @@ rule	data-float-bits		29
 rule	data-image-address		203
 rule	decl-unused		20
 rule	fn-fastcall-member		449
-rule	hard-asm		337
+rule	hard-asm		338
 rule	hard-volatile		49
 rule	header-shape-macro		8
 rule	lib-open-private		44
@@ -17,7 +17,7 @@ rule	obj-static-guard		30
 rule	obj-this-adjust		878
 rule	obj-vtable-store		715
 rule	steer-wrapper		760
-rule	type-private-copy		26626
+rule	type-private-copy		26629
 rule	virt-by-offset		707
 rule	virt-filler		1508
 cell	00407000	1192	3.0
@@ -1512,7 +1512,7 @@ cell	00A64000	7606	32.0
 cell	00A66000	4861	15.0
 cell	00A67000	278	4.0
 cell	00A68000	1873	20.0
-cell	00A69000	1630	18.0
+cell	00A69000	2611	21.0
 cell	00A6A000	5716	1.0
 cell	00A6B000	3878	0.0
 cell	00A6C000	3403	9.0

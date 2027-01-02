@@ -463,3 +463,5 @@
 00A66A31 sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: header test
 00A66748 sc4_asm.h: SC4_CPUID_LEAF1_FEATURES (cpuid) MMX test
 00A6A25B guarded __asm in the source (MMX: pmaddwd, pmulhw) MpegDecoder::SynthMmx, MPEG audio synthesis window
+# 2 Jan 2027, approved by the owner:
+00A69E86 sc4_asm.h: RZSwap32Result, RoundToShort (bswap; fld, fistp word) MpegDecoder::DecodeLayer3

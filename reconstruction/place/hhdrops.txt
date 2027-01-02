@@ -19769,6 +19769,7 @@ $L8431
 ?AnimateCrane_005CE110@cSC4ConstructionOccupant_005CE110@@QAEXI@Z
 ?AnimateVehicle_00607C30@cSC4NetworkConstructionCrew_00607C30@@QAEXHPAXPAUCrew_00607C30@@@Z
 ?AnimateWater@cSTESurfaceWater@@QAEXXZ
+?Antialias@MpegDecoder@@QAEXHHPAM@Z
 ?App@S40@@QAEXPBD0PAD@Z
 ?App@S40_D440_0044D440@@QAEXPBD0PAD@Z
 ?Append600450@sBufApp@@QAEXPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@II@Z
@@ -29226,6 +29227,7 @@ $L8431
 ?DependentResource@cGZPersistSurveyorWriter@@UAEPAVcIGZPersistResource2@@I@Z
 ?DepthFunc@cGDriver@nSGLDX7@@UAEXI@Z
 ?DepthMask@cGDriver@nSGLDX7@@UAEX_N@Z
+?Dequantize@MpegDecoder@@QAEXPAMHHPAH@Z
 ?Describe@cGZSCImageConv@@UAE_NPAVtNameSink@@@Z
 ?DescribeBuilding@cSC4ViewInputControlQuery@@SAXPAVcISC4Occupant@@AAVcRZString@@@Z
 ?DescribeBuilding_004D5E30@@YAXPAVcISC4Occupant_004D5E30@@AAVcRZString@@@Z
@@ -38499,6 +38501,7 @@ $L8431
 ?GetBaseStaffEfficiency_006FD970@cSC4ResidentialSimulator_006FD970@@QAE?AUSC4Percentage@@PAVcISC4Occupant_006FD970@@_N@Z
 ?GetBirthDate@cSC4City@@UBEIXZ
 ?GetBit@MpegBitReservoir_00A69AD0@@QAEIXZ
+?GetBits@MpegBitReservoir@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A6832D@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A69AD0@@QAEII@Z
 ?GetBits@MpegBitReservoir_00A69C99@@QAEII@Z
@@ -39561,6 +39564,7 @@ $L8431
 ?GetLotWallEdgeFlags833f_005E3070@@YA_NPAUILot833f_005E3070@@MPAURect833f_005E3070@@PAHPAM@Z
 ?GetLot_006E96E0@cPortLot_006E96E0@@QAEPAULot_6E9_006E96E0@@XZ
 ?GetLsfScaleData_00A68AFB@cMp3Decoder_00A68AFB@@QAEXHH@Z
+?GetLsfScaleFactors@MpegDecoder@@QAEXHH@Z
 ?GetLua@cSCLua@@UAEPAVcLuaHost@@XZ
 ?GetM_007FFEF0@G231Cam_007D3D80_007D3D80@@QAEPAU1@XZ
 ?GetMainHWND@cGZFramework@@UAEPAUHWND__@@XZ
@@ -41186,6 +41190,8 @@ $L8431
 ?HtmlAssign_00907CCA@@YGXPAXPAVcHTMLElement@@@Z
 ?Hue2RGB98A9A0@@YAHMMM@Z
 ?Hue2RGB98A9A0_0098AA90@@YAHMMM@Z
+?HuffmanDecode@MpegDecoder@@QAEXHHPAHH@Z
+?Hybrid@MpegDecoder@@QAEXHHPAM@Z
 ?I376r@@YAHH@Z
 ?I9ParseBool_00596630_00596630@@YA_NPBUI9Item_00596630_00596630@@@Z
 ?I9ParseFloat_00596630_00596630@@YAMPBUI9Item_00596630_00596630@@@Z
@@ -47568,9 +47574,11 @@ $L8431
 ?ReadReply@cGZFTPClient@@AAE_NPAH0@Z
 ?ReadReply_00815D30@Ftp_00815D30@@QAE_NPAH0@Z
 ?ReadRoot@cGZPersistBinaryReader@@UAEXPAVcIGZPersistResource2@@PAVcIGZIStream@@@Z
+?ReadScaleFactors@MpegDecoder@@QAEXHH@Z
 ?ReadSegment_0089B853@@YAXPAUInputStream_0089B853@@PAXJ@Z
 ?ReadSerializablePtr_005D9730_004B4DE0@@YA_NPAVcIGZIStream@@IPAPAXH@Z
 ?ReadSerializable_006DB620@@YA_NPAVcIGZIStream@@IPAXH@Z
+?ReadSideInfo@MpegDecoder@@QAE_NXZ
 ?ReadSimulatorTunableValues@Sim_006DF570@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC4AuraSimulator_0068FA60@@AAEXXZ
 ?ReadSimulatorTunableValues@cSC4BudgetSimulator@@QAEXXZ
@@ -48855,6 +48863,7 @@ $L8431
 ?RenderTile_007B4090@cISC4TiledScrollingCanvasSource_007B4090@@UAEXPAVcIGZBuffer@@HH@Z
 ?RenderTile_007B4090@cSC4WinRegionView_007B4090@@UAEXPAVcIGZBuffer@@HH@Z
 ?Reopen_008E1A70@cWinDrv77_008E1A70@@QAE_NXZ
+?Reorder@MpegDecoder@@QAEXPAMHH0@Z
 ?RepeatCount@cGZKeyMessage@@UBEIXZ
 ?RepeatCount@cKeyMessage@@UAEIXZ
 ?Replace@cRZString@@UAEAAVcIGZString@@IABV2@@Z
@@ -49161,6 +49170,7 @@ $L8431
 ?Rewind@Sat_00644530@@QAEXXZ
 ?Rewind@cStmX@@UAE_NXZ
 ?RewindBits@MpegBitReservoir_00A69C99@@QAEXI@Z
+?RewindBytes@MpegBitReservoir@@QAEXI@Z
 ?Rewind_InputStream@@YAXPAUInputStream@@@Z
 ?Rewind_InputStream_0089AFD4@@YAXPAUInputStream_0089AFD4@@@Z
 ?Rgb24SwapRB@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
@@ -52344,6 +52354,7 @@ $L8431
 ?Step_71DC50_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z
 ?Step_71DC90_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z
 ?Step_71E1B0_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z
+?Stereo@MpegDecoder@@QAEXHPAY1CA@BC@M0PAY0CEA@M@Z
 ?Stop@G125L_004E50A0@@QAEXXZ
 ?Stop@IObj_007F1320@@QAEDXZ
 ?Stop@S@@QAEXXZ
@@ -52549,7 +52560,9 @@ $L8431
 ?Sync@Snd_004F9D70@@QAEXXZ
 ?Sync@cSC4GraphsViewWinProc_0076CC80@@QAEXXZ
 ?SyncBars@cGZWinTreeView_009D354F@@QAEXXZ
+?Synth@MpegDecoder@@QAEXPAFPAM@Z
 ?Synth@cMp3Decoder_0094A5ED@@QAEHPAPAXI@Z
+?SynthMmx@MpegDecoder@@QAEXPAF0@Z
 ?SynthesisMatrix@@YAXPAF0PBF@Z
 ?T10@cTabStrip152@@UAEXXZ
 ?T10@cTabWin2_152@@UAEXXZ
@@ -63760,6 +63773,7 @@ $L8431
 ?g_unsetComponent_00B46874_0065C330@@3MA
 ?g_unsetComponent_00B4E658_007F6DF0@@3MA
 ?g_unset_b22c58_005888A0@@3MA
+?g_useMmx_00BB46C4@@3HA
 ?g_v3_b09904_004FCFE0@@3UV3_004FCFE0@@A
 ?g_v3_b09a04_004FCFE0@@3UV3_004FCFE0@@A
 ?g_valueC@@3IA
@@ -76151,6 +76165,7 @@ __real@45fa0000
 __real@460ca000
 __real@461c4000
 __real@462be000
+__real@46800000
 __real@46ea6000
 __real@46fffe00
 __real@4733426172c74d82

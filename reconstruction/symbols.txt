@@ -60521,3 +60521,17 @@
 00704E00 F ?IsBuildingCompatible@cSC4TractDeveloper@@QAEHIPAVCandidateLot@1@@Z
 00B43D00 D ?DAT_00b43d00@@3PAVcISC4Demolition@@A
 00B4AFD8 D ?DAT_00b4afd8@@3VcRZRandom@@A
+00A674CA F ?GetBits@MpegBitReservoir@@QAEII@Z
+00A675B2 F ?RewindBytes@MpegBitReservoir@@QAEXI@Z
+00A675E0 F ?ReadSideInfo@MpegDecoder@@QAE_NXZ
+00A6832D F ?ReadScaleFactors@MpegDecoder@@QAEXHH@Z
+00A68AFB F ?GetLsfScaleFactors@MpegDecoder@@QAEXHH@Z
+00A68C19 F ?Dequantize@MpegDecoder@@QAEXPAMHHPAH@Z
+00A68EC5 F ?Reorder@MpegDecoder@@QAEXPAMHH0@Z
+00A69065 F ?Stereo@MpegDecoder@@QAEXHPAY1CA@BC@M0PAY0CEA@M@Z
+00A69889 F ?Antialias@MpegDecoder@@QAEXHHPAM@Z
+00A69936 F ?Hybrid@MpegDecoder@@QAEXHHPAM@Z
+00A69C99 F ?HuffmanDecode@MpegDecoder@@QAEXHHPAHH@Z
+00A6A25B F ?SynthMmx@MpegDecoder@@QAEXPAF0@Z
+00A6C808 F ?Synth@MpegDecoder@@QAEXPAFPAM@Z
+00BB46C4 D ?g_useMmx_00BB46C4@@3HA

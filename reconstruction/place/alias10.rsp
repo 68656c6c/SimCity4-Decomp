@@ -133,6 +133,7 @@
 "/alternatename:?AnimateCrane_005CE110@cSC4ConstructionOccupant_005CE110@@QAEXI@Z=?AnimateCrane@CO_005CD570@@QAEXI@Z"
 "/alternatename:?AnimateVehicle_00607C30@cSC4NetworkConstructionCrew_00607C30@@QAEXHPAXPAUCrew_00607C30@@@Z=?AnimateVehicle@cSC4NetworkConstructionCrew_00606500@@QAEXIPAUtConstructionVehicle_00606500@@PAUtConstructionJob_00606500@@@Z"
 "/alternatename:?AnimateWater@cSTESurfaceWater@@QAEXXZ=?M@G114Q_0073FDD0@@QAEXXZ"
+"/alternatename:?Antialias@MpegDecoder@@QAEXHHPAM@Z=?Antialias@cMp3Decoder_00A69889@@QAEXHHPAM@Z"
 "/alternatename:?App@S40@@QAEXPBD0PAD@Z=??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z"
 "/alternatename:?App@S40_D440_0044D440@@QAEXPBD0PAD@Z=??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z"
 "/alternatename:?Append600450@sBufApp@@QAEXPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@II@Z=?F@S0_00600450_00600450@@QAEAAU1@ABU1@II@Z"
@@ -799,4 +800,3 @@
 "/alternatename:?B_0090CFF9@P_5E0860@@QAEXPAX@Z=?ReturnBlock@cPoolRing@@QAEXPAUcPoolNode@@@Z"
 "/alternatename:?B_0093877E@cSC4WinLoadHeightField_0079D700@@QAEXHH@Z=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
 "/alternatename:?B_0099BE0A_00794260@G76W_00794260_00794260@@QAE_NXZ=?GZAmCapturing@cGZWin@@QAE_NXZ"
-"/alternatename:?B_009BC0B8@C70_007C07D0@@QAEXHHHH@Z=?SetArea@cGZWinBMP@@UAEXHHHH@Z"

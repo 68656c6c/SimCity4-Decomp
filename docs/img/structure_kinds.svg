@@ -2,7 +2,7 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>26,626 (73%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>26,629 (73%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='40' width='48.3' height='18' rx='3' fill='#e8963a'/>
 <text x='386.3' y='54' fill='#8b949e' font-weight='600'>3,387 (9%)</text>
@@ -14,7 +14,7 @@
 <text x='359.5' y='110' fill='#8b949e' font-weight='600'>1,508 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
 <rect x='330' y='124' width='17.1' height='18' rx='3' fill='#e8963a'/>
-<text x='355.1' y='138' fill='#8b949e' font-weight='600'>1,198 (3%)</text>
+<text x='355.1' y='138' fill='#8b949e' font-weight='600'>1,199 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='152' width='6.5' height='18' rx='3' fill='#e8963a'/>
 <text x='344.5' y='166' fill='#8b949e' font-weight='600'>455 (1%)</text>

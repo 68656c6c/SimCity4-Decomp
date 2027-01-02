@@ -42329,3 +42329,5 @@
 00BB8AE0 4 bss  # ?gBitStream@nEAMad@@3PAGA  src/Gimex/cmn/maddeca.cpp
 00BB8AE4 4 bss  # ?gBitBuffer@nEAMad@@3IA  src/Gimex/cmn/maddeca.cpp
 00BB8AE8 4 bss  # ?gBitCount@nEAMad@@3HA  src/Gimex/cmn/maddeca.cpp
+00A69E86 3D5 text  # ?DecodeLayer3@MpegDecoder@@QAEHPAF@Z  src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
+00AFF8D8 4 rdata  # __real@46800000  src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
