@@ -1,18 +1,12 @@
-template<int N> struct Idx_G6EA_006EAFD0 {};
-template<int N> struct Fill_G6EA_006EAFD0 : Fill_G6EA_006EAFD0<N-1> { virtual void f(Idx_G6EA_006EAFD0<N>); };
-template<> struct Fill_G6EA_006EAFD0<0> { virtual void f(Idx_G6EA_006EAFD0<0>); };
-struct R_G6EA_006EAFD0 { int a, b, c, d; };
-struct O_G6EA_006EAFD0 : Fill_G6EA_006EAFD0<0x174/4 - 1> { virtual int V(); };
-inline void Copy_G6EA_006EAFD0(R_G6EA_006EAFD0 &d, const R_G6EA_006EAFD0 &s) { d.a = s.a; d.b = s.b; d.c = s.c; d.d = s.d; }
-void __cdecl F_00604180_006EAFD0(int, int, R_G6EA_006EAFD0 *); // 0x604180
+#include "cISC4City.h"
+#include "cSC4PowerSimulator.h"
 
-struct X_G6EA_006EAFD0 { char pad_u1[0x18]; O_G6EA_006EAFD0 *o; char q[0x2c8-0x1c]; int w; void S(const R_G6EA_006EAFD0 *r); };
+void Bit1_RectSet(uint32_t *bits, int32_t width, const SC4Rect<int32_t> *cells);   // 0x00604180
+
 #pragma code_seg(".text$006EAFD0")
-void X_G6EA_006EAFD0::S(const R_G6EA_006EAFD0 *r)
+void cSC4PowerSimulator::SetWireBits(const SC4Rect<int32_t> &cells)
 {
-    R_G6EA_006EAFD0 t;
-    Copy_G6EA_006EAFD0(t, *r);
-    F_00604180_006EAFD0(w, o->V(), &t);
-
+	SC4Rect<int32_t> rect(cells.left, cells.top, cells.right, cells.bottom);
+	Bit1_RectSet(wireBits, city->CellCountX(), &rect);
 }
 #pragma code_seg()

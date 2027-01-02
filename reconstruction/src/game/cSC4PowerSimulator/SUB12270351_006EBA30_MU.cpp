@@ -1,71 +1,52 @@
-#include <list>
-#include <utility>
 #include <algorithm>
-#include "cRZAutoRefCount.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4DepartmentBudget.h"
 #include "cISC4Occupant.h"
-#include "SC4Percentage.h"
+#include "cRZAutoRefCount.h"
+#include "cSC4PowerSimulator.h"
+#include "cSCPropertyHelp.h"
 
-// Smart pointer as in cRZAutoRefCount.h, but the assignment reads the old object after the comparison.
-
-// Names inferred; SC4Percentage, BudgetItem and the slot +0xcc as in the matched GetChanceOfStrike (006AD950).
-class cISCPropertyHolder;
-bool GetPropertyValue_006EBA30(cISCPropertyHolder *holder, unsigned long id, float *value);
-
-typedef std::pair<unsigned long, cISC4Occupant *> tPlant_006EBA30;
-typedef std::list<tPlant_006EBA30> tPlantList_006EBA30;
-class cSC4PowerSimulator_006EBA30
-{
-public:
-	void FindPowerPlants(cISC4Occupant **weakest, SC4Percentage *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent);
-
-	char pad_0x00[0x1c];
-	cISC4BudgetSimulator *budgetSimulator;
-	cISC4DepartmentBudget *departmentBudget;
-	char pad_0x24[0x298 - 0x24];
-	tPlantList_006EBA30 plants;
-};
 #pragma code_seg(".text$006EBA30")
-void cSC4PowerSimulator_006EBA30::FindPowerPlants(cISC4Occupant **weakest, SC4Percentage *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent)
+// The plant with the least funding, and the one that is nearest to the end of its life.
+void cSC4PowerSimulator::FindPowerPlants(cISC4Occupant **weakest, SC4Percentage &weakestFunding, cISC4Occupant **mostWorn, int32_t &mostWornPercent)
 {
 	cRZAutoRefCount<cISC4Occupant> weak;
-	cRZAutoRefCount<cISC4Occupant> loaded;
-	float load = 0.0f;
-	SC4Percentage strength(2.0f);
-	for (tPlantList_006EBA30::iterator it = plants.begin(), end = plants.end(); it != end; ++it)
+	cRZAutoRefCount<cISC4Occupant> worn;
+	float wear = 0.0f;
+	SC4Percentage funding(2.0f);
+	for (std::list<PowerPlantNode>::iterator it = powerPlants.begin(), end = powerPlants.end(); it != end; ++it)
 	{
-		cISCPropertyHolder *holder = it->second->AsPropertyHolder();
-		cISC4BudgetSimulator::BudgetItem info;
-		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xca58e540, info) && departmentBudget->IsLocallyFundedObjectInDepartment(holder, 0xca58e540) && info.funding.value < strength.value)
+		cISCPropertyHolder *properties = it->plant->AsPropertyHolder();
+		cISC4BudgetSimulator::BudgetItem item;
+		if (budgetSimulator->GetBudgetItemForPurpose(properties, 0xca58e540, item) && departmentBudget->IsLocallyFundedObjectInDepartment(properties, 0xca58e540) && item.funding.value < funding.value)
 		{
-			weak = it->second;
-			strength = info.funding;
+			weak = it->plant;
+			funding = item.funding;
 		}
-		float output = 0.0f;
-		float capacity = 99.0f;
-		float maximum = 99.0f;
-		GetPropertyValue_006EBA30(holder, 0xc910b4cf, &output);
-		GetPropertyValue_006EBA30(holder, 0xea1cf221, &capacity);
-		GetPropertyValue_006EBA30(holder, 0xea1cf222, &maximum);
-		output /= std::max(maximum, capacity);
-		if (load < output)
+		float age = 0.0f;
+		float maxAge = 99.0f;
+		float explosionAge = 99.0f;
+		cSCPropertyHelp::GetPropertyValue(properties, 0xc910b4cf, age);
+		cSCPropertyHelp::GetPropertyValue(properties, 0xea1cf221, maxAge);
+		cSCPropertyHelp::GetPropertyValue(properties, 0xea1cf222, explosionAge);
+		age /= std::max(explosionAge, maxAge);
+		if (wear < age)
 		{
-			loaded = it->second;
-			load = output;
+			worn = it->plant;
+			wear = age;
 		}
 	}
-	if (loaded && mostLoaded)
+	if (worn && mostWorn)
 	{
-		*mostLoaded = loaded;
-		loaded->AddRef();
-		*mostLoadedPercent = (int)(load * 100.0f);
+		*mostWorn = worn;
+		worn->AddRef();
+		mostWornPercent = (int32_t)(wear * 100.0f);
 	}
 	if (weak && weakest)
 	{
 		*weakest = weak;
 		weak->AddRef();
-		*weakestStrength = strength;
+		weakestFunding = funding;
 	}
 }
 #pragma code_seg()

@@ -1,62 +1,27 @@
-// cSC4PowerSimulator_006F03B0::Init: takes its interfaces from the city, sets up the notifications and the
-// consumption map, then the power grid and the budget line.
 #include <string.h>
 #include <string>
 #include <vector>
-#include "gzcom.h"
-#include "cRZString.h"
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget2.h"
-#include "cIGZSerializable.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
+#include "cISC4Demolition.h"
 #include "cISC4DepartmentBudget.h"
+#include "cISC4HistoryWarehouse.h"
 #include "cISC4LineItem.h"
-#include "cISC4PowerSimulator.h"
+#include "cISC4NeighborsSimulator.h"
 #include "cISC4OccupantManager.h"
+#include "cISC4SimGrid.h"
+#include "cISC4Simulator.h"
+#include "cISC4ZoneManager.h"
+#include "cSC4PowerSimulator.h"
 #include "SC4MessageIDs.h"
 
-class cISC4SimGrid_006F03B0 : public cIGZUnknown
-{
-public:
-	virtual bool Init();   // +0x0c
-	virtual void vfn_0x10_006F03B0(); virtual void vfn_0x14_006F03B0();
-	virtual void SetInstanceID(uint32_t id);   // +0x18
-	virtual void vfn_0x1c_006F03B0(); virtual void vfn_0x20_006F03B0();
-	virtual void SetTractSize(int cells);   // +0x24
-	virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0(); virtual void vfn_0x30_006F03B0(); virtual void vfn_0x34_006F03B0();
-	virtual void vfn_0x38_006F03B0(); virtual void vfn_0x3c_006F03B0(); virtual void vfn_0x40_006F03B0(); virtual void vfn_0x44_006F03B0();
-	virtual void vfn_0x48_006F03B0(); virtual void vfn_0x4c_006F03B0(); virtual void vfn_0x50_006F03B0(); virtual void vfn_0x54_006F03B0();
-	virtual void vfn_0x58_006F03B0(); virtual void vfn_0x5c_006F03B0(); virtual void vfn_0x60_006F03B0(); virtual void vfn_0x64_006F03B0();
-	virtual void vfn_0x68_006F03B0();
-	virtual void vfn_0x6c(int value);   // +0x6c
-};
-class cISC4SerializationManager_006F03B0
-{
-public:
-	virtual void vfn_0x00_006F03B0(); virtual void vfn_0x04_006F03B0(); virtual void vfn_0x08_006F03B0(); virtual void vfn_0x0c_006F03B0();
-	virtual void vfn_0x10_006F03B0(); virtual void vfn_0x14_006F03B0(); virtual void vfn_0x18_006F03B0(); virtual void vfn_0x1c_006F03B0();
-	virtual void vfn_0x20_006F03B0(); virtual void vfn_0x24_006F03B0(); virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0();
-	virtual void vfn_0x30_006F03B0(); virtual void vfn_0x34_006F03B0(); virtual void vfn_0x38_006F03B0(); virtual void vfn_0x3c_006F03B0();
-	virtual void vfn_0x40_006F03B0(); virtual void vfn_0x44_006F03B0(); virtual void vfn_0x48_006F03B0();
-	virtual void RegisterTarget(class cIGZMessageTarget2 *target, int event, const cRZString &name, int version);   // +0x4c
-};
-class cISC4ResourcePreloader_006F03B0
-{
-public:
-	virtual void vfn_0x00_006F03B0(); virtual void vfn_0x04_006F03B0(); virtual void vfn_0x08_006F03B0(); virtual void vfn_0x0c_006F03B0();
-	virtual void vfn_0x10_006F03B0(); virtual void vfn_0x14_006F03B0(); virtual void vfn_0x18_006F03B0(); virtual void vfn_0x1c_006F03B0();
-	virtual void vfn_0x20_006F03B0(); virtual void vfn_0x24_006F03B0(); virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0();
-	virtual void vfn_0x30_006F03B0();
-	virtual void Preload(uint32_t id, int priority);   // +0x34
-};
-
-extern bool gPowerSimulatorCreated_006F03B0;                        // 0x00B4A5AC
-extern cISC4City *gCity_006F03B0;                                   // 0x00B43CEC
-extern cISC4OccupantManager *gSharedPart_006F03B0;                         // 0x00B43D00
-extern cISC4SerializationManager_006F03B0 *gSerializationManager_006F03B0;   // 0x00B43D5C
-extern cISC4ResourcePreloader_006F03B0 *gResourcePreloader_006F03B0;         // 0x00B43DC0
-extern cIGZMessageServer2 *gMessageServer_006F03B0;                 // 0x00B43CCC
+extern bool gIsPowerSimulatorCreated_00B4A5AC;
+extern cISC4City *gCity_00B43CEC;
+extern cISC4Demolition *gDemolition_00B43D00;
+extern cISC4Simulator *gSimulator_00B43D5C;
+extern cISC4HistoryWarehouse *gHistoryWarehouse_00B43DC0;
+extern cIGZMessageServer2 *gMessageServer_00B43CCC;
 void *AllocateObject_006F03B0(size_t size);                         // 0x005E55E0
 
 // The grid object (0x44 bytes). Its vtables are only known by address, so both vptrs are set by hand; the
@@ -107,109 +72,74 @@ public:
 	}
 };
 
-class cSC4PowerSimulator_006F03B0 : public cISC4PowerSimulator, public cIGZMessageTarget2, public cIGZSerializable
-{
-public:
-	virtual bool Init();
-
-private:
-	void ReadSimulatorTunableValues_006F03B0();   // 0x006ED1C0
-	void ResetCounts_006F03B0();                  // 0x006EAED0
-
-	bool isActive;                       // +0x0c
-	bool isInitialized;                  // +0x0d
-	char pad_0x0e[0x18 - 0x0e];
-	cISC4City *city;                     // +0x18
-	cISC4BudgetSimulator *budget;        // +0x1c
-	cISC4DepartmentBudget *department;   // +0x20
-	uint32_t field_0x24;
-	cISC4OccupantManager *field_0x28;
-	cISC4OccupantManager *field_0x2c;
-	cISC4OccupantManager *field_0x30;
-	cISC4OccupantManager *field_0x34;
-	char pad_0x38[0x80 - 0x38];
-	cISC4SimGrid_006F03B0 *powerGrid;             // +0x80
-	cConsumptionMap_006F03B0 consumption;         // +0x84
-	int monthlyByType[12][10];           // +0x90
-	int monthlyTotal[10];                // +0x270
-	char pad_0x298[0x2d8 - 0x298];
-	bool field_0x2d8;
-	char pad_0x2d9[0x338 - 0x2d9];
-	bool isDirty;                        // +0x338
-	bool field_0x339, field_0x33a;
-	char pad_0x33b[0x34c - 0x33b];
-	int updateStep;                      // +0x34c
-	char pad_0x350[0x368 - 0x350];
-	char funding[4];                     // +0x368
-};
-
 #pragma code_seg(".text$006F03B0")
-bool cSC4PowerSimulator_006F03B0::Init()
+// Takes its interfaces from the city, sets up the notifications and the consumption map, then the power grid and the budget line.
+bool cSC4PowerSimulator::Init()
 {
-	if (!gPowerSimulatorCreated_006F03B0)
-		gPowerSimulatorCreated_006F03B0 = true;
+	if (!gIsPowerSimulatorCreated_00B4A5AC)
+		gIsPowerSimulatorCreated_00B4A5AC = true;
 	if (!city)
 	{
-		city = gCity_006F03B0;
+		city = gCity_00B43CEC;
 		city->AddRef();
 	}
-	if (!field_0x28)
+	if (!occupantManager)
 	{
-		field_0x28 = city->GetOccupantManager();
-		field_0x28->AddRef();
+		occupantManager = city->GetOccupantManager();
+		occupantManager->AddRef();
 	}
-	if (!field_0x2c)
+	if (!zoneManager)
 	{
-		field_0x2c = reinterpret_cast<cISC4OccupantManager *>(city->GetZoneManager());
-		field_0x2c->AddRef();
+		zoneManager = city->GetZoneManager();
+		zoneManager->AddRef();
 	}
-	if (!field_0x34)
+	if (!demolition)
 	{
-		field_0x34 = gSharedPart_006F03B0;
-		field_0x34->AddRef();
+		demolition = gDemolition_00B43D00;
+		demolition->AddRef();
 	}
-	if (!field_0x30)
+	if (!neighborsSimulator)
 	{
-		field_0x30 = reinterpret_cast<cISC4OccupantManager *>(city->GetNeighborsSimulator());
-		field_0x30->AddRef();
+		neighborsSimulator = city->GetNeighborsSimulator();
+		neighborsSimulator->AddRef();
 	}
-	if (!budget)
+	if (!budgetSimulator)
 	{
-		budget = city->GetBudgetSimulator();
-		budget->AddRef();
+		budgetSimulator = city->GetBudgetSimulator();
+		budgetSimulator->AddRef();
 	}
-	if (budget && !department)
+	if (budgetSimulator && !departmentBudget)
 	{
-		department = budget->GetDepartmentBudget(0x8910bc8a);
-		if (department)
-			department->AddRef();
+		departmentBudget = budgetSimulator->GetDepartmentBudget(0x8910bc8a);
+		if (departmentBudget)
+			departmentBudget->AddRef();
 	}
 	if (!isActive)
 	{
 		isActive = true;
-		ReadSimulatorTunableValues_006F03B0();
-		cISC4SerializationManager_006F03B0 *serialization = gSerializationManager_006F03B0;
-		if (serialization)
+		ReadSimulatorTunableValues();
+		cISC4Simulator *simulator = gSimulator_00B43D5C;
+		if (simulator)
 		{
 			cRZString name("cSC4PowerSimulator");
-			serialization->RegisterTarget(this, 6, name, 2);
-			serialization->RegisterTarget(this, 4, name, 2);
-			serialization->RegisterTarget(this, 10, name, 2);
+			simulator->AddAgent(this, 6, name, 2);
+			simulator->AddAgent(this, 4, name, 2);
+			simulator->AddAgent(this, 10, name, 2);
 		}
-		cISC4ResourcePreloader_006F03B0 *preloader = gResourcePreloader_006F03B0;
-		if (preloader)
+		cISC4HistoryWarehouse *history = gHistoryWarehouse_00B43DC0;
+		if (history)
 		{
-			preloader->Preload(0xaa120d5e, 2);
-			preloader->Preload(0xaa120d61, 2);
-			preloader->Preload(0xaa120d63, 2);
-			preloader->Preload(0xaa120d65, 2);
-			preloader->Preload(0xaa120d66, 2);
-			preloader->Preload(0xaa120d68, 2);
-			preloader->Preload(0xaa120d6a, 2);
-			preloader->Preload(0xaa120d6b, 2);
-			preloader->Preload(0xaa120d6d, 2);
+			history->SetHistoryDataQueueLength(0xaa120d5e, 2);
+			history->SetHistoryDataQueueLength(0xaa120d61, 2);
+			history->SetHistoryDataQueueLength(0xaa120d63, 2);
+			history->SetHistoryDataQueueLength(0xaa120d65, 2);
+			history->SetHistoryDataQueueLength(0xaa120d66, 2);
+			history->SetHistoryDataQueueLength(0xaa120d68, 2);
+			history->SetHistoryDataQueueLength(0xaa120d6a, 2);
+			history->SetHistoryDataQueueLength(0xaa120d6b, 2);
+			history->SetHistoryDataQueueLength(0xaa120d6d, 2);
 		}
-		cIGZMessageServer2 *messageServer = gMessageServer_006F03B0;
+		cIGZMessageServer2 *messageServer = gMessageServer_00B43CCC;
 		if (messageServer)
 		{
 			messageServer->AddNotification(this, kSC4MessageInsertOccupant);
@@ -225,49 +155,49 @@ bool cSC4PowerSimulator_006F03B0::Init()
 		}
 		uint32_t width = city->CellCountX();
 		uint32_t height = city->CellCountZ();
-		if (consumption.size() != width)
+		if (consumptionMap.size() != width)
 		{
-			consumption.resize(width, std::vector<short>());
+			reinterpret_cast<cConsumptionMap_006F03B0 &>(consumptionMap).resize(width, std::vector<int16_t>());
 			for (uint32_t x = 0; x < width; x++)
 			{
-				consumption[x].resize(height, 0);
+				consumptionMap[x].resize(height, 0);
 				for (uint32_t z = 0; z < height; z++)
-					consumption[x][z] = 0;
+					consumptionMap[x][z] = 0;
 			}
 		}
 	}
 	if (!isInitialized)
 	{
 		isInitialized = true;
-		field_0x2d8 = false;
-		isDirty = false;
-		field_0x339 = false;
-		field_0x33a = false;
-		ResetCounts_006F03B0();
-		if (!powerGrid)
+		unknown_0x2d8 = false;
+		isUpdateNeeded = false;
+		isNewMonth = false;
+		hasChangedCells = false;
+		InitMarkAndWireBits();
+		if (!poweredGrid)
 		{
-			powerGrid = reinterpret_cast<cISC4SimGrid_006F03B0 *>(new cSC4SimGrid_006F03B0);
-			powerGrid->AddRef();
-			powerGrid->Init();
-			powerGrid->SetTractSize(1);
-			powerGrid->SetInstanceID(0x49d5bc86);
-			powerGrid->vfn_0x6c(0);
+			poweredGrid = reinterpret_cast<cISC4SimGrid<uint8_t> *>(new cSC4SimGrid_006F03B0);
+			poweredGrid->AddRef();
+			poweredGrid->Init();
+			poweredGrid->SetTractSize(1);
+			poweredGrid->SetInstanceID(0x49d5bc86);
+			poweredGrid->SetTractValues(0);
 		}
-		for (int month = 0; month < 10; month++)
+		for (int type = 0; type < 10; type++)
 		{
-			for (int type = 0; type < 12; type++)
-				monthlyByType[type][month] = 0;
-			monthlyTotal[month] = 0;
+			for (int month = 0; month < 12; month++)
+				monthlyConsumptionByPowerType[month][type] = 0;
+			annualConsumption[type] = 0;
 		}
-		memset(&updateStep, 0, sizeof(updateStep));   // (the original stores the 0 and then the 4)
-		updateStep = 4;
-		if (!department)
+		memset(&step, 0, sizeof(step));   // (the original stores the 0 and then the 4)
+		step = 4;
+		if (!departmentBudget)
 		{
-			department = budget->CreateDepartmentBudget(0x8910bc8a, 0x4a357eaf);
-			department->AddRef();
-			department->SetDepartmentName(0x6a3ff01c, 0x4a493980);
-			department->SetMaxAllowedFundingPercentage(reinterpret_cast<const SC4Percentage &>(*funding));
-			department->CreateLineItem(1, 0)->SetName(0x6a3ff01c, 0x2a75f757);
+			departmentBudget = budgetSimulator->CreateDepartmentBudget(0x8910bc8a, 0x4a357eaf);
+			departmentBudget->AddRef();
+			departmentBudget->SetDepartmentName(0x6a3ff01c, 0x4a493980);
+			departmentBudget->SetMaxAllowedFundingPercentage(maxFunding);
+			departmentBudget->CreateLineItem(1, 0)->SetName(0x6a3ff01c, 0x2a75f757);
 		}
 	}
 	return true;

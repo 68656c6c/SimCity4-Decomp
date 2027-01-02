@@ -1,7 +1,6 @@
+#include <list>
 #include <string.h>
 #include <vector>
-#include <list>
-#include "cS3DVector3.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
 #include "cISC4DepartmentBudget.h"
@@ -9,50 +8,23 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4PowerLineOccupant.h"
-#include "gzcom.h"
 #include "cISC4PowerPoleOccupant.h"
+#include "cS3DVector3.h"
+#include "cSC4PowerSimulator.h"
+#include "cSCPropertyHelp.h"
+#include "gzcom.h"
 #include "SC4Rect.h"
 
-struct cISCPropertyHolder;
 struct sBoundingBox_006EBF60
 {
 	cS3DVector3 minCorner;
 	cS3DVector3 maxCorner;
 	sBoundingBox_006EBF60() : minCorner(1.0f, 1.0f, 1.0f), maxCorner(0.0f, 0.0f, 0.0f) {}
 };
-extern cISC4BudgetSimulator *gBudgetSimulator_006EBF60;   // 0xB43D64
-bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, __int64 &value);    // 0x5FD4B0
-bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);   // 0x5FD480
-bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, int &value);        // 0x5FD450
-struct sPowerSource_006EBF60 { uint32_t field_0x00; cISC4Occupant *occupant; };
-struct cSC4PowerSimulator_006EBF60
-{
-	char pad_0x00[0xc];
-	bool isActive;                                    // +0x0c
-	char pad_0x0d[0xb];
-	cISC4City *city;                                  // +0x18
-	char pad_0x1c[0x4c];
-	int consumerCount;                                // +0x68
-	char pad_0x6c[8];
-	int monthlyConsumption;                           // +0x74
-	__int64 monthlyCost;                              // +0x78
-	char pad_0x80[4];
-	std::vector<std::vector<uint16_t> > consumption;  // +0x84
-	char pad_0x90[0x208];
-	std::list<sPowerSource_006EBF60> powerSources;             // +0x298
-	std::vector<cISC4PowerPoleOccupant *> poles;    // +0x29c
-	char pad_0x2a8[0x10];
-	int poleCount;                                   // +0x2b8
-	char pad_0x2bc[0x20];
-	int sourceCount;                                  // +0x2dc
-	int sourceCountByType[22];                        // +0x2e0
-	bool isDirty;                                     // +0x338
-	void ExpandRectToIncludeNeighborhood(SC4Rect<int32_t> &cells) const;    // 0x6EAE20
-	void InvalidateCells_006EBF60(const SC4Rect<int32_t> &cells);     // 0x6EB230
-	void DoOccupantRemoved(cISC4Occupant *occupant);
-};
+extern cISC4BudgetSimulator *gBudgetSimulator_00B43D64;
+
 #pragma code_seg(".text$006EBF60")
-void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
+void cSC4PowerSimulator::DoOccupantRemoved(cISC4Occupant *occupant)
 {
 	if (!isActive)
 		return;
@@ -72,23 +44,23 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 				cells.top = z;
 				cells.bottom = z;
 				ExpandRectToIncludeNeighborhood(cells);
-				InvalidateCells_006EBF60(cells);
-				for (std::vector<cISC4PowerPoleOccupant *>::iterator it = poles.begin(), last = poles.end(); it != last; ++it)
+				AddChangedCells(cells);
+				for (std::vector<cISC4PowerPoleOccupant *>::iterator it = powerPoles.begin(), last = powerPoles.end(); it != last; ++it)
 				{
 					cISC4PowerPoleOccupant *candidate = *it;
 					if (candidate == pole)
 					{
 						candidate->Release();
-						poles.erase(it);
-						--poleCount;
+						powerPoles.erase(it);
+						--powerPoleCount;
 						break;
 					}
 				}
 				cISCPropertyHolder *properties = occupant->AsPropertyHolder();
-				__int64 cost = 0;
-				GetPropertyValue_006EBF60(properties, 0x9132de8, cost);
-				monthlyCost -= cost;
-				isDirty = true;
+				int64_t cost = 0;
+				cSCPropertyHelp::GetPropertyValue(properties, 0x9132de8, cost);
+				infrastructureCost -= cost;
+				isUpdateNeeded = true;
 			}
 			pole->Release();
 		}
@@ -107,8 +79,8 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 				cells.top = z;
 				cells.bottom = z;
 				ExpandRectToIncludeNeighborhood(cells);
-				InvalidateCells_006EBF60(cells);
-				isDirty = true;
+				AddChangedCells(cells);
+				isUpdateNeeded = true;
 			}
 			powerLine->Release();
 		}
@@ -126,8 +98,8 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 				cells.right = x;
 				cells.top = z;
 				cells.bottom = z;
-				InvalidateCells_006EBF60(cells);
-				isDirty = true;
+				AddChangedCells(cells);
+				isUpdateNeeded = true;
 			}
 			network->Release();
 		}
@@ -135,7 +107,7 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 	else if (type == 0x278128a0)
 	{
 		sBoundingBox_006EBF60 box;
-		occupant->GetBoundingBox(reinterpret_cast<cS3DVector3 *>(&box.minCorner), reinterpret_cast<cS3DVector3 *>(&box.maxCorner));
+		occupant->GetBoundingBox(&box.minCorner, &box.maxCorner);
 		float centerZ = (box.minCorner.z + box.maxCorner.z) * 0.5f;
 		float centerX = (box.minCorner.x + box.maxCorner.x) * 0.5f;
 		int cellX = (int)(centerX / city->CellWidthX());
@@ -143,24 +115,24 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 		cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 		uint32_t consumed = 0;
 		uint32_t produced = 0;
-		GetPropertyValue_006EBF60(properties, 0x27812854, consumed);
-		GetPropertyValue_006EBF60(properties, 0x27812852, produced);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x27812854, consumed);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x27812852, produced);
 		if (consumed > 0 && consumed > produced)
 		{
-			consumption[cellX][cellZ] -= (uint16_t)consumed;
+			consumptionMap[cellX][cellZ] -= (int16_t)consumed;
 			if (consumed > 0)
 			{
 				if (--consumerCount < 0)
 					consumerCount = 0;
-				monthlyConsumption -= consumed;
-				if (monthlyConsumption < 0)
-					monthlyConsumption = 0;
+				monthlyRequirement -= consumed;
+				if (monthlyRequirement < 0)
+					monthlyRequirement = 0;
 			}
 		}
 		occupant->GetBoundingCityCells(cells);
 		ExpandRectToIncludeNeighborhood(cells);
-		InvalidateCells_006EBF60(cells);
-		cISC4BudgetSimulator *budget = gBudgetSimulator_006EBF60;
+		AddChangedCells(cells);
+		cISC4BudgetSimulator *budget = gBudgetSimulator_00B43D64;
 		cISC4BudgetSimulator::BudgetItem entry;
 		if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, entry))
 		{
@@ -175,17 +147,17 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 				}
 			}
 		}
-		for (std::list<sPowerSource_006EBF60>::iterator it = powerSources.begin(), last = powerSources.end(); it != last; ++it)
+		for (std::list<PowerPlantNode>::iterator it = powerPlants.begin(), last = powerPlants.end(); it != last; ++it)
 		{
-			if (it->occupant == occupant)
+			if (it->plant == occupant)
 			{
-				int sourceType = 0;
-				GetPropertyValue_006EBF60(properties, 0x27812853, sourceType);
-				it->occupant->Release();
-				powerSources.erase(it);
-				--sourceCountByType[sourceType];
-				--sourceCount;
-				isDirty = true;
+				int powerType = 0;
+				cSCPropertyHelp::GetPropertyValue(properties, 0x27812853, powerType);
+				it->plant->Release();
+				powerPlants.erase(it);
+				--powerPlantCountByType[powerType];
+				--powerPlantCount;
+				isUpdateNeeded = true;
 				break;
 			}
 		}

@@ -1,18 +1,11 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Src70_006EB070 { V64 V16 V4 V4 V4 V1 virtual int Get(); };
-struct Sim70_006EB070 {
-    char pad_u1[0x18]; Src70_006EB070 *src; char pad_0x1c[0x2d4 - 0x1c]; int sink;
-    void IsPowered(int a, int b);
-};
-void __cdecl FUN_00603dd0_006EB070(int sink, int v, int a, int b);
+#include "cISC4City.h"
+#include "cSC4PowerSimulator.h"
+
+bool Bit1_PixelTest(const uint32_t *bits, int32_t width, int32_t x, int32_t z);   // 0x00603DD0
+
 #pragma code_seg(".text$006EB070")
-void Sim70_006EB070::IsPowered(int a, int b)
+bool cSC4PowerSimulator::IsPowered(int32_t x, int32_t z) const
 {
-    FUN_00603dd0_006EB070(sink, src->Get(), a, b);
+	return Bit1_PixelTest(poweredBits, city->CellCountX(), x, z);
 }
 #pragma code_seg()

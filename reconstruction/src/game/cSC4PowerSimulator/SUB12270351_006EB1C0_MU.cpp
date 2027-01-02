@@ -1,24 +1,17 @@
 #include "cISC4Occupant.h"
-#include "SC4Percentage.h"
-struct cISCPropertyHolder;
-#define V4_006EB1C0(n) virtual void v##n##0(); virtual void v##n##4(); virtual void v##n##8(); virtual void v##n##c();
-class cSC4PowerSimulator_006EB1C0 {
-public:
-    V4_006EB1C0(0) V4_006EB1C0(1) V4_006EB1C0(2) V4_006EB1C0(3) V4_006EB1C0(4) V4_006EB1C0(5) V4_006EB1C0(6) V4_006EB1C0(7) V4_006EB1C0(8) V4_006EB1C0(9) V4_006EB1C0(a)
-    virtual void vb0_006EB1C0();
-    virtual SC4Percentage GetCurrentPlantEfficiencyPercent_006EB1C0(cISC4Occupant* occupant);   // +0xb4
-    unsigned long GetCurrentPowerProduced(cISC4Occupant* occupant);
-};
-bool __cdecl GetPropertyValue_006EB1C0(cISCPropertyHolder* holder, unsigned long id, unsigned long& value);   // 0x5FD480
+#include "cSC4PowerSimulator.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$006EB1C0")
-unsigned long cSC4PowerSimulator_006EB1C0::GetCurrentPowerProduced(cISC4Occupant* occupant)
+uint32_t cSC4PowerSimulator::GetCurrentPowerProduced(cISC4Occupant *plant)
 {
-    unsigned long power = 0;
-    if (occupant) {
-        cISCPropertyHolder* holder = occupant->AsPropertyHolder();
-        if (GetPropertyValue_006EB1C0(holder, 0x27812852, power))
-            power = (unsigned long)(power * (float)GetCurrentPlantEfficiencyPercent_006EB1C0(occupant));
-    }
-    return power;
+	uint32_t power = 0;
+	if (plant)
+	{
+		cISCPropertyHolder *properties = plant->AsPropertyHolder();
+		if (cSCPropertyHelp::GetPropertyValue(properties, 0x27812852, power))
+			power = (uint32_t)(power * (float)GetCurrentPlantEfficiencyPercent(plant));
+	}
+	return power;
 }
 #pragma code_seg()

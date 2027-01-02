@@ -1,122 +1,25 @@
-struct G192Q_006EAED0_006EAED0 {
-  virtual void v0_006EAED0();
-  virtual void v1_006EAED0();
-  virtual void v2_006EAED0();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5_006EAED0();
-  virtual void v6_006EAED0();
-  virtual void v7_006EAED0();
-  virtual void v8_006EAED0();
-  virtual void v9_006EAED0();
-  virtual void v10_006EAED0();
-  virtual void v11_006EAED0();
-  virtual void v12_006EAED0();
-  virtual void v13_006EAED0();
-  virtual void v14_006EAED0();
-  virtual void v15_006EAED0();
-  virtual void v16_006EAED0();
-  virtual void v17_006EAED0();
-  virtual void v18_006EAED0();
-  virtual void v19_006EAED0();
-  virtual void v20_006EAED0();
-  virtual void v21_006EAED0();
-  virtual void v22_006EAED0();
-  virtual void v23_006EAED0();
-  virtual void v24_006EAED0();
-  virtual void v25_006EAED0();
-  virtual void v26_006EAED0();
-  virtual void v27_006EAED0();
-  virtual void v28_006EAED0();
-  virtual void v29_006EAED0();
-  virtual void v30_006EAED0();
-  virtual void v31_006EAED0();
-  virtual void v32_006EAED0();
-  virtual void v33_006EAED0();
-  virtual void v34_006EAED0();
-  virtual void v35_006EAED0();
-  virtual void v36_006EAED0();
-  virtual void v37_006EAED0();
-  virtual void v38_006EAED0();
-  virtual void v39_006EAED0();
-  virtual void v40_006EAED0();
-  virtual void v41_006EAED0();
-  virtual void v42_006EAED0();
-  virtual void v43_006EAED0();
-  virtual void v44_006EAED0();
-  virtual void v45_006EAED0();
-  virtual void v46_006EAED0();
-  virtual void v47_006EAED0();
-  virtual void v48_006EAED0();
-  virtual void v49_006EAED0();
-  virtual void v50_006EAED0();
-  virtual void v51_006EAED0();
-  virtual void v52_006EAED0();
-  virtual void v53_006EAED0();
-  virtual void v54_006EAED0();
-  virtual void v55_006EAED0();
-  virtual void v56_006EAED0();
-  virtual void v57_006EAED0();
-  virtual void v58_006EAED0();
-  virtual void v59_006EAED0();
-  virtual void v60_006EAED0();
-  virtual void v61_006EAED0();
-  virtual void v62_006EAED0();
-  virtual void v63_006EAED0();
-  virtual void v64_006EAED0();
-  virtual void v65_006EAED0();
-  virtual void v66_006EAED0();
-  virtual void v67_006EAED0();
-  virtual void v68_006EAED0();
-  virtual void v69_006EAED0();
-  virtual void v70_006EAED0();
-  virtual void v71_006EAED0();
-  virtual void v72_006EAED0();
-  virtual void v73_006EAED0();
-  virtual void v74_006EAED0();
-  virtual void v75_006EAED0();
-  virtual void v76_006EAED0();
-  virtual void v77_006EAED0();
-  virtual void v78_006EAED0();
-  virtual void v79_006EAED0();
-  virtual void v80_006EAED0();
-  virtual void v81_006EAED0();
-  virtual void v82_006EAED0();
-  virtual void v83_006EAED0();
-  virtual void v84_006EAED0();
-  virtual void v85_006EAED0();
-  virtual void v86_006EAED0();
-  virtual void v87_006EAED0();
-  virtual void v88_006EAED0();
-  virtual void v89_006EAED0();
-  virtual void v90_006EAED0();
-  virtual void v91_006EAED0();
-  virtual void v92_006EAED0();
-  virtual int V93();
-  virtual int V94();
-};
-void *__cdecl G192Al_006EAED0_006EAED0(unsigned n);
-void __cdecl G192Fl_006EAED0_006EAED0(void *p, int n);
-inline int Cells_6EAED0_006EAED0(G192Q_006EAED0_006EAED0 *const &q) { return q->V93() * q->V94(); }
-struct G192T_006EAED0_006EAED0 {
-  char unknown_0x00[0x16]; G192Q_006EAED0_006EAED0 *f18;
-  char pad_0x1c[0x2c4 - 0x1c]; void *f2c4, *f2c8; int f2cc; void *f2d0, *f2d4;
-  void InitMarkAndWireBits();
-};
-#pragma code_seg(".text$006EAED0")
-void G192T_006EAED0_006EAED0::InitMarkAndWireBits()
+#include "cISC4City.h"
+#include "cSC4PowerSimulator.h"
+
+void Bit1_Clear(uint32_t *bits, int32_t width);   // 0x00603E00
+
+inline int32_t GetCellCount(cISC4City *const &city)
 {
-    int n = Cells_6EAED0_006EAED0(f18) / 32;
-    f2cc = n;
-    f2c4 = G192Al_006EAED0_006EAED0(n * 4);
-    G192Fl_006EAED0_006EAED0(f2c4, f18->V93());
-    f2c8 = G192Al_006EAED0_006EAED0(f2cc * 4);
-    G192Fl_006EAED0_006EAED0(f2c8, f18->V93());
-    f2d4 = G192Al_006EAED0_006EAED0(f2cc * 4);
-    G192Fl_006EAED0_006EAED0(f2d4, f18->V93());
-    f2d0 = G192Al_006EAED0_006EAED0(f2cc * 4);
-    G192Fl_006EAED0_006EAED0(f2d0, f18->V93());
+	return city->CellCountX() * city->CellCountZ();
+}
+
+#pragma code_seg(".text$006EAED0")
+void cSC4PowerSimulator::InitMarkAndWireBits()
+{
+	int32_t count = GetCellCount(city) / 32;
+	bitWordCount = count;
+	currentGridBits = new uint32_t[count];
+	Bit1_Clear(currentGridBits, city->CellCountX());
+	wireBits = new uint32_t[bitWordCount];
+	Bit1_Clear(wireBits, city->CellCountX());
+	poweredBits = new uint32_t[bitWordCount];
+	Bit1_Clear(poweredBits, city->CellCountX());
+	newPoweredBits = new uint32_t[bitWordCount];
+	Bit1_Clear(newPoweredBits, city->CellCountX());
 }
 #pragma code_seg()
-
-

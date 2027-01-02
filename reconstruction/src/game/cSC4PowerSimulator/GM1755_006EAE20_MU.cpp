@@ -1,18 +1,24 @@
-template<int N> struct Idx_006EAE20 {};
-template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_006EAE20<N>) = 0; };
-template<> struct Fill<0> { virtual void f(Idx_006EAE20<0>) = 0; };
-struct G142R_006EAE20_006EAE20 { unsigned x0, y0, x1, y1; };
-struct G142Map_006EAE20_006EAE20 : Fill<92> { virtual unsigned W() = 0; virtual unsigned H() = 0; };
-struct G142_006EAE20_006EAE20 {
-    char unknown_0x00[0x18]; G142Map_006EAE20_006EAE20 *map; char pad_0x1c[0x2b0 - 0x1c]; unsigned margin;
-    void ExpandRectToIncludeNeighborhood(G142R_006EAE20_006EAE20 *r);
-};
+#include "cISC4City.h"
+#include "cSC4PowerSimulator.h"
+
 #pragma code_seg(".text$006EAE20")
-void G142_006EAE20_006EAE20::ExpandRectToIncludeNeighborhood(G142R_006EAE20_006EAE20 *r)
+void cSC4PowerSimulator::ExpandRectToIncludeNeighborhood(SC4Rect<int32_t> &cells) const
 {
-    if (r->x0 > margin) r->x0 -= margin; else r->x0 = 0;
-    if (r->y0 > margin) r->y0 -= margin; else r->y0 = 0;
-    if (r->x1 + margin < map->W()) r->x1 += margin; else r->x1 = map->W() - 1;
-    if (r->y1 + margin < map->H()) r->y1 += margin; else r->y1 = map->H() - 1;
+	if ((uint32_t)cells.left > wireRadius)
+		cells.left -= wireRadius;
+	else
+		cells.left = 0;
+	if ((uint32_t)cells.top > wireRadius)
+		cells.top -= wireRadius;
+	else
+		cells.top = 0;
+	if (cells.right + wireRadius < (uint32_t)city->CellCountX())
+		cells.right += wireRadius;
+	else
+		cells.right = city->CellCountX() - 1;
+	if (cells.bottom + wireRadius < (uint32_t)city->CellCountZ())
+		cells.bottom += wireRadius;
+	else
+		cells.bottom = city->CellCountZ() - 1;
 }
 #pragma code_seg()

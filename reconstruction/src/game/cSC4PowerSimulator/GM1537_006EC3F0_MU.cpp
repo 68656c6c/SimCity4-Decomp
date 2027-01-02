@@ -1,56 +1,41 @@
-#include <vector>
 #include <algorithm>
-struct PwPole_006EC3F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void GetCell(int *x, int *z); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual bool IsOn(); virtual void SetOn(bool on); };
-struct PwCurve_006EC3F0 { float FUN_005f4250(float x); };
-struct cSC4PowerSimulator_006EC3F0
-{
-    char unknown_0x00[0x29c];
-    std::vector<PwPole_006EC3F0 *> poles;
-    char pad_0x2a8[0x2b8 - 0x2a8];
-    unsigned poleCount;
-    unsigned poweredCount;
-    float funding;
-    char pad_0x2c4[0x3b8 - 0x2c4];
-    PwCurve_006EC3F0 curve;
-    void ApplyPoleFunding(const float &pct);
-};
+#include "cISC4PowerPoleOccupant.h"
+#include "cSC4PowerSimulator.h"
+
 #pragma code_seg(".text$006EC3F0")
-void cSC4PowerSimulator_006EC3F0::ApplyPoleFunding(const float &pct)
+// Turns the distress flag of as many poles on or off as the funding asks for, in random order.
+void cSC4PowerSimulator::ApplyPoleFunding(const SC4Percentage &funding)
 {
-    funding -= curve.FUN_005f4250(pct * 100.0f);
-    if (funding > 1.0)
-        funding = 1.0f;
-    else if (funding < 0.0)
-        funding = 0.0f;
-    unsigned want = (unsigned)(poleCount * funding);
-    if (want == poweredCount)
-        return;
-    std::vector<PwPole_006EC3F0 *> v(poles);
-    std::random_shuffle(v.begin(), v.end());
-    for (std::vector<PwPole_006EC3F0 *>::iterator it = v.begin(); it != v.end(); )
-    {
-        if (want == poweredCount)
-            break;
-        PwPole_006EC3F0 *p = *it++;
-        int x, z;
-        p->GetCell(&x, &z);
-        if (p->IsOn())
-        {
-            if (poweredCount > want)
-            {
-                p->SetOn(false);
-                poweredCount--;
-            }
-        }
-        else if (poweredCount < want)
-        {
-            p->SetOn(true);
-            poweredCount++;
-        }
-    }
+	poleDistress -= poleFundingCurve.GetOutputValue(funding.value * 100.0f);
+	if (poleDistress > 1.0)
+		poleDistress = 1.0f;
+	else if (poleDistress < 0.0)
+		poleDistress = 0.0f;
+	uint32_t wanted = (uint32_t)(powerPoleCount * poleDistress);
+	if (wanted == distressedPoleCount)
+		return;
+	std::vector<cISC4PowerPoleOccupant *> poles(powerPoles);
+	std::random_shuffle(poles.begin(), poles.end());
+	for (std::vector<cISC4PowerPoleOccupant *>::iterator it = poles.begin(); it != poles.end(); )
+	{
+		if (wanted == distressedPoleCount)
+			break;
+		cISC4PowerPoleOccupant *pole = *it++;
+		int32_t x, z;
+		pole->GetCell(x, z);
+		if (pole->GetDistressed())
+		{
+			if (distressedPoleCount > wanted)
+			{
+				pole->SetDistressed(false);
+				distressedPoleCount--;
+			}
+		}
+		else if (distressedPoleCount < wanted)
+		{
+			pole->SetDistressed(true);
+			distressedPoleCount++;
+		}
+	}
 }
 #pragma code_seg()
-

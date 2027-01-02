@@ -3,6 +3,7 @@
 #include "cSC4FireProtectionSimulator.h"
 #include "cSC4PoliceHelicopterDispatchSource.h"
 #include "cSC4PoliceSimulator.h"
+#include "cSC4PowerSimulator.h"
 #include "cSCPropertyHelp.h"
 
 struct G75_00574830_005E06D0 {
@@ -1531,14 +1532,10 @@ void cSC4PoliceSimulator::ProtectionSetStationAvailabilityFlags(cISC4Occupant *s
 }
 
 
-struct G69_006AD170H_006AD170_006EB110_005E06D0 { };
-struct G69_006AD170O_006AD170_006EB110_005E06D0 { virtual void a0_006EB110(); virtual void a1_006EB110(); virtual void a2_006EB110(); virtual void a3_006EB110(); virtual void a4_006EB110(); virtual void a5_006EB110(); virtual G69_006AD170H_006AD170_006EB110_005E06D0 *Holder_006EB110(); };
-void SetProp_006AD170_006EB110(G69_006AD170H_006AD170_006EB110_005E06D0 *h_006EB110, unsigned id_006EB110, unsigned v_006EB110);
-struct G69_006AD170_006EB110_005E06D0 { void GetOccupantMaxPowerProduced(G69_006AD170O_006AD170_006EB110_005E06D0 *o_006EB110, unsigned v_006EB110); };
 #pragma code_seg(".text$006EB110")
-void G69_006AD170_006EB110_005E06D0::GetOccupantMaxPowerProduced(G69_006AD170O_006AD170_006EB110_005E06D0 *o_006EB110, unsigned v_006EB110)
+void cSC4PowerSimulator::GetOccupantMaxPowerProduced(cISC4Occupant *occupant, uint32_t &maxPowerProduced)
 {
-	SetProp_006AD170_006EB110(o_006EB110->Holder_006EB110(), 0x27812852, v_006EB110);
+	cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x27812852, maxPowerProduced);
 }
 
 
