@@ -1,4 +1,8 @@
-void __cdecl F00695790_58(int a, int b);
+#include "cSC4BuildingDevelopmentSimulator.h"
+
 #pragma code_seg(".text$00698D60")
-void __stdcall GetDeveloperType_00698D60(int a, int b) { F00695790_58(a, b); }
+int32_t cSC4BuildingDevelopmentSimulator::GetDeveloperType(int32_t purpose, int32_t wealth) const
+{
+	return GetDeveloperType_Static(purpose, wealth);
+}
 #pragma code_seg()

@@ -12,7 +12,14 @@ class cISCPropertyHolder;
 class cISC4GrowthDeveloper : public cIGZUnknown
 {
 public:
-	class GrowthItem;
+	// An entry of the growth and decline lists (0x0c bytes). The names of the members are ours.
+	class GrowthItem
+	{
+	public:
+		int32_t tractX;
+		int32_t tractZ;
+		int32_t stage;   // growth stage, 1 and more, 0x006B5F20
+	};
 
 	virtual bool Init(cISCPropertyHolder *pPropertyHolder) = 0;   // slot 3
 	virtual bool Shutdown() = 0;

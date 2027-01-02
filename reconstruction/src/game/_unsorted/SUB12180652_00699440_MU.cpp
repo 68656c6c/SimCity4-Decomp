@@ -1,168 +1,100 @@
-#include <map>
 #include <list>
+#include <map>
 #include <vector>
-#include "cRZRandom.h"
-#include "cISC4Simulator.h"
 #include "cIGZDate.h"
+#include "cISC4Demand.h"
+#include "cISC4Simulator.h"
+#include "cRZRandom.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
 
-struct cLotSlot_00699440
-{
-	int x;
-	int z;
-	int kind;
-};
-class cISC4DeveloperStats_00699440
-{
-public:
-	virtual void vfn_0x00_00699440(); virtual void vfn_0x04_00699440(); virtual void vfn_0x08_00699440(); virtual void vfn_0x0c_00699440();
-	virtual void vfn_0x10_00699440(); virtual void vfn_0x14_00699440(); virtual void vfn_0x18_00699440(); virtual void vfn_0x1c_00699440();
-	virtual void vfn_0x20_00699440(); virtual void vfn_0x24_00699440(); virtual void vfn_0x28_00699440(); virtual void vfn_0x2c_00699440();
-	virtual float GetDemand();   // +0x30
-};
-class cISC4Developer_00699440
-{
-public:
-	virtual bool QueryInterface(uint32_t, void **);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_00699440(); virtual void vfn_0x10_00699440(); virtual void vfn_0x14_00699440(); virtual void vfn_0x18_00699440();
-	virtual uint32_t GetID();   // +0x1c
-	virtual void vfn_0x20_00699440(); virtual void vfn_0x24_00699440(); virtual void vfn_0x28_00699440();
-	virtual const std::vector<cLotSlot_00699440> *GetSlots();   // +0x2c
-	virtual void vfn_0x30_00699440(); virtual void vfn_0x34_00699440(); virtual void vfn_0x38_00699440(); virtual void vfn_0x3c_00699440();
-	virtual void vfn_0x40_00699440(); virtual void vfn_0x44_00699440();
-	virtual cISC4DeveloperStats_00699440 *GetStats();   // +0x48
-};
-extern cISC4Simulator *gSimulator_00699440;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 extern cRZRandom gRandom_00699440;   // 0x00B485F0
 
-struct cLotKey_00699440
-{
-	cISC4Developer_00699440 *developer;
-	int x;
-	int z;
-	char kind;
-};
-struct cLotHashNode_00699440
-{
-	cLotHashNode_00699440 *next;
-	cLotKey_00699440 key;
-	uint32_t lastDay;
-};
-struct cLotHash_00699440
-{
-	cLotHashNode_00699440 *_M_find(const cLotKey_00699440 &key) const;
-	char data[0x20];
-};
-struct cQueuedLot_00699440
-{
-	cQueuedLot_00699440(uint32_t i, int lx, int lz, cISC4Developer_00699440 *d, char k) : index(i), x(lx), z(lz), developer(d), kind(k) {}
-	uint32_t index;
-	int x;
-	int z;
-	cISC4Developer_00699440 *developer;
-	char kind;
-};
-typedef std::map<uint32_t, cISC4Developer_00699440 *> DeveloperMap_00699440;
-typedef std::map<cISC4Developer_00699440 *, const cLotSlot_00699440 *> SlotCursorMap_00699440;
-
-class cSC4BuildingDevelopmentSimulator_00699440
-{
-public:
-	void BuildQueue();
-	char pad_0x00[0x5c];
-	DeveloperMap_00699440 developers;            // +0x5c
-	char pad_0x68[0x7c - 0x68];
-	std::list<cQueuedLot_00699440> queue;        // +0x7c
-	char pad_0x80[0x9c - 0x80];
-	cLotHash_00699440 recentLots;                // +0x9c
-	uint32_t retryDays;                 // +0xbc
-	char pad_0xc0[0xcc - 0xc0];
-	int weightBias;                     // +0xcc
-};
+typedef std::map<cISC4GrowthDeveloper *, const cISC4GrowthDeveloper::GrowthItem *> ItemCursorMap_00699440;
 
 #pragma code_seg(".text$00699440")
-void cSC4BuildingDevelopmentSimulator_00699440::BuildQueue()
+// Draws the tracts of all developers with enough demand in random order, weighted by the demand, and plans one for each day.
+void cSC4BuildingDevelopmentSimulator::PlanGrowth()
 {
-	queue.clear();
-	SlotCursorMap_00699440 cursors;
+	growthPlan.clear();
+	ItemCursorMap_00699440 cursors;
 	uint32_t count = 0;
 	int weightSum = 0;
-	int slotCount = 0;
-	for (DeveloperMap_00699440::iterator it = developers.begin(); it != developers.end(); ++it)
+	int itemCount = 0;
+	for (tDeveloperMap::iterator it = developers.begin(); it != developers.end(); ++it)
 	{
-		cISC4Developer_00699440 *developer = it->second;
-		int weight = (int)developer->GetStats()->GetDemand();
-		if (weight > 5)
-			weightSum += weightBias + weight;
-		slotCount += developer->GetSlots()->size();
-		cursors[developer] = &*developer->GetSlots()->begin();
+		cISC4GrowthDeveloper *developer = it->second;
+		int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
+		if (demand > 5)
+			weightSum += developerWeightOffset + demand;
+		itemCount += developer->GetGrowthList().size();
+		cursors[developer] = &*developer->GetGrowthList().begin();
 	}
-	if (retryDays == 0)
-		retryDays = slotCount;
-	uint32_t today = gSimulator_00699440->GetSimDate()->DayNumber();
+	if (failedGrowthDelay == 0)
+		failedGrowthDelay = itemCount;
+	uint32_t today = gSimulator->GetSimDate()->DayNumber();
 	bool more;
 	do
 	{
 		int pick = gRandom_00699440.RandomUint32Uniform(weightSum);
-		for (DeveloperMap_00699440::iterator it = developers.begin(); it != developers.end(); ++it)
+		for (tDeveloperMap::iterator it = developers.begin(); it != developers.end(); ++it)
 		{
-			cISC4Developer_00699440 *developer = it->second;
-			int weight = (int)developer->GetStats()->GetDemand();
-			if (weight > 5)
+			cISC4GrowthDeveloper *developer = it->second;
+			int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
+			if (demand > 5)
 			{
-				if (pick < weightBias + weight)
+				if (pick < developerWeightOffset + demand)
 				{
-					const std::vector<cLotSlot_00699440> *slots = developer->GetSlots();
-					const cLotSlot_00699440 *&cursor = cursors[developer];
-					if (cursor != &*slots->end())
+					const std::vector<cISC4GrowthDeveloper::GrowthItem> &items = developer->GetGrowthList();
+					const cISC4GrowthDeveloper::GrowthItem *&cursor = cursors[developer];
+					if (cursor != &*items.end())
 					{
-						int x = cursor->x;
-						int z = cursor->z;
-						int kind = cursor->kind;
-						cLotKey_00699440 key;
-						key.developer = developer;
-						key.x = x;
-						key.z = z;
-						key.kind = kind;
-						cLotHashNode_00699440 *recent = recentLots._M_find(key);
-						if (!recent || today - recent->lastDay >= retryDays)
+						int x = cursor->tractX;
+						int z = cursor->tractZ;
+						int stage = cursor->stage;
+						GrowthProfile profile;
+						profile.developer = developer;
+						profile.tractX = x;
+						profile.tractZ = z;
+						profile.stage = stage;
+						std::hash_map<GrowthProfile, uint32_t, GrowthProfileHashFunction>::iterator failed = failedGrowth.find(profile);
+						if (failed == failedGrowth.end() || today - failed->second >= failedGrowthDelay)
 						{
-							for (std::list<cQueuedLot_00699440>::iterator q = queue.begin(); q != queue.end(); ++q)
+							for (std::list<Plan>::iterator planned = growthPlan.begin(); planned != growthPlan.end(); ++planned)
 							{
-								if (q->developer->GetID() == developer->GetID() && q->x == x && q->z == z)
-									goto queued;
+								if (planned->developer->GetPurpose() == developer->GetPurpose() && planned->tractX == x && planned->tractZ == z)
+									goto alreadyPlanned;
 							}
 							{
-								uint32_t index = count++;
-								queue.push_back(cQueuedLot_00699440(index, x, z, developer, kind));
+								uint32_t day = count++;
+								growthPlan.push_back(Plan(day, x, z, developer, stage));
 							}
 						}
-					queued:
+					alreadyPlanned:
 						++cursor;
 					}
 					break;
 				}
-				pick -= weightBias + weight;
+				pick -= developerWeightOffset + demand;
 			}
 		}
 		more = false;
-		for (DeveloperMap_00699440::iterator it = developers.begin(); it != developers.end(); ++it)
+		for (tDeveloperMap::iterator it = developers.begin(); it != developers.end(); ++it)
 		{
-			cISC4Developer_00699440 *developer = it->second;
-			int weight = (int)developer->GetStats()->GetDemand();
-			if (weight > 5 && cursors[developer] != &*developer->GetSlots()->end())
+			cISC4GrowthDeveloper *developer = it->second;
+			int demand = static_cast<int>(developer->GetSourceDemand()->QueryActiveDemandValue());
+			if (demand > 5 && cursors[developer] != &*developer->GetGrowthList().end())
 			{
 				more = true;
 				break;
 			}
 		}
 	} while (more);
-	if ((int)count > 0)
+	if (static_cast<int>(count) > 0)
 	{
-		for (std::list<cQueuedLot_00699440>::iterator q = queue.begin(); q != queue.end(); ++q)
-			q->index += (float)today;
+		for (std::list<Plan>::iterator planned = growthPlan.begin(); planned != growthPlan.end(); ++planned)
+			planned->day += static_cast<float>(today);
 	}
-	retryDays = count;
+	failedGrowthDelay = count;
 }
 #pragma code_seg()
