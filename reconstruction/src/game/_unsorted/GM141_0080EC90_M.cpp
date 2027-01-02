@@ -26,10 +26,10 @@ struct G141C_0080EC90 {
     char unknown_0x00[0xa0];
     G141R_0080EC90 svc;
     bool Pre();
-    int Check();
+    int CheckConditions();
 };
 #pragma code_seg(".text$0080EC90")
-int G141C_0080EC90::Check() {
+int G141C_0080EC90::CheckConditions() {
     if (!svc.p) svc.Set(DAT_00b43d9c);
     if (Pre()) {
         G141I_0080EC90* s = svc.p;

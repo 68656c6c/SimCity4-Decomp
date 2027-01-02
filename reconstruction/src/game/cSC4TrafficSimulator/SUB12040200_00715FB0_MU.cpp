@@ -27,10 +27,10 @@ public:
     Rng_00715FB0_00715FB0* m6fc;
     char d[0xb90 - 0x700];
     int mb90;
-    void Move(Set_00715FB0_00715FB0*, Set_00715FB0_00715FB0*, int count, unsigned type);
+    void ApplyPotholeChanges(Set_00715FB0_00715FB0*, Set_00715FB0_00715FB0*, int count, unsigned type);
 };
 #pragma code_seg(".text$00715FB0")
-void Ts_00715FB0_00715FB0::Move(Set_00715FB0_00715FB0* a1, Set_00715FB0_00715FB0* a2, int count, unsigned type)
+void Ts_00715FB0_00715FB0::ApplyPotholeChanges(Set_00715FB0_00715FB0* a1, Set_00715FB0_00715FB0* a2, int count, unsigned type)
 {
     Set_00715FB0_00715FB0* dst = a2;
     Set_00715FB0_00715FB0* src = a1;

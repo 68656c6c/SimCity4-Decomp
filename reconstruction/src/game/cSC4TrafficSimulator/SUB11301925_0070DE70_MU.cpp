@@ -18,7 +18,7 @@ struct SubF_0070DE70 { virtual void p0_0070DE70(); virtual void p1(); virtual vo
 struct cISCProperty { virtual void p0_0070DE70(); virtual void AddRef(); virtual void Release(); virtual void p3_0070DE70(); virtual void SetID(u32_0070DE70); virtual SubF_0070DE70 *Sub(); cISCProperty *Init(int); };
 void *__cdecl Alloc_005fd840_0070DE70(unsigned);
 #pragma code_seg(".text$0070DE70")
-static void __declspec(noinline) SetVal(cISCPropertyHolder *h, int idx, u32_0070DE70 val)
+static void __declspec(noinline) SetTripCapacity(cISCPropertyHolder *h, int idx, u32_0070DE70 val)
 {
     cISCProperty *it = h->GetProperty(0x8a0b4100);
     if (it == 0) {
@@ -47,7 +47,7 @@ static void __declspec(noinline) SetVal(cISCPropertyHolder *h, int idx, u32_0070
 #pragma code_seg(".text$0070DF70")
 void __stdcall SetMaxTripCapacity_0070DF70(cISCPropertyHolder *h, int idx, u32_0070DE70 val)
 {
-    SetVal(h, idx, val);
+    SetTripCapacity(h, idx, val);
 }
 #pragma code_seg()
 #pragma code_seg()
@@ -189,23 +189,23 @@ void Traffic_00714E60::Run()
                     double r0 = (double)o->GetCapacity(0x2010) / (double)tot[0];
                     int v0 = (int)(r0 * (double)cap[0]);
                     SetCapacity(cand, 0, v0);
-                    SetVal(cand, 4, 0);
+                    SetTripCapacity(cand, 4, 0);
                     double r1 = (double)o->GetCapacity(0x2020) / (double)tot[1];
                     int v1 = (int)(r1 * (double)cap[1]);
                     SetCapacity(cand, 1, v1);
-                    SetVal(cand, 5, 0);
+                    SetTripCapacity(cand, 5, 0);
                     double r2 = (double)o->GetCapacity(0x2030) / (double)tot[2];
                     int v2 = (int)(r2 * (double)cap[2]);
                     SetCapacity(cand, 2, v2);
-                    SetVal(cand, 6, 0);
+                    SetTripCapacity(cand, 6, 0);
                     SetCapacity(cand, 3, -1);
-                    SetVal(cand, 7, 0);
+                    SetTripCapacity(cand, 7, 0);
                 }
                 break;
             }
         }
     }
-    SetVal(defObj, 7, 0);
+    SetTripCapacity(defObj, 7, 0);
     int x, y;
     for (int side = 0; side < 4; side++) {
         for (int i = 0; i < w; i++) {
@@ -339,8 +339,8 @@ struct tCellIterator
 	}
 };
 
-// Counterpart of SetVal, one value of the traffic property 0x8a0b4100; the member at 0x0070DF90 has the same body. Both
-// callers that expand it, 0x00714BE0 and 0x0070E4F0, need the array pointers as locals, like the one in SetVal.
+// Counterpart of SetTripCapacity, one value of the traffic property 0x8a0b4100; the member at 0x0070DF90 has the same body. Both
+// callers that expand it, 0x00714BE0 and 0x0070E4F0, need the array pointers as locals, like the one in SetTripCapacity.
 inline uint32_t GetVal(cISCPropertyHolder *holder, int index)
 {
 	cISCProperty *property = holder->GetProperty(0x8a0b4100);
@@ -398,8 +398,8 @@ bool cSC4TrafficSimulator::WorkOnUpdateNeighborConnections(const cSC4LimitTimer 
 		}
 		for (int side = 0; side < 4; side++)
 		{
-			SetVal(holder, side + 8, GetVal(holder, side + 4));   // the new values become the old ones
-			SetVal(holder, side + 4, 0);
+			SetTripCapacity(holder, side + 8, GetVal(holder, side + 4));   // the new values become the old ones
+			SetTripCapacity(holder, side + 4, 0);
 		}
 	}
 	return true;
@@ -471,8 +471,8 @@ bool cSC4TrafficSimulator_00714740::WorkOnLots(const cSC4LimitTimer &limit)
 			{
 				for (int side = 0; side < 4; side++)
 				{
-					SetVal(holder, side + 8, GetVal(holder, side + 4));   // the new values become the old ones
-					SetVal(holder, side + 4, 0);
+					SetTripCapacity(holder, side + 8, GetVal(holder, side + 4));   // the new values become the old ones
+					SetTripCapacity(holder, side + 4, 0);
 				}
 				for (int kind = 0; kind < 3; kind++)
 					mTotals[kind] += GetMaxTripCapacity(holder, kind);
@@ -521,9 +521,9 @@ void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count
     unsigned int type = tripType;
     unsigned int maximum = GetMaxTripCapacity(dest, type);
     unsigned int used = GetUsedTripCapacity(dest, type) + count;
-    SetVal(dest, type + 4, used);
+    SetTripCapacity(dest, type + 4, used);
     if (conn)
-        SetVal(conn, type + 4, used);
+        SetTripCapacity(conn, type + 4, used);
     if (used < maximum)
         return;
     int bit = 1 << type;

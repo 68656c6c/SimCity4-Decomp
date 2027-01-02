@@ -21,7 +21,7 @@ public:
 
 private:
 	cISC4NetworkOccupant *GetNetworkOccupant_0072FE80(int x, int z, uint32_t networkMask);                // 0x0072FCA0
-	bool ConnectsAcrossEdge(int x, int z, uint32_t networkMask, int edge, uint32_t networkType);   // 0x0072FE80
+	bool ExistsConnectionOfType(int x, int z, uint32_t networkMask, int edge, uint32_t networkType);   // 0x0072FE80
 	void LayNetwork_0072FE80(int startX, int startZ, int endX, int endZ, bool jog);                       // 0x0072A2A0
 
 	char pad_0x04[0x20];
@@ -35,7 +35,7 @@ private:
 
 // The body has to be visible: cl expands it for the calls with constant arguments below and calls it in the edge loops.
 #pragma code_seg(".text$0072FE80")
-bool cSC4ZoneDeveloper_0072FE80::ConnectsAcrossEdge(int x, int z, uint32_t networkMask, int edge, uint32_t networkType)
+bool cSC4ZoneDeveloper_0072FE80::ExistsConnectionOfType(int x, int z, uint32_t networkMask, int edge, uint32_t networkType)
 {
 	int edgeIndex = -1;   // the network objects number the edges differently: 3 is their 0
 	switch (edge)
@@ -76,7 +76,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				int connectedEdge = -1;
 				for (int edge = 0; edge <= 3; edge++)
 				{
-					if (ConnectsAcrossEdge(x, z, networkMask, edge, networkType))
+					if (ExistsConnectionOfType(x, z, networkMask, edge, networkType))
 					{
 						if (++count > 1)
 							break;
@@ -87,7 +87,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 					singleJog = true;
 				if (ExistsNetworkOfType(x, z, 0x40))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x40, 3, 6) || ConnectsAcrossEdge(x, z, 0x40, 1, 6))
+					if (ExistsConnectionOfType(x, z, 0x40, 3, 6) || ExistsConnectionOfType(x, z, 0x40, 1, 6))
 					{
 						connected = true;
 						break;
@@ -95,7 +95,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 1))
 				{
-					if (ConnectsAcrossEdge(x, z, 1, 3, 0) || ConnectsAcrossEdge(x, z, 1, 1, 0))
+					if (ExistsConnectionOfType(x, z, 1, 3, 0) || ExistsConnectionOfType(x, z, 1, 1, 0))
 					{
 						connected = true;
 						break;
@@ -103,7 +103,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x400))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x400, 3, 10) || ConnectsAcrossEdge(x, z, 0x400, 1, 10))
+					if (ExistsConnectionOfType(x, z, 0x400, 3, 10) || ExistsConnectionOfType(x, z, 0x400, 1, 10))
 					{
 						connected = true;
 						break;
@@ -111,7 +111,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 8))
 				{
-					if (ConnectsAcrossEdge(x, z, 8, 3, 3) || ConnectsAcrossEdge(x, z, 8, 1, 3))
+					if (ExistsConnectionOfType(x, z, 8, 3, 3) || ExistsConnectionOfType(x, z, 8, 1, 3))
 					{
 						connected = true;
 						break;
@@ -119,7 +119,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x800))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x800, 3, 11) || ConnectsAcrossEdge(x, z, 0x800, 1, 11))
+					if (ExistsConnectionOfType(x, z, 0x800, 3, 11) || ExistsConnectionOfType(x, z, 0x800, 1, 11))
 					{
 						connected = true;
 						break;
@@ -143,7 +143,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				int connectedEdge = -1;
 				for (int edge = 0; edge <= 3; edge++)
 				{
-					if (ConnectsAcrossEdge(x, z, networkMask, edge, networkType))
+					if (ExistsConnectionOfType(x, z, networkMask, edge, networkType))
 					{
 						if (++count > 1)
 							break;
@@ -154,7 +154,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 					singleJog = true;
 				if (ExistsNetworkOfType(x, z, 0x40))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x40, 3, 6) || ConnectsAcrossEdge(x, z, 0x40, 1, 6))
+					if (ExistsConnectionOfType(x, z, 0x40, 3, 6) || ExistsConnectionOfType(x, z, 0x40, 1, 6))
 					{
 						connected = true;
 						break;
@@ -162,7 +162,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 1))
 				{
-					if (ConnectsAcrossEdge(x, z, 1, 3, 0) || ConnectsAcrossEdge(x, z, 1, 1, 0))
+					if (ExistsConnectionOfType(x, z, 1, 3, 0) || ExistsConnectionOfType(x, z, 1, 1, 0))
 					{
 						connected = true;
 						break;
@@ -170,7 +170,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x400))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x400, 3, 10) || ConnectsAcrossEdge(x, z, 0x400, 1, 10))
+					if (ExistsConnectionOfType(x, z, 0x400, 3, 10) || ExistsConnectionOfType(x, z, 0x400, 1, 10))
 					{
 						connected = true;
 						break;
@@ -178,7 +178,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 8))
 				{
-					if (ConnectsAcrossEdge(x, z, 8, 3, 3) || ConnectsAcrossEdge(x, z, 8, 1, 3))
+					if (ExistsConnectionOfType(x, z, 8, 3, 3) || ExistsConnectionOfType(x, z, 8, 1, 3))
 					{
 						connected = true;
 						break;
@@ -186,7 +186,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x800))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x800, 3, 11) || ConnectsAcrossEdge(x, z, 0x800, 1, 11))
+					if (ExistsConnectionOfType(x, z, 0x800, 3, 11) || ExistsConnectionOfType(x, z, 0x800, 1, 11))
 					{
 						connected = true;
 						break;
@@ -210,7 +210,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				int connectedEdge = -1;
 				for (int edge = 0; edge <= 3; edge++)
 				{
-					if (ConnectsAcrossEdge(x, z, networkMask, edge, networkType))
+					if (ExistsConnectionOfType(x, z, networkMask, edge, networkType))
 					{
 						if (++count > 1)
 							break;
@@ -221,7 +221,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 					singleJog = true;
 				if (ExistsNetworkOfType(x, z, 0x40))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x40, 0, 6) || ConnectsAcrossEdge(x, z, 0x40, 2, 6))
+					if (ExistsConnectionOfType(x, z, 0x40, 0, 6) || ExistsConnectionOfType(x, z, 0x40, 2, 6))
 					{
 						connected = true;
 						break;
@@ -229,7 +229,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 1))
 				{
-					if (ConnectsAcrossEdge(x, z, 1, 0, 0) || ConnectsAcrossEdge(x, z, 1, 2, 0))
+					if (ExistsConnectionOfType(x, z, 1, 0, 0) || ExistsConnectionOfType(x, z, 1, 2, 0))
 					{
 						connected = true;
 						break;
@@ -237,7 +237,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x400))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x400, 0, 10) || ConnectsAcrossEdge(x, z, 0x400, 2, 10))
+					if (ExistsConnectionOfType(x, z, 0x400, 0, 10) || ExistsConnectionOfType(x, z, 0x400, 2, 10))
 					{
 						connected = true;
 						break;
@@ -245,7 +245,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 8))
 				{
-					if (ConnectsAcrossEdge(x, z, 8, 0, 3) || ConnectsAcrossEdge(x, z, 8, 2, 3))
+					if (ExistsConnectionOfType(x, z, 8, 0, 3) || ExistsConnectionOfType(x, z, 8, 2, 3))
 					{
 						connected = true;
 						break;
@@ -253,7 +253,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x800))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x800, 0, 11) || ConnectsAcrossEdge(x, z, 0x800, 2, 11))
+					if (ExistsConnectionOfType(x, z, 0x800, 0, 11) || ExistsConnectionOfType(x, z, 0x800, 2, 11))
 					{
 						connected = true;
 						break;
@@ -277,7 +277,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				int connectedEdge = -1;
 				for (int edge = 0; edge <= 3; edge++)
 				{
-					if (ConnectsAcrossEdge(x, z, networkMask, edge, networkType))
+					if (ExistsConnectionOfType(x, z, networkMask, edge, networkType))
 					{
 						if (++count > 1)
 							break;
@@ -288,7 +288,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 					singleJog = true;
 				if (ExistsNetworkOfType(x, z, 0x40))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x40, 0, 6) || ConnectsAcrossEdge(x, z, 0x40, 2, 6))
+					if (ExistsConnectionOfType(x, z, 0x40, 0, 6) || ExistsConnectionOfType(x, z, 0x40, 2, 6))
 					{
 						connected = true;
 						break;
@@ -296,7 +296,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 1))
 				{
-					if (ConnectsAcrossEdge(x, z, 1, 0, 0) || ConnectsAcrossEdge(x, z, 1, 2, 0))
+					if (ExistsConnectionOfType(x, z, 1, 0, 0) || ExistsConnectionOfType(x, z, 1, 2, 0))
 					{
 						connected = true;
 						break;
@@ -304,7 +304,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x400))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x400, 0, 10) || ConnectsAcrossEdge(x, z, 0x400, 2, 10))
+					if (ExistsConnectionOfType(x, z, 0x400, 0, 10) || ExistsConnectionOfType(x, z, 0x400, 2, 10))
 					{
 						connected = true;
 						break;
@@ -312,7 +312,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 8))
 				{
-					if (ConnectsAcrossEdge(x, z, 8, 0, 3) || ConnectsAcrossEdge(x, z, 8, 2, 3))
+					if (ExistsConnectionOfType(x, z, 8, 0, 3) || ExistsConnectionOfType(x, z, 8, 2, 3))
 					{
 						connected = true;
 						break;
@@ -320,7 +320,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds,
 				}
 				if (ExistsNetworkOfType(x, z, 0x800))
 				{
-					if (ConnectsAcrossEdge(x, z, 0x800, 0, 11) || ConnectsAcrossEdge(x, z, 0x800, 2, 11))
+					if (ExistsConnectionOfType(x, z, 0x800, 0, 11) || ExistsConnectionOfType(x, z, 0x800, 2, 11))
 					{
 						connected = true;
 						break;

@@ -12,9 +12,9 @@ struct G119_A_0070DFF0_0070DFF0_0070DFF0 { virtual void a0_0070DFF0_0070DFF0(); 
     virtual G119_B_0070DFF0_0070DFF0_0070DFF0 *M14(); };
 struct G119_S_0070DFF0_0070DFF0_0070DFF0 { virtual void a0_0070DFF0_0070DFF0(); virtual void a1_0070DFF0_0070DFF0(); virtual void a2(); virtual void a3_0070DFF0_0070DFF0(); virtual void a4_0070DFF0_0070DFF0(); virtual void a5_0070DFF0_0070DFF0(); virtual void a6_0070DFF0_0070DFF0(); virtual void a7_0070DFF0_0070DFF0(); virtual void a8();
     virtual G119_A_0070DFF0_0070DFF0_0070DFF0 *M24(unsigned id); };
-struct G119_T_0070DFF0_0070DFF0_0070DFF0 { unsigned Get(G119_S_0070DFF0_0070DFF0_0070DFF0 *s, int idx); };
+struct G119_T_0070DFF0_0070DFF0_0070DFF0 { unsigned GetTripCapacity(G119_S_0070DFF0_0070DFF0_0070DFF0 *s, int idx); };
 #pragma code_seg(".text$0070DFF0")
-unsigned G119_T_0070DFF0_0070DFF0_0070DFF0::Get(G119_S_0070DFF0_0070DFF0_0070DFF0 *s, int idx)
+unsigned G119_T_0070DFF0_0070DFF0_0070DFF0::GetTripCapacity(G119_S_0070DFF0_0070DFF0_0070DFF0 *s, int idx)
 {
     int i = idx + 4;
     G119_A_0070DFF0_0070DFF0_0070DFF0 *a = s->M24(0x8a0b4100);

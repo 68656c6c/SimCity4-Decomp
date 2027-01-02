@@ -164,7 +164,7 @@ public:
 class cCellGrid_0072F8E0   // TODO(layout): only the members used here are known
 {
 public:
-	void RemoveObject(cGridObject_0072F8E0 *object);
+	void DeleteLot(cGridObject_0072F8E0 *object);
 
 private:
 	char pad_0x00[0x1c];
@@ -183,7 +183,7 @@ private:
 
 #pragma code_seg(".text$0072F8E0")
 // Takes an object off the grid; while the grid is not live its cells are only recorded.
-void cCellGrid_0072F8E0::RemoveObject(cGridObject_0072F8E0 *object)
+void cCellGrid_0072F8E0::DeleteLot(cGridObject_0072F8E0 *object)
 {
 	SC4Rect<int32_t> bounds;
 	object->GetBounds(&bounds);

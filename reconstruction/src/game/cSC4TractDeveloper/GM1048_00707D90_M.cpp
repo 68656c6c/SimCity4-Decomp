@@ -21,7 +21,7 @@ struct V707 {
 };
 extern V707 DAT_00b4afcc;
 #pragma code_seg(".text$00707D90")
-CL707* FUN_00707d90()
+CL707* NewCandidateLot()
 {
     static CL707 s;
     if (DAT_00b4afcc.b == DAT_00b4afcc.e) {

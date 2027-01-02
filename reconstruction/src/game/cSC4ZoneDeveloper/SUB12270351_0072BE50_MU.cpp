@@ -76,7 +76,7 @@ public:
 class cLotPlopper_0072BE50 : public cIPlopperBase_0072BE50, public cILotPlacer_0072BE50
 {
 public:
-	void PlopAllBuildings();
+	void PlopAllBuildingTypes();
 
 	char pad_0x08[0x20 - 0x08];
 	cISC4BuildingDevelopmentSimulator *developmentSimulator;   // 0x20
@@ -86,7 +86,7 @@ public:
 };
 
 #pragma code_seg(".text$0072BE50")
-void cLotPlopper_0072BE50::PlopAllBuildings()
+void cLotPlopper_0072BE50::PlopAllBuildingTypes()
 {
 	cISC4LotConfigurationManager *configurations = gLotConfigurationManager_0072BE50;
 	std::vector<unsigned long> types;

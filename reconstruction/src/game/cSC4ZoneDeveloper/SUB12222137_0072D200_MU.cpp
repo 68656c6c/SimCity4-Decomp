@@ -86,14 +86,14 @@ public:
 	virtual void vfn_0x4c(); 
 	virtual int CheckLotSite(int x, int z, int width, int depth, int a, int b, int flags);   // +0x50, 8 = the lot can be created
 	virtual void vfn_0x54();
-	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // +0x58
+	virtual bool CreateLotIfPossible(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // +0x58
 	virtual void CreateLotWithFacing(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result);   // +0x5c
 	virtual void vfn_0x60(cISC4Lot *lot);
 };
 class cSC4ZoneDeveloper : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
-	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // 0x00730A80
+	virtual bool CreateLotIfPossible(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // 0x00730A80
 	void DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellRegion<int32_t> **remaining);
 
 	void ChooseOrientation();   // 0x731C80
@@ -289,29 +289,29 @@ bool cSC4ZoneDeveloper::CreateLotToFaceRoad(int x, int z, int width, int depth, 
 			if (z > 0)
 				for (int i = x; i <= right; i++)
 					if (ExistsNetworkOfType(i, z - 1, 0xc49))
-						return CreateLot(x, z, width, depth, 0, result, 0, 0, 0);
+						return CreateLotIfPossible(x, z, width, depth, 0, result, 0, 0, 0);
 			break;
 		case 2:
 			if (bottom < mCellCountZ - 1)
 				for (int i = x; i <= right; i++)
 					if (ExistsNetworkOfType(i, bottom + 1, 0xc49))
-						return CreateLot(x, z, width, depth, 2, result, 0, 0, 0);
+						return CreateLotIfPossible(x, z, width, depth, 2, result, 0, 0, 0);
 			break;
 		case 3:
 			if (x > 0)
 				for (int i = z; i <= bottom; i++)
 					if (ExistsNetworkOfType(x - 1, i, 0xc49))
-						return CreateLot(x, z, width, depth, 3, result, 0, 0, 0);
+						return CreateLotIfPossible(x, z, width, depth, 3, result, 0, 0, 0);
 			break;
 		case 1:
 			if (right < mCellCountX - 1)
 				for (int i = z; i <= bottom; i++)
 					if (ExistsNetworkOfType(right + 1, i, 0xc49))
-						return CreateLot(x, z, width, depth, 1, result, 0, 0, 0);
+						return CreateLotIfPossible(x, z, width, depth, 1, result, 0, 0, 0);
 			break;
 		}
 	}
-	return CreateLot(x, z, width, depth, orientations.front(), result, 0, 0, 0);
+	return CreateLotIfPossible(x, z, width, depth, orientations.front(), result, 0, 0, 0);
 }
 #pragma code_seg(".text$00733770")
 void cSC4ZoneDeveloper::DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellRegion<int32_t> **remaining)
@@ -456,7 +456,7 @@ void cSC4ZoneDeveloper::DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellReg
 }
 #pragma code_seg()
 #pragma code_seg(".text$00730A80")
-bool cSC4ZoneDeveloper::CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c)
+bool cSC4ZoneDeveloper::CreateLotIfPossible(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c)
 {
 	*result = 0;
 	if (CheckLotSite(x, z, width, depth, a, b, 0) == 8)

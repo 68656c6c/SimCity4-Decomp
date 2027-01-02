@@ -4,10 +4,10 @@ struct ZD_00731C80 {
     char b98; char pad_0x99; char b9a; char b9b; char pad_0x9c[4]; int a0; Lot_00731C80* lot; int pad_0xa8;
     int score[4]; int open[4]; int cc; int d0;
     short FUN_0072fab0_00731C80(int, int, int*, int*);
-    void Examine();
+    void ExamineBoundaries();
 };
 #pragma code_seg(".text$00731C80")
-void ZD_00731C80::Examine()
+void ZD_00731C80::ExamineBoundaries()
 {
     Lot_00731C80* r = lot;
     int xm = r->x0 > 0 ? r->x0 - 1 : r->x0;

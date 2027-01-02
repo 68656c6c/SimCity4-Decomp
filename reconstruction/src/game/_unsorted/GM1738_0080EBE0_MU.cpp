@@ -4,10 +4,10 @@ extern G170A_Svc_0080EBE0 *DAT_00b43d64_0080EBE0;
 #include "cRZAutoRefCount.h"
 struct G170A_Obj_0080EBE0 {
   char unknown_0x00[0x80]; long long base; float rate; char unknown_0x8c[0x18]; cRZAutoRefCount<G170A_Svc_0080EBE0> svc;
-  long long F0080EBE0();
+  long long GetCurrentMonthlyIncome();
 };
 #pragma code_seg(".text$0080EBE0")
-long long G170A_Obj_0080EBE0::F0080EBE0()
+long long G170A_Obj_0080EBE0::GetCurrentMonthlyIncome()
 {
     if (!svc) svc = DAT_00b43d64_0080EBE0;
     if (!svc) return base;

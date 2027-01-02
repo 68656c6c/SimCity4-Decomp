@@ -138,7 +138,7 @@ struct TripStatistics_00720F00 {
 
 class cSC4TrafficSimulator_00720F00 {
 public:
-	bool DoStep(uint32_t timeLimit);
+	bool WorkOnSimCycle(uint32_t timeLimit);
 private:
 	bool Step_717C90_00720F00(uint32_t timeLimit);
 	bool Step_71A0C0_00720F00(uint32_t timeLimit);
@@ -195,7 +195,7 @@ private:
 	CellIterator_00720F00 *tileIterator;        // +0x910
 };
 #pragma code_seg(".text$00720F00")
-bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
+bool cSC4TrafficSimulator_00720F00::WorkOnSimCycle(uint32_t timeLimit)
 {
 	cRZTimer stopwatch_00720F00(4);
 	stopwatch_00720F00.Start();

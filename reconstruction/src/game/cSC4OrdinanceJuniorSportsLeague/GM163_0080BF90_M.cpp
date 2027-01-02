@@ -18,10 +18,10 @@ struct G163_S_0080BF90 {
             if (old) old->Release();
         }
     }
-    long long Income();
+    long long GetCurrentMonthlyIncome();
 };
 #pragma code_seg(".text$0080BF90")
-long long G163_S_0080BF90::Income()
+long long G163_S_0080BF90::GetCurrentMonthlyIncome()
 {
     if (parks == 0 && DAT_00b43cec != 0)
         Set(DAT_00b43cec->GetParks());

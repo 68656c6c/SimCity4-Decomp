@@ -26,10 +26,10 @@ struct Obj_80E4F0_0080E4F0 {
 struct M_80E4F0_0080E4F0 {
     char pad[0x30];
     std::map<unsigned, Obj_80E4F0_0080E4F0 *> objs;
-    Obj_80E4F0_0080E4F0 *Find(IS_80E4F0_0080E4F0 *name);
+    Obj_80E4F0_0080E4F0 *GetOrdinanceByName(IS_80E4F0_0080E4F0 *name);
 };
 #pragma code_seg(".text$0080E4F0")
-Obj_80E4F0_0080E4F0 *M_80E4F0_0080E4F0::Find(IS_80E4F0_0080E4F0 *name)
+Obj_80E4F0_0080E4F0 *M_80E4F0_0080E4F0::GetOrdinanceByName(IS_80E4F0_0080E4F0 *name)
 {
     RZS_80E4F0_0080E4F0 key(*name);
     key.MakeLower();

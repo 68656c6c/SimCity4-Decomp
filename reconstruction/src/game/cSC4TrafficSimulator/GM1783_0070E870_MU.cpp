@@ -21,9 +21,9 @@ struct Sim32_0070E870 {
     virtual Mgr15_0070E870* Get(int); };
 extern Sim32_0070E870* DAT_00b43d68_0070E870;
 struct I3_70E870_0070E870 { int a, b, c; };
-struct C70E870_0070E870 { char unknown_0x00[0xce8]; cS3DVector3 m; float Calc(int x,int z); };
+struct C70E870_0070E870 { char unknown_0x00[0xce8]; cS3DVector3 m; float GetBackgroundTraffic(int x,int z); };
 #pragma code_seg(".text$0070E870")
-float C70E870_0070E870::Calc(int x,int z)
+float C70E870_0070E870::GetBackgroundTraffic(int x,int z)
 {
   Sim32_0070E870* s = DAT_00b43d68_0070E870;
   I3_70E870_0070E870 v;

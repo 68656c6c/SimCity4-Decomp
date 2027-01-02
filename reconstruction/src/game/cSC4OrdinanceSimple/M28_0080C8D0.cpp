@@ -4,10 +4,10 @@ typedef int code(...);
 unsigned int  FUN_0080c8d0();
 int __fastcall FUN_0080c990(int arg1);
 unsigned int __fastcall FUN_0080c9f0(int *arg1, int _edx, unsigned int arg2);
-unsigned int  FUN_0080ca20();
+unsigned int  GetGZCLSID_0080CA20();
 unsigned int __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
 void  FUN_0080cb00();
-bool __fastcall FUN_0080cb30(int arg1, int _edx, int *arg2);
+bool __fastcall Write_0080CB30(int arg1, int _edx, int *arg2);
 unsigned int __fastcall FUN_0080d340(int *arg1, int _edx, uint arg2, int *arg3);
 unsigned char  FUN_0080d3c0();
 unsigned int __fastcall IsOrdinanceEnabled_0080D3E0(int *arg1, int _edx, unsigned int arg2);
@@ -68,7 +68,7 @@ int __fastcall FUN_0080c990(int arg1);
 unsigned int __fastcall FUN_0080c9f0(int *arg1, int _edx, unsigned int arg2);
 unsigned int __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
 void  FUN_0080cb00();
-bool __fastcall FUN_0080cb30(int arg1, int _edx, int *arg2);
+bool __fastcall Write_0080CB30(int arg1, int _edx, int *arg2);
 unsigned int __fastcall FUN_0080d340(int *arg1, int _edx, uint arg2, int *arg3);
 unsigned int __fastcall IsOrdinanceEnabled_0080D3E0(int *arg1, int _edx, unsigned int arg2);
 unsigned int __fastcall FUN_0080d410(int *arg1, int _edx, unsigned int arg2);
@@ -119,7 +119,7 @@ bool cSC4OrdinanceSimple_0080C9D0::Shutdown()
 }
 
 #pragma code_seg(".text$0080CA20")
-unsigned int  FUN_0080ca20()
+unsigned int  GetGZCLSID_0080CA20()
 {
   return 0x8bd4fc74;
 }

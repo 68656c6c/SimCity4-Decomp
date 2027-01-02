@@ -33,10 +33,10 @@ struct Net71_00713B70 {
     HT71_00713B70 hf0;
     char pad_0x104[0x18c - 0x104];
     int bx0, by0, bx1, by1;
-    void* Find(int x1, int y1, int x2, int y2);
+    void* GetFerryRouteBetweenTiles(int x1, int y1, int x2, int y2);
 };
 #pragma code_seg(".text$00713B70")
-void* Net71_00713B70::Find(int x1, int y1, int x2, int y2)
+void* Net71_00713B70::GetFerryRouteBetweenTiles(int x1, int y1, int x2, int y2)
 {
     char* res;
     {

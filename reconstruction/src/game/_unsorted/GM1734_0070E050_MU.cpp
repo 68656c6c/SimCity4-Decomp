@@ -12,9 +12,9 @@ struct G119_A_0070E050_0070E050 { virtual void a0_0070E050(); virtual void a1_00
     virtual G119_B_0070E050_0070E050 *M14(); };
 struct G119_S_0070E050_0070E050 { virtual void a0_0070E050(); virtual void a1_0070E050(); virtual void a2(); virtual void a3_0070E050(); virtual void a4_0070E050(); virtual void a5_0070E050(); virtual void a6_0070E050(); virtual void a7_0070E050(); virtual void a8();
     virtual G119_A_0070E050_0070E050 *M24(unsigned id); };
-struct G119_T_0070E050_0070E050 { unsigned Get(G119_S_0070E050_0070E050 *s, int idx); };
+struct G119_T_0070E050_0070E050 { unsigned GetTrafficArrived(G119_S_0070E050_0070E050 *s, int idx); };
 #pragma code_seg(".text$0070E050")
-unsigned G119_T_0070E050_0070E050::Get(G119_S_0070E050_0070E050 *s, int idx)
+unsigned G119_T_0070E050_0070E050::GetTrafficArrived(G119_S_0070E050_0070E050 *s, int idx)
 {
     int i = idx + 8;
     G119_A_0070E050_0070E050 *a = s->M24(0x8a0b4100);

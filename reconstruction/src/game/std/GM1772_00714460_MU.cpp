@@ -37,9 +37,9 @@ template <class T, class U> inline bool operator==(const GAl71_00714460<T>&, con
 template <class T, class U> inline bool operator!=(const GAl71_00714460<T>&, const GAl71_00714460<U>&) { return false; }
 typedef std::list<I71_00714460*, GAl71_00714460<I71_00714460*> > List71_00714460;
 struct LX71_00714460 : List71_00714460 { void Clear_413E60(); };
-struct AM71_00714460 { char p[0x70c]; HM71_00714460 map; void Collect(List71_00714460* out); };
+struct AM71_00714460 { char p[0x70c]; HM71_00714460 map; void GetTransitSwitches(List71_00714460* out); };
 #pragma code_seg(".text$00714460")
-void AM71_00714460::Collect(List71_00714460* out)
+void AM71_00714460::GetTransitSwitches(List71_00714460* out)
 {
     static_cast<LX71_00714460 *>(out)->Clear_413E60();
     for (HM71_00714460::iterator it = map.begin(); it != map.end(); ++it)

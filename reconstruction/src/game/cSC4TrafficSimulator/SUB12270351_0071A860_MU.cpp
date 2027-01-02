@@ -169,7 +169,7 @@ public:
 	tTravelCost_0071A860 *AddConnection_0071A860(int travelType, int x, int z);               // 0070FB70
 	void AddPath_0071A860(int x, int z, int fromSide, int toSide, int layer);        // 0070EAB0
 	void AddTransitStop_0071A860(int x, int z, cISC4PathInfo *pieces, int side, int otherSide); // 00715940
-	void UpdateNetworkMap(int x1, int z1, int x2, int z2);                  // 0071A860
+	void DoConnectionsChanged(int x1, int z1, int x2, int z2);              // 0071A860
 
 	tCellLinks_0071A860 &Cell_0071A860(int x, int z) { return cells[x << 8 | z]; }
 	tCellConnection_0071A860 *FindConnection_0071A860(int travelType, int x, int z)
@@ -238,7 +238,7 @@ inline void cSC4TrafficSimulator_0071A860::AddChangedArea(int x1, int z1, int x2
 }
 
 #pragma code_seg(".text$0071A860")
-void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int z2)
+void cSC4TrafficSimulator_0071A860::DoConnectionsChanged(int x1, int z1, int x2, int z2)
 {
 	int x, z;
 	tCellPoint minCell;

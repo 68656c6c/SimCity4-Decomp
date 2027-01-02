@@ -52,10 +52,10 @@ inline UHashIt_00718F90 HBegin_00718F90(UHashSet_00718F90* h) {
 struct SM_00718F90 {
     char pad_u2[0x7c]; std::vector<std::vector<Cell_00718F90*> > cells; char pad_0x88[0x18c - 0x88];
     int minX, minZ, maxX, maxZ;
-    void Collect(Rg_00718F90* r, std::vector<unsigned>* out);
+    void GetSubnetworksInRegion(Rg_00718F90* r, std::vector<unsigned>* out);
 };
 #pragma code_seg(".text$00718F90")
-void SM_00718F90::Collect(Rg_00718F90* r, std::vector<unsigned>* out)
+void SM_00718F90::GetSubnetworksInRegion(Rg_00718F90* r, std::vector<unsigned>* out)
 {
     UHashSet_00718F90 hs(100);
     for (int x = r->x1; x <= r->x2; x++) {
