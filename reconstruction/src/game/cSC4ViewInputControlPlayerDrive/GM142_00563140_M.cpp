@@ -75,7 +75,7 @@ class cSC4ViewInputControlPlayerDrive
 public:
 	bool OnMouseMove(int screenX, int screenY, unsigned int modifiers);
 private:
-	bool PickOccupant(int screenX, int screenY, void **occupant);   // 0x00563140
+	bool PickAutomaton(int screenX, int screenY, void **occupant);   // 0x00563140
 
 	char pad_0x00[0x1c];
 	cISC4View3DWin *mView;                                // +0x1c
@@ -92,7 +92,7 @@ private:
 // integrated as GM142_00563140_M.cpp; visible here because 0x005631C0 keeps the picked occupant,
 // whose address it passes, in a register over the call at 0x005632C3
 #pragma code_seg(".text$00563140")
-bool cSC4ViewInputControlPlayerDrive::PickOccupant(int screenX, int screenY, void **occupant)
+bool cSC4ViewInputControlPlayerDrive::PickAutomaton(int screenX, int screenY, void **occupant)
 {
 	cISC4Renderer *renderer = DAT_00b43dd0;
 	cISC4PickResult *result = 0;
@@ -138,7 +138,7 @@ bool cSC4ViewInputControlPlayerDrive::OnMouseMove(int screenX, int screenY, unsi
 	else
 	{
 		cIGZUnknown *occupant;
-		if (PickOccupant(screenX, screenY, reinterpret_cast<void **>(&occupant)))
+		if (PickAutomaton(screenX, screenY, reinterpret_cast<void **>(&occupant)))
 		{
 			if (occupant != mHoverOccupant)
 				mHoverOccupant = occupant;

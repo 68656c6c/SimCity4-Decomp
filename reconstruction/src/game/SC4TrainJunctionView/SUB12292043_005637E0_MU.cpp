@@ -13,12 +13,12 @@ extern cS3DVector3 DAT_00b229b8[4][4];   // direction of travel by entry and exi
 class SC4TrainJunctionView_005637E0
 {
 public:
-	void MakeArrow(tPathVertex_005637E0 *vertices, const cS3DVector3 &position, unsigned char entryEdge, unsigned char exitEdge, int unused1, int unused2, unsigned long key);
+	void GetArrowBitmapQuad(tPathVertex_005637E0 *vertices, const cS3DVector3 &position, unsigned char entryEdge, unsigned char exitEdge, int unused1, int unused2, unsigned long key);
 	char pad_0x00[0x18];
 	float mHeightOffset;   // +0x18
 };
 #pragma code_seg(".text$005637E0")
-void SC4TrainJunctionView_005637E0::MakeArrow(tPathVertex_005637E0 *vertices, const cS3DVector3 &position, unsigned char entryEdge, unsigned char exitEdge, int unused1, int unused2, unsigned long key)
+void SC4TrainJunctionView_005637E0::GetArrowBitmapQuad(tPathVertex_005637E0 *vertices, const cS3DVector3 &position, unsigned char entryEdge, unsigned char exitEdge, int unused1, int unused2, unsigned long key)
 {
 	const cS3DVector3 &edge = DAT_00b229b8[entryEdge][exitEdge];
 	cS3DVector3 direction(edge.x, 0.0f, edge.z);

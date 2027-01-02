@@ -68,10 +68,10 @@ struct G457A_00564BE0 {
     char pad_u1[0x10]; char x10[8]; float x18; int x1c, x20, x24, x28; char pad_0x2c[0x18]; G457X_00564BE0* x44; G457X_00564BE0* x48;
     int** FUN_00564a60(G457Key_00564BE0, uint, G457OccMgr_00564BE0*, int, int);
     void FUN_005637e0(void*, void*, G457Key_00564BE0, uint, G457OccMgr_00564BE0*, int, uint);
-    void FUN_00564be0(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx);
+    void DrawTrainJunction(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx);
 };
 #pragma code_seg(".text$00564BE0")
-void G457A_00564BE0::FUN_00564be0(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx)
+void G457A_00564BE0::DrawTrainJunction(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx)
 {
     char flag;
     G457OccMgr_00564BE0* m = o->GetOccMgr();

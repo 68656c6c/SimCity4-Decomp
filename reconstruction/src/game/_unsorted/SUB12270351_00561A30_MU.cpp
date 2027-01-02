@@ -56,7 +56,7 @@ extern Terr_561A30_00561A30* g_terrain_561A30_00561A30;
 extern OccMgr_561A30_00561A30* g_occMgr_561A30_00561A30;
 extern Map_561A30_00561A30* g_map_561A30_00561A30;
 #pragma code_seg(".text$00561A30")
-bool FUN_00561a30_00561A30(int x, int y, Net3_00561A30* net, unsigned width, unsigned height, int cornerX, int cornerZ)
+bool CanDriveOnCell(int x, int y, Net3_00561A30* net, unsigned width, unsigned height, int cornerX, int cornerZ)
 {
     if (x < 0 || y < 0 || (unsigned)x >= width || (unsigned)y >= height || g_terrain_561A30_00561A30->Blocked(x, y))
         return false;

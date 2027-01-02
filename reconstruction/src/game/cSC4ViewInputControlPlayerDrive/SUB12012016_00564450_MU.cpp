@@ -32,7 +32,7 @@ public:
 class cSC4ViewInputControlPlayerDrive_00564450
 {
 public:
-    void EndInput();
+    void EnterChoosingMode();
 protected:
     void StopDriving_00564450();
 
@@ -50,7 +50,7 @@ protected:
 };
 
 #pragma code_seg(".text$00564450")
-void cSC4ViewInputControlPlayerDrive_00564450::EndInput()
+void cSC4ViewInputControlPlayerDrive_00564450::EnterChoosingMode()
 {
     StopDriving_00564450();
     if (mpDriveTarget)

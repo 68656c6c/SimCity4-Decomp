@@ -107,7 +107,7 @@ public:
 class cSC4Train_0055A050 : public cSC4TrainCar_0055A050
 {
 public:
-    void MoveCars(float elapsed);
+    void TickFollowingCars(float elapsed);
 
     unsigned int carCount;                      // +0x2c8
     int field_0x2cc;
@@ -115,7 +115,7 @@ public:
 };
 
 #pragma code_seg(".text$0055A050")
-void cSC4Train_0055A050::MoveCars(float elapsed)
+void cSC4Train_0055A050::TickFollowingCars(float elapsed)
 {
     cISC4TrafficNetworkMap *trafficNetwork = gCity_0055A050->GetTrafficNetwork();
     const cISC4PathInfo::tPathPoints *path = currentPath;

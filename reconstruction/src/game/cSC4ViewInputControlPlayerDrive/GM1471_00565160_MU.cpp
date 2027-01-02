@@ -48,11 +48,11 @@ char __cdecl SetWinEn_00565160(void *, int, bool);
 struct S {
     char pad_u1[0x1c]; Win *m1c; char pad_0x20[8]; char m28[8]; Av_00565160 *m30; Trk_00565160 *m34;
     void Stop(); void ShowUI_00565160(int); void Pause_00565160(bool);
-    void Run(Occ_00565160 *occ, int);
+    void EnterDrivingMode(Occ_00565160 *occ, int);
 };
 #define F_00565160(T,o) (*(T*)((char*)this+(o)))
 #pragma code_seg(".text$00565160")
-void S::Run(Occ_00565160 *occ, int)
+void S::EnterDrivingMode(Occ_00565160 *occ, int)
 {
     if (!occ) return;
     X *xx = GV_00565160(Xs_00565160*, 0xb43cec)->f120();

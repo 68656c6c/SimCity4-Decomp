@@ -78,10 +78,10 @@ struct G141R_005630C0 {
 extern G141R_005630C0* DAT_00b43dd0;
 struct G141V_005630C0 {
     char unknown_0x00[0x88]; int f88;
-    bool Pick(int a, int b, void** out);
+    bool PickNetworkOccupant(int a, int b, void** out);
 };
 #pragma code_seg(".text$005630C0")
-bool G141V_005630C0::Pick(int a, int b, void** out)
+bool G141V_005630C0::PickNetworkOccupant(int a, int b, void** out)
 {
     G141R_005630C0* g = DAT_00b43dd0;
     bool r = false;
