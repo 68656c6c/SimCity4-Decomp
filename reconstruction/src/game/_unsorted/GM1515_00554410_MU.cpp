@@ -1,45 +1,33 @@
-struct Strm_554_00554410 {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual bool GetUint16(unsigned short *v);
-    virtual void vfn_0x20(); virtual bool GetUint32(unsigned long *v);
-};
-struct Nd_554_00554410 { Nd_554_00554410 *next; Nd_554_00554410 *prev; unsigned long id; };
-struct It_554_00554410 {
-    Nd_554_00554410 *n;
-    __forceinline It_554_00554410 &operator++() { n = n->next; return *this; }
-};
-struct Inc_554_00554410 { bool ReadIncidents(Strm_554_00554410 *s); };
-struct AutoMgr_554_00554410 { bool Read(Strm_554_00554410 *s); };
-struct TrafMgr_554_00554410 : AutoMgr_554_00554410 {
-    char unknown_0x00[0xa8c]; Nd_554_00554410 *head; It_554_00554410 cur; char unknown_0xa94[0x1c]; Inc_554_00554410 incidents;
-    bool Read(Strm_554_00554410 *s);
-};
+#include "cSC4TrafficAutomataManager.h"
+#include "cIGZIStream.h"
+
 #pragma code_seg(".text$00554410")
-bool TrafMgr_554_00554410::Read(Strm_554_00554410 *s)
+bool cSC4TrafficAutomataManager::Read(cIGZIStream &stream)
 {
-    unsigned short ver;
-    s->GetUint16(&ver);
-    if (ver != 2 && ver != 3)
-        return false;
-    bool ok = AutoMgr_554_00554410::Read(s);
-    if (ok) {
-        unsigned long count;
-        s->GetUint32(&count);
-        cur.n = head->next;
-        unsigned long id;
-        s->GetUint32(&id);
-        if (id) {
-            while (cur.n != head) {
-                if (cur.n->id == id)
-                    break;
-                ++cur;
-            }
-        }
-        if (ver > 2)
-            ok = incidents.ReadIncidents(s);
-    }
-    return ok;
+	uint16_t version;
+	stream.GetUint16(version);
+	if (version != 2 && version != 3)
+		return false;
+	bool result = cSC4AutomataManager::Read(stream);
+	if (result)
+	{
+		uint32_t pathType;
+		stream.GetUint32(pathType);   // read and not used
+		currentLayer = layers.begin();
+		uint32_t layer;
+		stream.GetUint32(layer);
+		if (layer)
+		{
+			while (currentLayer != layers.end())
+			{
+				if (currentLayer->layer == layer)
+					break;
+				++currentLayer;
+			}
+		}
+		if (version > 2)
+			result = effectManager.Read(stream);
+	}
+	return result;
 }
 #pragma code_seg()
-
-

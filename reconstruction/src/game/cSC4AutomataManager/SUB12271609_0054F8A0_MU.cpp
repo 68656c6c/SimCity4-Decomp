@@ -1,35 +1,8 @@
-#include <vector>
+#include "cSC4TrafficAutomataManager.h"
 #include "cSC4TrafficAutomaton.h"
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
-class cIGZMessageTarget2_0054F8A0;
-class cSC4TrafficAutomataManager_0054F8A0                     // vtable 0x00A9BD88, this function is slot 71
-{
-public:
-	V4 V4
-	virtual void RemoveAutomaton_0054F8A0(cSC4TrafficAutomaton *automaton, bool);                     // +0x20
-	V4 V1 V1
-	virtual cSC4TrafficAutomaton *CreateAutomaton_0054F8A0(uint32_t type, const cS3DVector3 &position, uint32_t, const cGZPersistResourceKey &model,
-		cIGZMessageTarget2_0054F8A0 *target, uint8_t, const cS3DVector3 *);                       // +0x3c
-	V16 V16 V16 V4 V1 V1 V1
-	virtual cSC4TrafficAutomaton *SpawnOccupantAutomaton(cISC4NetworkOccupant *occupant, int cellLifespan, uint32_t type, uint32_t flags, bool useLayer, int pathType);   // +0x11c
-
-	void GetModelForOccupant_0054F8A0(uint32_t type, cISC4NetworkOccupant *occupant, int layer, cGZPersistResourceKey &model);   // 0x0054DD50
-	bool IsTrafficAutomaton_0054F8A0(cSC4TrafficAutomaton *automaton);                                // 0x0054D150
-	cRZRandomSuper *Random_0054F8A0() { return reinterpret_cast<cRZRandomSuper *>(random); }
-
-	char pad_0x004[0x50 - 4];
-	char random[0xa8c - 0x50];                                                               // +0x50
-	int defaultPathType;                                                                     // +0xa8c
-};
-
 #pragma code_seg(".text$0054F8A0")
-cSC4TrafficAutomaton *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupantAutomaton(cISC4NetworkOccupant *occupant, int cellLifespan, uint32_t type, uint32_t flags, bool useLayer, int pathType)
+cSC4TrafficAutomaton *cSC4TrafficAutomataManager::SpawnOccupantAutomaton(cISC4NetworkOccupant *occupant, int32_t cellLifespan, uint32_t group, uint32_t flags, bool useLayer, int32_t pathType)
 {
 	uint32_t pathKey = 0;
 	cSC4TrafficAutomaton *automaton = 0;
@@ -40,34 +13,34 @@ cSC4TrafficAutomaton *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupantAutomato
 			return 0;
 		if (!pathType)
 			pathType = defaultPathType;
-		pathInfo->GetRandomPathWildcard(pathType, 0xff, 0xff, Random_0054F8A0(), &pathKey, 0);
-		const std::vector<cS3DVector3> *path = pathInfo->GetPath(pathKey, 0);
+		pathInfo->GetRandomPathWildcard(pathType, 0xff, 0xff, &random, &pathKey, 0);
+		const cISC4PathInfo::tPathPoints *path = pathInfo->GetPath(pathKey, 0);
 		cS3DVector3 position(0.0f, 0.0f, 0.0f);
 		if (path)
 			position = path->front();
 		cGZPersistResourceKey model;
-		GetModelForOccupant_0054F8A0(type, occupant, useLayer ? 7 : 0, model);
+		ChooseRandomModel(group, occupant, useLayer ? 7 : 0, model);
 		if (!model.instance)
 			return 0;
-		if (type != 0x4002 && type != 0x4001)
+		if (group != 0x4002 && group != 0x4001)
 		{
 			model.type = 0;
 			model.group = 0;
 			model.instance = 0;
 		}
-		automaton = CreateAutomaton_0054F8A0(type, position, flags, model, 0, 0, 0);
+		automaton = static_cast<cSC4TrafficAutomaton *>(CreateAutomaton(group, position, flags, model, 0, 0, 0));
 		if (automaton)
 		{
-			// The RemoveAutomaton_0054F8A0 block stands twice; the binary holds one copy (0x54f9f2) that both tests jump to (0x54f9bc,
+			// The RemoveAutomaton block stands twice; the binary holds one copy (0x54f9f2) that both tests jump to (0x54f9bc,
 			// 0x54f9da), because cl merges them. Found by compiling: with one written copy (one block behind both tests, ||, a
 			// flag, goto, do/while, switch, inline helpers) no form is exact, the nearest differs in 6 rows (cl for
 			// cellLifespan at 0x54f9dc and the order of the pushes at 0x54f9f4).
-			if (IsTrafficAutomaton_0054F8A0(automaton))
+			if (IsTrafficAutomaton(automaton))
 			{
 				automaton->SetPopulateLayer(7);
 				if (!automaton->StartTrip(occupant, pathKey, false))
 				{
-					RemoveAutomaton_0054F8A0(automaton, true);
+					RemoveAutomaton(automaton, true);
 					automaton = 0;
 				}
 				else
@@ -75,7 +48,7 @@ cSC4TrafficAutomaton *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupantAutomato
 			}
 			else
 			{
-				RemoveAutomaton_0054F8A0(automaton, true);
+				RemoveAutomaton(automaton, true);
 				automaton = 0;
 			}
 		}

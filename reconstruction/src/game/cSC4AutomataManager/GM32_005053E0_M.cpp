@@ -1,18 +1,9 @@
-struct V32 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
- virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void Cb40(); };
-struct G32 {
-  V32 *vp; V32 *p;
-  void F657730(int,int,int);
-  int Dispatch(int,int,int,int,int,int,int);
-  unsigned GetPropTimerBitfield();
-  float F7AA3B0(int);
-  bool F7BFBD0(int,int,int,int);
-  void F49DA10(int,int,int*,int*);
-  void F55B7C0(int);
-  void F5E56B0(int);
-  void F5E8A40(int*,int*);
-  bool F5E5E50();
-};
+#include "cSC4AutomataManager.h"
+
 #pragma code_seg(".text$005053E0")
-int G32::Dispatch(int,int,int,int,int,int,int) { return 0; }
+// Only managers of automata that follow the network can send one to a place.
+cISC4Automaton *cSC4AutomataManager::Dispatch(uint32_t group, const tDispatchLocation &from, const tDispatchLocation &to, uint32_t flags, uint8_t minLength, const cGZPersistResourceKey &modelKey, uint8_t priority)
+{
+	return 0;
+}
 #pragma code_seg()

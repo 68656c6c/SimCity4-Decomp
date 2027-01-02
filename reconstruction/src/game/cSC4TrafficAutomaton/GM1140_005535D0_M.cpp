@@ -1,13 +1,7 @@
 #include "cISC4VisualEffect.h"
+#include "cSC4TrafficAutomataManager.h"
 #include "cSC4TrafficAutomaton.h"
 
-struct EffMgr { bool Stop(int); };
-class cSC4TrafficAutomataManager
-{
-public:
-    char pad_0x000[0xab8];
-    EffMgr eff;
-};
 struct PSys { void Delete(int); static void Shutdown(); };
 
 #pragma code_seg(".text$005535D0")
@@ -43,14 +37,14 @@ bool cSC4TrafficAutomaton::HandleExitState(const tAutomataState *state)
             {
                 cSC4TrafficAutomataManager *manager = GetTrafficAutomataManager();
                 if (manager)
-                    manager->eff.Stop(reinterpret_cast<int>(drive->trafficEffect));
+                    manager->effectManager.StopEffect(drive->trafficEffect);
                 drive->trafficEffect = 0;
             }
             if (drive->accident)
             {
                 cSC4TrafficAutomataManager *manager = GetTrafficAutomataManager();
                 if (manager)
-                    manager->eff.Stop(reinterpret_cast<int>(drive->accident));
+                    manager->effectManager.StopEffect(drive->accident);
                 drive->accident = 0;
             }
             if (drive->effect)

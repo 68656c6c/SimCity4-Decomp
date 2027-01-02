@@ -1,219 +1,174 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct TRect_0054EF00 { int x0; int z0; int x1; int z1; };
-struct TVec_0054EF00 { unsigned a; long b; int c; };
-struct TLink_0054EF00 { TLink_0054EF00* next; int pad; struct TOcc_0054EF00* data; };
-struct TOcc_0054EF00 { V64 V64 V4 V4 V4 V1 virtual char Blocks(); };
-struct TCell_0054EF00 { char pad[0x1c]; TLink_0054EF00* head; char pad_0x20[0x54 - 0x20]; TCell_0054EF00* next; };
-struct TBounds_0054EF00 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetRect(TRect_0054EF00* r); };
-struct TPaths_0054EF00 {
-  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void** Lookup(int key, unsigned char zero);
-  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-  virtual unsigned char Count(int a, unsigned char b, unsigned char c);
-};
-struct TLayerOwner_0054EF00;
-struct TAuto_0054EF00 {
-  V16 V16 V1 virtual void SetSpeed(float a, float b);
-  V64 V16 V16 V1 virtual char Start(TLayerOwner_0054EF00* o, int key, int z);
-  V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1    
-  virtual void SetLimit(unsigned v);
-  void SetKind(int k);
-};
-struct TLayerOwner_0054EF00 {
-  V16 V16 V16
-  virtual TBounds_0054EF00* Bounds();
-  virtual TPaths_0054EF00* Paths();
-  V1 V1 V1
-  virtual char HasPath(int a, unsigned char b, unsigned char c);
-};
-struct TNet_0054EF00 { char pad[0x10]; TVec_0054EF00 v; };
-struct TRnd_0054EF00 { unsigned Uniform(unsigned n); unsigned Range(int a, int b); };
-struct TStore_0054EF00 {
-  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-  virtual float* Weight(TLayerOwner_0054EF00* o, int a, int b, unsigned char c, unsigned char d);
-  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-  virtual short* Occupied(TLayerOwner_0054EF00* o, int a, int key);
-};
-struct TStoreX_0054EF00 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual TCell_0054EF00* CellAt(int x, int z); };
-extern float DAT_00b21c84_0054EF00;
-extern int DAT_00b21bd8_0054EF00;
-extern int DAT_00b21bd4_0054EF00;
-extern unsigned DAT_00b21d14_0054EF00;
-extern unsigned char DAT_00b21d08_0054EF00;
-extern unsigned char DAT_00b21d09_0054EF00;
-extern unsigned char DAT_00b21d06_0054EF00;
-extern unsigned char DAT_00b21d07_0054EF00;
-struct TMgr_0054EF00 {
-  V4 V4
-  virtual void Destroy(TAuto_0054EF00* a, int z);
-  V4 V1 V1
-  virtual TAuto_0054EF00* Create(int t, cS3DVector3* a, int two, TVec_0054EF00* b, int c, int d, int e);
-  V4 V4 V1 virtual TNet_0054EF00* Net_0054EF00(int t, int a, int x, int z);
-  V16 V16 V4 V4 V4 V1 V1 V1
-  virtual int TypeA_0054EF00(int a);
-  virtual int TypeB_0054EF00(int a);
-  char unknown_0x04[0x4c];
-  TRnd_0054EF00 rnd;
-  char pad_0x51[0xa7c - 0x51];
-  void* store;
-  char CheckType_0054EF00(int t);
-  char Spawn(TLayerOwner_0054EF00* o, int a2, int a3, float a4, unsigned char a5, unsigned char a6, double a7, float a9);
-};
-#pragma code_seg(".text$0054EF00")
-char TMgr_0054EF00::Spawn(TLayerOwner_0054EF00* o, int a2, int a3, float a4, unsigned char a5, unsigned char a6, double a7, float a9)
+#include "cSC4TrafficAutomataManager.h"
+#include "cSC4TrafficAutomaton.h"
+
+extern float DAT_00b21c84;      // time in which an automaton becomes visible
+extern int32_t DAT_00b21bd4;    // shortest and longest way of a pedestrian, in cells
+extern int32_t DAT_00b21bd8;
+extern uint32_t DAT_00b21d14;   // passengers of a train car
+extern uint8_t DAT_00b21d06;    // fewest and most cars of a train of the groups 0x4216 (freight), 0x4230 and 0x4233
+extern uint8_t DAT_00b21d07;
+extern uint8_t DAT_00b21d08;    // and of the other trains
+extern uint8_t DAT_00b21d09;
+
+// cSC4Train has no shared header: the slots up to the one that is called here
+class cSC4Train : public cSC4TrafficAutomaton
 {
-    TPaths_0054EF00* paths = o->Paths();
-    unsigned char v = 0;
-    char result = 0;
-    if (!paths)
-        return 0;
-    int t1 = TypeA_0054EF00(a3);
-    int t2 = TypeB_0054EF00(a3);
-    if (!o->HasPath(t1, a5, a6))
-    {
-        unsigned char d = (unsigned char)((a6 + 2) % 4);
-        if (o->HasPath(t1, d, a6))
-        {
-            a5 = d;
-        }
-        else
-        {
-            for (a5 = 0; a5 < 4; a5++)
-            {
-                if (a5 != a6 && o->HasPath(t1, a5, a6))
-                    break;
-            }
-            if (a5 == 4)
-            {
-                if (!paths->Lookup((t1 << 24) | a6 | 0xff00, 0))
-                    return 0;
-                a5 = 0xff;
-            }
-        }
-    }
-    unsigned char cnt = paths->Count(t1, a5, a6);
-    if (cnt > 1)
-        v = (unsigned char)rnd.Uniform(cnt);
-    else if (!cnt)
-        return 0;
-    unsigned key = (((((t1 << 8) | v) << 8) | a5) << 8) | a6;
-    float* w = ((TStore_0054EF00*)store)->Weight(o, a3, t1, a5, a6);
-    *w += a4;
-    if (*((TStore_0054EF00*)store)->Occupied(o, a3, key) == 0)
-    {
-    if (!(*w >= 1000.0 / a7))
-        result = 0;
-    else
-    {
-    result = 1;
-    TRect_0054EF00 r;
-    if (a3 == 6 || a3 == 4 || a3 == 5 || a3 == 9 || a3 == 10)
-    {
-        o->Bounds()->GetRect(&r);
-        for (int x = r.x0 - 2; x <= r.x1 + 2; x++)
-        {
-            for (int z = r.z0 - 2; z <= r.z1 + 2; z++)
-            {
-                for (TCell_0054EF00* c = ((TStoreX_0054EF00*)store)->CellAt(x, z); c; c = c->next)
-                {
-                    for (TLink_0054EF00* l = c->head->next; l != c->head; l = l->next)
-                    {
-                        if (l->data->Blocks())
-                            return 0;
-                    }
-                }
-            }
-        }
-    }
-    cS3DVector3 A;
-    A.x = 0.0f;
-    A.y = 0.0f;
-    A.z = 0.0f;
-    paths = o->Paths();
-    if (paths)
-    {
-        void** pa = paths->Lookup(key, 0);
-        if (pa)
-            A = *(cS3DVector3*)*pa;
-    }
-    TVec_0054EF00 B;
-    B.a = 0;
-    B.b = 0;
-    B.c = 0;
-    o->Bounds()->GetRect(&r);
-    TNet_0054EF00* net = Net_0054EF00(t2, a3, r.x0, r.z0);
-    if (net)
-    {
-        B.a = net->v.a;
-        B.b = net->v.b;
-        B.c = net->v.c;
-    }
-    if (!B.c)
-        return 0;
-    TAuto_0054EF00* au = Create(t2, &A, 2, &B, 0, 0, 0);
-    if (au)
-    {
-        au->SetKind(a3);
-        if (!au->Start(o, key, 0))
-        {
-            Destroy(au, 1);
-            result = 0;
-        }
-        else
-        {
-        au->SetSpeed(0.0f, 0.0f);
-        au->SetSpeed(1.0f, DAT_00b21c84_0054EF00);
-        if (a3 == 7 || a3 == 8)
-            *((unsigned char*)au + 0x1e8) = (unsigned char)rnd.Range(DAT_00b21bd4_0054EF00, DAT_00b21bd8_0054EF00);
-        if (CheckType_0054EF00(t2))
-        {
-            float f = a9 / (float)DAT_00b21d14_0054EF00;
-            float t = (f - 0.5f) + 12582912.0f;
-            int i = *(int*)&t - 0x4b400000;
-            int j = i + 1;
-            if ((float)j == f)
-                i = j;
-            unsigned u = (unsigned)i;
-            unsigned lim = u;
-            if (t2 != 0x4216 && t2 != 0x4230 && t2 != 0x4233)
-            {
-                if (u < DAT_00b21d08_0054EF00)
-                    lim = DAT_00b21d08_0054EF00;
-                else if (u > DAT_00b21d09_0054EF00)
-                    lim = DAT_00b21d09_0054EF00;
-            }
-            else
-            {
-                if (u < DAT_00b21d06_0054EF00)
-                    lim = DAT_00b21d06_0054EF00;
-                else if (u > DAT_00b21d07_0054EF00)
-                    lim = DAT_00b21d07_0054EF00;
-            }
-            au->SetLimit(lim);
-        }
-    }
-        }
-    }
-    }
-    return result;
+public:
+	virtual void vfn_0x2c0();
+	virtual void vfn_0x2c4();
+	virtual void vfn_0x2c8();
+	virtual void vfn_0x2cc();
+	virtual void vfn_0x2d0();
+	virtual void vfn_0x2d4();
+	virtual void vfn_0x2d8();
+	virtual void vfn_0x2dc();
+	virtual void vfn_0x2e0();
+	virtual void vfn_0x2e4();
+	virtual void vfn_0x2e8();
+	virtual void vfn_0x2ec();
+	virtual void vfn_0x2f0();
+	virtual void vfn_0x2f4();
+	virtual void vfn_0x2f8();
+	virtual void vfn_0x2fc();
+	virtual void vfn_0x300();
+	virtual void vfn_0x304();
+	virtual void vfn_0x308();
+	virtual void SetDesiredNumCars(uint8_t count);   // 0x005577F0   slot 195
+};
+
+#pragma code_seg(".text$0054EF00")
+__forceinline int32_t FloorToInt(float value)
+{
+	float shifted = (value - 0.5f) + 12582912.0f;
+	int32_t result = *reinterpret_cast<int32_t *>(&shifted) - 0x4b400000;
+	int32_t next = result + 1;
+	if (value == (float)next)
+		result = next;
+	return result;
+}
+
+// Adds the time to the count of the way from one side to the other, and makes an automaton there when it is time for one.
+bool cSC4TrafficAutomataManager::MaybeSpawnAutomaton(cISC4NetworkOccupant *occupant, cISC4TrafficNetworkMap::TileInfo *tile, int32_t layer, float elapsed, uint8_t entryEdge, uint8_t exitEdge, double autosPerSecond, float density)
+{
+	cISC4PathInfo *pathInfo = occupant->GetPathInfo();
+	uint8_t lane = 0;
+	bool spawned = false;
+	if (!pathInfo)
+		return false;
+	int32_t pathType = GetPathTypeForLayer(layer);
+	uint32_t group = GetAutomataGroupForLayer(layer);
+	if (!occupant->PathConnectionExists(pathType, entryEdge, exitEdge))
+	{
+		uint8_t opposite = (uint8_t)((exitEdge + 2) % 4);
+		if (occupant->PathConnectionExists(pathType, opposite, exitEdge))
+			entryEdge = opposite;
+		else
+		{
+			for (entryEdge = 0; entryEdge < 4; entryEdge++)
+			{
+				if (entryEdge != exitEdge && occupant->PathConnectionExists(pathType, entryEdge, exitEdge))
+					break;
+			}
+			if (entryEdge == 4)
+			{
+				if (!pathInfo->GetPath((pathType << 24) | exitEdge | 0xff00, 0))
+					return false;
+				entryEdge = 0xff;
+			}
+		}
+	}
+	uint8_t laneCount = (uint8_t)pathInfo->GetLaneCount(pathType, entryEdge, exitEdge);
+	if (laneCount > 1)
+		lane = (uint8_t)random.RandomUint32Uniform(laneCount);
+	else if (!laneCount)
+		return false;
+	uint32_t pathKey = (((((pathType << 8) | lane) << 8) | entryEdge) << 8) | exitEdge;
+	float *waited = reinterpret_cast<float *>(trafficNetwork->GetLaneTick(occupant, layer, pathType, entryEdge, exitEdge));
+	*waited += elapsed;
+	if (*trafficNetwork->GetAutomataCount(occupant, layer, pathKey) == 0)
+	{
+		if (!(*waited >= 1000.0 / autosPerSecond))
+			spawned = false;
+		else
+		{
+			spawned = true;
+			SC4Rect<int32_t> cells;
+			if (layer == 6 || layer == 4 || layer == 5 || layer == 9 || layer == 10)
+			{
+				// no train when there is another one nearby
+				occupant->AsOccupant()->GetBoundingCityCells(cells);
+				for (int32_t x = cells.left - 2; x <= cells.right + 2; x++)
+				{
+					for (int32_t z = cells.top - 2; z <= cells.bottom + 2; z++)
+					{
+						for (cISC4TrafficNetworkMap::TileInfo *near = trafficNetwork->SafeGetTileInfoAtCell(x, z); near; near = near->next)
+						{
+							for (std::list<cSC4TrafficAutomaton *>::iterator it = near->automata.begin(); it != near->automata.end(); ++it)
+							{
+								if ((*it)->IsTrain())
+									return false;
+							}
+						}
+					}
+				}
+			}
+			cS3DVector3 position;
+			position.x = 0.0f;
+			position.y = 0.0f;
+			position.z = 0.0f;
+			pathInfo = occupant->GetPathInfo();
+			if (pathInfo)
+			{
+				const cISC4PathInfo::tPathPoints *path = pathInfo->GetPath(pathKey, 0);
+				if (path)
+					position = path->front();
+			}
+			cGZPersistResourceKey model;
+			occupant->AsOccupant()->GetBoundingCityCells(cells);
+			tExemplarData *exemplar = ChooseRandomExemplar(group, layer, cells.left, cells.top);
+			if (exemplar)
+				model = exemplar->modelKey;
+			if (!model.instance)
+				return false;
+			cSC4TrafficAutomaton *automaton = static_cast<cSC4TrafficAutomaton *>(CreateAutomaton(group, position, 2, model, 0, 0, 0));
+			if (automaton)
+			{
+				automaton->SetPopulateLayer(layer);
+				if (!automaton->StartTrip(occupant, pathKey, false))
+				{
+					RemoveAutomaton(automaton, true);
+					spawned = false;
+				}
+				else
+				{
+					automaton->SetOpacity(0.0f, 0.0f);
+					automaton->SetOpacity(1.0f, DAT_00b21c84);
+					if (layer == 7 || layer == 8)
+						automaton->cellLifespan = (uint8_t)random.RandomSint32RangeUniform(DAT_00b21bd4, DAT_00b21bd8);
+					if (IsTrainGroup(group))
+					{
+						uint32_t wanted = FloorToInt(density / (float)DAT_00b21d14);
+						uint32_t count = wanted;
+						if (group != 0x4216 && group != 0x4230 && group != 0x4233)
+						{
+							if (wanted < DAT_00b21d08)
+								count = DAT_00b21d08;
+							else if (wanted > DAT_00b21d09)
+								count = DAT_00b21d09;
+						}
+						else
+						{
+							if (wanted < DAT_00b21d06)
+								count = DAT_00b21d06;
+							else if (wanted > DAT_00b21d07)
+								count = DAT_00b21d07;
+						}
+						static_cast<cSC4Train *>(automaton)->SetDesiredNumCars(count);
+					}
+				}
+			}
+		}
+	}
+	return spawned;
 }
 #pragma code_seg()

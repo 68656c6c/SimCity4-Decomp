@@ -12,7 +12,17 @@ struct cS3DVector3;
 class cISC4CrimeSimulator : public cIGZUnknown
 {
 public:
-	class tCrimeEvent;
+	// One crime (0x1c bytes). Names of the fields are ours, from
+	// GetCrimeIncidentArray() (0x006A1960), which fills it, and cSC4TrafficAutomataManager::PopulateCrimeLayer() (0x00553370).
+	class tCrimeEvent
+	{
+	public:
+		int32_t x;                // the cell
+		int32_t z;
+		uint32_t crimeType;       // +0x08
+		bool visualsCreated;      // +0x0c, SetVisualsCreated()
+		uint32_t field_0x10[3];   // three values from +0x1c of the incident
+	};
 
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;

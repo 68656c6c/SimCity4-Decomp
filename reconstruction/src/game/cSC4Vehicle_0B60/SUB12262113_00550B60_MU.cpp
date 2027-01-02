@@ -1,6 +1,7 @@
 // cSC4TrafficAutomaton::SnapToPath: puts the automaton on the nearest path of the network tile below it.
 #include <math.h>
 #include "cISC4City.h"
+#include "cSC4TrafficAutomataManager.h"
 #include "cSC4TrafficAutomaton.h"
 #pragma intrinsic(fabs, sqrt)
 
@@ -20,21 +21,7 @@ __forceinline bool IsNear(const cS3DVector3 &vector, const cS3DVector3 &o)
 
 extern const cS3DVector3 DAT_00b09a04_00550B60;    // marks a vector that is not valid
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-
 extern cISC4City *DAT_00b43cec_00550B60;
-class cSC4TrafficAutomataManager
-{
-public:
-	V64 V4
-	virtual int32_t GetDefaultPathType(cSC4TrafficAutomaton *automaton);                 // +0x110
-};
-
 #pragma code_seg(".text$00550B60")
 bool cSC4TrafficAutomaton::SnapToPath()
 {

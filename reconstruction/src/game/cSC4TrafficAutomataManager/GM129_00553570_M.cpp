@@ -1,40 +1,20 @@
-struct G129_S_00553570 {
-    virtual void vfn_0x0();
-    virtual void vfn_0x4();
-    virtual void vfn_0x8();
-    virtual void vfn_0xc();
-    virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual void vfn_0x1c(int a);
-    virtual void vfn_0x20();
-    virtual void vfn_0x24(int a);
-};
-struct G129_E_00553570 { int pad[2]; int val; };
-struct G129_Sub_00553570 { bool W(G129_S_00553570* s); };
-struct G129_C_00553570 {
-    char pad[0xa84];
-    int f84;
-    int f88;
-    G129_E_00553570* fb;
-    G129_E_00553570* fa;
-    int fpad[7];
-    G129_Sub_00553570 sub;
-    bool Base_0050CB80(G129_S_00553570* s);
-    bool Write(G129_S_00553570* s);
-};
+#include "cSC4TrafficAutomataManager.h"
+#include "cIGZOStream.h"
+
 #pragma code_seg(".text$00553570")
-bool G129_C_00553570::Write(G129_S_00553570* s)
+bool cSC4TrafficAutomataManager::Write(cIGZOStream &stream)
 {
-    s->vfn_0x1c(3);
-    bool r = Base_0050CB80(s);
-    if (r) {
-        s->vfn_0x24(f84);
-        int v = 0;
-        if (fa != fb) v = fa->val;
-        s->vfn_0x24(v);
-        r = sub.W(s);
-    }
-    return r;
+	stream.SetUint16(3);   // the version
+	bool result = cSC4AutomataManager::Write(stream);
+	if (result)
+	{
+		stream.SetUint32(defaultPathType);
+		int32_t layer = 0;
+		if (currentLayer != layers.end())
+			layer = currentLayer->layer;
+		stream.SetUint32(layer);
+		result = effectManager.Write(stream);
+	}
+	return result;
 }
 #pragma code_seg()

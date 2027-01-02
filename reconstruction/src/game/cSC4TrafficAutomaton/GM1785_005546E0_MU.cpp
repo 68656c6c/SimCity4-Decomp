@@ -1,3 +1,4 @@
+#include "cSC4TrafficAutomataManager.h"
 #include "cSC4TrafficAutomaton.h"
 
 struct OD_005546E0 {
@@ -8,13 +9,6 @@ struct OD_005546E0 {
     unsigned char FUN_0054e380();
 };
 extern int DAT_00a952e0_005546E0;
-struct EM_005546E0 { int FUN_00554160(int, int, int, void *); };
-class cSC4TrafficAutomataManager
-{
-public:
-    char pad_0x000[0xab8];
-    EM_005546E0 em;
-};
 struct PS_005546E0 { int FUN_00584250(OD_005546E0 *, int); };
 int FUN_00585110_005546E0();
 struct ARC_005546E0 { unsigned FUN_0054db10(void *); };
@@ -30,7 +24,7 @@ bool cSC4TrafficAutomaton::HandleEnterState(tAutomataState *state)
             tAutomataStatePlayerDrive *drive = static_cast<tAutomataStatePlayerDrive *>(state);
             cISC4Occupant *occupant = AsOccupant();
             cSC4TrafficAutomataManager *manager = GetTrafficAutomataManager();
-            drive->trafficEffect = reinterpret_cast<cSC4TrafficEffect *>(manager->em.FUN_00554160(0, 0, 5, occupant));
+            drive->trafficEffect = manager->effectManager.CreateEffect(0, 0, 5, occupant);
             drive->particleSystem = reinterpret_cast<cSC4DynamicParticleSystem *>(FUN_00585110_005546E0());
             if (drive->particleSystem) {
                 OD_005546E0 d;

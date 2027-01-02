@@ -32,8 +32,8 @@ public:
 	virtual uint32_t GetMinZoom() const = 0;
 	virtual cISC4Automaton *CreateAutomaton(uint32_t unknown1, const cS3DVector3 &unknown2, uint32_t unknown3, const cGZPersistResourceKey &unknown4, cIGZMessageTarget2 *unknown5, uint8_t unknown6, const cS3DVector3 *unknown7) = 0;
 	virtual bool GetRandomCreationPoint(uint32_t unknown1, const cS3DVector3 &unknown2, float unknown3, float unknown4, cS3DVector3 &unknown5, uint32_t unknown6, cS3DVector3 *unknown7) = 0;
-	virtual bool Dispatch(cISC4Automaton *unknown1, const tDispatchLocation &unknown2, tDispatchLocation *unknown3, uint32_t unknown4, uint8_t unknown5, const cGZPersistResourceKey &unknown6, uint8_t unknown7) = 0;   // slot 18
-	virtual bool Dispatch(cISC4Automaton *unknown1, const tDispatchLocation &unknown2, tDispatchLocation *unknown3, uint32_t unknown4, uint8_t unknown5) = 0;   // slot 17
+	virtual cISC4Automaton *Dispatch(uint32_t unknown1, const tDispatchLocation &unknown2, const tDispatchLocation &unknown3, uint32_t unknown4, uint8_t unknown5, const cGZPersistResourceKey &unknown6, uint8_t unknown7) = 0;   // slot 18
+	virtual cISC4Automaton *Dispatch(cISC4Automaton *unknown1, const tDispatchLocation &unknown2, const tDispatchLocation &unknown3, uint32_t unknown4, uint8_t unknown5) = 0;   // slot 17
 	virtual bool TranslateDispatchLocation(const tDispatchLocation &unknown1, SC4Rect<int32_t> &unknown2) = 0;   // slot 20
 	virtual bool TranslateDispatchLocation(const tDispatchLocation &unknown1, cS3DVector3 &unknown2) = 0;   // slot 19
 	virtual bool ChaseAutomaton(cISC4Automaton *unknown1, cISC4Automaton *unknown2) = 0;   // slot 22

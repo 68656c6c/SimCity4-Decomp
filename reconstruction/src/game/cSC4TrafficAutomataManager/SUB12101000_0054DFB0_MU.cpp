@@ -1,23 +1,18 @@
-#include "cS3DVector3.h"
-struct Ob54D_0054DFB0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void gp(float *); };
-struct M54D_0054DFB0 { char pad_u1[0x14]; float f14, f18, f1c, f20; char F(Ob54D_0054DFB0 *o); };
+#include "cSC4TrafficAutomataManager.h"
+#include "cISC4Automaton.h"
+
 #pragma code_seg(".text$0054DFB0")
-struct R_0054DFB0_0054DFB0 { float x0, y0, x1, y1; };
-char M54D_0054DFB0::F(Ob54D_0054DFB0 *o) {
-    char r = 0;
-    if (o) {
-        R_0054DFB0_0054DFB0 rc;
-        cS3DVector3 v;
-        rc.x0 = f14 - 48.0f;
-        rc.y0 = f18 - 48.0f;
-        rc.x1 = f1c + 48.0f;
-        rc.y1 = f20 + 48.0f;
-        o->gp(&v.x);
-        if (v.x >= rc.x0 && v.z >= rc.y0 && v.x <= rc.x1 && v.z <= rc.y1) r = 1;
-    }
-    return r;
+bool cSC4TrafficAutomataManager::IsAutomatonOnscreen(cISC4Automaton *automaton)
+{
+	bool onscreen = false;
+	if (automaton)
+	{
+		cS3DVector3 position;
+		SC4Rect<float> area(visibleArea.left - 48.0f, visibleArea.top - 48.0f, visibleArea.right + 48.0f, visibleArea.bottom + 48.0f);
+		automaton->GetPosition(position);
+		if (area.Contains(position.x, position.z))
+			onscreen = true;
+	}
+	return onscreen;
 }
 #pragma code_seg()

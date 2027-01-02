@@ -1,13 +1,11 @@
-struct G113T_0054D150 { virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5(); virtual void t6(); virtual unsigned Type(); };
-struct G113O_0054D150 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual G113T_0054D150 *Get(); };
-struct G113S_0054D150 { int IsTA(G113O_0054D150 *o); };
+#include "cSC4TrafficAutomataManager.h"
+#include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
+
 #pragma code_seg(".text$0054D150")
-int G113S_0054D150::IsTA(G113O_0054D150 *o)
+bool cSC4TrafficAutomataManager::IsTrafficAutomaton(cISC4Automaton *automaton) const
 {
-    if (o) {
-        if (o->Get()->Type() == 0xc7cc75f1 || o->Get()->Type() == 0x496e5783)
-            return 1;
-    }
-    return 0;
+	// the types of the vehicles and the pedestrians
+	return automaton && (automaton->AsOccupant()->GetType() == 0xc7cc75f1 || automaton->AsOccupant()->GetType() == 0x496e5783);
 }
 #pragma code_seg()

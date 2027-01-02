@@ -1,13 +1,16 @@
-struct G92A_005073D0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual unsigned F();  };
-struct G92O_005073D0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual G92A_005073D0 *Get(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual bool V118(int); virtual void V11c(int); char pad_0x4[0x33-4]; unsigned char fl; };
-struct G92X_005073D0 { bool H(G92O_005073D0 *p); };
+#include "cSC4AutomataManager.h"
+#include "cSC4Automaton.h"
+
 #pragma code_seg(".text$005073D0")
-bool G92X_005073D0::H(G92O_005073D0 *p)
+bool cSC4AutomataManager::AddAutomatonInternal(cISC4Automaton *automaton)
 {
-    if (p && (p->Get()->F() & 4) && !(p->fl & 1) && p->V118(1)) {
-        if (!(p->fl & 2)) p->V11c(1);
-        return true;
-    }
-    return false;
+	cSC4Automaton *internal = static_cast<cSC4Automaton *>(automaton);
+	if (internal && (static_cast<cISC4Automaton *>(internal)->AsOccupant()->GetFlags() & 4) && !(internal->occupantFlags & 1) && internal->PlaceInOccupantManager(true))
+	{
+		if (!(internal->occupantFlags & 2))
+			internal->PlaceInRenderer(true);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

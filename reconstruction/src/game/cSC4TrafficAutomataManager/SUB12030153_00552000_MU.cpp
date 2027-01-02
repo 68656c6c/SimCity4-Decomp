@@ -1,202 +1,137 @@
-#include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern "C" double fabs(double);
-#pragma intrinsic(fabs)
-struct Rect_00552000 { int x0; int y0; int x1; int y1; };
-struct Entry_00552000 { int type; float t; };
-typedef std::list<Entry_00552000> EList_00552000;
-struct Auto_00552000 { int m0; char _4[0x50]; Auto_00552000* next; };
-struct Grid_00552000 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30();
-    virtual Auto_00552000* f13(int, int);
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual Rect_00552000* f17(); };
-struct Clock_00552000 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual int f22(); };
-extern Clock_00552000* DAT_00b43dc4_00552000;
-extern int DAT_00b21d5c_00552000;
-struct Timer_00552000 {
-    char _0[0x18];
-    void FUN_0088fedf(int); void FUN_008905c4(); void FUN_00890377(float*);
-    void FUN_008905f0(); void FUN_00a6d837();
-};
-__forceinline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
-struct Mgr_00552000 {
-    V16 V16 V4 V4 V1 V1 virtual float f42_00552000(int);
-    V16 V16 virtual float f75_00552000(int); V1 virtual void f77_00552000(int, Auto_00552000*, int, int, float);
-    virtual void f78_00552000(int, Auto_00552000*, int, int, int, float, double);
-    V4 virtual char f83_00552000(float);
-    char _4[0xa78]; Grid_00552000* ma7c; char _a80[0x14]; EList_00552000 ma94; EList_00552000::iterator ma98; int ma9c; int maa0;
-    void PopulateVisibleArea(float dt);
-};
+#include "cSC4TrafficAutomataManager.h"
+#include <math.h>
+#include "cISC4View3DWin.h"
+
+extern cISC4View3DWin *DAT_00b43dc4;
+extern uint32_t DAT_00b21d5c;   // the layers that are switched on, a bit for each
+
 #pragma code_seg(".text$00552000")
-void Mgr_00552000::PopulateVisibleArea(float dt)
+__forceinline const int32_t &Max(const int32_t &a, const int32_t &b) { return a < b ? b : a; }
+
+// Puts automata of one layer on the visible part of the network. When the time is over in a layer other than crime, the next
+// call goes on one row further in the next column: the rest of this row and the start of the next one are left out.
+void cSC4TrafficAutomataManager::PopulateVisibleArea(float elapsed)
 {
-    bool done = false;
-    Rect_00552000* r = ma7c->f17();
-    Timer_00552000 t;
-    if (ma94.empty())
-    {
-        return;
-    }
-    if (!DAT_00b21d5c_00552000)
-    {
-        return;
-    }
-    for (EList_00552000::iterator it = ma94.begin(); it != ma94.end(); ++it)
-    {
-        it->t += dt;
-    }
-    int id;
-    if (ma9c >= 0 && maa0 >= 0)
-    {
-        id = ma98->type;
-        ma9c = Max(ma9c, r->x0);
-        maa0 = Max(maa0, r->y0);
-    }
-    else
-    {
-        ma9c = r->x0;
-        maa0 = r->y0;
-        do
-        {
-            if (++ma98 == ma94.end())
-            {
-                ma98 = ma94.begin();
-            }
-            id = ma98->type;
-            if (ma94.size() == 1)
-            {
-                break;
-            }
-        }
-        while (!((1 << id) & DAT_00b21d5c_00552000));
-    }
-    {
-        int mode = DAT_00b43dc4_00552000->f22();
-        bool ok;
-        switch (id)
-        {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            ok = mode == 1;
-            break;
-            case 6:
-            ok = mode == 2;
-            break;
-            default:
-            goto reset;
-        }
-        if (!ok)
-        {
-            goto reset;
-        }
-    }
-    {
-        float v = f42_00552000(id);
-        if ((float)fabs(v) < 0.001f)
-        {
-            goto reset;
-        }
-        bool res;
-        switch (id)
-        {
-            case 8:
-            res = !f83_00552000(v);
-            goto check;
-            case 1:
-            case 2:
-            case 3:
-            case 7:
-            {
-                float el = 0;
-                t.FUN_0088fedf(4);
-                t.FUN_008905c4();
-                while (maa0 <= r->y1 && !done)
-                {
-                    while (ma9c <= r->x1 && !done)
-                    {
-                        for (Auto_00552000* a = ma7c->f13(ma9c, maa0); a; a = a->next)
-                        {
-                            f77_00552000(a->m0, a, ma9c, maa0, ma94.begin()->t);
-                        }
-                        t.FUN_00890377(&el);
-                        if (el >= 5.0f)
-                        {
-                            done = true;
-                        }
-                        ++ma9c;
-                    }
-                    if (ma9c > r->x1)
-                    {
-                        ma9c = r->x0;
-                    }
-                    ++maa0;
-                }
-                break;
-            }
-            default:
-            {
-                float el = 0;
-                t.FUN_0088fedf(4);
-                t.FUN_008905c4();
-                double d = f75_00552000(id);
-                while (maa0 <= r->y1 && !done)
-                {
-                    while (ma9c <= r->x1 && !done)
-                    {
-                        for (Auto_00552000* a = ma7c->f13(ma9c, maa0); a; a = a->next)
-                        {
-                            f78_00552000(a->m0, a, id, ma9c, maa0, v, d);
-                        }
-                        t.FUN_00890377(&el);
-                        if (el >= 5.0f)
-                        {
-                            done = true;
-                        }
-                        ++ma9c;
-                    }
-                    if (ma9c > r->x1)
-                    {
-                        ma9c = r->x0;
-                    }
-                    ++maa0;
-                }
-                t.FUN_008905f0();
-                break;
-            }
-        }
-        t.FUN_00a6d837();
-        res = done;
-check:
-        if (res)
-        {
-            return;
-        }
-    }
-reset:
-    ma9c = -1;
-    maa0 = -1;
-    ma98->t = 0;
+	bool timedOut = false;
+	const SC4Rect<int32_t> &visible = trafficNetwork->GetVisibleCellRect();
+	if (layers.empty())
+		return;
+	if (!DAT_00b21d5c)
+		return;
+	for (std::list<LayerUpdate>::iterator it = layers.begin(); it != layers.end(); ++it)
+		it->elapsed += elapsed;
+	int32_t layer;
+	if (nextCellX >= 0 && nextCellZ >= 0)
+	{
+		layer = currentLayer->layer;
+		nextCellX = Max(nextCellX, visible.left);
+		nextCellZ = Max(nextCellZ, visible.top);
+	}
+	else
+	{
+		nextCellX = visible.left;
+		nextCellZ = visible.top;
+		do
+		{
+			if (++currentLayer == layers.end())
+				currentLayer = layers.begin();
+			layer = currentLayer->layer;
+			if (layers.size() == 1)
+				break;
+		}
+		while (!((1 << layer) & DAT_00b21d5c));
+	}
+	{
+		// IsLayerVisible(), which stands inline here
+		int32_t viewLevel = DAT_00b43dc4->GetCurrentViewLevel();
+		bool isVisible;
+		switch (layer)
+		{
+		case 1:
+		case 2:
+		case 3:
+		case 4:
+		case 5:
+		case 7:
+		case 8:
+		case 9:
+		case 10:
+			isVisible = viewLevel == 1;
+			break;
+		case 6:
+			isVisible = viewLevel == 2;
+			break;
+		default:
+			goto layerDone;
+		}
+		if (!isVisible)
+			goto layerDone;
+	}
+	{
+		float clockMultiplier = GetClockMultiplier(layer);
+		if (fabsf(clockMultiplier) < 0.001f)
+			goto layerDone;
+		switch (layer)
+		{
+		case 8:
+			timedOut = !PopulateCrimeLayer(clockMultiplier);
+			break;
+		case 1:
+		case 2:
+		case 3:
+		case 7:
+		{
+			float milliseconds = 0;
+			cRZTimer timer(4);
+			timer.Start();
+			while (nextCellZ <= visible.bottom && !timedOut)
+			{
+				while (nextCellX <= visible.right && !timedOut)
+				{
+					for (cISC4TrafficNetworkMap::TileInfo *tile = trafficNetwork->GetTileInfoAtCell(nextCellX, nextCellZ); tile; tile = tile->next)
+						PopulateNetworkOccupant(tile->occupant, tile, nextCellX, nextCellZ, layers.front().elapsed);
+					timer.GetElapsedTime(&milliseconds);
+					if (milliseconds >= 5.0f)
+						timedOut = true;
+					++nextCellX;
+				}
+				if (nextCellX > visible.right)
+					nextCellX = visible.left;
+				++nextCellZ;
+			}
+			break;
+		}
+		default:
+		{
+			float milliseconds = 0;
+			cRZTimer timer(4);
+			timer.Start();
+			double densityMultiplier = GetEdgeDensityMultiplier(layer);
+			while (nextCellZ <= visible.bottom && !timedOut)
+			{
+				while (nextCellX <= visible.right && !timedOut)
+				{
+					for (cISC4TrafficNetworkMap::TileInfo *tile = trafficNetwork->GetTileInfoAtCell(nextCellX, nextCellZ); tile; tile = tile->next)
+						PopulateNetworkOccupant(tile->occupant, tile, layer, nextCellX, nextCellZ, clockMultiplier, densityMultiplier);
+					timer.GetElapsedTime(&milliseconds);
+					if (milliseconds >= 5.0f)
+						timedOut = true;
+					++nextCellX;
+				}
+				if (nextCellX > visible.right)
+					nextCellX = visible.left;
+				++nextCellZ;
+			}
+			timer.Stop();
+			break;
+		}
+		}
+		if (timedOut)
+			return;
+	}
+layerDone:
+	nextCellX = -1;
+	nextCellZ = -1;
+	currentLayer->elapsed = 0;
 }
 #pragma code_seg()
