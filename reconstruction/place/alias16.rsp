@@ -625,7 +625,7 @@
 "/alternatename:?F00864d30_00864EC0@@YAXXZ=?SNDSYS_leavecritical_00864D30@@YAXXZ"
 "/alternatename:?F00865c10_00864EC0@@YAXXZ=?AEMSI_timerupdate@@YAXXZ"
 "/alternatename:?F00867730@gthkS2@@QAEXXZ=_SNDSYS_restore"
-"/alternatename:?F00868A60@gthkS2@@QAEXXZ=_sub_00868A60"
+"/alternatename:?F00868A60@gthkS2@@QAEXXZ=?SNDMEMI_allocz@@YAPAXH@Z"
 "/alternatename:?F00868B80@gthkS2@@QAEXXZ=?SNDMEMI_free@@YAXH@Z"
 "/alternatename:?F00868b80_00864EC0@@YAXPAX@Z=?SNDMEMI_free@@YAXH@Z"
 "/alternatename:?F00868c20_00864EC0@@YAXP6AXXZ@Z=?SNDSYS_remove100hzclient@@YAXP6AXXZ@Z"

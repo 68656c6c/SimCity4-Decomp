@@ -4546,6 +4546,10 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00868560	1	alfrothull	claude-opus-5-6	match	00868560	file	SUB12292020_00868560_MU.cpp		
 008687D0	1	wave5-b	claude-opus-5-5	match	008687D0	file	SUB11302052_008687D0_MU.cpp		
 008689F0	1	noratheexplora	claude-opus-5-5	match	008689F0	file	SUB12081157_008689F0_MU.cpp		
+00868A60	1	alfrothull	claude-opus-5-6	merge	00868A60	line	GM1721_008689C0_MU.cpp		
+00868A60	2	68656c6c	claude-opus-5-6	merge	00868A60	line	GM1721_008689C0_MU.cpp		
+00868A60	3	noratheexplora	Claude Opus 5.6	merge	00868A60	line	GM1721_008689C0_MU.cpp		
+00868A60	4	68656c6c	claude-opus-5-6	merge	00868A60	line	GM1721_008689C0_MU.cpp		57b0074c4302
 00868B80	1	ploppable-llama	claude-opus-5-5	match	00868B80	file	SUB12170035_00868B80_MU.cpp		
 00868C20	1	alfrothull	claude-opus-5-6	match	00868C20	file	SUB12282035_00868C20_MU.cpp		
 00868CA0	1	wave18-a	claude-opus-5-5	match	00868CA0	file	SUB12281540_00868CA0_MU.cpp		

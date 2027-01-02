@@ -37298,7 +37298,6 @@
 00000000 X _SNDSYS_restore  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/SUB12081157_00867730_MU.cpp
 00000000 X _FUN_0086abc0_0086ABC0@4  # src/GZFrame/Package/EASnd/source/snd/dev/win/SUB12081157_0086ABC0_MU.cpp
 00000000 X ?MssRateInit_00873790@@YAXPAUMssRateReader_00873790@@EH@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/SUB12272058_00873790_MU.cpp
-00000000 X ?SNDMEMI_constrain@@YAXPAI0@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_008689C0_MU.cpp
 00000000 X ?SNDI_calcfxlevel@@YAXHH@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_0086D840_MU.cpp
 00000000 X ?FUN_0086e690_0086E690@@YAXPAULs_0086E690@@PAUNd_0086E690@@@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_0086E690_MU.cpp
 00000000 X ?SNDI_randomseed_00869360_00869360@@YAXH@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1722_00869360_MU.cpp
@@ -39904,3 +39903,5 @@
 00000000 X ?gBitCount@nEAMad@@3HA  # src/Gimex/cmn/maddeca.cpp
 00000000 X ?DecodeLayer3@MpegDecoder@@QAEHPAF@Z  # src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
 00000000 X __real@46800000  # src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
+00000000 X ?SNDMEMI_allocz@@YAPAXH@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_008689C0_MU.cpp
+00000000 X ?SNDMEMI_constrain@@YAXPAI0@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_008689C0_MU.cpp

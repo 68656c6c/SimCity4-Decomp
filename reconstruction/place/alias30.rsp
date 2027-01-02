@@ -1,3 +1,4 @@
+"/alternatename:?Method9ACC5A@cGZWinGrid@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACC5A_009AD1E8@cGZWinGrid_009AD1E8@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACC5A_009ADE44@cGZWinGrid_009ADE44@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACD43@cGZWinGrid@@QAEXHHH@Z=?SetSizeCachedActualForColumn@cGZWinGrid@@QAEXHHH@Z"
@@ -207,7 +208,7 @@
 "/alternatename:?MssSynthesize_00871630_00871350@@YAXPAUVoiceDecoder_008710D0_00871350@@HH@Z=?MssSynthesize_00871630@@YAXPAUMssDecoder_00871630@@HH@Z"
 "/alternatename:?MssZero_00872F30@@YAXPAXH@Z=_sub_008688B0"
 "/alternatename:?Mss_8688b0_008727D0@@YAXPAXI@Z=_sub_008688B0"
-"/alternatename:?Mss_868a60_008727D0@@YAPAXI@Z=_sub_00868A60"
+"/alternatename:?Mss_868a60_008727D0@@YAPAXI@Z=?SNDMEMI_allocz@@YAPAXH@Z"
 "/alternatename:?Mss_86c810_00872EE0@@YAHH@Z=?SNDVOICEI_get@@YAHI@Z"
 "/alternatename:?Mss_86c810_1735_0086D6E0@@YAHH@Z=?SNDVOICEI_get@@YAHI@Z"
 "/alternatename:?Mss_871030_00872EE0@@YAHH@Z=_MssDevFirst_00871030"
@@ -904,4 +905,3 @@
 "/alternatename:?ParseSGMLElements@cHTMLDocument@@UAE_NABVcRZString@@@Z=?ParseSGMLElements@cHTMLDocument@@QAEXABUcBrowserString@@@Z"
 "/alternatename:?ParseSPAN@cHTMLDocument@@QAE_NPAVcHtmlSink@@@Z=?ParseSPAN@cHtmlParserView@@QAE_NPAVcHtmlSink@@@Z"
 "/alternatename:?ParseSection_00643330_00643330@cBridgeSpecializationParser_00643330_00643330@@AAE_NPAUcBridgeRecord_00643330_00643330@@AAUcBridgeSpec_00643330_00643330@@@Z=?ParseBridgeSpecialization@cBridgeSpecializationParser@@QAE_NPAUcBridgeSpecSet@@AAUcBridgeSpec@@@Z"
-"/alternatename:?ParseSizeSpec@@YAXABVcRZString@@PAUGSizeSpec@@@Z=?SetLength@@YAXABVcRZString@@PAUGSizeSpec@@@Z"

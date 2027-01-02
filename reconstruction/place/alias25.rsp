@@ -1,3 +1,5 @@
+"/alternatename:?GetClassID80BE00@@YAIXZ=?FUN_0080be00@@YAIXZ"
+"/alternatename:?GetClassID80BE80@@YAIXZ=?GetGZCLSID@@YAIXZ"
 "/alternatename:?GetClassID80BF80@@YAIXZ=?FUN_0080bf80@@YAIXZ"
 "/alternatename:?GetClassID80C110@@YAIXZ=?FUN_0080c110@@YAIXZ"
 "/alternatename:?GetClassID80C340@@YAIXZ=?FUN_0080c340@@YAIXZ"
@@ -804,4 +806,3 @@
 "/alternatename:?GetPath@cRZURL_00819800@@QAEABVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"
 "/alternatename:?GetPath@cRZURL_0081B160@@QAEABVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"
 "/alternatename:?GetPath@cRZURL_00823A90@@QAEABVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"
-"/alternatename:?GetPath@cURL_008FA054@@QAEPBVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"

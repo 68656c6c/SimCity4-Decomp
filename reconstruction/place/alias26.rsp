@@ -1,3 +1,4 @@
+"/alternatename:?GetPath@cURL_008FA054@@QAEPBVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"
 "/alternatename:?GetPath@cURLd18_008F94F9@@QAEPAVcRZString@@XZ=?GetAbsolutePath@cRZURL@@QAEABVcRZString@@XZ"
 "/alternatename:?GetPathCStr@cRZFile@@UBEPBDXZ=?GetMinimumValue@cGZWinSlider@@UBEHXZ"
 "/alternatename:?GetPathDirectory833@@YA_NPAUcRZString833@@0@Z=?GetPathDirectory@@YA_NABVcIGZString@@AAV1@@Z"
@@ -805,4 +806,3 @@
 "/alternatename:?GimexAttach@@YGPAXIH@Z=?lib1_A055B0_00A055B0@@YGHPBEPAH@Z"
 "/alternatename:?GimexCall3@@YG_NPAXIII@Z=?lib1_A054C0@@YG_NHHHH@Z"
 "/alternatename:?GimexCall3H@@YG_NPAXIII@Z=?lib1_A05550@@YG_NHHHH@Z"
-"/alternatename:?GimexClose@@YG_NPAX@Z=?lib1_A054F0@@YG_NH@Z"

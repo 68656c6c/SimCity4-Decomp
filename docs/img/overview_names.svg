@@ -62,7 +62,7 @@
 <rect x='581.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-30: 7,653 proven, 1,531 probable, 9,334 open, 2,775 against, 8,089 unnamed</title></rect>
 <rect x='600.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-31: 8,109 proven, 1,712 probable, 9,416 open, 2,535 against, 7,723 unnamed</title></rect>
 <rect x='620.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2027-01-01: 9,322 proven, 1,790 probable, 9,301 open, 1,648 against, 7,377 unnamed</title></rect>
-<rect x='640.2' y='58' width='9.8' height='238' fill-opacity='0'><title>2027-01-02: 11,205 proven, 2,044 probable, 9,241 open, 345 against, 6,609 unnamed</title></rect>
+<rect x='640.2' y='58' width='9.8' height='238' fill-opacity='0'><title>2027-01-02: 11,206 proven, 2,044 probable, 9,241 open, 345 against, 6,609 unnamed</title></rect>
 <line x1='60' x2='650' y1='58.0' y2='58.0' stroke='#2f9e44' stroke-width='2' stroke-dasharray='6 4'/>
 <text x='658' y='62.0' fill='#8b949e' font-weight='600'>Target: 100%</text>
 </svg>

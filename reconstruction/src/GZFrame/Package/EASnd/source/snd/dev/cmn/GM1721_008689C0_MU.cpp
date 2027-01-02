@@ -1,6 +1,84 @@
 // flags: vc6pp
+struct MemBlock { int offset; int size; };
+struct MemHeap
+{
+    int base;               // 0x00
+    MemBlock *blocks;       // 0x04  entry 0 of a table that grows downward: indices 0, -1, -2, ...
+    int pad_0x08;
+    unsigned top;           // 0x0c  end of the space for blocks, shrinks with every table entry
+    int minFree;            // 0x10  least room left so far
+    int count;              // 0x14  minus the number of blocks
+};
+extern "C" { extern MemHeap *DAT_00b50b14; }
+
 struct G24Sn_008689C0 { int a, b, c; unsigned lim; };
 extern G24Sn_008689C0 *G24Snd_008689C0;
 #pragma code_seg(".text$008689C0")
 void __cdecl SNDMEMI_constrain(unsigned *a, unsigned *b) { unsigned av = *a; unsigned lim = G24Snd_008689C0->lim; if (*b + av > lim) *b = lim - av; }
+#pragma code_seg()
+
+// Allocates a block in the first gap that is large enough, else behind the last block (sizes rounded up to 16);
+// returns its address, 0 if there is no room.
+#pragma code_seg(".text$00868A60")
+void *__cdecl SNDMEMI_allocz(int size)
+{
+    int i = 0;
+    int j, start, avail;
+    unsigned offset;
+    size = (size + 15) & ~15;
+    if (DAT_00b50b14->count == 0)
+    {
+        // codegen-only: 0 taken from the member that {0} fills in, a plain 0 is set before the test of count (original: 00868A81). Inferred.
+        MemBlock empty = {0};
+        start = empty.size;
+        avail = DAT_00b50b14->top;
+        offset = start;
+        SNDMEMI_constrain(&offset, (unsigned *)&avail);
+        if (size > avail)
+            return 0;
+    }
+    else
+    {
+        for (i = 0; i > DAT_00b50b14->count; i--)
+        {
+            MemBlock *current = &DAT_00b50b14->blocks[i];
+            if (i == 0)
+            {
+                start = 0;
+                avail = current->offset;
+            }
+            else
+            {
+                start = current[1].size + current[1].offset;
+                avail = current->offset - start;
+            }
+            offset = start;
+            SNDMEMI_constrain(&offset, (unsigned *)&avail);
+            if (size <= avail)
+            {
+                for (j = DAT_00b50b14->count; j < i; j++)
+                    DAT_00b50b14->blocks[j] = DAT_00b50b14->blocks[j + 1];
+                goto found;
+            }
+        }
+        MemBlock *below = &DAT_00b50b14->blocks[i + 1];
+        start = below->offset + below->size;
+        offset = start;
+        avail = DAT_00b50b14->top - start;
+        SNDMEMI_constrain(&offset, (unsigned *)&avail);
+        if (size > avail)
+            return 0;
+    }
+found:
+    MemBlock *block = &DAT_00b50b14->blocks[i];
+    block->offset = start;
+    block->size = size;
+    DAT_00b50b14->count--;
+    DAT_00b50b14->top -= sizeof(MemBlock);
+    int address = start + DAT_00b50b14->base;
+    int left = DAT_00b50b14->top - start - size;
+    if (left < DAT_00b50b14->minFree)
+        DAT_00b50b14->minFree = left;
+    return (void *)address;
+}
 #pragma code_seg()

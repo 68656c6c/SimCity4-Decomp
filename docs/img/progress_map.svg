@@ -139,7 +139,7 @@
 <text x='1007.20' y='626' fill='#8b949e' font-size='10'>cSC43DRender</text>
 <path d='M935.69 547 V545 H1024.56 V547' fill='none' stroke='#8b949e' stroke-width='1' stroke-opacity='0.7'/>
 <text x='935.69' y='542' fill='#8b949e' font-size='10'>cSC4ZoneDeveloper</text>
-<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 99.82% integrated</text>
+<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 99.83% integrated</text>
 <text x='86' y='815' fill='#8b949e' font-size='10' text-anchor='end'>0x864B60</text>
 <rect x='92' y='805' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='843' fill='#8b949e' font-size='10' text-anchor='end'>0x894B60</text>
@@ -158,9 +158,7 @@
 <rect x='92' y='1001' width='892.84' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <rect x='92.00' y='805' width='79.02' height='13' fill='#2f9e44'/>
 <rect x='171.04' y='805' width='1.30' height='13' fill='#e8963a'/>
-<rect x='172.41' y='805' width='0.75' height='13' fill='#2f9e44'/>
-<rect x='173.21' y='805' width='1.45' height='13' fill='#3b8eea'/>
-<rect x='174.66' y='805' width='135.28' height='13' fill='#2f9e44'/>
+<rect x='172.41' y='805' width='137.54' height='13' fill='#2f9e44'/>
 <rect x='310.01' y='805' width='2.03' height='13' fill='#3b8eea'/>
 <rect x='312.11' y='805' width='4.56' height='13' fill='#2f9e44'/>
 <rect x='316.70' y='805' width='0.44' height='13' fill='#e8963a'/>

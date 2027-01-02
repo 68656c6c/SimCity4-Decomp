@@ -1,3 +1,4 @@
+"/alternatename:?G390_F_004C3CA0_004C3EE0@@YADUP2_004C3EE0@@M@Z=?SetPerformanceMeterValue@@YA_NPAUWin_4C3CA0@@IH@Z"
 "/alternatename:?G390_F_00750600_007519A0@@YAXD@Z=?InitRenderState@@YAX_N@Z"
 "/alternatename:?G390_Flt_0067BBA0_00598430@@YAMPAD@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?G390_Fmt_0067A660_00598430@@YAXPAPAHPAPADH@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
@@ -963,5 +964,3 @@
 "/alternatename:?GetClassID809120@@YAIXZ=?FUN_00809120@@YAIXZ"
 "/alternatename:?GetClassID80BCB0@@YAIXZ=?FUN_0080bcb0@@YAIXZ"
 "/alternatename:?GetClassID80BDB0@@YAIXZ=?FUN_0080bdb0@@YAIXZ"
-"/alternatename:?GetClassID80BE00@@YAIXZ=?FUN_0080be00@@YAIXZ"
-"/alternatename:?GetClassID80BE80@@YAIXZ=?GetGZCLSID@@YAIXZ"
