@@ -1,44 +1,35 @@
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cS3DVector2.h"
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct P20 { float x, z; };
-struct S20 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void GetPos(cS3DVector3*); };
-struct N20 { N20* next; N20* prev; S20* s; };
-struct G20 { V64 V16 V16 V1 virtual void CellCenter(int, int, float*, float*); };
-extern G20* DAT_00b43cec;
-float __cdecl LengthOfLine2D(const P20*, const P20*);
-struct C20 { char pad_u1[0x88]; N20* list; S20* F(int a, int b); };
+#include "cSC4PoliceSimulator.h"
+
+extern cISC4City *gCity_00B43CEC;
+
+float LengthOfLine2D(const cS3DVector2 &a, const cS3DVector2 &b);   // 0x005D76A0, in SC4GeometryUtilities on the Mac
+
 #pragma code_seg(".text$006E13F0")
-S20* C20::F(int a, int b)
+cISC4Occupant *cSC4PoliceSimulator::GetNearestStation(int cellX, int cellZ)
 {
-    float best = 3.4028235e38f;
-    S20* res = 0;
-    P20 pt;
-    DAT_00b43cec->CellCenter(a, b, &pt.x, &pt.z);
-    for (N20* n = list->next; n != list; n = n->next) {
-        S20* s = n->s;
-        cS3DVector3 pos;
-        s->GetPos(&pos);
-        P20 sp;
-        sp.x = pos.x;
-        sp.z = pos.z;
-        float d = LengthOfLine2D(&sp, &pt);
-        if (d < best) {
-            best = d;
-            res = s;
-        }
-    }
-    return res;
+	float nearestDistance = 3.4028235e+38f;
+	cISC4Occupant *nearestStation = 0;
+	cS3DVector2 position;
+	gCity_00B43CEC->CellCenterToPosition(cellX, cellZ, position.x, position.y);
+	for (SC4OccupantList::iterator it = stations.begin(); it != stations.end(); ++it)
+	{
+		cISC4Occupant *station = *it;
+		cS3DVector3 stationPosition;
+		station->GetPosition(&stationPosition);
+		cS3DVector2 stationPosition2D;
+		stationPosition2D.x = stationPosition.x;
+		stationPosition2D.y = stationPosition.z;
+		float distance = LengthOfLine2D(stationPosition2D, position);
+		if (distance < nearestDistance)
+		{
+			nearestDistance = distance;
+			nearestStation = station;
+		}
+	}
+	return nearestStation;
 }
 #pragma code_seg()
-
-
-
-

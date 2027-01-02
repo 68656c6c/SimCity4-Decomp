@@ -1,7 +1,8 @@
-struct G57_006E01A0 { void F6dfc70(int a, void *b); void GetJails(int a); };
+#include "cSC4PoliceSimulator.h"
+
 #pragma code_seg(".text$006E01A0")
-void G57_006E01A0::GetJails(int a)
+int32_t cSC4PoliceSimulator::GetJails(SC4OccupantList &list)
 {
-    ((G57_006E01A0*)((char*)this + 8))->F6dfc70(a, (char*)this + 0xd4);
+	return CopyOccupants(list, jails);
 }
 #pragma code_seg()

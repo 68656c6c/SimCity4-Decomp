@@ -1,7 +1,8 @@
-struct cSC4PoliceSimulator { static bool __stdcall GetDispatchAutomataProperties(void *p); };
+#include "cSC4PoliceSimulator.h"
+
 #pragma code_seg(".text$006E0210")
-bool __stdcall cSC4PoliceSimulator::GetDispatchAutomataProperties(void *p)
+bool cSC4PoliceSimulator::CanHandleDispatchType(uint32_t type)
 {
-    return p == 0;
+	return type == 0;
 }
 #pragma code_seg()
