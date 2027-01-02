@@ -14,6 +14,8 @@
 #include "cISC4PollutionSimulator.h"
 #include "cRZAutoRefCount.h"
 #include "cSC4ResponseCurve.h"
+#include "RandomIterator.h"
+#include "SC4LoadSave.h"
 #include "SC4Percentage.h"
 #include "SC4Rect.h"
 
@@ -39,30 +41,10 @@ public:
 	virtual uint32_t SelectProp(const std::vector<uint32_t> &props, int32_t x, int32_t z) const = 0;
 };
 
-// Visits every cell of a rectangle once: from a list, or with a fixed step if useStep is set (0x30 bytes). Reset(true) shuffles the list, or picks a
-// random start for the step.
-// Names of the class, of Reset() and GetNext(): Mac build; fields: 0x0049CB10 and 0x0049D1C0, their names are ours.
-class RandomIterator
-{
-public:
-	void Reset(bool reshuffle);                         // 0x0049D1C0
-	bool GetNext(int32_t *x, int32_t *z);               // 0x0049CB10
-
-	char state;                                         // 1 at first and after Reset(), 2 at the end
-	bool useStep;
-	bool hasChanged;                                    // +0x02, the list must be made again
-	SC4Rect<int32_t> area;                              // +0x04
-	int32_t cellCount;                                  // +0x14
-	std::vector<uint16_t> cells;                        // +0x18, x in the high byte
-	int32_t index;                                      // +0x24
-	int32_t current;                                    // +0x28
-	int32_t step;                                       // +0x2c
-};
-
 class cSC4PollutionSimulator : public cISC4PollutionSimulator, public cIGZMessageTarget2, public cISC4PropRequester, public cIGZSerializable
 {
 public:
-	typedef std::list<cISC4Occupant *> tOccupantList;   // our name
+	typedef SC4OccupantList tOccupantList;   // our name; the nodes come from the allocator service of the game (0x006E45F0)
 
 	// The tract of 8 x 8 cells with the highest average of one type of pollution: its middle cell and that average. Found by
 	// UpdatePollutionVisualEffect(); our name.
@@ -74,6 +56,7 @@ public:
 	};
 
 	cSC4PollutionSimulator();                           // 0x006E56E0
+	~cSC4PollutionSimulator();                          // 0x006E4E20, called by Release()
 
 	// cIGZUnknown
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x006E2CD0
@@ -124,7 +107,7 @@ public:
 	virtual uint32_t GetWasteToEnergyBuildingCount();   // 0x006E50F0
 	virtual uint32_t GetRecyclingCenterCount();   // 0x006E5110
 	virtual uint32_t GetWaterTreatmentPlantCount();   // 0x006E5130
-	virtual void GetGarbageBuildings(std::list<cISC4Occupant *> &buildings);   // 0x006E4C70
+	virtual void GetGarbageBuildings(std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > &buildings);   // 0x006E4C70
 	virtual uint32_t GetBuildingGarbageCapacity(cISC4Occupant *occupant);   // 0x006E3160
 	virtual float GetGarbageScalingFactor();   // 0x006E3190
 	virtual bool IsActiveLandfill(uint32_t cellX, uint32_t cellZ);   // 0x006E31A0
@@ -173,7 +156,7 @@ public:
 	void SimulationBegin();                             // 0x006E44B0
 	bool AddOrRemoveOccupant(tOccupantList &occupants, cISC4Occupant *occupant, bool isAdded);   // 0x006E45F0
 	void DoOccupantChanged(cISC4Occupant *occupant, bool isAdded);   // 0x006E4680
-	static bool StaticShutdown(void *context);          // 0x006E5150
+	static bool StaticShutdown(void *context);          // 0x006E5150, registered by StaticInit()
 	static bool StaticInit(void *context);              // 0x006E59D0
 	void ReadSimulatorTunableValues();                  // 0x006E5B10
 	void UpdatePollutionVisualEffect();                 // 0x006E63C0
@@ -181,6 +164,31 @@ public:
 	void EndOfCycle();                                  // 0x006E7930
 	void DoMonthlySimulation();                         // 0x006E7B60
 	void DoDailySimulation();                           // 0x006E7FD0
+
+	// Set by ReadSimulatorTunableValues() and StaticInit(). The names are those of the 64-bit Mac build (names/mac64_variables.tsv).
+	static uint32_t kMaxGarbageOnValve;                 // 0x00B49B68
+	static float mGarbageScalingFactor;                 // 0x00B49B6C
+	static uint32_t kGarbageAbductionAmount;            // 0x00B49B70
+	static uint32_t kRadiationPollutedThreshold;        // 0x00B49B74
+	static uint32_t kWaterPollutedThreshold;            // 0x00B49B78
+	static uint32_t kAirPollutedThreshold;              // 0x00B49B7C
+	static uint32_t kGarbagePollutedThreshold;          // 0x00B49B80
+	static uint32_t kMaxWaterPollutionDelta;            // 0x00B49B84
+	static uint32_t kMaxAirPollutionDelta;              // 0x00B49B88
+	static float mTrafficAirFactor;                     // 0x00B49B8C, only a candidate in the table: DoDailySimulation() scales the traffic's pollution with it
+	static uint16_t mUpdatePeriod;                      // 0x00B49B90, 30 days; the table has the name as a candidate for 0x00B49BA8, which is a flag
+	static uint32_t kMaxRadiationPolluteForUI;          // 0x00B49B94
+	static uint32_t kMaxGarbagePolluteForUI;            // 0x00B49B98
+	static uint32_t kMaxWaterPolluteForUI;              // 0x00B49B9C
+	static uint32_t kMaxAirPolluteForUI;                // 0x00B49BA0
+	static uint32_t kLandfillTileCapacity;              // 0x00B49BA4
+	static bool mbStaticInitialized;                    // 0x00B49BA8, named like the flag of cSC4PoliceSimulator
+	static cSC4ResponseCurve *mpPropRequestCurve;       // 0x00B49BAC
+	static cSC4ResponseCurve *mpWPEffectAlphaCurve;     // 0x00B49BB0, water pollution
+	static cSC4ResponseCurve *mpAPEffectAlphaCurve;     // 0x00B49BB4, air pollution
+	static cSC4ResponseCurve *mpRPEffectAlphaCurve;     // 0x00B49BB8, radiation
+	static cSC4ResponseCurve *mpGPEffectAlphaCurve;     // 0x00B49BBC, garbage
+	static cSC4ResponseCurve *mpGarbageTransportCapacity;   // 0x00B49BC0
 
 	bool isInitialized;                                 // +0x10
 	bool isLoaded;                                      // +0x11, set by Read(): Init() then keeps the values
@@ -226,7 +234,7 @@ public:
 	uint32_t incineratorCapacity;                       // +0x12c
 	uint32_t wasteToEnergyCapacity;                     // +0x130
 	SC4Percentage recyclingCenterEffect;                // +0x134
-	bool isGarbageUncollected;                          // +0x138
+	uint8_t isGarbageUncollected;                       // +0x138
 	uint32_t totalGarbageUncollected;                   // +0x13c
 	int64_t garbageProduced;                            // +0x140, this and the next ones up to garbageLandfilled: of the current month
 	int64_t garbageImported;                            // +0x148

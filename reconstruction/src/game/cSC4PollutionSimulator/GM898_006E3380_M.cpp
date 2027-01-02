@@ -1,9 +1,6 @@
 #include "cIGZOStream.h"
+#include "cISC4SimGrid.h"
 #include "cSC4PollutionSimulator.h"
-
-void FUN_005d99a0(cIGZOStream &stream, const void *object);
-void FUN_005daff0(cIGZOStream &stream, const cSC4PollutionSimulator::tOccupantList &occupants);
-void FUN_005dab70(cIGZOStream &stream, const RandomIterator &iterator);
 
 #pragma code_seg(".text$006E3380")
 bool cSC4PollutionSimulator::Write(cIGZOStream &stream)
@@ -11,15 +8,15 @@ bool cSC4PollutionSimulator::Write(cIGZOStream &stream)
 	stream.SetUint16(4);
 	int i;
 	for (i = 0; i < 4; ++i)
-		FUN_005d99a0(stream, sourceGrids[i]);
+		SC4WriteGZSerializable(stream, sourceGrids[i]);
 	for (i = 0; i < 4; ++i)
-		FUN_005d99a0(stream, pollutionGrids[i]);
+		SC4WriteGZSerializable(stream, pollutionGrids[i]);
 	stream.SetUint32(currentCellX);
 	stream.SetUint32(currentCellZ);
-	FUN_005daff0(stream, waterTreatmentPlants);
-	FUN_005daff0(stream, incinerators);
-	FUN_005daff0(stream, wasteToEnergyBuildings);
-	FUN_005daff0(stream, recyclingCenters);
+	stream << waterTreatmentPlants;
+	stream << incinerators;
+	stream << wasteToEnergyBuildings;
+	stream << recyclingCenters;
 	stream.SetUint32(recyclingCenterCount);
 	stream.SetUint32(averageAir);
 	stream.SetUint32(averageWater);
@@ -57,7 +54,7 @@ bool cSC4PollutionSimulator::Write(cIGZOStream &stream)
 	stream.SetSint32(garbageExportLimit);
 	stream.SetUint32(activeLandfillCells);
 	stream.SetUint32(tractsPerDay);
-	FUN_005dab70(stream, tractIterator);
+	stream << tractIterator;
 	stream.SetUint8(hasRadiationChanged);
 	stream.SetUint8(hasAirChanged);
 	stream.SetUint8(hasWaterChanged);
@@ -65,7 +62,7 @@ bool cSC4PollutionSimulator::Write(cIGZOStream &stream)
 	stream.SetFloat32(efficiency);
 	stream.SetSint32(garbageSupply);
 	stream.SetSint32(garbageCapacity);
-	FUN_005d99a0(stream, departmentBudget);
+	SC4WriteGZSerializable(stream, departmentBudget);
 	return true;
 }
 #pragma code_seg()

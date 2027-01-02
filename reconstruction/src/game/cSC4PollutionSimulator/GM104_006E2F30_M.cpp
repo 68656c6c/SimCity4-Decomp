@@ -1,9 +1,9 @@
-struct G104I_006E2F30 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-  virtual short Get(int a, int b); };
-struct cSC4PollutionSimulator_006E2F30 { char unknown_0x00[0x58]; G104I_006E2F30 *i; void GetGarbageValue(int a, int b, int *r); };
+#include "cISC4SimGrid.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E2F30")
-void cSC4PollutionSimulator_006E2F30::GetGarbageValue(int a, int b, int *r)
+void cSC4PollutionSimulator::GetGarbageValue(uint32_t cellX, uint32_t cellZ, int32_t &value)
 {
-    *r = i->Get(a, b) & 0xffff7fff;
+	value = pollutionGrids[2]->GetCellValue(cellX, cellZ) & ~0x8000;   // without the landfill bit
 }
 #pragma code_seg()

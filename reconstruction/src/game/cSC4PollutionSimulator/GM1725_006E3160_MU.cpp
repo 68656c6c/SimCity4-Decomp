@@ -1,5 +1,13 @@
-struct G1725O_6E3160_006E3160 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void *vfn_0x18(); };
-bool G1725GetUintProp_5FD450_006E3160(void *p, unsigned id, unsigned *out); /* 0x5FD450 */
+#include "cISC4Occupant.h"
+#include "cSC4PollutionSimulator.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$006E3160")
-unsigned __stdcall GetBuildingGarbageCapacity_006E3160(G1725O_6E3160_006E3160 *o) { unsigned v; if (G1725GetUintProp_5FD450_006E3160(o->vfn_0x18(), 0x48ee7a44, &v)) return v; return 0; }
+uint32_t cSC4PollutionSimulator::GetBuildingGarbageCapacity(cISC4Occupant *occupant)
+{
+	int32_t capacity;
+	if (cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x48ee7a44, capacity))
+		return capacity;
+	return 0;
+}
 #pragma code_seg()

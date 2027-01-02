@@ -1,64 +1,24 @@
 #include <algorithm>
-#include <list>
-#include <new>
-#include <stddef.h>
-#include "cISCPropertyHolder.h"
-#include "cRZAutoRefCount.h"
 #include "cISC4NeighborDeal.h"
 #include "cISC4NeighborsSimulator.h"
-#include "cISC4ZoneManager.h"
-#include "cISC4OrdinanceSimulator.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
-#include "SC4Rect.h"
-#include "RandomIterator.h"
+#include "cISC4OrdinanceSimulator.h"
+#include "cISC4SimGrid.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISC4ZoneManager.h"
+#include "cISCPropertyHolder.h"
+#include "cSC4PollutionSimulator.h"
+#include "cSCPropertyHelp.h"
 
-class cISCPropertyHolder;
-class cISCProperty;
-
-// 0x005FD480: reads a uint32 property
-bool GetPropertyValue_006E7FD0(cISCPropertyHolder *holder, uint32_t propertyID, uint32_t &value);
-
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
-typedef std::list<cISC4Occupant *> OccupantList_006E7FD0;
-
-class cISC4ByteGrid_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual unsigned char GetValue(int x, int z);   // +0x1C
-};
-class cISC4TrafficSimulator_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual cISC4ByteGrid_006E7FD0 *GetAirPollutingTrafficMap(); // +0x20
-};
-class cISC4ShortGrid_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual short GetValue(int x, int z);   // +0x1C
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual uint32_t GetWidth();   // +0x30
-	virtual uint32_t GetHeight();   // +0x34
-};
-
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > tNeighborDealList;
 
 // air, water and garbage factors of one zone type
-struct PollutionFactors_006E7FD0
+struct tPollutionFactors
 {
 	float air, water, garbage;
 };
 
-extern uint32_t DAT_00b49b68_006E7FD0;            // 0xB49B68
-extern uint32_t gMaxWaterChange_006E7FD0;         // 0xB49B84
-extern uint32_t gMaxAirChange_006E7FD0;           // 0xB49B88
-extern float gTrafficAirFactor_006E7FD0;          // 0xB49B8C
-extern float DAT_00b49bc4_006E7FD0;               // 0xB49BC4
+extern SC4Percentage gNoPercentage_00B49BC4;   // 0%, kSC4PercentageZero in the Mac build
 
 inline int RoundToInt(float value)
 {
@@ -66,141 +26,57 @@ inline int RoundToInt(float value)
 	return *(int *)&value - 0x4b400000;
 }
 
-class cISC4PollutionSimulator_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void GetAirValue(int x, int z, int &value);   // +0x1C
-	virtual void GetWaterValue(int x, int z, int &value);   // +0x20
-	virtual void GetGarbageValue(int x, int z, int &value);   // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual void SetAirValue(int x, int z, int value);   // +0x68
-	virtual void SetWaterValue(int x, int z, int value);   // +0x6C
-	virtual void SetGarbageValue(int x, int z, int value);   // +0x70
-	virtual void AddToGarbageSupply(int amount);   // +0x74
-	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
-	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
-	virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4();
-	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
-	virtual bool GetCurrentCapacity(uint32_t type, cISC4Occupant *occupant, uint32_t &capacity);   // +0xD4
-};
-
-class cSC4PollutionSimulator_006E7FD0 : public cISC4PollutionSimulator_006E7FD0
-{
-public:
-	void DoDailySimulation();
-
-private:
-	float EatGarbage(float amount, uint32_t &incineratorCapacity, uint32_t &energyCapacity);  // 0x006E3820
-	void SetOccupantListUsedCapacity(OccupantList_006E7FD0 *occupants, uint32_t type, uint32_t propertyID,
-		uint32_t amount, uint32_t *remaining, uint32_t count);                                 // 0x006E3FE0
-	void CalcMaintenanceCosts(OccupantList_006E7FD0 *occupants);                                        // 0x006E4100
-	void EndOfCycle();                                                                         // 0x006E7930
-
-	char pad_0x04[0x1c];
-	cISC4OrdinanceSimulator *mOrdinanceSimulator; // +0x20
-	cISC4ZoneManager *mZoneManager;           // +0x24
-	cISC4TrafficSimulator_006E7FD0 *mTrafficSimulator; // +0x28
-	char pad_0x2C[4];
-	cISC4NeighborsSimulator *mNeighborsSimulator; // +0x30
-	char pad_0x34[0xc];
-	cISC4ShortGrid_006E7FD0 *mAirMap;                  // +0x40
-	cISC4ShortGrid_006E7FD0 *mWaterMap;                // +0x44
-	cISC4ShortGrid_006E7FD0 *mGarbageMap;              // +0x48
-	cISC4ShortGrid_006E7FD0 *mRadiationMap;            // +0x4C
-	char pad_0x50[0x10];
-	uint32_t mCellX;                          // +0x60
-	uint32_t mCellZ;                          // +0x64
-	OccupantList_006E7FD0 mWaterPlants;                // +0x68
-	OccupantList_006E7FD0 mIncinerators;               // +0x6C
-	OccupantList_006E7FD0 mEnergyPlants;               // +0x70
-	OccupantList_006E7FD0 mRecyclingCenters;           // +0x74
-	char pad_0x78[0x90];
-	int mAirTotal;                            // +0x108
-	int mWaterTotal;                          // +0x10C
-	int mWaterProduced;                       // +0x110
-	int mWaterTreated;                        // +0x114
-	int mLastWaterProduced;                   // +0x118
-	int mLastWaterTreated;                    // +0x11C
-	int mDevelopedCells;                      // +0x120
-	int mRadiationTotal;                      // +0x124
-	char pad_0x128[4];
-	uint32_t mIncineratorCapacity;            // +0x12C
-	uint32_t mEnergyCapacity;                 // +0x130
-	float mRecyclingCenterEffect;             // +0x134
-	char pad_0x138[4];
-	uint32_t mUncollectedGarbage;             // +0x13C
-	__int64 mGarbageProduced;                 // +0x140
-	__int64 mGarbageImported;                 // +0x148
-	char pad_0x150[8];
-	double mGarbageRecycled;                  // +0x158
-	char pad_0x160[0x50];
-	int field_0x1B0;                          // +0x1B0
-	char pad_0x1B4[0x20];
-	uint32_t mCellsPerDay;                    // +0x1D4
-	RandomIterator mCellIterator;        // +0x1D8
-	char pad_0x208[0x24];
-	int mGarbageSupply;                       // +0x22C
-	int mGarbageCapacity;                     // +0x230
-};
-
 #pragma code_seg(".text$006E7FD0")
-// Daily pass: capacity and use of the water plants, incinerators and energy plants, neighbor deals, then the pollution of the next mCellsPerDay cells.
-void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
+// Daily pass: capacity and use of the water plants, incinerators and energy plants, neighbor deals, then the pollution of the next tractsPerDay cells.
+void cSC4PollutionSimulator::DoDailySimulation()
 {
 	uint32_t waterCapacity = 0, waterPlantCount = 0;
-	OccupantList_006E7FD0::iterator plant = mWaterPlants.begin(), lastPlant = mWaterPlants.end();
+	tOccupantList::iterator plant = waterTreatmentPlants.begin(), lastPlant = waterTreatmentPlants.end();
 	for (; plant != lastPlant; ++plant, ++waterPlantCount)
 	{
 		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
-		if (GetCurrentCapacity(0xc8ebd131, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0x28ecf510, used))
+		if (GetCurrentCapacity(0xc8ebd131, occupant, capacity) && cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x28ecf510, used))
 			waterCapacity += capacity >= used ? capacity - used : 0;
 	}
 	uint32_t waterLeft = waterCapacity;
 
-	mIncineratorCapacity = 0;
-	uint32_t incineratorCapacity = 0, incineratorCount = 0;
-	plant = mIncinerators.begin();
-	lastPlant = mIncinerators.end();
+	incineratorCapacity = 0;
+	uint32_t incineratorFree = 0, incineratorCount = 0;
+	plant = incinerators.begin();
+	lastPlant = incinerators.end();
 	for (; plant != lastPlant; ++plant, ++incineratorCount)
 	{
 		uint32_t total;
 		if (GetCurrentCapacity(0xa8ebcf0c, *plant, total))
-			mIncineratorCapacity += total;
+			incineratorCapacity += total;
 		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
-		if (GetCurrentCapacity(0xa8ebcf0c, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0xe8ecf641, used))
-			incineratorCapacity += capacity >= used ? capacity - used : 0;
+		if (GetCurrentCapacity(0xa8ebcf0c, occupant, capacity) && cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0xe8ecf641, used))
+			incineratorFree += capacity >= used ? capacity - used : 0;
 	}
 
-	mEnergyCapacity = 0;
-	plant = mEnergyPlants.begin();
-	lastPlant = mEnergyPlants.end();
-	uint32_t incineratorLeft = incineratorCapacity;
+	wasteToEnergyCapacity = 0;
+	plant = wasteToEnergyBuildings.begin();
+	lastPlant = wasteToEnergyBuildings.end();
+	uint32_t incineratorLeft = incineratorFree;
 	uint32_t energyCapacity = 0, energyPlantCount = 0;
 	for (; plant != lastPlant; ++plant, ++energyPlantCount)
 	{
 		uint32_t total;
 		if (GetCurrentCapacity(0x48ebd0b1, *plant, total))
-			mEnergyCapacity += total;
+			wasteToEnergyCapacity += total;
 		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
-		if (GetCurrentCapacity(0x48ebd0b1, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0x88ecf76c, used))
+		if (GetCurrentCapacity(0x48ebd0b1, occupant, capacity) && cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x88ecf76c, used))
 			energyCapacity += capacity >= used ? capacity - used : 0;
 	}
 	uint32_t energyLeft = energyCapacity;
 
-	NeighborDealList_006E7FD0 deals;
-	NeighborDealList_006E7FD0::iterator it;
+	tNeighborDealList deals;
+	tNeighborDealList::iterator it;
 	int imported = 0;
-	mNeighborsSimulator->FindDeals(0x4773ffe5, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
+	neighborsSimulator->FindDeals(0x4773ffe5, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
 	for (it = deals.begin(); it != deals.end(); ++it)
 	{
 		cISC4NeighborDeal *deal = *it;
@@ -210,10 +86,10 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			int amount = RoundToInt(deal->GetAmount() * 0.1f);
 			imported += amount;
 			deal->SetAmountUsed(deal->GetAmountUsed() + amount);
-			mGarbageImported += amount;
+			garbageImported += amount;
 		}
 	}
-	mNeighborsSimulator->FindDeals(0x4773ffe4, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
+	neighborsSimulator->FindDeals(0x4773ffe4, reinterpret_cast<std::list<cRZAutoRefCount<cISC4NeighborDeal> > &>(deals));
 	for (it = deals.begin(); it != deals.end(); ++it)
 	{
 		cISC4NeighborDeal *deal = *it;
@@ -224,44 +100,44 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			if (room < amount)
 				amount = room;
 			deal->SetAmountUsed(deal->GetAmountUsed() + amount);
-			field_0x1B0 += amount;
+			garbageExportLimit += amount;
 		}
 	}
 	float garbage = (float)imported;
-	imported = (int)(garbage - EatGarbage(garbage, incineratorLeft, energyLeft));
+	imported = (int)(garbage - eatGarbage(garbage, incineratorLeft, energyLeft));
 	AddToGarbageSupply(imported);
 
-	float trafficFactor = mOrdinanceSimulator->GetCumulativeFactor(0x8a67e378, 0);
-	PollutionFactors_006E7FD0 decay;
-	decay.air = mOrdinanceSimulator->GetCumulativeFactor(0x08f79b8e, 0);
-	decay.water = mOrdinanceSimulator->GetCumulativeFactor(0xe8f79c8b, 0);
-	decay.garbage = mOrdinanceSimulator->GetCumulativeFactor(0xe8f79c90, 0);
-	PollutionFactors_006E7FD0 zoneFactors[16];
+	float trafficFactor = ordinanceSimulator->GetCumulativeFactor(0x8a67e378, 0);
+	tPollutionFactors decay;
+	decay.air = ordinanceSimulator->GetCumulativeFactor(0x08f79b8e, 0);
+	decay.water = ordinanceSimulator->GetCumulativeFactor(0xe8f79c8b, 0);
+	decay.garbage = ordinanceSimulator->GetCumulativeFactor(0xe8f79c90, 0);
+	tPollutionFactors zoneFactors[16];
 	for (int zone = 0; zone < 16; ++zone)
 	{
-		zoneFactors[zone].air = mOrdinanceSimulator->GetCumulativeFactor(0x8a67e373, zone);
-		zoneFactors[zone].water = mOrdinanceSimulator->GetCumulativeFactor(0x8a67e374, zone);
-		zoneFactors[zone].garbage = mOrdinanceSimulator->GetCumulativeFactor(0x8a67e376, zone);
+		zoneFactors[zone].air = ordinanceSimulator->GetCumulativeFactor(0x8a67e373, zone);
+		zoneFactors[zone].water = ordinanceSimulator->GetCumulativeFactor(0x8a67e374, zone);
+		zoneFactors[zone].garbage = ordinanceSimulator->GetCumulativeFactor(0x8a67e376, zone);
 	}
 
-	for (uint32_t cell = 0; cell < mCellsPerDay; ++cell)
+	for (uint32_t cell = 0; cell < tractsPerDay; ++cell)
 	{
-		short air = std::max<short>(mAirMap->GetValue(mCellX, mCellZ), 0);
-		short water = std::max<short>(mWaterMap->GetValue(mCellX, mCellZ), 0);
-		short trash = std::max<short>(mGarbageMap->GetValue(mCellX, mCellZ), 0);
-		short radiation = std::max<short>(mRadiationMap->GetValue(mCellX, mCellZ), 0);
+		short air = std::max<short>(sourceGrids[0]->GetCellValue(currentCellX, currentCellZ), 0);
+		short water = std::max<short>(sourceGrids[1]->GetCellValue(currentCellX, currentCellZ), 0);
+		short trash = std::max<short>(sourceGrids[2]->GetCellValue(currentCellX, currentCellZ), 0);
+		short radiation = std::max<short>(sourceGrids[3]->GetCellValue(currentCellX, currentCellZ), 0);
 		air = (short)(air * decay.air);
 		water = (short)(water * decay.water);
 		trash = (short)(trash * decay.garbage);
 
-		PollutionFactors_006E7FD0 factors = { 0.0f, 0.0f, 0.0f };
+		tPollutionFactors factors = { 0.0f, 0.0f, 0.0f };
 		int landCells = 0;
 		bool developed = false;
 		for (int i = 0; i < 4; ++i)
 		{
-			int x = mCellX + (i & 1);
-			int z = mCellZ + (i >> 1);
-			int zone = mZoneManager->GetZoneType(x, z);
+			int32_t x = currentCellX + (i & 1);
+			int z = currentCellZ + (i >> 1);
+			int zone = zoneManager->GetZoneType(x, z);
 			if (zone != 14)
 			{
 				factors.air += zoneFactors[zone].air;
@@ -273,7 +149,7 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			}
 		}
 		if (developed)
-			++mDevelopedCells;
+			++developedTracts;
 		if (landCells > 0)
 		{
 			float scale = 1.0f / landCells;
@@ -289,41 +165,41 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 		int waterValue = water;
 		for (int i = 0; i < 4; ++i)
 		{
-			int x = mCellX + (i & 1);
-			int z = mCellZ + (i >> 1);
-			bool landfill = mZoneManager->GetZoneType(x, z) == 14;
+			int32_t x = currentCellX + (i & 1);
+			int z = currentCellZ + (i >> 1);
+			bool landfill = zoneManager->GetZoneType(x, z) == 14;
 			int oldGarbage;
 			GetGarbageValue(x, z, oldGarbage);
-			airValue = (int)(mTrafficSimulator->GetAirPollutingTrafficMap()->GetValue(x, z) * trafficFactor * gTrafficAirFactor_006E7FD0 + airValue);
+			airValue = (int)(trafficSimulator->GetAirPollutingTrafficMap()->GetCellValue(x, z) * trafficFactor * mTrafficAirFactor + airValue);
 			if (!landfill)
 			{
 				float cellTrash = trash, cells = landCells;
 				float produced = cellTrash / cells;
-				mGarbageProduced += RoundToInt(produced);
-				if (mRecyclingCenterEffect > DAT_00b49bc4_006E7FD0 && produced > 0.0f)
+				garbageProduced += RoundToInt(produced);
+				if (recyclingCenterEffect > gNoPercentage_00B49BC4 && produced > 0.0f)
 				{
-					float recycled = produced * mRecyclingCenterEffect;
+					float recycled = produced * recyclingCenterEffect;
 					if (recycled > produced)
 						recycled = produced;
-					mGarbageRecycled += recycled;
+					garbageRecycled += recycled;
 					produced -= recycled;
 				}
 				float amount = oldGarbage + produced;
 				SetGarbageValue(x, z, 0);
-				if (mUncollectedGarbage >= (uint32_t)oldGarbage)
-					mUncollectedGarbage -= oldGarbage;
-				amount -= EatGarbage(amount, incineratorLeft, energyLeft);
+				if (totalGarbageUncollected >= (uint32_t)oldGarbage)
+					totalGarbageUncollected -= oldGarbage;
+				amount -= eatGarbage(amount, incineratorLeft, energyLeft);
 				if (amount > 0.0f)
 				{
 					if (amount > 32767.0f)
 					{
 						amount -= 32767.0f;
 						SetGarbageValue(x, z, 32767);
-						mUncollectedGarbage += 32767;
+						totalGarbageUncollected += 32767;
 					}
 					else
 					{
-						int freeCapacity = mGarbageCapacity - mGarbageSupply;
+						int freeCapacity = garbageCapacity - garbageSupply;
 						if (freeCapacity < 0 && amount < 32767.0f)
 						{
 							int returned = -freeCapacity;
@@ -334,12 +210,12 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 							AddToGarbageSupply(-returned);
 							float added = (float)returned;
 							SetGarbageValue(x, z, (int)(added + amount));
-							mUncollectedGarbage = (uint32_t)(mUncollectedGarbage + added + amount);
+							totalGarbageUncollected = (uint32_t)(totalGarbageUncollected + added + amount);
 						}
 						else
 						{
 							SetGarbageValue(x, z, (int)amount);
-							mUncollectedGarbage = (uint32_t)(mUncollectedGarbage + amount);
+							totalGarbageUncollected = (uint32_t)(totalGarbageUncollected + amount);
 						}
 						amount = 0.0f;   // all of it lies in the cell
 					}
@@ -349,13 +225,13 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			}
 		}
 
-		mWaterProduced += waterValue;
+		waterProduced += waterValue;
 		if (waterLeft > 0 && waterValue > 0)
 		{
 			int treated;
-			if (mLastWaterProduced > 0 && mLastWaterTreated > 0 && waterLeft <= (uint32_t)mLastWaterTreated)
+			if (lastWaterProduced > 0 && lastWaterTreated > 0 && waterLeft <= (uint32_t)lastWaterTreated)
 			{
-				treated = RoundToInt((float)mLastWaterTreated / mLastWaterProduced * waterValue);
+				treated = RoundToInt((float)lastWaterTreated / lastWaterProduced * waterValue);
 				if (treated == 0)
 					treated = 1;
 			}
@@ -365,13 +241,13 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 				treated = waterValue;
 			if ((uint32_t)treated > waterLeft)
 				treated = waterLeft;
-			mWaterTreated += treated;
+			waterTreated += treated;
 			waterValue -= treated;
 			waterLeft -= treated;
 		}
-		mWaterTotal += waterValue;
-		mAirTotal += airValue;
-		mRadiationTotal += radiation;
+		totalWater += waterValue;
+		totalAir += airValue;
+		totalRadiation += radiation;
 
 		if (airValue < 0)
 			airValue = 0;
@@ -383,101 +259,101 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 			waterValue = 32767;
 
 		int current;
-		GetAirValue(mCellX, mCellZ, current);
+		GetAirValue(currentCellX, currentCellZ, current);
 		if (current < airValue)
 		{
 			uint32_t change = airValue - current;
-			if (change > gMaxAirChange_006E7FD0)
-				change = gMaxAirChange_006E7FD0;
-			SetAirValue(mCellX, mCellZ, current + change);
+			if (change > kMaxAirPollutionDelta)
+				change = kMaxAirPollutionDelta;
+			SetAirValue(currentCellX, currentCellZ, current + change);
 		}
 		else if (current > airValue)
 		{
 			uint32_t change = current - airValue;
-			if (change > gMaxAirChange_006E7FD0)
-				change = gMaxAirChange_006E7FD0;
-			SetAirValue(mCellX, mCellZ, current - change);
+			if (change > kMaxAirPollutionDelta)
+				change = kMaxAirPollutionDelta;
+			SetAirValue(currentCellX, currentCellZ, current - change);
 		}
 
-		GetWaterValue(mCellX, mCellZ, current);
+		GetWaterValue(currentCellX, currentCellZ, current);
 		if (current < waterValue)
 		{
 			uint32_t change = waterValue - current;
-			if (change > gMaxWaterChange_006E7FD0)
-				change = gMaxWaterChange_006E7FD0;
-			SetWaterValue(mCellX, mCellZ, current + change);
+			if (change > kMaxWaterPollutionDelta)
+				change = kMaxWaterPollutionDelta;
+			SetWaterValue(currentCellX, currentCellZ, current + change);
 		}
 		else if (current > waterValue)
 		{
 			uint32_t change = current - waterValue;
-			if (change > gMaxWaterChange_006E7FD0)
-				change = gMaxWaterChange_006E7FD0;
+			if (change > kMaxWaterPollutionDelta)
+				change = kMaxWaterPollutionDelta;
 			int value = current - change;
 			if (value == 0)
 			{
 				// the last bit of pollution stays while a neighbour cell is polluted
 				bool clean = true;
 				int neighbor;
-				if (mCellX > 0)
+				if (currentCellX > 0)
 				{
-					GetWaterValue(mCellX - 1, mCellZ, neighbor);
+					GetWaterValue(currentCellX - 1, currentCellZ, neighbor);
 					if (neighbor > 1)
 						clean = false;
 				}
-				if (mCellZ > 0 && clean)
+				if (currentCellZ > 0 && clean)
 				{
-					GetWaterValue(mCellX, mCellZ - 1, neighbor);
+					GetWaterValue(currentCellX, currentCellZ - 1, neighbor);
 					if (neighbor > 1)
 						clean = false;
 				}
-				if (mCellX < mAirMap->GetWidth() - 1 && clean)
+				if (currentCellX < sourceGrids[0]->GetTractCountX() - 1 && clean)
 				{
-					GetWaterValue(mCellX + 1, mCellZ, neighbor);
+					GetWaterValue(currentCellX + 1, currentCellZ, neighbor);
 					if (neighbor > 1)
 						clean = false;
 				}
-				if (mCellZ < mAirMap->GetHeight() - 1 && clean)
+				if (currentCellZ < sourceGrids[0]->GetTractCountZ() - 1 && clean)
 				{
-					GetWaterValue(mCellX, mCellZ + 1, neighbor);
+					GetWaterValue(currentCellX, currentCellZ + 1, neighbor);
 					if (neighbor > 1)
 						clean = false;
 				}
 				if (!clean)
 					value = 1;
 			}
-			SetWaterValue(mCellX, mCellZ, value);
+			SetWaterValue(currentCellX, currentCellZ, value);
 		}
 
-		if (mCellIterator.IsFinished())
+		if (tractIterator.IsFinished())
 		{
-			mCellIterator.Reset(true);
+			tractIterator.Reset(true);
 			EndOfCycle();
 		}
 		int nextX, nextZ;
-		mCellIterator.GetNext(&nextX, &nextZ);
-		mCellX = nextX * 2;
-		mCellZ = nextZ * 2;
+		tractIterator.GetNext(&nextX, &nextZ);
+		currentCellX = nextX * 2;
+		currentCellZ = nextZ * 2;
 	}
 
-	int freeCapacity = mGarbageCapacity - mGarbageSupply;
+	int freeCapacity = garbageCapacity - garbageSupply;
 	if (freeCapacity < 0)
 	{
 		int excess = -freeCapacity;
-		int taken = (int)EatGarbage((float)excess, incineratorLeft, energyLeft);
+		int taken = (int)eatGarbage((float)excess, incineratorLeft, energyLeft);
 		excess -= taken;
-		if ((uint32_t)excess > DAT_00b49b68_006E7FD0)
-			taken += excess - DAT_00b49b68_006E7FD0;
+		if ((uint32_t)excess > kMaxGarbageOnValve)
+			taken += excess - kMaxGarbageOnValve;
 		AddToGarbageSupply(-taken);
 	}
 
 	if (uint32_t used = waterCapacity - waterLeft)
-		SetOccupantListUsedCapacity(&mWaterPlants, 0xc8ebd131, 0x28ecf510, waterCapacity, &used, waterPlantCount);
-	if (uint32_t used = incineratorCapacity - incineratorLeft)
-		SetOccupantListUsedCapacity(&mIncinerators, 0xa8ebcf0c, 0xe8ecf641, incineratorCapacity, &used, incineratorCount);
+		SetOccupantListUsedCapacity(waterTreatmentPlants, 0xc8ebd131, 0x28ecf510, waterCapacity, used, waterPlantCount);
+	if (uint32_t used = incineratorFree - incineratorLeft)
+		SetOccupantListUsedCapacity(incinerators, 0xa8ebcf0c, 0xe8ecf641, incineratorFree, used, incineratorCount);
 	if (uint32_t used = energyCapacity - energyLeft)
-		SetOccupantListUsedCapacity(&mEnergyPlants, 0x48ebd0b1, 0x88ecf76c, energyCapacity, &used, energyPlantCount);
-	CalcMaintenanceCosts(&mWaterPlants);
-	CalcMaintenanceCosts(&mIncinerators);
-	CalcMaintenanceCosts(&mRecyclingCenters);
+		SetOccupantListUsedCapacity(wasteToEnergyBuildings, 0x48ebd0b1, 0x88ecf76c, energyCapacity, used, energyPlantCount);
+	CalcMaintenanceCosts(waterTreatmentPlants);
+	CalcMaintenanceCosts(incinerators);
+	CalcMaintenanceCosts(recyclingCenters);
 }
 #pragma code_seg()

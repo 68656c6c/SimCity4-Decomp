@@ -1,11 +1,12 @@
-extern int DAT_00b49ba0;
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg(".text$006E5060")
-int __cdecl GetMaxAirPollutionLevelForUI_006E5060() { return DAT_00b49ba0; }
+int32_t cSC4PollutionSimulator::GetMaxAirPollutionLevelForUI() { return kMaxAirPolluteForUI; }
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()

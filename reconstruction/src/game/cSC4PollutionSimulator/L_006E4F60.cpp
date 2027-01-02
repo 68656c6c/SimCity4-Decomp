@@ -1,16 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006E4F60
-{
-    uint8_t pad0[0x190];
-    double value;
-
-    int GetGarbageRecycledPrevMonth();
-};
+#include "cSC4PollutionSimulator.h"
 
 #pragma code_seg(".text$006E4F60")
-int cThing_006E4F60::GetGarbageRecycledPrevMonth()
+int64_t cSC4PollutionSimulator::GetGarbageRecycledPrevMonth()
 {
-    return (int)value;
+	return (int64_t)lastGarbageRecycled;
 }
 #pragma code_seg()

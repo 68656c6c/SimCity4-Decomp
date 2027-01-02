@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006E2FF0
-{
-    uint8_t pad0[0x138];
-    uint8_t flag;
-    bool IsGarbageUncollected();
-};
+#include "cSC4PollutionSimulator.h"
 
 #pragma code_seg(".text$006E2FF0")
-bool cThing_006E2FF0::IsGarbageUncollected()
+bool cSC4PollutionSimulator::IsGarbageUncollected()
 {
-    return flag;
+	return isGarbageUncollected;
 }
 #pragma code_seg()

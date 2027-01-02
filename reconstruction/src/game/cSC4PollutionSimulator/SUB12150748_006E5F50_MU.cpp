@@ -1,181 +1,141 @@
-#include <vector>
-#include <list>
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget2.h"
-#include "cIGZSerializable.h"
-#include "gzcom.h"
+#include "cISC4City.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4NeighborsSimulator.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4OrdinanceSimulator.h"
+#include "cISC4PowerSimulator.h"
+#include "cISC4PropDeveloper.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4SimGrid.h"
+#include "cISC4Simulator.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISC4VisualEffect.h"
+#include "cISC4ZoneManager.h"
+#include "cSC4PollutionSimulator.h"
 #include "SC4MessageIDs.h"
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vfn_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
+extern cISC4City *gCity_00B43CEC;
 
-class cISC4Occupant_006E5F50;
-typedef std::list<cISC4Occupant_006E5F50 *> OccupantList_006E5F50;
-
-// per-tract pollution entry
-class cISC4PollutionEntry_006E5F50 : public cIGZUnknown {
-public:
-    virtual void vfn_0xc_006E5F50();
-    virtual void Shutdown(bool notify);
-    virtual bool IsActive();
-};
-// grids released with Shutdown first
-class cISC4SimGrid_006E5F50 : public cIGZUnknown {
-public:
-    virtual void vfn_0xc_006E5F50();
-    virtual void Shutdown();
-};
-class cISC4OccupantManager_006E5F50 {
-public:
-    V16 V16 V16                                        // 0x00..0xbc
-    virtual void ReleaseOccupantList(OccupantList_006E5F50 &list);   // 0xc0
-};
-class cISC4SimulatorList_006E5F50 {                             // returned by city slot 0x29 (+0xa4)
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void RemoveSimulator(cIGZSerializable *sim);    // +0x18
-};
-class cISC4AdvisorList_006E5F50 {                               // returned by city slot 0x32 (+0xc8)
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void RemoveAdvisor(cIGZMessageTarget2 *target); // +0x50
-};
-class cISC4City_006E5F50 {
-public:
-    V16 V16                                            // 0x00..0x7c
-    V1 V1                                              // 0x80, 0x84
-    virtual cISC4OccupantManager_006E5F50 *GetOccupantManager(); // 0x88
-    V4 V1 V1                                           // 0x8c..0xa0
-    virtual cISC4SimulatorList_006E5F50 *GetPropDeveloper();    // 0xa4
-    V4 V4                                              // 0xa8..0xc4
-    virtual cISC4AdvisorList_006E5F50 *GetSimulator();        // 0xc8
-    V16 V16 V4 V4 V1 V1                                // 0xcc..0x170
-    virtual int CellCountX();                       // 0x174
-    virtual int CellCountZ();                       // 0x178
-};
-extern cISC4City_006E5F50 *DAT_00b43cec_006E5F50;
-
-template <class T> struct AutoRef_006E5F50 {
-    T *p;
-    operator T *() const { return p; }
-    __forceinline void Reset() { if (p) { T *old = p; p = 0; old->Release(); } }
-};
-class cSC4PollutionSimulatorBase_006E5F50 {
-public:
-    virtual void vfn_0x0_006E5F50();
-};
-
-class cSC4PollutionSimulator_006E5F50 : public cSC4PollutionSimulatorBase_006E5F50, public cIGZMessageTarget2, public cIGZSerializable {
-public:
-    bool Shutdown();
-
-    int pad_0xc;
-    bool initialized_;                  // 0x10
-    char pad_0x11[3];
-    int pad_0x14;
-    cIGZUnknown *pad_0x18_obj;          // 0x18
-    cIGZMessageServer2 *messageServer_; // 0x1c
-    cIGZUnknown *services_[6];          // 0x20
-    cIGZUnknown *budgetDepartment_;     // 0x38
-    int pending_;                       // 0x3c
-    cISC4SimGrid_006E5F50 *gridsA_[4];           // 0x40
-    cISC4SimGrid_006E5F50 *gridsB_[4];           // 0x50
-    char pad_0x60[8];
-    OccupantList_006E5F50 lists_[4];             // 0x68
-    char pad_0x78[0xa8 - 0x78];
-    std::vector<cISC4PollutionEntry_006E5F50 *> entries_[4];   // 0xa8
-    AutoRef_006E5F50<cIGZUnknown> pad_0xd8_obj;          // 0xd8
-    char pad_0xdc[0xfc - 0xdc];
-    int listSize_;                      // 0xfc
-};
-
-__forceinline void ReleaseEntry_006E5F50(std::vector<cISC4PollutionEntry_006E5F50 *> &entries, unsigned int i)
+__forceinline void ReleaseEffect(std::vector<cISC4VisualEffect *> &effects, unsigned int i)
 {
-    if (entries[i]) {
-        if (entries[i]->IsActive())
-            entries[i]->Shutdown(true);
-        entries[i]->Release();
-        entries[i] = 0;
-    }
+	if (effects[i])
+	{
+		if (effects[i]->IsStarted())
+			effects[i]->Stop(1);
+		effects[i]->Release();
+		effects[i] = 0;
+	}
 }
 
 #pragma code_seg(".text$006E5F50")
-bool cSC4PollutionSimulator_006E5F50::Shutdown()
+bool cSC4PollutionSimulator::Shutdown()
 {
-    if (initialized_) {
-        initialized_ = false;
-        pending_ = 0;
-        if (services_[0]) { services_[0]->Release(); services_[0] = 0; }
-        if (services_[1]) { services_[1]->Release(); services_[1] = 0; }
-        if (services_[2]) { services_[2]->Release(); services_[2] = 0; }
-        if (services_[3]) { services_[3]->Release(); services_[3] = 0; }
-        if (services_[4]) { services_[4]->Release(); services_[4] = 0; }
-        if (services_[5]) { services_[5]->Release(); services_[5] = 0; }
-        if (pad_0xd8_obj)
-            pad_0xd8_obj.Reset();
+	if (isInitialized)
+	{
+		isInitialized = false;
+		landfillDeveloper = 0;
+		if (ordinanceSimulator)
+		{
+			ordinanceSimulator->Release();
+			ordinanceSimulator = 0;
+		}
+		if (zoneManager)
+		{
+			zoneManager->Release();
+			zoneManager = 0;
+		}
+		if (trafficSimulator)
+		{
+			trafficSimulator->Release();
+			trafficSimulator = 0;
+		}
+		if (residentialSimulator)
+		{
+			residentialSimulator->Release();
+			residentialSimulator = 0;
+		}
+		if (neighborsSimulator)
+		{
+			neighborsSimulator->Release();
+			neighborsSimulator = 0;
+		}
+		if (powerSimulator)
+		{
+			powerSimulator->Release();
+			powerSimulator = 0;
+		}
+		if (departmentBudget)
+			departmentBudget = 0;
 
-        cISC4OccupantManager_006E5F50 *occupantManager = DAT_00b43cec_006E5F50->GetOccupantManager();
-        occupantManager->ReleaseOccupantList(lists_[0]);
-        occupantManager->ReleaseOccupantList(lists_[1]);
-        occupantManager->ReleaseOccupantList(lists_[2]);
-        occupantManager->ReleaseOccupantList(lists_[3]);
-        listSize_ = lists_[3].size();
+		cISC4OccupantManager *occupantManager = gCity_00B43CEC->GetOccupantManager();
+		occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(waterTreatmentPlants));
+		occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(incinerators));
+		occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(wasteToEnergyBuildings));
+		occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(recyclingCenters));
+		recyclingCenterCount = recyclingCenters.size();
 
-        int tractsX = DAT_00b43cec_006E5F50->CellCountX() / 8;
-        int tractsZ = DAT_00b43cec_006E5F50->CellCountZ() / 8;
-        unsigned int count = tractsX * tractsZ;
-        for (unsigned int i = 0; i < count; i++) {
-            ReleaseEntry_006E5F50(entries_[0], i);
-            ReleaseEntry_006E5F50(entries_[1], i);
-            ReleaseEntry_006E5F50(entries_[2], i);
-            ReleaseEntry_006E5F50(entries_[3], i);
-        }
-        entries_[0].resize(0);
-        entries_[1].resize(0);
-        entries_[2].resize(0);
-        entries_[3].resize(0);
+		int tractsX = gCity_00B43CEC->CellCountX() / 8;
+		int tractsZ = gCity_00B43CEC->CellCountZ() / 8;
+		unsigned int count = tractsX * tractsZ;
+		for (unsigned int i = 0; i < count; i++)
+		{
+			ReleaseEffect(waterEffects, i);
+			ReleaseEffect(airEffects, i);
+			ReleaseEffect(radiationEffects, i);
+			ReleaseEffect(garbageEffects, i);
+		}
+		waterEffects.resize(0);
+		airEffects.resize(0);
+		radiationEffects.resize(0);
+		garbageEffects.resize(0);
 
-        if (budgetDepartment_) { budgetDepartment_->Release(); budgetDepartment_ = 0; }
-        if (pad_0x18_obj) { pad_0x18_obj->Release(); pad_0x18_obj = 0; }
+		if (effectsManager)
+		{
+			effectsManager->Release();
+			effectsManager = 0;
+		}
+		if (city)
+		{
+			city->Release();
+			city = 0;
+		}
 
-        for (int g = 0; g < 4; g++) {
-            if (gridsA_[g]) {
-                gridsA_[g]->Shutdown();
-                gridsA_[g]->Release();
-                gridsA_[g] = 0;
-            }
-            if (gridsB_[g]) {
-                gridsB_[g]->Shutdown();
-                gridsB_[g]->Release();
-                gridsB_[g] = 0;
-            }
-        }
+		for (int g = 0; g < 4; g++)
+		{
+			if (sourceGrids[g])
+			{
+				sourceGrids[g]->Shutdown();
+				sourceGrids[g]->Release();
+				sourceGrids[g] = 0;
+			}
+			if (pollutionGrids[g])
+			{
+				pollutionGrids[g]->Shutdown();
+				pollutionGrids[g]->Release();
+				pollutionGrids[g] = 0;
+			}
+		}
 
-        if (messageServer_) {
-            messageServer_->RemoveNotification(this, kSC4MessageInsertOccupant);
-            messageServer_->RemoveNotification(this, kSC4MessageRemoveOccupant);
-            messageServer_->RemoveNotification(this, kSC4MessagePostCityInit);
-            messageServer_->RemoveNotification(this, kSC4MessageTypeIngredChangesMade);
-            messageServer_->RemoveNotification(this, kSC4MessagePreViewLevelChange);
-            messageServer_->Release();
-            messageServer_ = 0;
-        }
+		if (messageServer)
+		{
+			messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+			messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
+			messageServer->RemoveNotification(this, kSC4MessagePostCityInit);
+			messageServer->RemoveNotification(this, kSC4MessageTypeIngredChangesMade);
+			messageServer->RemoveNotification(this, kSC4MessagePreViewLevelChange);
+			messageServer->Release();
+			messageServer = 0;
+		}
 
-        cISC4AdvisorList_006E5F50 *advisors = DAT_00b43cec_006E5F50->GetSimulator();
-        if (advisors)
-            advisors->RemoveAdvisor(this);
-        cISC4SimulatorList_006E5F50 *simulators = DAT_00b43cec_006E5F50->GetPropDeveloper();
-        if (simulators)
-            simulators->RemoveSimulator(this);
-    }
-    return true;
+		cISC4Simulator *simulator = gCity_00B43CEC->GetSimulator();
+		if (simulator)
+			simulator->RemoveAgent(this);
+		cISC4PropDeveloper *propDeveloper = gCity_00B43CEC->GetPropDeveloper();
+		if (propDeveloper)
+			propDeveloper->RemovePropRequester(this);
+	}
+	return true;
 }
 #pragma code_seg()

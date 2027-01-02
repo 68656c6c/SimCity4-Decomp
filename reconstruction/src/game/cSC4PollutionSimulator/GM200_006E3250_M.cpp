@@ -1,18 +1,19 @@
-struct G200_006E3250 {
-    char unknown_0x00[0x170];
-    long long cur;
-    void GarbagePutInLandfill(int n);
-};
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E3250")
-void G200_006E3250::GarbagePutInLandfill(int n)
+// Keeps the sum from 0 to the largest int64_t.
+void cSC4PollutionSimulator::GarbagePutInLandfill(int32_t garbage)
 {
-    if (n > 0) {
-        if (cur + n < cur)
-            n = (int)(0x7fffffffffffffffLL - cur);
-    } else if (n < 0) {
-        if (cur + n > cur)
-            n = (int)(-cur);
-    }
-    cur += n;
+	if (garbage > 0)
+	{
+		if (garbageLandfilled + garbage < garbageLandfilled)
+			garbage = (int32_t)(0x7fffffffffffffffLL - garbageLandfilled);
+	}
+	else if (garbage < 0)
+	{
+		if (garbageLandfilled + garbage > garbageLandfilled)
+			garbage = (int32_t)-garbageLandfilled;
+	}
+	garbageLandfilled += garbage;
 }
 #pragma code_seg()

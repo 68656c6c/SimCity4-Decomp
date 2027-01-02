@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cOwner_006E4F40
-{
-    uint8_t pad0[0x180];
-    uint64_t pair;
-    uint64_t GetGarbageImportedPrevMonth();
-};
+#include "cSC4PollutionSimulator.h"
 
 #pragma code_seg(".text$006E4F40")
-uint64_t cOwner_006E4F40::GetGarbageImportedPrevMonth()
+int64_t cSC4PollutionSimulator::GetGarbageImportedPrevMonth()
 {
-    return pair;
+	return lastGarbageImported;
 }
 #pragma code_seg()

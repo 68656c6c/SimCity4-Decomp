@@ -1,9 +1,9 @@
-struct G104I_006E2EF0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-  virtual short Get(int a, int b); };
-struct cSC4PollutionSimulator_006E2EF0 { char unknown_0x00[0x50]; G104I_006E2EF0 *i; void GetAirValue(int a, int b, int *r); };
+#include "cISC4SimGrid.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E2EF0")
-void cSC4PollutionSimulator_006E2EF0::GetAirValue(int a, int b, int *r)
+void cSC4PollutionSimulator::GetAirValue(uint32_t cellX, uint32_t cellZ, int32_t &value)
 {
-    *r = i->Get(a, b);
+	value = pollutionGrids[0]->GetCellValue(cellX, cellZ);
 }
 #pragma code_seg()

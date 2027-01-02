@@ -5,6 +5,7 @@
 // 64 bits (edx is set too), the others nothing. Slots 35 to 41 have the names of the Mac build. Slots 26 to 28 pass the whole 32 bits of the value on
 // (0x006E3070, 0x006E30F0; int in the Mac build), 65 reads and writes a signed 64-bit number (0x006E4530).
 #include <list>
+#include "cGZAllocatorServiceSTLAllocator.h"
 #include "gzcom.h"
 
 class cISC4Occupant;
@@ -58,7 +59,7 @@ public:
 	virtual uint32_t GetWasteToEnergyBuildingCount() = 0;
 	virtual uint32_t GetRecyclingCenterCount() = 0;
 	virtual uint32_t GetWaterTreatmentPlantCount() = 0;
-	virtual void GetGarbageBuildings(std::list<cISC4Occupant *> &sList) = 0;
+	virtual void GetGarbageBuildings(std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > &sList) = 0;
 	virtual uint32_t GetBuildingGarbageCapacity(cISC4Occupant *pOccupant) = 0;
 	virtual float GetGarbageScalingFactor() = 0;
 	virtual bool IsActiveLandfill(uint32_t dwCellX, uint32_t dwCellZ) = 0;

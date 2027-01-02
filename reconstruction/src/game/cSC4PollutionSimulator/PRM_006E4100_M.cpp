@@ -3,7 +3,7 @@
 #include "cISC4Occupant.h"
 #include "cSC4PollutionSimulator.h"
 
-extern cISC4BudgetSimulator *DAT_00b43d64;
+extern cISC4BudgetSimulator *gBudgetSimulator_00B43D64;
 
 #pragma code_seg(".text$006E4100")
 // Brings the maintenance cost of each occupant into its budget item and the difference into the line of the budget.
@@ -17,7 +17,7 @@ void cSC4PollutionSimulator::CalcMaintenanceCosts(tOccupantList &occupants)
 		cost = 0;
 		if (CalcOccupantMaintenanceCost(*it, cost))
 		{
-			cISC4BudgetSimulator *budget = DAT_00b43d64;
+			cISC4BudgetSimulator *budget = gBudgetSimulator_00B43D64;
 			cISC4BudgetSimulator::BudgetItem item;
 			if (budget->GetBudgetItemForPurpose(holder, 0xca58edc7, item))
 			{
