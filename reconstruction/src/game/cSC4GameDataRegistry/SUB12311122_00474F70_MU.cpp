@@ -1,18 +1,7 @@
 #include <algorithm>
 #include <list>
 #include "gzcom.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T *() const { return p; }
-
-private:
-	T *p;
-};
+#include "cRZAutoRefCount.h"
 
 class cISC4GameDataRegistryNotificationTarget : public cIGZUnknown {};
 

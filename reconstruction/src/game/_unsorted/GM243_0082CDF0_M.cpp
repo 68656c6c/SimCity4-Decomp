@@ -1,6 +1,7 @@
 #include <math.h>
 #include <vector>
 #include "cS3DVector3.h"
+#include "cSTEOverlayManager.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -104,7 +105,6 @@ public:
 	virtual void GetEdgeHeight(float *height, bool *isSloped, int edge);   // 0x174
 };
 
-struct cS3DVector4 { float x, y, z, w; };
 struct cMeshVertex                     // 24 bytes
 {
 	float x, y, z;

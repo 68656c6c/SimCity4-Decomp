@@ -1,5 +1,5 @@
 #include "SC4MessageIDs.h"
-struct cS3DTextureBinding_006553A0 { void Release(); };
+#include "cSTEOverlayManager.h"
 struct IRefObj_006553A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct IMsgServ_006553A0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -15,13 +15,13 @@ struct cSC4UndergroundConnectionOccupant_006553A0 {
     virtual bool IsInWorld_006553A0();
     char pad_0x4[0x30];
     char m34[0x30];
-    cS3DTextureBinding_006553A0* m64;
+    cS3DTextureBinding* m64;
     int m68;
     VecU_006553A0 v6c[4];
-    cS3DTextureBinding_006553A0* m9c;
+    cS3DTextureBinding* m9c;
     VecU_006553A0 va0;
     VecU_006553A0 vac;
-    cS3DTextureBinding_006553A0* mb8;
+    cS3DTextureBinding* mb8;
     VecU_006553A0 vbc;
     IRefObj_006553A0* mc8;
     IRefObj_006553A0* mcc;

@@ -2,16 +2,10 @@
 // with field_0x1c == 4 it is the only texture.
 #include <vector>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
 
 extern float DAT_00b4b3c8_00736BF0;                           // start value of the vectors
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	T *operator->() const { return p; }
-
-	T *p;
-};
 struct tTextureData_00736BF0
 {
 	uint32_t handle;

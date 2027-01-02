@@ -3,12 +3,9 @@
 #include "cGZPersistResourceKey.h"
 #include "cIS3DTextureBindingFactory.h"
 #include "cSC4PowerPoleOccupant.h"
+#include "cSTEOverlayManager.h"
 
-class cS3DTextureBinding
-{
-public:
-	uint32_t Release();   // 0x008090E0, our name
-};
+// cS3DTextureBinding: 0x008090E0, our name
 
 typedef std::hash_map<unsigned long, cS3DTextureBinding *> tTextureMap;
 extern tTextureMap DAT_00b46784;                     // sTexResIdToInfoMap in the Mac builds, the textures by their instance

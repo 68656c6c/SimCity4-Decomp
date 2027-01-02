@@ -17,6 +17,7 @@
 #include "cIGZWinProc.h"
 #include "cIGZWinTextEdit.h"
 #include "cSC4View3DWin.h"
+#include "SC4Preferences.h"
 
 void *AllocateItem_007EB320(size_t size);   // 0x005E55E0
 
@@ -61,13 +62,6 @@ public:
 	virtual void AddWindow(cIGZWin *window, int);         // +0x28
 };
 // TODO(layout): only the members used here are named.
-struct SC4Preferences
-{
-	char pad_0x000[0x6c];
-	char cityName[0x200];                                 // +0x6c
-	char mayorName[0x200];                                // +0x26c
-	int difficulty;                                       // +0x46c
-};
 extern cISC4App *gApp_007EB320;             // 0x00B43C94
 extern cModalWindowHost_007EB320 *gModalWindows_007EB320; // 0x00B43CE0
 extern cISC4City *gCity_007EB320;                 // 0x00B43CEC

@@ -13,6 +13,7 @@
 #include "cISC4NeighborDeal.h"
 #include "cISCPropertyHolder.h"
 #include "cGZDate.h"
+#include "cISC4Simulator.h"
 
 class cIGZString;
 class cRZTime;
@@ -76,13 +77,6 @@ public:
 };
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList_006D2A20;
 
-class cISC4Simulator_006D2A20
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
-	virtual const cIGZDate *GetSimDate();   // +0x1C
-};
 class cISC4PlumbingSimulator_006D2A20
 {
 public:
@@ -126,7 +120,7 @@ public:
 extern cISC4App *gpApp_006D2A20;                              // 0x00B43C94
 extern cISC4City *gpCity_006D2A20;                            // 0x00B43CEC
 extern cISC4LandfillDeveloper_006D2A20 *gpLandfillDeveloper_006D2A20;            // 0x00B43D28
-extern cISC4Simulator_006D2A20 *gpSimulator_006D2A20;                  // 0x00B43D5C
+extern cISC4Simulator *gpSimulator_006D2A20;                  // 0x00B43D5C
 extern cISC4BudgetSimulator *gpBudgetSimulator_006D2A20;      // 0x00B43D64
 extern cISC4PlumbingSimulator_006D2A20 *gpPlumbingSimulator_006D2A20;  // 0x00B43D94
 extern cISC4PollutionSimulator_006D2A20 *gpPollutionSimulator_006D2A20;    // 0x00B43D9C

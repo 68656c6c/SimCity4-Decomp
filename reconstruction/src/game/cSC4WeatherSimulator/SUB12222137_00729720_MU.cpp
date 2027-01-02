@@ -4,19 +4,8 @@
 #include "cIGZSerializable.h"
 #include "cISC4WeatherSimulator.h"
 #include "SC4MessageIDs.h"
+#include "cIGZMessage2Standard.h"
 
-class cIGZMessage2Standard_00729720
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual unsigned int GetType();                     // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual unsigned int GetData1();                    // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual int GetData3();                             // +0x4c
-};
 class cRZDate_00729720
 {
 public:
@@ -43,11 +32,11 @@ struct cWind_00729720
 		}
 	}
 };
-class cIGZMessageTarget2_00729720 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool DoMessage(cIGZMessage2Standard_00729720 *message); };
+class cIGZMessageTarget2_00729720 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool DoMessage(cIGZMessage2Standard *message); };
 class cSC4WeatherSimulator_00729720 : public cISC4WeatherSimulator, public cIGZSerializable, public cIGZMessageTarget2_00729720
 {
 public:
-	virtual bool DoMessage(cIGZMessage2Standard_00729720 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 	bool DoWeeklySimulation_00729720(int week, int year);        // 0x728A40
 	void DoMonthlySimulation_00729720(int month, int year);      // 0x729630
 	char pad_0x0c[0x124 - 0xc];
@@ -58,7 +47,7 @@ public:
 	int windMonth;                                      // +0x160
 };
 #pragma code_seg(".text$00729720")
-bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *message)
+bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard *message)
 {
 	unsigned int type = message->GetType();
 	if (type == kSC4MessageSimNewDay)

@@ -3,6 +3,7 @@
 #include <hash_set>
 #include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
+#include "cSC4NetworkOccupant.h"
 template <class T> struct cGameAllocator_0063A640_0063A640 : std::allocator<T>
 {
 	template <class U> struct rebind { typedef cGameAllocator_0063A640_0063A640<U> other; };
@@ -23,11 +24,7 @@ struct tCellSide_0063A640
 // the cells of one row: indices into the cell list
 struct cSegment_0063A640 { uint32_t first, last; int field_0x08; };
 
-class cSC4NetworkTunnelOccupant_0063A640 : public cIGZUnknown
-{
-public:
-	cISC4NetworkOccupant *GetOtherEndOccupant();   // 0x00647570, returns the member at +0x1d0
-};
+// cSC4NetworkTunnelOccupant: 0x00647570, returns the member at +0x1d0
 
 struct tOneWayDirections_0063A640
 {
@@ -122,7 +119,7 @@ void cSC4NetworkTool_0063A640::ResolveOneWayConflicts(int networkType)
 			int jumpX, jumpZ;
 			if (cell->occupant && cell->occupant->HasNetworkFlag(0x80000))
 			{
-				cSC4NetworkTunnelOccupant_0063A640 *tunnel = 0;
+				cSC4NetworkTunnelOccupant *tunnel = 0;
 				if (cell->occupant->QueryInterface(0x8a4bd52b, (void **)&tunnel))
 				{
 					uint32_t x, z;

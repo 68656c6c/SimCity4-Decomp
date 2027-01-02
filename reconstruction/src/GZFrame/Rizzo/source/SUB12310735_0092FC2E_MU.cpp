@@ -12,6 +12,7 @@
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
 #include "cGZMessageQueue.h"
+#include "cIGZMessageTarget.h"
 
 struct cGZMessage
 {
@@ -24,12 +25,6 @@ struct cGZMessage
 	void *data1;
 	void *data2;
 	void *data3;
-};
-
-class cIGZMessageTarget : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage const &msg) = 0;
 };
 
 class cIGZMessageServer : public cIGZUnknown

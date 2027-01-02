@@ -19,6 +19,7 @@ namespace std
 
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cSC4EffectsManager.h"
 
 using nSCRes::cParseError;
 
@@ -27,30 +28,10 @@ typedef std::vector<cRZString> ArgumentList;   // not const, as in the integrate
 struct cScriptBase1 { virtual void vfn_0x00(); };
 struct cScriptBase2 { virtual void vfn_0x00(); };
 
-class cSC4DecalDescription                               // members from the constructor 0x00582FE0
-{
-public:
-	cSC4DecalDescription();                              // 0x00582FE0
-	~cSC4DecalDescription();                             // 0x00583130
-	cSC4DecalDescription &operator=(const cSC4DecalDescription &other);   // 0x005833F0
-
-	uint32_t field_0x00;
-	uint32_t field_0x04;
-	uint8_t field_0x08;
-	uint8_t field_0x09;
-	float field_0x0c;
-	std::vector<float> values_0x10;
-	std::vector<float> values_0x1c;
-	std::vector<float> values_0x28;
-	std::vector<cS3DVector3> values_0x34;
-	std::vector<float> values_0x40;
-	uint32_t field_0x4c;
-	uint32_t field_0x50;
-	uint32_t field_0x54;
-	float field_0x58;
-	float field_0x5c;
-	float field_0x60;
-};
+// cSC4DecalDescription: members from the constructor 0x00582FE0
+// cSC4DecalDescription: 0x00582FE0
+// cSC4DecalDescription: 0x00583130
+// cSC4DecalDescription: 0x005833F0
 
 class cEffectLibrary
 {

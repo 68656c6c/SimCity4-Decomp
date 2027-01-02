@@ -7,11 +7,10 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "SC4MessageIDs.h"
-
-
+#include "cSC4NetworkTool.h"
 
 void *AllocObject_00612820(uint32_t size);   // 0x5E55E0
-struct cSC4NetworkTool_00612820 : cIGZUnknown { bool QueryInterface(uint32_t iid, void **out); uint32_t AddRef(); uint32_t Release(); char pad_0x04[0x364]; cSC4NetworkTool_00612820(int type); void *operator new(size_t n) { return AllocObject_00612820(n); } void operator delete(void *); };   // 0x62C5F0
+   // 0x62C5F0
 struct cISC4OccupantFilter_00612820 : cIGZUnknown { };
 struct cSC4NetworkORFilter_00612820 : cISC4OccupantFilter_00612820 { bool QueryInterface(uint32_t iid, void **out); uint32_t AddRef(); uint32_t Release(); char pad_0x04[0xc]; cSC4NetworkORFilter_00612820(int networks); void *operator new(size_t n) { return AllocObject_00612820(n); } void operator delete(void *); };   // 0x61F530
 struct cISC4OccupantManager_00612820
@@ -66,7 +65,7 @@ void cSC4NetworkManager_00612820::Retrofit()
 	if (!retrofitList.empty())
 	{
 		cISC4OccupantManager_00612820 *occupantManager = gOccupantManager_00612820;
-		cRZAutoRefCount<cSC4NetworkTool_00612820> tool_00612820(new cSC4NetworkTool_00612820(0));
+		cRZAutoRefCount<cSC4NetworkTool> tool_00612820(new cSC4NetworkTool(0));
 		cRZAutoRefCount<cSC4NetworkORFilter_00612820> filter(new cSC4NetworkORFilter_00612820(0x1f4f));
 		RetrofitList_00612820::iterator lastOccupant = retrofitList.end();
 		for (RetrofitList_00612820::iterator it = retrofitList.begin(); it != lastOccupant; ++it)

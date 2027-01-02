@@ -1,8 +1,8 @@
 #include <algorithm>
 #include "SC4Rect.h"
-template <class T> struct SC4Point_007438C0 { T x, y; };
+#include "SC4Point.h"
 #pragma code_seg(".text$007438C0")
-bool GetEdgeSharedWithNeighboringCity_007438C0(const SC4Rect<int>& city, const SC4Rect<int>& neighbor, SC4Point_007438C0<int>& first, SC4Point_007438C0<int>& last)
+bool GetEdgeSharedWithNeighboringCity_007438C0(const SC4Rect<int>& city, const SC4Rect<int>& neighbor, SC4Point<int>& first, SC4Point<int>& last)
 {
     if (neighbor.right == city.left)
     {

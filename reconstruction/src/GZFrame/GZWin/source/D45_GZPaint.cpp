@@ -25,6 +25,7 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 #include <string>
 #include "cIGZFontService.h"
 #include "cIGZFont.h"
+#include "cGZWinText.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinText (name from the Mac build symbols and the interface ID
@@ -47,100 +48,9 @@ struct cFontColor
 	uint32_t value;
 };
 
-class cIGZWinText : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual cIGZString &SetCaption(cIGZString const &caption) = 0;
-	virtual bool FitWindowToText(bool a, bool b) = 0;
-	virtual bool GetWinTextFlag(uint32_t flag) = 0;
-	virtual bool SetWinTextFlag(uint32_t flag, bool value) = 0;
-	virtual bool SetTextColorIdx(int32_t index, uint32_t color) = 0;       // slot 8
-	virtual bool SetTextColorRef(int32_t index, uint32_t color) = 0;       // 9
-	virtual bool SetTextColor0(uint32_t color) = 0;                        // 10
-	virtual bool GetTextColorIdx(int32_t index, uint32_t *color) = 0;      // 11
-	virtual bool GetTextColorRef(int32_t index, uint32_t *color) = 0;      // 12
-	virtual bool GetTextColor0(uint32_t *color) = 0;                       // 13
-	virtual bool ClearTextColorIdx(int32_t index) = 0;                     // 14
-	virtual bool ClearTextColor() = 0;                                     // 15
-	virtual bool SetBackgroundOpaque(bool value) = 0;
-	virtual bool IsBackgroundOpaque() = 0;
-	virtual bool SetFont(cIGZFont *font) = 0;
-	virtual bool SetFontStyle(uint32_t style) = 0;
-	virtual bool GetFontStyle(uint32_t *style) = 0;
-	virtual bool SetAlignment(uint32_t alignment) = 0;
-	virtual bool GetAlignment(uint32_t *alignment) = 0;
-	virtual bool SetGutters(int8_t x, int8_t y) = 0;
-	virtual bool GetGutters(int8_t *x, int8_t *y) = 0;
-	virtual bool SetTextOffsets(int8_t x, int8_t y) = 0;
-	virtual bool GetTextOffsets(int8_t *x, int8_t *y) = 0;
-	virtual void SetOutlineUse(bool use, uint32_t color) = 0;
-	virtual void GetOutlineUse(bool *use, uint32_t *color) = 0;
-};
-
-class cGZWinText : public cGZWin, public cIGZWinText
-{
-public:
-	cGZWinText();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual bool GZPaint();
-	virtual void SetFillColor(uint32_t color);
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual ~cGZWinText();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool FitWindowToText(bool a, bool b);
-	virtual bool GetWinTextFlag(uint32_t flag);
-	virtual bool SetWinTextFlag(uint32_t flag, bool value);
-	virtual bool SetTextColorIdx(int32_t index, uint32_t color);
-	virtual bool SetTextColorRef(int32_t index, uint32_t color);
-	virtual bool SetTextColor0(uint32_t color);
-	virtual bool GetTextColorIdx(int32_t index, uint32_t *color);
-	virtual bool GetTextColorRef(int32_t index, uint32_t *color);
-	virtual bool GetTextColor0(uint32_t *color);
-	virtual bool ClearTextColorIdx(int32_t index);
-	virtual bool ClearTextColor();
-	virtual bool SetBackgroundOpaque(bool value);
-	virtual bool IsBackgroundOpaque();
-	virtual bool SetFont(cIGZFont *newFont);
-	virtual bool SetFontStyle(uint32_t style);
-	virtual bool GetFontStyle(uint32_t *style);
-	virtual bool SetAlignment(uint32_t newAlignment);
-	virtual bool GetAlignment(uint32_t *outAlignment);
-	virtual bool SetGutters(int8_t x, int8_t y);
-	virtual bool GetGutters(int8_t *x, int8_t *y);
-	virtual bool SetTextOffsets(int8_t x, int8_t y);
-	virtual bool GetTextOffsets(int8_t *x, int8_t *y);
-	virtual void SetOutlineUse(bool use, uint32_t color);
-	virtual void GetOutlineUse(bool *use, uint32_t *color);
-	void GetMinTextArea(cRZRect &area, bool multiLine, bool bounded);   // 0x009C1BD9
-	void CalcTextPos();   // 0x009C1E6D
-
-protected:
-	const std::string &CaptionString() const
-	{
-		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
-	}
-
-	cRZAutoRefCountA<cIGZFont> font;   // +0xDC
-	uint32_t fontStyle;                // +0xE0
-	int8_t gutterX, gutterY;           // +0xE4
-	int8_t offsetX, offsetY;           // +0xE6
-	cRZRect textPos;                   // +0xE8
-	uint32_t textFlags;                // +0xF8
-	uint32_t outlineColor;             // +0xFC
-	uint32_t unknown100;
-	uint32_t alignment;                // +0x104
-	cFontColor colors[2];              // +0x108 (0xDEADBEEF: unset)
-	uint32_t horizontalAlign;          // +0x110
-};
+// cGZWinText: 0x009C1BD9
+// cGZWinText: 0x009C1E6D
+// cGZWinText: +0x108 (0xDEADBEEF: unset)
 
 #pragma code_seg(".text$009C1A9A")
 bool cGZWinText::GZPaint()

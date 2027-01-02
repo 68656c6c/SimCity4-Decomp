@@ -4,9 +4,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cGZPersistResourceKey.h"
-class cIGZFile : public cIGZUnknown
-{
-};
+#include "cRZFile.h"
 class cRZIniFile
 {
 public:

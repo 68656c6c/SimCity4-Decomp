@@ -5,36 +5,9 @@
 #include "cISC4Occupant.h"
 #include "gzcom.h"
 #include "SC4MessageIDs.h"
+#include "cIGZMessage2Standard.h"
 
-class cIGZMessage2Standard_004EEC10 : public cIGZMessage2   // interface 0x65297976
-{
-public:
-	virtual bool GetHasData1() const = 0;
-	virtual uint32_t GetData1() const = 0;
-	virtual void *GetVoid1_004EEC10() const = 0;
-	virtual void vfn_0x2c_004EEC10() = 0;
-	virtual void vfn_0x30_004EEC10() = 0;
-	virtual bool GetHasData2() const = 0;
-	virtual uint32_t GetData2() const = 0;
-	virtual void vfn_0x3c() = 0;
-	virtual void vfn_0x40_004EEC10() = 0;
-	virtual void vfn_0x44_004EEC10() = 0;
-	virtual void vfn_0x48_004EEC10() = 0;
-	virtual uint32_t GetData3() const = 0;
-	virtual void vfn_0x50_004EEC10() = 0;
-	virtual void vfn_0x54_004EEC10() = 0;
-	virtual void vfn_0x58_004EEC10() = 0;
-	virtual void vfn_0x5c_004EEC10() = 0;
-	virtual void vfn_0x60_004EEC10() = 0;
-	virtual void vfn_0x64_004EEC10() = 0;
-	virtual void vfn_0x68_004EEC10() = 0;
-	virtual void vfn_0x6c_004EEC10() = 0;
-	virtual void vfn_0x70_004EEC10() = 0;
-	virtual void vfn_0x74_004EEC10() = 0;
-	virtual void vfn_0x78_004EEC10() = 0;
-	virtual void vfn_0x7c_004EEC10() = 0;
-	virtual cIGZUnknown *GetIGZUnknown() = 0;   // +0x80
-};
+// cIGZMessage2Standard: interface 0x65297976
 
 // Interface declared as in the matched 0x004EE560; name and radius of the slot at +0x3c are not known.
 class cISoundServer_004EEC10
@@ -75,7 +48,7 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2 *ge
 		return false;
 	if (!genericMessage)
 		return false;
-	cRZAutoRefCount<cIGZMessage2Standard_004EEC10> message;
+	cRZAutoRefCount<cIGZMessage2Standard> message;
 	genericMessage->QueryInterface(0x65297976, (void **)&message.p);
 	if (!message)
 		return false;

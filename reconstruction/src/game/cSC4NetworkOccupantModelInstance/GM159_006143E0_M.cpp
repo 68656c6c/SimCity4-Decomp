@@ -1,6 +1,7 @@
 // std::vector of 12-byte Lua registry entries: operator= and the element copy it calls (names inferred).
 // (the game's STLport keeps _M_allocate_and_copy, deallocate and the copies out of line)
-struct sLuaReg { int a, b, c; };
+#include "cLUAExtensionsCollector.h"
+
 struct random_access_iterator_tag { random_access_iterator_tag() {} };
 struct __false_type { __false_type() {} };
 

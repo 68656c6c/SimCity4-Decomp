@@ -13,47 +13,14 @@
 #include "cISC4View3DWin.h"
 #include "tCellPoint.h"
 #include "SC4CellRegion.h"
+#include "cSLString.h"
 
 // 0x454BB0
 inline bool operator!=(const cRZString &a, const cRZString &b)
 {
 	return !(static_cast<const std::string &>(a) == static_cast<const std::string &>(b));
 }
-class cSLString : public cRZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual void FromChar(const char *otherStr);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual cIGZString &Sprintf(const char *format, ...);
-	cSLString(uint32_t group, uint32_t instance, bool load);   // 0x603580
-private:
-	uint32_t mType, mGroup, mInstance;
-};
+// cSLString: 0x603580
 
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)

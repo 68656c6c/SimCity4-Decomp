@@ -9,6 +9,7 @@
 #include "cIGZLua5Thread.h"
 
 #include "cRZAutoRefCount.h"
+#include "SC4Preferences.h"
 struct cIGZScriptState_004B7720 : cIGZUnknown
 {
 	
@@ -60,11 +61,6 @@ struct sTutorialEntry_004B7720
 typedef std::list<sTutorialEntry_004B7720> TutorialList_004B7720;
 typedef std::map<cRZString, TutorialList_004B7720> TutorialMap_004B7720;
 typedef std::map<long, cRZString> RegionDirMap_004B7720;
-struct SC4Preferences
-{
-	char pad_0x0[0xf34];
-	int tutorialIds[256];                       // +0xf34
-};
 extern cISC4App *gSC4App_004B7720;                           // 0xB43C94
 struct cSC4TutorialRegistry_004B7720
 {

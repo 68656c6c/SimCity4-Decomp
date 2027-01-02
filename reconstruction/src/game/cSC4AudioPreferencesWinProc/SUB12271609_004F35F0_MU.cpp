@@ -428,49 +428,7 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 #pragma code_seg()
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount_004F44C0
-{
-public:
-	cRZAutoRefCount_004F44C0() : p(0) {}
-	cRZAutoRefCount_004F44C0(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount_004F44C0()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount_004F44C0 &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
+// cRZAutoRefCount: for QueryInterface(): releases the current object first
 struct cResourceKey_004F44C0
 {
 	cResourceKey_004F44C0(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
@@ -501,29 +459,15 @@ private:
 };
 #define SLOT(n) virtual void vfn_##n() = 0;
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cIGZWin_004F44C0;
 class cIGZWinGen : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_004F44C0 *AsIGZWin() = 0;   // +0x0c
-};
-class cIGZWin_004F44C0 : public cIGZUnknown
-{
-public:
-	SLOT(0x0c)
-	SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90)
-	virtual bool GetChildAsRecursive(uint32_t childID, uint32_t iid, void **outPtr) = 0;   // +0x94
-	SLOT(0x98) SLOT(0x9c) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf) SLOT4(0x10)
-	virtual void SetFlag(int flag, bool on) = 0;                    // +0x110
-	SLOT(0x114) SLOT(0x118) SLOT(0x11c) SLOT4(0x12) SLOT4(0x13) SLOT4(0x14) SLOT(0x150) SLOT(0x154)
-	virtual void SetNotificationTarget(cIGZWin_004F44C0 *target) = 0;        // +0x158
-	SLOT(0x15c) SLOT4(0x16) SLOT4(0x17) SLOT4(0x18) SLOT4(0x19) SLOT(0x1a0) SLOT(0x1a4) SLOT(0x1a8)
-	virtual void SetFillColor(int red, int green, int blue) = 0;    // +0x1ac
+	virtual cIGZWin *AsIGZWin() = 0;   // +0x0c
 };
 class cIGZWinBtn : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_004F44C0 *AsIGZWin() = 0;                         // +0x0c
+	virtual cIGZWin *AsIGZWin() = 0;                         // +0x0c
 	SLOT(0x10)
 	virtual void vfn_0x14(int arg1, int arg2) = 0;           // +0x14
 	SLOT(0x18) SLOT(0x1c) SLOT(0x20)
@@ -549,7 +493,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cIGZWin_004F44C0 *AsIGZWin();
+	virtual cIGZWin *AsIGZWin();
 	SLOT(0x10)
 	virtual void vfn_0x14(int arg1, int arg2);
 	SLOT(0x18) SLOT(0x1c) SLOT(0x20)
@@ -571,7 +515,7 @@ private:
 class cIGZWinSlider_004F44C0 : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_004F44C0 *AsIGZWin() = 0;          // +0x0c
+	virtual cIGZWin *AsIGZWin() = 0;          // +0x0c
 	virtual int GetValue() = 0;               // +0x10
 	virtual void SetValue(int value) = 0;     // +0x14
 	virtual void SetMinimumValue(int value) = 0;   // +0x18
@@ -582,7 +526,7 @@ class cIGZWinGrid : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10)
-	virtual cIGZWin_004F44C0 *AsIGZWin() = 0;                      // +0x14
+	virtual cIGZWin *AsIGZWin() = 0;                      // +0x14
 	SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24)
 	virtual void SetFlag(uint32_t flag) = 0;          // +0x28
 	SLOT(0x2c)
@@ -601,7 +545,7 @@ public:
 	SLOT(0x18c) SLOT4(0x19) SLOT4(0x1a) SLOT4(0x1b)
 	virtual void SetCellTextValue(int column, int row, const char *text, uint32_t length, int arg5, int arg6) = 0;   // +0x1c0
 	SLOT(0x1c4) SLOT(0x1c8) SLOT(0x1cc)
-	virtual void SetCellWindow(int column, int row, cIGZWin_004F44C0 *window, int arg4, int arg5, int arg6) = 0;         // +0x1d0
+	virtual void SetCellWindow(int column, int row, cIGZWin *window, int arg4, int arg5, int arg6) = 0;         // +0x1d0
 };
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -679,8 +623,8 @@ public:
 	bool AudioFileExists(int playlist, uint32_t fileID);   // 0x004F2A70
 	__forceinline void InsertSongs(int playlist, const uint8_t *songFlags, int firstRow);
 private:
-	cRZAutoRefCount_004F44C0<cIGZWinGen> mWindow;        // +0x04
-	cRZAutoRefCount_004F44C0<cIGZWinGrid> mSongGrid;  // +0x08
+	cRZAutoRefCount<cIGZWinGen> mWindow;        // +0x04
+	cRZAutoRefCount<cIGZWinGrid> mSongGrid;  // +0x08
 	bool mPreviewing;                        // +0x0c
 	int field_0x10;
 	cAudioSettings_004F44C0 mSavedSettings;           // +0x14
@@ -766,9 +710,9 @@ void cSC4AudioPreferencesWinProc_004F44C0::InsertMusicList()
 {
 	gPlaylistsChanged_004F44C0 = true;
 	mSavedSettings = gAudioPreferences_004F44C0->settings;
-	cIGZWin_004F44C0 *window = mWindow->AsIGZWin();
-	cRZAutoRefCount_004F44C0<cIGZWinBtn> button;
-	cRZAutoRefCount_004F44C0<cIGZWinSlider_004F44C0> slider;
+	cIGZWin *window = mWindow->AsIGZWin();
+	cRZAutoRefCount<cIGZWinBtn> button;
+	cRZAutoRefCount<cIGZWinSlider_004F44C0> slider;
 	CheckButton_004F2140(reinterpret_cast<cIGZWin *>(window), 0x8a550c57, false);
 	if (window->GetChildAsRecursive(0x8a550c57, 0x8810, button.AsPPVoid()))
 	{
@@ -783,7 +727,7 @@ void cSC4AudioPreferencesWinProc_004F44C0::InsertMusicList()
 	if (window->GetChildAsRecursive(0x8a550c5a, 0x8810, button.AsPPVoid()))
 	{
 		button->SetChecked(mSavedSettings.playListedSongs);
-		cIGZWin_004F44C0 *buttonWindow = button->AsIGZWin();   // fetched before the directories are read
+		cIGZWin *buttonWindow = button->AsIGZWin();   // fetched before the directories are read
 		bool hasUnlisted = HasUnlistedMusicFiles_004F44C0(1);
 		if (!hasUnlisted)
 			hasUnlisted = HasUnlistedMusicFiles_004F44C0(0);

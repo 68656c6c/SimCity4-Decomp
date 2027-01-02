@@ -1,11 +1,12 @@
-struct cS3DTextureBinding_00620BC0 { void Release(); void AddRef(); };
+#include "cSTEOverlayManager.h"
+
 struct Verts_00620BC0 { int d[26]; };
-struct Sel_00620BC0 { Verts_00620BC0 v; cS3DTextureBinding_00620BC0* tex; };
-struct SelEntry_00620BC0 { int key; Verts_00620BC0 v; cS3DTextureBinding_00620BC0* tex; };
+struct Sel_00620BC0 { Verts_00620BC0 v; cS3DTextureBinding* tex; };
+struct SelEntry_00620BC0 { int key; Verts_00620BC0 v; cS3DTextureBinding* tex; };
 struct ITexMgr_00620BC0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual bool GetTexture(unsigned long, cS3DTextureBinding_00620BC0**); };
+    virtual bool GetTexture(unsigned long, cS3DTextureBinding**); };
 extern ITexMgr_00620BC0* g_b43cd4_00620BC0;
 struct InsRes_00620BC0 { void* it; InsRes_00620BC0() {} };
 struct SelMap_00620BC0 { InsRes_00620BC0 insert(const SelEntry_00620BC0&); };
@@ -26,7 +27,7 @@ void cSC4NetworkPreview_00620BC0::AddTexturedSelection(int* pos, int a2, int a3,
     ITexMgr_00620BC0* tm = g_b43cd4_00620BC0;
     if (s.tex)
     {
-        cS3DTextureBinding_00620BC0* t = s.tex;
+        cS3DTextureBinding* t = s.tex;
         s.tex = 0;
         t->Release();
     }

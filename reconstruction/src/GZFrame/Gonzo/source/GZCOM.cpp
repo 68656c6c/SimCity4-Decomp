@@ -11,22 +11,12 @@
 #include "cIGZFramework.h"
 #include "cRZCOMDllDirector.h"
 #include "cIGZCOM.h"
+#include "cRZDate.h"
 
 class cIGZCOM;
 cIGZFramework *RZGetFramework();          // 0x008793EC
 cRZCOMDllDirector *RZGetCOMDllDirector();  // 0x0087B212
 void RZGetModulePath(cRZString &path);     // 0x00912467
-
-class cRZDate
-{
-public:
-	cRZDate();
-	cRZDate(uint32_t month, uint32_t day, uint32_t year);
-	virtual void NameOfDayString();
-	virtual void NameOfMonthString();
-	virtual void DateString();
-	uint32_t dateCode;
-};
 
 class cRZTime
 {

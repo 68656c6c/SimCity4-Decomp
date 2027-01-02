@@ -6,15 +6,12 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZSystemService.h"
+#include "cGZSndMgr.h"
 
 template class std::multimap<int32_t, cRZAutoRefCount<cIGZSystemService> >;
 
 class cISndTarget;
-template <class T> struct cRefHand
-{
-	T *p;
-	cRefHand &Assign(T *q);   // 0x005447B0
-};
+// cRefHand: 0x005447B0
 class cAutoRefI : public cRefHand<cISndTarget>
 {
 public:

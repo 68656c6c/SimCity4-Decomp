@@ -1,5 +1,6 @@
 #include "cISTETerrain.h"
 #include "cS3DTransform.h"
+#include "cRZRandom.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -65,10 +66,10 @@ struct cISC4City_005B71E0
 	virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
 	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);           // +0x17c
 };
-class cRZRandom_005B71E0 { public: double RandomDoubleRangeUniform(double low, double high); };   // 0x913761
+   // 0x913761
 extern cISC4City_005B71E0 *gCity_005B71E0;                    // 0xB43CEC
 extern cParticleFlags_005B71E0 gCellTestFlags_005B71E0;       // 0xB22E1C
-extern cRZRandom_005B71E0 gParticleRandom_005B71E0;           // 0xB22DF8
+extern cRZRandom gParticleRandom_005B71E0;           // 0xB22DF8
 class cSC4ParticlesEffect_005B71E0
 {
 public:

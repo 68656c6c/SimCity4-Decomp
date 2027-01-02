@@ -2,18 +2,7 @@
 #include <list>
 #include "gzcom.h"
 #include "cIGZMessageTarget2.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T *() const { return p; }
-
-private:
-	T *p;
-};
+#include "cRZAutoRefCount.h"
 
 // AddNotificationTarget is slot 24 of cISC4GameDataRegistry; the other names are inferred from their use here, class and entry
 // as in RemoveEntry (00474780).

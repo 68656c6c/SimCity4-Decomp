@@ -1,3 +1,5 @@
+#include "cSC4ResidentialSimulator.h"
+
 typedef unsigned int uint;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -60,25 +62,14 @@ unsigned int  FUN_006fea40()
   return 200;
 }
 
-class cSC4ResidentialSimulator_006FEA50
-{
-public:
-  bool GetGlobalAutoBudgetForSchools();
-  bool GetGlobalAutoBudgetForHospitals();
-
-  char unknown_0x000[0x3c8];
-  bool globalAutoBudgetForSchools;
-  bool globalAutoBudgetForHospitals;
-};
-
 #pragma code_seg(".text$006FEA50")
-bool cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForSchools()
+bool cSC4ResidentialSimulator::GetGlobalAutoBudgetForSchools()
 {
   return globalAutoBudgetForSchools;
 }
 
 #pragma code_seg(".text$006FEA70")
-bool cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForHospitals()
+bool cSC4ResidentialSimulator::GetGlobalAutoBudgetForHospitals()
 {
   return globalAutoBudgetForHospitals;
 }

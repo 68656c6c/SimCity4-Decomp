@@ -4,14 +4,9 @@
 #include "cSC4City.h"
 #include "cSTETerrain.h"
 #include "SC4Rect.h"
-struct cSC4TrafficNetworkMap_00571630 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40();
-    virtual const SC4Rect<int32_t> &GetVisibleCellRect() const; };   // +0x44
-extern cSC4TrafficNetworkMap_00571630 *g_b43d54_00571630;
+#include "cSC4TrafficNetworkMap.h"
+   // +0x44
+extern cSC4TrafficNetworkMap *g_b43d54_00571630;
 extern cSTETerrain *g_b43cf4_00571630;
 extern cSC4City *g_b43cec_00571630;
 struct SC4Point_00571630

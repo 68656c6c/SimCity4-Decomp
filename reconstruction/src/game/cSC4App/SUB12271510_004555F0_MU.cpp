@@ -8,6 +8,7 @@
 #include "cSC4City.h"
 #include "cRZMessage2Standard.h"
 #include "SC4MessageIDs.h"
+#include "cWinSC4App.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -38,12 +39,8 @@ public:
 };
 extern cIGZPersistResourceManager_004555F0 *gResourceManager_004555F0;              // 0x00B43CA8
 
-class cWinSC4App_004555F0
-{
-public:
-	bool DestroyCurrentScreen();                      // 0x004E0E70
-	bool CreateCityScreen();                          // 0x004E0DD0
-};
+// cWinSC4App: 0x004E0E70
+// cWinSC4App: 0x004E0DD0
 
 class cRZAutoCursor_004555F0   // TODO(layout): 4 bytes, only its constructor and destructor are used
 {
@@ -94,7 +91,7 @@ public:
 	void SetDBSegment_004555F0(cIGZPersistDBSegment *segment) { dbSegment = segment; dbSegment->AddRef(); }
 	void UnregisterCityDBSegment_004555F0();                                                        // 0x00454A10
 	char pad_0x18[0x38];
-	cWinSC4App_004555F0 *window;                               // +0x50
+	cWinSC4App *window;                               // +0x50
 	int field_0x54;
 	cRZAutoRefCount<cISC4RegionalCity> *regionalCity; // +0x58
 	cSC4City *city;                                   // +0x5c

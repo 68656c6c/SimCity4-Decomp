@@ -9,6 +9,7 @@
 #include "cISC4Region.h"
 #include "cISC4RegionalCity.h"
 #include "cSLString.h"
+#include "SC4Preferences.h"
 
 // As cRZAutoRefCount.h, except that the assignment tests the member itself and copies the old pointer
 // afterwards (the original does this when it clears the imported city).
@@ -22,13 +23,6 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-};
-struct SC4Preferences
-{
-	char pad_0x000[0xf04];
-	bool showRegionGrid;                                // +0xf04
-	uint8_t showRegionNames;                            // +0xf05
-	uint8_t regionMapMode;                              // +0xf06
 };
 extern cISC4App *DAT_00b43c94_007AFAA0;
 

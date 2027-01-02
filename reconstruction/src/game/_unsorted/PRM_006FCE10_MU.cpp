@@ -1,3 +1,5 @@
+#include "LList.h"
+
 typedef unsigned long u32_006FCE10;
 struct Sa_006FCE10 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
@@ -7,10 +9,9 @@ struct Sb_006FCE10 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; v
 struct Hold_006FCE10 { Sb_006FCE10 *p; long F411870(); };
 Sa_006FCE10 *__cdecl GetSrv_8793EC_006FCE10();
 extern Sb_006FCE10 *g_B207E4_006FCE10;
-struct Node_006FCE10 { Node_006FCE10 *next, *prev; };
-struct It { Node_006FCE10 *p; It(Node_006FCE10 *q) : p(q) {} It(const It &o) : p(o.p) {} };
-struct Lst_006FCE10 { Node_006FCE10 *head; void Cp(It n, Node_006FCE10 *h, Lst_006FCE10 *src, void *loc); };
-inline It mk_006FCE10(Node_006FCE10 *n) { return It(n->next); }
+struct It { Node *p; It(Node *q) : p(q) {} It(const It &o) : p(o.p) {} };
+struct Lst_006FCE10 { Node *head; void Cp(It n, Node *h, Lst_006FCE10 *src, void *loc); };
+inline It mk_006FCE10(Node *n) { return It(n->next); }
 #pragma code_seg(".text$006FCE10")
 Lst_006FCE10 * __cdecl F6FCE10_006FCE10(Lst_006FCE10 **first, Lst_006FCE10 **last, Lst_006FCE10 *dest, const bool *tag)
 {
@@ -32,11 +33,11 @@ Lst_006FCE10 * __cdecl F6FCE10_006FCE10(Lst_006FCE10 **first, Lst_006FCE10 **las
                 g_B207E4_006FCE10 = loc.p;
                 loc.F411870();
             }
-            Node_006FCE10 *n = (Node_006FCE10 *)g_B207E4_006FCE10->Alloc(12);
+            Node *n = (Node *)g_B207E4_006FCE10->Alloc(12);
             n->next = n;
             n->prev = n;
             cur->head = n;
-            Node_006FCE10 * a_9 = (*first)->head;
+            Node * a_9 = (*first)->head;
             It a_39 = mk_006FCE10(n);
             cur->Cp(a_39, a_9, *first, &loc);
         }

@@ -21,19 +21,13 @@ extern "C" const char *G_B1614C;
 extern "C" const char *G_B16150;
 extern "C" const char *G_B16144;
 void CacheEnumCB(cRZString *key, cRZString *value, void *ctx);   // 0x008FDB0D
-class cRZIniFile
-{
-public:
-	cRZIniFile(const cRZString &path);      // 0x0091CEE3
-	virtual ~cRZIniFile();                  // 0x0091CDE3
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
-private:
-	uint8_t data[0x3c - 4];
-};
+// cRZIniFile: 0x0091CEE3
+// cRZIniFile: 0x0091CDE3
+// cRZIniFile: 0x0091D168
+// cRZIniFile: 0x0091D91C
 
 #include <hash_map>
+#include "cRZIniFile.h"
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 
 #pragma code_seg(".text$008FDD39")

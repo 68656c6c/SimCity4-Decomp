@@ -1,4 +1,5 @@
 #include "cISC4App.h"
+#include "SC4Preferences.h"
 // cSC4TutorialRegistry::SetActive: switches a tutorial on or off and keeps the list of inactive ones in the preferences.
 // The preferences keep the ids of the tutorials that are not active. startTutorial (0x43F0FE) passes true, endTutorial (0x43F159) false.
 struct sTutorialEntry_004B5D80
@@ -8,11 +9,6 @@ struct sTutorialEntry_004B5D80
 	int firstTask;
 	int taskCount;
 	bool isActive;                                // +0x10
-};
-struct SC4Preferences
-{
-	char pad_0x0[0xf34];
-	int tutorialIds[256];                         // +0xf34
 };
 extern cISC4App *DAT_00b43c94_004B5D80;                    // the application
 

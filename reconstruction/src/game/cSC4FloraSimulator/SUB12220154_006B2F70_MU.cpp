@@ -12,23 +12,11 @@
 #include "cRZCmdLine.h"
 #include "SC4Rect.h"
 #include "SC4MessageIDs.h"
+#include "cIGZMessage2Standard.h"
 
 uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
 struct cIGZVariantList_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual cIGZVariant *GetAt(int index); };                      // +0x14
-struct cIGZMessage2Standard_006B2F70
-{
-	virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70();
-	virtual uint32_t GetType();       // +0x10
-	virtual void vfn_0x14_006B2F70(); virtual void vfn_0x18_006B2F70(); virtual void vfn_0x1c_006B2F70(); virtual void vfn_0x20_006B2F70();
-	virtual uint32_t GetData1();      // +0x24
-	virtual void *GetVoid1();         // +0x28
-	virtual void vfn_0x2c_006B2F70(); virtual void vfn_0x30_006B2F70(); virtual void vfn_0x34_006B2F70();
-	virtual uint32_t GetData2();      // +0x38
-	virtual void *GetVoid2();         // +0x3c
-	virtual void vfn_0x40_006B2F70(); virtual void vfn_0x44_006B2F70(); virtual void vfn_0x48_006B2F70();
-	virtual uint32_t GetData3();      // +0x4c
-};
 struct cISC4Simulator_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual bool IsRunning(); };   // +0x14
 struct cSC4StaticFloraData;
 extern std::vector<uint32_t> gFloraTypes_006B2F70;             // 0xB49044
@@ -38,7 +26,7 @@ extern std::map<int, int> gFloraFamilies_006B2F70;             // 0xB4905C, TODO
 struct cIGZMessageTarget2_006B2F70
 {
 	virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70();
-	virtual bool DoMessage(cIGZMessage2Standard_006B2F70 *message);   // +0x0c
+	virtual bool DoMessage(cIGZMessage2Standard *message);   // +0x0c
 };
 struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator, cIGZMessageTarget2_006B2F70
 {
@@ -63,10 +51,10 @@ struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator, cIGZMessageTarget2_006
 	void OccupantInserted_006B2F70(cISC4Occupant *occupant, uint32_t a);   // 0x6B04F0
 	void LoadFloraData_006B2F70();                                         // 0x6B0760
 	void LoadTuningParameters_006B2F70();                                  // 0x6B00F0
-	virtual bool DoMessage(cIGZMessage2Standard_006B2F70 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 };
 #pragma code_seg(".text$006B2F70")
-bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *message)
+bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{

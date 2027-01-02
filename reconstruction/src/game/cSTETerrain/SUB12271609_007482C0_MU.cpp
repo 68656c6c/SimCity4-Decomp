@@ -7,6 +7,7 @@
 #include "cISC4WeatherSimulator.h"
 #include "cSTETerrain.h"
 #include "cSTESurfaceWater.h"
+#include "cSTETerrainView3D.h"
 
 struct tSurfaceCoverInfo_00742F60                                       // how one land texture spreads, per zoom level
 {
@@ -34,12 +35,8 @@ extern std::vector<uint16_t> gPattern_00742F60[];                // 0xB4BC9C
 extern std::hash_map<unsigned long, tSurfaceCoverInfo_00742F60> gSurfaceCovers_00742F60;   // by texture, 0xB4BCDC
 extern tTextureFamily_00742F60 **gTextureFamilies_00742F60[];             // 0xB4C670
 
-class cSTETerrainView3D_00742F60
-{
-public:
-	static void ChangeTerrainType(int terrainType);                          // 0x7574A0
-	static void SetUpTexturesForCurrentTerrainTypeAndZoom(int zoom);         // 0x7571D0
-};
+// cSTETerrainView3D: 0x7574A0
+// cSTETerrainView3D: 0x7571D0
 
 inline int FloorToInt_00742F60(float value)
 {
@@ -70,8 +67,8 @@ void cSTETerrain::DecideSurfaceCover(const SC4Rect<int32_t> &area)
 	SC4Rect<int32_t> padded = area;
 	SC4Rect<int32_t> original = area;
 	uint32_t (*heightTextures)[16] = gHeightTextures[terrainType];
-	cSTETerrainView3D_00742F60::ChangeTerrainType(terrainType);
-	cSTETerrainView3D_00742F60::SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
+	cSTETerrainView3D::ChangeTerrainType(terrainType);
+	cSTETerrainView3D::SetUpTexturesForCurrentTerrainTypeAndZoom(zoom);
 	PadRectangle(padded, gBorderCells_00742F60[zoom]);
 
 	for (int z = padded.top; z <= padded.bottom; ++z)

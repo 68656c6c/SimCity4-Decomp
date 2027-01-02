@@ -2,6 +2,7 @@
 #include <new>
 #include <math.h>
 #include "gzcom.h"
+#include "cISC4Lot.h"
 
 // As cRZAutoRefCount.h, with a copy constructor: the elements are copied into list and set nodes.
 template <class T> class cRZAutoRefCount
@@ -100,7 +101,6 @@ public:
 template <class T, class U> inline bool operator==(const cRZListAllocator_00467BB0<T> &, const cRZListAllocator_00467BB0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cRZListAllocator_00467BB0<T> &, const cRZListAllocator_00467BB0<U> &) { return false; }
 
-
 #define V4_00467BB0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 struct cS3DVector3 { float x, y, z; };
@@ -116,13 +116,6 @@ public:
 	virtual void vfn_0x0c(); V4_00467BB0(1)
 	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void GetBoundingBox(cS3DVector3 &minimum, cS3DVector3 &maximum);   // +0x28
-};
-class cISC4Lot : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); V4_00467BB0(1) V4_00467BB0(2) V4_00467BB0(3) V4_00467BB0(4) V4_00467BB0(5) V4_00467BB0(6) V4_00467BB0(7) V4_00467BB0(8) V4_00467BB0(9) V4_00467BB0(a) V4_00467BB0(b) V4_00467BB0(c) V4_00467BB0(d) V4_00467BB0(e) V4_00467BB0(f)
-	V4_00467BB0(10)
-	virtual bool GetVerticesAreLocked();                                       // +0x110
 };
 typedef std::list<cISC4Occupant *, cRZListAllocator_00467BB0<cISC4Occupant *> > OccupantList_00467BB0;
 typedef std::list<cRZAutoRefCount<cISC4Lot> > LotList_00467BB0;

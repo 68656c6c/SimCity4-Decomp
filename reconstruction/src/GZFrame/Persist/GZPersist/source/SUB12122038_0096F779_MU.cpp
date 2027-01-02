@@ -13,6 +13,7 @@
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
 #include "tHashIterator.h"
+#include "tMapIterator.h"
 
 typedef void *HANDLE;
 
@@ -68,12 +69,7 @@ public:
 	tIndexIterator_0096F779 begin();                     // 0x0097C081
 };
 
-struct tMapIterator_0096F779
-{
-	void *node;
-};
-
-inline bool operator!=(const tMapIterator_0096F779 &a, const tMapIterator_0096F779 &b)
+inline bool operator!=(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node != b.node;
 }
@@ -96,8 +92,8 @@ class tOpenRecordMap_0096F779
 {
 public:
 	void *FindNode_0096F779(const cGZPersistResourceKey &key);   // 0x0097989F (_M_find)
-	tMapIterator_0096F779 find(const cGZPersistResourceKey &key) { tMapIterator_0096F779 it; it.node = FindNode_0096F779(key); return it; }
-	tMapIterator_0096F779 end() { tMapIterator_0096F779 it; it.node = header; return it; }
+	tMapIterator find(const cGZPersistResourceKey &key) { tMapIterator it; it.node = FindNode_0096F779(key); return it; }
+	tMapIterator end() { tMapIterator it; it.node = header; return it; }
 	tRbNode_0096F779 *header;
 	uint32_t unknown[5];
 };

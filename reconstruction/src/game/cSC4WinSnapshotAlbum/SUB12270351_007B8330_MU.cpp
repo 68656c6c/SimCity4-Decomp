@@ -13,6 +13,8 @@
 #include "cISC4City.h"
 #include "cRZTime.h"
 #include "cGZDate.h"
+#include "cISC4Simulator.h"
+#include "cIGZLanguageManager.h"
 
 class cFileVersionInfo_007B8330
 {
@@ -27,57 +29,8 @@ public:
 	uint16_t *info;
 };
 
-class cIGZLanguageManager_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual void vfn_0x18_007B8330();
-	virtual void vfn_0x1c_007B8330();
-	virtual void vfn_0x20_007B8330();
-	virtual void vfn_0x24_007B8330();
-	virtual void vfn_0x28_007B8330();
-	virtual void vfn_0x2c_007B8330();
-	virtual void vfn_0x30_007B8330();
-	virtual void vfn_0x34_007B8330();
-	virtual void vfn_0x38_007B8330();
-	virtual void vfn_0x3c_007B8330();
-	virtual void vfn_0x40_007B8330();
-	virtual void vfn_0x44_007B8330();
-	virtual void vfn_0x48_007B8330();
-	virtual void vfn_0x4c_007B8330();
-	virtual void vfn_0x50_007B8330();
-	virtual void vfn_0x54_007B8330();
-	virtual void vfn_0x58_007B8330();
-	virtual void vfn_0x5c_007B8330();
-	virtual void vfn_0x60_007B8330();
-	virtual void vfn_0x64_007B8330();
-	virtual void vfn_0x68_007B8330();
-	virtual void vfn_0x6c_007B8330();
-	virtual void vfn_0x70_007B8330();
-	virtual void vfn_0x74_007B8330();
-	virtual void vfn_0x78_007B8330();
-	virtual void vfn_0x7c_007B8330();
-	virtual void vfn_0x80_007B8330();
-	virtual void vfn_0x84_007B8330();
-	virtual void vfn_0x88_007B8330();
-	virtual void vfn_0x8c_007B8330();
-	virtual void vfn_0x90_007B8330();
-	virtual void vfn_0x94_007B8330();
-	virtual cIGZLanguageUtility *GetLanguageUtility(uint32_t language);   // 0x98
-};
-cIGZLanguageManager_007B8330 *RZGetLanguageManager_007B8330();   // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager_007B8330();   // 0x00913D7A
 
-class cISC4Simulator_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void GetSimStartDate(cIGZDate &date);   // 0x14
-	virtual void vfn_0x18_007B8330();
-	virtual cIGZDate *GetSimDate();   // 0x1c
-};
 class cISC4MayorRating_007B8330 : public cIGZUnknown
 {
 public:
@@ -102,7 +55,7 @@ struct cSC4ViewState_007B8330
 	int32_t height;   // +0x2c
 };
 extern cISC4City *gCity_007B8330;                                 // 0x00B43CEC
-extern cISC4Simulator_007B8330 *gSimulator_007B8330;                       // 0x00B43D5C
+extern cISC4Simulator *gSimulator_007B8330;                       // 0x00B43D5C
 extern cISC4ResidentialSimulator *gResidentialSimulator_007B8330; // 0x00B43DA4
 extern cISC4MayorRating_007B8330 *gMayorRating_007B8330;                   // 0x00B43CAC
 extern cSC4ViewState_007B8330 *gViewState_007B8330;                        // 0x00B43DD8
@@ -134,7 +87,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 		city->GetCityName(cityName);
 		city->GetMayorName(mayorName);
 
-		cISC4Simulator_007B8330 *simulator = gSimulator_007B8330;
+		cISC4Simulator *simulator = gSimulator_007B8330;
 		if (simulator)
 		{
 			cIGZDate *today = simulator->GetSimDate();

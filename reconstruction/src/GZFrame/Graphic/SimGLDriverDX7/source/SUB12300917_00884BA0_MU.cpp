@@ -1,22 +1,13 @@
 #include "DX7Driver.h"
 #include "cIGZFramework.h"
+#include "cRZMessage2Standard.h"
 
 namespace nSGLDX7
 {
 // the GZCOM pieces used to post a notification
 cIGZFramework *RZGetFramework();   // 0x008793EC
-class cRZMessage2Standard : public cIGZUnknown   // a 0x2C-byte message, constructor at 0x009134D6
-{
-public:
-	static void *operator new(unsigned int size);   // 0x009133DA
-	cRZMessage2Standard();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);   // +0x14
-	char body[0x28];
-};
+// cRZMessage2Standard: a 0x2C-byte message, constructor at 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 class cIGZMessageServerDX : public cIGZUnknown
 {
 public:

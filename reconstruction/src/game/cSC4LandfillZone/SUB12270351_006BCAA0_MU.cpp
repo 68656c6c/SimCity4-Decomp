@@ -4,6 +4,7 @@
 #include "cISC4PropManager.h"
 #include "cISC4Occupant.h"
 #include "SC4CellRegion.h"
+#include "cISC4ZoneManager.h"
 
 struct tCell_006BCAA0
 {
@@ -21,14 +22,6 @@ public:
 	bool isValid_006BCAA0, field_0x0d_006BCAA0;
 	int field_0x10_006BCAA0, field_0x14_006BCAA0, field_0x18_006BCAA0;
 	int field_0x1c;
-};
-class cISC4ZoneManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20_006BCAA0(); virtual void vfn_0x24_006BCAA0(); virtual void vfn_0x28_006BCAA0();
-	virtual bool PlaceZone(const SC4CellRegion<int32_t> &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
 };
 
 class cSC4LandfillZone_006BCAA0

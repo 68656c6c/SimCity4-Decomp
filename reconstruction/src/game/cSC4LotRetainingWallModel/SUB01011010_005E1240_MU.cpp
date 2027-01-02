@@ -1,24 +1,9 @@
 #include "cISTETerrain.h"
-struct cISC4Lot : cIGZUnknown {
-    virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void vfn_0x2c();
-    virtual unsigned int GetFlags() const;    // +0x30, bit 0: flat foundation
-};
+#include "cISC4LotManager.h"
+#include "cISC4Lot.h"
+// cISC4Lot: +0x30, bit 0: flat foundation
 
 struct cS3DVector3;
-struct cISC4LotManager : cIGZUnknown {
-    virtual bool Init();
-    virtual bool Shutdown();
-    virtual cISC4Lot *GetLot(int, int, bool);
-    virtual cISC4Lot *GetLot(const cS3DVector3 &);
-};
 
 struct cSC4LotRetainingWallModel {
     char pad_0x00[0x78];

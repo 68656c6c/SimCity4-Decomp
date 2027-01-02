@@ -1,7 +1,8 @@
+#include "LList.h"
+
 typedef unsigned int u32;
 void RZSTLFree(void *block);
 void *RZSTLAlloc(unsigned size);
-struct Node { Node* next; Node* prev; void* val; };
 struct IAlloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node* Alloc(unsigned n); virtual void Free(void* p); };
 struct ISys {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();

@@ -11,6 +11,7 @@
 #include <utility>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cTextBuf.h"
 class cRZString : public cIGZString, public std::string
 {
 public:
@@ -26,14 +27,6 @@ public:
 	virtual ~cRZString() {}
 
 	void MakeLower();
-
-
-
-
-
-
-
-
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -76,10 +69,8 @@ struct cBrowserString
 	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
 	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
 };
-struct cTextBuf { void *vptr; std::string text; };
 // a cRZString copy whose destructor stores no vptr (layout copy; constructors are the original's out-of-line ones)
 struct cStrCopy { void *vt; std::string s; uint32_t rc; cStrCopy(const cIGZString &src); cStrCopy(const char *src); ~cStrCopy() {} const char *c_str() const { return s.c_str(); } };
-
 
 struct cPad_base {};
 template<int N> struct Idx {};
@@ -861,11 +852,9 @@ static __declspec(noinline) uint32_t unscript_IGZWin(cWinObj *win, cTextBuf *dst
 }
 #pragma code_seg()
 
-
 #define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QI(ID, (void **)&p)) { CALL; ((cUnkW *)p)->Release(); } break; }
 
 #pragma code_seg()
-
 
 #pragma code_seg(".text$0095C0A1")
 static __declspec(noinline) void Fmt10(cTextBuf *dst, const cRZString *name, const cRZString *str, uint32_t a, uint32_t b, uint32_t x, uint32_t y, cRect4 r)
@@ -900,7 +889,6 @@ bool DumpOption(int unused, uint32_t a, cOptWin *win, cTextBuf *dst)
 	return true;
 }
 #pragma code_seg()
-
 
 // tab/option-group window dumper (0x95F9B0): caption flags, fonts, colors, outline, auto fill and the option list
 void WP12(cTextBuf *dst, const cRZString &name, int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);   // 0x0095BD57
@@ -1155,7 +1143,6 @@ static __declspec(noinline) void DumpButton(cBtnWin *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-
 #pragma code_seg(".text$00962FC2")
 static __declspec(noinline) void DumpWinBase(cBaseWin *win, cTextBuf *dst)
 {
@@ -1225,7 +1212,6 @@ static __declspec(noinline) void DumpWinBase(cBaseWin *win, cTextBuf *dst)
 	WPBool(dst, cRZString("winflag_ignoremouse"), win->IsFlag(0x200000));
 }
 #pragma code_seg()
-
 
 __declspec(selectany) extern const FlagEntry kEditFlags[] = {
 	{0x1, "editable", 1},

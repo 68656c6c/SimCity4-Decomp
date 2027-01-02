@@ -1,7 +1,8 @@
-// Adds an object to a manager that keeps it by id together with an empty cRZUnknownList_006690D0. Slot 8 of the second base (vtable 0x00AAD9D8).
+// Adds an object to a manager that keeps it by id together with an empty cRZUnknownList. Slot 8 of the second base (vtable 0x00AAD9D8).
 #include <map>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZUnknownList.h"
 
 // cRZAutoRefCount.h with the copy assignment of the out-of-line instantiation at 0x0054DB10
 
@@ -14,17 +15,7 @@ public:
 	virtual bool vfn_0x18() = 0;         // true: vfn_0x38_006690D0 of the manager is called for the new object
 };
 
-class cRZUnknownList_006690D0 : public cIGZUnknown
-{
-public:
-	cRZUnknownList_006690D0();                    // 0x0090DC0F
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-private:
-	void *mElements[2];
-};
+// cRZUnknownList: 0x0090DC0F
 
 struct tManagedEntry_006690D0
 {
@@ -49,7 +40,7 @@ public:
 	virtual void vfn_0x2c_006690D0();
 	virtual void vfn_0x30_006690D0();
 	virtual void vfn_0x34_006690D0();
-	virtual bool vfn_0x38_006690D0(cIManagedObject_006690D0 *object, cRZUnknownList_006690D0 *list);
+	virtual bool vfn_0x38_006690D0(cIManagedObject_006690D0 *object, cRZUnknownList *list);
 
 private:
 	uint8_t pad_0x04[0x18];
@@ -82,7 +73,7 @@ bool cManager_006690D0::AddObject(cIManagedObject_006690D0 *object)
 	if (mEntries.find(object->GetID()) != mEntries.end())
 		return false;
 	entry.mObject = cRZAutoRefCount<cIManagedObject_006690D0>(object);
-	cRZUnknownList_006690D0 *list = new cRZUnknownList_006690D0;
+	cRZUnknownList *list = new cRZUnknownList;
 	entry.mList = cRZAutoRefCount<cIGZUnknown>(list);
 	mEntries[object->GetID()] = entry;
 	if (object->vfn_0x18())

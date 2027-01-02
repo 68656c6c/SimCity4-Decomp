@@ -4,6 +4,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
+#include "cRZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
 
 class cISC4Dialog_00791D70 : public cIGZUnknown
 {
@@ -32,32 +34,10 @@ public:
 	virtual void ApplyVideoPreferences(uint32_t preset);   // 0x4c
 	virtual void vfn_0x50(uint32_t preset);   // 0x50
 };
-class cIGZMessage2Standard_00791D70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00791D70();
-	virtual void vfn_0x10_00791D70();
-	virtual void SetType(uint32_t type);   // 0x14
-};
-class cIGZMessageServer2_00791D70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00791D70();
-	virtual bool MessagePost(cIGZMessage2Standard_00791D70 *message, uint32_t flags);   // 0x10
-};
-class cRZMessage2Standard_00791D70 : public cIGZMessage2Standard_00791D70
-{
-public:
-	cRZMessage2Standard_00791D70();                       // 0x009134D6
-	static void *operator new(size_t size);      // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	uint8_t pad_0x04[0x2c - 0x04];
-};
+// cRZMessage2Standard: 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 extern cISC4App_00791D70 *gSC4App_00791D70;                     // 0x00B43C94
-extern cIGZMessageServer2_00791D70 *gMessageServer_00791D70;    // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer_00791D70;    // 0x00B43CCC
 
 class cSC4VideoPreferencesWinProc_00791D70
 {
@@ -271,8 +251,8 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 			app->vfn_0x44();
 			app->ApplyVideoPreferences(mPreset + 0xf0c);
 			app = 0;
-			cIGZMessageServer2_00791D70 *server = gMessageServer_00791D70;
-			cRZAutoRefCount<cIGZMessage2Standard_00791D70> message(new cRZMessage2Standard_00791D70());
+			cIGZMessageServer2 *server = gMessageServer_00791D70;
+			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
 			message->SetType(0x231bbf91);
 			server->MessagePost(message, 0);
 			UpdateControls_00791D70();
@@ -285,8 +265,8 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 			app->vfn_0x44();
 			app->ApplyVideoPreferences(mPreset + 0xf0c);
 			app = 0;
-			cIGZMessageServer2_00791D70 *server = gMessageServer_00791D70;
-			cRZAutoRefCount<cIGZMessage2Standard_00791D70> message(new cRZMessage2Standard_00791D70());
+			cIGZMessageServer2 *server = gMessageServer_00791D70;
+			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
 			message->SetType(0x231bbf91);
 			server->MessagePost(message, 0);
 			UpdateControls_00791D70();

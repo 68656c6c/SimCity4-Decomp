@@ -9,70 +9,7 @@
 #include "cIGZString.h"
 #include "cSndValue.h"
 
-
 inline bool operator<(const cRZString &a, const cRZString &b) { return static_cast<const std::string &>(a) < static_cast<const std::string &>(b); }
-
-template <class T, uint32_t kType> class tSndValue_009425A2 : public cSndValue
-{
-public:
-	tSndValue_009425A2() : value(0) {}
-	tSndValue_009425A2(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue_009425A2 *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue_009425A2 &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual void CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue_009425A2(*this);
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue_009425A2 &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue_009425A2 &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	T value;
-};
 
 class cSndStringValue_009425A2 : public cSndValue
 {
@@ -122,8 +59,8 @@ public:
 	cRZString defValue;     // +0x1C
 };
 
-typedef tSndValue_009425A2<uint32_t, 0xEB61E4F7> cSndUint32Value_009425A2;
-typedef tSndValue_009425A2<float, 0xABC78708> cSndFloatValue_009425A2;
+typedef tSndValue<uint32_t, 0xEB61E4F7> cSndUint32Value_009425A2;
+typedef tSndValue<float, 0xABC78708> cSndFloatValue_009425A2;
 
 __forceinline bool IsNumber_009425A2(cRZString &v)
 {

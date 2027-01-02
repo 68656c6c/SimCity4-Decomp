@@ -5,17 +5,14 @@
 #include "cSTETerrain.h"
 #include "cSTETerrainView3D.h"
 #include "SC4Point.h"
+#include "cSTESelectedTerrainArea.h"
 
 struct cCellPosition
 {
 	float x, z;
 	void Set(float x_, float z_) { x = x_; z = z_; }
 };
-class cSTESelectedTerrainArea
-{
-public:
-	bool MarkSelected(std::vector<SC4Point<int32_t> > &cells, int32_t color, bool clearPreviousSelections);   // 0x7516D0
-};
+// cSTESelectedTerrainArea: 0x7516D0
 class cLineIterator
 {
 public:

@@ -14,72 +14,10 @@
 #include "cIGZMessageServer2.h"
 #include "cGZThreadService.h"
 #include "cThreadServiceState.h"
+#include "cRZMessage2Standard.h"
 
-class cIGZMessage2Standard : public cIGZMessage2
-{
-public:
-	virtual bool GetHasData1() const = 0;
-	virtual uint32_t GetData1() const = 0;
-	virtual void *GetVoid1() const = 0;
-	virtual void SetData1(uint32_t data) = 0;
-	virtual void SetVoid1(void *data) = 0;
-	virtual bool GetHasData2() const = 0;
-	virtual uint32_t GetData2() const = 0;
-	virtual void *GetVoid2() const = 0;
-	virtual void SetData2(uint32_t data) = 0;
-	virtual void SetVoid2(void *data) = 0;
-	virtual bool GetHasData3() const = 0;
-	virtual uint32_t GetData3() const = 0;
-	virtual void *GetVoid3() const = 0;
-	virtual void SetData3(uint32_t data) = 0;
-	virtual void SetVoid3(void *data) = 0;
-	virtual bool GetHasData4() const = 0;
-	virtual uint32_t GetData4() const = 0;
-	virtual void *GetVoid4() const = 0;
-	virtual void SetData4(uint32_t data) = 0;
-	virtual void SetVoid4(void *data) = 0;
-	virtual bool GetHasString() const = 0;
-	virtual bool GetString(uint32_t iid, void **outPtr) = 0;
-	virtual void SetString(cIGZString *str) = 0;
-};
-class cRZMessage2Standard : public cIGZMessage2Standard
-{
-public:
-	static void *operator new(unsigned int size);   // 0x009133DA
-	cRZMessage2Standard();                          // 0x009134D6
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);
-	virtual bool operator==(cIGZMessage2 const &other) const;
-	virtual bool operator<(cIGZMessage2 const &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	uint8_t data[0x2C - 4];
-};
+// cRZMessage2Standard: 0x009133DA
+// cRZMessage2Standard: 0x009134D6
 template <class T> class cRZAutoRefCountU
 {
 public:

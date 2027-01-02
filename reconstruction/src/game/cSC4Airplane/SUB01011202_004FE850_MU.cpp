@@ -2,6 +2,7 @@
 // cSC4Airplane::ComputeForce: lift, weight, thrust and drag for a velocity and a heading (called by 004FF840,
 // 004FFAE0, 004FFD80 and 00503CB0).
 #include <math.h>
+#include "cS3DVector2.h"
 #pragma intrinsic(sin, cos, sqrt, acos)
 
 extern const float DAT_00b098f4;    // 1.0f
@@ -122,11 +123,6 @@ struct cS3DTransform
 // the cosine that belongs to a sine; the sine is squared from the x87 stack in the binary (0x004FF11C)
 inline float CosineOf(float sine) { float square = sine * sine; return (float)sqrt(1.0f - square); }
 // cosine and sine of the climb angle of a direction
-struct cS3DVector2
-{
-	float x, y;
-	cS3DVector2(const float &ax, const float &ay) : x(ax), y(ay) {}
-};
 inline float Dot(const cS3DVector2 &a, const cS3DVector2 &b) { return a.x * b.x + a.y * b.y; }
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 

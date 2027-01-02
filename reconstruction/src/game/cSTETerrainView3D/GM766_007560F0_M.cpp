@@ -7,6 +7,7 @@
 #include "cSTETerrain.h"
 #include "cSTETerrainView3D.h"
 #include "SC4MessageIDs.h"
+#include "cSTESelectedTerrainArea.h"
 
 class cISTEOverlayManager : public cIGZUnknown {};       // without its own functions, they are not needed here
 class cSTEOverlayManager : public cISTEOverlayManager, public cISC4ViewObject3D
@@ -21,7 +22,7 @@ public:
 };
 class cSTEWaterWave : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x00762300
 class cSTEWaterRipple : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x0075FBB0
-class cSTESelectedTerrainArea : public cISC4ViewObject3D { public: bool Shutdown(); };   // 0x007505C0
+   // 0x007505C0
 class cS3DTextureBinding
 {
 public:

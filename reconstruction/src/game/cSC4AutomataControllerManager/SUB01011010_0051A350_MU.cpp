@@ -5,6 +5,9 @@
 #include "gzcom.h"
 #include "cS3DVector3.h"
 #include "SC4MessageIDs.h"
+#include "cISC4Occupant.h"
+#include "cRZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
 
 class cISC4AutomataController : public cIGZUnknown
 {
@@ -17,42 +20,13 @@ public:
 	virtual uint32_t GetTemplate() = 0;      // +0x20
 };
 
-class cISC4Occupant : public cIGZUnknown
-{
-};
-
 class cISC4Automaton : public cIGZUnknown
 {
 };
 
-class cRZMessage2Standard : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard();                         // 0x009134D6
-	static void *operator new(unsigned int size);  // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **object) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);           // +0x14
-	virtual bool vfn_0x18(const cRZMessage2Standard &other) const;
-	virtual bool vfn_0x1c(const cRZMessage2Standard &other) const;
-	virtual bool vfn_0x20() const;
-	virtual uint32_t vfn_0x24() const;
-	virtual void *vfn_0x28() const;
-	virtual void vfn_0x2c(uint32_t data);
-	virtual void SetVoid1(void *data);             // +0x30
+// cRZMessage2Standard: 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 
-private:
-	uint8_t pad_0x04[0x28];
-};
-
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *message) = 0;   // +0x0c
-};
 extern cIGZMessageServer2 *DAT_00b43ccc;
 
 struct cAutomataGroup

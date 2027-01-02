@@ -8,22 +8,12 @@
 #include "cSLString.h"
 #include "cISC4LotConfigurationManager.h"
 #include "SC4Rect.h"
+#include "cISC4LotManager.h"
 
 class cISC4LotConfiguration;
 // (names inferred: the simulator that prices the cells a lot would cover)
-class cISC4LotManager_004C1110
-{
-public:
-	virtual void vfn_0x00_004C1110(); virtual void vfn_0x04_004C1110(); virtual void vfn_0x08_004C1110(); virtual void vfn_0x0C_004C1110();
-	virtual void vfn_0x10_004C1110(); virtual void vfn_0x14_004C1110(); virtual void vfn_0x18_004C1110(); virtual void vfn_0x1C_004C1110();
-	virtual void vfn_0x20_004C1110(); virtual void vfn_0x24_004C1110(); virtual void vfn_0x28_004C1110(); virtual void vfn_0x2C_004C1110();
-	virtual void vfn_0x30_004C1110(); virtual void vfn_0x34_004C1110(); virtual void vfn_0x38_004C1110(); virtual void vfn_0x3C_004C1110();
-	virtual void vfn_0x40_004C1110(); virtual void vfn_0x44_004C1110(); virtual void vfn_0x48_004C1110(); virtual void vfn_0x4C_004C1110();
-	virtual void vfn_0x50_004C1110();
-	virtual int CanCreatePloppedLot(SC4Rect<int32_t> cells, int orientation, cISC4LotConfiguration *configuration);   // +0x54
-};
 extern cISC4BuildingDevelopmentSimulator *gpBuildingDevelopmentSimulator_004C1110;   // 0x00B43D68
-extern cISC4LotManager_004C1110 *gpLotManager_004C1110;       // 0x00B43D08
+extern cISC4LotManager *gpLotManager_004C1110;       // 0x00B43D08
 
 // member names and offsets as in PlaceLot (0x004C1740)
 class cSC4ViewInputControlPlaceLot_004C1110
@@ -75,7 +65,7 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &posit
 		{
 			cISC4BuildingDevelopmentSimulator *simulators = gpBuildingDevelopmentSimulator_004C1110;
 			cost = mLotCost != 0 ? simulators->GetLotDeveloper()->GetLotDevelopmentCost(cells) + mLotCost : 0;
-			cISC4LotManager_004C1110 *lotManager = gpLotManager_004C1110;
+			cISC4LotManager *lotManager = gpLotManager_004C1110;
 			reason = lotManager->CanCreatePloppedLot(cells, orientation, configuration);
 			if (reason == 8)
 			{

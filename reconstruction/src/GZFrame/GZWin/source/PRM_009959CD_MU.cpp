@@ -6,14 +6,9 @@
 #include "cRZString.h"
 template <class T> struct W_prmw_009959CD { T v; W_prmw_009959CD() {} W_prmw_009959CD(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_009959CD &operator=(T x) { v = x; return *this; } };
 
-struct cBrowserString_009959CD
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-	std::string &Str_009959CD() { return *reinterpret_cast<std::string *>(data + 4); }
-};
+// cBrowserString: 0x00578390
 #include <string>
+#include "cBrowserString.h"
 typedef unsigned short u16_009959CD;
 typedef std::basic_string<u16_009959CD, std::char_traits<u16_009959CD>, std::allocator<u16_009959CD> > tWString_009959CD;
 
@@ -51,7 +46,7 @@ void TextHost_009959CD::SetCompositionString(SrcPair_009959CD *t)
         {
             FileBuf_009959CD c_5;
             {
-                cBrowserString_009959CD s;
+                cBrowserString s;
                 c_75 = t;
                 if (c_75 != 0)
                 {

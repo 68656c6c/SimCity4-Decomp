@@ -1,7 +1,7 @@
 #include "cSC4FireProtectionSimulator.h"
+#include "cSC4View3DWin.h"
 
 struct cSC4WinMiniMap { bool GZOnMouseDownR(int a, int b, unsigned c); };
-struct cSC4View3DWin { void DisplayTerrainPickDebugString(int a, int b); };
 
 #pragma code_seg(".text$0049C7B0")
 bool cSC4WinMiniMap::GZOnMouseDownR(int, int, unsigned) { return true; }

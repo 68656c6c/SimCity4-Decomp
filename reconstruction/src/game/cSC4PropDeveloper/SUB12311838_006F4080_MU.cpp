@@ -18,6 +18,7 @@
 #include "cSCPropertyHelp.h"
 #include "SC4Percentage.h"
 #include "SC4Rect.h"
+#include "cSC4CrimeSimulator.h"
 
 typedef std::vector<cSC4LotConfigurationObject> LotObjects;
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList;
@@ -35,15 +36,6 @@ inline int FloorToInt(float value)
 		result = result + 1;
 	return result;
 }
-
-class cISC4PropRequester : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetRequestedShare(const SC4Rect<int32_t> &cells) = 0;                        // +0x0c
-	virtual uint32_t vfn_0x10() = 0;
-	virtual bool UsesCustomPropSelector() = 0;                                                // +0x14
-	virtual uint32_t SelectProp(std::vector<uint32_t> &propTypes, int cellX, int cellZ) = 0;   // +0x18
-};
 
 // A place for an optional prop: a prop object of the lot configuration in one cell.
 struct sPropPlace

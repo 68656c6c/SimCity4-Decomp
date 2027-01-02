@@ -6,6 +6,7 @@
 #include "cISC4OrdinanceSimulator.h"
 #include "cISC4AuraSimulator.h"
 #include "SC4MessageIDs.h"
+#include "cIGZMessage2Standard.h"
 typedef unsigned int uint32_t;
 
 class cSC4LotSafeIterator_0068FA60
@@ -23,19 +24,6 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cSC4LotSafeIterator_0068FA60 *GetLotIterator();   // +0x3c
 };
-class cIGZMessage2Standard_0068FA60
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual uint32_t GetType();   // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual uint32_t GetData1();   // +0x24
-	virtual void *GetVoid1();   // +0x28
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual uint32_t GetData2();   // +0x38
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual uint32_t GetData3();   // +0x4c
-};
 extern cISC4LotManager_0068FA60 *gLotManager_0068FA60;             // 0x00B43D08
 extern cISC4Simulator *gSimulator_0068FA60;               // 0x00B43D5C
 extern cISC4OrdinanceSimulator *gOrdinanceSim_0068FA60;   // 0x00B43D90
@@ -44,12 +32,12 @@ class cIGZMessageTarget2_0068FA60
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool DoMessage(cIGZMessage2Standard_0068FA60 *message);   // +0x0c
+	virtual bool DoMessage(cIGZMessage2Standard *message);   // +0x0c
 };
 class cSC4AuraSimulator_0068FA60 : public cISC4AuraSimulator, public cIGZMessageTarget2_0068FA60
 {
 public:
-	virtual bool DoMessage(cIGZMessage2Standard_0068FA60 *message);
+	virtual bool DoMessage(cIGZMessage2Standard *message);
 
 private:
 	void UpdateOccupantAura(cISC4Occupant *occupant, bool added);   // 0x0068ECF0
@@ -67,7 +55,7 @@ private:
 
 #pragma code_seg(".text$0068FA60")
 // Handles the messages the aura simulator listens to.
-bool cSC4AuraSimulator_0068FA60::DoMessage(cIGZMessage2Standard_0068FA60 *message)
+bool cSC4AuraSimulator_0068FA60::DoMessage(cIGZMessage2Standard *message)
 {
 	const uint32_t type = message->GetType();
 	switch (type)

@@ -1,5 +1,5 @@
 #include "cISC4BuildingOccupant.h"
-struct cSC4Occupant { virtual void q0(); bool QueryInterface(unsigned id, void **pp); };
+#include "cSC4Occupant.h"
 struct cSC4BuildingOccupant : public cISC4BuildingOccupant, public cSC4Occupant {
 	virtual bool QueryInterface(unsigned id, void **pp);
 	virtual unsigned AddRef();

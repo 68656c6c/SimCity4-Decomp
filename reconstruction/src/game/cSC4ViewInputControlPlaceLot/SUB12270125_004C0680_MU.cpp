@@ -14,6 +14,7 @@
 #include "cISC4Occupant.h"
 #include "cIGZBuffer.h"
 #include "cIGZGraphicSystem.h"
+#include "cISC4ResidentialSimulator.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
@@ -101,23 +102,6 @@ public:
 	virtual void vfn_0x50_004C0680();
 	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x54
 };
-class cISC4ResidentialSimulator_004C0680
-{
-public:
-	virtual void vfn_0x00_004C0680(); virtual void vfn_0x04_004C0680(); virtual void vfn_0x08_004C0680(); virtual void vfn_0x0C_004C0680();
-	virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680(); virtual void vfn_0x18_004C0680(); virtual void vfn_0x1C_004C0680();
-	virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680(); virtual void vfn_0x2C_004C0680();
-	virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680(); virtual void vfn_0x3C_004C0680();
-	virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680(); virtual void vfn_0x4C_004C0680();
-	virtual void vfn_0x50_004C0680(); virtual void vfn_0x54_004C0680(); virtual void vfn_0x58_004C0680(); virtual void vfn_0x5C_004C0680();
-	virtual void vfn_0x60_004C0680(); virtual void vfn_0x64_004C0680(); virtual void vfn_0x68_004C0680(); virtual void vfn_0x6C_004C0680();
-	virtual void vfn_0x70_004C0680(); virtual void vfn_0x74_004C0680(); virtual void vfn_0x78_004C0680(); virtual void vfn_0x7C_004C0680();
-	virtual void vfn_0x80_004C0680(); virtual void vfn_0x84_004C0680(); virtual void vfn_0x88_004C0680(); virtual void vfn_0x8C_004C0680();
-	virtual void vfn_0x90_004C0680(); virtual void vfn_0x94_004C0680(); virtual void vfn_0x98_004C0680(); virtual void vfn_0x9C_004C0680();
-	virtual void vfn_0xA0_004C0680(); virtual void vfn_0xA4_004C0680(); virtual void vfn_0xA8_004C0680(); virtual void vfn_0xAC_004C0680();
-	virtual void vfn_0xB0_004C0680();
-	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0xB4
-};
 class cISC4CoverageHelper_004C0680
 {
 public:
@@ -202,7 +186,7 @@ struct cPreviewProp_004C0680
 };
 extern cISC4PropManager_004C0680 *DAT_00b43d10_004C0680;
 extern cISTETerrain *DAT_00b43cf4_004C0680;
-extern cISC4ResidentialSimulator_004C0680 *DAT_00b43da4_004C0680;
+extern cISC4ResidentialSimulator *DAT_00b43da4_004C0680;
 extern cISC4FireProtectionSimulator_004C0680 *DAT_00b43d78_004C0680;
 extern cISC4PoliceSimulator_004C0680 *DAT_00b43d98_004C0680;
 extern cISC4TrafficSimulator *DAT_00b43da8_004C0680;
@@ -280,7 +264,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::GetBuildingPreviewModel()
 				{
 					// (the original loads all three simulators here, before the occupant is asked for)
 					cISC4FireProtectionSimulator_004C0680 *fire = DAT_00b43d78_004C0680;
-					cISC4ResidentialSimulator_004C0680 *civic = DAT_00b43da4_004C0680;
+					cISC4ResidentialSimulator *civic = DAT_00b43da4_004C0680;
 					cISC4PoliceSimulator_004C0680 *police = DAT_00b43d98_004C0680;
 					cISC4Occupant *occupant = mBuilding->AsOccupant();
 					occupant->SetFlag(0x10);

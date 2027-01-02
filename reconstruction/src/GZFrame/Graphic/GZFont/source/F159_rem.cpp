@@ -5,9 +5,9 @@
 #include <string>
 #include "cIGZString.h"
 #include "cRZString.h"
+#include "cGZSndMgr.h"
 
 struct TNode;
-struct TIter { TNode *p; TIter(const TIter &o) : p(o.p) {} TIter(TNode *q) : p(q) {} };
 struct LNode { LNode *next; LNode *prev; void *data; };
 struct LHdr { LNode *next; };
 struct cNamed { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();

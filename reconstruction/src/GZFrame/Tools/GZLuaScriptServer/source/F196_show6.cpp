@@ -15,6 +15,7 @@ typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef 
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
+#include "cRZMessage2Standard.h"
 
 class cIGZService000005A4;
 template <class T, uint32_t iid, uint32_t srv>
@@ -32,20 +33,6 @@ public:
 	operator T *() const { return p; }
 };
 
-struct cRZMessage2Standard
-{
-	cRZMessage2Standard();
-	static void *operator new(unsigned int);
-	virtual bool qi(uint32_t, void **);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void v3(); virtual uint32_t v4(); virtual void SetType(uint32_t);
-	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-	virtual void SetData1(uint32_t);
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void SetData2(uint32_t);
-	uint32_t data[10];
-};
 typedef cRZMessage2Standard cMsgStd;
 struct cIWinMgr5 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;

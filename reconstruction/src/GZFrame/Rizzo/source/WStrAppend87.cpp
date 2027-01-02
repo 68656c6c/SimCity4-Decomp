@@ -4,9 +4,10 @@
 // generic (narrow) copy the compiler folded it into.
 #include <string>
 #include <algorithm>
+#include "cW16Alloc.h"
 typedef unsigned short u16;
 
-struct cW16Alloc { u16 *Allocate(unsigned n); };                 // 0x0049CAF0
+                 // 0x0049CAF0
 u16 *RZUninitializedCopyW(u16 *first, u16 *last, u16 *result);   // 0x0090E63C
 u16 *UninitializedCopyG(const u16 *first, const u16 *last, u16 *result);   // 0x00407A50
 void RZSTLFree(void *p);                                          // 0x0090CF63

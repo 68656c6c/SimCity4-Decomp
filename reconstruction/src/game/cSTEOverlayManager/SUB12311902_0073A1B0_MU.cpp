@@ -1,6 +1,7 @@
 #include <vector>
 #include <math.h>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 extern float DAT_00b4b3c8;                           // start value of the vectors
 
@@ -68,11 +69,7 @@ public:
 };
 #define SLOTS8(n) virtual void s##n##0() = 0; virtual void s##n##1() = 0; virtual void s##n##2() = 0; virtual void s##n##3() = 0; \
 	virtual void s##n##4() = 0; virtual void s##n##5() = 0; virtual void s##n##6() = 0; virtual void s##n##7() = 0;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	bool Intersect(const cRZRect &a, const cRZRect &b);   // 0x0048ED90
-};
+// cRZRect: 0x0048ED90
 struct cS3DRect
 {
 	float left, top, right, bottom;

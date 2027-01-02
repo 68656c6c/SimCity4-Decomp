@@ -12,6 +12,8 @@
 #include "cGZPersistResourceKey.h"
 #include "cISTETerrain.h"
 #include "SC4Rect.h"
+#include "cISC4City.h"
+#include "cISC4Lot.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
@@ -68,32 +70,10 @@ public:
 };
 
 struct tCapacity { float value; tCapacity(); tCapacity(const tCapacity &); };
-class cISC4Lot
-{
-public:
-	SLOTS16(slotA) SLOTS4(slotB) virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int GetFacing();   // +0x5C
-	SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE) virtual void vfn_0xF0();
-	virtual tCapacity GetOccupancy();   // +0xF4
-};
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
 
 struct cISC4AutomataControllerManager { char pad_0x00[8]; int owner; };
 
-class cISC4City
-{
-public:
-	SLOTS16(slotA) SLOTS16(slotB) virtual void vfn_0x80();
-	virtual cISC4LotManager *GetLotManager();             // +0x84
-	SLOTS4(slotC) virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual cISC4TrafficNetworkMap *GetTrafficNetwork();               // +0xA0
-	SLOTS4(slotE) virtual void vfn_0xB4(); virtual void vfn_0xB8();
-	virtual cISC4AutomataControllerManager *GetAutomataControllerManager();                     // +0xBC
-	SLOTS16(slotF) SLOTS4(slotG)
-	virtual cISC4ResidentialSimulator *GetResidentialSimulator();   // +0x110
-	SLOTS16(slotH) SLOTS4(slotI) SLOTS4(slotJ) SLOTS4(slotK) virtual void vfn_0x184();
-	virtual bool LocationIsInBounds(float x, float z);                        // +0x188
-};
 extern cISC4City *gpCity;   // 0x00B43CEC
 
 extern cISTETerrain *gpTerrain;   // 0x00B43CF4

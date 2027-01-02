@@ -20,25 +20,19 @@
 #include "cISC4Ordinance.h"
 #include "cISC4AdvisorSystem.h"
 #include "SC4MessageIDs.h"
+#include "cSC4CameraControl.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
 struct lua_State;
-
-
-
 
 // (the Mac build has GetAdvisor(id) at +0x1C; modelled below as a second view)
 extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 
 extern float gInvalidFloat;             // 0x00B207C8
 
-class cSC4CameraControl
-{
-public:
-	void SetViewTargetPosition(cS3DVector3 *pos);   // 0x007CD810
-	void SetZoom(float zoom);                       // 0x007CDC50
-};
+// cSC4CameraControl: 0x007CD810
+// cSC4CameraControl: 0x007CDC50
 
 class cISC4RendererI : public cIGZUnknown
 {
@@ -136,7 +130,6 @@ int __cdecl LUAExtension_camera_zoom(lua_State *L)
 	gAdviceMessageBox(&cRZString("game.LUAExtension_camera_zoom()"), &cRZString("'zoom_level' was not specified or valid range of zooms."));
 	return 0;
 }
-
 
 #pragma code_seg(".text$0040B330")
 int __cdecl LUAExtension_ordinance_description(lua_State *L)
@@ -239,7 +232,6 @@ int __cdecl LUAExtension_unlock_reward_building(lua_State *L)
 	}
 	return 0;
 }
-
 
 // ---- effects manager / tool and window extensions (stand-ins)
 struct sFxMsg
@@ -377,7 +369,6 @@ int __cdecl LUAExtension_window_query(lua_State *L)
 	}
 	return 0;
 }
-
 
 // ---- registration lists
 int __cdecl LUAExtension_trend_value(lua_State *L);   // 0x004097E0

@@ -3,6 +3,7 @@
 #include "cS3DTransform.h"
 #include "cGZPersistResourceKey.h"
 #include "SC4MessageIDs.h"
+#include "cRZMessage2Standard.h"
 
 class cIGZWin
 {
@@ -200,27 +201,13 @@ public:
 	virtual void vfn_0x8C_007B1900(); virtual void vfn_0x90_007B1900(); virtual void vfn_0x94_007B1900();
 	virtual cSC4Preferences_007B1900 *GetPreferences();   // +0x98
 };
-class cRZMessage2Standard_007B1900 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_007B1900();                          // 0x009134D6
-	static void *operator new(size_t size);         // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0C_007B1900();
-	virtual void vfn_0x10_007B1900();
-	virtual void SetType(uint32_t type);            // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1C_007B1900(); virtual void vfn_0x20_007B1900(); virtual void vfn_0x24_007B1900(); virtual void vfn_0x28_007B1900();
-	virtual void SetData1(uint32_t value);          // +0x2C
-private:
-	char pad_0x04[0x28];
-};
+// cRZMessage2Standard: 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 class cIGZMessageServer2_007B1900
 {
 public:
 	virtual void vfn_0x00_007B1900(); virtual void vfn_0x04_007B1900(); virtual void vfn_0x08_007B1900(); virtual void vfn_0x0C_007B1900();
-	virtual bool MessagePost(cRZMessage2Standard_007B1900 *message, int unused);   // +0x10
+	virtual bool MessagePost(cRZMessage2Standard *message, int unused);   // +0x10
 };
 class cIGZCheatCodeManager_007B1900
 {
@@ -346,7 +333,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		mCityIndex = region->GetCityIndex();
 		if (restoreView && mCityIndex != savedCityIndex)
 			restoreView = false;
-		cRZAutoRefCount<cRZMessage2Standard_007B1900> message(new cRZMessage2Standard_007B1900);
+		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
 		message->SetType(0x2a3ad653);
 		message->SetData1(1);
 		gMessageServer_007B1900->MessagePost(message, 0);
@@ -460,7 +447,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		cIGZMessageServer2_007B1900 *messageServer = gMessageServer_007B1900;
 		if (messageServer)
 		{
-			cRZAutoRefCount<cRZMessage2Standard_007B1900> ready_007B1900(new cRZMessage2Standard_007B1900);
+			cRZAutoRefCount<cRZMessage2Standard> ready_007B1900(new cRZMessage2Standard);
 			ready_007B1900->SetType(kSC4MessagePostRegionInit);
 			messageServer->MessagePost(ready_007B1900, 0);
 		}

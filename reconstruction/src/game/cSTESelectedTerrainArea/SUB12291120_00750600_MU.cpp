@@ -1,14 +1,8 @@
 // Fills the render states and the texture combiner used to draw selected terrain cells.
 
-class cSC4PackedRenderState_00750600
-{
-public:
-	void PackRenderState(bool lighting, bool depthWrite, bool cullFace, bool depthTest, bool blend, int textureCount,
-		bool alphaTest, int depthFunction, int sourceBlend, int destinationBlend, int alphaFunction,
-		float alphaReference, int firstEnvironment, int secondEnvironment);   // 0x007D2B50
+// cSC4PackedRenderState: 0x007D2B50
 
-	unsigned int state, mask;
-};
+#include "SC4DrawContext.h"
 
 struct cGDCombiner
 {
@@ -19,7 +13,7 @@ struct cGDCombiner
 };
 
 // No or one texture, each with depth function 3 and 4.
-extern cSC4PackedRenderState_00750600 gSelectionStates_00b4bda0_00750600[4];
+extern cSC4PackedRenderState gSelectionStates_00b4bda0_00750600[4];
 extern cGDCombiner gSelectionCombiner_00b0d6f0_00750600;
 extern bool gSelectionStatesReady_00b4bd8c_00750600;
 extern bool gSelectionStatesOpaque_00b4bd8d_00750600;

@@ -7,19 +7,13 @@
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cSCPropertyHelp.h"
 
 class cISCPropertyHolder;
-
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_004E9DA0;
 
 extern cISC4OccupantManager *DAT_00b43d0c_004E9DA0;
-
-class cSCPropertyHelp_004E9DA0
-{
-public:
-    static bool GetPropertyValue(const cISCPropertyHolder *holder, unsigned int id, unsigned int &out);
-};
 
 class cSC4AudioAmbienceManager_004E9DA0
 {
@@ -47,25 +41,25 @@ void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cIS
                 if (holder) {
                     unsigned int sound;
                     if (state == 0 || state == 5 || state == 6) {
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0x0a4c13cb, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0x0a4c13cb, sound))
                             RemoveOccupantSndInstance_004E9DA0(occupant, sound);
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0xca19d7ca, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0xca19d7ca, sound))
                             AddOccupantSndInstance_004E9DA0(occupant, sound, true);
                     }
                     if (state == 2 || state == 3) {
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0xca19d7ca, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0xca19d7ca, sound))
                             RemoveOccupantSndInstance_004E9DA0(occupant, sound);
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0x0a4c13cb, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0x0a4c13cb, sound))
                             AddOccupantSndInstance_004E9DA0(occupant, sound, true);
                     }
                     if (state == 4 || state == 1) {
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0x0a4c13cb, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0x0a4c13cb, sound))
                             RemoveOccupantSndInstance_004E9DA0(occupant, sound);
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0xca19d7ca, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0xca19d7ca, sound))
                             RemoveOccupantSndInstance_004E9DA0(occupant, sound);
                     }
                     if (state == 0 && condition == 1) {
-                        if (cSCPropertyHelp_004E9DA0::GetPropertyValue(holder, 0x4a4c132e, sound))
+                        if (cSCPropertyHelp::GetPropertyValue(holder, 0x4a4c132e, sound))
                             AddOccupantSndInstance_004E9DA0(occupant, sound, true);
                     }
                 }

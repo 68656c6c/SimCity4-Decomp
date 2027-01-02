@@ -3,9 +3,10 @@
 // out-of-line allocator and copy helpers).
 #include <string>
 #include <algorithm>
+#include "cW16Alloc.h"
 typedef unsigned short u16;
 
-struct cW16Alloc { u16 *Allocate(unsigned n); };            // 0x0049CAF0
+            // 0x0049CAF0
 u16 *RZUninitializedCopyW(u16 *first, u16 *last, u16 *result);  // 0x0090E63C
 void RZSTLFree(void *p);                                     // 0x0090CF63
 

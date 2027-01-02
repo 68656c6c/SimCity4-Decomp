@@ -6,13 +6,8 @@
 #include "cISC4ZoneManager.h"
 #include "SC4CellRegion.h"
 #include "cISC4Lot.h"
+#include "SC4Point.h"
 
-template <class T> struct SC4Point
-{
-	T x, y;
-	SC4Point() {}
-	SC4Point(T x_, T y_) : x(x_), y(y_) {}
-};
 // walks the cells of an area row by row; constructor, SetArea and Start as in the integrated 0x0060FC30
 class cScanningIterator
 {

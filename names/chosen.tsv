@@ -7472,3 +7472,6 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	006F0110	cSC4PowerSimulator_006F0110::Shutdown	cSC4PowerSimulator::Shutdown	cSC4PowerSimulator::Shutdown	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006F03B0	cSC4PowerSimulator_006F03B0::Init	cSC4PowerSimulator::Init	cSC4PowerSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006F0880	cSC4PowerSimulator_006F0880::Read	cSC4PowerSimulator::Read	cSC4PowerSimulator::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FD2A0	cSC4Airplane_004FD2A0::SetCallNumber	cSC4Airplane::SetCallNumber	cSC4Airplane::SetCallNumber	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006FEA50	cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForSchools	cSC4ResidentialSimulator::GetGlobalAutoBudgetForSchools	cSC4ResidentialSimulator::GetGlobalAutoBudgetForSchools	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006FEA70	cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForHospitals	cSC4ResidentialSimulator::GetGlobalAutoBudgetForHospitals	cSC4ResidentialSimulator::GetGlobalAutoBudgetForHospitals	both Mac pairings	certain	0.980	4.cf51.3

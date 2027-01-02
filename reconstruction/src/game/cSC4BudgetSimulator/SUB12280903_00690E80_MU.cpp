@@ -2,35 +2,11 @@
 #include <set>
 #include "cISC4DepartmentBudget.h"
 #include "SC4MessageIDs.h"
+#include "cRZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
 
-class cRZMessage2Standard_00690E80
-{
-public:
-    cRZMessage2Standard_00690E80();                // 0x009134D6
-    static void* operator new(unsigned int size);   // 0x009133DA
-
-    virtual bool QueryInterface(uint32_t riid, void** ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual void SetType(uint32_t type);  // +0x14
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void SetData1(int value);     // +0x2c
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void SetData2(int value);     // +0x40
-    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-    virtual void SetData3(int value);     // +0x54
-
-    char pad_0x04[0x2c - 4];
-};
-
-class cIGZMessageServer2_00690E80
-{
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual bool MessagePost(cRZMessage2Standard_00690E80* message, bool flag);   // +0x10
-};
+// cRZMessage2Standard: 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 
 struct sBudgetGroup_00690E80
 {
@@ -57,7 +33,7 @@ public:
     std::map<uint32_t, sBudgetGroup_00690E80> groups;
 };
 
-extern cIGZMessageServer2_00690E80* DAT_00b43ccc_00690E80;
+extern cIGZMessageServer2* DAT_00b43ccc_00690E80;
 
 // Adds up the budgets of a group's departments; tells the message server when a total has changed.
 #pragma code_seg(".text$00690E80")
@@ -85,7 +61,7 @@ void cSC4BudgetSimulator_00690E80::DoBudgetGroupChanged(uint32_t groupId)
             group.expenses = expenses;
             group.income = income;
             int newIncome = (int)income;
-            cRZMessage2Standard_00690E80* message = new cRZMessage2Standard_00690E80;
+            cRZMessage2Standard* message = new cRZMessage2Standard;
             message->AddRef();
             message->SetType(kSC4MessageBudgetGroupChanged);
             message->SetData1(groupId);

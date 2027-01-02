@@ -1,12 +1,7 @@
 // Sets the texture matrix of a stage (on the device when it is stage 0 or multitexturing is available) and
 // keeps a copy for stage 1. (The class is not known here, its code lies next to SC4DrawContext.)
 #include "cIGZGDriver.h"
-struct cS3DVector4_007D4340
-{
-	cS3DVector4_007D4340 &operator=(const cS3DVector4_007D4340 &src) { x = src.x; y = src.y; z = src.z; w = src.w; return *this; }
-
-	float x, y, z, w;
-};
+#include "cSTEOverlayManager.h"
 
 struct cS3DMatrix_007D4340
 {
@@ -20,7 +15,7 @@ struct cS3DMatrix_007D4340
 		return *this;
 	}
 
-	cS3DVector4_007D4340 rows[4];
+	cS3DVector4 rows[4];
 };
 
 struct tDriverCaps_007D4340

@@ -9,16 +9,11 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cRZString.h"
+#include "cIGZFont.h"
 
 bool RZSplitString(const char *text, uint32_t length, char separator, cRZString *fields, uint32_t *count);   // 0x00910BD3
 
-class cIGZFont : public cIGZUnknown   // TODO(layout): only the slot used here
-{
-public:
-	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
-	virtual uint32_t GetSize() = 0;   // +0x28
-};
+// cIGZFont: TODO(layout): only the slot used here
 
 typedef std::pair<cIGZFont *, uint32_t> tFontRef;   // instance, style
 typedef std::list<tFontRef> tFontRefList;

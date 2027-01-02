@@ -7,6 +7,7 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4VisualEffect.h"
+#include "cIS3DModelInstance.h"
 
 #pragma intrinsic(sin, cos, sqrt)
 
@@ -158,13 +159,6 @@ struct cS3DTransform
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cIS3DModelInstance
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 // the interface with the ID 0xA818EDD8 of an animated model; its unknown is a virtual base
 class cIS3DModelInstanceAnimated : public virtual cIGZUnknown
 {

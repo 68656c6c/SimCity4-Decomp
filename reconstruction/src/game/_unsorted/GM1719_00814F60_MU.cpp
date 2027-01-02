@@ -13,6 +13,7 @@
 #include "cRZFile.h"
 #include "cRZURL.h"
 #include "cRZINetSocketAddress.h"
+#include "cRZMessage2Standard.h"
 
 class cRZThread
 {
@@ -49,36 +50,8 @@ private:
 	char pad_0x04[0x5c];
 };
 
-class cRZMessage2Standard : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard();                         // 0x009134D6
-	static void *operator new(unsigned int size);  // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);           // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);          // +0x2c
-	virtual void SetVoid1(void *data);             // +0x30
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);          // +0x40
-	virtual void SetVoid2(void *data);             // +0x44
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);          // +0x54
-	virtual void SetVoid3(void *data);             // +0x58
-	char pad_0x04[0x2c - 4];
-};
+// cRZMessage2Standard: 0x009134D6
+// cRZMessage2Standard: 0x009133DA
 
 class cIGZMessageTarget : public cIGZUnknown
 {

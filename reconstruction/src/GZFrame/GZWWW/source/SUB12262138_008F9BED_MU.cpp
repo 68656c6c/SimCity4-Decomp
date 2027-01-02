@@ -7,6 +7,7 @@
 #include "cRZCriticalSection.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 
@@ -45,33 +46,7 @@ public:
 	virtual void vfn_0x7c_008F9BED() = 0;
 };
 
-class cRZSystemService_008F9BED : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_008F9BED(uint32_t id, int32_t priority);   // 0x0091DE0F
-	virtual ~cRZSystemService_008F9BED();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t dwServiceId);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool bRunning);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0c
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
+// cRZSystemService: 0x0091DE0F
 
 // one document request (0x50 bytes; layout as in the integrated LoadDocument, 0x008F833D)
 struct cWWWJob_008F9BED
@@ -135,7 +110,7 @@ public:
 	char pad_0x04[0x48];
 };
 
-class cGZWWWSystem_008F9BED : public cIGZMessageTarget2, public cIGZWWWSystem_008F9BED, public cRZSystemService_008F9BED
+class cGZWWWSystem_008F9BED : public cIGZMessageTarget2, public cIGZWWWSystem_008F9BED, public cRZSystemService
 {
 public:
 	cGZWWWSystem_008F9BED();
@@ -208,7 +183,7 @@ private:
 
 #pragma code_seg(".text$008F9BED")
 cGZWWWSystem_008F9BED::cGZWWWSystem_008F9BED()
-	: cRZSystemService_008F9BED(0x449b1939, 0),
+	: cRZSystemService(0x449b1939, 0),
 	  isInitialized_008F9BED(false),
 	  field_0x28_008F9BED(0),
 	  nextJobID_008F9BED(1),

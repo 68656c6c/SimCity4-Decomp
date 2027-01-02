@@ -3,24 +3,11 @@
 #include "cISC4City.h"
 #include "cISC4DisasterLayer.h"
 #include "cISTETerrain.h"
+#include "cSC4CameraControl.h"
+#include "cSC43DRender.h"
 
-class cSC4CameraControl_00577810
-{
-public:
-	bool SetViewTargetPosition(const cS3DVector3 &position);   // 0x007CD810
-	bool SetZoom(float zoom);                       // 0x007CDC50
-	char pad_0x000[0x108];
-	int zoom;                                       // +0x108
-};
-class cSC43DRender_00577810
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual cSC4CameraControl_00577810 *GetCameraControl();  // +0x40
-};
+// cSC4CameraControl: 0x007CD810
+// cSC4CameraControl: 0x007CDC50
 struct cGamePreferences_00577810
 {
 	char pad_0x000[0x4bc];
@@ -34,7 +21,7 @@ public:
 };
 extern cISC4City *gCity_00B43CEC_00577810;
 extern cISTETerrain *gTerrain_00B43CF4_00577810;
-extern cSC43DRender_00577810 *g3DRender_00B43DD0_00577810;
+extern cSC43DRender *g3DRender_00B43DD0_00577810;
 extern cSC4App_00577810 *gApp_00B43CC4_00577810;
 
 struct cDisasterLocation_00577810
@@ -96,7 +83,7 @@ bool cSC4DisasterLayer_00577810::GoToNextDisaster()
 		gCity_00B43CEC_00577810->CellCenterToPosition(x, z, position.x, position.z);
 		position.y = gTerrain_00B43CF4_00577810->GetAltitude(position.x, position.z);
 		cS3DVector3 target(position);
-		cSC4CameraControl_00577810 *camera = g3DRender_00B43DD0_00577810->GetCameraControl();
+		cSC4CameraControl *camera = g3DRender_00B43DD0_00577810->GetCameraControl();
 		if (camera)
 		{
 			camera->SetViewTargetPosition(target);

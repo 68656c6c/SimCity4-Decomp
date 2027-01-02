@@ -4,6 +4,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZWinTextEdit.h"
 
 template <int N> struct Idx_009C04FE {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009C04FE<N>) = 0; };
@@ -27,12 +28,6 @@ struct cGZWin : FillOn_009C04FE<cGZWinSlot144_009C04FE, 7>
 	uint8_t pad_0x50[0xD8 - 0x50];
 };
 
-class cIGZWinTextEdit_009C04FE : public Fill<49>
-{
-public:
-	virtual bool SetText(const char *source, uint32_t length, bool notify) = 0;   // slot 49
-};
-
 // (one step of the undo or redo history; element type not known)
 struct cTextEditStepVector_009C04FE
 {
@@ -41,7 +36,7 @@ struct cTextEditStepVector_009C04FE
 	void clear() { erase(start, finish); }
 };
 
-class cGZWinTextEdit_009C04FE : public cGZWin, public cIGZWinTextEdit_009C04FE
+class cGZWinTextEdit_009C04FE : public cGZWin, public cIGZWinTextEdit
 {
 public:
 	virtual void vfn_0x260_009C04FE() = 0;    // slot 152
@@ -173,7 +168,7 @@ bool cGZWinTextEdit_009C04FE::SetText(const char *source, uint32_t length, bool 
 	undoSteps.clear();
 	redoSteps.clear();
 	if (notify)
-		SendMsg(parent, 0x9B1552D8, reinterpret_cast<uint32_t>(static_cast<cIGZWinTextEdit_009C04FE *>(this)), 0, 0);
+		SendMsg(parent, 0x9B1552D8, reinterpret_cast<uint32_t>(static_cast<cIGZWinTextEdit *>(this)), 0, 0);
 	return true;
 }
 #pragma code_seg()

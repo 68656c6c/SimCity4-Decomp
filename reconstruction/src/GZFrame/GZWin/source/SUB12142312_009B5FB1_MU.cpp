@@ -3,17 +3,9 @@
 #include "cGZGraph.h"
 #include "cIGZBuffer.h"
 #include "cIGZFont.h"
+#include "cElemA.h"
 
-struct cElemA
-{
-	uint8_t b0, b1;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemA &operator=(const cElemA &o);   // 0x009B974E
-};
+// cElemA: 0x009B974E
 
 // The classes derived from cGZGraph add an abstract interface at +0x22C: its own QueryInterface, AddRef and Release,
 // methods of its own, and some that repeat the virtuals of cGZGraph.

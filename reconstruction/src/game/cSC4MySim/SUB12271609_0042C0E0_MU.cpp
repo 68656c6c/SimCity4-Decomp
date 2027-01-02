@@ -8,6 +8,8 @@
 #include "cIGZLua5.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4MySim.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4City.h"
 
 // Not cRZString.h: with one more function in the class cl exchanges the two variables of the second loop of init_balloons
 // (0x0042C0E0, +0x1FB). 16 forms of the loop and of the header did not change that.
@@ -63,55 +65,7 @@ protected:
 
 // As cRZAutoRefCount.h, with a copy constructor and assignment: the balloon entries are copied into a vector.
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other) { return *this = other.p; }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
+// cRZAutoRefCount: for QueryInterface(): releases the current object first
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -146,18 +100,7 @@ public:
 extern cIGZMessageServer2_0042C0E0 *DAT_00b43ccc_0042C0E0;
 cIGZMessageServer2_0042C0E0 *GetAutomataMessageServer_0042C0E0();   // 0x00602600
 
-class cISC4City_0042C0E0
-{
-public:
-#define SLOTS4_0042C0E0(a) virtual void a##0(); virtual void a##4(); virtual void a##8(); virtual void a##c();
-	SLOTS4_0042C0E0(vfn_0x00_0042C0E0) SLOTS4_0042C0E0(vfn_0x01) SLOTS4_0042C0E0(vfn_0x02) SLOTS4_0042C0E0(vfn_0x03) SLOTS4_0042C0E0(vfn_0x04_0042C0E0) SLOTS4_0042C0E0(vfn_0x05)
-	SLOTS4_0042C0E0(vfn_0x06) SLOTS4_0042C0E0(vfn_0x07) SLOTS4_0042C0E0(vfn_0x08_0042C0E0) SLOTS4_0042C0E0(vfn_0x09) SLOTS4_0042C0E0(vfn_0x0a) SLOTS4_0042C0E0(vfn_0x0b)
-	SLOTS4_0042C0E0(vfn_0x0c_0042C0E0) SLOTS4_0042C0E0(vfn_0x0d) SLOTS4_0042C0E0(vfn_0x0e) SLOTS4_0042C0E0(vfn_0x0f) SLOTS4_0042C0E0(vfn_0x10_0042C0E0)
-	virtual void vfn_0x110_0042C0E0(); virtual void vfn_0x114_0042C0E0(); virtual void vfn_0x118_0042C0E0();
-	virtual void *GetMySimAgentSimulator();   // +0x11c
-#undef SLOTS4
-};
-extern cISC4City_0042C0E0 *DAT_00b43cec_0042C0E0;
+extern cISC4City *DAT_00b43cec_0042C0E0;
 
 class cISC4MySimBalloonAdvice_0042C0E0 : public cIGZUnknown   // iid 0x6b70e6d9
 {

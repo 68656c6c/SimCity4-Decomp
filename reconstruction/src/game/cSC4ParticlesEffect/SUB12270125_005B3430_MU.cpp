@@ -2,6 +2,7 @@
 #include "cS3DVector3.h"
 #include "cS3DMatrix3.h"
 #include "cS3DTransform.h"
+#include "cISC4ComponentEffect.h"
 
 // Value of a vector component that has not been set, as in the constructor of this class (matched 005B2B50)
 union tUnsetComponent_005B3430
@@ -30,20 +31,12 @@ struct ParticlesDescription_005B3430                      // reference-counted w
 	unsigned int flags;                  // +0x000
 	bool Flag(int bit) const { return (flags >> bit) & 1; }
 };
-class cISC4ComponentEffect_005B3430
-{
-public:
-	virtual void Start(int transition);
-	virtual void Stop_005B3430(int transition);
-	virtual void vfn_0x08_005B3430();
-	virtual void SetTransforms(const cS3DTransform &localTransform, const cS3DTransform &parentTransform);
-};
 class cEffectState_005B3430                       // second base (+0x04)
 {
 public:
 	virtual void vfn_0x00_005B3430();
 };
-class cSC4ParticlesEffect_005B3430 : public cISC4ComponentEffect_005B3430, public cEffectState_005B3430
+class cSC4ParticlesEffect_005B3430 : public cISC4ComponentEffect, public cEffectState_005B3430
 {
 public:
 	virtual void SetTransforms(const cS3DTransform &localTransform, const cS3DTransform &parentTransform);

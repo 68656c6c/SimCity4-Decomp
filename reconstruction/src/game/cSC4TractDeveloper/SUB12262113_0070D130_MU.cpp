@@ -8,17 +8,12 @@
 #include <algorithm>
 #include "cISC4Simulator.h"
 #include "gzcom.h"
+#include "cRZDate.h"
 
 class cIGZDate;
 class cISC4LotConfiguration_0070D130;
 
-class cRZDate_0070D130
-{
-public:
-	cRZDate_0070D130(const cIGZDate &date);   // 0x009126F3
-	virtual void NameOfDayString_0070D130(void *out, uint32_t format) const;
-	uint32_t dateCode;
-};
+// cRZDate: 0x009126F3
 class cSimGridUint16_0070D130 : public cIGZUnknown
 {
 public:
@@ -295,7 +290,7 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 	mChanged = false;
 	{
 		// own block: the date shares its stack slot with the fill vector below
-		cRZDate_0070D130 today_0070D130(*DAT_00b43d5c_0070D130->GetSimDate());
+		cRZDate today_0070D130(*DAT_00b43d5c_0070D130->GetSimDate());
 		mAttemptDate = today_0070D130.dateCode;
 	}
 	mAttemptType = type;

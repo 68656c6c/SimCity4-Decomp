@@ -8,13 +8,9 @@
 #include "cIGZBuffer.h"
 #include "cIGZFramework.h"
 #include "cIGZGDriver.h"
+#include "cIGZGBufferRegionExtension.h"
 
 // interface ID 0xE69BFE2A (this driver's version returns the image)
-class cIGZGSnapshotExtension : public cIGZUnknown
-{
-public:
-	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *reuse) = 0;
-};
 
 // the service whose slot 12 is called around the test
 class cIGZGfxSvc_008D2320 : public cIGZUnknown

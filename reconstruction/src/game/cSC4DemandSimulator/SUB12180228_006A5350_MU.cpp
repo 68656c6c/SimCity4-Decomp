@@ -1,29 +1,14 @@
 #include <map>
 #include "cISC4Demand.h"
 #include "cISCPropertyHolder.h"
+#include "cIGZVariant.h"
 
 typedef unsigned int uint32_006A5350;
 
 // cIGZVariant: GetCount at +0x10, RefUint32 at +0x19c
-struct cIGZVariant_006A5350_006A5350 {
-    virtual void vfn_0x00_006A5350(); virtual void vfn_0x04_006A5350(); virtual void vfn_0x08_006A5350(); virtual void vfn_0x0c_006A5350();
-    virtual uint32_006A5350 GetCount();
-
-#define VFN_006A5350(n) virtual void vfn_0x##n();
-    VFN_006A5350(14) VFN_006A5350(18) VFN_006A5350(1c) VFN_006A5350(20) VFN_006A5350(24) VFN_006A5350(28) VFN_006A5350(2c) VFN_006A5350(30) VFN_006A5350(34) VFN_006A5350(38) VFN_006A5350(3c)
-    VFN_006A5350(40) VFN_006A5350(44) VFN_006A5350(48) VFN_006A5350(4c) VFN_006A5350(50) VFN_006A5350(54) VFN_006A5350(58) VFN_006A5350(5c) VFN_006A5350(60) VFN_006A5350(64) VFN_006A5350(68) VFN_006A5350(6c)
-    VFN_006A5350(70) VFN_006A5350(74) VFN_006A5350(78) VFN_006A5350(7c) VFN_006A5350(80) VFN_006A5350(84) VFN_006A5350(88) VFN_006A5350(8c) VFN_006A5350(90) VFN_006A5350(94) VFN_006A5350(98) VFN_006A5350(9c)
-    VFN_006A5350(a0) VFN_006A5350(a4) VFN_006A5350(a8) VFN_006A5350(ac) VFN_006A5350(b0) VFN_006A5350(b4) VFN_006A5350(b8) VFN_006A5350(bc) VFN_006A5350(c0) VFN_006A5350(c4) VFN_006A5350(c8) VFN_006A5350(cc)
-    VFN_006A5350(d0) VFN_006A5350(d4) VFN_006A5350(d8) VFN_006A5350(dc) VFN_006A5350(e0) VFN_006A5350(e4) VFN_006A5350(e8) VFN_006A5350(ec) VFN_006A5350(f0) VFN_006A5350(f4) VFN_006A5350(f8) VFN_006A5350(fc)
-    VFN_006A5350(100) VFN_006A5350(104) VFN_006A5350(108) VFN_006A5350(10c) VFN_006A5350(110) VFN_006A5350(114) VFN_006A5350(118) VFN_006A5350(11c) VFN_006A5350(120) VFN_006A5350(124) VFN_006A5350(128) VFN_006A5350(12c)
-    VFN_006A5350(130) VFN_006A5350(134) VFN_006A5350(138) VFN_006A5350(13c) VFN_006A5350(140) VFN_006A5350(144) VFN_006A5350(148) VFN_006A5350(14c) VFN_006A5350(150) VFN_006A5350(154) VFN_006A5350(158) VFN_006A5350(15c)
-    VFN_006A5350(160) VFN_006A5350(164) VFN_006A5350(168) VFN_006A5350(16c) VFN_006A5350(170) VFN_006A5350(174) VFN_006A5350(178) VFN_006A5350(17c) VFN_006A5350(180) VFN_006A5350(184) VFN_006A5350(188) VFN_006A5350(18c)
-    VFN_006A5350(190) VFN_006A5350(194) VFN_006A5350(198)
-    virtual uint32_006A5350 *RefUint32();
-};
 struct cISCProperty {
     virtual void vfn_0x00_006A5350(); virtual void vfn_0x04_006A5350(); virtual void vfn_0x08_006A5350(); virtual void vfn_0x0c_006A5350(); virtual void vfn_0x10_006A5350();
-    virtual cIGZVariant_006A5350_006A5350 *GetPropertyValue();
+    virtual cIGZVariant *GetPropertyValue();
 };
 
 bool __cdecl FUN_005fd480_006A5350(cISCPropertyHolder *, uint32_006A5350, uint32_006A5350 *);
@@ -81,7 +66,7 @@ void cSC4DemandSimulator_006A5350_006A5350::CreateDemandFromExemplar(uint32_006A
 
 #define PCT_LOOP_006A5350(PROP, BASE) \
     if (cISCProperty *prop = props->GetProperty(PROP)) { \
-        cIGZVariant_006A5350_006A5350 *var = prop->GetPropertyValue(); \
+        cIGZVariant *var = prop->GetPropertyValue(); \
         uint32_006A5350 *data = var->RefUint32(); \
         uint32_006A5350 count = var->GetCount(); \
         for (uint32_006A5350 i = 0; i < count; ++i) { \
@@ -97,7 +82,7 @@ void cSC4DemandSimulator_006A5350_006A5350::CreateDemandFromExemplar(uint32_006A
     }
 #define ONE_LOOP_006A5350(PROP, BASE) \
     if (cISCProperty *prop = props->GetProperty(PROP)) { \
-        cIGZVariant_006A5350_006A5350 *var = prop->GetPropertyValue(); \
+        cIGZVariant *var = prop->GetPropertyValue(); \
         uint32_006A5350 *data = var->RefUint32(); \
         uint32_006A5350 count = var->GetCount(); \
         for (uint32_006A5350 i = 0; i < count; ++i) { \
