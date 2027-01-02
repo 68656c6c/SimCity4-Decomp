@@ -1,72 +1,37 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-extern "C" double sqrt(double);
-#pragma intrinsic(sqrt)
-struct IDis_00426330 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void SetPos(float x, float z);
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void SetSize(int s); };
-struct IGZCOM_00426330 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(unsigned a, unsigned b, void **p); };
-IGZCOM_00426330 *GZCOM();
-struct ICity_00426330 { V64 V16 V16 V1 virtual void ToWorld(int x, int z, float *wx, float *wz); };
-extern ICity_00426330 *DAT_00b43cec_00426330;
-struct IOwner_00426330 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void Notify(unsigned id, IDis_00426330 *d); };
-struct DisPtr_00426330 {
-    IDis_00426330 *p;
-    __forceinline void **AsPP() { if (p) { IDis_00426330 *t = p; p = 0; t->Release(); } return (void **)&p; }
-};
-struct MySim_00426330 {
-    char pad_u1[8]; int i8; char pad_0xc[0x18 - 0xc]; float f18; int p1c; float f20;
-    void DoDisaster(unsigned type, int x, int z);
-};
+#include <math.h>
+#include "cIGZCOM.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4City.h"
+#include "cSC4MySim.h"
+
+cIGZCOM *GZCOM();
+extern cISC4City *gCity;   // 0x00B43CEC
+
 #pragma code_seg(".text$00426330")
-void MySim_00426330::DoDisaster(unsigned type, int x, int z)
+void cSC4MySim::DoDisaster(uint32_t type, int32_t cellX, int32_t cellZ)
 {
-    if (!i8)
-    {
-        return;
-    }
-    if (type != 0xca380b06 && type != 0xc4c90997)
-    {
-        return;
-    }
-    DisPtr_00426330 d;
-    d.p = 0;
-    IGZCOM_00426330 *com = GZCOM();
-    void **pp = d.AsPP();
-    if (com->GetClassObject(0x6a26d049, 0x6a26d050, pp))
-    {
-        d.p->SetPos((float)x, (float)z);
-        float wx, wz;
-        DAT_00b43cec_00426330->ToWorld(x, z, &wx, &wz);
-        wx -= f18;
-        wz -= f20;
-        d.p->SetSize((int)sqrt(wx * wx + wz * wz));
-        if (type != 0xc4c90997)
-        {
-            if (type == 0xca380b06)
-            {
-                ((IOwner_00426330 *)((char *)this - 0xb0))->Notify(0x8ac11a9b, d.p);
-            }
-        }
-        else
-        {
-            ((IOwner_00426330 *)((char *)this - 0xb0))->Notify(0x2ac14492, d.p);
-        }
-    }
-    if (d.p)
-    {
-        d.p->Release();
-    }
+	if (!mState)
+		return;
+	if (type != 0xca380b06 && type != 0xc4c90997)
+		return;
+	cRZAutoRefCount<cISC4AdviceSubject> subject;
+	if (GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, subject.AsPPVoid()))
+	{
+		subject->SetLocation((float)cellX, (float)cellZ);
+		float x, z;
+		gCity->CellCenterToPosition(cellX, cellZ, x, z);
+		x -= mResidencePosition.x;
+		z -= mResidencePosition.z;
+		subject->SetData1((int32_t)sqrt(x * x + z * z));
+		switch (type)
+		{
+		case 0xca380b06:
+			PushEvent(0x8ac11a9b, subject);
+			break;
+		case 0xc4c90997:
+			PushEvent(0x2ac14492, subject);
+			break;
+		}
+	}
 }
 #pragma code_seg()
