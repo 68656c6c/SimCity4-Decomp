@@ -1,3 +1,6 @@
+#include "cGZPersistResourceKey.h"
+#include "cSC4FireProtectionSimulator.h"
+
 struct G41Q { virtual void f0(); virtual void AddRef(); bool QI(unsigned iid, void **out); };
 struct G41C { char unknown_0x00[0x20]; bool flag; int val; bool M(); };
 int __cdecl G41_823f0c();
@@ -24,8 +27,14 @@ bool G41C::M() {
   return true;
 }
 #pragma code_seg(".text$006AD5B0")
-bool __stdcall GetDispatchAutomataProperties_006AD5B0(int, int *a, int *b, int *c, int) {
-  *a = 0x4202; b[0] = 0; b[1] = 0; b[2] = 0; *c = 0x11882; return true;
+bool cSC4FireProtectionSimulator::GetDispatchAutomataProperties(const cISC4Occupant *, uint32_t &unknown2, cGZPersistResourceKey &key, uint32_t &unknown4, const cS3DVector3 &)
+{
+	unknown2 = 0x4202;
+	key.type = 0;
+	key.group = 0;
+	key.instance = 0;
+	unknown4 = 0x11882;
+	return true;
 }
 #pragma code_seg(".text$005EC330")
 void G41Vec::Destroy() {

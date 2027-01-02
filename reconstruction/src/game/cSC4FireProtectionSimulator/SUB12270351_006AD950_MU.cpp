@@ -1,45 +1,30 @@
-// Chance that the fire budgetSimulator strike: 1 - product of (1 - chance) over all budgetSimulator (names inferred).
-#include <list>
+// Chance that the stations strike: 1 - product of (1 - chance) over all of them.
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Occupant.h"
-#include "SC4Percentage.h"
-#include "cSC4ResponseCurve.h"
-extern SC4Percentage gNone_006AD950;      // 0xB49034
-extern SC4Percentage gFull_006AD950;      // 0xB0D28C
-class cSC4FireProtectionSimulator_006AD950
-{
-public:
-    char pad_0x00[0x74];
-    cISC4BudgetSimulator *budgetSimulator;
-    char pad_0x78[0x88 - 0x78];
-    std::list<cISC4Occupant *> occupants;
-    char pad_0x8c[0xa4 - 0x8c];
-    bool strike;
-    char pad_0xa5[0xb0 - 0xa5];
-    unsigned long type;
-    char pad_0xb4[0xf0 - 0xb4];
-    cSC4ResponseCurve curve;
-    SC4Percentage GetChanceOfStrike();
-};
+#include "cSC4FireProtectionSimulator.h"
+
+extern SC4Percentage gNoPercentage_00B49034;
+extern SC4Percentage gFullPercentage_00B0D28C;
+
 #pragma code_seg(".text$006AD950")
-SC4Percentage cSC4FireProtectionSimulator_006AD950::GetChanceOfStrike()
+SC4Percentage cSC4FireProtectionSimulator::GetChanceOfStrike()
 {
-    SC4Percentage chance = gNone_006AD950;
-    if (strike)
-        chance = gFull_006AD950;
-    else
-    {
-        for (std::list<cISC4Occupant *>::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
-        {
-            SC4Percentage strength = gFull_006AD950;
-            cISC4BudgetSimulator::BudgetItem info;
-            if (budgetSimulator->GetBudgetItemForPurpose((*it)->AsPropertyHolder(), type, info))
-                strength = info.funding;
-            float response = curve.GetOutputValue(strength.value * 100.0f);
-            strength.value = response * 0.01f;
-            chance.value = chance.value + strength.value - chance.value * strength.value;
-        }
-    }
-    return chance;
+	SC4Percentage chance = gNoPercentage_00B49034;
+	if (isOnStrike)
+		chance = gFullPercentage_00B0D28C;
+	else
+	{
+		for (SC4OccupantList::iterator it = stations.begin(), end = stations.end(); it != end; ++it)
+		{
+			SC4Percentage funding = gFullPercentage_00B0D28C;
+			cISC4BudgetSimulator::BudgetItem item;
+			if (budgetSimulator->GetBudgetItemForPurpose((*it)->AsPropertyHolder(), budgetPurpose, item))
+				funding = item.funding;
+			float response = strikeChanceCurve.GetOutputValue(funding.value * 100.0f);
+			funding.value = response * 0.01f;
+			chance.value = chance.value + funding.value - chance.value * funding.value;
+		}
+	}
+	return chance;
 }
 #pragma code_seg()

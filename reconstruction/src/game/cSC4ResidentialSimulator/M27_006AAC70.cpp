@@ -1,3 +1,5 @@
+#include "cSC4FireProtectionSimulator.h"
+
 unsigned char __fastcall FUN_006aac70(int arg1);
 unsigned int __fastcall FUN_006aaeb0(int arg1);
 unsigned long long __fastcall GetSecondaryInfoField(int arg1);
@@ -6,11 +8,7 @@ unsigned long long __fastcall FUN_006aaef0(int arg1);
 unsigned long long __fastcall FUN_006aaf00(int arg1);
 unsigned char __fastcall FUN_006aaf40(int arg1);
 unsigned int  FUN_006ac540();
-unsigned int  FUN_006acec0();
-void __fastcall FUN_006acf70(int arg1);
-int __fastcall FUN_006ada30(int arg1);
 unsigned int  FUN_006ae380();
-int FUN_006f6a70(...);
 
 #pragma code_seg(".text$006AAC70")
 unsigned char __fastcall FUN_006aac70(int arg1)
@@ -63,31 +61,22 @@ unsigned int  FUN_006ac540()
 }
 
 #pragma code_seg(".text$006ACEC0")
-unsigned int  FUN_006acec0()
+uint32_t cSC4FireProtectionSimulator::GetGZCLSID()
 {
-  return 0x2990c05a;
+	return 0x2990c05a;
 }
 
 #pragma code_seg(".text$006ACF70")
-void __fastcall FUN_006acf70(int arg1)
+void cSC4FireProtectionSimulator::DoDailySimulation(uint32_t date)
 {
-  *(unsigned int *)(arg1 + 0x98) = 0x3f800000;
-  FUN_006f6a70();
-  return;
+	adjustment = 1.0f;
+	cSC4ProtectionSimulator::DoDailySimulation(date);
 }
 
 #pragma code_seg(".text$006ADA30")
-int __fastcall FUN_006ada30(int arg1)
+uint32_t cSC4FireProtectionSimulator::GetFireStationCount()
 {
-  unsigned int *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (unsigned int *)**(unsigned int **)(arg1 + 0x88);
-      pu1 != *(unsigned int **)(arg1 + 0x88); pu1 = (unsigned int *)*pu1) {
-    i2 = i2 + 1;
-  }
-  return i2;
+	return stations.size();
 }
 
 #pragma code_seg(".text$006AE380")

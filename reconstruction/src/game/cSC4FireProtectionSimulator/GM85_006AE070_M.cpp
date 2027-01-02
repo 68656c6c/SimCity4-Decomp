@@ -1,19 +1,17 @@
-struct G85M_006AE070 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual unsigned A(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual unsigned B(); };
-struct G85P_006AE070 { void Handle_006ADDA0(); };
-struct G85_006AE070 {
-	char unknown_0x00[8];
-	bool Base_006F62C0(G85M_006AE070 *m);
-	bool DoMessage(G85M_006AE070 *m);
-};
+#include "cIGZMessage2Standard.h"
+#include "cSC4FireProtectionSimulator.h"
+
 #pragma code_seg(".text$006AE070")
-bool G85_006AE070::DoMessage(G85M_006AE070 *m)
+bool cSC4FireProtectionSimulator::DoMessage(cIGZMessage2 *message)
 {
-	if (!Base_006F62C0(m) && m->Type() == 0xc53d10aa) {
-		unsigned a = m->A();
-		unsigned b = m->B();
-		if (a == 0xe7e2c2db && b == 0x68f5524a)
-			((G85P_006AE070 *)((char *)this - 8))->Handle_006ADDA0();
+	cIGZMessage2Standard *standardMessage = static_cast<cIGZMessage2Standard *>(message);
+	if (!cSC4ProtectionSimulator::DoMessage(message) && standardMessage->GetType() == 0xc53d10aa)
+	{
+		uint32_t group = standardMessage->GetData1();
+		uint32_t instance = standardMessage->GetData2();
+		if (group == 0xe7e2c2db && instance == 0x68f5524a)
+			ReadSimulatorTunableValues();
 	}
-	return 1;
+	return true;
 }
 #pragma code_seg()
