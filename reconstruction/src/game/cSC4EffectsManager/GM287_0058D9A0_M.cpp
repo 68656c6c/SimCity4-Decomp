@@ -1,23 +1,19 @@
-struct G287_M_0058D9A0 {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
-    virtual void SetId(unsigned id);
-    G287_M_0058D9A0* Ctor_009134d6();
-};
-struct G287_Q_0058D9A0 {
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-    virtual void Post(G287_M_0058D9A0* m, int a);
-};
-extern G287_Q_0058D9A0* g_287q;
-void* __cdecl GlobalHeapAlloc_009133da(int n);
+#include "cSC4EffectsManager.h"
+#include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
+
+extern cIGZMessageServer2 *g_287q;
+
 #pragma code_seg(".text$0058D9A0")
-void G287_f()
+// Called by effectsTimer: the manager gets the message in DoMessage() and calls DoEffectsTick().
+void EffectsTickCallback(void *)
 {
-    G287_Q_0058D9A0* q = g_287q;
-    if (q) {
-        void* b = GlobalHeapAlloc_009133da(0x2c);
-        G287_M_0058D9A0* m = b ? ((G287_M_0058D9A0*)b)->Ctor_009134d6() : 0;
-        m->SetId(0x697d01ed);
-        q->Post(m, 0);
-    }
+	cIGZMessageServer2 *server = g_287q;
+	if (server)
+	{
+		cRZMessage2Standard *message = new cRZMessage2Standard;
+		message->SetType(0x697d01ed);
+		server->MessagePost(message, false);
+	}
 }
 #pragma code_seg()
