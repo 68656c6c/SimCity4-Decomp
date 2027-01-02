@@ -2,5 +2,5 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ?begin@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@2@XZ
-R ?_M_insert_overflow@?$vector@PAUId_698_00698050@@V?$allocator@PAUId_698_00698050@@@_STL@@@_STL@@IAEXPAPAUId_698_00698050@@ABQAU3@ABU__true_type@2@I_N@Z
+R ?begin@?$hashtable@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUcGZPersistResourceKey@@@_STL@@@2@@2@XZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z

@@ -2,6 +2,4 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
-R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
-R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z

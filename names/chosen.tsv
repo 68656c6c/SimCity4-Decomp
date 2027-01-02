@@ -7171,3 +7171,145 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	00A0FAA0	lib_A0FAA0_00A0FAA0_00A0FAA0	JPG_write	JPG_write	similar body	likely	0.946	4.cf51.3
 2027-01-02	00A102B0	lib_A102B0_00A102B0_00A102B0	JPG_info	JPG_info	similar body	likely	0.946	4.cf51.3
 2027-01-02	00A10640	lib_A10640_00A10640_00A10640	JPG_read	JPG_read	similar body	likely	0.946	4.cf51.3
+2027-01-02	004ADF50	OccGrid_004ADF50::Refresh_004ADF50	cSC4TrafficNetworkMap::InitializeTunnelPaths	cSC4TrafficNetworkMap::InitializeTunnelPaths	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004AE160	G184K_004AE160::F	cSC4TrafficNetworkMap::FindNetworkOccupant	cSC4TrafficNetworkMap::FindNetworkOccupant	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	004AE190	S004AE190_g1746_004AE190::F	cSC4TrafficNetworkMap::FindNetworkOccupant	cSC4TrafficNetworkMap::FindNetworkOccupant	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	004AE1D0	E331_004AE1D0::F	cSC4TrafficNetworkMap::GetAutomataCount	cSC4TrafficNetworkMap::GetAutomataCount	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	004AE200	cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge	cSC4TrafficNetworkMap::ChooseWeightedEdge	cSC4TrafficNetworkMap::ChooseWeightedEdge	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004AE350	G269C_004AE350::QI	cSC4TrafficNetworkMap::QueryInterface	cSC4TrafficNetworkMap::QueryInterface	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	004AE9E0	Map_004AE9E0::FUN_004AE9E0	cSC4TrafficNetworkMap::InitializeIntersectionEdge	cSC4TrafficNetworkMap::InitializeIntersectionEdge	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	004AEC70	Grid745_004AEC70::F	cSC4TrafficNetworkMap::CheckCellOccupancy	cSC4TrafficNetworkMap::CheckCellOccupancy	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004AF260	cSC4TrafficNetworkMap_004AF260::ConstrainVectorToNetworkTile	cSC4TrafficNetworkMap::ConstrainVectorToNetworkTile	cSC4TrafficNetworkMap::ConstrainVectorToNetworkTile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004AF630	cSC4TrafficNetworkMap_004AF630::GetRoadAltitude	cSC4TrafficNetworkMap::GetRoadAltitude	cSC4TrafficNetworkMap::GetRoadAltitude	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004AF970	G363B_004AF970::F	cSC4TrafficNetworkMap::FindNetworkOccupant	cSC4TrafficNetworkMap::FindNetworkOccupant	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	004AFA10	SH::F	cSC4TrafficNetworkMap::FindNetworkTile	cSC4TrafficNetworkMap::FindNetworkTile	64-bit Mac pair, by position only	open		4.cf51.3
+2027-01-02	004AFB10	FUN_004afb10	cSC4TrafficNetworkMap::ReleaseTileInfo		nothing	none		4.cf51.3
+2027-01-02	004AFB80	G225_004AFB80::Tick	cSC4TrafficNetworkMap::TickSingleIntersection	cSC4TrafficNetworkMap::TickSingleIntersection	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004AFC20	Net12::F	cSC4TrafficNetworkMap::InitializeIntersection	cSC4TrafficNetworkMap::InitializeIntersection	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	004AFCE0	cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo	cSC4TrafficNetworkMap::UpdateRoadNeighborInfo	cSC4TrafficNetworkMap::UpdateRoadNeighborInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004AFE50	cSC4TrafficNetworkMap_004AFE50::UpdateNetworkOccupancyInfo	cSC4TrafficNetworkMap::UpdateNetworkOccupancyInfo	cSC4TrafficNetworkMap::UpdateNetworkOccupancyInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004B01C0	G148_C_004B01C0::F	cSC4TrafficNetworkMap::DoAnimationTick	cSC4TrafficNetworkMap::DoAnimationTick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004B04F0	cSC4TrafficNetworkMap_004B04F0::HandleViewChanged	cSC4TrafficNetworkMap::HandleViewChanged	cSC4TrafficNetworkMap::HandleViewChanged	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004B0930	cSC4TrafficNetworkMap_004B0930::GetTrainJunctionPath	cSC4TrafficNetworkMap::GetTrainJunctionPath	cSC4TrafficNetworkMap::GetTrainJunctionPath	archive pair	likely	0.927	4.cf51.3
+2027-01-02	004B0990	cSC4TrafficNetworkMap_004B0990::ToggleTrainJunction	cSC4TrafficNetworkMap::ToggleTrainJunction	cSC4TrafficNetworkMap::ToggleTrainJunction	archive pair	likely	0.927	4.cf51.3
+2027-01-02	004B0A00	cSC4TrafficNetworkMap_004B0A00::SwitchStoplightStates	cSC4TrafficNetworkMap::SwitchStoplightStates	cSC4TrafficNetworkMap::SwitchStoplightStates	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004B0C10	cSC4TrafficNetworkMap_004B0C10::DoMessage	cSC4TrafficNetworkMap::DoMessage	cSC4TrafficNetworkMap::DoMessage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004B1110	cSC4TrafficNetworkMap_004B1110::SynchronizeSignals	cSC4TrafficNetworkMap::UpdateIntersectionTiming	cSC4TrafficNetworkMap::UpdateIntersectionTiming	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004B19A0	FUN_004b19a0	cSC4TrafficNetworkMap::ReleaseIntersectionProps		nothing	none		4.cf51.3
+2027-01-02	004B1B60	cSC4TrafficNetworkMap_004B1B60_004B1B60::GetTrainJunctionKeys	cSC4TrafficNetworkMap::GetTrainJunctionKeys	cSC4TrafficNetworkMap::GetTrainJunctionKeys	archive pair	likely	0.927	4.cf51.3
+2027-01-02	004B2640	Th_004B2640::F	cSC4TrafficNetworkMap::InitIntersectionProps	cSC4TrafficNetworkMap::InitIntersectionProps	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	004B2830	M::F	cSC4TrafficNetworkMap::UpdateIntersectionMap	cSC4TrafficNetworkMap::UpdateIntersectionMap	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	004B2A20	Cls_004B2A20::FUN_004b2a20	cSC4TrafficNetworkMap::GetSurroundingRoads	cSC4TrafficNetworkMap::GetSurroundingRoads	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	004B2D10	TS_004B2D10_004B2D10::F	cSC4TrafficNetworkMap::GetSurroundingRoads	cSC4TrafficNetworkMap::GetSurroundingRoads	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	004B2F70	cSC4TrafficNetworkMap_004B2F70::TickIntersections	cSC4TrafficNetworkMap::TickIntersections	cSC4TrafficNetworkMap::TickIntersections	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004B34A0	Mgr_4B34A0_004B34A0::Remove	cSC4TrafficNetworkMap::RemoveUnusableNetworkOccupant	cSC4TrafficNetworkMap::RemoveUnusableNetworkOccupant	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	004B3580	Mgr_004B3580_004B3580::ReleaseAll	cSC4TrafficNetworkMap::ClearUnusableRoadsMap	cSC4TrafficNetworkMap::ClearUnusableRoadsMap	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004B3B40	Grid4B3_004B3B40::Clear	cSC4TrafficNetworkMap::ClearNetworkTileInfo	cSC4TrafficNetworkMap::ClearNetworkTileInfo	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004B3CE0	S_3CE0_004B3CE0::F	cSC4TrafficNetworkMap::ClearTrainJunctionMap	cSC4TrafficNetworkMap::ClearTrainJunctionMap	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	004B4300	cSC4TrafficNetworkMap_004B4300::AddOccupant	cSC4TrafficNetworkMap::AddIntersection	cSC4TrafficNetworkMap::AddIntersection	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	004B44F0	cPathOwner_004B44F0_004B44F0::AddOccupant	cSC4TrafficNetworkMap::AddTrainJunction	cSC4TrafficNetworkMap::AddTrainJunction	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005053F0	cSC4AutomataManager_005053F0::Dispatch	cSC4AutomataManager::Dispatch	cSC4AutomataManager::Dispatch	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005073D0	G92X_005073D0::H	cSC4AutomataManager::AddAutomatonInternal	cSC4AutomataManager::AddAutomatonInternal	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	00507430	G71_00507430	cSC4AutomataManager::RemoveAutomatonInternal	cSC4AutomataManager::RemoveAutomatonInternal	archive pair, other name proposed	disputed	0.825	4.cf51.3
+2027-01-02	0050A740	G165_T_0050A740::Fn	cSC4AutomataManager::AdjustCountForAutomaton	cSC4AutomataManager::AdjustCountForAutomaton	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054D150	G113S_0054D150::IsTA	cSC4TrafficAutomataManager::IsTrafficAutomaton	cSC4TrafficAutomataManager::IsTrafficAutomaton	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0054D1A0	G44K::F	cSC4TrafficAutomataManager::IsTrainGroup	cSC4TrafficAutomataManager::IsTrainGroup	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	0054D210	G40Is	cSC4TrafficAutomataManager::IsElevatedTrainGroup		nothing	none		4.cf51.3
+2027-01-02	0054D230	F0054D230	cSC4TrafficAutomataManager::IsMonorailGroup		nothing	none		4.cf51.3
+2027-01-02	0054D260	G174_TA_0054D260::F	cSC4TrafficAutomataManager::IsOffscreenEntryEdge	cSC4TrafficAutomataManager::IsOffscreenEntryEdge	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054D300	G168_0054D300::F	cSC4TrafficAutomataManager::ChooseNetworkTypeForPathType	cSC4TrafficAutomataManager::ChooseNetworkTypeForPathType	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054D3C0	FUN_0054d3c0	cSC4TrafficAutomataManager::GetPathTypeForLayer	cSC4TrafficAutomataManager::GetPathTypeForLayer	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054D420	G142_0054D420::Get	cSC4TrafficAutomataManager::GetAutomataGroupForLayer	cSC4TrafficAutomataManager::GetAutomataGroupForLayer	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054D4A0	cSC4TrafficAutomataManager_0054D4A0::GetOccupantTripEdgeDensity	cSC4TrafficAutomataManager::GetOccupantTripEdgeDensity	cSC4TrafficAutomataManager::GetOccupantTripEdgeDensity	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054D560	G138_0054D560::F	cSC4TrafficAutomataManager::GetEdgeDensityCurve	cSC4TrafficAutomataManager::GetEdgeDensityCurve	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054D5C0	G194_0054D5C0::M	cSC4TrafficAutomataManager::GetMaxAutosPerSecond	cSC4TrafficAutomataManager::GetMaxAutosPerSecond	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054D630	G126T_0054D630::Fn_0054D630	cSC4TrafficAutomataManager::GetCommotionMultiplier	cSC4TrafficAutomataManager::GetCommotionMultiplier	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054D6C0	G144_0054D6C0::F	cSC4TrafficAutomataManager::GetDefaultPathType	cSC4TrafficAutomataManager::GetDefaultPathType	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054DD00	G85_0054DD00	cSC4TrafficAutomataManager::IsLayerVisible	cSC4TrafficAutomataManager::IsLayerVisible	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0054DD50	C_54DD50_0054DD50::F	cSC4TrafficAutomataManager::ChooseRandomModel	cSC4TrafficAutomataManager::ChooseRandomModel	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	0054DF40	G156T_0054DF40::F	cSC4TrafficAutomataManager::GetEdgeDensityMultiplier	cSC4TrafficAutomataManager::GetEdgeDensityMultiplier	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054DFB0	M54D_0054DFB0::F	cSC4TrafficAutomataManager::IsAutomatonOnscreen	cSC4TrafficAutomataManager::IsAutomatonOnscreen	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	0054EF00	TMgr_0054EF00::Spawn	cSC4TrafficAutomataManager::MaybeSpawnAutomaton	cSC4TrafficAutomataManager::MaybeSpawnAutomaton	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054F7B0	FUN_0054f7b0	cSC4TrafficAutomataManager::HandlePostCityInit	cSC4TrafficAutomataManager::HandlePostCityInit	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054F8A0	cSC4TrafficAutomataManager_0054F8A0::SpawnOccupantAutomaton	cSC4TrafficAutomataManager::SpawnOccupantAutomaton	cSC4TrafficAutomataManager::SpawnOccupantAutomaton	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0054FA10	cSC4TrafficAutomataManager_0054FA10::PopulateNetworkOccupantForCrimeLayer	cSC4TrafficAutomataManager::PopulateNetworkOccupantForCrimeLayer	cSC4TrafficAutomataManager::PopulateNetworkOccupantForCrimeLayer	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0054FBC0	Vm79_0054FBC0::Fn	cSC4TrafficAutomataManager::RecalculateLeaders	cSC4TrafficAutomataManager::RecalculateLeaders	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	005516C0	G149Mgr_005516C0_005516C0::Remove	cSC4TrafficAutomataManager::HandleRemoveOccupant	cSC4TrafficAutomataManager::HandleRemoveOccupant	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	00551A50	cSC4TrafficAutomataManager_00551A50::PopulateNetworkOccupant	cSC4TrafficAutomataManager::PopulateNetworkOccupant	cSC4TrafficAutomataManager::PopulateNetworkOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00552450	cSC4TrafficAutomataManager_00552450::GetDispatchDestinationPoint	cSC4TrafficAutomataManager::GetDispatchDestinationPoint	cSC4TrafficAutomataManager::GetDispatchDestinationPoint	archive pair of a later round	disputed	0.544	4.cf51.3
+2027-01-02	00552DE0	Spawner::Tick	cSC4TrafficAutomataManager::UpdateResponseList	cSC4TrafficAutomataManager::UpdateResponseList	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	005538D0	Mgr_553_005538D0::Add	cSC4TrafficAutomataManager::DispatchResponseAutomata	cSC4TrafficAutomataManager::DispatchResponseAutomata	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	005539A0	cSC4TrafficAutomataManager_005539A0::RecallAutomatonFromNetwork	cSC4TrafficAutomataManager::RecallAutomatonFromNetwork	cSC4TrafficAutomataManager::RecallAutomatonFromNetwork	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	006D5D80	G171_C_006D5D80::Chk	cSC4PathFinder::CheckDestinationCapacity	cSC4PathFinder::CheckDestinationCapacity	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006D5DF0	FUN_006d5df0	cSC4PathFinder::ParseTripLocation	cSC4PathFinder::ParseTripLocation	second 64-bit table, other name proposed	disputed		4.cf51.3
+2027-01-02	006D6000	F_006D6000	cSC4PathFinder::EdgeTo	cSC4PathFinder::EdgeTo	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006D6040	cSC4PathFinder::FillDistances	cSC4PathFinder::SetupDistanceTables	cSC4PathFinder::SetupDistanceTables	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006D6160	G65C_006D6160::Get	cSC4PathFinder::EstimateCost		nothing	none		4.cf51.3
+2027-01-02	006D6460	G17PQ::Update	TripNodePriorityQueue::UpdateNode	TripNodePriorityQueue::UpdateNode	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	006D6730	cSC4PathFinder_006D6730::ReleasePathNodes	cSC4PathFinder::ReleasePathNodes	cSC4PathFinder::ReleasePathNodes	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6780	cSC4PathFinder::UpdateNodeScores	cSC4PathFinder::RecalculateNodeScores	cSC4PathFinder::DoSuccessfulTrip	plain function, similar body, class fits neighbours	none		4.cf51.3
+2027-01-02	006D6BD0	C_006D6BD0::f_006D6BD0	TripNodeHashMap::~TripNodeHashMap		nothing	none		4.cf51.3
+2027-01-02	006D6CF0	cSC4PathFinder_006D6CF0::SetFlag	cSC4PathFinder::SetFlag	cSC4PathFinder::SetFlag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6D00	cSC4PathFinder_006D6CF0::ClearFlag	cSC4PathFinder::ClearFlag	cSC4PathFinder::ClearFlag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6D40	cSC4PathFinder_006D6CF0::SetDestinationFlag	cSC4PathFinder::SetDestinationFlag	cSC4PathFinder::SetDestinationFlag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6D60	cSC4PathFinder_006D6CF0::ClearDestinationFlag	cSC4PathFinder::ClearDestinationFlag	cSC4PathFinder::ClearDestinationFlag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6DB0	cSC4PathFinder_006D6CF0::ClearTravelTypeFlag	cSC4PathFinder::ClearTravelTypeFlag	cSC4PathFinder::ClearTravelTypeFlag	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6E00	cThing_006D6E00::Set	cSC4PathFinder::SetTrafficDensity	cSC4PathFinder::SetTrafficDensity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6E90	cSC4PathFinder_006D6CF0::GetTripLength	cSC4PathFinder::GetTripLength	cSC4PathFinder::GetTripLength	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D6EA0	cSC4PathFinder_006D6CF0::GetEndCell	cSC4PathFinder::GetEndCell	cSC4PathFinder::GetEndCell	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D78B0	cSC4PathFinder_006D78B0::Init	cSC4PathFinder::Init	cSC4PathFinder::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006D7960	cSC4PathFinder_006D7960::AtGoal	cSC4PathFinder::AtGoal	cSC4PathFinder::AtGoal	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006D7E50	cSC4PathFinder_006D7E50::RecalculateNodeScores	cSC4PathFinder::FindNearestStandardDest	cSC4PathFinder::RecalculateNodeScores	plain function, call order, class fits neighbours	none		4.cf51.3
+2027-01-02	006D8710	cPathFinder_006D8710::StorePath	cSC4PathFinder::DoSuccessfulTrip	cSC4PathFinder::DoSuccessfulTrip	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006E0100	FUN_006e0100	cSC4PoliceSimulator::StaticShutdown	cSC4PoliceSimulator::StaticShutdown	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006E01E0	F_006E01E0_006E01C0	cSC4PoliceSimulator::IsJail	cSC4PoliceSimulator::IsJail	interface header, the others name another slot	likely		4.cf51.3
+2027-01-02	006E0210	cSC4PoliceSimulator::GetDispatchAutomataProperties	cSC4PoliceSimulator::CanHandleDispatchType	cSC4PoliceSimulator::CanHandleDispatchType	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006E0220	F006E0220	cSC4PoliceSimulator::GetDispatchesAtStation	cSC4PoliceSimulator::GetDispatchesAtStation	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006E03F0	cSC4PoliceSimulator_006E03F0::Write	cSC4PoliceSimulator::Write	cSC4PoliceSimulator::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E04E0	cSC4PoliceSimulator_006E04E0::Read	cSC4PoliceSimulator::Read	cSC4PoliceSimulator::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E06E0	cSC4PoliceSimulator_006E06E0::CalculateJailEfficiency	cSC4PoliceSimulator::CalculateJailEfficiency	cSC4PoliceSimulator::CalculateJailEfficiency	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006E0780	cSC4PoliceSimulator_006E0780::BeginStrike	cSC4PoliceSimulator::BeginStrike	cSC4PoliceSimulator::BeginStrike	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E0A40	cSC4PoliceSimulator_006E0A40::GetJailCurrentUpkeepCost	cSC4PoliceSimulator::GetJailCurrentUpkeepCost	cSC4PoliceSimulator::GetJailCurrentUpkeepCost	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E0B30	cSC4PoliceSimulator_006E0B30::GetJailedPercentage	cSC4PoliceSimulator::GetJailedPercentage	cSC4PoliceSimulator::GetJailedPercentage	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006E0C50	Obj_006E0C50::Get	cSC4PoliceSimulator::ProtectionGetStationFunding	cSC4PoliceSimulator::ProtectionGetStationFunding	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	006E0D50	cSC4PoliceSimulator_006E0D50::ProtectionGetStationEffect	cSC4PoliceSimulator::ProtectionGetStationEffect	cSC4PoliceSimulator::ProtectionGetStationEffect	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E0E70	C6_006E0E70::F	cSC4PoliceSimulator::GetStationEfficiency	cSC4PoliceSimulator::GetStationEfficiency	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006E0F90	cSC4PoliceSimulator_006E0F90::GetChanceOfStrike	cSC4PoliceSimulator::GetChanceOfStrike	cSC4PoliceSimulator::GetChanceOfStrike	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006E10C0	C18_006E10C0::F	cSC4PoliceSimulator::GetChanceOfJailbreak	cSC4PoliceSimulator::GetChanceOfJailbreak	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006E11F0	G226_Police2_006E1190::End_006E11F0	cSC4PoliceSimulator::CheckForJailbreakEnd	cSC4PoliceSimulator::CheckForJailbreakEnd	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006E1240	P::F	cSC4PoliceSimulator::RecalculateCriminalStatistics	cSC4PoliceSimulator::RecalculateCriminalStatistics	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E1390	cSC4PoliceSimulator_006E1390::GetTotalDispatchCount	cSC4PoliceSimulator::GetTotalDispatchCount	cSC4PoliceSimulator::GetTotalDispatchCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E13F0	C20::F	cSC4PoliceSimulator::GetNearestStation	cSC4PoliceSimulator::GetNearestStation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E1570	cSC4PoliceSimulator_006E1570_006E1570::DoOccupantRemoved	cSC4PoliceSimulator::DoOccupantRemoved	cSC4PoliceSimulator::DoOccupantRemoved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E1830	cSC4PoliceSimulator_006E1830::UpdateStrikingState	cSC4PoliceSimulator::UpdateStrikingState	cSC4PoliceSimulator::UpdateStrikingState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E1C90	cSC4PoliceSimulator_006E1C90::EndJailbreak	cSC4PoliceSimulator::EndJailbreak	cSC4PoliceSimulator::EndJailbreak	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E2570	S::F	cSC4PoliceSimulator::CheckForStrikeStartOrEnd	cSC4PoliceSimulator::CheckForStrikeStartOrEnd	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E2720	g29Make006E2720	CreatePoliceSimulator		nothing	none		4.cf51.3
+2027-01-02	006E2740	cSC4PoliceSimulator_006E2740::Init	cSC4PoliceSimulator::Init	cSC4PoliceSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E2920	cSC4PoliceSimulator_006E2920::DoMessage	cSC4PoliceSimulator::DoMessage	cSC4PoliceSimulator::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	007045A0	FUN_007045a0	cSC4TractDeveloper::GetGZCLSID	cSC4TractDeveloper::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	00704630	FUN_00704630	cSC4TractDeveloper::GetBoundingRect	cSC4TractDeveloper::GetBoundingRect	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00704770	FUN_00704770	cSC4TractDeveloper::CompareCandidateLots	cSC4TractDeveloper::CompareCandidateLots	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00704C00	cSC4TractDeveloper_00704C00::CheckConfiguration	cSC4TractDeveloper::IsLotConfigurationSuitable	cSC4TractDeveloper::IsLotConfigurationSuitable	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	007055B0	S_007055B0_007055B0::F	cSC4TractDeveloper::FindExistingCapacity	cSC4TractDeveloper::FindExistingCapacity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00705E90	C705_00705E90::Find	cSC4TractDeveloper::GetLastSuccessfulBuild	cSC4TractDeveloper::GetLastSuccessfulBuild	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00705FA0	C70::Get	cSC4TractDeveloper::GetLastFailedBuild	cSC4TractDeveloper::GetLastFailedBuild	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00706BC0	cSC4TractDeveloper_00706BC0::UpdatePopulation	cSC4TractDeveloper::UpdatePopulation	cSC4TractDeveloper::UpdatePopulation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00707240	Lot_00707240::Assign_00707240	CandidateLot::operator=	CandidateLot::operator=	plain function, similar body, class cannot be checked	open		4.cf51.3
+2027-01-02	00707470	cSC4TractDeveloper_00707470::SetActiveStyles	cSC4TractDeveloper::SetActiveStyles	cSC4TractDeveloper::SetActiveStyles	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00707FB0	cLotCollector_00707FB0::CollectLots	cSC4TractDeveloper::ListExistingLots	cSC4TractDeveloper::ListExistingLots	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00709200	cSC4TractDeveloper_00709200::Decline	cSC4TractDeveloper::Decline	cSC4TractDeveloper::Decline	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070B210	cSC4TractDeveloper_0070B210::Shutdown	cSC4TractDeveloper::Shutdown	cSC4TractDeveloper::Shutdown	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070C840	FUN_0070c840	cSC4TractDeveloper::GetActiveStyles	cSC4CitySituationAdvice::GetEvadeList	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	0070C850	cSC4TractDeveloper_0070C850::IsUsingAllStylesAtOnce	cSC4TractDeveloper::IsUsingAllStylesAtOnce	cSC4TractDeveloper::IsUsingAllStylesAtOnce	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070C860	cSC4TractDeveloper_0070C850::UseAllStylesAtOnce	cSC4TractDeveloper::UseAllStylesAtOnce	cSC4TractDeveloper::UseAllStylesAtOnce	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070C880	cThing_0070C880::Set	cSC4TractDeveloper::SetYearsBetweenStyleChanges	cSC4TractDeveloper::SetYearsBetweenStyleChanges	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070C8D0	cSC4TractDeveloper_0070C8D0::GetCurrentStyle	cSC4TractDeveloper::GetCurrentStyle	cSC4TractDeveloper::GetCurrentStyle	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0070CAA0	g29Make0070CAA0	CreateTractDeveloper		nothing	none		4.cf51.3
+2027-01-02	0070CFA0	Mgr74_0070CFA0::Update	cSC4TractDeveloper::RecordGrowthAttempt	cSC4TractDeveloper::RecordGrowthAttempt	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0070F970	G14Tr::Nb	cSC4TrafficSimulator::GetTrafficNeighborConnection	cSC4TrafficSimulator::GetTrafficNeighborConnection	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	0071D020	cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips	cSC4TrafficSimulator::WorkOnReRouteTrips	cSC4TrafficSimulator::WorkOnReRouteTrips	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0071D440	cSC4TrafficSimulator_0071D440::WorkOnFullTrips	cSC4TrafficSimulator::WorkOnFullTrips	cSC4TrafficSimulator::WorkOnFullTrips	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077BEC0	cSC4SubBudgetWindow_0077BEC0::SetEmptyWindow	cSC4SubBudgetWindow::SetEmptyWindow	cSC4SubBudgetWindow::SetEmptyWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00786690	cSC4SubBudgetWindow_00786690::initIndividualBudget	cSC4SubBudgetWindow::initIndividualBudget	cSC4SubBudgetWindow::initIndividualBudget	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0078B120	cSC4SubBudgetWindow_0078B120::on_button_activated	cSC4SubBudgetWindow::on_button_activated	cSC4SubBudgetWindow::on_button_activated	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

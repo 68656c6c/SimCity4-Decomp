@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4PathFinder/M27_006D46F0.cpp placed at their original addresses (tools/check.py)
-S ?sTuning@?1??FindPath@cSC4PathFinder@@UAEHXZ@4UcWorkTuning@@A .bss$00B49B34
-S ?$S1@?1??FindPath@cSC4PathFinder@@UAEHXZ@4IA .bss$00B49B3C
+S ?sTuning@?1??FindPath@cSC4PathFinder@@UAE?AW4FindPathResult@cISC4PathFinder@@XZ@4UcWorkTuning@@A .bss$00B49B34
+S ?$S1@?1??FindPath@cSC4PathFinder@@UAE?AW4FindPathResult@cISC4PathFinder@@XZ@4IA .bss$00B49B3C
 R ??0cTimeLimit@@QAE@H@Z
 R ?IsOver@cTimeLimit@@QAE_NXZ
 R ??1cWorkTimer@@QAE@XZ

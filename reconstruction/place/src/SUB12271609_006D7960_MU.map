@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4PathFinder/SUB12271609_006D7960_MU.cpp placed at their original addresses (tools/check.py)
 R ?Contains@?$SC4Rect@H@@QBE_NHH@Z
-R ?IsInCity_006D7960@cSC4PathFinder_006D7960@@ABE_NHH@Z
+R ?IsInCity@cSC4PathFinder@@QBE_NHH@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ

@@ -4,8 +4,8 @@ R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cS3DVector3@@QAE@XZ
 R ??_7cRZCellMapBool@@6B@
-R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@_STL@@@_STL@@QAEXXZ
-R ??0?$list@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@1@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXXZ
+R ??0?$list@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@1@@Z
 R __real@3f800000
 R __real@40000000
 R __real@bf800000
