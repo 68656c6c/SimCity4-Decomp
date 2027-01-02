@@ -1,82 +1,61 @@
-#include <list>
-#define SLOT_(a,b) a##b
-#define SLOT(a,b) SLOT_(a,b)
-#define S1 virtual void SLOT(slot_,__COUNTER__)();
-#define S4 S1 S1 S1 S1
-#define S16 S4 S4 S4 S4
-struct Occupant_004B06F0 { int id; int b; };
-struct Side_004B06F0 { int type; bool blocked; float top; float mid; float base; };
-struct Cell_004B06F0 { Side_004B06F0 sides[4]; int pad[4]; std::list<Occupant_004B06F0> occupants; };
-struct CellNode_004B06F0 { CellNode_004B06F0 *next; int key; Cell_004B06F0 val; };
-struct CellIter_004B06F0 { CellNode_004B06F0 *cur; void *ht; };
-struct CellMap_004B06F0 {
-    char m;
-    CellIter_004B06F0 find(const int &key);
-};
-struct cISC4Occupant_004B06F0 { S16 S16 S16 S4 S4 S1 S1 S1 virtual void GetCell(int *x, int *z); };
-struct Grid_004B06F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual int *Lookup(cISC4Occupant_004B06F0 *o, unsigned char side, int a, int b);
-    char pad[0x28 - 4];
-    CellMap_004B06F0 cells;
-    char pad_0x29[0x60 - 0x29];
-    int minX, minZ, maxX, maxZ;
-    int CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out);
-};
-__forceinline void SideState_004B06F0(Side_004B06F0 &s, Cell_004B06F0 &c, int id, int &r)
+#include "cISC4NetworkOccupant.h"
+#include "cSC4TrafficNetworkMap.h"
+
+// What holds the automaton up: a train at a crossing that is not the automaton itself, or a light that is not green.
+__forceinline void CheckSide_004B06F0(cISC4TrafficNetworkMap::IntersectionInfo &side, cISC4TrafficNetworkMap::IntersectionArray &intersection, cSC4TrafficAutomaton *automaton, int32_t &result)
 {
-    if (s.type == 3)
-    {
-        if (c.occupants.empty())
-            r = 0;
-        else
-            r = (id == c.occupants.front().id) ? 0 : 3;
-    }
-    else if (!s.blocked)
-        r = s.type;
+	if (side.type == 3)
+	{
+		if (intersection.trains.empty())
+			result = 0;
+		else
+			result = automaton == intersection.trains.front() ? 0 : 3;
+	}
+	else if (!side.isOpen)
+		result = side.type;
 }
+
 #pragma code_seg(".text$004B06F0")
-int Grid_004B06F0::CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out)
+int32_t cSC4TrafficNetworkMap::CheckIntersection(cISC4NetworkOccupant *occupant, cSC4TrafficAutomaton *automaton, uint32_t pathKey, float &timeInState)
 {
-    int r = 0;
-    *out = 3.402823466e+38F;
-    if (obj)
-    {
-        int x, z;
-        obj->GetCell(&x, &z);
-        if (x >= minX && z >= minZ && x <= maxX && z <= maxZ)
-        {
-            if (side >= 4)
-                return 0;
-            int *p = Lookup(obj, side, 0, 0);
-            if (p)
-            {
-                int key = *p;
-                CellIter_004B06F0 it = cells.find(key);
-                if (it.cur)
-                {
-                    Side_004B06F0 &s = it.cur->val.sides[(unsigned char)((side + 2) % 4)];
-                    int t = s.type;
-                    if (t)
-                    {
-                        SideState_004B06F0(s, it.cur->val, id, r);
-                        if (t == 2)
-                        {
-                            if (!s.blocked)
-                            {
-                                *out = s.mid - s.base;
-                                return r;
-                            }
-                            *out = s.top - s.base;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return r;
+	int32_t result = 0;
+	timeInState = 3.402823466e+38F;
+	if (occupant)
+	{
+		int32_t x, z;
+		occupant->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
+		if (visibleCells.Contains(x, z))
+		{
+			uint8_t exitEdge = static_cast<uint8_t>(pathKey);
+			if (exitEdge >= 4)
+				return 0;
+			TileInfo *tile = GetTileInfoAtNeighborEdge(occupant, exitEdge, false, 0);
+			if (tile)
+			{
+				cISC4NetworkOccupant *neighbor = tile->occupant;
+				IntersectionMap::iterator it = intersections.find(neighbor);
+				if (it != intersections.end())
+				{
+					IntersectionArray &intersection = (*it).second;
+					IntersectionInfo &side = intersection.sides[(uint8_t)((exitEdge + 2) % 4)];
+					int32_t type = side.type;
+					if (type)
+					{
+						CheckSide_004B06F0(side, intersection, automaton, result);
+						if (type == 2)
+						{
+							if (!side.isOpen)
+							{
+								timeInState = side.closedTime - side.timeLeft;
+								return result;
+							}
+							timeInState = side.openTime - side.timeLeft;
+						}
+					}
+				}
+			}
+		}
+	}
+	return result;
 }
 #pragma code_seg()

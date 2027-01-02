@@ -1,175 +1,125 @@
-#include <hash_map>
-#include <list>
-#include <vector>
+#include "SC4LoadSave.h"
 #include "cIGZOStream.h"
-
-class cISC4NetworkOccupant_004B1CE0;
-
-bool WriteReference_004B1CE0(cIGZOStream* stream, unsigned int occupant);   // 005D99A0
-bool WriteBool_004B1CE0(cIGZOStream* stream, unsigned char value);          // 005D9FD0
-
-struct cTrafficLaneEntry_004B1CE0 { unsigned int key; float laneTick; int pad_0x08[2]; };
-struct cTrafficFrequencyEntry_004B1CE0 { int key; float autosPerSecond; unsigned short count; };
-
-struct cTrafficTileInfo_004B1CE0 {
-    unsigned int occupant;                                      // +0x00
-    std::vector<std::vector<cTrafficLaneEntry_004B1CE0> > laneVectors;   // +0x04
-    std::vector<cTrafficFrequencyEntry_004B1CE0> frequencies;            // +0x10
-    std::list<unsigned int> automata;                           // +0x1c
-    unsigned int roadFlags;                                     // +0x20
-    unsigned int wealthFlags;                                   // +0x24
-    unsigned int purposeFlags;                                  // +0x28
-    unsigned short edgeCounts[4];                               // +0x2c
-    unsigned short edgeDensity[4][4];                           // +0x34
-    cTrafficTileInfo_004B1CE0* next;                                     // +0x54
-};
-
-struct cTrafficApproach_004B1CE0 { unsigned int type; bool green; float duration; float otherDuration; float timeLeft; };
-struct cTrafficIntersection_004B1CE0 {
-    cTrafficApproach_004B1CE0 approaches[4];     // +0x00
-    bool flag50;                        // +0x50
-    char pad_0x51[0xf];
-    std::list<unsigned int> automata;   // +0x60
-    bool dirty;
-};
-struct cTrafficJunctionSide_004B1CE0 { std::vector<unsigned int> ids; unsigned short value; };
-struct cTrafficJunction_004B1CE0 { cTrafficJunctionSide_004B1CE0 sides[4]; };
-
-typedef std::hash_map<unsigned int, cTrafficIntersection_004B1CE0> IntersectionMap_004B1CE0;
-typedef std::hash_map<unsigned int, cTrafficJunction_004B1CE0> JunctionMap_004B1CE0;
-typedef std::hash_map<unsigned int, std::vector<unsigned int> > UnusableRoadMap_004B1CE0;
-
-class cSC4TrafficNetworkMapSerializable_004B1CE0 {
-public:
-    virtual void vfn_0x00_004B1CE0();
-    virtual void vfn_0x04_004B1CE0();
-    virtual void vfn_0x08_004B1CE0();
-    virtual int Write(cIGZOStream& stream) const;
-
-    char pad_0x04[8];
-    cTrafficTileInfo_004B1CE0** tiles;           // +0x0c
-    unsigned int cellsX;                // +0x10
-    unsigned int cellsZ;                // +0x14
-    char pad_0x18[4];
-    IntersectionMap_004B1CE0 intersections;      // +0x1c
-    char pad_0x30[4];
-    JunctionMap_004B1CE0 trainJunctions;         // +0x34
-    char pad_0x48[0xc];
-    int visibleCells[4];                // +0x54
-    char pad_0x64[0xa54 - 0x64];
-    float tuning0;                      // +0xa54
-    bool tuning1;                       // +0xa58
-    float tuning2;                      // +0xa5c
-    bool tuning3;                       // +0xa60
-    UnusableRoadMap_004B1CE0 unusableRoads;      // +0xa64
-};
+#include "cISC4NetworkOccupant.h"
+#include "cSC4TrafficAutomaton.h"
+#include "cSC4TrafficNetworkMap.h"
 
 #pragma code_seg(".text$004B1CE0")
-int cSC4TrafficNetworkMapSerializable_004B1CE0::Write(cIGZOStream& stream) const
+bool cSC4TrafficNetworkMap::Write(cIGZOStream &stream)
 {
-    stream.SetUint16(7);
-    unsigned int cells = cellsZ * cellsX;
-    stream.SetUint32(cells);
+	stream.SetUint16(7);
+	uint32_t cells = cellCountZ * cellCountX;
+	stream.SetUint32(cells);
+	uint32_t tileCount = 0;
+	for (uint32_t i = 0; i < cells; i++)
+	{
+		for (TileInfo *tile = tiles[i]; tile; tile = tile->next)
+			++tileCount;
+	}
+	stream.SetUint32(tileCount);
+	for (uint32_t cell = 0; cell < cells; cell++)
+	{
+		for (TileInfo *tile = tiles[cell]; tile; tile = tile->next)
+		{
+			stream.SetUint32(cell);
+			SC4WriteGZSerializable(stream, tile->occupant);
+			uint32_t layers = tile->layers.size();
+			stream.SetUint32(layers);
+			for (uint32_t layer = 0; layer < layers; layer++)
+			{
+				stream.SetUint32(layer);
+				const std::vector<LaneTickEntry> &lanes = tile->layers[layer];
+				stream.SetUint32(lanes.size());
+				for (std::vector<LaneTickEntry>::const_iterator it = lanes.begin(); it != lanes.end(); ++it)
+				{
+					stream.SetUint32(it->pathKey);
+					stream.SetFloat32(it->laneTick);
+				}
+			}
+			stream.SetUint32(tile->automata.size());
+			for (std::list<cSC4TrafficAutomaton *>::const_iterator it = tile->automata.begin(); it != tile->automata.end(); ++it)
+				SC4WriteGZSerializable(stream, static_cast<cISC4Automaton *>(*it));
+			stream << false;
+			stream.SetUint32(tile->zoneMask);
+			stream.SetUint32(tile->wealthMask);
+			stream.SetUint32(tile->purposeMask);
+			for (int side = 0; side < 4; side++)
+			{
+				stream.SetFloat32((float)tile->traffic[side]);
+				for (int j = 0; j < 4; j++)
+					stream.SetUint16(tile->turns[side][j]);
+			}
+			stream.SetUint16(0);
+			uint32_t pathTypes = tile->pathTypes.size();
+			stream.SetUint32(pathTypes);
+			for (uint32_t k = 0; k < pathTypes; k++)
+			{
+				const FrequencyEntry &entry = tile->pathTypes[k];
+				stream.SetSint32(entry.pathType);
+				stream.SetFloat32(entry.autosPerSecond);
+				stream.SetUint16(entry.automataCount);
+			}
+		}
+	}
 
-    unsigned int tileCount = 0;
-    for (unsigned int i = 0; i < cells; i++) {
-        for (cTrafficTileInfo_004B1CE0* tile = tiles[i]; tile; tile = tile->next)
-            ++tileCount;
-    }
-    stream.SetUint32(tileCount);
+	stream.SetUint32(intersections.size());
+	IntersectionMap::const_iterator crossing;
+	for (crossing = intersections.begin(); crossing != intersections.end(); ++crossing)
+	{
+		SC4WriteGZSerializable(stream, (*crossing).first);
+		const IntersectionArray &intersection = (*crossing).second;
+		stream << intersection.field_0x50;
+		stream.SetUint32(intersection.trains.size());
+		std::list<cSC4TrafficAutomaton *>::const_iterator end = intersection.trains.end();
+		for (std::list<cSC4TrafficAutomaton *>::const_iterator train = intersection.trains.begin(); train != end; ++train)
+			SC4WriteGZSerializable(stream, static_cast<cISC4Automaton *>(*train));
+		for (int k = 0; k < 4; k++)
+		{
+			const IntersectionInfo &side = intersection.sides[k];
+			stream.SetUint32(side.type);
+			stream << side.isOpen;
+			stream.SetFloat32(side.openTime);
+			stream.SetFloat32(side.closedTime);
+			stream.SetFloat32(side.timeLeft);
+		}
+	}
 
-    for (unsigned int cell = 0; cell < cells; cell++) {
-        for (cTrafficTileInfo_004B1CE0* tile = tiles[cell]; tile; tile = tile->next) {
-            stream.SetUint32(cell);
-            WriteReference_004B1CE0(&stream, tile->occupant);
-            unsigned int layers = tile->laneVectors.size();
-            stream.SetUint32(layers);
-            for (unsigned int layer = 0; layer < layers; layer++) {
-                stream.SetUint32(layer);
-                const std::vector<cTrafficLaneEntry_004B1CE0>& lanes = tile->laneVectors[layer];
-                stream.SetUint32(lanes.size());
-                for (std::vector<cTrafficLaneEntry_004B1CE0>::const_iterator it = lanes.begin(); it != lanes.end(); ++it) {
-                    stream.SetUint32(it->key);
-                    stream.SetFloat32(it->laneTick);
-                }
-            }
-            stream.SetUint32(tile->automata.size());
-            for (std::list<unsigned int>::const_iterator it = tile->automata.begin(); it != tile->automata.end(); ++it)
-                WriteReference_004B1CE0(&stream, *it);
-            WriteBool_004B1CE0(&stream, 0);
-            stream.SetUint32(tile->roadFlags);
-            stream.SetUint32(tile->wealthFlags);
-            stream.SetUint32(tile->purposeFlags);
-            for (int side = 0; side < 4; side++) {
-                stream.SetFloat32((float)tile->edgeCounts[side]);
-                for (int j = 0; j < 4; j++)
-                    stream.SetUint16(tile->edgeDensity[side][j]);
-            }
-            stream.SetUint16(0);
-            unsigned int frequencies = tile->frequencies.size();
-            stream.SetUint32(frequencies);
-            for (unsigned int k = 0; k < frequencies; k++) {
-                const cTrafficFrequencyEntry_004B1CE0& entry = tile->frequencies[k];
-                stream.SetSint32(entry.key);
-                stream.SetFloat32(entry.autosPerSecond);
-                stream.SetUint16(entry.count);
-            }
-        }
-    }
+	stream.SetUint32(unusableRoads.size());
+	UnusableRoadsMap::const_iterator unusable;
+	for (unusable = unusableRoads.begin(); unusable != unusableRoads.end(); ++unusable)
+	{
+		stream.SetUint32((*unusable).first);
+		const std::vector<cISC4NetworkOccupant *> &roads = (*unusable).second;
+		stream.SetUint32(roads.size());
+		for (std::vector<cISC4NetworkOccupant *>::const_iterator road = roads.begin(); road != roads.end(); ++road)
+			SC4WriteGZSerializable(stream, *road);
+	}
 
-    stream.SetUint32(intersections.size());
-    IntersectionMap_004B1CE0::const_iterator crossing;
-    for (crossing = intersections.begin(); crossing != intersections.end(); ++crossing) {
-        WriteReference_004B1CE0(&stream, (*crossing).first);
-        const cTrafficIntersection_004B1CE0& intersection = (*crossing).second;
-        WriteBool_004B1CE0(&stream, intersection.flag50);
-        stream.SetUint32(intersection.automata.size());
-        std::list<unsigned int>::const_iterator end = intersection.automata.end();
-        for (std::list<unsigned int>::const_iterator a = intersection.automata.begin(); a != end; ++a)
-            WriteReference_004B1CE0(&stream, *a);
-        for (int k = 0; k < 4; k++) {
-            const cTrafficApproach_004B1CE0& approach = intersection.approaches[k];
-            stream.SetUint32(approach.type);
-            WriteBool_004B1CE0(&stream, approach.green);
-            stream.SetFloat32(approach.duration);
-            stream.SetFloat32(approach.otherDuration);
-            stream.SetFloat32(approach.timeLeft);
-        }
-    }
+	stream.SetSint32(visibleCells.left);
+	stream.SetSint32(visibleCells.top);
+	stream.SetSint32(visibleCells.right);
+	stream.SetSint32(visibleCells.bottom);
+	stream.SetFloat32(roadTimer);
+	stream << roadPhase;
+	stream.SetFloat32(avenueTimer);
+	stream << avenuePhase;
 
-    stream.SetUint32(unusableRoads.size());
-    UnusableRoadMap_004B1CE0::const_iterator unusable;
-    for (unusable = unusableRoads.begin(); unusable != unusableRoads.end(); ++unusable) {
-        stream.SetUint32((*unusable).first);
-        const std::vector<unsigned int>& roads = (*unusable).second;
-        stream.SetUint32(roads.size());
-        for (std::vector<unsigned int>::const_iterator r = roads.begin(); r != roads.end(); ++r)
-            WriteReference_004B1CE0(&stream, *r);
-    }
-
-    stream.SetSint32(visibleCells[0]);
-    stream.SetSint32(visibleCells[1]);
-    stream.SetSint32(visibleCells[2]);
-    stream.SetSint32(visibleCells[3]);
-    stream.SetFloat32(tuning0);
-    WriteBool_004B1CE0(&stream, tuning1);
-    stream.SetFloat32(tuning2);
-    WriteBool_004B1CE0(&stream, tuning3);
-
-    stream.SetUint32(trainJunctions.size());
-    JunctionMap_004B1CE0::const_iterator junction;
-    for (junction = trainJunctions.begin(); junction != trainJunctions.end(); ++junction) {
-        const cTrafficJunction_004B1CE0& crossingSides = (*junction).second;   // address taken before the key is written
-        WriteReference_004B1CE0(&stream, (*junction).first);
-        for (int k = 0; k < 4; k++) {
-            const cTrafficJunctionSide_004B1CE0& side = crossingSides.sides[k];
-            unsigned int count = side.ids.size();
-            stream.SetUint32(count);
-            for (unsigned int i = 0; i < count; i++)
-                stream.SetUint32(side.ids[i]);
-            stream.SetUint16(side.value);
-        }
-    }
-    return !stream.GetError();
+	stream.SetUint32(trainJunctions.size());
+	TrainJunctionMap::const_iterator it;
+	for (it = trainJunctions.begin(); it != trainJunctions.end(); ++it)
+	{
+		const TrainJunctionArray &junction = (*it).second;   // address taken before the key is written
+		SC4WriteGZSerializable(stream, (*it).first);
+		for (int k = 0; k < 4; k++)
+		{
+			const TrainJunctionSide &side = junction.sides[k];
+			uint32_t count = side.pathKeys.size();
+			stream.SetUint32(count);
+			for (uint32_t i = 0; i < count; i++)
+				stream.SetUint32(side.pathKeys[i]);
+			stream.SetUint16(side.current);
+		}
+	}
+	return !stream.GetError();
 }
 #pragma code_seg()

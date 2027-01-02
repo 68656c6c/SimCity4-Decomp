@@ -1,31 +1,12 @@
 #include <algorithm>
-#include <hash_map>
 #include <set>
-#include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficSimulator.h"
+#include "cSC4TrafficNetworkMap.h"
 
 typedef std::set<cISC4NetworkOccupant *> tNetworkOccupantSet_004B1110;
 
 extern cISC4TrafficSimulator *gpTrafficSimulator_004B1110;   // 0x00B43DA8
-
-// one of the four edges of an intersection cell; 0x004AFB80 counts the time down and switches the signal
-struct tIntersectionEdge_004B1110
-{
-	int type;          // 2 = signal
-	bool isGreen;
-	bool changesSoon;  // +0x05, less than 0.75 left
-	float greenTime;
-	float redTime;
-	float timeLeft;    // +0x10, until the signal switches
-};
-struct tIntersectionInfo_004B1110
-{
-	tIntersectionEdge_004B1110 edges[4];
-	char pad_0x50[0x68 - 0x50];
-};
-struct NetworkOccupantHash_004B1110 { size_t operator()(cISC4NetworkOccupant *occupant) const { return reinterpret_cast<size_t>(occupant); } };
-typedef std::hash_map<cISC4NetworkOccupant *, tIntersectionInfo_004B1110, NetworkOccupantHash_004B1110> tIntersectionMap_004B1110;
 
 extern float gSignalPhaseTime_004B1110;         // 0x00B21C78
 extern float gRoadSignalPhaseTime_004B1110;     // 0x00B21C7C
@@ -33,28 +14,10 @@ extern float gAvenueSignalPhaseTime_004B1110;   // 0x00B21C80
 static const float kMaxRatio = 2.0f;   // 0x00A8FDD8
 static float sMinRatio = 0.5f;         // 0x00B09584
 
-class cSC4TrafficNetworkMap_004B1110
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, bool, int pathType);   // +0x3C
-
-	void SynchronizeSignals(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 *info);
-
-private:
-	void UpdateIntersection(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 &info, bool);   // 0x004AE850
-
-	char pad_0x04[0x24];
-	tIntersectionMap_004B1110 mIntersections;   // +0x28
-};
-
 #pragma code_seg(".text$004B1110")
 // Gives all signals that are connected to this intersection the same phase, with green times by traffic density.
 // The second argument, the entry of this intersection, is not used.
-void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 *)
+void cSC4TrafficNetworkMap::UpdateIntersectionTiming(cISC4NetworkOccupant *occupant, IntersectionArray &)
 {
 	tNetworkOccupantSet_004B1110 pending;
 	tNetworkOccupantSet_004B1110 connected;
@@ -66,16 +29,16 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *oc
 	{
 		cISC4NetworkOccupant *current = *next;
 		bool hasSignal = false;
-		tIntersectionMap_004B1110::iterator found = mIntersections.find(current);
-		if (found != mIntersections.end())
+		IntersectionMap::iterator found = intersections.find(current);
+		if (found != intersections.end())
 		{
-			if (found->second.edges[0].type == 2)
+			if (found->second.sides[0].type == 2)
 				hasSignal = true;
-			if (found->second.edges[1].type == 2)
+			if (found->second.sides[1].type == 2)
 				hasSignal = true;
-			if (found->second.edges[2].type == 2)
+			if (found->second.sides[2].type == 2)
 				hasSignal = true;
-			if (found->second.edges[3].type == 2)
+			if (found->second.sides[3].type == 2)
 				hasSignal = true;
 		}
 		if (!hasSignal)
@@ -85,11 +48,11 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *oc
 			connected.insert(current);
 			for (int edge = 0; edge < 4; edge++)
 			{
-				cISC4NetworkOccupant **link = GetTileInfoAtNeighborEdge(current, edge, true, 1);
-				if (link)
+				TileInfo *tile = GetTileInfoAtNeighborEdge(current, edge, true, 1);
+				if (tile)
 				{
-					cISC4NetworkOccupant *neighbor = *link;
-					if (mIntersections.count(neighbor) && connected.find(neighbor) == connected.end() && rejected.find(neighbor) == rejected.end())
+					cISC4NetworkOccupant *neighbor = tile->occupant;
+					if (intersections.count(neighbor) && connected.find(neighbor) == connected.end() && rejected.find(neighbor) == rejected.end())
 						pending.insert(neighbor);
 				}
 			}
@@ -143,18 +106,18 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *oc
 	for (tNetworkOccupantSet_004B1110::iterator it = connected.begin(); it != last; ++it)
 	{
 		cISC4NetworkOccupant *current = *it;
-		tIntersectionMap_004B1110::iterator found = mIntersections.find(current);
-		if (found != mIntersections.end())
+		IntersectionMap::iterator found = intersections.find(current);
+		if (found != intersections.end())
 		{
-			tIntersectionInfo_004B1110 &info = found->second;
+			IntersectionArray &info = found->second;
 			if (!synchronized)
 			{
 				for (int edge = 0; edge < 4 && !synchronized; edge++)
 				{
-					if (info.edges[edge].type == 2)
+					if (info.sides[edge].type == 2)
 					{
-						timeLeft = info.edges[edge].timeLeft;
-						acrossIsGreen = info.edges[edge].isGreen;
+						timeLeft = info.sides[edge].timeLeft;
+						acrossIsGreen = info.sides[edge].isOpen;
 						if (edge == 0 || edge == 2)
 							acrossIsGreen = !acrossIsGreen;
 						synchronized = true;
@@ -166,34 +129,34 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *oc
 			bool changed = false;
 			for (int edge = 0; edge < 4; edge++)
 			{
-				if (info.edges[edge].type == 2)
+				if (info.sides[edge].type == 2)
 				{
 					if (edge & 1)
 					{
-						info.edges[edge].greenTime = acrossTime;
-						info.edges[edge].redTime = alongTime;
-						info.edges[edge].timeLeft = timeLeft;
-						if (info.edges[edge].isGreen != acrossIsGreen)
+						info.sides[edge].openTime = acrossTime;
+						info.sides[edge].closedTime = alongTime;
+						info.sides[edge].timeLeft = timeLeft;
+						if (info.sides[edge].isOpen != acrossIsGreen)
 						{
-							info.edges[edge].isGreen = acrossIsGreen;
+							info.sides[edge].isOpen = acrossIsGreen;
 							changed = true;
 						}
 					}
 					else
 					{
-						info.edges[edge].greenTime = alongTime;
-						info.edges[edge].redTime = acrossTime;
-						info.edges[edge].timeLeft = timeLeft;
-						if (info.edges[edge].isGreen == acrossIsGreen)
+						info.sides[edge].openTime = alongTime;
+						info.sides[edge].closedTime = acrossTime;
+						info.sides[edge].timeLeft = timeLeft;
+						if (info.sides[edge].isOpen == acrossIsGreen)
 						{
 							changed = true;   // codegen-only: set before the state here; known only from the bytes
-							info.edges[edge].isGreen = !acrossIsGreen;
+							info.sides[edge].isOpen = !acrossIsGreen;
 						}
 					}
 				}
 			}
 			if (changed)
-				UpdateIntersection(current, info, false);
+				UpdateIntersectionProps(current, info, false);
 		}
 	}
 }

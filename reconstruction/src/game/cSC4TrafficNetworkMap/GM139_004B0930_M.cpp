@@ -1,25 +1,16 @@
-struct G139R_004B0930 { int *b; int *e; int p8; unsigned short idx; };
-struct G139N_004B0930 { G139N_004B0930 *next; unsigned key; G139R_004B0930 r[1]; };
-struct G139Vc_004B0930 { G139N_004B0930 **b; G139N_004B0930 **e; unsigned size() { return e - b; } G139N_004B0930 *&at(unsigned i) { return b[i]; } };
-struct cSC4TrafficNetworkMap_004B0930 { char unknown_0x00[0x44]; G139Vc_004B0930 tv;
-    G139N_004B0930 *Find(unsigned key) {
-        G139N_004B0930 *n = tv.at(key % tv.size());
-        while (n) {
-            if (n->key == key) break;
-            n = n->next;
-        }
-        return n;
-    }
-    unsigned GetTrainJunctionPath(unsigned key, unsigned char k); };
+#include "cSC4TrafficNetworkMap.h"
+
 #pragma code_seg(".text$004B0930")
-unsigned cSC4TrafficNetworkMap_004B0930::GetTrainJunctionPath(unsigned key, unsigned char k)
+uint32_t cSC4TrafficNetworkMap::GetTrainJunctionPath(cISC4NetworkOccupant *occupant, uint8_t edge) const
 {
-    unsigned res = 0;
-    G139N_004B0930 *n = Find(key);
-    if (n) {
-        G139R_004B0930 *r = &n->r[k];
-        if (r->b != r->e) res = *(unsigned *)((char *)r->b + r->idx * 4);
-    }
-    return res;
+	uint32_t pathKey = 0;
+	TrainJunctionMap::const_iterator it = trainJunctions.find(occupant);
+	if (it != trainJunctions.end())
+	{
+		const TrainJunctionSide &side = (*it).second.sides[edge];
+		if (!side.pathKeys.empty())
+			pathKey = side.pathKeys[side.current];
+	}
+	return pathKey;
 }
 #pragma code_seg()

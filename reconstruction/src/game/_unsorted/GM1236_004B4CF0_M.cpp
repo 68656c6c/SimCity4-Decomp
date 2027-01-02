@@ -1,68 +1,31 @@
-struct Item4CF0 { unsigned key; float a; float b; short c; };
-struct Less4CF0 {};
-struct IVec4CF0 { Item4CF0* b; Item4CF0* e; Item4CF0* c; void push_back(const Item4CF0&); };
-struct VV4CF0 { IVec4CF0* b; IVec4CF0* e; IVec4CF0* c; void resize(unsigned, const IVec4CF0&); unsigned size() const { return e - b; } };
-struct R4CF0 { void* vt; VV4CF0 v; };
-Item4CF0* FUN_004ae460(Item4CF0*, Item4CF0*, const Item4CF0&, const Less4CF0&);
-extern short DAT_00b217ec;
-struct ESrc {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual R4CF0 *Find(int a); short *GetAutomataCount(int a, int idx, unsigned id); };
+#include <algorithm>
+#include "GameVector.h"
+#include "cSC4TrafficNetworkMap.h"
+
+extern uint16_t DAT_00b217ec;
+
 #pragma code_seg(".text$004B4CF0")
-short *ESrc::GetAutomataCount(int a, int p2, unsigned id)
+uint16_t *cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant *occupant, int32_t populateLayer, uint32_t pathKey)
 {
-    R4CF0* r = Find(a);
-    if (r)
-    {
-        unsigned idx = p2 - 1;
-        if (idx >= 12)
-        {
-            idx = 0;
-        }
-        VV4CF0& vv = r->v;
-        if (vv.size() <= idx)
-        {
-            IVec4CF0 t;
-            t.b = 0;
-            t.e = 0;
-            t.c = 0;
-            vv.resize(idx + 1, t);
-        }
-        {
-            IVec4CF0* s = &vv.b[idx];
-            Item4CF0* e = s->e;
-            {
-                Item4CF0 k;
-                k.key = id & 0xff00ffff;
-                k.a = 0.0f;
-                k.b = 0.0f;
-                k.c = 0;
-                Less4CF0 cmp;
-                {
-                    Item4CF0* it = FUN_004ae460(s->b, e, k, cmp);
-                    if (it == e)
-                    {
-                        s->push_back(k);
-                        it = FUN_004ae460(s->b, s->e, k, cmp);
-                    }
-                    return &it->c;
-                }
-            }
-        }
-    }
-    DAT_00b217ec = 0;
-    return &DAT_00b217ec;
+	TileInfo *tile = GetTileInfoByNetwork(occupant);
+	if (tile)
+	{
+		uint32_t layer = populateLayer - 1;
+		if (layer >= 12)
+			layer = 0;
+		if (tile->layers.size() <= layer)
+			ResizeVectorWithBody(tile->layers, layer + 1, std::vector<LaneTickEntry>());
+		std::vector<LaneTickEntry> &lanes = tile->layers[layer];
+		LaneTickEntry lane(pathKey & 0xff00ffff, 0.0f);   // all lanes together
+		std::vector<LaneTickEntry>::iterator it = std::find(lanes.begin(), lanes.end(), lane);
+		if (it == lanes.end())
+		{
+			lanes.push_back(lane);
+			it = std::find(lanes.begin(), lanes.end(), lane);
+		}
+		return &it->automataCount;
+	}
+	DAT_00b217ec = 0;
+	return &DAT_00b217ec;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-

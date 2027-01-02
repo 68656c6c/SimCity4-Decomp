@@ -1,11 +1,12 @@
-struct O004ADF00_004ADF00 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual unsigned GetType(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual bool Has(unsigned id);  };
-struct F004ADF00_004ADF00 { bool IsOccupantIncluded(O004ADF00_004ADF00 *o); };
+#include "cISC4Occupant.h"
+#include "cSC4TrafficNetworkMap.h"
+
 #pragma code_seg(".text$004ADF00")
-bool F004ADF00_004ADF00::IsOccupantIncluded(O004ADF00_004ADF00 *o)
+bool cStoplightPropFilter::IsOccupantIncluded(cISC4Occupant *occupant)
 {
-    bool r = false;
-    if (o->GetType() == 0xa823821e && (o->Has(0x5002) || o->Has(0x5003)))
-        r = true;
-    return r;
+	bool isIncluded = false;
+	if (occupant->GetType() == 0xa823821e && (occupant->IsOccupantGroup(0x5002) || occupant->IsOccupantGroup(0x5003)))
+		isIncluded = true;
+	return isIncluded;
 }
 #pragma code_seg()

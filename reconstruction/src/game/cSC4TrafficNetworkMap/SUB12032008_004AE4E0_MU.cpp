@@ -1,61 +1,76 @@
 #include "SC4MessageIDs.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* G20NewArray_004AE4E0(unsigned);
-struct WM_004AE4E0 { V64 V16 V4 V4 V4 V1 virtual int Width(); virtual int Height(); };
-extern WM_004AE4E0* g_pWM_004AE4E0;
-extern int g_a44_004AE4E0;
-struct IU_004AE4E0 { virtual void vfn_0x00(); virtual void AddRef(); };
-extern IU_004AE4E0* g_a48_004AE4E0;
-struct FltBase_004AE4E0 { void* vt0; void* vt1; int ref; FltBase_004AE4E0(); void* operator new(unsigned n) { return G20NewArray_004AE4E0(n); } };
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISC4OccupantManager.h"
+#include "cSC4TrafficNetworkMap.h"
+
+void *G20NewArray_004AE4E0(unsigned);
+extern cISC4City *g_pWM_004AE4E0;
+extern SC4ViewUtilities *g_a44_004AE4E0;
+extern cISC4OccupantManager *g_a48_004AE4E0;
+
+// The two filters as the constructors leave them; their class tables are data of the program.
+struct FltBase_004AE4E0 { void *vt0; void *vt1; int ref; FltBase_004AE4E0(); void *operator new(unsigned n) { return G20NewArray_004AE4E0(n); } };
 extern "C" char PTR_FUN_00a8fe14, PTR_FUN_00a8fdfc, PTR_FUN_00a8fe48, PTR_FUN_00a8fe30_004AE4E0;
-struct FltA_004AE4E0 : FltBase_004AE4E0 { FltA_004AE4E0() { vt0 = &PTR_FUN_00a8fe14; vt1 = &PTR_FUN_00a8fdfc; } };
-struct FltB_004AE4E0 : FltBase_004AE4E0 { FltB_004AE4E0() { vt0 = &PTR_FUN_00a8fe48; vt1 = &PTR_FUN_00a8fe30_004AE4E0; } };
-struct Msg_004AE4E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void Reg(void*, unsigned); };
-extern Msg_004AE4E0* g_pMsg_004AE4E0;
-Msg_004AE4E0* G19A_004AE4E0();
-struct Target_004AE4E0 { void* vt; };
-struct Obj_004AE4E0 {
-    void* vt; int m4; Target_004AE4E0 tgt; int mc;
-    bool mInit; char pad_0x11[7];
-    int* mBuf; int mW; int mH; unsigned char mShift; bool mFlag; char pad_0x26[0xa44 - 0x26];
-    int mA44; IU_004AE4E0* mA48; IU_004AE4E0* mA4C; IU_004AE4E0* mA50;
-    bool Init();
-    void FUN_004adf50_004AE4E0();
-};
+struct FltA_004AE4E0 : FltBase_004AE4E0 { FltA_004AE4E0() { vt0 = &PTR_FUN_00a8fe14; vt1 = &PTR_FUN_00a8fdfc; } };            // cTrafficNetworkFilter_NetworkMap
+struct FltB_004AE4E0 : FltBase_004AE4E0 { FltB_004AE4E0() { vt0 = &PTR_FUN_00a8fe48; vt1 = &PTR_FUN_00a8fe30_004AE4E0; } };   // cStoplightPropFilter
+
+extern cIGZMessageServer2 *g_pMsg_004AE4E0;
+cIGZMessageServer2 *G19A_004AE4E0();   // 0x00602600, SL::ATM() in the Mac build, probably the timers for animations; the type stands in for it
+
 #pragma code_seg(".text$004AE4E0")
-bool Obj_004AE4E0::Init()
+bool cSC4TrafficNetworkMap::Init()
 {
-    if (!mInit) {
-        mInit = true;
-        mW = g_pWM_004AE4E0->Width();
-        mH = g_pWM_004AE4E0->Height();
-        for (mShift = 1; mShift < 32; mShift++)
-            if ((1 << mShift) == mW) break;
-        if (!mBuf) {
-            int n = mW * mH;
-            mBuf = (int*)G20NewArray_004AE4E0(n * 4);
-            for (int i = 0; i < n; i++) mBuf[i] = 0;
-        }
-        if (!mA44) mA44 = g_a44_004AE4E0;
-        if (!mA48) { mA48 = g_a48_004AE4E0; mA48->AddRef(); }
-        if (!mA4C) { mA4C = (IU_004AE4E0*)new FltA_004AE4E0; mA4C->AddRef(); }
-        if (!mA50) { mA50 = (IU_004AE4E0*)new FltB_004AE4E0; mA50->AddRef(); }
-        Msg_004AE4E0* g = g_pMsg_004AE4E0;
-        if (g) {
-            g->Reg(&tgt, kSC4MessageViewZRChange3); g->Reg(&tgt, kSC4MessageViewTChange3); g->Reg(&tgt, kSC4MessageInsertOccupant); g->Reg(&tgt, kSC4MessageNetworkOccupantUsableChange); g->Reg(&tgt, kSC4MessageRemoveOccupant);
-            g->Reg(&tgt, 0x69247dc7); g->Reg(&tgt, kSC4MessagePostCityInit); g->Reg(&tgt, kSC4MessageMouseScrollBegin); g->Reg(&tgt, kSC4MessageMouseScrollEnd);
-        }
-        Msg_004AE4E0* s = G19A_004AE4E0();
-        if (s) s->Reg(&tgt, 0xc0);
-        if (mFlag) FUN_004adf50_004AE4E0();
-    }
-    return true;
+	if (!initialized)
+	{
+		initialized = true;
+		cellCountX = g_pWM_004AE4E0->CellCountX();
+		cellCountZ = g_pWM_004AE4E0->CellCountZ();
+		for (rowShift = 1; rowShift < 32; rowShift++)
+			if ((1 << rowShift) == cellCountX)
+				break;
+		if (!tiles)
+		{
+			int count = cellCountX * cellCountZ;
+			tiles = (TileInfo **)G20NewArray_004AE4E0(count * 4);
+			for (int i = 0; i < count; i++)
+				tiles[i] = 0;
+		}
+		if (!view)
+			view = g_a44_004AE4E0;
+		if (!occupantManager)
+		{
+			occupantManager = g_a48_004AE4E0;
+			occupantManager->AddRef();
+		}
+		if (!networkFilter)
+		{
+			networkFilter = (cISC4OccupantFilter *)new FltA_004AE4E0;
+			networkFilter->AddRef();
+		}
+		if (!stoplightFilter)
+		{
+			stoplightFilter = (cISC4OccupantFilter *)new FltB_004AE4E0;
+			stoplightFilter->AddRef();
+		}
+		cIGZMessageServer2 *server = g_pMsg_004AE4E0;
+		if (server)
+		{
+			server->AddNotification(this, kSC4MessageViewZRChange3);
+			server->AddNotification(this, kSC4MessageViewTChange3);
+			server->AddNotification(this, kSC4MessageInsertOccupant);
+			server->AddNotification(this, kSC4MessageNetworkOccupantUsableChange);
+			server->AddNotification(this, kSC4MessageRemoveOccupant);
+			server->AddNotification(this, 0x69247dc7);
+			server->AddNotification(this, kSC4MessagePostCityInit);
+			server->AddNotification(this, kSC4MessageMouseScrollBegin);
+			server->AddNotification(this, kSC4MessageMouseScrollEnd);
+		}
+		cIGZMessageServer2 *timers = G19A_004AE4E0();
+		if (timers)
+			timers->AddNotification(this, 0xc0);
+		if (isLoaded)
+			InitializeTunnelPaths();
+	}
+	return true;
 }

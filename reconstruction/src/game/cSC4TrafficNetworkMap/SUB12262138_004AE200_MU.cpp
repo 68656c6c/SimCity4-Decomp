@@ -1,20 +1,9 @@
-#include "cRZRandom.h"
-
-typedef unsigned char uint8_t;
-
-class cSC4TrafficNetworkMap_004AE200
-{
-public:
-	uint8_t ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder);
-private:
-	char pad_0x00[0x7c];
-	cRZRandomSuper mRandom;   // 0x7c
-};
+#include "cSC4TrafficNetworkMap.h"
 
 #pragma code_seg(".text$004AE200")
 // Draws the four edges one after the other, each with a chance in proportion to its weight, and
 // returns how many edges have a weight. Edges without a weight share what is left evenly.
-uint8_t cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder)
+uint8_t cSC4TrafficNetworkMap::ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder)
 {
 	float weights[4];
 	uint8_t weightedCount = 0;
@@ -41,13 +30,11 @@ uint8_t cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge(const float *edgeWeig
 					chance = weights[edge] / remaining;
 				else
 					chance = 1.0f / remainingUnweighted;
-
 				if (weights[edge] > 0.00001f)
 					remaining -= weights[edge];
 				else
 					remainingUnweighted--;
-
-				if (chance >= mRandom.RandomDoubleUniform())
+				if (chance >= random.RandomDoubleUniform())
 				{
 					if (weights[edge] > 0.00001f)
 						total -= weights[edge];

@@ -1,24 +1,21 @@
-extern float DAT_00a8fdf0_004AF970;
+#include "cSC4TrafficNetworkMap.h"
+
 extern float DAT_00a8fdf4_004AF970;
-struct G363B_004AF970 {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void c0_004AF970();
-	virtual int V_004AF970(int x, int z);
-	int F(const float *p);
-};
-#define G363FLR_004AF970(dst, v) { float xs = (v) * 0.0625f; float t = (xs - 0.5f) + DAT_00a8fdf4_004AF970; int i = *(int *)&t + 0xb4c00000; if (xs == (float)(i + 1)) i = i + 1; dst = i; }
+
+// the next lower cell: the added number leaves the rounded value in the low bits of the float
+#define FLOOR_TO_CELL_004AF970(cell, value) { float scaled = (value) * 0.0625f; float rounded = (scaled - 0.5f) + DAT_00a8fdf4_004AF970; int i = *(int *)&rounded + 0xb4c00000; if (scaled == (float)(i + 1)) i = i + 1; cell = i; }
+
 #pragma code_seg(".text$004AF970")
-int G363B_004AF970::F(const float *p)
+cISC4NetworkOccupant *cSC4TrafficNetworkMap::FindNetworkOccupant(const float *position) const
 {
-	int r = 0;
-	if (p) {
-		int ix, iz;
-		G363FLR_004AF970(ix, p[0]);
-		G363FLR_004AF970(iz, p[2]);
-		r = V_004AF970(ix, iz);
+	cISC4NetworkOccupant *occupant = 0;
+	if (position)
+	{
+		int x, z;
+		FLOOR_TO_CELL_004AF970(x, position[0]);
+		FLOOR_TO_CELL_004AF970(z, position[2]);
+		occupant = FindNetworkOccupant(x, z);
 	}
-	return r;
+	return occupant;
 }
 #pragma code_seg()

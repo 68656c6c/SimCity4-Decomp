@@ -18,23 +18,23 @@ cISC4AutomataManager::tExemplarData *cSC4AutomataManager::ChooseRandomExemplar(u
 		IndexVector_0050BE90 *indices = &(*it).second;
 		if (hasCell)
 		{
-			unsigned networkMask, rotationMask, typeMask;
+			unsigned zoneMask, wealthMask, purposeMask;
 			cISC4TrafficNetworkMap::TileInfo *cell = trafficNetwork->SafeGetTileInfoAtCell(x, z);
 			if (cell)
 			{
-				networkMask = cell->networkMask;
-				rotationMask = cell->rotationMask;
-				typeMask = cell->typeMask;
+				zoneMask = cell->zoneMask;
+				wealthMask = cell->wealthMask;
+				purposeMask = cell->purposeMask;
 			}
 			else
-				typeMask = rotationMask = networkMask = 0xffffffff;
-			if (networkMask && rotationMask && typeMask)
+				purposeMask = wealthMask = zoneMask = 0xffffffff;
+			if (zoneMask && wealthMask && purposeMask)
 			{
 				for (IndexVector_0050BE90::iterator current = indices->begin(); current != indices->end(); ++current)
 				{
 					unsigned index = *current;
 					tExemplarData &exemplar = exemplarData[index];
-					if ((typeMask & exemplar.typeMask) && (exemplar.networkMask & networkMask) && (exemplar.rotationMask & rotationMask))
+					if ((purposeMask & exemplar.typeMask) && (exemplar.networkMask & zoneMask) && (exemplar.rotationMask & wealthMask))
 						matching.push_back(index);
 				}
 				indices = &matching;

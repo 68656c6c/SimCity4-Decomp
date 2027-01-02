@@ -1,99 +1,46 @@
-#include <vector>
-#include "cS3DVector3.h"
+#include "SC4LoadSave.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cRZAutoRefCount.h"
+#include "cSC4TrafficNetworkMap.h"
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Node_004B2A20 { Node_004B2A20* next; Node_004B2A20* prev; struct Item_004B2A20* item; };
-struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node_004B2A20* New(int); virtual void Del(Node_004B2A20*); };
-struct Fw_004B2A20 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void Get(unsigned, unsigned, Alloc**); };
-struct SPtr_004B2A20 { Alloc* p; void FUN_00411870(); };
-Fw_004B2A20* FUN_008793ec_004B2A20();
-extern Alloc* DAT_00b207e4_004B2A20;
-__forceinline Alloc* GetA_004B2A20()
-{
-    if (DAT_00b207e4_004B2A20 == 0) {
-        SPtr_004B2A20 t;
-        Fw_004B2A20* f;
-        t.p = 0;
-        f = FUN_008793ec_004B2A20();
-        if (f) f->Get(0x3ae4bea3, 0x3ae4beab, &t.p);
-        DAT_00b207e4_004B2A20 = t.p;
-        t.FUN_00411870();
-    }
-    return DAT_00b207e4_004B2A20;
-}
-struct OList_004B2A20 {
-    Node_004B2A20* head;
-    __forceinline OList_004B2A20() { head = 0; Node_004B2A20* h = GetA_004B2A20()->New(0xc); h->next = h; h->prev = h; head = h; }
-    void Clear();
-    void Destroy();
-    void Free() { Clear(); Node_004B2A20* h = head; GetA_004B2A20()->Del(h); }
-};
-struct RectI_004B2A20 { int l, t, r, b; };
-template <class T> struct ARef_004B2A20 {
-    T* p;
-    ARef_004B2A20() : p(0) {}
-    ~ARef_004B2A20() { if (p) p->Release(); }
-    T* operator->() const { return p; }
-    operator T*() const { return p; }
-    T** AsPP() { return &p; }
-};
-struct Item_004B2A20 { virtual bool QI(unsigned, cISC4NetworkOccupant**);
-    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetRect(RectI_004B2A20*); };
-struct Mgr_004B2A20 { V16 V16 V4 virtual bool Query(OList_004B2A20*, cS3DVector3*, cS3DVector3*, int, int); V4 V4 V1 V1 V1 virtual void Done(OList_004B2A20*); };
-struct Cls_004B2A20 {
-    char pad_u1[0xa48]; Mgr_004B2A20* a48; int a4c;
-    bool FUN_004b2a20(std::vector<cISC4NetworkOccupant*>* v, RectI_004B2A20* r, int m, int m2, int a5);
-};
 #pragma code_seg(".text$004B2A20")
-bool Cls_004B2A20::FUN_004b2a20(std::vector<cISC4NetworkOccupant*>* v, RectI_004B2A20* r, int m, int m2, int a5)
+bool cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant *> &roads, const SC4Rect<int32_t> &cells, int32_t searchDistance, int32_t excludedDistance, uint32_t networkFlags)
 {
-    OList_004B2A20 l;
-    cS3DVector3 mn, mx;
-    mn.x = (float)((r->l - m) * 16);
-    mn.z = (float)((r->t - m) * 16);
-    mx.x = (float)((r->r + m + 1) * 16);
-    mx.z = (float)((r->b + m + 1) * 16);
-    mn.y = -3.402823466e+38F;
-    mx.y = 3.402823466e+38F;
-    if (a48->Query(&l, &mn, &mx, a4c, -1))
-    {
-        v->clear();
-        for (Node_004B2A20* it = l.head->next; it != l.head; it = it->next)
-        {
-            Item_004B2A20* item = it->item;
-            ARef_004B2A20<cISC4NetworkOccupant> o;
-            if (item->QI(0xa821ef94, o.AsPP()))
-            {
-                if (m2 > 0)
-                {
-                    RectI_004B2A20 rc;
-                    item->GetRect(&rc);
-                    if (rc.r > r->l - m2 && rc.b > r->t - m2 && rc.l < r->r + m2 && rc.t < r->b + m2)
-                        continue;
-                }
-                if (!o->HasAnyNetworkFlag(a5) || !o->HasNetworkFlag(0x10000000))
-                    continue;
-                o->AddRef();
-                v->push_back(o);
-            }
-        }
-        a48->Done(&l);
-        bool ok = v->begin() != v->end();
-        l.Free();
-        return ok;
-    }
-    l.Destroy();
-    return false;
+	SC4OccupantList found;
+	cS3DVector3 minCorner, maxCorner;
+	minCorner.x = (float)((cells.left - searchDistance) * 16);
+	minCorner.z = (float)((cells.top - searchDistance) * 16);
+	maxCorner.x = (float)((cells.right + searchDistance + 1) * 16);
+	maxCorner.z = (float)((cells.bottom + searchDistance + 1) * 16);
+	minCorner.y = -3.402823466e+38F;
+	maxCorner.y = 3.402823466e+38F;
+	if (occupantManager->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(found), &minCorner.x, &maxCorner.x, networkFilter, 0xffffffff))
+	{
+		roads.clear();
+		for (SC4OccupantList::iterator it = found.begin(); it != found.end(); ++it)
+		{
+			cISC4Occupant *occupant = *it;
+			cRZAutoRefCount<cISC4NetworkOccupant> road;
+			if (occupant->QueryInterface(0xa821ef94, reinterpret_cast<void **>(&road)))
+			{
+				if (excludedDistance > 0)
+				{
+					SC4Rect<int32_t> occupied;
+					occupant->GetBoundingCityCells(occupied);
+					if (occupied.right > cells.left - excludedDistance && occupied.bottom > cells.top - excludedDistance && occupied.left < cells.right + excludedDistance && occupied.top < cells.bottom + excludedDistance)
+						continue;
+				}
+				if (!road->HasAnyNetworkFlag(networkFlags) || !road->HasNetworkFlag(0x10000000))
+					continue;
+				road->AddRef();
+				roads.push_back(road);
+			}
+		}
+		occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(found));
+		return roads.begin() != roads.end();
+	}
+	return false;
 }
 #pragma code_seg()

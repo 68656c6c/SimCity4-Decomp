@@ -1,81 +1,44 @@
-// rewrite of cSC4TrafficNetworkMap occupant-add helper (004B19F0)
-#include <hash_map>
-#include <list>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Occ_4B19F0_004B19F0 {
-    V1 virtual int AddRef();
-    V16 V16 V16 V4 V4 V1
-    virtual int GetType();
-};
-struct Lt_4B19F0_004B19F0 { int type; bool on; float a; float b; float cur; };
-struct Isect_4B19F0_004B19F0 {
-    Lt_4B19F0_004B19F0 lt[4];
-    char unknown_0x50[0x10];
-    std::list<Occ_4B19F0_004B19F0 *> occ;
-    bool dirty;
-};
-struct Cell_4B19F0_004B19F0 { unsigned id; char pad_u1[0x50]; Cell_4B19F0_004B19F0 *next; };
-typedef std::hash_map<unsigned, Isect_4B19F0_004B19F0> Map_4B19F0_004B19F0;
-struct Net_4B19F0_004B19F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual Cell_4B19F0_004B19F0 *f14(int, int);
-    char pad_u2[0x24];
-    Map_4B19F0_004B19F0 map;
-    void FUN_004ae850_004B19F0(unsigned, Isect_4B19F0_004B19F0 *, bool);
-    void MarkTrainInCell(Occ_4B19F0_004B19F0 *o, int x, int z);
-};
+#include "cSC4TrafficAutomaton.h"
+#include "cSC4TrafficNetworkMap.h"
+
 #pragma code_seg(".text$004B19F0")
-void Net_4B19F0_004B19F0::MarkTrainInCell(Occ_4B19F0_004B19F0 *o, int x, int z)
+void cSC4TrafficNetworkMap::MarkTrainInCell(cSC4TrafficAutomaton *train, int32_t x, int32_t z)
 {
-    Map_4B19F0_004B19F0::iterator it;
-    for (Cell_4B19F0_004B19F0 *c = f14(x, z); c; c = c->next)
-    {
-        it = map.find(c->id);
-        if (it != map.end())
-        {
-            Isect_4B19F0_004B19F0 &v = (*it).second;
-            if (std::find(v.occ.begin(), v.occ.end(), o) == v.occ.end())
-            {
-                bool b;
-                if (o->GetType() == 0x10)
-                {
-                    v.occ.push_front(o);
-                    b = true;
-                }
-                else
-                {
-                    v.occ.push_back(o);
-                    b = v.occ.size() == 1;
-                }
-                o->AddRef();
-                if (b)
-                {
-                    for (int k = 0; k < 4; k++)
-                    {
-                        if (v.lt[k].on)
-                        {
-                            v.dirty = true;
-                        }
-                        v.lt[k].on = false;
-                    }
-                    if (v.dirty)
-                    {
-                        FUN_004ae850_004B19F0((*it).first, &v, false);
-                    }
-                }
-            }
-        }
-    }
+	IntersectionMap::iterator it;
+	for (TileInfo *tile = SafeGetTileInfoAtCell(x, z); tile; tile = tile->next)
+	{
+		it = intersections.find(tile->occupant);
+		if (it != intersections.end())
+		{
+			IntersectionArray &intersection = (*it).second;
+			if (std::find(intersection.trains.begin(), intersection.trains.end(), train) == intersection.trains.end())
+			{
+				bool isFirst;
+				if (reinterpret_cast<int32_t>(train->GetBehavior()) == 0x10)   // its declared result type is wrong: it is the number of the state; 0x10: the player drives
+				{
+					intersection.trains.push_front(train);
+					isFirst = true;
+				}
+				else
+				{
+					intersection.trains.push_back(train);
+					isFirst = intersection.trains.size() == 1;
+				}
+				train->AddRef();
+				if (isFirst)
+				{
+					for (int side = 0; side < 4; side++)
+					{
+						if (intersection.sides[side].isOpen)
+							intersection.needsPropUpdate = true;
+						intersection.sides[side].isOpen = false;
+					}
+					if (intersection.needsPropUpdate)
+						UpdateIntersectionProps((*it).first, intersection, false);
+				}
+			}
+		}
+	}
 }
 #pragma code_seg()
-
-
-

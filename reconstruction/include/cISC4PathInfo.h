@@ -57,8 +57,8 @@ public:
 	virtual tPathMap *GetPathMap() = 0;
 	virtual int32_t CopyPaths(uint8_t lane, int32_t pathType, int32_t newPathType, bool reverse) = 0;
 	virtual void MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4NetworkOccupant *to) = 0;   // slot 32
-	virtual int32_t GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const = 0;   // slot 34
-	virtual int32_t GetStopPointCount(uint32_t pathKey) const = 0;   // slot 33
+	virtual uint32_t GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const = 0;   // slot 34
+	virtual uint32_t GetStopPointCount(uint32_t pathKey) const = 0;   // slot 33
 	virtual bool GetStopPoint(cS3DVector3 &point, int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const = 0;   // slot 36
 	virtual bool GetStopPoint(cS3DVector3 &point, uint32_t pathKey) const = 0;   // slot 35, pops 8 bytes
 	virtual uint32_t GetCenterLane(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge) const = 0;   // slot 37; the result is a path key

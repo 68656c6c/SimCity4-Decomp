@@ -1,68 +1,31 @@
-struct Item4BF0_s004B4AF0_004B4AF0 { unsigned key; float a; float b; short c; };
-struct Less4BF0_s004B4AF0_004B4AF0 {};
-struct IVec4BF0_s004B4AF0_004B4AF0 { Item4BF0_s004B4AF0_004B4AF0* b; Item4BF0_s004B4AF0_004B4AF0* e; Item4BF0_s004B4AF0_004B4AF0* c; void push_back(const Item4BF0_s004B4AF0_004B4AF0&); };
-struct VV4BF0_s004B4AF0_004B4AF0 { IVec4BF0_s004B4AF0_004B4AF0* b; IVec4BF0_s004B4AF0_004B4AF0* e; IVec4BF0_s004B4AF0_004B4AF0* c; void resize(unsigned, const IVec4BF0_s004B4AF0_004B4AF0&); unsigned size() const { return e - b; } };
-struct R4BF0_s004B4AF0_004B4AF0 { void* vt; VV4BF0_s004B4AF0_004B4AF0 v; };
-Item4BF0_s004B4AF0_004B4AF0* FUN_004ae460_004B4AF0(Item4BF0_s004B4AF0_004B4AF0*, Item4BF0_s004B4AF0_004B4AF0*, const Item4BF0_s004B4AF0_004B4AF0&, const Less4BF0_s004B4AF0_004B4AF0&);
+#include <algorithm>
+#include "GameVector.h"
+#include "cSC4TrafficNetworkMap.h"
+
 extern float DAT_00b217e4_004B4AF0;
-struct Obj4BF0_s004B4AF0_004B4AF0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual R4BF0_s004B4AF0_004B4AF0* Get(int);
-    int* GetLaneTick(int, int, int, unsigned char, unsigned char); };
+
 #pragma code_seg(".text$004B4AF0")
-int* Obj4BF0_s004B4AF0_004B4AF0::GetLaneTick(int p1, int p2, int p3, unsigned char p4, unsigned char p5)
+float *cSC4TrafficNetworkMap::GetLaneTick(cISC4NetworkOccupant *occupant, int32_t populateLayer, int32_t pathType, uint8_t entryEdge, uint8_t exitEdge)
 {
-    R4BF0_s004B4AF0_004B4AF0* r = Get(p1);
-    if (r)
-    {
-        unsigned idx = p2 - 1;
-        if (idx >= 12)
-        {
-            idx = 0;
-        }
-        VV4BF0_s004B4AF0_004B4AF0& vv = r->v;
-        if (vv.size() <= idx)
-        {
-            IVec4BF0_s004B4AF0_004B4AF0 t;
-            t.b = 0;
-            t.e = 0;
-            t.c = 0;
-            vv.resize(idx + 1, t);
-        }
-        {
-            IVec4BF0_s004B4AF0_004B4AF0* s = &vv.b[idx];
-            Item4BF0_s004B4AF0_004B4AF0* e = s->e;
-            {
-                Item4BF0_s004B4AF0_004B4AF0 k;
-                k.key = (((unsigned)p3 << 16) | p4) << 8 | p5;
-                k.a = 0.0f;
-                k.b = 0.0f;
-                k.c = 0;
-                Less4BF0_s004B4AF0_004B4AF0 cmp;
-                {
-                    Item4BF0_s004B4AF0_004B4AF0* it = FUN_004ae460_004B4AF0(s->b, e, k, cmp);
-                    if (it == e)
-                    {
-                        s->push_back(k);
-                        it = FUN_004ae460_004B4AF0(s->b, s->e, k, cmp);
-                    }
-                    return (int*)&it->a;
-                }
-            }
-        }
-    }
-    DAT_00b217e4_004B4AF0 = 0.0f;
-    return (int*)&DAT_00b217e4_004B4AF0;
+	TileInfo *tile = GetTileInfoByNetwork(occupant);
+	if (tile)
+	{
+		uint32_t layer = populateLayer - 1;
+		if (layer >= 12)
+			layer = 0;
+		if (tile->layers.size() <= layer)
+			ResizeVectorWithBody(tile->layers, layer + 1, std::vector<LaneTickEntry>());
+		std::vector<LaneTickEntry> &lanes = tile->layers[layer];
+		LaneTickEntry lane((((static_cast<uint32_t>(pathType) << 16) | entryEdge) << 8) | exitEdge, 0.0f);
+		std::vector<LaneTickEntry>::iterator it = std::find(lanes.begin(), lanes.end(), lane);
+		if (it == lanes.end())
+		{
+			lanes.push_back(lane);
+			it = std::find(lanes.begin(), lanes.end(), lane);
+		}
+		return &it->laneTick;
+	}
+	DAT_00b217e4_004B4AF0 = 0.0f;
+	return &DAT_00b217e4_004B4AF0;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
