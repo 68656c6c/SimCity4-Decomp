@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -56,9 +57,9 @@ bool PM879::Init()
         if (ms)
         {
             void* p = x4;
-            ms->f5(p, 0xa6b79602);
-            ms->f5(p, 0x6cdb65b);
-            ms->f5(p, 0x26d31ec1);
+            ms->f5(p, kSC4MessageViewZRChange3);
+            ms->f5(p, kSC4MessagePostViewFilterChange);
+            ms->f5(p, kSC4MessagePostCityInit);
             ms->f5(p, 0xbeaf1a2);
         }
         if (!x14)

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G231Rec_00466EF0 { virtual void v0(); virtual void AddRef(); };
 struct G231Obj_00466EF0 { virtual void v0(); virtual void AddRef(); G231Obj_00466EF0 *Ctor_00466700(); };
 struct G231Msg_00466EF0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void Add(void*, unsigned); };
@@ -22,7 +23,7 @@ bool G231_00466EF0::Init()
     inited = true;
     G231Msg_00466EF0 *m = DAT_00b43ccc;
     m->Add(pad4, 0xc53d10aa);
-    m->Add(pad4, 0x26d31ec1);
+    m->Add(pad4, kSC4MessagePostCityInit);
     m->Add(pad4, 0xa9ded179);
     if (!c20) {
       c20 = DAT_00b43cec;

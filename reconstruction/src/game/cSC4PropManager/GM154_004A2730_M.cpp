@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G154_O_004A2730 {
     virtual void v0(); virtual void AddRef(); virtual void Release();
     virtual void v3(); virtual void v4(); virtual void SetId(unsigned id);
@@ -24,7 +25,7 @@ void cSC4PropManager_004A2730::PostPropExemplarDataUpdatedMessage()
         G154_O_004A2730 *o = (G154_O_004A2730 *)G154_New_009133da(0x2c);
         o = o ? o->Ctor_009134d6() : 0;
         o->AddRef();
-        o->SetId(0x896fdc70);
+        o->SetId(kSC4MessagePropExemplarDataUpdated);
         o->SetP(this);
         o->SetQ(this);
         o->SetG(DAT_00b21770);

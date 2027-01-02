@@ -2,6 +2,7 @@
 #include "cISC4City.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4App.h"
+#include "SC4MessageIDs.h"
 
 // pauses the game while a dialog is up
 class cSC4AutoGamePause_004546B0
@@ -57,7 +58,7 @@ bool cSC4App::RequestQuit(bool showDialog, bool saveFirst)
 	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)
 		message->AddRef();
-	message->SetType(0x29a89b05);
+	message->SetType(kSC4MessageUnilateralQuit);
 	server->GeneralMessagePostToTarget(message, this);
 	message->Release();
 	return true;

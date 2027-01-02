@@ -2,6 +2,7 @@
 #include "cIGZVariant.h"
 #include "cRZString.h"
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -157,7 +158,7 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 {
 	switch (message->GetType())
 	{
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 		message->GetArguments();
 		message->GetSource();
 		break;
@@ -200,7 +201,7 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 		break;
 	}
 
-	case 0x06cdb65b:
+	case kSC4MessagePostViewFilterChange:
 		message->GetArguments();
 		mSource = message->GetSource();
 		break;

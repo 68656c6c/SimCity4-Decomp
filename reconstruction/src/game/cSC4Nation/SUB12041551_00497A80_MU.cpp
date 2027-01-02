@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 template <class T> struct W_prmw_00497A80 { T v; W_prmw_00497A80() {} W_prmw_00497A80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00497A80 &operator=(T x) { v = x; return *this; } };
 struct MS_497_00497A80 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -39,8 +40,8 @@ bool Nat_497_00497A80::Shutdown()
         MS_497_00497A80* ms = g_497_b43ccc_00497A80;
         if (ms)
         {
-            ms->Unreg(l4, 0x26d31ec1);
-            ms->Unreg(l4, 0x26d31ec2);
+            ms->Unreg(l4, kSC4MessagePostCityInit);
+            ms->Unreg(l4, kSC4MessagePreCityShutdown);
             ms->Unreg(l4, 0xac3b3fa6);
         }
         v14.b[m20]->F9();

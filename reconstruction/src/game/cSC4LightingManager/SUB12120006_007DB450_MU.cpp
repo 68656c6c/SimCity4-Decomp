@@ -1,5 +1,6 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
+#include "SC4MessageIDs.h"
 
 struct cISC4Renderer_7DB6A0_007DB450 : cIGZUnknown {
     virtual void v0c_007DB450(); virtual void v10_007DB450(); virtual void v14_007DB450(); virtual void v18_007DB450();
@@ -160,11 +161,11 @@ bool cSC4LightingManager_7DB6A0_007DB450::Init()
     if (ms) {
         ms->AddNotification(target(), 0xc53d10aa);
         ms->AddNotification(target(), 0xc9f775bb);
-        ms->AddNotification(target(), 0x2b96b3ea);
-        ms->AddNotification(target(), 0xa6b79601);
-        ms->AddNotification(target(), 0xea3b0af1);
-        ms->AddNotification(target(), 0x6a3b0afd);
-        ms->AddNotification(target(), 0x278e6003);
+        ms->AddNotification(target(), kSC4MessagePostAppServicesInit);
+        ms->AddNotification(target(), kSC4MessageViewZRChange2);
+        ms->AddNotification(target(), kSC4MessageLongTerrainOperationBegin);
+        ms->AddNotification(target(), kSC4MessageLongTerrainOperationEnd);
+        ms->AddNotification(target(), kSC4MessageTerrainHeightsChanged);
     }
     mInitialized = true;
     if (res)

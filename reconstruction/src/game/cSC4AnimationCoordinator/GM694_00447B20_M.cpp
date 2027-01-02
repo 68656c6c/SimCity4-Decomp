@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned char uchar;
 #define VP_(a,b) a##b
@@ -76,10 +77,10 @@ char cSC4AnimationCoordinator::Init()
         if (d)
         {
             d->Sub(this, 0x8a07ae00);
-            d->Sub(this, 0x6a5fd3fd);
+            d->Sub(this, kSC4MessageBudgetForOccupantChanged);
             d->Sub(this, 0x231bbf91);
-            d->Sub(this, 0xa6b79612);
-            d->Sub(this, 0xa6b79602);
+            d->Sub(this, kSC4MessageViewTChange3);
+            d->Sub(this, kSC4MessageViewZRChange3);
         }
         App* a = DAT_00b43dd8;
         f28 = a->f0c;

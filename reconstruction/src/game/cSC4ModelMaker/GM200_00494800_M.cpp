@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G200Obj_00494800 {
     virtual void u0();
     virtual void AddRef();
@@ -76,9 +77,9 @@ bool G200_00494800::Init()
     Filters_00493EF0();
     G200Ms_00494800 *ms = DAT_00b43ccc;
     if (ms != 0) {
-        ms->V14(this, 0x26d31ec1);
-        ms->V14(this, 0x26c63343);
-        ms->V14(this, 0x26c63345);
+        ms->V14(this, kSC4MessagePostCityInit);
+        ms->V14(this, kSC4MessagePreSave);
+        ms->V14(this, kSC4MessagePostSave);
     }
     if (rm == 0) {
         rm = (G200Rm_00494800 *)DAT_00b43ca8;

@@ -20,6 +20,7 @@
 #include "cIGZGDriver.h"
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -463,7 +464,7 @@ bool cSC4App::Init()
 			cRZMessage2Standard *message = new cRZMessage2Standard;
 			if (message)
 				message->AddRef();
-			message->SetType(0x28e9397a);
+			message->SetType(kSC4MessagePreAppInit);
 			message->SetVoid1(static_cast<cISC4App_0044C320 *>(this));
 			message->SetIGZUnknown(static_cast<cISC4App_0044C320 *>(this));
 			messageServer->MessageSend(message);
@@ -478,11 +479,11 @@ bool cSC4App::Init()
 			messageServer->AddNotification(this, 0x7a104750);
 			messageServer->AddNotification(this, 0xba44eb51);
 			messageServer->AddNotification(this, 0x49a780b2);
-			messageServer->AddNotification(this, 0xea65224e);
-			messageServer->AddNotification(this, 0xcbb5bb45);
-			messageServer->AddNotification(this, 0x8bb5bb46);
-			messageServer->AddNotification(this, 0xea8ae29a);
-			messageServer->AddNotification(this, 0x26d31ec2);
+			messageServer->AddNotification(this, kSC4MessageCityObliterationSceneEnded);
+			messageServer->AddNotification(this, kSC4MessagePostRegionInit);
+			messageServer->AddNotification(this, kSC4MessagePreRegionShutdown);
+			messageServer->AddNotification(this, kSC4MessagePostCityInitComplete);
+			messageServer->AddNotification(this, kSC4MessagePreCityShutdown);
 		}
 		cheatCodeManager = new cGZCheatCodeManager_0044C320;
 		cheatCodeManager->AddRef();
@@ -568,7 +569,7 @@ bool cSC4App::Init()
 		}
 		SetupFrameCounter_0044C320();
 		RZGetFramework()->AddToOnIdle(this);
-		PostSC4AppMessage(0x28e9397b, false);
+		PostSC4AppMessage(kSC4MessagePostAppInit, false);
 		return true;
 	}
 	preferences->video.hardwareDriver = false;

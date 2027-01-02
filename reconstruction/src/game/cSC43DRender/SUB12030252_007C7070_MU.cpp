@@ -1,5 +1,6 @@
 #include "gzcom.h"
 #include "cIGZGDriver.h"
+#include "SC4MessageIDs.h"
 struct IShutdown_007C7070 : cIGZUnknown { virtual void s3_007C7070(); virtual void Shutdown(); };
 struct Dib_007C7070 : cIGZUnknown { bool Init(); };                        // 00648F00
 struct MsgServ_007C7070 { virtual bool QI_007C7070(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release();
@@ -88,16 +89,16 @@ bool Renderer_007C7070::Shutdown()
         {
             ms->UnregisterNotification(target, 0x6acb92a9);
             ms->UnregisterNotification(target, 0x8acaa95f);
-            ms->UnregisterNotification(target, 0xa6b79601);
-            ms->UnregisterNotification(target, 0xa6b79602);
-            ms->UnregisterNotification(target, 0xa6b79612);
-            ms->UnregisterNotification(target, 0x870bc918);
-            ms->UnregisterNotification(target, 0xa6b79621);
-            ms->UnregisterNotification(target, 0x26d31ec1);
+            ms->UnregisterNotification(target, kSC4MessageViewZRChange2);
+            ms->UnregisterNotification(target, kSC4MessageViewZRChange3);
+            ms->UnregisterNotification(target, kSC4MessageViewTChange3);
+            ms->UnregisterNotification(target, kSC4MessageRedisplayTerrain);
+            ms->UnregisterNotification(target, kSC4MessagePostViewRefresh);
+            ms->UnregisterNotification(target, kSC4MessagePostCityInit);
             ms->UnregisterNotification(target, 0xc9f775bb);
             ms->UnregisterNotification(target, 0xc53d10aa);
             ms->UnregisterNotification(target, 0x4348b111);
-            ms->UnregisterNotification(target, 0x4a9f2ffe);
+            ms->UnregisterNotification(target, kSC4MessageCameraUpdated);
         }
         if (f118)
         {

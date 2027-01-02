@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cISC4OccupantManager.h"
 #include "cISC4PropManager.h"
+#include "SC4MessageIDs.h"
 struct cISC4Occupant : cIGZUnknown
 {
 	virtual void vfn_0x0c_004691F0();
@@ -77,7 +78,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant *occ
 					cRZAutoRefCount<cISC4Occupant> line(pole->GetConnectionOccupant(i));
 					lines.push_back(line);
 				}
-				SendOccupantMessage_004691F0(0xaa7a014d, occupant, false);
+				SendOccupantMessage_004691F0(kSC4MessagePreDemolishNetworkOccupant, occupant, false);
 				result = occupantManager->RemoveOccupant(occupant, 0, 0);
 				if (result)
 				{

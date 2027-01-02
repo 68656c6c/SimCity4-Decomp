@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned long long ulonglong_0044A520;
 typedef signed char sbyte_0044A520;
 typedef int code(...);
@@ -45,7 +46,7 @@ U1412_0044A520* __cdecl MS1412_0044A520();
 bool App1412_0044A520::Shutdown()
 {
     U1412_0044A520* srv = GetSrv1412_0044A520();
-    this->PostSC4AppMessage(0x28e9397c, 0);
+    this->PostSC4AppMessage(kSC4MessagePreAppShutdown, 0);
     if (M1412_0044A520(U1412_0044A520*,0x30c) != 0)
     {
         M1412_0044A520(U1412_0044A520*,0x30c)->s5();
@@ -155,11 +156,11 @@ bool App1412_0044A520::Shutdown()
         g->s6(static_cast<B4_1412_0044A520*>(this), 0x7a104750);
         g->s6(static_cast<B4_1412_0044A520*>(this), 0xba44eb51);
         g->s6(static_cast<B4_1412_0044A520*>(this), 0x49a780b2);
-        g->s6(static_cast<B4_1412_0044A520*>(this), 0xea65224e);
-        g->s6(static_cast<B4_1412_0044A520*>(this), 0xcbb5bb45);
-        g->s6(static_cast<B4_1412_0044A520*>(this), 0x8bb5bb46);
-        g->s6(static_cast<B4_1412_0044A520*>(this), 0xea8ae29a);
-        g->s6(static_cast<B4_1412_0044A520*>(this), 0x26d31ec2);
+        g->s6(static_cast<B4_1412_0044A520*>(this), kSC4MessageCityObliterationSceneEnded);
+        g->s6(static_cast<B4_1412_0044A520*>(this), kSC4MessagePostRegionInit);
+        g->s6(static_cast<B4_1412_0044A520*>(this), kSC4MessagePreRegionShutdown);
+        g->s6(static_cast<B4_1412_0044A520*>(this), kSC4MessagePostCityInitComplete);
+        g->s6(static_cast<B4_1412_0044A520*>(this), kSC4MessagePreCityShutdown);
     }
     U1412_0044A520* ms = MS1412_0044A520();
     if (ms != 0)
@@ -181,7 +182,7 @@ bool App1412_0044A520::Shutdown()
         M1412_0044A520(U1412_0044A520*,0x304)->Release();
         M1412_0044A520(U1412_0044A520*,0x304) = 0;
     }
-    this->PostSC4AppMessage(0x28e9397d, 0);
+    this->PostSC4AppMessage(kSC4MessagePostAppShutdown, 0);
     U1412_0044A520* p620 = M1412_0044A520(U1412_0044A520*,0x620);
     if (p620 != 0)
     {

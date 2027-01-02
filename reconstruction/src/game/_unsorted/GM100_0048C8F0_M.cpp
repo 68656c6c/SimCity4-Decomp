@@ -1,10 +1,11 @@
+#include "SC4MessageIDs.h"
 struct G100M_0048C8F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned GetType(); };
 struct G100P_0048C8F0 { int a, b; void Handle(); };
 struct G100R_0048C8F0 { char unknown_0x00[8]; bool DoMessage(G100M_0048C8F0 *m); };
 #pragma code_seg(".text$0048C8F0")
 bool G100R_0048C8F0::DoMessage(G100M_0048C8F0 *m)
 {
-	if (m->GetType() == 0xea8ae29a)
+	if (m->GetType() == kSC4MessagePostCityInitComplete)
 		((G100P_0048C8F0 *)((char *)this - 8))->Handle();
 	return true;
 }

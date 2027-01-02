@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4App.h"
+#include "SC4MessageIDs.h"
 
 class cSC4AutoGamePause   // pauses the game while it lives
 {
@@ -29,7 +30,7 @@ bool cSC4App::RequestQuitFromRegion(bool showDialog)
 	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)
 		message->AddRef();
-	message->SetType(0x29a89b05);   // DoMessage calls Quit for it
+	message->SetType(kSC4MessageUnilateralQuit);   // DoMessage calls Quit for it
 	messageServer->GeneralMessagePostToTarget(message, this);
 	message->Release();
 	return true;

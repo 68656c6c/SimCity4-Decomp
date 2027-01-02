@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 struct N__0048BC50 { N__0048BC50 *next; unsigned key; void *val; };
 struct T__0048BC50 { int hash; std::vector<N__0048BC50 *> b; unsigned size() const { return b.size(); } };
 struct It__0048BC50
@@ -24,7 +25,7 @@ struct C__0048BC50 : B0__0048BC50, B4__0048BC50 { void Add_48AD40_0048BC50(void 
 #pragma code_seg(".text$0048BC50")
 bool C__0048BC50::DoMessage(Msg__0048BC50 *m)
 {
-    if (m->GetType() == 0x26d31ec1)
+    if (m->GetType() == kSC4MessagePostCityInit)
     {
         It__0048BC50 b;
         g_b216c8_0048BC50.Begin_004B0390(&b);

@@ -3,6 +3,7 @@
 #include "cIGZMessageTarget2.h"
 #include "gzcom.h"
 #include "cISC4City.h"
+#include "SC4MessageIDs.h"
 struct cScreenPoint_007CB0B0 { int x, y; };
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -89,11 +90,11 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x4a9f2ffe:
+	case kSC4MessageCameraUpdated:
 		if (window)
 			Invalidate();
 		break;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		{
 			cISC4City *city = gCity_007CB0B0;
 			if (city)
@@ -128,7 +129,7 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 			Invalidate();
 		}
 		break;
-	case 0xa6b79621:
+	case kSC4MessagePostViewRefresh:
 		ForceFullRedraw_007CB0B0();
 		break;
 	case 0x6acb92a9:
@@ -143,7 +144,7 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 			SetBackgroundPicture(oldCursor_007CB0B0, wasVisible);
 		}
 		break;
-	case 0x870bc918:
+	case kSC4MessageRedisplayTerrain:
 		if (window && window->IsVisible())
 		{
 			unsigned int packedX = message->GetData1();
@@ -167,7 +168,7 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 				DrawRegion_007CB0B0(3, first, second, 0, 0);
 		}
 		break;
-	case 0xa6b79601:
+	case kSC4MessageViewZRChange2:
 		{
 			cScreenPoint_007CB0B0 *from = message->GetVoid1();
 			cScreenPoint_007CB0B0 *to = message->GetVoid2();
@@ -175,10 +176,10 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2 *message)
 				ScrollView_007CB0B0(from->x, from->y, to->x, to->y);
 		}
 		break;
-	case 0xa6b79612:
+	case kSC4MessageViewTChange3:
 		EndScroll_007CB0B0();
 		break;
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 		{
 			cScreenPoint_007CB0B0 *from = message->GetVoid1();
 			cScreenPoint_007CB0B0 *to = message->GetVoid2();

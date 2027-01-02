@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
@@ -28,7 +29,7 @@ void __fastcall FUN_0048c220(unsigned int *arg1)
       arg1[4] = 0;
     }
     if (*(int *)&DAT_00b43ccc != 0) {
-      VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 2,0xea8ae29a);
+      VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 2,kSC4MessagePostCityInitComplete);
     }
   }
   ((G1207T_0090d990 *)arg1)->FUN_0090d990();

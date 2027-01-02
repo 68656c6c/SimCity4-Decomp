@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define FLD(T,p,o) (*(T*)((char*)(p)+(o)))
 #define GV(T,a) (*(T*)(a))
 struct IQ0 { virtual char s0(unsigned, void **); };
@@ -29,7 +30,7 @@ struct AC {
 char AC::DoMessage(IM *m) {
     unsigned t = m->s4();
     switch (t) {
-    case 0x6a5fd3fd: {
+    case kSC4MessageBudgetForOccupantChanged: {
         IQ0 *o = m->s32();
         IU *p = 0;
         if (o->s0(0x26bb767e, (void **)&p)) FUN_004465d0(p);
@@ -56,10 +57,10 @@ char AC::DoMessage(IM *m) {
         }
         break;
     }
-    case 0xa6b79612:
+    case kSC4MessageViewTChange3:
         FUN_00446d20();
         break;
-    case 0xa6b79602: {
+    case kSC4MessageViewZRChange3: {
         int *p = m->s10();
         int *q = m->s15();
         FLD(int, this, 0x28) = *q;

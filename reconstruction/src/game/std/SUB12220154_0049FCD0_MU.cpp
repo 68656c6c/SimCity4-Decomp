@@ -7,6 +7,7 @@
 #include "cIGZAllocatorService.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
+#include "SC4MessageIDs.h"
 
 struct cIGZFramework_0049FCD0_0049FCD0 {
     virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void vfn_0x08_0049FCD0(); virtual void vfn_0x0c_0049FCD0(); virtual void vfn_0x10();
@@ -123,7 +124,7 @@ bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilt
     }
     for (std::list<cISC4Occupant *, ListAlloc_0049FCD0<cISC4Occupant *> >::iterator ri = removed.begin(); ri != removed.end(); ++ri) {
         cISC4Occupant *o = *ri;
-        o->PostOccupantMessage(0x99ef1143, reinterpret_cast<uint32_t>(data));
+        o->PostOccupantMessage(kSC4MessageRemoveOccupant, reinterpret_cast<uint32_t>(data));
         if (notify)
             o->Shutdown();
         o->Release();

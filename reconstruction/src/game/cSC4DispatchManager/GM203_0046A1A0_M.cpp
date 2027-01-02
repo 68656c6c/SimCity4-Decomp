@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G203U_0046A1A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G203X_0046A1A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void V14(); };
 struct G203G_0046A1A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void V18(void* g, unsigned id); };
@@ -20,8 +21,8 @@ struct G203D_0046A1A0 {
 bool G203D_0046A1A0::Shutdown() {
     if (on) {
         if (g) {
-            g->V18(&guid, 0xa6b79602);
-            g->V18(&guid, 0x99ef1143);
+            g->V18(&guid, kSC4MessageViewZRChange3);
+            g->V18(&guid, kSC4MessageRemoveOccupant);
             g->V18(&guid, 0xaa1b2002);
             g->Release();
             g = 0;

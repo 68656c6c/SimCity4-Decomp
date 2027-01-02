@@ -3,6 +3,7 @@
 #include "cSC4City.h"
 #include "cSC4App.h"
 #include "cWinSC4App.h"
+#include "SC4MessageIDs.h"
 
 class cRZAutoCursor   // the name is ours
 {
@@ -38,12 +39,12 @@ bool cSC4App::NewCity()
 		mCity->AddRef();
 		if (mRegionalCity)
 			(*mRegionalCity)->SetupCity(mCity);
-		PostCityMessage(mCity, 0x26d31ec0, 1, 0, false);
+		PostCityMessage(mCity, kSC4MessagePreCityInit, 1, 0, false);
 		mCity->Init();
-		PostCityMessage(mCity, 0x2b96b3ea, 0, 0, true);
-		PostCityMessage(mCity, 0x26d31ec1, 1, 0, true);
-		PostCityMessage(mCity, 0xab96b05f, 0, 0, true);
-		PostCityMessage(mCity, 0xea8ae29a, 0, 0, true);
+		PostCityMessage(mCity, kSC4MessagePostAppServicesInit, 0, 0, true);
+		PostCityMessage(mCity, kSC4MessagePostCityInit, 1, 0, true);
+		PostCityMessage(mCity, kSC4MessagePostAppServicesInitComplete, 0, 0, true);
+		PostCityMessage(mCity, kSC4MessagePostCityInitComplete, 0, 0, true);
 		cISC4App *app = DAT_00b43c94;
 		if (app)
 		{

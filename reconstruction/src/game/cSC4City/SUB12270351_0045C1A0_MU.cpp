@@ -3,6 +3,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cIGZVariant.h"
+#include "SC4MessageIDs.h"
 
 class cIGZCmdLine_0045C1A0 : public cIGZUnknown
 {
@@ -114,7 +115,7 @@ bool cSC4City_0045C1A0_0045C1A0::DoMessage(cIGZMessage2_0045C1A0_0045C1A0 *messa
 	cIGZCommandParameterSet_0045C1A0_0045C1A0 *output = (cIGZCommandParameterSet_0045C1A0_0045C1A0 *)message->GetVoid2();
 	switch (type)
 	{
-	case 0x26c63343:
+	case kSC4MessagePreSave:
 	{
 		const char *path = (const char *)message->GetVoid1();
 		void *image = message->GetVoid3();

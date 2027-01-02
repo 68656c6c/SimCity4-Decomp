@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G153I_0048A5E0 { virtual void d0(); virtual void AddRef(); };
 struct G153Srv_0048A5E0 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
@@ -29,7 +30,7 @@ bool G153_0048A5E0::Init()
         if (!f18) { f18 = DAT_00b43d80; f18->AddRef(); }
         if (!f1c) { f1c = DAT_00b43d10; f1c->AddRef(); }
         if (DAT_00b43ccc)
-            DAT_00b43ccc->Sub(sub4, 0x26d31ec1);
+            DAT_00b43ccc->Sub(sub4, kSC4MessagePostCityInit);
     }
     return true;
 }

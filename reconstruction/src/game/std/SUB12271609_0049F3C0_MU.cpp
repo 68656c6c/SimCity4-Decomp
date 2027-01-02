@@ -3,6 +3,7 @@
 #include <vector>
 #include "cRZCriticalSection.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 // An entry is the occupant_0049F3C0's address; bit 0 is set when the occupant_0049F3C0 covers a single cell.
 typedef std::list<unsigned int> CellOccupantList_0049F3C0;
@@ -135,7 +136,7 @@ bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant *occupant_0049F3C0
 		}
 		criticalSection.Unlock();
 		if (updated && sendMessage)
-			occupant_0049F3C0->PostOccupantMessage(0x99ef1146, 0);
+			occupant_0049F3C0->PostOccupantMessage(kSC4MessageMoveOccupant, 0);
 	}
 	return updated;
 }
