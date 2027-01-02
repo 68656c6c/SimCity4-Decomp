@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -99,12 +100,12 @@ char Sim_0052E750::SetObj(Obj_0052E750* p, int arg, char notify)
                 }
                 if (r && notify)
                 {
-                    F524d10_0052E750(0xebb67ef7, mObj, mA4C);
+                    F524d10_0052E750(kSC4MessageShowSituationPopup, mObj, mA4C);
                     return r;
                 }
             }
             mState = 5;
-            F524d10_0052E750(0xebb67ef7, mObj, 0);
+            F524d10_0052E750(kSC4MessageShowSituationPopup, mObj, 0);
         }
     }
     return r;

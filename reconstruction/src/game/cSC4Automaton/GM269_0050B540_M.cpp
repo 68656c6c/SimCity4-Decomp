@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G269_O_0050B540 {
     virtual void a0();
     virtual void AddRef();
@@ -27,7 +28,7 @@ void G269_B_0050B540::Send(int a, int b)
         void *m = G269_New_009133DA(0x2c);
         G269_O_0050B540 *o = m ? ((G269_M_0050B540 *)m)->Ctor_009134D6() : 0;
         o->AddRef();
-        o->M14(0x9d92fc3);
+        o->M14(kSC4MessageAutomataEvent);
         o->M30(this);
         o->M40(a);
         o->M54(b);

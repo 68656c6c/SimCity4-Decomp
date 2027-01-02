@@ -2,6 +2,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cRZRandom.h"
 #include "cISC4App.h"
+#include "SC4MessageIDs.h"
 class cIGZString : public cIGZUnknown
 {
 public:
@@ -132,7 +133,7 @@ bool cSC4RiotPolice_00547630::Init()
 					break;
 			}
 			if (mLevel == 2)
-				FUN_00546d20_00547630(0xa9e3b6e2, &mOccupant, -1, 0x40, 0, 0);
+				FUN_00546d20_00547630(kSC4MessageCrowdReactionEvent, &mOccupant, -1, 0x40, 0, 0);
 			key.type = 0x29a5d1ec;
 			key.group = 0x49a593e7;
 			key.instance = DAT_00a9ae28_00547630[mLevel];

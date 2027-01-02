@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G178_A_00661DC0 {
 	virtual void v0();
 	virtual void v1();
@@ -95,7 +96,7 @@ char G178_C_00661DC0::Shutdown()
 				t->Release();
 			}
 		}
-		DAT_00b43ccc->M18(&m28, 0x9c8b8ea);
+		DAT_00b43ccc->M18(&m28, kSC4MessageChangeInputControl);
 		m4C->M20();
 		m4C->M40(0);
 		m48->M10();

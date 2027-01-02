@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 template <class T> struct W_prmw_0064BC80 { T v; W_prmw_0064BC80() {} W_prmw_0064BC80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0064BC80 &operator=(T x) { v = x; return *this; } };
 struct A64_0064BC80 { virtual void s0_0064BC80(); virtual void s1(); virtual void s2(); virtual void s3_0064BC80(); virtual void s4_0064BC80(); virtual void s5_0064BC80(); virtual void s6_0064BC80(int); };
 struct B64_0064BC80 { virtual void b0_0064BC80(); };
@@ -45,7 +46,7 @@ bool Pole64_0064BC80::Shutdown()
     }
     if (f109 && g64_msg)
     {
-        g64_msg->Unsub(this, 0x99ef1142);
+        g64_msg->Unsub(this, kSC4MessageInsertOccupant);
         f109 = false;
     }
     if (f10c && f10c->IsPlaying())

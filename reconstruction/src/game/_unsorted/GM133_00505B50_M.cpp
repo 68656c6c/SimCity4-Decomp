@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G133_00505B50Msg_00505B50;
 void *__cdecl GlobalHeapAlloc_009133da(int n);
 struct G133_00505B50Msg_00505B50 {
@@ -62,7 +63,7 @@ bool G133_00505B50Self_00505B50::StopSFX(int a)
         void *m = GlobalHeapAlloc_009133da(0x2c);
         G133_00505B50Msg_00505B50 *msg = m ? ((G133_00505B50Msg_00505B50 *)m)->Ctor_009134d6() : 0;
         msg->AddRef();
-        msg->SetType(0xaa396960);
+        msg->SetType(kSC4MessageAutomataStopSFX);
         msg->F84(F14());
         msg->SetA(a);
         msg->SetB(f8c);

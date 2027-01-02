@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -107,15 +108,15 @@ bool cSC4NetworkManager_00610C10::Init()
         if (pi3 != (int *)0x0)
         {
             i4 = (int)&unknown_0x04;
-            VC2(pi3,5,i4,0xa6b79602);
-            VC2(pi3,5,i4,0x278e6003);
-            VC2(pi3,5,i4,0xea3b0af1);
-            VC2(pi3,5,i4,0x6a3b0afd);
-            VC2(pi3,5,i4,0x6ab97795);
-            VC2(pi3,5,i4,0x26d31ec2);
-            VC2(pi3,5,i4,0x26d31ec1);
-            VC2(pi3,5,i4,0x99ef1142);
-            VC2(pi3,5,i4,0x99ef1143);
+            VC2(pi3,5,i4,kSC4MessageViewZRChange3);
+            VC2(pi3,5,i4,kSC4MessageTerrainHeightsChanged);
+            VC2(pi3,5,i4,kSC4MessageLongTerrainOperationBegin);
+            VC2(pi3,5,i4,kSC4MessageLongTerrainOperationEnd);
+            VC2(pi3,5,i4,kSC4MessageWaterSurfaceStateChanged);
+            VC2(pi3,5,i4,kSC4MessagePreCityShutdown);
+            VC2(pi3,5,i4,kSC4MessagePostCityInit);
+            VC2(pi3,5,i4,kSC4MessageInsertOccupant);
+            VC2(pi3,5,i4,kSC4MessageRemoveOccupant);
             VC2(pi3,5,i4,0xc9da96e8);
             VC2(pi3,5,i4,0xc9da96e9);
             unknown_0x12 = false;

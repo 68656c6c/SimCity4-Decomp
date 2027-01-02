@@ -6,6 +6,7 @@
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 
 
@@ -156,7 +157,7 @@ void cSC4NetworkManager_00612820::Retrofit()
 					networkOccupant->ClearNetworkFlag(0x4000000);
 					networkOccupant->SetNetworkFlag(0x8000000);
 					networkOccupant->SetRetrofitFlag(0);
-					pieceOccupant->PostOccupantMessage(0x99ef1145, 0);
+					pieceOccupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 					pieceOccupant->Release();
 				}
 			}

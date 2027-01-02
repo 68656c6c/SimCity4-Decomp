@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct I509 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Msg509 {
     static void* operator new(unsigned n);
@@ -32,7 +33,7 @@ bool A509::StartSFX(I509* s)
         m8c = FUN_004f7bb0();
         Msg509* m = new Msg509;
         m->AddRef();
-        m->SetType(0x8a385dd8);
+        m->SetType(kSC4MessageAutomataPlaySFX);
         m->S84(Id());
         m->S2c(s);
         m->S40(m8c);

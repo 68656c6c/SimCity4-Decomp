@@ -3,6 +3,7 @@
 #include <hash_map>
 #include "cISC4AutomataManager.h"
 #include "cISC4City.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -89,7 +90,7 @@ void cAnimControllerManager_00518B80::DoAnimationTick(int a1, int a2)
                         cMessageServer_00518B80* server = DAT_00b43ccc_00518B80;
                         cGZMessage* message = new cGZMessage;
                         message->AddRef();
-                        message->SetType(0xea298d50);
+                        message->SetType(kSC4MessageRemoveAutomataController);
                         message->Set12(controller);
                         server->Post(message);
                         message->Release();

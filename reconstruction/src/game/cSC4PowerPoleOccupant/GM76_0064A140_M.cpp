@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G76M_0064A140 {
 	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
 	virtual unsigned Type();
@@ -13,7 +14,7 @@ struct G76W_0064A140 : G76B_0064A140 {
 #pragma code_seg(".text$0064A140")
 bool G76W_0064A140::DoMessage(G76M_0064A140 *m)
 {
-	if (m->Type() == 0x99ef1142) ((G76W_0064A140*)((char*)this - 4))->Do_0064A0F0(m->Data());
+	if (m->Type() == kSC4MessageInsertOccupant) ((G76W_0064A140*)((char*)this - 4))->Do_0064A0F0(m->Data());
 	return true;
 }
 #pragma code_seg()

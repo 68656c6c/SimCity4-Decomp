@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G197U_00545450 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G197Msg_00545450 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned GetType(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual unsigned M24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual unsigned M38(); virtual void M3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual G197U_00545450* M80(); };
 struct G197Q_00545450 { virtual bool QI(unsigned id, G197U_00545450** out); };
@@ -17,7 +18,7 @@ bool G197Sec_00545450::DoMessage(G197Msg_00545450* m)
         m->M24();
         return false;
     }
-    if (m->GetType() == 0xa9e3b6e2)
+    if (m->GetType() == kSC4MessageCrowdReactionEvent)
     {
         G197U_00545450* p = 0;
         G197Q_00545450* q = (G197Q_00545450*)m->M80();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Obj0055B880_0055B880 { void M53c940(); virtual void d0(); virtual void d1(); virtual void Release(); };
 struct Ev0055B880_0055B880 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void V84(Obj0055B880_0055B880 *p);  };
 struct Cb0055B880_0055B880 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void Do(void *a, unsigned k);  };
@@ -28,12 +29,12 @@ bool cSC4VehicleManager_0055B880::Shutdown()
         Cb0055B880_0055B880 *s = DAT_00b43ccc;
         if (s) {
             s->Do(&f0c, 0xc53d10aa);
-            s->Do(&f0c, 0xa6b79601);
-            s->Do(&f0c, 0xa6b79611);
+            s->Do(&f0c, kSC4MessageViewZRChange2);
+            s->Do(&f0c, kSC4MessageViewTChange2);
             s->Do(&f0c, 0xc9da96e8);
             s->Do(&f0c, 0xc9da96e9);
             s->Do(&f0c, 0x44778234);
-            s->Do(&f0c, 0x772fad4);
+            s->Do(&f0c, kSC4MessageFundsChanged);
         }
         M552d00();
     }

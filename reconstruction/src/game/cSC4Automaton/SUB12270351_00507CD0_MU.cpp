@@ -3,6 +3,7 @@
 #include "cIGZMessage2Standard.h"
 #include "cIGZMessageTarget2.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct AutomatonController_00507CD0_00507CD0
 {
     char pad_0x00[0x28];
@@ -37,7 +38,7 @@ struct cSC4Automaton_00507CD0_00507CD0 : cSC4AutomatonBase_00507CD0_00507CD0, cI
 bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2 *message)
 {
     bool handled = false;
-    if (message->GetType() == 0x9d92fc3)
+    if (message->GetType() == kSC4MessageAutomataEvent)
     {
         cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(message);
         unsigned state = standard->GetData2();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 void RZSTLFree(void *block);
 struct M_00657D00 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -18,7 +19,7 @@ struct S_00657D00 {
 bool S_00657D00::F()
 {
     M_00657D00 * c_45 = DAT_00b43ccc;
-    c_45->V6((((char *)this - 8) ? (void *)((char *)this + 4) : 0), 0x99ef1142);
+    c_45->V6((((char *)this - 8) ? (void *)((char *)this + 4) : 0), kSC4MessageInsertOccupant);
     N_00657D00 *h = head;
     for (N_00657D00 *n = h->next; n != h; n = n->next)
     {

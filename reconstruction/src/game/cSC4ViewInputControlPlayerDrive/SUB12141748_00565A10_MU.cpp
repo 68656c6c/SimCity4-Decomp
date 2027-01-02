@@ -3,6 +3,7 @@
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZCOM.h"
+#include "SC4MessageIDs.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -188,7 +189,7 @@ bool cSC4ViewInputControlPlayerDrive_00565A10::Init()
         if (DAT_00b43d04_00565A10)
             win = DAT_00b43d04_00565A10->GetWin();
         if (cIMsgServ_00565A10* ms = DAT_00b43ccc_00565A10) {
-            ms->AddNotification(&target, 0xa6b79602);
+            ms->AddNotification(&target, kSC4MessageViewZRChange3);
             for (unsigned i = 0; i < 3; i++)
                 ms->AddNotification(&target, DAT_00b0a110_00565A10[i].id);
         }

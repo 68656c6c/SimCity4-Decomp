@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -44,7 +45,7 @@ char DriveMsg::DoMessage(IMsg* msg)
 {
     switch (msg->GetType())
     {
-        case 0xa6b79602:
+        case kSC4MessageViewZRChange3:
         {
             IWin* w = m7c;
             if (!(!w))
@@ -56,10 +57,10 @@ char DriveMsg::DoMessage(IMsg* msg)
             }
             break;
         }
-        case 0x86ad10ee:
+        case kSC4MessageAnimationTick:
         ((Drive*)((char*)this - 0x28))->Update();
         return 1;
-        case 0x9d92fc3:
+        case kSC4MessageAutomataEvent:
         {
             IMsg* c_140 = msg;
             IAuto* a = c_140->GetData();

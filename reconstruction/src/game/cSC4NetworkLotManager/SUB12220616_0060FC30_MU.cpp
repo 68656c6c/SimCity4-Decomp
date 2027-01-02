@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cISC4Occupant.h"
 #include "cISC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4City *gCity_0060FC30;                             // 0xB43CEC
 
@@ -100,7 +101,7 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{
-	case 0x89D3E9F3:
+	case kSC4MessageNetworkOccupantUsableChange:
 		{
 			cISC4NetworkOccupant *occupant;
 			if (message->GetIGZUnknown()->QueryInterface(0xA821EF94, (void **)&occupant))
@@ -125,7 +126,7 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 	case 0x69247DC8:
 		DoRoadDamageChange_0060FC30(message->GetData1(), reinterpret_cast<const cRZRect *>(message->GetData2()), message->GetData3() != 0);
 		break;
-	case 0x07699455:
+	case kSC4MessageZoningChange:
 		{
 			const cRZRect *changed = reinterpret_cast<const cRZRect *>(message->GetData2());
 			cScanningIterator_0060FC30 iterator;
@@ -148,7 +149,7 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 			ProcessUpdateList_0060FC30();
 			break;
 		}
-	case 0x99EF1143:
+	case kSC4MessageRemoveOccupant:
 		{
 			cISC4NetworkOccupant *occupant;
 			if (static_cast<cIGZUnknown *>(message->GetVoid1())->QueryInterface(0xA821EF94, (void **)&occupant))

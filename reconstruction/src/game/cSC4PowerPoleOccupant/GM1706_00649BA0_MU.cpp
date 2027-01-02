@@ -4,6 +4,7 @@
 #include <list>
 #include <math.h>
 #include "cISTETerrain.h"
+#include "SC4MessageIDs.h"
 #pragma intrinsic(sqrt)
 
 extern float DAT_00b46778_0064D510;                 // the coordinate a new vector starts with
@@ -231,7 +232,7 @@ void cSC4PowerPoleOccupant::ConnectWires(cSC4PowerPoleOccupant *other)
 					it->waterWires.push_back(waterPoints);
 				}
 			}
-			mOccupant.PostOccupantMessage(0x99ef1145, 0);
+			mOccupant.PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 			mChanged = true;
 			return;
 		}
@@ -297,7 +298,7 @@ void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireM
 			}
 		}
 		AddWireModels(&connection, models);
-		mOccupant.PostOccupantMessage(0x99ef1145, 0);
+		mOccupant.PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 	}
 	mChanged = true;
 	mConnections.push_back(connection);

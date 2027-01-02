@@ -1,5 +1,6 @@
 #include <vector>
 #include "cRZString.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -128,16 +129,16 @@ char CSM_0052DC40::Init()
             if (n != 0)
             {
                 void* p4 = (char*)this + 4;
-                n->Sub(p4, 0x99ef1142);
-                n->Sub(p4, 0x99ef1143);
+                n->Sub(p4, kSC4MessageInsertOccupant);
+                n->Sub(p4, kSC4MessageRemoveOccupant);
                 n->Sub(p4, 0x6bb350e4);
-                n->Sub(p4, 0xebb67ef7);
-                n->Sub(p4, 0x8a09fa64);
-                n->Sub(p4, 0x8a09fa65);
-                n->Sub(p4, 0x8a09fa67);
-                n->Sub(p4, 0xcc0d905f);
+                n->Sub(p4, kSC4MessageShowSituationPopup);
+                n->Sub(p4, kSC4MessageAdvisors_AdviceAdded);
+                n->Sub(p4, kSC4MessageAdvisors_AdviceRemoved);
+                n->Sub(p4, kSC4MessageAdvisors_AdviceRemovedAll);
+                n->Sub(p4, kSC4MessageMissionEffectStarted);
                 n->Sub(p4, 0xac1045ef);
-                n->Sub(p4, 0x26d31ec1);
+                n->Sub(p4, kSC4MessagePostCityInit);
             }
         }
         if (DAT_00b43d04_0052DC40)

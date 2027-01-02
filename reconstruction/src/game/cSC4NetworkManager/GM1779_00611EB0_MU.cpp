@@ -1,5 +1,6 @@
 #include <vector>
 #include <list>
+#include "SC4MessageIDs.h"
 struct I { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Disp_00611EB0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -70,15 +71,15 @@ bool NM_00611EB0::Shutdown()
         if (d)
         {
             void* t = (char*)this + 4;
-            d->Unreg(t, 0xa6b79602);
-            d->Unreg(t, 0x278e6003);
-            d->Unreg(t, 0xea3b0af1);
-            d->Unreg(t, 0x6a3b0afd);
-            d->Unreg(t, 0x6ab97795);
-            d->Unreg(t, 0x26d31ec1);
-            d->Unreg(t, 0x26d31ec2);
-            d->Unreg(t, 0x99ef1142);
-            d->Unreg(t, 0x99ef1143);
+            d->Unreg(t, kSC4MessageViewZRChange3);
+            d->Unreg(t, kSC4MessageTerrainHeightsChanged);
+            d->Unreg(t, kSC4MessageLongTerrainOperationBegin);
+            d->Unreg(t, kSC4MessageLongTerrainOperationEnd);
+            d->Unreg(t, kSC4MessageWaterSurfaceStateChanged);
+            d->Unreg(t, kSC4MessagePostCityInit);
+            d->Unreg(t, kSC4MessagePreCityShutdown);
+            d->Unreg(t, kSC4MessageInsertOccupant);
+            d->Unreg(t, kSC4MessageRemoveOccupant);
             d->Unreg(t, 0xc9da96e8);
             d->Unreg(t, 0xc9da96e9);
         }

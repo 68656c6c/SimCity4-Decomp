@@ -1,6 +1,7 @@
 #include <vector>
 #include <hash_map>
 #include "cIGZMessageServer2.h"
+#include "SC4MessageIDs.h"
 struct cIGZMessageTarget2 { virtual void vfn_0x0_0060E570(); };
 extern cIGZMessageServer2 *DAT_00b43ccc_0060E570;
 struct Obj_0060E570_0060E570 {
@@ -28,10 +29,10 @@ bool cSC4NetworkLotManager_0060E570_0060E570::Shutdown()
     if (initialized)
     {
         initialized = false;
-        DAT_00b43ccc_0060E570->RemoveNotification(&target, 0x89d3e9f3);
-        DAT_00b43ccc_0060E570->RemoveNotification(&target, 0x99ef1143);
+        DAT_00b43ccc_0060E570->RemoveNotification(&target, kSC4MessageNetworkOccupantUsableChange);
+        DAT_00b43ccc_0060E570->RemoveNotification(&target, kSC4MessageRemoveOccupant);
         DAT_00b43ccc_0060E570->RemoveNotification(&target, 0xa9b6c2d6);
-        DAT_00b43ccc_0060E570->RemoveNotification(&target, 0x07699455);
+        DAT_00b43ccc_0060E570->RemoveNotification(&target, kSC4MessageZoningChange);
         DAT_00b43ccc_0060E570->RemoveNotification(&target, 0xe8bda2e7);
         DAT_00b43ccc_0060E570->RemoveNotification(&target, 0x69247dc8);
         for (ObjMap_0060E570_0060E570::iterator it = lots.begin(); it != lots.end(); ++it)

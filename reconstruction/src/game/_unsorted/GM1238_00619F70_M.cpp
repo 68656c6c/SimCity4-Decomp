@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *DAT_00b43ccc;
 
@@ -11,7 +12,7 @@ void cSC4NetworkOccupant::ClearNetworkFlag(uint32_t flag)
 		cIGZMessageServer2 *server = DAT_00b43ccc;
 		cRZMessage2Standard *message = new cRZMessage2Standard;
 		message->AddRef();
-		message->SetType(0x89d3e9f3);
+		message->SetType(kSC4MessageNetworkOccupantUsableChange);
 		message->SetIGZUnknown(static_cast<cISC4NetworkOccupant *>(this));
 		message->SetData1(0);
 		server->MessagePost(message, false);

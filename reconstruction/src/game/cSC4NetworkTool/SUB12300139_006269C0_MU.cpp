@@ -9,6 +9,7 @@
 #include "cISC4OccupantFilter.h"
 #include "cISC4OccupantManager.h"
 #include "cSC4NetworkTool.h"
+#include "SC4MessageIDs.h"
 #pragma intrinsic(tan)
 
 extern cSC4NetworkTypeInfo gNetworkTypes_006269C0[13];       // 0x00B452C8
@@ -244,7 +245,7 @@ bool cSC4NetworkTool::Init()
 		occupant = 0;
 
 		if (gMessageServer_006269C0)
-			gMessageServer_006269C0->AddNotification(this, 0xa6b79602);
+			gMessageServer_006269C0->AddNotification(this, kSC4MessageViewZRChange3);
 		isInitialized = true;
 	}
 	return true;

@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -144,7 +145,7 @@ cS3DVector3 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E30
                         F52c190_0052E300(m9f4);
                         break;
                     }
-                    PostMessageToSelf_0052E300(0xebb67ef7, m9f4, 0);
+                    PostMessageToSelf_0052E300(kSC4MessageShowSituationPopup, m9f4, 0);
                 }
                 busy = 1;
             }

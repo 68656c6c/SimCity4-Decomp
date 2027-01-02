@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 #pragma intrinsic(sqrt)
 struct Occ_J_00544F30 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -72,7 +73,7 @@ char Mgr_J_00544F30::F(Occ_J_00544F30* o, int ev, unsigned r)
         m = 0;
     }
     m->AddRef();
-    m->SetType(0xa9e3b6e3);
+    m->SetType(kSC4MessageCrowdReactionResult);
     m->SetObj(o);
     m->SetA(ev);
     m->SetB(count);

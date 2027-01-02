@@ -5,6 +5,7 @@
 #include "cISC4City.h"
 #include "cISC4TrafficNetworkMap.h"
 #include "cSC4AutomataManager.h"
+#include "SC4MessageIDs.h"
 
 cIGZMessageServer2 *FUN_00602600();
 
@@ -23,20 +24,20 @@ bool cSC4AutomataManager::Init()
         if (server != 0)
         {
             cIGZMessageTarget2 *target = this;
-            server->AddNotification(target, 0xa6b79602);
-            server->AddNotification(target, 0xa6b79612);
-            server->AddNotification(target, 0x6cdb65a);
-            server->AddNotification(target, 0x26d31ec1);
-            server->AddNotification(target, 0x26d31ec2);
-            server->AddNotification(target, 0x99ef1142);
-            server->AddNotification(target, 0x99ef1143);
-            server->AddNotification(target, 0x2977ae2f);
-            server->AddNotification(target, 0x4a7fb807);
-            server->AddNotification(target, 0xea298d50);
+            server->AddNotification(target, kSC4MessageViewZRChange3);
+            server->AddNotification(target, kSC4MessageViewTChange3);
+            server->AddNotification(target, kSC4MessagePreViewFilterChange);
+            server->AddNotification(target, kSC4MessagePostCityInit);
+            server->AddNotification(target, kSC4MessagePreCityShutdown);
+            server->AddNotification(target, kSC4MessageInsertOccupant);
+            server->AddNotification(target, kSC4MessageRemoveOccupant);
+            server->AddNotification(target, kSC4MessageBuildingCompletionChange);
+            server->AddNotification(target, kSC4MessageSimEmergencyPauseChange);
+            server->AddNotification(target, kSC4MessageRemoveAutomataController);
             server->AddNotification(target, 0xc9f775bb);
-            server->AddNotification(target, 0xcad61e00);
-            server->AddNotification(target, 0xead61e16);
-            server->AddNotification(target, 0xebff18a3);
+            server->AddNotification(target, kSC4MessageMouseScrollBegin);
+            server->AddNotification(target, kSC4MessageMouseScrollEnd);
+            server->AddNotification(target, kSC4MessageOccupantGroupChanged);
         }
         server = FUN_00602600();
         if (server != 0)

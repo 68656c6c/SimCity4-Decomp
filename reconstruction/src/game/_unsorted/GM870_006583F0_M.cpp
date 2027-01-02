@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -26,7 +27,7 @@ void S_83F0::F(A_83F0 *a)
         unsigned f = p->F12();
         if ((f & 0x1f4f) && !(f & 0x200000)) {
             p->F10(0x4000);
-            p->F48()->F15(0x99ef1145, 0);
+            p->F48()->F15(kSC4MessageChangeOccupant, 0);
             l.push_back(p);
             return;
         }

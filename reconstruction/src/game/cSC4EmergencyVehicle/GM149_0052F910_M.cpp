@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G149Msg_0052F910 {
     virtual void v0();
     virtual void AddRef();
@@ -249,7 +250,7 @@ void G149Veh_0052F910::SendPathBlockedMessage()
     G149Mgr_0052F910* mgr = DAT_00b43ccc;
     G149Msg_0052F910* m = new G149Msg_0052F910;
     m->AddRef();
-    m->SetType(0xca8dcdb4);
+    m->SetType(kSC4MessageEmergencyVehicleRouteBlocked);
     m->SetA(Get300());
     m->SetB(f2c8);
     m->SetC(Get14());

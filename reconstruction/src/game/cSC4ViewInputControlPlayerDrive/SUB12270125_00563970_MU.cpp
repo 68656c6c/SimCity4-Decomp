@@ -8,6 +8,7 @@
 #include "cISC4City.h"
 #include "cISC4CitySituationManager.h"
 #include "cISC4ViewObject3D.h"
+#include "SC4MessageIDs.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -214,7 +215,7 @@ bool cSC4ViewInputControlPlayerDrive_00563970::Shutdown()
         FUN_00602640_00563970()->Set(0);
         if (cIMsgServ_00563970* messageServer = DAT_00b43ccc_00563970)
         {
-            messageServer->RemoveNotification(&target, 0xa6b79602);
+            messageServer->RemoveNotification(&target, kSC4MessageViewZRChange3);
             for (unsigned i = 0; i < 3; ++i)
                 messageServer->RemoveNotification(&target, DAT_00b0a110_00563970[i].id);
         }

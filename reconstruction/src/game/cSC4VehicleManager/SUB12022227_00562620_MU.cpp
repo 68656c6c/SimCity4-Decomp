@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4MessageIDs.h"
 //s
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -54,8 +55,8 @@ bool VM_00562620::DoMessage(Msg_00562620* m)
 {
   unsigned t = m->type();
   switch (t) {
-  case 0xa6b79601:
-  case 0xa6b79611:
+  case kSC4MessageViewZRChange2:
+  case kSC4MessageViewTChange2:
     {
       Pause_00562620* p = DAT_00b21b8c_00562620;
       if (p != 0 && DAT_00b21b94_00562620 == 0 && p->fe4(0x10) == 0)
@@ -81,7 +82,7 @@ bool VM_00562620::DoMessage(Msg_00562620* m)
       }
     }
     break;
-  case 0x772fad4:
+  case kSC4MessageFundsChanged:
     ((Full_00562620*)((char*)this - 0xc))->FUN_00561500();
     break;
   case 0xc9da96e8:

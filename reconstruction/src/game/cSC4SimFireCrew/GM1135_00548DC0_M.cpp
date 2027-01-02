@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned char byte;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -83,7 +84,7 @@ char cSC4SimFireCrew_00548DC0::DoMessage(int *message)
     int i4;
     unsigned int u5;
     i3 = VC0(message,4);
-    if (i3 == -0x6610eebd)
+    if (i3 == static_cast<int>(kSC4MessageRemoveOccupant))
     {
         i3 = VC0(message,10);
         if ((unknown_0x258 == (int *)0x0) ||

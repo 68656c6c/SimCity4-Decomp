@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -67,7 +68,7 @@ char Crew::Init()
 					break;
 			}
 			if (level == 2)
-				FUN_00546d20(0xa9e3b6e2, &b4, -1, 0x40, 0, 0);
+				FUN_00546d20(kSC4MessageCrowdReactionEvent, &b4, -1, 0x40, 0, 0);
 			k.a = 0x5ad0e817;
 			k.b = 0xbadb57f1;
 			k.c = DAT_00a9b294[level];
@@ -99,7 +100,7 @@ char Crew::Init()
 		if (first)
 			FUN_00548f10();
 		if (DAT_00b43ccc != 0)
-			DAT_00b43ccc->s5(a38, 0x99ef1143);
+			DAT_00b43ccc->s5(a38, kSC4MessageRemoveOccupant);
 	}
 	return r;
 }

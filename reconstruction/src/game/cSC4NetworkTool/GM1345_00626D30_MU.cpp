@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -60,7 +61,7 @@ char Tool_00626D30::Shutdown()
     {
         if (DAT_00b43ccc_00626D30)
         {
-            DAT_00b43ccc_00626D30->Unreg(p4, 0xa6b79602);
+            DAT_00b43ccc_00626D30->Unreg(p4, kSC4MessageViewZRChange3);
         }
         v1f4.clear();
         s17_00626D30();
