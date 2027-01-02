@@ -2,19 +2,19 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>28,777 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>28,543 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='40' width='47.0' height='18' rx='3' fill='#e8963a'/>
-<text x='385.0' y='54' fill='#8b949e' font-weight='600'>3,557 (9%)</text>
+<text x='385.0' y='54' fill='#8b949e' font-weight='600'>3,533 (9%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
 <rect x='330' y='68' width='43.1' height='18' rx='3' fill='#e8963a'/>
-<text x='381.1' y='82' fill='#8b949e' font-weight='600'>3,262 (8%)</text>
+<text x='381.1' y='82' fill='#8b949e' font-weight='600'>3,235 (8%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='96' width='22.1' height='18' rx='3' fill='#e8963a'/>
-<text x='360.1' y='110' fill='#8b949e' font-weight='600'>1,670 (4%)</text>
+<rect x='330' y='96' width='21.9' height='18' rx='3' fill='#e8963a'/>
+<text x='359.9' y='110' fill='#8b949e' font-weight='600'>1,647 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='124' width='16.4' height='18' rx='3' fill='#e8963a'/>
-<text x='354.4' y='138' fill='#8b949e' font-weight='600'>1,241 (3%)</text>
+<rect x='330' y='124' width='16.3' height='18' rx='3' fill='#e8963a'/>
+<text x='354.3' y='138' fill='#8b949e' font-weight='600'>1,226 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='152' width='6.1' height='18' rx='3' fill='#e8963a'/>
 <text x='344.1' y='166' fill='#8b949e' font-weight='600'>459 (1%)</text>

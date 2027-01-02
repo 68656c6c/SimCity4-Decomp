@@ -6328,3 +6328,44 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	00991B10	FullW_00991B10::f991B10	FullW_00991B10::ModifyAppWindow	cGZScreenBuffer::ModifyAppWindow	64-bit Mac pair	likely	0.950	4.cf51.3
 2027-01-02	00991C00	cGfxWin_00991C00::FillRect	cGfxWin_00991C00::Fill	cGZScreenBuffer::Fill	64-bit Mac pair	likely	0.950	4.cf51.3
 2027-01-02	00993340	cGZDrawContextRenderToSimGL_00993340::CollectRects	cGZDrawContextRenderToSimGL_00993340::HWGetImageFragments	cGZDrawContextRenderToSimGL::HWGetImageFragments	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	00425150	G76F_00425150	cSC4MySim::CancelViewInput	cSC4MySim::CancelViewInput	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00425CA0	C_42_00425CA0::FUN_00425ca0	cSC4MySim::TestForResidence	cSC4MySim::TestForResidence	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	00426660	G189M_00426660::F	cSC4MySim::SetCar	cSC4MySim::SetCar	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-02	004272B0	G189M_004272B0::F	cSC4MySim::SetPedestrian	cSC4MySim::SetPedestrian	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00427490	MB::Fn427490	cSC4MySim::pop_balloon_queue	cSC4MySim::pop_balloon_queue	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00427690	MB::Fn427690	cSC4MySim::empty_all_balloon_queues	cSC4MySim::empty_all_balloon_queues	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004276E0	MB::Fn4276E0	cSC4MySim::push_balloon_queue	cSC4MySim::push_balloon_queue	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00429040	MP::Fn429040	cSC4MySim::CreateLuaTable	cSC4MySim::CreateLuaTable	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0042AA20	MQ::DeletingDtor	cSC4MySimDelete_0042AA20::Delete	cSC4MySim::~	pops 4 bytes more than the arguments	none		4.cf51.3
+2027-01-02	0042C8E0	cSC4MySim_0042C8E0::FailCommute	cSC4MySim::FailCommute	cSC4MySim::FailCommute	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0042CA30	MQ::Fn42CA30	cSC4MySim::Retire		nothing	none		4.cf51.3
+2027-01-02	0042CAD0	MQ::Fn42CAD0	cSC4MySim::IncreaseWealth	cSC4MySim::IncreaseWealth	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	0042D880	This836m_0042D880::Setup	cSC4MySim::MoveIn	cSC4MySim::MoveIn	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0042DDF0	G914Sim::Update	cSC4MySim::simulate_month	cSC4MySim::simulate_month	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	005681B0	cSC4Watercraft_0056C090::OutOfBounds	cSC4Watercraft::OutOfBounds	cSC4Watercraft::OutOfBounds	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005682F0	cSC4Watercraft_005682F0::ApplyLean	cSC4Watercraft::Movement_Pitch	cSC4Watercraft::Movement_Pitch	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005687C0	cSC4Watercraft_005687C0::Crash_InanimateCollisionDetection	cSC4Watercraft::Crash_InanimateCollisionDetection	cSC4Watercraft::Crash_InanimateCollisionDetection	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	005698E0	cSC4Watercraft_0056C090::Engine_MovementPossible	cSC4Watercraft::Engine_MovementPossible	cSC4Watercraft::Engine_MovementPossible	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056C090	cSC4Watercraft_0056C090::Engine_DetectCollision	cSC4Watercraft::Engine_DetectCollision	cSC4Watercraft::Engine_DetectCollision	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056D310	cSC4Watercraft_0056D310::DoPlayerDriveTick	cSC4Watercraft::DoPlayerDriveTick	cSC4Watercraft::DoPlayerDriveTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0056DE40	cSC4Watercraft_0056DE40::Init	cSC4Watercraft::Init	cSC4Watercraft::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00570AE0	cSC4Watercraft_00570AE0::GetDebugExtraText	cSC4Watercraft::GetDebugExtraText	cSC4Watercraft::GetDebugExtraText	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0060CB80	G15P_0060cb80::Set	cSC4Lot::SetLotConfiguration	cSC4Lot::SetLotConfiguration	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00695340	G126Fn_00695340	cSC4BuildingDevelopmentSimulator::GrowthStageFitsInZone	cSC4BuildingDevelopmentSimulator::GrowthStageFitsInZone	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00695390	F_00695390	cSC4BuildingDevelopmentSimulator::BuildingFitsInZone	cSC4BuildingDevelopmentSimulator::BuildingFitsInZone	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00695590	cSC4BuildingDevelopmentSimulator_00695590::LocationIsOKForNewBuilding	cSC4BuildingDevelopmentSimulator::LocationIsOKForNewBuilding	cSC4BuildingDevelopmentSimulator::LocationIsOKForNewBuilding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006956A0	D_6956A0_006956A0::F	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	00695700	G82_00695700_00695700::Cost	cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition	cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition	unique text or constant, something against	open		4.cf51.3
+2027-01-02	00695740	D331::F	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant	cSC4BuildingDevelopmentSimulator::AddNewFoundationOccupant	name of another slot in the header	doubtful		4.cf51.3
+2027-01-02	00695790	FUN_00695790	cSC4BuildingDevelopmentSimulator::GetDeveloperType_Static	cSC4BuildingDevelopmentSimulator::GetDeveloperType_Static	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00695840	F695840	cSC4BuildingDevelopmentSimulator::GetWealth_Static	cSC4BuildingDevelopmentSimulator::GetWealth_Static	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	006959E0	cSC4BuildingDevelopmentSimulator_006959E0::ReadSimulatorTunableValues	cSC4BuildingDevelopmentSimulator::ReadSimulatorTunableValues	cSC4BuildingDevelopmentSimulator::ReadSimulatorTunableValues	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006985C0	F006985C0	cSC4BuildingDevelopmentSimulator::GetBuildingProfilePtr	cSC4BuildingDevelopmentSimulator::GetBuildingProfilePtr	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	0069AB00	G51A_X_0069AB00::F	cSC4BuildingDevelopmentSimulator::GetBuildingName	cSC4BuildingDevelopmentSimulator::GetBuildingName	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	0069B850	F_0069B850	cSC4BuildingDevelopmentSimulator::StaticShutdown	cSC4BuildingDevelopmentSimulator::StaticShutdown	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006BF350	cSC4Lot_006BF350::GetTravelJobs	cSC4Lot::GetTravelJobs	cSC4Lot::GetTravelJobs	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF490	cSC4Lot_006BF490::Init	cSC4Lot::Init	cSC4Lot::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF5C0	cSC4Lot_006BF5C0::SetAltitude	cSC4Lot::SetAltitude	cSC4Lot::SetAltitude	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BFC40	cSC4Lot_006BFC40::UpdateZoneType	cSC4Lot::UpdateZoneType	cSC4Lot::UpdateZoneType	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2050	cThing_006C2050::Get	cSC4Lot::AsTrafficSource	cSCResExemplarCohort::AsISCPropertyHolder	both Mac pairings, something against	open		4.cf51.3
+2027-01-02	006C22D0	cSC4Lot_006C22D0::GetSourceCells	cSC4Lot::GetSourceCells		nothing	none		4.cf51.3

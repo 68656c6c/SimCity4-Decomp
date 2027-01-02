@@ -2,8 +2,8 @@
 S _$E2 .text$00A7B5D0
 L _$E2
 S ??_C@_0IF@HIPEFNKK@Tow?3?5?$CFd?0?5?$CIFT?0MT?$CJ?3?5?$CI?$CFd?0?$CFd?$CJ?0?5?$CIQ?0D?$CJ@ .rdata$00A9DE68
-S ?s@?1??GetDebugExtraText@cSC4Watercraft_00570AE0@@QAEPAVcRZString@@XZ@4V3@A .bss$00B22AA4
-S ?$S1@?1??GetDebugExtraText@cSC4Watercraft_00570AE0@@QAEPAVcRZString@@XZ@4IA .bss$00B22AB8
+S ?text@?1??GetDebugExtraText@cSC4Watercraft@@UBEAAVcRZString@@XZ@4V3@A .bss$00B22AA4
+S ?$S1@?1??GetDebugExtraText@cSC4Watercraft@@UBEAAVcRZString@@XZ@4IA .bss$00B22AB8
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
@@ -18,4 +18,4 @@ R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
