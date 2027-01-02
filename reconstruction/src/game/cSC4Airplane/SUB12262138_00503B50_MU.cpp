@@ -1,62 +1,32 @@
-// Collects the occupants within 100 metres of a position, passes the first one the argument (virtual +0x20) and says whether any was found.
+// Looks for a fire in the square that reaches 100 metres to each side of a location, at any height. Gives the position of the first one and returns whether
+// there is one.
 #include <list>
 #include <new>
 #include <stddef.h>
-#include "gzcom.h"
 #include "cRZAutoRefCount.h"
-#include "cS3DVector3.h"
 #include "cISC4City.h"
-#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cSC4Airplane.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00503B50;
 
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00_00503B50();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0c_00503B50(); virtual void vfn_0x10_00503B50(); virtual void vfn_0x14_00503B50(); virtual void vfn_0x18_00503B50(); virtual void vfn_0x1c_00503B50();
-	virtual void vfn_0x20(); virtual void vfn_0x24_00503B50(); virtual void vfn_0x28_00503B50(); virtual void vfn_0x2c_00503B50(); virtual void vfn_0x30_00503B50();
-	virtual void vfn_0x34_00503B50(); virtual void vfn_0x38_00503B50(); virtual void vfn_0x3c_00503B50(); virtual void vfn_0x40_00503B50(); virtual void vfn_0x44_00503B50();
-	virtual void vfn_0x48_00503B50(); virtual void vfn_0x4c_00503B50(); virtual void vfn_0x50_00503B50(); virtual void vfn_0x54_00503B50(); virtual void vfn_0x58_00503B50();
-	virtual void vfn_0x5c_00503B50(); virtual void vfn_0x60_00503B50(); virtual void vfn_0x64_00503B50(); virtual void vfn_0x68_00503B50(); virtual void vfn_0x6c_00503B50();
-	virtual void vfn_0x70_00503B50(); virtual void vfn_0x74_00503B50(); virtual void vfn_0x78_00503B50(); virtual void vfn_0x7c_00503B50(); virtual void vfn_0x80_00503B50();
-	virtual void vfn_0x84_00503B50(); virtual void vfn_0x88_00503B50(); virtual void vfn_0x8c_00503B50();
-	virtual bool GetOccupants(OccupantList_00503B50 *occupants, const cS3DVector3 *minimum, const cS3DVector3 *maximum, cISC4Occupant *exclude, int group);   // +0x90
-	virtual void vfn_0x94_00503B50(); virtual void vfn_0x98_00503B50(); virtual void vfn_0x9c_00503B50(); virtual void vfn_0xa0_00503B50(); virtual void vfn_0xa4_00503B50();
-	virtual void vfn_0xa8_00503B50(); virtual void vfn_0xac_00503B50(); virtual void vfn_0xb0_00503B50(); virtual void vfn_0xb4_00503B50(); virtual void vfn_0xb8_00503B50();
-	virtual void vfn_0xbc_00503B50();
-	virtual void ReleaseOccupantList(OccupantList_00503B50 *occupants);   // +0xc0
-};
 extern cISC4City *gCity_00503B50;   // 0x00B43CEC
 
-class cSC4Airplane_00503B50
-{
-public:
-	bool VisitFirstOccupant(const cS3DVector3 *position, int argument);
-
-private:
-	char pad_0x000[0x344];
-	// 0x004FD2C0 (the same class) clears and releases this member: a smart pointer.
-	cRZAutoRefCount<cISC4Occupant> mOccupant;     // +0x344
-};
-
 #pragma code_seg(".text$00503B50")
-bool cSC4Airplane_00503B50::VisitFirstOccupant(const cS3DVector3 *position, int argument)
+bool cSC4Airplane::FindFireNearLocation(const cS3DVector3 &location, cS3DVector3 &fire) const
 {
 	int count = 0;
 	OccupantList_00503B50 occupants;
-	cS3DVector3 minimum(position->x - 100.0f, -3.402823466e+38F, position->z - 100.0f);
-	cS3DVector3 maximum(position->x + 100.0f, 3.402823466e+38F, position->z + 100.0f);
-	cRZAutoRefCount<cISC4OccupantManager> manager_00503B50(gCity_00503B50->GetOccupantManager());
-	if (manager_00503B50->GetOccupants(&occupants, &minimum, &maximum, mOccupant, -1))
+	cS3DVector3 minimum(location.x - 100.0f, -3.402823466e+38F, location.z - 100.0f);
+	cS3DVector3 maximum(location.x + 100.0f, 3.402823466e+38F, location.z + 100.0f);
+	cRZAutoRefCount<cISC4OccupantManager> manager(gCity_00503B50->GetOccupantManager());
+	if (manager->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &minimum.x, &maximum.x, fireFilter, 0xffffffff))
 	{
 		count = occupants.size();
 		if (count > 0)
-			occupants.front()->GetPosition(reinterpret_cast<cS3DVector3 *>(argument));
-		manager_00503B50->ReleaseOccupantList(&occupants);
+			occupants.front()->GetPosition(&fire);
+		manager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants));
 	}
 	return count > 0;
 }
