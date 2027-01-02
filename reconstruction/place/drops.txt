@@ -81777,7 +81777,6 @@ $L8431
 ?gCamera_00519360@@3PAUcSC4Camera_00519360@@A
 ?gCamera_005F20A0@@3PAVcSC4ViewCamera_005F20A0@@A
 ?gCamera_007B1900@@3PAVcIS3DCamera_007B1900@@A
-?gCbPixels@nEAMad@@3PAHA
 ?gCellAltitude_004E5370@@3MA
 ?gCellCountX@@3IA
 ?gCellCountX_007545C0@@3IA
@@ -81964,7 +81963,6 @@ $L8431
 ?gCounterClock@@3UcTickClock@@A
 ?gCounterFrequency@@3_JA
 ?gCpuNo486@@3HA
-?gCrPixels@nEAMad@@3PAHA
 ?gCreateExceptionCheatName_0044C320@@3PBDB
 ?gCreatingDriver@nSGLGL@@3PAVcGDriver@1@A
 ?gCrimeSim@@3PAVcISC4CrimeSimulator@@A
@@ -82322,7 +82320,6 @@ $L8431
 ?gHQVec9@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A
 ?gHQVec9_00415A00@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A
 ?gHalvedColor16_00985D40@@3PAGA
-?gHasMotion@nEAMad@@3HA
 ?gHeadTableName@@3PBDB
 ?gHealth_007D20E0@@3PAUIHE_007D20E0@@A
 ?gHeightRangeScale_00742F60@@3MA
@@ -82351,7 +82348,6 @@ $L8431
 ?gIdMap@@3UIdMap@@A
 ?gIdMap@@3VcIdIdMap@@A
 ?gIdMap_0094C1A4@@3UIdMap_0094C1A4@@A
-?gIdctTemp@nEAMad@@3PAHA
 ?gIdentityMatrix@nSGLDX7@@3PAMA
 ?gIdleLimit_00572CF0@@3MA
 ?gIds_007ED0F0@@3PAIA
@@ -82507,7 +82503,6 @@ $L8431
 ?gLuaMgr@@3PAVcISCLua@@A
 ?gLuaRegs@@3V?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@A
 ?gLua_00424450@@3PAVcISCLua@@A
-?gLumaPixels@nEAMad@@3PAHA
 ?gLumaTable_0080EF40@@3PAHA
 ?gLumaWeights@@3QBMB
 ?gMainWindow_00437D10@@3PAVcIGZWin@@A
@@ -83287,7 +83282,6 @@ $L8431
 ?gTabToggleIDs_007ABDF0@@3QBIB
 ?gTable_00B6BEE8@@3PAHA
 ?gTable_00B8BEE8@@3PAHA
-?gTablesBuilt@nEAMad@@3HA
 ?gTablesReady_0080EF40@@3_NA
 ?gTables_006E7130@@3PAUITableFactory_006E7130@@A
 ?gTables_007571D0@@3PAPAPAXA
@@ -85246,16 +85240,6 @@ $L8431
 ?g_babfb4_00990880@@3_NA
 ?g_basis_00B22D78_00A72EC0@@3UcMatrix4_00A72EC0@@A
 ?g_basis_00B22DB8_00A72F70@@3UcMatrix4_00A72F70@@A
-?g_bbd020@@3NA
-?g_bbd028@@3NA
-?g_bbd030@@3NA
-?g_bbd038@@3NA
-?g_bbd040_00824F08@@3NA
-?g_bbd048@@3NA
-?g_bbd050@@3NA
-?g_bbd058@@3NA
-?g_bbd060@@3NA
-?g_bbd068_00825228@@3NA
 ?g_bitBuffer_BAF000@@3PAEA
 ?g_bitMask_00AF3560@@3QBIB
 ?g_bitMask_BBE8A0@@3PAIA

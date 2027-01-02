@@ -59936,9 +59936,6 @@ $L8431
 ?gBeachHeight_00742F60@@3MA
 ?gBeachTexture_00742F60@@3PAIA
 ?gBeachTextures_0074C800@@3PAIA
-?gBitBuffer@nEAMad@@3IA
-?gBitCount@nEAMad@@3HA
-?gBitStream@nEAMad@@3PAGA
 ?gBlendLevelTable@@3PAY0CA@EA
 ?gBlendScaleTable@@3PAY0CA@EA
 ?gBlendTable@@3PAEA
@@ -59946,7 +59943,6 @@ $L8431
 ?gBlendTablesReady_00985D40@@3_NA
 ?gBlendTint_00756D20@@3UcS3DVector3@@A
 ?gBlitTable_00825C90@@3PAY05UcGZBlitEntry_00825C90@@A
-?gBlock@nEAMad@@3PAHA
 ?gBlueChromaTable_0080EF40@@3PAHA
 ?gBlueClamp_0080EF40@@3PAIA
 ?gBoolProperties@@3V?$vector@UtBoolProperty@@V?$allocator@UtBoolProperty@@@_STL@@@_STL@@A
@@ -60000,7 +59996,6 @@ $L8431
 ?gCamera_00519360@@3PAUcSC4Camera_00519360@@A
 ?gCamera_005F20A0@@3PAVcSC4ViewCamera_005F20A0@@A
 ?gCamera_007B1900@@3PAVcIS3DCamera_007B1900@@A
-?gCbPixels@nEAMad@@3PAHA
 ?gCellAltitude_004E5370@@3MA
 ?gCellCountX@@3IA
 ?gCellCountX_007545C0@@3IA
@@ -60130,7 +60125,6 @@ $L8431
 ?gCity_00B43CEC_006FD970@@3PAVcISC4City@@A
 ?gCivicSim@@3PAVcISC4CivicSimI@@A
 ?gCivicSim_00411570@@3PAVcISC4AdviceStatusTable_00411570@@A
-?gClampTable@nEAMad@@3PAEA
 ?gClearColor@@3_KA
 ?gClearColorA_008DA9A0@@3IA
 ?gClearDepth@@3_KA
@@ -60185,7 +60179,6 @@ $L8431
 ?gCounterClock@@3UcTickClock@@A
 ?gCounterFrequency@@3_JA
 ?gCpuNo486@@3HA
-?gCrPixels@nEAMad@@3PAHA
 ?gCreateExceptionCheatName_0044C320@@3PBDB
 ?gCreatingDriver@nSGLGL@@3PAVcGDriver@1@A
 ?gCrimeSim@@3PAVcISC4CrimeSimulator@@A
@@ -60543,7 +60536,6 @@ $L8431
 ?gHQVec9@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A
 ?gHQVec9_00415A00@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A
 ?gHalvedColor16_00985D40@@3PAGA
-?gHasMotion@nEAMad@@3HA
 ?gHeadTableName@@3PBDB
 ?gHealth_007D20E0@@3PAUIHE_007D20E0@@A
 ?gHeightRangeScale_00742F60@@3MA
@@ -60572,7 +60564,7 @@ $L8431
 ?gIdMap@@3UIdMap@@A
 ?gIdMap@@3VcIdIdMap@@A
 ?gIdMap_0094C1A4@@3UIdMap_0094C1A4@@A
-?gIdctTemp@nEAMad@@3PAHA
+?gIdctTemp@nEAMad@@4PAHA
 ?gIdentityMatrix@nSGLDX7@@3PAMA
 ?gIdleLimit_00572CF0@@3MA
 ?gIds_007ED0F0@@3PAIA
@@ -60728,7 +60720,6 @@ $L8431
 ?gLuaMgr@@3PAVcISCLua@@A
 ?gLuaRegs@@3V?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@A
 ?gLua_00424450@@3PAVcISCLua@@A
-?gLumaPixels@nEAMad@@3PAHA
 ?gLumaTable_0080EF40@@3PAHA
 ?gMainWindow_00437D10@@3PAVcIGZWin@@A
 ?gMainWindow_00438EA0@@3PAVcIGZWin@@A
@@ -60844,7 +60835,6 @@ $L8431
 ?gMonorailBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
 ?gMonthAbbr@@3PAPBDA
 ?gMoonDir_b0dcf8_007DB840@@3UcS3DVector3@@A
-?gMotionVlcTable@nEAMad@@3PAHA
 ?gMp3Extension@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A
 ?gMp3SkipTab_0094A0E4@@3PAHA
 ?gMpegTab@@3PAHA
@@ -61065,7 +61055,6 @@ $L8431
 ?gQuadOfCell_007545C0@@3PAGA
 ?gQuadPatternFlipped_00758EA0@@3PAFA
 ?gQuadPattern_00758EA0@@3PAFA
-?gQuantScale@nEAMad@@3PAHA
 ?gQueryDialog_004D3C30@@3UsQueryDialogState_004D3C30@@A
 ?gRS44@@3PBDB
 ?gRS48@@3PBDB
@@ -61506,7 +61495,7 @@ $L8431
 ?gTabToggleIDs_007ABDF0@@3QBIB
 ?gTable_00B6BEE8@@3PAHA
 ?gTable_00B8BEE8@@3PAHA
-?gTablesBuilt@nEAMad@@3HA
+?gTablesBuilt@nEAMad@@4HA
 ?gTablesReady_0080EF40@@3_NA
 ?gTables_006E7130@@3PAUITableFactory_006E7130@@A
 ?gTables_007571D0@@3PAPAPAXA
@@ -61761,9 +61750,6 @@ $L8431
 ?gVisualEffectManager_005EE9C0@@3PAVcISC4VisualEffectManager_005EE9C0@@A
 ?gVlcCodes1@nEAMad@@3PAHA
 ?gVlcCodes2@nEAMad@@3PAHA
-?gVlcTable@nEAMad@@3PAHA
-?gVlcTableAfter6@nEAMad@@3PAHA
-?gVlcTableAfter9@nEAMad@@3PAHA
 ?gVolumeScale_0094680F@@3MB
 ?gVt337_0050D910@@3PAPAXA
 ?gVt_AC55D8@@3PAPAXA
@@ -63471,16 +63457,6 @@ $L8431
 ?g_babfb4_00990880@@3_NA
 ?g_basis_00B22D78_00A72EC0@@3UcMatrix4_00A72EC0@@A
 ?g_basis_00B22DB8_00A72F70@@3UcMatrix4_00A72F70@@A
-?g_bbd020@@3NA
-?g_bbd028@@3NA
-?g_bbd030@@3NA
-?g_bbd038@@3NA
-?g_bbd040_00824F08@@3NA
-?g_bbd048@@3NA
-?g_bbd050@@3NA
-?g_bbd058@@3NA
-?g_bbd060@@3NA
-?g_bbd068_00825228@@3NA
 ?g_bitBuffer_BAF000@@3PAEA
 ?g_bitMask_00AF3560@@3QBIB
 ?g_bitMask_BBE8A0@@3PAIA

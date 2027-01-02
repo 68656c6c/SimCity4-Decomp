@@ -11,7 +11,6 @@ namespace nEAMad
 	extern int gBitCount;                     // 0x00BB8AE8
 
 	// tables
-	extern int gTablesBuilt;                  // 0x00B50120
 	extern int gDefaultIntraMatrix[64];       // 0x00B104A0, MPEG-1
 	extern int gAanScales[64];                // 0x00BBD080
 	extern double gAanScaleUnit;              // 0x00BBD000, 2^-16
@@ -25,13 +24,8 @@ namespace nEAMad
 	extern unsigned char gClampTable[256];    // 0x00BB8B00
 
 	// frame and macroblock state
-	extern int gHasMotion;                    // 0x00B50124
 	extern int gQuantScale[64];               // 0x00BB89E0
 	extern int gBlock[64];                    // 0x00BB88E0, coefficients of one 8x8 block
-	extern int gIdctTemp[64];                 // 0x00B50740
-	extern int gLumaPixels[256];              // 0x00B50140
-	extern int gCbPixels[64];                 // 0x00B50540
-	extern int gCrPixels[64];                 // 0x00B50640
 
 	void BuildTables();                                                                      // 0x00823F78
 	int ReadMotion();                                                                        // 0x00824388

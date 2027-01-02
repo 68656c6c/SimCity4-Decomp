@@ -1,0 +1,5 @@
+# COMDATs of src/icl/EAMad/madidct.cpp placed at their original addresses (tools/check.py)
+S ?gIdctTemp@nEAMad@@4PAHA .bss$00B50740
+L ?gIdctTemp@nEAMad@@4PAHA
+S _2il0floatpacket.9 .data1$00BBD020
+L _2il0floatpacket.9

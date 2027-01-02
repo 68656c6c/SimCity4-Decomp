@@ -1,0 +1,12 @@
+# COMDATs of src/icl/EAMad/maddec.cpp placed at their original addresses (tools/check.py)
+S ?gTablesBuilt@nEAMad@@4HA .bss$00B50120
+L ?gTablesBuilt@nEAMad@@4HA
+S _2il0floatpacket.1 .data1$00BBD000
+L _2il0floatpacket.1
+C ?gBlock@nEAMad@@3PAHA .bss$00BB88E0
+C ?gQuantScale@nEAMad@@3PAHA .bss$00BB89E0
+C ?gClampTable@nEAMad@@3PAEA .bss$00BB8B00
+C ?gVlcTable@nEAMad@@3PAHA .bss$00BB8C00
+C ?gVlcTableAfter9@nEAMad@@3PAHA .bss$00BB9400
+C ?gVlcTableAfter6@nEAMad@@3PAHA .bss$00BB9800
+C ?gMotionVlcTable@nEAMad@@3PAHA .bss$00BB9C00
