@@ -13,6 +13,7 @@
 #include "cISTETerrain.h"
 #include "cRZString.h"
 #include "cSC4LotDeveloper.h"
+#include "SC4MessageIDs.h"
 
 class cISC4AnimationTimer_006CB9A0 : public cIGZUnknown
 {
@@ -187,13 +188,13 @@ bool cSC4LotDeveloper::Init()
 				return false;
 			mMessageServer->AddRef();
 			mMessageServer->AddNotification(this, 0x44778234);
-			mMessageServer->AddNotification(this, 0x99ef1142);
-			mMessageServer->AddNotification(this, 0x99ef1143);
+			mMessageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			mMessageServer->AddNotification(this, kSC4MessageRemoveOccupant);
 			mMessageServer->AddNotification(this, 0xe8bda2e7);
 			mMessageServer->AddNotification(this, 0xe99b3d4d);
-			mMessageServer->AddNotification(this, 0x278e6003);
+			mMessageServer->AddNotification(this, kSC4MessageTerrainHeightsChanged);
 			mMessageServer->AddNotification(this, 0x8a07ae00);
-			mMessageServer->AddNotification(this, 0x26d31ec4);
+			mMessageServer->AddNotification(this, kSC4MessageCityEstablished);
 			mMessageServer->AddNotification(this, 0x69247dc7);
 		}
 		SL::ATM()->AddTickNotification(this, 0xc0);

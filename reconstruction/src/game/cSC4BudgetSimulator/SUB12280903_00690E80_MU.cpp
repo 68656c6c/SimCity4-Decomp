@@ -1,6 +1,7 @@
 #include <map>
 #include <set>
 #include "cISC4DepartmentBudget.h"
+#include "SC4MessageIDs.h"
 
 class cRZMessage2Standard_00690E80
 {
@@ -86,7 +87,7 @@ void cSC4BudgetSimulator_00690E80::DoBudgetGroupChanged(uint32_t groupId)
             int newIncome = (int)income;
             cRZMessage2Standard_00690E80* message = new cRZMessage2Standard_00690E80;
             message->AddRef();
-            message->SetType(0xa3e7624);
+            message->SetType(kSC4MessageBudgetGroupChanged);
             message->SetData1(groupId);
             message->SetData2((int)expenses);
             message->SetData3(newIncome);

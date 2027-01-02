@@ -1,5 +1,6 @@
 #include <map>
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 
 struct Prop0A80_006AFBE0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -73,7 +74,7 @@ void cSC4FloraSimulator_006AFBE0::SimulateExistingFloraOccupant(Occ0A80_006AFBE0
 reset:
         occ->SetBirth(m40);
         occ->SetStage(0);
-        occ->GetProp()->vf15(0x99ef1145, 0);
+        occ->GetProp()->vf15(kSC4MessageChangeOccupant, 0);
         return;
     }
     occ->AddRef();
@@ -97,7 +98,7 @@ reset:
         {
         case 1:
         case 2:
-            occ->GetProp()->vf15(0x99ef1145, 0);
+            occ->GetProp()->vf15(kSC4MessageChangeOccupant, 0);
             break;
         case 3:
             break;

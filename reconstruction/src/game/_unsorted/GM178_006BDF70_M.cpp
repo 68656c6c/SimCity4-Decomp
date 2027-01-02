@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G178_R_006BDF70 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G178_L_006BDF70 : G178_R_006BDF70 { virtual void v3(); virtual void v4(); virtual void v5(); virtual void M18(void *p, unsigned id); };
 struct G178_T_006BDF70 : G178_R_006BDF70 { virtual void v3(); virtual void M10(); };
@@ -110,11 +111,11 @@ char G178_C_006BDF70::Shutdown()
 		if (x) x->M50(f4);
 		if (m14) {
 			void *p = f4;
-			m14->M18(p, 0x99ef1142);
-			m14->M18(p, 0x99ef1143);
-			m14->M18(p, 0x678e6e3a);
-			m14->M18(p, 0x278e6003);
-			m14->M18(p, 0x7699455);
+			m14->M18(p, kSC4MessageInsertOccupant);
+			m14->M18(p, kSC4MessageRemoveOccupant);
+			m14->M18(p, kSC4MessageWaterHeightsChanged);
+			m14->M18(p, kSC4MessageTerrainHeightsChanged);
+			m14->M18(p, kSC4MessageZoningChange);
 			m14->Release();
 			m14 = 0;
 		}

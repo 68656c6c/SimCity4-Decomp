@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -154,7 +155,7 @@ char Dev_006B8510::Init(Prop_006B8510* a)
             {
                 void* t = (char*)this + 4;
                 m18->f14(t, 0xe8bda2e7);
-                m18->f14(t, 0x7699455);
+                m18->f14(t, kSC4MessageZoningChange);
             }
         }
         Reg_006B8510* d = DAT_00b43d5c_006B8510;

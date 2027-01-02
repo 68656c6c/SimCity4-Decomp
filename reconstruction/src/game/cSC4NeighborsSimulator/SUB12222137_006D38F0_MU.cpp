@@ -21,6 +21,7 @@
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
 #include "cGZDate.h"
+#include "SC4MessageIDs.h"
 
 // Same class as the shared cRZAutoRefCount.h, with the copy constructor that list nodes need.
 
@@ -138,13 +139,13 @@ bool cSC4NeighborsSimulator_006D38F0::Init()
 		{
 			messageServer = gMessageServer_006D38F0;
 			messageServer->AddRef();
-			messageServer->AddNotification(this, 0xaa7a014d);
-			messageServer->AddNotification(this, 0x278e6003);
+			messageServer->AddNotification(this, kSC4MessagePreDemolishNetworkOccupant);
+			messageServer->AddNotification(this, kSC4MessageTerrainHeightsChanged);
 			messageServer->AddNotification(this, 0xea418d8f);
-			messageServer->AddNotification(this, 0x6ac284f3);
-			messageServer->AddNotification(this, 0x99ef1143);
-			messageServer->AddNotification(this, 0x26d31ec5);
-			messageServer->AddNotification(this, 0x26d31ec4);
+			messageServer->AddNotification(this, kSC4MessageConnectionsReady);
+			messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+			messageServer->AddNotification(this, kSC4MessageCityObliterated);
+			messageServer->AddNotification(this, kSC4MessageCityEstablished);
 		}
 		if (!city)
 		{

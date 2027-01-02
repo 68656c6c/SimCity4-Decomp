@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -87,11 +88,11 @@ char cSC4FlammabilitySimulator_006AF540::Init()
         {
             p40 = DAT_00b43ccc_006AF540;
             p40->AddRef();
-            p40->s5(me, 0x99ef1142);
-            p40->s5(me, 0x99ef1143);
-            p40->s5(me, 0x99ef1145);
-            p40->s5(me, 0x6716a4e5);
-            p40->s5(me, 0xc2c09554);
+            p40->s5(me, kSC4MessageInsertOccupant);
+            p40->s5(me, kSC4MessageRemoveOccupant);
+            p40->s5(me, kSC4MessageChangeOccupant);
+            p40->s5(me, kSC4MessageSeasonChange);
+            p40->s5(me, kSC4MessageOrdinanceUpdated);
             p40->s5(me, 0xe99b3d4d);
         }
         if (!p34)

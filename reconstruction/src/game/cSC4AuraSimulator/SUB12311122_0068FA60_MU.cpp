@@ -5,6 +5,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cISC4AuraSimulator.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint32_t;
 
 class cSC4LotSafeIterator_0068FA60
@@ -74,7 +75,7 @@ bool cSC4AuraSimulator_0068FA60::DoMessage(cIGZMessage2Standard_0068FA60 *messag
 	case 0x66956810: // agent type 0, which Init (0x0068E6B0) registers for; nothing to do
 		// codegen-only: returns here instead of breaking; known only from the bytes
 		return true;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		// takes the auras of the buildings with a department aura (property 0x2781284f) out and puts them in again
 		if (field_0xd4)
 		{
@@ -95,7 +96,7 @@ bool cSC4AuraSimulator_0068FA60::DoMessage(cIGZMessage2Standard_0068FA60 *messag
 			}
 		}
 		break;
-	case 0x66956814: // a new day
+	case kSC4MessageSimNewDay: // a new day
 	{
 		DoIdle(5);
 		// false when the calculation is behind: fewer steps done than days passed
@@ -104,25 +105,25 @@ bool cSC4AuraSimulator_0068FA60::DoMessage(cIGZMessage2Standard_0068FA60 *messag
 			return false;
 		break;
 	}
-	case 0x66956816: // a new month
+	case kSC4MessageSimNewMonth: // a new month
 		if (mState == 0)
 			mState = 1;
 		break;
-	case 0x6695681a: // idle time
+	case kSC4MessageSimIdle: // idle time
 		DoIdle(message->GetData3());
 		break;
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		// The reference has no use of its own: with a plain bool cl swaps the registers of message and type. Found by trial; what the
 		// original had is unknown.
 		const bool &ignored = occupant->AsPropertyHolder()->HasProperty(0x29244db);
 		if (!ignored)
-			UpdateOccupantAura(occupant, type == 0x99ef1142);
+			UpdateOccupantAura(occupant, type == kSC4MessageInsertOccupant);
 		break;
 	}
-	case 0xc2c09554:
+	case kSC4MessageOrdinanceUpdated:
 		mGlobalEffect = gOrdinanceSim_0068FA60->GetCumulativeOffset(0xaa5b8407, 0);
 		break;
 	case 0xc53d10aa:

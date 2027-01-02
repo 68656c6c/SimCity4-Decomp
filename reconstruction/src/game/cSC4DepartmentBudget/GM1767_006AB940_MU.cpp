@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -82,7 +83,7 @@ void G998_DB_006AB940::SetLocalFundingPercent(G998_H_006AB940* h, float* pct, un
                         {
                             G998_Msg_006AB940* m = new G998_Msg_006AB940;
                             m->AddRef();
-                            m->SetType(0x6a5fd3fd);
+                            m->SetType(kSC4MessageBudgetForOccupantChanged);
                             m->SetP(obj);
                             g998_b43ccc_006AB940->Post(m, 0);
                             m->Release();

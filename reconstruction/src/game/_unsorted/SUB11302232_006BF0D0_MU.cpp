@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G177_Msg_006BF0D0_006BF0D0 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual unsigned GetType();
@@ -21,28 +22,28 @@ bool G177_S_006BF0D0_006BF0D0::DoMessage(G177_Msg_006BF0D0_006BF0D0 *m)
     {
         case 0x66956810:
         break;
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         if (f30 != 0 && f34 == 9)
         {
             f30 = 0;
             f34 = 0;
         }
         break;
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         ((G177_P_006BF0D0_006BF0D0 *)((char *)this - 4))->Fn_006BE7B0(5);
         break;
-        case 0x6695681a:
+        case kSC4MessageSimIdle:
         ((G177_P_006BF0D0_006BF0D0 *)((char *)this - 4))->Fn_006BE7B0(m->GetData());
         break;
-        case 0x07699455:
-        case 0x278e6003:
-        case 0x678e6e3a:
+        case kSC4MessageZoningChange:
+        case kSC4MessageTerrainHeightsChanged:
+        case kSC4MessageWaterHeightsChanged:
         f30 = 1;
         break;
-        case 0x99ef1142:
+        case kSC4MessageInsertOccupant:
         f30 = 1;
         break;
-        case 0x99ef1143:
+        case kSC4MessageRemoveOccupant:
         f30 = 1;
         break;
         default:

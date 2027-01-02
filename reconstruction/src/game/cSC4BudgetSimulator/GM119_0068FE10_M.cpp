@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G119_O_0068FE10 {
     virtual void a0();
     virtual void AddRef();
@@ -30,7 +31,7 @@ void G119_B_0068FE10::Reset()
         void *m = G119_New_009133DA(0x2c);
         G119_O_0068FE10 *o = m ? ((G119_M_0068FE10 *)m)->Ctor_009134D6() : 0;
         o->AddRef();
-        o->M14(0x772fad4);
+        o->M14(kSC4MessageFundsChanged);
         o->M30(this);
         o->M84(this);
         l->M10(o, 0);

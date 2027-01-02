@@ -9,6 +9,7 @@
 #include "cISC4NeighborConnection.h"
 #include "cISC4City.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 // List allocator on the game's allocator service.
 cIGZFramework *RZGetFramework();
@@ -204,7 +205,7 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
 {
     switch (message->GetType())
     {
-    case 0x278e6003:
+    case kSC4MessageTerrainHeightsChanged:
         {
             unsigned int columns = message->GetData1();   // first and last vertex, packed
             unsigned int rows = message->GetData2();
@@ -226,26 +227,26 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
             DoTerrainChanged(&cells);
         }
         return true;
-    case 0x66956816:
+    case kSC4MessageSimNewMonth:
         SimulateDeals();
         return true;
     case 0x66956810:
         return true;
-    case 0x26d31ec4:
-    case 0x26d31ec5:
+    case kSC4MessageCityEstablished:
+    case kSC4MessageCityObliterated:
         {
             deals.Clear();
             SendDealsToCities();
         }
         return true;
-    case 0x66956814:
-    case 0x6695681a:
+    case kSC4MessageSimNewDay:
+    case kSC4MessageSimIdle:
         UpdateDeals(incomeChanged, expenseChanged);
         return true;
-    case 0x6ac284f3:
+    case kSC4MessageConnectionsReady:
         dealsDirty = true;
         return true;
-    case 0x99ef1143:
+    case kSC4MessageRemoveOccupant:
         {
             cISC4Occupant *occupant = message->GetVoid1();
             if (occupant->GetType() == 0x2890d4de)
@@ -267,7 +268,7 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
             SimulateDeals();
         }
         return true;
-    case 0xaa7a014d:
+    case kSC4MessagePreDemolishNetworkOccupant:
         {
             cISC4Occupant *occupant = message->GetVoid1();
             DeleteOccupantConnection(occupant);

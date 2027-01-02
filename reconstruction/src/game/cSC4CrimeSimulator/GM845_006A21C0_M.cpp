@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Prop845b { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Has(unsigned); };
 struct Occ845b {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -38,23 +39,23 @@ bool Msgt845b::DoMessage(Msg845b *m)
 {
     unsigned t = m->GetType();
     switch (t) {
-    case 0x6695681a:
+    case kSC4MessageSimIdle:
         ((Crime845b *)((char *)this - 4))->DoIdle_006a1fd0(m->F4c());
         return true;
-    case 0x66956816:
+    case kSC4MessageSimNewMonth:
         if (f8c == 6) {
             f8c = 0;
             return true;
         }
         break;
-    case 0x66956814:
+    case kSC4MessageSimNewDay:
         ((Crime845b *)((char *)this - 4))->DoIdle_006a1fd0(5);
         return true;
-    case 0x99ef1142:
-    case 0x99ef1143: {
+    case kSC4MessageInsertOccupant:
+    case kSC4MessageRemoveOccupant: {
         Occ845b *o = m->F28();
         if (!o->GetProps()->Has(0x29244db)) {
-            ((Crime845b *)((char *)this - 4))->DoOccupantChanged_0069f260(o, t == 0x99ef1142);
+            ((Crime845b *)((char *)this - 4))->DoOccupantChanged_0069f260(o, t == kSC4MessageInsertOccupant);
             return true;
         }
         break;
@@ -73,7 +74,7 @@ bool Msgt845b::DoMessage(Msg845b *m)
         }
         break;
     }
-    case 0xc2c09554:
+    case kSC4MessageOrdinanceUpdated:
         f88 = tun->Get(0x28ed0380, 0);
         break;
     }

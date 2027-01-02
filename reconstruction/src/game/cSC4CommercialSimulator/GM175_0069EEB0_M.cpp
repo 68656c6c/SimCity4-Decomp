@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G175_Sv_0069EEB0 { virtual void d0(); virtual void d1(); virtual void Release(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual int *Val(); };
 struct G175_Svc_0069EEB0 { virtual bool QI(unsigned id, G175_Sv_0069EEB0 **out); };
 struct G175_M_0069EEB0 {
@@ -18,16 +19,16 @@ bool G175_T_0069EEB0::DoMessage(G175_M_0069EEB0 *m)
 {
 	switch (m->Type()) {
 	case 0x66956810:
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		return true;
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		((G175_P_0069EEB0 *)((char *)this - 4))->H(5);
 		return true;
-	case 0x6695681a:
+	case kSC4MessageSimIdle:
 		((G175_P_0069EEB0 *)((char *)this - 4))->H(m->Data());
 		return true;
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 		if (m->Data() == 0x278128a0) {
 			G175_Svc_0069EEB0 *sv = m->Svc();
 			G175_Sv_0069EEB0 *s = 0;

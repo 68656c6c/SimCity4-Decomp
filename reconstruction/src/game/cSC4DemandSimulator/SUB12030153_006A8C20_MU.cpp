@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -169,8 +170,8 @@ bool Dem_006A8C20::Init()
             m38->Sub_(me, 0xe8bda2e7);
             m38->Sub_(me, 0x8a0d15da);
             m38->Sub_(me, 0xea0d163e);
-            m38->Sub_(me, 0x26c63343);
-            m38->Sub_(me, 0xca1b151c);
+            m38->Sub_(me, kSC4MessagePreSave);
+            m38->Sub_(me, kSC4MessageTypeIngredChangesMade);
         }
         Sim_006A8C20 *sim = DAT_00b43d5c_006A8C20;
         RStr_006A8C20 name("cSC4DemandSimulator");

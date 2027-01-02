@@ -5,6 +5,7 @@
 #include "cISC4CrimeSimulator.h"
 #include "SC4Rect.h"
 #include "RandomIterator.h"
+#include "SC4MessageIDs.h"
 
 class cIGZSerializable_006A15B0 : public cIGZUnknown
 {
@@ -275,9 +276,9 @@ bool cSC4CrimeSimulator_006A15B0::Init()
 		{
 			mMessageServer = DAT_00b43ccc_006A15B0;
 			mMessageServer->AddRef();
-			mMessageServer->AddNotification(this, 0x99ef1142);
-			mMessageServer->AddNotification(this, 0x99ef1143);
-			mMessageServer->AddNotification(this, 0xc2c09554);
+			mMessageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			mMessageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+			mMessageServer->AddNotification(this, kSC4MessageOrdinanceUpdated);
 			mMessageServer->AddNotification(this, 0xc53d10aa);
 		}
 		if (!mCity)

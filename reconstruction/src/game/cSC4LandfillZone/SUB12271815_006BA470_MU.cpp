@@ -4,6 +4,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4OccupantManager.h"
+#include "SC4MessageIDs.h"
 
 // The text of cRZAutoRefCount.h, but operator= reads the old pointer after the test (with the header: 2 rows).
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
@@ -96,7 +97,7 @@ void cSC4LandfillZone_006BA470::SetEmptyCellTexture(uint8_t cellX, uint8_t cellZ
 	if (occupant->IsFlagSet(1))
 	{
 		mOccupantManager->MoveOccupant(occupant, 0);
-		occupant->PostOccupantMessage(0x99ef1145, 0);
+		occupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 	}
 	else
 		mOccupantManager->InsertOccupant(occupant, 0);

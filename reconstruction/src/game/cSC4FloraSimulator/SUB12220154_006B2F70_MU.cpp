@@ -11,6 +11,7 @@
 #include "cISC4Occupant.h"
 #include "cRZCmdLine.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
@@ -69,11 +70,11 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 {
 	switch (message->GetType())
 	{
-	case 0x26d31ec4:
+	case kSC4MessageCityEstablished:
 		simulationEnabled = false;
 		if (!propagationEnabled)
 			break;
-	case 0x26d31ec5:
+	case kSC4MessageCityObliterated:
 		simulationEnabled = true;
 		break;
 	case 0x230e27ac:
@@ -156,10 +157,10 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 			LoadTuningParameters_006B2F70();
 		break;
 	}
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		DoDailySimulation_006B2F70();
 		break;
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 		if (simulator && simulator->IsRunning())
 		{
 			uint32_t cornerX = message->GetData1();
@@ -180,18 +181,18 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 			TerrainChanged_006B2F70(&cells);
 		}
 		break;
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		currentDate = message->GetData1();
 		DoMonthlySimulation_006B2F70();
 		break;
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))
 			OccupantRemoved_006B2F70(occupant, message->GetData3());
 		break;
 	}
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))

@@ -1,4 +1,5 @@
 #include "RandomIterator.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -66,12 +67,12 @@ char Sim_006B2960::Init()
         if (t != 0)
         {
             void *self = &F_006B2960(int,4);
-            t->f14(self, 0x278e6003);
-            t->f14(self, 0x99ef1142);
-            t->f14(self, 0x99ef1143);
+            t->f14(self, kSC4MessageTerrainHeightsChanged);
+            t->f14(self, kSC4MessageInsertOccupant);
+            t->f14(self, kSC4MessageRemoveOccupant);
             t->f14(self, 0xc53d10aa);
-            t->f14(self, 0x26d31ec4);
-            t->f14(self, 0x26d31ec5);
+            t->f14(self, kSC4MessageCityEstablished);
+            t->f14(self, kSC4MessageCityObliterated);
             t->f14(self, 0xab99a64b);
             DAT_00b43cb0_006B2960->f18(0xab99a64b, "PlaceFlora", 0);
         }

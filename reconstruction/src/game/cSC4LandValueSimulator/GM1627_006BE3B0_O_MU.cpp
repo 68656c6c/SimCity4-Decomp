@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define P(a,b) bool VP(pad,__COUNTER__)[(b)-(a)];
@@ -215,11 +216,11 @@ char cSC4LandValueSimulator_006BE3B0::Init()
         {
             m14 = DAT_00b43ccc_006BE3B0;
             m14->AddRef();
-            m14->f5(&m4, 0x99ef1142);
-            m14->f5(&m4, 0x99ef1143);
-            m14->f5(&m4, 0x678e6e3a);
-            m14->f5(&m4, 0x278e6003);
-            m14->f5(&m4, 0x7699455);
+            m14->f5(&m4, kSC4MessageInsertOccupant);
+            m14->f5(&m4, kSC4MessageRemoveOccupant);
+            m14->f5(&m4, kSC4MessageWaterHeightsChanged);
+            m14->f5(&m4, kSC4MessageTerrainHeightsChanged);
+            m14->f5(&m4, kSC4MessageZoningChange);
         }
         mc = 1;
     }

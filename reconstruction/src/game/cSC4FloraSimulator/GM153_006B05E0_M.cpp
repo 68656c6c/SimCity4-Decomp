@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G153Msg_006B05E0 {
     virtual void v0();
     virtual void AddRef();
@@ -46,7 +47,7 @@ void G153_006B05E0::PostFloraTypesUpdatedMessage()
         void *m = GlobalHeapAlloc_009133da(0x2c);
         G153Msg_006B05E0 *msg = m ? ((G153Msg_006B05E0 *)m)->Ctor_009134d6() : 0;
         msg->AddRef();
-        msg->SetType(0x87a6277f);
+        msg->SetType(kSC4MessageFloraTypesUpdated);
         msg->SetA(this);
         msg->SetD(this);
         msg->SetB(DAT_00b49054);
