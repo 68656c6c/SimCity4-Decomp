@@ -5841,3 +5841,22 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	00873B80	FUN_00873b80_00873B80	SNDPLATFORM_playtimbre	SNDPLATFORM_playtimbre	similar body	likely	0.946	4.cf51.3
 2027-01-02	00873C00	mssTableLookup_00873C00	SNDI_pantoazimuth	SNDI_pantoazimuth	similar body	likely	0.946	4.cf51.3
 2027-01-02	00873C10	MssRandScaled	randrange	randrange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00566F60	F227_00566F60	cSC4Watercraft::Assist_PickNewDir	cSC4Watercraft::Assist_PickNewDir	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00567080	Cm_00567080_00567080::Fn	cSC4Watercraft::AccelerationFunction	cSC4Watercraft::AccelerationFunction	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005671D0	Cm::Fn	cSC4Watercraft::AccelerationFunctionInverse	cSC4Watercraft::AccelerationFunctionInverse	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00567310	cSC4Watercraft_00567310::LoadDriveParameters	cSC4Watercraft::LoadDriveParameters	cSC4Watercraft::LoadDriveParameters	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00567E80	C86_00567E80::M	cSC4Watercraft::EndTowing	cSC4Watercraft::EndTowing	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00567ED0	V567_00567ED0::F	cSC4Watercraft::Helper_OrientationCloseEnough	cSC4Watercraft::Helper_OrientationCloseEnough	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00567FD0	W_7fd0_00567FD0::F	cSC4Watercraft::Assist_PickInitialDir	cSC4Watercraft::Assist_PickInitialDir	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00568230	G196W_00568230_00568230::Straight	cSC4Watercraft::Movement_PositionStraight	cSC4Watercraft::Movement_PositionStraight	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	005684C0	C5_005684C0::F	cSC4Watercraft::Assist_DirLookup	cSC4Watercraft::Assist_DirLookup	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0056A310	FUN_0056a310	cSC4Watercraft::Crash_RegressToPreviousLocation	cSC4Watercraft::Crash_RegressToPreviousLocation	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	0056D530	G162W_0056D530::F	cSC4Watercraft::Ferry_ClearDockRequests	cSC4Watercraft::Ferry_ClearDockRequests	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056D5F0	cSC4Watercraft_0056D5F0::TruncatePathAt	cSC4Watercraft::InvalidateLookaheadCell	cSC4Watercraft::InvalidateLookaheadCell	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	0056EFE0	Craft::StopAll	cSC4Watercraft::StopRegularEffects	cSC4Watercraft::StopRegularEffects	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0056F3F0	cSC4Watercraft_0056F3F0::Ferry_InitializeCurrentRoute	cSC4Watercraft::Ferry_InitializeCurrentRoute	cSC4Watercraft::Ferry_InitializeCurrentRoute	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056F480	G171_W_0056F480::Get	cSC4Watercraft::Ferry_OtherStationInformation	cSC4Watercraft::Ferry_OtherStationInformation	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	0056F510	cSC4Watercraft_0056F510::SetNbrRouteData	cSC4Watercraft::SetNbrRouteData	cSC4Watercraft::SetNbrRouteData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056F670	G162W_0056F670::F	cSC4Watercraft::Ferry_SetStationInformation	cSC4Watercraft::Ferry_SetStationInformation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0056F700	g1344_W_56F_0056F700::F	cSC4Watercraft::Ferry_SwitchActiveStation	cSC4Watercraft::Ferry_SwitchActiveStation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00570140	cSC4Watercraft_00570140::HandleExitState	cSC4Watercraft::HandleExitState	cSC4Watercraft::HandleExitState	both Mac pairings	certain	0.980	4.cf51.3

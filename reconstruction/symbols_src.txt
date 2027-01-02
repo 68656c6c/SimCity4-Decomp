@@ -12953,7 +12953,7 @@
 00000000 X ?Write@G19W@@QAEHPAUG19S@@@Z  # src/game/cSC4MassTransitTrain/GM19_0053CB30_M.cpp
 00000000 X ?W4@G19W@@QAEHPAUG19S@@@Z  # src/game/cSC4MayorLimo/GM19_0053CE00_M.cpp
 00000000 X ?DoStateTick@G19C@@QAE_NI@Z  # src/game/cSC4PatrolCar/GM19_00543B40_M.cpp
-00000000 X ?Write_00566EE0@G19W@@QAEHPAUG19S@@@Z  # src/game/cSC4Watercraft/GM19_00566EE0_M.cpp
+00000000 X ?Write@cSC4Watercraft@@UAE_NAAVcIGZOStream@@@Z  # src/game/cSC4Watercraft/GM19_00566EE0_M.cpp
 00000000 X ?Q1@G19Z@@QAE_NIPAPAX@Z  # src/game/cGZCommandSystemSupport/GM19_005C3E30_M.cpp
 00000000 X ?QueryInterface@cSC4GlyphTextureManager_005D7B70@@QAE_NIPAPAX@Z  # src/game/cSC4GlyphTextureManager/GM19_005D7B70_M.cpp
 00000000 X ?Init@G19X@@QAE_NXZ  # src/game/cSC4PropOccupant/GM19_005EC940_M.cpp
@@ -12995,7 +12995,7 @@
 00000000 X ?Read@G22Rd@@QAE_NPAUG22St@@@Z  # src/game/cSC4AutomataAttractor/GM22_00518270_M.cpp
 00000000 X ??4G22Ar@@QAEAAU0@ABU0@@Z  # src/game/_unsorted/GM22_0054DB10_M.cpp
 00000000 X ?HandleExitState@G22Tr@@QAEXPAUG22Msg@@@Z  # src/game/cSC4Train/GM22_00557620_M.cpp
-00000000 X ?MoveTo@G22Wc@@QAEXPBUG22V3@@0@Z  # src/game/cSC4Watercraft/GM22_00567D80_M.cpp
+00000000 X ?MoveTo@cSC4Watercraft@@UAEXPBUcS3DVector3@@0@Z  # src/game/cSC4Watercraft/GM22_00567D80_M.cpp
 00000000 X ?Count@G22R@@QAEHXZ  # src/game/cSC4DisasterManagerRiot/GM22_00577990_M.cpp
 00000000 X ?LengthOfLine@@YAMPBM0@Z  # src/game/SC4GeometryUtilities/GM22_005D7660_M.cpp
 00000000 X ??6@YAAAVcIGZOStream@@AAV0@ABV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z  # src/game/_unsorted/GM22_005DAD50_M.cpp
@@ -14860,7 +14860,7 @@
 00000000 X ?M@C86_004D8B20@@QAEXXZ  # src/game/cSC4ViewInputControlTerrainScrubber/GM86_004D8B20_M.cpp
 00000000 X ?M@C86_0053CB50@@QAE_NPAUI86_0053CB50@@@Z  # src/game/cSC4MassTransitTrain/GM86_0053CB50_M.cpp
 00000000 X ?M@G86_0055B460@@QAEMH@Z  # src/game/cSC4TrafficAutomataManager/GM86_0055B460_M.cpp
-00000000 X ?M@C86_00567E80@@QAEXXZ  # src/game/cSC4Watercraft/GM86_00567E80_M.cpp
+00000000 X ?EndTowing@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM86_00567E80_M.cpp
 00000000 X ?QueryInterface@cSC4DisasterInstanceVolcano_0057F480@@QAE_NIPAPAX@Z  # src/game/cSC4DisasterInstanceVolcano/GM86_0057F480_M.cpp
 00000000 X ?M@C86_005E2780@@QAE_NHDH@Z  # src/game/cSC4LotRetainingWallModel/GM86_005E2780_M.cpp
 00000000 X ?SC4CreateWindowFromScript@@YAHHHH@Z  # src/game/_unsorted/GM86_005F9390_M.cpp
@@ -14884,7 +14884,7 @@
 00000000 X ?ProcessCommand@cWinSC4App@@QAE_NI@Z  # src/game/cWinSC4App/GM82_004E0BB0_M.cpp
 00000000 X ?UpdateEffects@G82_00505940@@QAEXXZ  # src/game/cSC4Automaton/GM82_00505940_M.cpp
 00000000 X ??1G82_00543EC0@@QAE@XZ  # src/game/cSC4PatrolCar/GM82_00543EC0_M.cpp
-00000000 X ?Read@G82_00566F00@@QAE_NPAUG82S_00566F00@@@Z  # src/game/cSC4Watercraft/GM82_00566F00_M.cpp
+00000000 X ?Read@cSC4Watercraft@@UAE_NAAVcIGZIStream@@@Z  # src/game/cSC4Watercraft/GM82_00566F00_M.cpp
 00000000 X ?DrawTerrainMaps@G82_00586720@@QAEXPAUG82O_00586720@@@Z  # src/game/cSC4EffectMaps/GM82_00586720_M.cpp
 00000000 X ?Ctor@G82_0059BAD0@@QAEPAU1@XZ  # src/game/cSC4ParticlesDescriptionBase/GM82_0059BAD0_M.cpp
 00000000 X ?Shutdown@G82_005FAFD0@@QAE_NXZ  # src/game/cSC4ViewInputControl/GM82_005FAFD0_M.cpp
@@ -16588,8 +16588,8 @@
 00000000 X ?Shutdown@G162T_004D8130@@QAE_NXZ  # src/game/cSC4ViewInputControlSignTool/GM162_004D8130_M.cpp
 00000000 X ?QueryInterface@G162A_004F0270@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM162_004F0270_M.cpp
 00000000 X ?F@G162X_00546D20@@QAEXHHHHHH@Z  # src/game/cSC4RiotPolice/GM162_00546D20_M.cpp
-00000000 X ?F@G162W_0056D530@@QAEXXZ  # src/game/cSC4Watercraft/GM162_0056D530_M.cpp
-00000000 X ?F@G162W_0056F670@@QAEXUG162F_0056F670@@0_N@Z  # src/game/cSC4Watercraft/GM162_0056F670_M.cpp
+00000000 X ?Ferry_ClearDockRequests@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM162_0056D530_M.cpp
+00000000 X ?Ferry_SetStationInformation@cSC4Watercraft@@QAEXUFerryStationInformation@@0_N@Z  # src/game/cSC4Watercraft/GM162_0056F670_M.cpp
 00000000 X ?UnregisterDisasterLocations@G162X_00577D30@@QAE_NH@Z  # src/game/cSC4DisasterLayer/GM162_00577D30_M.cpp
 00000000 X ?GetEffectDescription@G162Coll_0058B500@@QAE_NPBDPAUG162Eff_0058B500@@@Z  # src/game/cSC4EffectsCollection/GM162_0058B500_M.cpp
 00000000 X ?Write@G162O_005E8CD0@@QAE_NPAUG162St_005E8CD0@@@Z  # src/game/cSC4Occupant/GM162_005E8CD0_M.cpp
@@ -16657,7 +16657,7 @@
 00000000 X ?G171_Q77D0_004C77D0@@YA_NHHDHH@Z  # src/game/cSC4ViewInputControlQuery/GM171_004C77D0_M.cpp
 00000000 X ?Calc@G171_L_004F18C0@@QAEXXZ  # src/game/cSC4AudioListener/GM171_004F18C0_M.cpp
 00000000 X ?DoWinProcMessage@G171_W_00562E20@@QAE_NHPAUG171_M_00562E20@@@Z  # src/game/cSC4ViewInputControlPlayerDrive/GM171_00562E20_M.cpp
-00000000 X ?Get@G171_W_0056F480@@QAEPAUG171_FS_0056F480@@PAU2@@Z  # src/game/cSC4Watercraft/GM171_0056F480_M.cpp
+00000000 X ?Ferry_OtherStationInformation@cSC4Watercraft@@QAE?AUFerryStationInformation@@XZ  # src/game/cSC4Watercraft/GM171_0056F480_M.cpp
 00000000 X ?LaunchTimeZeroEffects@G171_T_005B84C0@@QAEXPAD@Z  # src/game/cSC4ParticlesEffect/GM171_005B84C0_M.cpp
 00000000 X ?Shutdown@G171_T_005C4680@@QAE_NXZ  # src/game/cGZToolCommandSystemSupport/GM171_005C4680_M.cpp
 00000000 X ?Read@G171_T_005EF4E0@@QAE_NPAUG171_S_005EF4E0@@@Z  # src/game/cSC4PropOccupantTerrainDecal/GM171_005EF4E0_M.cpp
@@ -17182,7 +17182,7 @@
 00000000 X ?Do@G219BT_007E4490@@QAEXPAUG219BV_007E4490@@PAUG219BS_007E4490@@@Z  # src/game/anonymous_namespace/GM219_007E4490_M.cpp
 00000000 X ?insert_unique@G223T_00476AD0@@QAE?AUG223P_00476AD0@@PBI@Z  # src/game/cSC4HistoryWarehouse/GM223_00476AD0_M.cpp
 00000000 X ?Shutdown@G223_004F82E0@@QAE_NXZ  # src/game/cSC4AudioSoundManager/GM223_004F82E0_M.cpp
-00000000 X ?HandleExitState@cSC4Watercraft_00570140@@QAE_NPAUG223St_00570140@@@Z  # src/game/cSC4Watercraft/GM223_00570140_M.cpp
+00000000 X ?HandleExitState@cSC4Watercraft@@UAE_NPBVtAutomataState@@@Z  # src/game/cSC4Watercraft/GM223_00570140_M.cpp
 00000000 X ?Write@G223_R_0057D810@@QAE_NPAUG223_Strm_0057D810@@@Z  # src/game/cSC4DisasterInstanceRiot/GM223_0057D810_M.cpp
 00000000 X ?Shutdown@G223_005F76C0@@QAE_NXZ  # src/game/cSC4TextDecalOccupant/GM223_005F76C0_M.cpp
 00000000 X ?insert_unique@G223T_006706D0@@QAE?AUG223P_006706D0@@PBI@Z  # src/game/_unsorted/GM223_006706D0_M.cpp
@@ -17382,7 +17382,7 @@
 00000000 X ?Run@W227_004895A0@@QAE_NHHH@Z  # src/game/cGZWinGen/GM227_004895A0_M.cpp
 00000000 X ?F227_004C67F0@@YA_NHHHPAUO227_004C67F0@@@Z  # src/game/cSC4ViewInputControlQuery/GM227_004C67F0_M.cpp
 00000000 X ?OnPlayerTakeOver@cSC4Helicopter@@QAEXXZ  # src/game/cSC4Helicopter/GM227_00533FA0_M.cpp
-00000000 X ?F227_00566F60@@YGXHHPAH@Z  # src/game/cSC4Watercraft/GM227_00566F60_M.cpp
+00000000 X ?Assist_PickNewDir@cSC4Watercraft@@QAEXHHAAH@Z  # src/game/cSC4Watercraft/GM227_00566F60_M.cpp
 00000000 X ?Read@Tn227_00622800@@QAE_NPAUSt227_00622800@@@Z  # src/game/cSC4TileNeighborhoodCompact/GM227_00622800_M.cpp
 00000000 X ?GetFloraTypesByFilter@cSC4FloraSimulator_006B23A0@@QAEHPAUHs227_006B23A0@@PAUFl227_006B23A0@@@Z  # src/game/cSC4FloraSimulator/GM227_006B23A0_M.cpp
 00000000 X ?Run@Z227_006BD390@@QAEXPAH@Z  # src/game/cSC4LandfillZone/GM227_006BD390_M.cpp
@@ -20673,7 +20673,7 @@
 00000000 X ??_C@_07PPBONNJA@MEDWake?$AA@  # src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp
 00000000 X ??_C@_09HOBHKHLB@LargeWake?$AA@  # src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp
 00000000 X ??_C@_09NJIMCLDE@LargeWash?$AA@  # src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp
-00000000 X ?StopAll@Craft@@QAEXXZ  # src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp
+00000000 X ?StopRegularEffects@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp
 00000000 X ??_C@_07DJOMFDAE@MinTurn?$AA@  # src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
 00000000 X ??_C@_07NPIMPMOF@MaxTurn?$AA@  # src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
 00000000 X ??_C@_08BCLLLJOG@MinSpeed?$AA@  # src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
@@ -21090,7 +21090,7 @@
 00000000 X ?DoAnimationTick@cSC4TrafficAutomaton@@UAE_NIM@Z  # src/game/cSC4TrafficAutomaton/PRM_0054E050_M.cpp
 00000000 X ?Tick@Spawner@@QAEDM@Z  # src/game/cSC4TrafficAutomataManager/PRM_00552DE0_M.cpp
 00000000 X ?DoMessage@DriveMsg@@QAEDPAUIMsg@@@Z  # src/game/cSC4ViewInputControlPlayerDrive/PRM_00566890_M.cpp
-00000000 X ?Ferry_InitializeCurrentRoute@cSC4Watercraft_0056F3F0@@QAEXUFerryStationInformation@@@Z  # src/game/cSC4Watercraft/PRM_0056F3F0_M.cpp
+00000000 X ?Ferry_InitializeCurrentRoute@cSC4Watercraft@@QAEXUFerryStationInformation@@@Z  # src/game/cSC4Watercraft/PRM_0056F3F0_M.cpp
 00000000 X ?OnTick@C_5D7E@@QAEDI@Z  # src/game/cSC4GlyphTextureManager/PRM_005D7E20_M.cpp
 00000000 X __real@3f8ccccd  # src/game/cSC4GlyphTextureManager/PRM_005D7E20_M.cpp
 00000000 X ?FUN_005fdd40@@YAPAUE5FD@@PAU1@00@Z  # src/game/_unsorted/PRM_005FDD40_M.cpp
@@ -21783,7 +21783,7 @@
 00000000 X ?FUN_007d32d0@@YIXHHDPAMMM@Z  # src/game/SC4DrawContext/GM1190_007D32D0_M.cpp
 00000000 X ?FUN_0054cec0@@YIXH@Z  # src/game/_unsorted/GM1191_0054CEC0_M.cpp
 00000000 X ?Init@K7B_T@@QAEDXZ  # src/game/cSC4WinRegionView/GM1192_007B6060_M.cpp
-00000000 X ?Fn@Cm@@QAEMPAM@Z  # src/game/cSC4Watercraft/GM1193_005671D0_M.cpp
+00000000 X ?AccelerationFunctionInverse@cSC4Watercraft@@QAEMABM@Z  # src/game/cSC4Watercraft/GM1193_005671D0_M.cpp
 00000000 X __real@3f22f983  # src/game/cSC4Watercraft/GM1193_005671D0_M.cpp
 00000000 X __real@3fc90fdb  # src/game/cSC4Watercraft/GM1193_005671D0_M.cpp
 00000000 X ?Enable@DC@@QAEX_NH@Z  # src/game/SC4DrawContext/GM1193_007D3EF0_M.cpp
@@ -22036,7 +22036,7 @@
 00000000 X ?A12_ReadLines@@YG_NPAXPAUA12Vec@@@Z  # src/game/_unsorted/PRM_004E0480_M.cpp
 00000000 X ??_C@_08LCCMFNHG@calendar?$AA@  # src/game/cSC4AutomataScriptSystem/PRM_0051CB40_M.cpp
 00000000 X ?ImportCalendarField@Sys5@@QAEDPAXPAURes5@@@Z  # src/game/cSC4AutomataScriptSystem/PRM_0051CB40_M.cpp
-00000000 X ?Movement_PositionNew@cSC4Watercraft@@QAEXPAH@Z  # src/game/cSC4Watercraft/PRM_0056C430_M.cpp
+00000000 X ?Movement_PositionNew@cSC4Watercraft@@QAEXABM@Z  # src/game/cSC4Watercraft/PRM_0056C430_M.cpp
 00000000 X ?Send@G149Torch_00580550@@QAEXIIII@Z  # src/game/cSC4ViewInputControlTorch/PRM_00580550_M.cpp
 00000000 X ?F_5A4B50@@YAXPAUR_5A4B50@@PAUD_5A4B50@@@Z  # src/game/_unsorted/PRM_005A4B50_M.cpp
 00000000 X ?F005ABF50@@YAXPAUS328a@@PAUT328a@@@Z  # src/game/_unsorted/PRM_005ABF50_M.cpp
@@ -23452,13 +23452,13 @@
 00000000 X ?Fn1346_0075B170_0075B170@@YAPAV?$list@UE1346_0075B170_0075B170@@V?$allocator@UE1346_0075B170_0075B170@@@_STL@@@_STL@@PAV12@00@Z  # src/game/std/GM1346_0075B170_MU.cpp
 00000000 X ??0g1344_P_476_004768A0@@QAE@ABHABUg1344_Y_476_004768A0@@@Z  # src/game/cSC4HistoryWarehouse/GM1344_004768A0_MU.cpp
 00000000 X ??0g1344_C_4DE_004DE7F0@@QAE@HH@Z  # src/game/_unsorted/GM1344_004DE7F0_MU.cpp
-00000000 X ?F@g1344_W_56F_0056F700@@QAEXXZ  # src/game/cSC4Watercraft/GM1344_0056F700_MU.cpp
+00000000 X ?Ferry_SwitchActiveStation@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM1344_0056F700_MU.cpp
 00000000 X ??0g1344_X_580_00580F10@@QAE@XZ  # src/game/cSC4AttractorDescription/GM1344_00580F10_MU.cpp
 00000000 X ?Set@g1344_C_60C_0060C960@@QAEXHHHH@Z  # src/game/gnu_cxx/GM1344_0060C960_MU.cpp
 00000000 X ?GetName@g1344_U_6AC_006AC4F0@@QAEXPAUg1344_O_6AC_006AC4F0@@@Z  # src/game/_unsorted/GM1344_006AC4F0_MU.cpp
 00000000 X ?GetColor@g1344_O_736_00736640@@QAE?AUg1344_Col_736_00736640@@H@Z  # src/game/cSTEOverlayManager/GM1344_00736640_MU.cpp
 00000000 X ?Shutdown@C_0051B3E0_0051B3E0@@QAE_NXZ  # src/game/_unsorted/GM1345_0051B3E0_MU.cpp
-00000000 X ?FUN_0056a310@@YIXPAH@Z  # src/game/cSC4Watercraft/GM1345_0056A310_MK.cpp
+00000000 X ?Crash_RegressToPreviousLocation@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM1345_0056A310_MK.cpp
 00000000 X ?Go@T@@QAEXH@Z  # src/game/_unsorted/GM1345_005E82D0_MU.cpp
 00000000 X ?Clear@C@@QAEXXZ  # src/game/_unsorted/GM1345_005E8510_MU.cpp
 00000000 X ?Shutdown@Tool_00626D30@@QAEDXZ  # src/game/cSC4NetworkTool/GM1345_00626D30_MU.cpp
@@ -23897,7 +23897,7 @@
 00000000 X __real@40555555  # src/game/cSC4Helicopter/GM1414_0053B4E0_MU.cpp
 00000000 X ?AddToCollisionSystem@Auto_00510910@@QAE_NPAUPar_00510910@@@Z  # src/game/cSC4Automaton/GM1416_00510910_MU.cpp
 00000000 X __real@44bb8000  # src/game/cSC4Automaton/GM1416_00510910_MU.cpp
-00000000 X ?StartRegularEffects@Watercraft56_0056F1E0@@QAEXXZ  # src/game/cSC4Watercraft/GM1420_0056F1E0_MU.cpp
+00000000 X ?StartRegularEffects@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/GM1420_0056F1E0_MU.cpp
 00000000 X ?GetFrustumAABBCityClipped@VU7F_007F7F60@@QAEX_NAAUcS3DVector3@@1@Z  # src/game/SC4ViewUtilities/GM1420_007F7F60_MU.cpp
 00000000 X ?G370F_00441A10_00441A10@@YGHPAH0@Z  # src/game/_unsorted/PRM_00441A10_MU.cpp
 00000000 X ?PostInit@Chooser_0049AB00@@QAEXXZ  # src/game/cSC4WinNetworkLotChooser/PRM_0049AB00_MU.cpp
@@ -24631,7 +24631,7 @@
 00000000 X ?SC4WriteGZSerializable@@YA_NPAUG172St_005D99A0_005D99A0@@PAUG172U_005D99A0_005D99A0@@@Z  # src/game/_unsorted/GM1569_005D99A0_MU.cpp
 00000000 X ?Step@Seq16_007FAE90@@QAE_NXZ  # src/game/_unsorted/GM1569_007FAE90_MU.cpp
 00000000 X ?F@G156T2_004DC110_004DC110@@QAE_NPAUG156M_004DC110_004DC110@@@Z  # src/game/cSC4ViewInputControlZone/GM1586_004DC110_MU.cpp
-00000000 X ?OnLand@WC_00567DF0@@QAEEXZ  # src/game/cSC4Watercraft/GM1586_00567DF0_MU.cpp
+00000000 X ?OnLand@cSC4Watercraft@@QAE_NXZ  # src/game/cSC4Watercraft/GM1586_00567DF0_MU.cpp
 00000000 X ?CreateConstructionCrewParticleEffect@G1519NCC_00607890_00607890@@QAEXPAUG1519Cr_00607890_00607890@@@Z  # src/game/cSC4NetworkConstructionCrew/GM1586_00607890_MU.cpp
 00000000 X ?GetNormal@cSC4NetworkOccupantWithPreBuiltModel@@UBE?AUcS3DVector3@@MM@Z  # src/game/cSC4NetworkOccupantWithPreBuiltModel/GM1587_0061D840_MU.cpp
 00000000 X ?SetTransforms@@YIXHHHH@Z  # src/game/cSC4DynamicParticleEffect/AC2_005838D0_MU.cpp
@@ -24893,7 +24893,7 @@
 00000000 X ?sActivateSituation_00525550@@YA_NHPAUP_00525550_00525550_00525550@@PAUO_00525550_00525550_00525550@@1@Z  # src/game/cSC4CitySituationManager/MB_00525550_MUU.cpp
 00000000 X ?IsSituationAvailable@L12CSM_00525CB0_00525CB0@@QAE_NI@Z  # src/game/cSC4CitySituationManager/MB_00525CB0_MUU.cpp
 00000000 X ?Shutdown@cSC4SimFireCrew_00547D90@@QAEXXZ  # src/game/cSC4SimFireCrew/MB_00547D90_M.cpp
-00000000 X ?Fn@Cm_00567080_00567080@@QAEMPAM@Z  # src/game/cSC4Watercraft/MB_00567080_MUU.cpp
+00000000 X ?AccelerationFunction@cSC4Watercraft@@QAEMABM@Z  # src/game/cSC4Watercraft/MB_00567080_MUU.cpp
 00000000 X ??_C@_0BI@GIKOHBAB@Unknown?5render?5property?$AA@  # src/game/anonymous_namespace/MB_00596630_MUU.cpp
 00000000 X ??_C@_0BK@CCNLFCGP@Wrong?5number?5of?5arguments?$AA@  # src/game/anonymous_namespace/MB_00596630_MUU.cpp
 00000000 X ?Parse@@YGXPAUI9Vec_00596630_00596630@@PAUI9Obj_00596630_00596630@@@Z  # src/game/anonymous_namespace/MB_00596630_MUU.cpp
@@ -25782,12 +25782,12 @@
 00000000 X ?FUN_005ba210_005BA210@@YAXPAUcS3DVector2@@PAUBody_005BA210@@10@Z  # src/game/cSC4RigidBodySimulator2D/GM1703_005BA210U.cpp
 00000000 X ?F@N545_00545360@@QAEXABUcS3DVector3@@AAU2@@Z  # src/game/_unsorted/GM1703_00545360U.cpp
 00000000 X ?F@P7D_007DCE60@@QAEXPAUcS3DVector3@@000@Z  # src/game/cSC4PathView/GM1703_007DCE60U.cpp
-00000000 X ?Straight@G196W_00568230_00568230@@QAEXMPAUObj_00568230@@PAUcS3DVector3@@@Z  # src/game/cSC4Watercraft/GM1703_00568230U.cpp
+00000000 X ?Movement_PositionStraight@cSC4Watercraft@@QAEXMAAUcS3DTransform@@AAUcS3DVector3@@@Z  # src/game/cSC4Watercraft/GM1703_00568230U.cpp
 00000000 X ?F@S412d_004FA960@@QAEMXZ  # src/game/_unsorted/GM1703_004FA960U.cpp
 00000000 X ?F@W_0061B6C0_0061B6C0@@QAEXPAMMM@Z  # src/game/cSC4NetworkOccupant/GM1703_0061B6C0U.cpp
 00000000 X ?UpdateOrientation@cSC4TrafficAutomaton@@UAEXABUcS3DVector3@@PAM@Z  # src/game/_unsorted/GM1703_0054EA80V.cpp
 00000000 X ?Mul@C50_00505240@@QBE?AU1@ABU1@@Z  # src/game/_unsorted/GM1705_00505240_MU.cpp
-00000000 X ?F@V567_00567ED0@@QAEHUcS3DVector3@@@Z  # src/game/cSC4Watercraft/GM1705_00567ED0_MU.cpp
+00000000 X ?Helper_OrientationCloseEnough@cSC4Watercraft@@QAE_NUcS3DVector3@@@Z  # src/game/cSC4Watercraft/GM1705_00567ED0_MU.cpp
 00000000 X ?Chg@G142_007C3230_007C3230@@QAEXXZ  # src/game/cSC43DRender/GM1707_007C3230_MU.cpp
 00000000 X ?SetupVerticesFromBBoxAndWallEdge@@YGXPAMHPAH1@Z  # src/game/cSC4LotRetainingWallModel/GM1707_005E1520_MU.cpp
 00000000 X ?GetRandomPathPoint@cSC4PathInfo@@UBE_NIAAUcS3DVector3@@@Z  # src/game/cSC4PathInfo/GM1707_0053DA80_MU.cpp
@@ -27065,7 +27065,7 @@
 00000000 X ??1Obj_00829DB0@@UAE@XZ  # src/game/_unsorted/SUB11301925_00829DB0_MU.cpp
 00000000 X ?Shutdown@C004929F0_004929F0@@QAE_NXZ  # src/game/cSC4ModelMaker/SUB11302025_004929F0_MU.cpp
 00000000 X ?HandleSpeedChange@cSC4SoundPlayer_004E1680@@QAE_NPAVcIGZMessage2@@@Z  # src/game/cSC4AudioAEMSEventSystem/SUB11302025_004E1680_MU.cpp
-00000000 X ?TruncatePathAt@cSC4Watercraft_0056D5F0@@QAE_NH@Z  # src/game/_unsorted/SUB11302025_0056D5F0_MU.cpp
+00000000 X ?InvalidateLookaheadCell@cSC4Watercraft@@QAE_NH@Z  # src/game/_unsorted/SUB11302025_0056D5F0_MU.cpp
 00000000 X ?F@M412f_0057F600@@QAEPAUObj412f_0057F600@@HH@Z  # src/game/cSC4DisasterManagerVolcano/SUB11302025_0057F600_MU.cpp
 00000000 X ??0cSC4BoundsInfo_005A6340@@QAE@XZ  # src/game/_unsorted/SUB11302025_005A6340_MU.cpp
 00000000 X ?SC4WriteAppLoadSaveVersion@@YAXPAVcIGZPersistDBSegment@@@Z  # src/game/_unsorted/SUB11302025_005DBFA0_MU.cpp
@@ -27450,7 +27450,7 @@
 00000000 X ?Init@SndMgr_004FA2F0@@QAE_NXZ  # src/game/cSC4AudioSoundManager/SUB12031412_004FA2F0_MU.cpp
 00000000 X ?EvaluateClearance@cSC4Airplane@@QBEMABUcS3DVector3@@0@Z  # src/game/cSC4Airplane/SUB12031412_004FD790_MU.cpp
 00000000 X ?Spawn@TMgr_0054EF00@@QAEDPAUTLayerOwner_0054EF00@@HHMEENM@Z  # src/game/cSC4TrafficAutomataManager/SUB12031412_0054EF00_MU.cpp
-00000000 X ?LoadDriveParameters@cSC4Watercraft_00567310@@QAEXXZ  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
+00000000 X ?LoadDriveParameters@cSC4Watercraft@@QAEXXZ  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00000000 X __real@3ea0d97c  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00000000 X __real@3f490fd0  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00000000 X __real@3f860a92  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
@@ -27459,7 +27459,7 @@
 00000000 X __real@45fa0000  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00000000 X __real@bdcccccd  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00000000 X __real@c4fa0000  # src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
-00000000 X ?SetNbrRouteData@cSC4Watercraft_0056F510@@QAEXV?$vector@EV?$allocator@E@_STL@@@_STL@@PAVcISC4Occupant@@@Z  # src/game/cSC4Watercraft/SUB12031412_0056F510_MU.cpp
+00000000 X ?SetNbrRouteData@cSC4Watercraft@@QAEXV?$vector@EV?$allocator@E@_STL@@@_STL@@PAVcISC4Occupant@@@Z  # src/game/cSC4Watercraft/SUB12031412_0056F510_MU.cpp
 00000000 X ?DoAnimationTick@cSC4Automaton_00572CF0@@QAE_NHM@Z  # src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp
 00000000 X __real@476a6000  # src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp
 00000000 X ?_M_fill_insert@?$vector@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@V?$allocator@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@@2@@_STL@@QAEXPAV?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@2@IABV32@@Z  # src/game/std/SUB12031412_005F3EF0_M.cpp
@@ -29609,7 +29609,7 @@
 00000000 X ?F@G257_00533950@@QAEXXZ  # src/game/_unsorted/GM257_00533950_M.cpp
 00000000 X ?F@W383n_00562ED0@@QAE_NXZ  # src/game/cSC4ViewInputControlPlayerDrive/PRM_00562ED0_M.cpp
 00000000 X ?F@S376s_00562F00@@QAEX_N@Z  # src/game/cSC4ViewInputControlPlayerDrive/PRM_00562F00_MU.cpp
-00000000 X ?F@C5_005684C0@@QAEHI@Z  # src/game/cSC4Watercraft/PRM_005684C0_MU.cpp
+00000000 X ?Assist_DirLookup@cSC4Watercraft@@QAEHH@Z  # src/game/cSC4Watercraft/PRM_005684C0_MU.cpp
 00000000 X ?Erase@H_0056D6E0@@QAEXPAPAUN_0056D6E0@@@Z  # src/game/_unsorted/PRM_0056D6E0_M.cpp
 00000000 X ?Parse_00599B60@@YGXPAUSrc@@PAUObj@@@Z  # src/game/_unsorted/GM1213_00599B60_M.cpp
 00000000 X ?FUN_0059c060_0059C060_0059C060_0059C060@@YGXPAUSrc_0059C060_0059C060_0059C060_0059C060@@PAUObj_0059C060_0059C060_0059C060_0059C060@@@Z  # src/game/anonymous_namespace/GM1622_0059C060_MUUU.cpp
@@ -29821,7 +29821,7 @@
 00000000 X ?HandleRemoveNetworkOccupant@cSC4TrafficAutomataManager_4ED90_0054ED90@@QAE_NPAUcISC4NetOcc_4ED90_0054ED90@@@Z  # src/game/_unsorted/SUB12140814_0054ED90_MU.cpp
 00000000 X ?GetSpeedModifier@A_DF5_0055DF50@@QAEMXZ  # src/game/cSC4Vehicle/SUB12140814_0055DF50_MU.cpp
 00000000 X ??0cSC4VehicleManager_0055FB50@@QAE@XZ  # src/game/cSC4VehicleManager/SUB12140814_0055FB50_MU.cpp
-00000000 X ?F@W_7fd0_00567FD0@@QAEHXZ  # src/game/cSC4Watercraft/SUB12140814_00567FD0_MU.cpp
+00000000 X ?Assist_PickInitialDir@cSC4Watercraft@@QAEHXZ  # src/game/cSC4Watercraft/SUB12140814_00567FD0_MU.cpp
 00000000 X __real@41b40000  # src/game/cSC4Watercraft/SUB12140814_00567FD0_MU.cpp
 00000000 X __real@42652ee1  # src/game/cSC4Watercraft/SUB12140814_00567FD0_MU.cpp
 00000000 X __real@42870000  # src/game/cSC4Watercraft/SUB12140814_00567FD0_MU.cpp
