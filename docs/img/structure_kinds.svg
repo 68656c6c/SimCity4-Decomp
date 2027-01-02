@@ -2,7 +2,7 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>29,059 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>29,067 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='40' width='46.6' height='18' rx='3' fill='#e8963a'/>
 <text x='384.6' y='54' fill='#8b949e' font-weight='600'>3,562 (9%)</text>

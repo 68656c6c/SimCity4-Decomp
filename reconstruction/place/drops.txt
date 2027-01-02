@@ -31919,6 +31919,7 @@ $L8431
 ?DAT_00b43dd8_00547EF0@@3PAUSC4ViewUtilities_00547EF0@@A
 ?DAT_00b43dd8_0058E580@@3PAUVp_0058E580@@A
 ?DAT_00b43dd8_00593BE0@@3PAUG235Svc3_00593BE0_00593BE0@@A
+?DAT_00b43dd8_005BEC20@@3PAVSC4ViewUtilities@@A
 ?DAT_00b43dd8_005CC410@@3PAVSC4ViewUtilities_005CC410@@A
 ?DAT_00b43dd8_005F5FB0@@3PAVSC4ViewUtilities_005F5FB0@@A
 ?DAT_00b43dd8_006C98C0@@3PAUCfg_006C98C0@@A
@@ -71594,6 +71595,7 @@ $L8431
 ?SetTransforms@cSC4CameraEffect_005819E0@@UAEXABUcS3DTransform@@0@Z
 ?SetTransforms@cSC4DecalEffect_00582600@@UAEXABUcS3DTransform_00582600@@0@Z
 ?SetTransforms@cSC4ParticlesEffect_005B3430@@UAEXABUcS3DTransform@@0@Z
+?SetTransforms@cTransformedEffect_005BEC20@@UAEXABUcS3DTransform@@0@Z
 ?SetTransforms_005833A0@Eff_G3A0_005833A0@@UAEHHH@Z
 ?SetTranslucency@cSC4NetworkOccupant@@UAEX_NE@Z
 ?SetTranslucency@cSC4NetworkOccupantWithPreBuiltModel@@UAEX_NE@Z

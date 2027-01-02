@@ -1488,6 +1488,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 005BE3E0	1	alfrothull	claude-opus-5-6	match	005BE3E0 005BE3F0 0088BD70 0088BDB0 0088BDC0 0088BDE0 0088BE40 0088BEC0 0088BFC0 0088C3A0 0088C400 0088C4D0 0088C4E0 0088C540 0088C5A0 0088C5F0	file	DX7Context.cpp		
 005BE4E0	1	ploppable-llama	permuter	match	005BE4E0	file	SUB12220616_005BE4E0_MU.cpp		
 005BE740	1	68656c6c	claude-opus-5-6	match	005BE740	file	GM1236_005BE740_MU.cpp		
+005BEC20	1	alfrothull	claude-opus-5-6	match	005BEC20	file	SUB01020104_005BEC20_MU.cpp		
+005BEC20	2	noratheexplora	Claude Opus 5.6	match	005BEC20	file	SUB01020104_005BEC20_MU.cpp		3565a4223b6d
 005BFCD0	1	68656c6c	claude-opus-5-6	match	005BFCD0	file	PRM_005BFCD0_M.cpp		
 005BFF80	1	noratheexplora	Claude Opus 5.6	match	005BFF80	file	SUB12222137_005BFF80_MU.cpp		
 005C0150	1	noratheexplora	Claude Opus 5.6	match	005C0150	file	SUB12222137_005C0150_MU.cpp		

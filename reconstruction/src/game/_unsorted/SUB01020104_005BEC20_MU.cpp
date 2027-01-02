@@ -3,7 +3,7 @@
 #include "cRZAutoRefCount.h"
 
 // default fill value of an unset vector component
-extern float gUnsetComponent_00B22E74;
+extern float gUnsetComponent_00B22E74_005BEC20;
 
 // codegen-only: the subscripts in the copy constructor, Set and operator+=, and in the left operand of operator-; with members
 // throughout cl loads and stores in another order
@@ -11,7 +11,7 @@ struct cS3DVector3
 {
 	float x, y, z;
 
-	cS3DVector3() : x(gUnsetComponent_00B22E74), y(gUnsetComponent_00B22E74), z(gUnsetComponent_00B22E74) {}
+	cS3DVector3() : x(gUnsetComponent_00B22E74_005BEC20), y(gUnsetComponent_00B22E74_005BEC20), z(gUnsetComponent_00B22E74_005BEC20) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) { (*this)[0] = o[0]; (*this)[1] = o[1]; (*this)[2] = o[2]; }
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -69,7 +69,7 @@ __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 }
 
 // codegen-only: operator* above once more, with names for the rows, used by MultiplyPart
-inline cS3DVector3 RotatedPart(const cS3DMatrix3 &a, const cS3DVector3 &v)
+inline cS3DVector3 RotatedPart_005BEC20(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
 	const cS3DVector3 &row0 = a.rows[0], &row1 = a.rows[1], &row2 = a.rows[2];
 	return cS3DVector3(Dot(row0, v), Dot(row1, v), Dot(row2, v));
@@ -157,14 +157,14 @@ struct cS3DTransform
 		}
 	}
 
-	// codegen-only: Multiply once more, for the parts, with RotatedPart and named flags; only the order of the terms of its x87 sums differs
+	// codegen-only: Multiply once more, for the parts, with RotatedPart_005BEC20 and named flags; only the order of the terms of its x87 sums differs
 	__forceinline void MultiplyPart(const cS3DTransform &o)
 	{
 		if (o.flags)
 		{
 			if (flags)
 			{
-				position = RotatedPart(rotation, o.position) * scale + position;
+				position = RotatedPart_005BEC20(rotation, o.position) * scale + position;
 				rotation = rotation * o.rotation;
 				float newScale = scale * o.scale;
 				scale = newScale;
@@ -186,7 +186,7 @@ __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransfor
 }
 
 // codegen-only: operator* with MultiplyPart, used for the parts
-__forceinline cS3DTransform CombinePart(const cS3DTransform &a, const cS3DTransform &b)
+__forceinline cS3DTransform CombinePart_005BEC20(const cS3DTransform &a, const cS3DTransform &b)
 {
 	cS3DTransform result(a);
 	result.MultiplyPart(b);
@@ -194,18 +194,18 @@ __forceinline cS3DTransform CombinePart(const cS3DTransform &a, const cS3DTransf
 }
 
 // codegen-only: operator* returning a copy of its result, used for the parent product
-__forceinline cS3DTransform CombineParent(const cS3DTransform &a, const cS3DTransform &b)
+__forceinline cS3DTransform CombineParent_005BEC20(const cS3DTransform &a, const cS3DTransform &b)
 {
 	cS3DTransform result(a);
 	result.Multiply(b);
 	return cS3DTransform(result, 0);
 }
 
-struct cIEffect
+struct cIEffect_005BEC20
 {
 	virtual void vfn_0x00() = 0;
 };
-struct cISC4EffectInstance // vtable 0x00A9EBE4
+struct cISC4EffectInstance_005BEC20 // vtable 0x00A9EBE4
 {
 	virtual void Start();
 	virtual void Stop();
@@ -217,10 +217,10 @@ struct cISC4EffectInstance // vtable 0x00A9EBE4
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
 };
-struct cEffectPart
+struct cEffectPart_005BEC20
 {
 	cS3DTransform transform;
-	cRZAutoRefCount<cISC4EffectInstance> effect; // +0x38
+	cRZAutoRefCount<cISC4EffectInstance_005BEC20> effect; // +0x38
 	int field_0x3c;
 	int field_0x40;
 };
@@ -229,18 +229,18 @@ class SC4ViewUtilities // the view at 0x00B43DD8, class as in the matched 0046C8
 public:
 	void GetZoomAndRotation(int &zoom, int &rotation); // 0x007F66A0
 };
-extern SC4ViewUtilities *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8_005BEC20;
 
 // Effect object with four transforms (vtables 0x00AA1170, 0x00AA1148), laid out as in its constructor 0x005C0150.
-class cTransformedEffect : public cIEffect, public cISC4EffectInstance
+class cTransformedEffect_005BEC20 : public cIEffect_005BEC20, public cISC4EffectInstance_005BEC20
 {
 public:
 	virtual void vfn_0x00();
 	virtual void SetTransforms(const cS3DTransform &local, const cS3DTransform &parent);
 
-	bool FacesView() const { return (flags & 1) != 0; }
-	bool AppliesParent() const { return ((flags >> 3) & 1) != 0; }
-	bool IgnoresRotation() const { return ((flags >> 6) & 1) != 0; }
+	bool FacesView_005BEC20() const { return (flags & 1) != 0; }
+	bool AppliesParent_005BEC20() const { return ((flags >> 3) & 1) != 0; }
+	bool IgnoresRotation_005BEC20() const { return ((flags >> 6) & 1) != 0; }
 
 	int refCount; // +0x08
 	std::string name; // +0x0c
@@ -256,23 +256,23 @@ public:
 	cS3DTransform localTransform; // +0x6c
 	cS3DTransform partParent; // +0xa4
 	cS3DTransform partLocal; // +0xdc
-	std::vector<cEffectPart> parts; // +0x114
+	std::vector<cEffectPart_005BEC20> parts; // +0x114
 };
 
 // Takes the two transforms, turns the effect towards the view when it asks for that, and passes them on to every part.
 #pragma code_seg(".text$005BEC20")
-void cTransformedEffect::SetTransforms(const cS3DTransform &local, const cS3DTransform &parent)
+void cTransformedEffect_005BEC20::SetTransforms(const cS3DTransform &local, const cS3DTransform &parent)
 {
 	localTransform = local;
 	parentTransform = parent;
-	if (IgnoresRotation())
+	if (IgnoresRotation_005BEC20())
 	{
 		localTransform.ResetRotation();
 		parentTransform.ResetRotation();
 	}
-	if (AppliesParent())
+	if (AppliesParent_005BEC20())
 	{
-		partParent = CombineParent(parentTransform, localTransform);
+		partParent = CombineParent_005BEC20(parentTransform, localTransform);
 		partLocal.Reset();
 	}
 	else
@@ -280,10 +280,10 @@ void cTransformedEffect::SetTransforms(const cS3DTransform &local, const cS3DTra
 		partParent = parentTransform;
 		partLocal = localTransform;
 	}
-	if (FacesView())
+	if (FacesView_005BEC20())
 	{
 		int zoom, rotation;
-		SC4ViewUtilities *view = DAT_00b43dd8;
+		SC4ViewUtilities *view = DAT_00b43dd8_005BEC20;
 		view->GetZoomAndRotation(zoom, rotation);
 		int quarterCosine[4] = { 1, 0, -1, 0 };
 		// each entry is copied to a slot of its own before its fild
@@ -304,9 +304,7 @@ void cTransformedEffect::SetTransforms(const cS3DTransform &local, const cS3DTra
 		cS3DTransform turning(turn, offset);
 		partParent = turning * partParent;
 	}
-	for (std::vector<cEffectPart>::iterator part = parts.begin(); part != parts.end(); ++part)
-		part->effect->SetTransforms(CombinePart(partLocal, part->transform), partParent);
+	for (std::vector<cEffectPart_005BEC20>::iterator part = parts.begin(); part != parts.end(); ++part)
+		part->effect->SetTransforms(CombinePart_005BEC20(partLocal, part->transform), partParent);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -42304,3 +42304,4 @@
 0072EDD0 A00 text  # ?Parcellize@cSC4ZoneDeveloper@@QAEXXZ  src/game/cSC4ZoneDeveloper/SUB01012321_0072EDD0_M.cpp
 0079E600 378 text  # ?DrawRotatedBuffer@@YAXPAVcIGZBuffer@@0HHI@Z  src/game/cSC4WinMapView/SUB01012321_0079E600_M.cpp
 008E0100 4D0 text  # ?Flush@cTriangleQueue@@QAEXXZ  src/game/cTriangleQueue/SUB01012354_008E0100_MU.cpp
+005BEC20 E94 text  # ?SetTransforms@cTransformedEffect_005BEC20@@UAEXABUcS3DTransform@@0@Z  src/game/_unsorted/SUB01020104_005BEC20_MU.cpp

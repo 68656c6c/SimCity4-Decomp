@@ -5179,3 +5179,4 @@
 00000000 D ?DAT_00b2167c_004832E0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
 00000000 D ?DAT_00b216a4_00482DC0@@3V?$hash_map@IVcRZString@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@A
 00000000 D ?IsKeyIncluded@cGZPersistResourceKeyFilter_0047FC50@@UAE_NABUcGZPersistResourceKey@@@Z
+00000000 D ?gUnsetComponent_00B22E74_005BEC20@@3MA
