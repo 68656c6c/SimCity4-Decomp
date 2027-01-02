@@ -1,5 +1,8 @@
-struct G56S_006E0180 { void F006DFC70(int a, void *b); };
-struct G56C_006E0180 { char unknown_0x00[8]; G56S_006E0180 s; void F006E0180(int a); };
+#include "cSC4FireProtectionSimulator.h"
+
 #pragma code_seg(".text$006E0180")
-void G56C_006E0180::F006E0180(int a) { s.F006DFC70(a, (char*)this + 0x88); }
+int32_t cSC4FireProtectionSimulator::GetFireStations(SC4OccupantList &list)
+{
+	return CopyOccupants(list, stations);
+}
 #pragma code_seg()

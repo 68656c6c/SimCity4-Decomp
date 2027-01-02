@@ -1,27 +1,27 @@
-struct G192Q_006AD5E0 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-    virtual bool V14(unsigned id, void *out);
-};
-struct G192R_006AD5E0 { int u0, u1; float f; unsigned b, c, a; };
-struct G192T_006AD5E0 {
-    char unknown_0x00[8]; G192Q_006AD5E0 q;
-    bool GetOccupantCoverage(unsigned id, float *mul, float *cov, float *fo);
-};
+#include "cSC4FireProtectionSimulator.h"
+
 #pragma code_seg(".text$006AD5E0")
-bool G192T_006AD5E0::GetOccupantCoverage(unsigned id, float *mul, float *cov, float *fo)
+bool cSC4FireProtectionSimulator::GetOccupantCoverage(cISC4Occupant *pStation, const SC4Percentage &effectiveness, float &distance, float &radius)
 {
-    G192R_006AD5E0 s;
-    *cov = 0.0f;
-    *fo = 0.0f;
-    if (!q.V14(id, &s)) return false;
-    *fo = s.f;
-    unsigned r = (unsigned)((float)s.a * *mul);
-    if (r > s.b) { *cov = 0.0f; return true; }
-    if (r < s.c) { *cov = s.f; return true; }
-    *cov = ((float)(s.b - r) * s.f) / (float)(s.b - s.c);
-    return true;
+	ProtectionEffect effect;
+	distance = 0.0f;
+	radius = 0.0f;
+	if (!ProtectionGetStationEffect(pStation, &effect))
+		return false;
+	radius = effect.radius;
+	// The three strengths are converted and compared without a sign here.
+	uint32_t strength = (uint32_t)((float)(uint32_t)effect.field_0x14 * effectiveness.value);
+	if (strength > (uint32_t)effect.strength)
+	{
+		distance = 0.0f;
+		return true;
+	}
+	if (strength < (uint32_t)effect.strengthAtEdge)
+	{
+		distance = effect.radius;
+		return true;
+	}
+	distance = ((float)((uint32_t)effect.strength - strength) * effect.radius) / (float)((uint32_t)effect.strength - (uint32_t)effect.strengthAtEdge);
+	return true;
 }
 #pragma code_seg()

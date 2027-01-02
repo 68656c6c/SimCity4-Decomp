@@ -1,4 +1,7 @@
+#include "cISC4Occupant.h"
 #include "cSC4FirePlaneDispatchSource.h"
+#include "cSC4FireProtectionSimulator.h"
+#include "cSCPropertyHelp.h"
 
 struct G75_00574830_005E06D0 {
 	char p_005E06D0[0x10]; int n_005E06D0;
@@ -1481,36 +1484,38 @@ void G96P_006F5A40_006DF9C0_005E06D0::DoDispatchEnd(int a_006DF9C0)
 }
 
 
-struct G94H_006AC710_006ACFB0_005E06D0 { virtual void d0_006ACFB0(); virtual void d1_006ACFB0(); virtual void d2_006ACFB0(); virtual void d3_006ACFB0(); virtual void d4_006ACFB0(); virtual void d5_006ACFB0(); virtual void *Get_006ACFB0(); };
-bool __cdecl G94G_006AC710_006ACFB0(void *h_006ACFB0, unsigned id_006ACFB0, unsigned *out_006ACFB0);
 #pragma code_seg(".text$006ACFB0")
-bool __stdcall F006AC710_006ACFB0(G94H_006AC710_006ACFB0_005E06D0 *o_006ACFB0, unsigned *pa_006ACFB0, unsigned *pb_006ACFB0, unsigned *pc_006ACFB0)
+bool cSC4FireProtectionSimulator::GetDispatchesAtStation(cISC4Occupant *station, uint32_t *availabilityFlags, uint32_t *baseCallNumber, uint32_t *dispatchCount)
 {
-  void *h_006ACFB0 = o_006ACFB0->Get_006ACFB0();
-  unsigned b_006ACFB0, c_006ACFB0;
-  if (!G94G_006AC710_006ACFB0(h_006ACFB0, 0x8f55dc5, (unsigned*)&o_006ACFB0)) return false;
-  if (pc_006ACFB0) *pc_006ACFB0 = (unsigned)o_006ACFB0;
-  if (pa_006ACFB0) {
-    if (!G94G_006AC710_006ACFB0(h_006ACFB0, 0x69b425de, &b_006ACFB0)) return false;
-    b_006ACFB0 &= (1u << (unsigned)o_006ACFB0) - 1;
-    *pa_006ACFB0 = b_006ACFB0;
-  }
-  if (pb_006ACFB0) {
-    if (!G94G_006AC710_006ACFB0(h_006ACFB0, 0x69b425dd, &c_006ACFB0)) return false;
-    *pb_006ACFB0 = c_006ACFB0;
-  }
-  return true;
+	cISCPropertyHolder *properties = station->AsPropertyHolder();
+	uint32_t flags;
+	uint32_t callNumber;
+	uint32_t count;
+	if (!cSCPropertyHelp::GetPropertyValue(properties, 0x8f55dc5, count))
+		return false;
+	if (dispatchCount)
+		*dispatchCount = count;
+	if (availabilityFlags)
+	{
+		if (!cSCPropertyHelp::GetPropertyValue(properties, 0x69b425de, flags))
+			return false;
+		flags &= (1u << count) - 1;
+		*availabilityFlags = flags;
+	}
+	if (baseCallNumber)
+	{
+		if (!cSCPropertyHelp::GetPropertyValue(properties, 0x69b425dd, callNumber))
+			return false;
+		*baseCallNumber = callNumber;
+	}
+	return true;
 }
 
 
-struct G69_006AD170H_006AD170_006AD190_005E06D0 { };
-struct G69_006AD170O_006AD170_006AD190_005E06D0 { virtual void a0_006AD190(); virtual void a1_006AD190(); virtual void a2_006AD190(); virtual void a3_006AD190(); virtual void a4_006AD190(); virtual void a5_006AD190(); virtual G69_006AD170H_006AD170_006AD190_005E06D0 *Holder_006AD190(); };
-void SetProp_006AD170_006AD190(G69_006AD170H_006AD170_006AD190_005E06D0 *h_006AD190, unsigned id_006AD190, unsigned v_006AD190);
-struct G69_006AD170_006AD190_005E06D0 { void ProtectionSetStationAvailabilityFlags(G69_006AD170O_006AD170_006AD190_005E06D0 *o_006AD190, unsigned v_006AD190); };
 #pragma code_seg(".text$006AD190")
-void G69_006AD170_006AD190_005E06D0::ProtectionSetStationAvailabilityFlags(G69_006AD170O_006AD170_006AD190_005E06D0 *o_006AD190, unsigned v_006AD190)
+void cSC4FireProtectionSimulator::ProtectionSetStationAvailabilityFlags(cISC4Occupant *station, uint32_t flags)
 {
-	SetProp_006AD170_006AD190(o_006AD190->Holder_006AD190(), 0x69b425de, v_006AD190);
+	cSCPropertyHelp::SetPropertyValue(station->AsPropertyHolder(), 0x69b425de, flags);
 }
 
 

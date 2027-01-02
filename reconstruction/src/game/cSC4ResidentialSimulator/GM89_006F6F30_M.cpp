@@ -1,11 +1,14 @@
-struct G89B_X_006F6F30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void* vfn_0x18(); };
-char __cdecl F005fd480_89B(void *o, unsigned iid, unsigned *out);
+#include "cISC4Occupant.h"
+#include "cSC4FireProtectionSimulator.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$006F6F30")
-bool __stdcall F006F6F30_89B(G89B_X_006F6F30 *p)
+bool cSC4FireProtectionSimulator::IsStationOnStrike(cISC4Occupant *pStation)
 {
-    unsigned v = 0; void *o = p->vfn_0x18();
-    if (F005fd480_89B(o, 0xeaa69f83, &v))
-        return v > 0;
-    return false;
+	uint32_t startDate = 0;
+	cISCPropertyHolder *properties = pStation->AsPropertyHolder();
+	if (cSCPropertyHelp::GetPropertyValue(properties, 0xeaa69f83, startDate))
+		return startDate > 0;
+	return false;
 }
 #pragma code_seg()

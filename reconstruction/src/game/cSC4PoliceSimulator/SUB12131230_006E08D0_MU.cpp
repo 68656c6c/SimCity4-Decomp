@@ -1,28 +1,17 @@
+#include "cISC4BudgetSimulator.h"
 #include "cISC4Occupant.h"
-#include "SC4Percentage.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cISCPropertyHolder;
-struct StationInfo_006E08D0 { int a[4]; long funding; int b[2]; SC4Percentage pct; };
-struct cISC4Mgr_006E08D0 { V16 V16 V16 V1 V1 V1 virtual bool Lookup(cISCPropertyHolder* ph, unsigned long type, StationInfo_006E08D0* r); };
-struct cSC4PoliceSimulator_006E08D0 {
-    char unknown_0x00[0x74];
-    cISC4Mgr_006E08D0 *f74;
-    char unknown_0x78[0x38];
-    unsigned long fb0;
-    bool GetStationFunding(cISC4Occupant *occ, long *funding, SC4Percentage *pct) const;
-};
+#include "cSC4FireProtectionSimulator.h"
+
 #pragma code_seg(".text$006E08D0")
-bool cSC4PoliceSimulator_006E08D0::GetStationFunding(cISC4Occupant *occ, long *funding, SC4Percentage *pct) const
+bool cSC4FireProtectionSimulator::GetStationFunding(cISC4Occupant *pStation, int32_t *pFunding, SC4Percentage *pFundingPercent) const
 {
-    StationInfo_006E08D0 r;
-    if (!f74->Lookup(occ->AsPropertyHolder(), fb0, &r))
-        return false;
-    if (pct) *pct = r.pct;
-    if (funding) *funding = r.funding;
-    return true;
+	cISC4BudgetSimulator::BudgetItem item;
+	if (!budgetSimulator->GetBudgetItemForPurpose(pStation->AsPropertyHolder(), budgetPurpose, item))
+		return false;
+	if (pFundingPercent)
+		*pFundingPercent = item.funding;
+	if (pFunding)
+		*pFunding = (int32_t)item.cost;
+	return true;
 }
 #pragma code_seg()

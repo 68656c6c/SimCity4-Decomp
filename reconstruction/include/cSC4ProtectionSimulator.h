@@ -69,7 +69,7 @@ public:
 
 	bool ProtectionInit();   // 0x006F6BC0
 	bool ProtectionShutdown();   // 0x006F56F0
-	static void __stdcall AdjustProtectionEffect(ProtectionEffect *effect, float factor);   // 0x006F56A0
+	void AdjustProtectionEffect(ProtectionEffect *effect, float factor);   // 0x006F56A0
 	bool ReturnDispatchToStation(cISC4Occupant *station, uint32_t callNumber);   // 0x006F5620
 	void DoDispatchActivated(uint32_t dispatchID, bool isActive);   // 0x006F61F0
 	void DoDispatchEnd(uint32_t dispatchID);   // 0x006F5A40
