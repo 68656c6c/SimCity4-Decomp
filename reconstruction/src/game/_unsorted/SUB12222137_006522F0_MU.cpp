@@ -5,47 +5,12 @@
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "SC4Rect.h"
+#include "cSC4PowerPoleOccupant.h"
 
 struct tCell_006522F0 { int x, z; };
-typedef std::vector<tCell_006522F0> tCellPath_006522F0;
+typedef std::vector<SC4Point<uint32_t> > tCellPath;
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006522F0;
-
-class cISC4PowerPole_006522F0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_006522F0();
-	virtual int GetNumberOfConnections();                                 // +0x10
-	virtual void GetConnectionPath(int index, tCellPath_006522F0 &path);       // +0x14
-	virtual void BreakAllConnectionsAtDestination(bool redraw);                      // +0x18
-	virtual cISC4PowerPole_006522F0 *GetConnectionOccupant(int index);              // +0x1c
-	virtual void vfn_0x20_006522F0(); virtual void vfn_0x24_006522F0(); virtual void vfn_0x28_006522F0(); virtual void vfn_0x2c_006522F0(); virtual void vfn_0x30_006522F0(); virtual void vfn_0x34_006522F0();
-	virtual void vfn_0x38_006522F0(); virtual void vfn_0x3c_006522F0();
-	virtual void GetPathToPole(cISC4PowerPole_006522F0 *other, tCellPath_006522F0 &path);   // +0x40
-protected:
-	uint32_t mRefCount;
-};
-class cSC4PowerPoleOccupant_006522F0 : public cISC4PowerPole_006522F0, public cISC4Occupant
-{
-public:
-	using cISC4PowerPole_006522F0::Release;
-	void RemoveConnection(cSC4PowerPoleOccupant_006522F0 *other, int flags);   // 0x0064DA00
-	cISC4Occupant *AsOccupant() { return this; }
-};
-
-class cISC4PowerLine_006522F0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void GetPoles(cSC4PowerPoleOccupant_006522F0 **first, cSC4PowerPoleOccupant_006522F0 **second, bool *flag0x54);   // the last result is one byte (0x00649290); +0x0c
-	virtual void vfn_0x10_006522F0();
-	virtual void GetCell(int *x, int *z);                             // +0x14
-};
 
 class cISC4OccupantManager_006522F0
 {
@@ -70,7 +35,7 @@ public:
 	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0(); virtual void vfn_0x0c_006522F0(); virtual void vfn_0x10_006522F0(); virtual void vfn_0x14_006522F0();
 	virtual void vfn_0x18_006522F0(); virtual void vfn_0x1c_006522F0(); virtual void vfn_0x20_006522F0(); virtual void vfn_0x24_006522F0();
 	virtual void UpdateOnZoneChange(SC4Rect<int32_t> area, uint32_t zoneType); // +0x28
-	void ReplaceWire_006522F0(SC4Rect<int32_t> area, int start, int end, int step, tCellPath_006522F0 &path, cISC4PowerPole_006522F0 *from, cISC4PowerPole_006522F0 *to);   // 0x006520C0
+	void ReplaceWire_006522F0(SC4Rect<int32_t> area, int start, int end, int step, tCellPath &path, cISC4PowerPoleOccupant *from, cISC4PowerPoleOccupant *to);   // 0x006520C0
 
 	char pad_0x04[0x50 - 4];
 	bool field_0x50;
@@ -89,8 +54,8 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 	firstCell.z = area.top;
 	lastCell.x = area.right;
 	lastCell.z = area.bottom;
-	std::list<cISC4PowerLine_006522F0 *> wires;
-	std::list<cSC4PowerPoleOccupant_006522F0 *> poles;
+	std::list<cISC4PowerLineOccupant *> wires;
+	std::list<cSC4PowerPoleOccupant *> poles;
 	tOccupantList_006522F0 occupants;
 	occupants.clear();
 	cISC4OccupantManager_006522F0 *occupantManager = DAT_00b43d0c_006522F0;
@@ -99,7 +64,7 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 	for (tOccupantList_006522F0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 	{
 		cISC4Occupant *occupant = *it;
-		cSC4PowerPoleOccupant_006522F0 *pole = 0;
+		cSC4PowerPoleOccupant *pole = 0;
 		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
 			cS3DVector3 position;
@@ -111,13 +76,13 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 				int count = pole->GetNumberOfConnections();
 				for (int i = 0; i < count; ++i)
 				{
-					tCellPath_006522F0 path;
-					pole->GetConnectionPath(i, path);
+					tCellPath path;
+					pole->GetWireCells(i, path);
 					int cellCount = path.size();
 					if (cellCount > 1)
 					{
 						int start, end, step;
-						if (path[0].x == cellX && path[0].z == cellZ)
+						if (path[0].x == cellX && path[0].y == cellZ)
 						{
 							start = 1;
 							end = cellCount;
@@ -141,20 +106,20 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 		}
 		else
 		{
-			cISC4PowerLine_006522F0 *wire = 0;
+			cISC4PowerLineOccupant *wire = 0;
 			if (occupant->QueryInterface(0xc98f3b24, (void **)&wire))
 			{
-				cSC4PowerPoleOccupant_006522F0 *first;
-				cSC4PowerPoleOccupant_006522F0 *second;
-				bool flag0x54;
-				wire->GetPoles(&first, &second, &flag0x54);
+				cISC4PowerPoleOccupant *first;
+				cISC4PowerPoleOccupant *second;
+				bool isPrimary;
+				wire->GetConnectedPoles(first, second, isPrimary);
 				// one wire of each pair of poles is enough
 				bool isNew = true;
-				for (std::list<cISC4PowerLine_006522F0 *>::iterator other = wires.begin(); other != wires.end(); ++other)
+				for (std::list<cISC4PowerLineOccupant *>::iterator other = wires.begin(); other != wires.end(); ++other)
 				{
-					cSC4PowerPoleOccupant_006522F0 *otherFirst;
-					cSC4PowerPoleOccupant_006522F0 *otherSecond;
-					(*other)->GetPoles(&otherFirst, &otherSecond, &flag0x54);
+					cISC4PowerPoleOccupant *otherFirst;
+					cISC4PowerPoleOccupant *otherSecond;
+					(*other)->GetConnectedPoles(otherFirst, otherSecond, isPrimary);
 					if (otherFirst)
 						otherFirst->Release();
 					if (otherSecond)
@@ -178,37 +143,37 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 		occupant->Release();
 	}
 
-	for (std::list<cISC4PowerLine_006522F0 *>::iterator it = wires.begin(); it != wires.end(); ++it)
+	for (std::list<cISC4PowerLineOccupant *>::iterator it = wires.begin(); it != wires.end(); ++it)
 	{
-		cISC4PowerLine_006522F0 *wire = *it;
-		cSC4PowerPoleOccupant_006522F0 *first;
-		cSC4PowerPoleOccupant_006522F0 *second;
-		bool flag0x54;
-		wire->GetPoles(&first, &second, &flag0x54);
+		cISC4PowerLineOccupant *wire = *it;
+		cISC4PowerPoleOccupant *first;
+		cISC4PowerPoleOccupant *second;
+		bool isPrimary;
+		wire->GetConnectedPoles(first, second, isPrimary);
 		if (first && second)
 		{
-			for (std::list<cSC4PowerPoleOccupant_006522F0 *>::iterator pole = poles.begin(); pole != poles.end(); ++pole)
+			for (std::list<cSC4PowerPoleOccupant *>::iterator pole = poles.begin(); pole != poles.end(); ++pole)
 			{
 				if (first == *pole || second == *pole)
 					goto release;
 			}
-			tCellPath_006522F0 path;
+			tCellPath path;
 			// The original copies both pointers before this call, uses the copies for
 			// RemoveConnection and reads the variables again for ReplaceWire_006522F0.
-			cSC4PowerPoleOccupant_006522F0 *from = first;
-			cSC4PowerPoleOccupant_006522F0 *to = second;
-			from->GetPathToPole(to, path);
+			cSC4PowerPoleOccupant *from = static_cast<cSC4PowerPoleOccupant *>(first);
+			cSC4PowerPoleOccupant *to = static_cast<cSC4PowerPoleOccupant *>(second);
+			from->GetWireCellsToPole(to, path);
 			int cellCount = path.size();
 			if (cellCount > 1)
 			{
-				int cellX, cellZ;
-				wire->GetCell(&cellX, &cellZ);
+				uint32_t cellX, cellZ;
+				wire->GetCell(cellX, cellZ);
 				for (int i = 0; i < cellCount; ++i)
 				{
-					if (path[i].x == cellX && path[i].z == cellZ)
+					if (path[i].x == cellX && path[i].y == cellZ)
 					{
-						from->RemoveConnection(to, 0);
-						to->RemoveConnection(from, 0);
+						from->RemoveConnection(to, false);
+						to->RemoveConnection(from, false);
 						ReplaceWire_006522F0(area, i, cellCount, 1, path, first, second);
 						ReplaceWire_006522F0(area, i, cellCount, -1, path, second, first);
 						break;
@@ -224,11 +189,11 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint3
 		wire->Release();
 	}
 
-	for (std::list<cSC4PowerPoleOccupant_006522F0 *>::iterator it = poles.begin(); it != poles.end(); ++it)
+	for (std::list<cSC4PowerPoleOccupant *>::iterator it = poles.begin(); it != poles.end(); ++it)
 	{
-		cSC4PowerPoleOccupant_006522F0 *pole = *it;
+		cSC4PowerPoleOccupant *pole = *it;
 		pole->BreakAllConnectionsAtDestination(true);
-		occupantManager->UpdateOccupant(pole->AsOccupant(), 1, 0);
+		occupantManager->UpdateOccupant(pole, 1, 0);
 		pole->Release();
 	}
 }

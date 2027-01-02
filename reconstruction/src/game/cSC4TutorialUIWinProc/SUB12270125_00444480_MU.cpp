@@ -358,7 +358,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 							SetHintText_00444480(task_00444480->GetHint());
 					}
 				}
-				else if (occupant->QueryInterface(0xA8C86142, powerPole.AsPPVoid()) && !powerPole->vfn_0x34())
+				else if (occupant->QueryInterface(0xA8C86142, powerPole.AsPPVoid()) && !powerPole->IsPreview())
 				{
 					int x = 0;
 					int z = 0;

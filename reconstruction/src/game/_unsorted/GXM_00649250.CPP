@@ -1,13 +1,8 @@
-#include "gzcom.h"
-struct cThing_00649250
-{
-    uint8_t pad0[0x118];
-    uint8_t field;
-    void SetPreview(uint8_t v);
-};
+#include "cSC4PowerPoleOccupant.h"
+
 #pragma code_seg(".text$00649250")
-void cThing_00649250::SetPreview(uint8_t v)
+void cSC4PowerPoleOccupant::SetPreview(bool value)
 {
-    field = v;
+	preview = value;
 }
 #pragma code_seg()

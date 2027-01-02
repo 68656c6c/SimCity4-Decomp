@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #pragma intrinsic(abs)
 #include "cS3DVector3.h"
+#include "cISC4PowerLineOccupant.h"
 #include "cISC4PowerPoleOccupant.h"
 #include "cISTETerrain.h"
 #define SLOT(n) virtual void vfn_##n();
@@ -14,15 +15,9 @@ __forceinline float LengthSquared(const cS3DVector3 &v) { return v.x * v.x + (v.
 struct tCell { uint32_t x, z; };                                 // unsigned: 0x00651560 converts pole cells as unsigned
 struct tPathStep { uint32_t firstCell, lastCell; int field_0x08; };   // range of cells of one step of the dragged path
 
-class cIPowerLine
-{
-public:
-	SLOT(0x00) SLOT(0x04)
-	virtual void Release();                                      // +0x08
-	virtual void GetConnectedPoles(cISC4PowerPoleOccupant *&first, cISC4PowerPoleOccupant *&second, bool &isPrimary);   // +0x0c
-};
+// cSC4PowerLineOccupant::tLineInfo, one line between two poles, with the constructors that the copies of it here need
 class cSC4PowerLineOccupant;
-struct cWire                                                     // one line between two poles
+struct cWire
 {
 	uint32_t x, z;
 	cSC4PowerLineOccupant *line;                                 // +0x08
@@ -78,7 +73,7 @@ public:
 	bool HasPoleAtCellOf(cISC4PowerPoleOccupant *occupant);      // 0x0064F1D0 (Mac name probably PoleIsInList)
 	int GetPrimaryCell(int step, int bend);                      // 0x0064F230
 	static bool FindPoleOccupant(int x, int z, cISC4PowerPoleOccupant *&pole);   // 0x0064FFE0
-	bool FindLineAtCell(int x, int z, cIPowerLine **line);       // 0x0064FBF0, does not use this
+	bool FindLineAtCell(int x, int z, cISC4PowerLineOccupant **line);   // 0x0064FBF0, does not use this
 	int GetCellUse(int x, int z);                                // 0x0064FD00: 0 free, 1 water, 2 network, 3 blocked
 	void ReleasePoleInfos();                                         // 0x006505D0
 	void PlacePole(int tile, bool linkToPrevious, int wires, const cPoleConnection &split);   // 0x00650760
@@ -283,7 +278,7 @@ void cSC4PowerLineTool::DeterminePolePositions()
 				}
 				else
 				{
-					cIPowerLine *line = 0;
+					cISC4PowerLineOccupant *line = 0;
 					if (FindLineAtCell(x, z, &line))
 					{
 						cISC4PowerPoleOccupant *first = 0;

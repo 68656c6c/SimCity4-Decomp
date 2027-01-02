@@ -1,60 +1,46 @@
-struct G306B1_0064A030_0064A030 { bool QI(unsigned id, void** out); };
-struct G306B2_0064A030_0064A030 { bool QI(unsigned id, void** out); };
-struct G306X_0064A030_0064A030 { virtual bool QI(unsigned id, void **out); };
-struct cSC4PowerPoleOccupant_0064A030 {
-    virtual void v0_0064A030();
-    virtual void AddRef();
-    char pad_0x4[0xbc - 4];
-    G306X_0064A030_0064A030 *f_bc;
-    bool QueryInterface(unsigned id, void** out);
-};
+#include "cSC4PowerPoleOccupant.h"
+
 #pragma code_seg(".text$0064A030")
-bool cSC4PowerPoleOccupant_0064A030::QueryInterface(unsigned id, void** out)
+bool cSC4PowerPoleOccupant::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    if (id == 0xa8c86142)
-    {
-        void** c_80 = out;
-        *out = this;
-        AddRef();
-        return true;
-    }
-    else
-    {
-        if (id == 0x9c05c6a)
-        {
-            *out = this;
-            AddRef();
-            return true;
-        }
-        if (0x452294aa == id)
-        {
-            void** c_23 = out;
-            *out = this ? (char*)this + 4 : 0;
-            AddRef();
-            return true;
-        }
-        if (id == 0x26a68448)
-        {
-            G306X_0064A030_0064A030 * c_315 = *(G306X_0064A030_0064A030 * *)&f_bc;
-            if (c_315)
-            {
-                return c_315->QI(id, out);
-            }
-        }
-        else
-        {
-            if (id == 0xa9764c8c)
-            {
-                *out = this;
-                AddRef();
-                return true;
-            }
-        }
-        if (((G306B1_0064A030_0064A030*)((char*)this + 8))->QI(id, out))
-        {
-            return true;
-        }
-        return ((G306B2_0064A030_0064A030*)((char*)this + 0x6c))->QI(id, out);
-    }
+	if (riid == 0xa8c86142)   // cISC4PowerPoleOccupant
+	{
+		*ppvObj = static_cast<cISC4PowerPoleOccupant *>(this);
+		AddRef();
+		return true;
+	}
+	else
+	{
+		if (riid == 0x9c05c6a)   // the class itself
+		{
+			*ppvObj = this;
+			AddRef();
+			return true;
+		}
+		if (0x452294aa == riid)   // cIGZMessageTarget2
+		{
+			*ppvObj = static_cast<cIGZMessageTarget2 *>(this);
+			AddRef();
+			return true;
+		}
+		if (riid == 0x26a68448)   // the model answers this one, when there is one
+		{
+			cIS3DModelInstance *ownModel = model;
+			if (ownModel)
+				return ownModel->QueryInterface(riid, ppvObj);
+		}
+		else
+		{
+			if (riid == 0xa9764c8c)
+			{
+				*ppvObj = this;
+				AddRef();
+				return true;
+			}
+		}
+		if (cSC4Occupant::QueryInterface(riid, ppvObj))
+			return true;
+		return cS3DModelInstanceBasic::QueryInterface(riid, ppvObj);
+	}
 }
 #pragma code_seg()

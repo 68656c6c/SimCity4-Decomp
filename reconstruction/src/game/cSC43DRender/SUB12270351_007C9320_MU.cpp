@@ -32,7 +32,7 @@ bool cSC43DRender::ChangeModel(cIS3DModelInstance *model, int change)
 	{
 		if (change == 1)
 		{
-			if (model->GetDrawAttributes().transparent)
+			if (model->GetDrawAttributes().highlight)
 			{
 				FlagBits(element).transparent = 1;
 				quadGrid->SetQuadrantFlagsForElement(element, 1);

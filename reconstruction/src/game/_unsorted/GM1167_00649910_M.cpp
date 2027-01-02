@@ -1,40 +1,28 @@
-struct Obj_9910 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void Get(unsigned *, unsigned *); };
-struct E_9910 { Obj_9910 *o; char pad_u1[5]; char flag; char pad_0xa[0x2c - 10]; };
-struct S_9910 {
-    char unknown_0x00[0xac]; E_9910 *b, *e; char pad_0xb4[0xc8 - 0xb4]; unsigned lo, hi;
-    void F(Obj_9910 *o, bool chk);
-};
+#include "cSC4PowerPoleOccupant.h"
+
 #pragma code_seg(".text$00649910")
-void S_9910::F(Obj_9910 *o, bool chk)
+void cSC4PowerPoleOccupant::DrawConnection(cSC4PowerPoleOccupant *pole, bool draw)
 {
-    unsigned a, c;
-    o->Get(&c, &a);
-    for (E_9910 *it = b; it != e; ++it) {
-        if (it->o == o) {
-            char r = chk;
-            if (r) {
-                unsigned l, h;
-                o->Get(&l, &h);
-                if (hi < h || (hi == h && lo < l)) {
-                    r = 1;
-                } else {
-                    r = 0;
-                }
-            }
-            it->flag = r;
-            return;
-        }
-    }
+	int32_t x, z;
+	pole->GetCell(x, z);
+	for (std::vector<tConnection>::iterator it = connections.begin(); it != connections.end(); ++it)
+	{
+		if (it->pole == pole)
+		{
+			// of the two poles only the one with the lower cell draws the wires
+			bool owns = draw;
+			if (owns)
+			{
+				int32_t otherX, otherZ;
+				pole->GetCell(otherX, otherZ);
+				if (cellZ < otherZ || (cellZ == otherZ && cellX < otherX))
+					owns = true;
+				else
+					owns = false;
+			}
+			it->ownsWires = owns;
+			return;
+		}
+	}
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-

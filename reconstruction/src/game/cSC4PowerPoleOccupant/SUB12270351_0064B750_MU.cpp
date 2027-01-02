@@ -1,67 +1,45 @@
-// cSC4PowerPoleOccupant_0064B750::DrawPowerlines (names inferred): the wires between two poles as flat strips, then the water wires as squares.
+// The wires between two poles as flat strips, then the water wires as squares.
 #include <hash_map>
 #include <vector>
-#include <list>
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
 #include "SC4DrawContext.h"
-
-typedef unsigned int uint32_t;
+#include "cSC4PowerPoleOccupant.h"
 
 extern const float DAT_00b0c0ac_0064B750;       // 1.0f, numerator of the normalisation
 inline float Length(const cS3DVector2 &v) { return sqrtf(v.x * v.x + v.y * v.y); }
-struct sTexturedVertex_0064B750 { float x, y, z, u, v; };
-typedef std::vector<cS3DVector3> tWirePoints_0064B750;
-class cSC4PowerPoleOccupant_0064B750;
-class cISC4WireModel_0064B750;
-struct tPoleConnection_0064B750                                          // 0x2c bytes
-{
-	cSC4PowerPoleOccupant_0064B750 *pole;                                // +0x00
-	std::list<cISC4WireModel_0064B750 *> models;                         // +0x04
-	bool field_0x08;
-	bool ownsWires;                                             // +0x09
-	uint32_t cellX, cellZ;                                      // +0x0c
-	std::vector<tWirePoints_0064B750> wires;                             // +0x14
-	std::vector<tWirePoints_0064B750> waterWires;                        // +0x20
-};
-struct sTextureBinding_0064B750 { uint32_t *texture; };
-typedef std::hash_map<unsigned long, sTextureBinding_0064B750 *> tTextureMap_0064B750;
-extern tTextureMap_0064B750 DAT_00b46784_0064B750;                                // textures by instance
-extern std::vector<float> DAT_00b46798_0064B750;                         // line width per zoom level
-class cSC4PowerPoleOccupant_0064B750
+struct sTexturedVertex { float x, y, z, u, v; };
+class cS3DTextureBinding
 {
 public:
-	virtual void QueryInterface();
-	void DrawPowerlines(SC4DrawContext *context);
-private:
-	char pad_0x04[0xac - 0x04];
-	std::vector<tPoleConnection_0064B750> mConnections;                  // +0xac
-	char pad_0xb8[0xc4 - 0xb8];
-	uint32_t mZoom;                                             // +0xc4
+	int *texture;   // +0x00, the number the driver has for the texture stands first
 };
+typedef std::hash_map<unsigned long, cS3DTextureBinding *> tTextureMap;
+extern tTextureMap DAT_00b46784;                     // sTexResIdToInfoMap in the Mac builds, the textures by their instance
+extern std::vector<float> DAT_00b46798_0064B750;     // sPowerLineWidthFactors, half the width of a wire for each zoom
 #pragma code_seg(".text$0064B750")
-void cSC4PowerPoleOccupant_0064B750::DrawPowerlines(SC4DrawContext *context)
+void cSC4PowerPoleOccupant::DrawPowerlines(SC4DrawContext *context)
 {
-	if (DAT_00b46798_0064B750[mZoom] <= 0.0f)
+	if (DAT_00b46798_0064B750[zoom] <= 0.0f)
 		return;
-	sTexturedVertex_0064B750 vertices[4];
-	for (std::vector<tPoleConnection_0064B750>::iterator connection = mConnections.begin(), lastConnection = mConnections.end();
+	sTexturedVertex vertices[4];
+	for (std::vector<tConnection>::iterator connection = connections.begin(), lastConnection = connections.end();
 		connection != lastConnection; ++connection)
 	{
 		if (!connection->ownsWires)
 			continue;
-		tTextureMap_0064B750::iterator texture = DAT_00b46784_0064B750.find(0xaa9da78e);
+		tTextureMap::iterator texture = DAT_00b46784.find(0xaa9da78e);
 		context->SetTexture(*texture->second->texture, 0);
-		for (std::vector<tWirePoints_0064B750>::iterator wire = connection->wires.begin(), lastWire = connection->wires.end(); wire != lastWire; ++wire)
+		for (std::vector<std::vector<cS3DVector3> >::iterator wire = connection->wires.begin(), lastWire = connection->wires.end(); wire != lastWire; ++wire)
 		{
 			int count = wire->size();
 			for (int i = 0; i < count - 1; ++i)
 			{
 				cS3DVector3 start = (*wire)[i];
 				cS3DVector3 end = (*wire)[i + 1];
-				const float &width = DAT_00b46798_0064B750[mZoom];
+				const float &width = DAT_00b46798_0064B750[zoom];
 				cS3DVector2 delta(end.x - start.x, end.z - start.z);
 				cS3DVector2 direction = delta * (DAT_00b0c0ac_0064B750 / Length(delta));
 				cS3DVector2 normal(direction.y, -direction.x);
@@ -89,15 +67,15 @@ void cSC4PowerPoleOccupant_0064B750::DrawPowerlines(SC4DrawContext *context)
 		}
 		if (!connection->waterWires.empty())
 		{
-			texture = DAT_00b46784_0064B750.find(0xc9af0fcd);
+			texture = DAT_00b46784.find(0xc9af0fcd);
 			context->SetTexture(*texture->second->texture, 0);
-			for (std::vector<tWirePoints_0064B750>::iterator wire = connection->waterWires.begin(), lastWire = connection->waterWires.end(); wire != lastWire; ++wire)
+			for (std::vector<std::vector<cS3DVector3> >::iterator wire = connection->waterWires.begin(), lastWire = connection->waterWires.end(); wire != lastWire; ++wire)
 			{
 				int count = wire->size() - 1;
 				for (int i = 0; i < count; ++i)
 				{
 					cS3DVector3 center = (*wire)[i];
-					const float &width = DAT_00b46798_0064B750[mZoom];
+					const float &width = DAT_00b46798_0064B750[zoom];
 					vertices[0].x = center.x - width * 4.0f;
 					vertices[0].z = center.z - width * 4.0f;
 					vertices[0].y = center.y;

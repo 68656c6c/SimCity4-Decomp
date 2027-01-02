@@ -2,28 +2,11 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
+#include "cSC4PowerPoleOccupant.h"
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006EDDA0;
-struct cISC4PowerPole_006EDDA0   // interface 0xa8c86142
-{
-	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c_006EDDA0(); virtual void vfn_0x10_006EDDA0(); virtual void vfn_0x14_006EDDA0();
-	virtual void vfn_0x18(int value);
-	virtual void vfn_0x1c_006EDDA0();
-	virtual void GetCell(int *x, int *z);   // +0x20
-};
-struct cSC4PowerPoleOccupant_006EDDA0
-{
-	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-	void RemoveLineTo(cSC4PowerPoleOccupant_006EDDA0 *other, int direction);   // 0x64DA00
-};
-struct cISC4PowerLine_006EDDA0   // interface 0xc98f3b24
-{
-	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void GetPoles(cSC4PowerPoleOccupant_006EDDA0 **first, cSC4PowerPoleOccupant_006EDDA0 **second, bool *flag);   // +0x0c
-};
 struct cISC4OccupantManager_006EDDA0
 {
 	virtual void vfn_0x00_006EDDA0(); virtual uint32_t AddRef(); virtual uint32_t Release();
@@ -48,15 +31,15 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 		for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
 		{
 			cISC4Occupant *occupant = *it;
-			cISC4PowerPole_006EDDA0 *pole;
+			cISC4PowerPoleOccupant *pole;
 			if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 			{
 				bool inside = false;
 				int x, z;
-				pole->GetCell(&x, &z);
+				pole->GetCell(x, z);
 				if (x >= cellMin[0] && x <= cellMax[0] && z >= cellMin[1] && z <= cellMax[1])
 				{
-					pole->vfn_0x18(1);
+					pole->BreakAllConnectionsAtDestination(true);
 					inside = true;
 				}
 				pole->Release();
@@ -65,25 +48,25 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 			}
 		}
 	}
-	std::list<cISC4PowerLine_006EDDA0 *> lines;
+	std::list<cISC4PowerLineOccupant *> lines;
 	OccupantList_006EDDA0::iterator end = occupants.end();
 	for (OccupantList_006EDDA0::iterator it = occupants.begin(); it != end; ++it)
 	{
 		cISC4Occupant *occupant = *it;
-		cISC4PowerLine_006EDDA0 *line;
+		cISC4PowerLineOccupant *line;
 		if (occupant->QueryInterface(0xc98f3b24, (void **)&line))
 		{
-			cSC4PowerPoleOccupant_006EDDA0 *first, *second;
-			bool flag;
-			line->GetPoles(&first, &second, &flag);
+			cISC4PowerPoleOccupant *first, *second;
+			bool isPrimary;
+			line->GetConnectedPoles(first, second, isPrimary);
 			bool known = false;
 			if (first && second)
 			{
-				for (std::list<cISC4PowerLine_006EDDA0 *>::iterator other = lines.begin(); other != lines.end(); ++other)
+				for (std::list<cISC4PowerLineOccupant *>::iterator other = lines.begin(); other != lines.end(); ++other)
 				{
-					cSC4PowerPoleOccupant_006EDDA0 *otherFirst, *otherSecond;
-					bool otherFlag;
-					(*other)->GetPoles(&otherFirst, &otherSecond, &otherFlag);
+					cISC4PowerPoleOccupant *otherFirst, *otherSecond;
+					bool isOtherPrimary;
+					(*other)->GetConnectedPoles(otherFirst, otherSecond, isOtherPrimary);
 					if (otherFirst)
 						otherFirst->Release();
 					if (otherSecond)
@@ -106,13 +89,13 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 		}
 		occupant->Release();
 	}
-	for (std::list<cISC4PowerLine_006EDDA0 *>::iterator line = lines.begin(); line != lines.end(); ++line)
+	for (std::list<cISC4PowerLineOccupant *>::iterator line = lines.begin(); line != lines.end(); ++line)
 	{
-		cSC4PowerPoleOccupant_006EDDA0 *first, *second;
-		bool flag;
-		(*line)->GetPoles(&first, &second, &flag);
+		cISC4PowerPoleOccupant *first, *second;
+		bool isPrimary;
+		(*line)->GetConnectedPoles(first, second, isPrimary);
 		(*line)->Release();
-		first->RemoveLineTo(second, 0);
+		static_cast<cSC4PowerPoleOccupant *>(first)->RemoveConnection(static_cast<cSC4PowerPoleOccupant *>(second), false);
 		if (first)
 			first->Release();
 		if (second)

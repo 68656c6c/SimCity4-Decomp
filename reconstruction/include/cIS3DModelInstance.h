@@ -11,12 +11,13 @@ struct cS3DTransform;
 class cSC4PickContext;
 class SC4DrawContext;
 
-// What GetDrawAttributes returns: 20 bytes. 0x007C9320 reads the second byte; 0x0061B750 sets flags and opacity. The names of the members are ours.
+// What GetDrawAttributes returns: 20 bytes. 0x006491E0 (SetHighlight) sets flags and highlight, 0x007C9320 reads highlight; 0x0061B750 sets flags and
+// opacity. The names of the members are ours.
 class SC4DrawAttributes
 {
 public:
-	uint8_t flags;      // 2: drawn with opacity
-	char transparent;
+	uint8_t flags;      // 1: highlighted, 2: drawn with opacity
+	uint8_t highlight;  // +0x01, number of the highlight color, 0 for none
 	char pad_0x02[14];
 	float opacity;      // +0x10, 1 when the bit is not set
 };

@@ -1,32 +1,27 @@
-struct Q649_00649B30 {
-    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void c0(); virtual void c1(); virtual void c2();
-    virtual void g(int*);
-};
-struct P649_00649B30 {
-    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
-    virtual Q649_00649B30* get();
-};
+#include "cGZPersistResourceKey.h"
+#include "cISCResExemplar.h"
+#include "cSC4PowerPoleOccupant.h"
+
+// The connection points of the two kinds of poles. The third hex digit of the instance from the right tells how the pole stands.
 extern char D649a[];
 extern char D649b[];
-struct S649_00649B30 {
-    char pad_u1[0x24]; P649_00649B30 p; char pad_u2[0xbc]; char* e4;
-    void F();
-};
+
 #pragma code_seg(".text$00649B30")
-void S649_00649B30::F() {
-    Q649_00649B30* q = p.get();
-    int a[3];
-    a[0] = 0; a[1] = 0; a[2] = 0;
-    q->g(a);
-    switch (((unsigned)a[2] >> 8) & 0xf) {
-    case 1: case 2:
-        e4 = D649a;
-        break;
-    case 3: case 4:
-        e4 = D649b;
-        break;
-    }
+void cSC4PowerPoleOccupant::InitConnectionPoints()
+{
+	cISCResExemplar *resExemplar = GetResExemplar();
+	cGZPersistResourceKey key(0, 0, 0);
+	resExemplar->GetKey(key);
+	switch ((key.instance >> 8) & 0xf)
+	{
+	case 1:
+	case 2:
+		connectionPoints = reinterpret_cast<const cS3DVector3 *>(D649a);
+		break;
+	case 3:
+	case 4:
+		connectionPoints = reinterpret_cast<const cS3DVector3 *>(D649b);
+		break;
+	}
 }
 #pragma code_seg()

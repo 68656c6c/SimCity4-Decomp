@@ -63,7 +63,7 @@ void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 		cISC4PowerPoleOccupant *pole;
 		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
-			if (!pole->vfn_0x34())
+			if (!pole->IsPreview())
 			{
 				int x, z;
 				pole->GetCell(x, z);

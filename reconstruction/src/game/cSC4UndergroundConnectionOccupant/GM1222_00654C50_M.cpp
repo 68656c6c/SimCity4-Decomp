@@ -1,3 +1,7 @@
+#include "SC4LoadSave.h"
+#include "cIGZOStream.h"
+#include "cSC4PowerPoleOccupant.h"
+
 bool __fastcall FUN_00654c50(int arg1, int _edx, int *arg2);
 int FUN_005d99a0(...);
 int FUN_0065b070(...);
@@ -10,31 +14,26 @@ struct V1 { virtual int s0(int); virtual int s1(int); virtual int s2(int); virtu
 
 struct Occ654C50 { char Write(int*); };
 int __cdecl Shl654C50(int*, unsigned char);
-#include <vector>
-struct E24_654C50 { int a, b, c; unsigned char c0, c1, c2, c3; int e, f; };
-struct St654C50 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void s5(unsigned char); virtual void s6(); virtual void s7(); virtual void s8();
-    virtual void s9(unsigned int); virtual void s10(); virtual void s11(); virtual void s12(int); };
 #pragma code_seg(".text$0065B070")
-static void WriteVec654C50(St654C50 *s, std::vector<E24_654C50> &v)
+static void WriteVec654C50(cIGZOStream *stream, std::vector<sVF_V3F_C4UB_T2F> &vertices)
 {
-    unsigned int n = v.size();
-    s->s9(n);
+    unsigned int n = vertices.size();
+    stream->SetUint32(n);
     for (unsigned int i = 0; i < n; i++)
     {
-        s->s12(v[i].a);
-        s->s12(v[i].b);
-        s->s12(v[i].c);
-        s->s12(v[i].e);
-        s->s12(v[i].f);
-        s->s5(v[i].c2);
-        s->s5(v[i].c1);
-        s->s5(v[i].c0);
-        s->s5(v[i].c3);
+        stream->SetFloat32(vertices[i].x);
+        stream->SetFloat32(vertices[i].y);
+        stream->SetFloat32(vertices[i].z);
+        stream->SetFloat32(vertices[i].u);
+        stream->SetFloat32(vertices[i].v);
+        stream->SetUint8(vertices[i].red);
+        stream->SetUint8(vertices[i].green);
+        stream->SetUint8(vertices[i].blue);
+        stream->SetUint8(vertices[i].alpha);
     }
 }
 #pragma code_seg()
-#define WV654(off) WriteVec654C50((St654C50 *)arg2, *(std::vector<E24_654C50> *)(arg1 + (off)))
+#define WV654(off) WriteVec654C50((cIGZOStream *)arg2, *(std::vector<sVF_V3F_C4UB_T2F> *)(arg1 + (off)))
 #pragma code_seg(".text$00654C50")
 bool __fastcall FUN_00654c50(int arg1, int _edx, int *arg2)
 {
@@ -101,91 +100,63 @@ bool __fastcall FUN_00654c50(int arg1, int _edx, int *arg2)
 }
 #pragma code_seg()
 
-#include <list>
-struct St_0064B010 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void WriteBool(bool); virtual void s6(); virtual void WriteVersion(int); virtual void WriteInt(int);
-    virtual void WriteCount(unsigned int); virtual void s10(); virtual void s11(); virtual void WriteUInt(int);
-    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual bool Failed(); };
+cIGZOStream &operator<<(cIGZOStream &stream, const cS3DTransform &transform);   // 0x005DA8C0, our name
 #pragma code_seg()
-struct IRef_0064B010 { virtual int QI(unsigned, void**); };
-struct Obj0_0064B010 { char unknown_0x00[0xc]; IRef_0064B010 ref; };
-struct Obj1_0064B010 { char unknown_0x00[8]; IRef_0064B010 ref; };
-struct Y12_0064B010 { int a, b, c; };
-struct Occ_0064B010 { bool Write(St_0064B010* s); };
-bool WriteRef_0064B010(St_0064B010* s, IRef_0064B010* r);
-void WriteBlob_0064B010(St_0064B010* s, void* p);
-void WriteRect_0064B010(St_0064B010* s, Y12_0064B010* p);
-St_0064B010* op5_0064B010(St_0064B010* s, bool b);
-struct E44_0064B010 {
-    Obj0_0064B010* p0;
-    std::list<Obj1_0064B010*> l4;
-    bool b8, b9;
-    int c, d;
-    std::vector<std::vector<Y12_0064B010> > v14, v20;
-};
-struct gm463_O_0064B010 : Occ_0064B010 {
-    char unknown_0x00[0x48]; bool b48; bool b49; char unknown_0x4a[0xe]; int m58; char m5c[0x38];
-    int m94; int m98; int m9c; std::vector<E44_0064B010> ab; int mac; int padb0;
-    int mb4; int mb8; int mbc; int mc0; char unknown_0xc4[0x14]; Y12_0064B010* md8;
-    std::vector<E24_654C50> vdc, ve8, vf4;
-    int m100; bool b104; char pad105; bool b106;
-    bool Write(St_0064B010* s);
-};
 #pragma code_seg(".text$0064B010")
-bool gm463_O_0064B010::Write(St_0064B010* s)
+bool cSC4PowerPoleOccupant::Write(cIGZOStream &stream)
 {
-    s->WriteVersion(5);
-    if (Occ_0064B010::Write(s))
+    stream.SetUint16(5);
+    if (cSC4Occupant::Write(stream))
     {
-        WriteBlob_0064B010(s, m5c);
-        s->WriteUInt(m94);
-        s->WriteUInt(m98);
-        s->WriteUInt(m9c);
-        s->WriteCount(ab.size());
-        for (unsigned i = 0; i < ab.size(); i++)
+        stream << transform;
+        stream.SetFloat32(position.x);
+        stream.SetFloat32(position.y);
+        stream.SetFloat32(position.z);
+        stream.SetUint32(connections.size());
+        for (unsigned i = 0; i < connections.size(); i++)
         {
-            WriteRef_0064B010(s, ab[i].p0 ? &ab[i].p0->ref : 0);
-            s->WriteCount(ab[i].l4.size());
-            for (std::list<Obj1_0064B010*>::iterator it = ab[i].l4.begin(); it != ab[i].l4.end(); ++it)
-                WriteRef_0064B010(s, *it ? &(*it)->ref : 0);
-            op5_0064B010(s, ab[i].b8);
-            op5_0064B010(s, ab[i].b9);
-            s->WriteInt(ab[i].c);
-            s->WriteInt(ab[i].d);
+            SC4WriteGZSerializable(stream, static_cast<cIGZSerializable *>(connections[i].pole));
+            stream.SetUint32(connections[i].lineOccupants.size());
+            for (std::list<cSC4PowerLineOccupant *>::iterator it = connections[i].lineOccupants.begin(); it != connections[i].lineOccupants.end(); ++it)
+                SC4WriteGZSerializable(stream, static_cast<cIGZSerializable *>(*it));
+            stream << connections[i].lineOccupantsInserted;
+            stream << connections[i].ownsWires;
+            stream.SetSint32(connections[i].cellX);
+            stream.SetSint32(connections[i].cellZ);
             unsigned j, k;
-            s->WriteCount(ab[i].v14.size());
-            for (j = 0; j < ab[i].v14.size(); j++)
+            stream.SetUint32(connections[i].wires.size());
+            for (j = 0; j < connections[i].wires.size(); j++)
             {
-                s->WriteCount(ab[i].v14[j].size());
-                for (k = 0; k < ab[i].v14[j].size(); k++)
-                    WriteRect_0064B010(s, &ab[i].v14[j][k]);
+                stream.SetUint32(connections[i].wires[j].size());
+                for (k = 0; k < connections[i].wires[j].size(); k++)
+                    stream << connections[i].wires[j][k];
             }
-            s->WriteCount(ab[i].v20.size());
-            for (j = 0; j < ab[i].v20.size(); j++)
+            stream.SetUint32(connections[i].waterWires.size());
+            for (j = 0; j < connections[i].waterWires.size(); j++)
             {
-                s->WriteCount(ab[i].v20[j].size());
-                for (k = 0; k < ab[i].v20[j].size(); k++)
-                    WriteRect_0064B010(s, &ab[i].v20[j][k]);
+                stream.SetUint32(connections[i].waterWires[j].size());
+                for (k = 0; k < connections[i].waterWires[j].size(); k++)
+                    stream << connections[i].waterWires[j][k];
             }
         }
-        s->WriteCount(mac);
-        s->WriteInt(mb4);
-        s->WriteInt(mb8);
-        s->WriteInt(mbc);
-        s->WriteInt(mc0);
-        for (unsigned x = 0; x < 4; x++)
-            WriteRect_0064B010(s, &md8[x]);
-        WriteVec654C50((St654C50*)s, vdc);
-        WriteVec654C50((St654C50*)s, ve8);
-        WriteVec654C50((St654C50*)s, vf4);
-        s->WriteUInt(m100);
-        op5_0064B010(s, b104);
-        s->WriteBool(b48);
-        s->WriteBool(b49);
-        s->WriteUInt(m58);
-        s->WriteBool(b106);
+        stream.SetUint32(directions);
+        stream.SetSint32(rotation);
+        stream.SetSint32(zoom);
+        stream.SetSint32(cellX);
+        stream.SetSint32(cellZ);
+        for (unsigned point = 0; point < 4; point++)
+            stream << connectionPoints[point];
+        WriteVec654C50(&stream, floorVertices);
+        WriteVec654C50(&stream, walls[0]);
+        WriteVec654C50(&stream, walls[1]);
+        stream.SetFloat32(baseHeight);
+        stream << field_0x110;
+        stream.SetUint8(drawAttributes.flags);
+        stream.SetUint8(drawAttributes.highlight);
+        stream.SetFloat32(drawAttributes.opacity);
+        stream.SetUint8(distressed);
     }
-    return !s->Failed();
+    return !stream.GetError();
 }
 #pragma code_seg()
 #pragma code_seg()
@@ -200,7 +171,7 @@ struct St65B140_0065B140 { virtual void s0(); virtual void s1(); virtual void s2
     virtual char s18(); };
 int __cdecl F5DA6E0_65B140_0065B140(St65B140_0065B140*, void*);
 int __cdecl F5D9FD0_65B140_0065B140(St65B140_0065B140*, unsigned char);
-#define WV65B(off) WriteVec654C50((St654C50 *)s, *(std::vector<E24_654C50> *)(p + (off)))
+#define WV65B(off) WriteVec654C50((cIGZOStream *)s, *(std::vector<sVF_V3F_C4UB_T2F> *)(p + (off)))
 #pragma code_seg(".text$0065B140")
 bool __fastcall FUN_0065b070(int arg1, int _edx, int *arg2)
 {
