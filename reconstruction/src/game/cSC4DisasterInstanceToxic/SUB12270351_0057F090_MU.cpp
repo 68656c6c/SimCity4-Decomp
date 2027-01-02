@@ -23,13 +23,13 @@ extern cISC4City *DAT_00b43cec_0057F090;
 class cSC4DisasterInstanceToxic_0057F090
 {
 public:
-	bool AddToxic(int x, int z, int amount);
+	bool SpillToxicWaste(int x, int z, int amount);
 	int pad_0x00[2];
 	int field_0x08[13];
 	std::list<cToxicOccupant_0057F090 *> mToxics;                       // +0x3c
 };
 #pragma code_seg(".text$0057F090")
-bool cSC4DisasterInstanceToxic_0057F090::AddToxic(int x, int z, int amount)
+bool cSC4DisasterInstanceToxic_0057F090::SpillToxicWaste(int x, int z, int amount)
 {
 	bool found = false;
 	cToxicOccupant_0057F090 *toxic;

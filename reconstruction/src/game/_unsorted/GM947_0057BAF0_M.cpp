@@ -5,10 +5,10 @@ struct N { N *next; };
 struct O {
 	char pad_u1[0xc]; N *head; char q[0x1c-0x10]; Q g;
 	void Pre_00577460();
-	bool Run();
+	bool Init();
 };
 #pragma code_seg(".text$0057BAF0")
-bool O::Run()
+bool O::Init()
 {
 	Sub2 *s;
 	Pre_00577460();

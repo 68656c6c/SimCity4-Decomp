@@ -4,11 +4,11 @@ struct cThing_005773B0
 {
     uint8_t pad0[0x38];
     uint32_t field;
-    bool IsZero();
+    bool DisastersEnabled();
 };
 
 #pragma code_seg(".text$005773B0")
-bool cThing_005773B0::IsZero()
+bool cThing_005773B0::DisastersEnabled()
 {
     return field == 0;
 }

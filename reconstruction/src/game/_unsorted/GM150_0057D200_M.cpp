@@ -2,10 +2,10 @@ struct G150P_0057D200 { virtual void v0() = 0; virtual void AddRef() = 0; int p4
 struct G150S1_0057D200 { int a; };
 struct G150S2_0057D200 { int b; };
 struct G150T_0057D200 : G150P_0057D200, G150S1_0057D200, G150S2_0057D200 {
-    bool QI(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$0057D200")
-bool G150T_0057D200::QI(unsigned id, void** out)
+bool G150T_0057D200::QueryInterface(unsigned id, void** out)
 {
     *out = 0;
     if (id == 0x22223ba4) {

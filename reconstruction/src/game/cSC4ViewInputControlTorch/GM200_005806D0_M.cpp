@@ -5,10 +5,10 @@ extern G200E_005806D0 *DAT_00b43d1c;
 struct G200_005806D0 {
     char unknown_0x00[0x30]; G200O_005806D0 *obj; char pad_0x34[0x60 - 0x34]; bool active;
     void Send(unsigned id, int a, int b, int c);
-    void Activate(bool on);
+    void ActivateTorch(bool on);
 };
 #pragma code_seg(".text$005806D0")
-void G200_005806D0::Activate(bool on)
+void G200_005806D0::ActivateTorch(bool on)
 {
     if (obj && active != on) {
         active = on;

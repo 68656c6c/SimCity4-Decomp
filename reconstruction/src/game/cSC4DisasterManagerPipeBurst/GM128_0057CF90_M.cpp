@@ -6,10 +6,10 @@ struct G128D_0057CF90 : G128R_0057CF90 {
   G128D_0057CF90 *Ctor_0057CED0();
 };
 struct G128M_0057CF90 {
-  void *Create(G128I_0057CF90 *src);
+  void *CreateDisasterInstance(G128I_0057CF90 *src);
 };
 #pragma code_seg(".text$0057CF90")
-void *G128M_0057CF90::Create(G128I_0057CF90 *src)
+void *G128M_0057CF90::CreateDisasterInstance(G128I_0057CF90 *src)
 {
     void *t = operator new(0x38);
     G128D_0057CF90 *d = t ? ((G128D_0057CF90 *)t)->Ctor_0057CED0() : 0;

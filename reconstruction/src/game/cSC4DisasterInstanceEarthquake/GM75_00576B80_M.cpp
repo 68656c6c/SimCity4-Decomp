@@ -2,8 +2,8 @@ struct G75_00576B80_M_00576B80 { virtual void vfn_0x0(); virtual void vfn_0x4();
 struct G75_00576B80 {
 	char unknown_0x00[0xc];
 	void Handle(int);
-	bool Msg(G75_00576B80_M_00576B80 *m);
+	bool DoMessage(G75_00576B80_M_00576B80 *m);
 };
 #pragma code_seg(".text$00576B80")
-bool G75_00576B80::Msg(G75_00576B80_M_00576B80 *m){ if (m->Type() == 0x86ad10ee) ((G75_00576B80*)((char*)this - 0xc))->Handle(m->Data()); return true; }
+bool G75_00576B80::DoMessage(G75_00576B80_M_00576B80 *m){ if (m->Type() == 0x86ad10ee) ((G75_00576B80*)((char*)this - 0xc))->Handle(m->Data()); return true; }
 #pragma code_seg()

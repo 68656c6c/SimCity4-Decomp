@@ -13,9 +13,9 @@ struct K8Eff_00575B70 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void Apply(K8Xf_00575B70 *t); };
 struct K8Pt_00575B70 { float x, z; };
-struct K8Dis_00575B70 { char unknown_0x00[0x1c]; K8Terr_00575B70 *terr; void Place(K8Eff_00575B70 *e, K8Pt_00575B70 *pt); };
+struct K8Dis_00575B70 { char unknown_0x00[0x1c]; K8Terr_00575B70 *terr; void PlaceParticleEffect(K8Eff_00575B70 *e, K8Pt_00575B70 *pt); };
 #pragma code_seg(".text$00575B70")
-void K8Dis_00575B70::Place(K8Eff_00575B70 *e, K8Pt_00575B70 *pt)
+void K8Dis_00575B70::PlaceParticleEffect(K8Eff_00575B70 *e, K8Pt_00575B70 *pt)
 {
     K8Xf_00575B70 t;
     cS3DVector3 v;

@@ -6,7 +6,7 @@ extern G147O_0057FFE0 *DAT_00b22bb4;
 extern G147O_0057FFE0 *DAT_00b22bb0;
 void G147Cb_0057ff60();
 #pragma code_seg(".text$0057FFE0")
-bool G147Init_0057FFE0()
+bool StaticInit()
 {
 	if (!DAT_00b22bb8) {
 		DAT_00b22bb8 = 1;

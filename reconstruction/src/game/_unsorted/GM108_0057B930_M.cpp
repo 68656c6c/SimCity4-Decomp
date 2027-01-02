@@ -5,10 +5,10 @@ struct G108F_0057B930 {
 };
 struct G108P_0057B930 { G108F_0057B930 *Make(); };
 struct G108C_0057B930 {
-    bool Ignite(void *occ);
+    bool IgniteOccupant(void *occ);
 };
 #pragma code_seg(".text$0057B930")
-bool G108C_0057B930::Ignite(void *occ)
+bool G108C_0057B930::IgniteOccupant(void *occ)
 {
     if (!occ) return false;
     G108F_0057B930 *f = ((G108P_0057B930 *)((char *)this - 0x24))->Make();

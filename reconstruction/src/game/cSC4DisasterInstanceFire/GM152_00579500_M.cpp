@@ -18,10 +18,10 @@ struct G152_M_00579500 { G152_O_00579500 *Ctor_009134D6(); };
 void *__cdecl G152_New_009133DA(unsigned n);
 extern G152_L_00579500 *DAT_00b43ccc;
 struct G152_B_00579500 {
-    void Send(unsigned a, unsigned char b);
+    void SendIgnitionMessage(unsigned a, unsigned char b);
 };
 #pragma code_seg(".text$00579500")
-void G152_B_00579500::Send(unsigned a, unsigned char b)
+void G152_B_00579500::SendIgnitionMessage(unsigned a, unsigned char b)
 {
     void *m = G152_New_009133DA(0x2c);
     G152_O_00579500 *o = m ? ((G152_M_00579500 *)m)->Ctor_009134D6() : 0;

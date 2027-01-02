@@ -6,10 +6,10 @@ struct G81_0057F740 {
 	virtual void v0(); virtual void v1(); virtual void Notify();
 	char unknown_0x04[0x3c]; bool a; char pad_u1[2]; bool c; bool b; char pad_u2[7]; G81R_0057F740 *r;
 	void Func75e720();
-	void EndLava();
+	void EndVolcanoLava();
 };
 #pragma code_seg(".text$0057F740")
-void G81_0057F740::EndLava(){
+void G81_0057F740::EndVolcanoLava(){
 	if (a) {
 		r->Func75e720();
 		r->Release();
