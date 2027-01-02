@@ -9,4 +9,5 @@ R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
-R ??_7ZRS_00429590_00429590@@6B@
+R ??_7cRZString@@6B@
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ$F

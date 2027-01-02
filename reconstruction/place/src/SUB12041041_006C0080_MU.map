@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSC4Lot/SUB12041041_006C0080_MU.cpp placed at their original addresses (tools/check.py)
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+N ?Write@cSCPropertyHolder@@UBE_NAAVcIGZOStream@@@Z ?Write@cSCPropertyHolder@@UBE_NAAVcIGZOStream@@@Z$F

@@ -5,4 +5,4 @@ R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
 R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
 R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z
-R ?_M_insert_overflow@?$vector@U?$AR_590EA0_00590EA0@UObj_590EA0_00590EA0@@@@V?$allocator@U?$AR_590EA0_00590EA0@UObj_590EA0_00590EA0@@@@@_STL@@@_STL@@IAEXPAU?$AR_590EA0_00590EA0@UObj_590EA0_00590EA0@@@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@V?$cRZAutoRefCount@VcSC4GeometrySourcedParticlesEffect@@@@V?$allocator@V?$cRZAutoRefCount@VcSC4GeometrySourcedParticlesEffect@@@@@_STL@@@_STL@@IAEXPAV?$cRZAutoRefCount@VcSC4GeometrySourcedParticlesEffect@@@@ABV3@ABU__false_type@2@I_N@Z

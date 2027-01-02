@@ -6745,3 +6745,57 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	007F7780	G166Q_T_007F7780_007F7780::Angles	G166Q_T_007F7780_007F7780::GetCameraViewAnglesForRotation	SC4ViewUtilities::GetCameraViewAnglesForRotation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	007F9080	cRayUtil_007F9080::GetRay	cRayUtil_007F9080::ViewportPositionToRay	SC4ViewUtilities::ViewportPositionToRay	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	00825D00	G88X_006CE260_00825D00_005EEED0::QI_00825D00	G88X_006CE260_00825D00_005EEED0::QueryInterface	cGZBuffer::QueryInterface	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	00424B80	G93Sim_00424B80::Dist	cSC4MySim::DistanceToOccupant	cSC4MySim::DistanceToOccupant	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	00424CD0	G14C::F	cSC4MySim::GetEQAsText	cSC4City::GetPropDeveloper	pops 4 bytes more than the arguments	none		4.cf51.3
+2027-01-02	00424DE0	G45U::F	cSC4MySim::RequestToPlaySound		nothing	none		4.cf51.3
+2027-01-02	00425030	UpdateResidence_00425030	GetScreenPosition	cSC4MySim::UpdateResidence	plain function, similar body, class fits neighbours	none		4.cf51.3
+2027-01-02	004251A0	cSC4MySim_004251A0::Write	cSC4MySim::Write	cSC4MySim::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00425EA0	A1_Ctl_00425030::Update	cSC4MySim::UpdateResidence	cSC4MySim::UpdateResidence	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	004264C0	G125My_004264C0::F	cSC4MySim::DispatchToolEnd	cSC4Advisor::GetName	weak Mac pairing, class does not fit neighbours	none		4.cf51.3
+2027-01-02	00426760	MySim_426760::F	cSC4MySim::GetRandomWalkModelKey	cSC4MySim::GetRandomWalkModelKey	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	00426A20	G31Z::F	cSC4MySim::EnterUDriveIt		nothing	none		4.cf51.3
+2027-01-02	00426A40	G43Z::M	cSC4MySim::ExitUDriveIt		nothing	none		4.cf51.3
+2027-01-02	00426AE0	G297C::F	cSC4MySim::DistanceToClosestSpecial	cSC4MySim::DistanceToClosestSpecial	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	00426EC0	G72_00426EC0::M	cSC4MySim::PlayNightSound	cSC4MySim::PlayNightSound	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	00427540	MB_00427540::Fn427540	cSC4MySim::get_next_balloon		nothing	none		4.cf51.3
+2027-01-02	004293B0	cSC4MySim_004293B0::Find	cSC4MySim::Find	cSC4MySim::Find	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00429C90	G257C_00429C90::ToB	cSC4MySim::AsAdvisor	cSC4MySim::AsAdvisor	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	0058D870	G15E::Flash	cSC4EffectsManager::CreateFlashMaterials	cSC4EffectsManager::CreateFlashMaterials	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0058D9A0	G287_f	EffectsTickCallback	EffectsTickCallback	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	0058DA90	cSC4EffectsManager_0058DA90::GetStatsString	cSC4EffectsManager::GetStatsString	cSC4EffectsManager::GetStatsString	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0058DCE0	G14EM::KillOrph	cSC4EffectsManager::KillOrphanedEffects	cSC4EffectsManager::KillOrphanedEffects	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	0058E4A0	G21Ef::Do	cSC4EffectsManager::DoRotationChanged	cSC4EffectsManager::DoRotationChanged	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0058FD40	cSC4EffectsManager_0058FD40::GetEffectMaps	cSC4EffectsManager::GetEffectMaps	cSC4EffectsManager::GetEffectMaps	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0058FD50	cSC4EffectsManager_0058FD40::GetTallestBuildingAltitude	cSC4EffectsManager::GetTallestBuildingAltitude	cSC4EffectsManager::GetTallestBuildingAltitude	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0058FE70	G370C_0058FE70::F	cSC4EffectsManager::StartLightingTint	cSC4EffectsManager::StartLightingTint	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00590540	G_00590540_00590540::F	cSC4EffectsManager::StartScreenFlash	cSC4EffectsManager::StartScreenFlash	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00590A60	Pool59_00590A60_00590A60_00590A60::Acquire	cSC4EffectsManager::NewVisualEffect	cSC4EffectsManager::NewVisualEffect	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00590BC0	Mgr_590BC0_00590BC0::Get	cSC4EffectsManager::NewParticlesEffect		nothing	none		4.cf51.3
+2027-01-02	00590EA0	Pool_590EA0_00590EA0::Get	cSC4EffectsManager::NewGeometrySourcedParticlesEffect	cSC4EffectsManager::NewGeometrySourcedParticlesEffect	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00591000	Pool_591_00591000::Get	cSC4EffectsManager::NewDynamicParticleEffect	cSC4EffectsManager::NewModelBasedParticlesEffect	plain function, second 64-bit table, candidate	none		4.cf51.3
+2027-01-02	00591160	cSC4EffectsManager_00591160_00591160_00591160::NewDecalEffect	cSC4EffectsManager::NewDecalEffect	cSC4EffectsManager::NewDecalEffect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005916C0	cSC4EffectsManager_005916C0::HasVisualEffect	cSC4EffectsManager::HasVisualEffect	cSC4EffectsManager::HasVisualEffect	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00593BE0	G235_00593BE0_00593BE0::F	cSC4EffectsManager::DoZoomChanged	cSC4EffectsManager::DoZoomChanged	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005EBF80	G164O_005EBF80::DoOverlay	cSC43DPlaceableObject::DoOverlayVisibilityChange	cSC43DPlaceableObject::DoOverlayVisibilityChange	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	005EC190	cSC43DPlaceableObject_005EC190::AddOverlay	cSC43DPlaceableObject::AddOverlay	cSC43DPlaceableObject::AddOverlay	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BDD80	FUN_006bdd80	cSC4Occupant::GetType	cSC4LandValueSimulator::GetIntrinsicLandValueMap	archive, by position only	disputed		4.cf51.3
+2027-01-02	006BF180	FUN_006bf180	cSC4Lot::GetGZCLSID	cSC4Lot::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006BF2E0	cSC4Lot_006BF2E0::GetLocation	cSC4Lot::GetLocation	cSC4Lot::GetLocation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF300	cSC4Lot_006BF2E0::GetSize	cSC4Lot::GetSize	cSC4Lot::GetSize	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF320	cSC4Lot_006BF2E0::GetBoundingRect	cSC4Lot::GetBoundingRect	cSC4Lot::GetBoundingRect	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF380	FUN_006bf380	cSC4BusinessUnit::GetGZCLSID	cSC4BusinessUnit::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006BF6A0	cSC4Lot_006BF6A0::UpdateJobs	cSC4Lot::UpdateJobs	cSC4Lot::UpdateJobs	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006C04A0	cSC4Lot_006C04A0::GetPopulation	cSC4Lot::GetPopulation	cSC4Lot::GetPopulation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C0BA0	cSC4Lot_006C0BA0::AddTravelPopulation	cSC4Lot::AddTravelPopulation	cSC4Lot::AddTravelPopulation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C1DA0	cSC4Lot_006C1DA0::UpdateRoadAccess	cSC4Lot::UpdateRoadAccess	cSC4Lot::UpdateRoadAccess	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2020	cSC4Lot_006BF2E0::IsInitialized	cSC4Lot::IsInitialized	cSC4Lot::IsInitialized	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2060	cSC4Lot_006BF2E0::GetAltitude	cSC4Lot::GetAltitude	cSC4Lot::GetAltitude	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2070	FUN_006c2070	cSC4Lot::GetSlope	cSC4Lot::GetSlope	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2080	FUN_006c2080	cSC4Lot::GetSlopeAtTimeOfConstruction	cSC4Lot::GetSlopeAtTimeOfConstruction	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2130	cSC4Lot_006C2130::SetVerticesAreLocked	cSC4Lot::SetVerticesAreLocked	cSC4Lot::SetVerticesAreLocked	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2180	cSC4Lot_006C2130::IsInDemolishableState	cSC4Lot::IsInDemolishableState	cSC4Lot::IsInDemolishableState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C21C0	cSC4Lot_006C2130::SetHasPower	cSC4Lot::SetHasPower	cSC4Lot::SetHasPower	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C21E0	cSC4Lot_006C2130::GetPopulations	cSC4Lot::GetPopulations	cSC4Lot::GetPopulations	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2200	cSC4Lot_006C2130::SetBuildingType	cSC4Lot::SetBuildingType	cSC4Lot::SetBuildingType	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C2230	cSC4Lot_006C2130::SetHistorical	cSC4Lot::SetHistorical	cSC4Lot::SetHistorical	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C3B00	FUN_006c3b00	cSC4LotDeveloper::GetGZCLSID	cSC4LotDeveloper::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3

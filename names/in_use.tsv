@@ -5577,3 +5577,4 @@ date	function	new	original	grade
 2027-01-01	00781C90	cSC4SubBudgetWindow::updateNeighborBudget	cSC4SubBudgetWindow::updateNeighborBudget	certain
 2027-01-01	006562B0	cSC4UndergroundConnectionOccupant::CreateGeometry	cSC4UndergroundConnectionOccupant::CreateGeometry	certain
 2027-01-01	0072EDD0	cSC4ZoneDeveloper::Parcellize	cSC4ZoneDeveloper::Parcellize	certain
+2027-01-02	00757650	cSTETerrainView3D::DrawGrid	cSTETerrainView3D::DrawGrid	certain

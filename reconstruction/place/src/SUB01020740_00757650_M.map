@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSTETerrainView3D/SUB01020740_00757650_M.CPP placed at their original addresses (tools/check.py)
+S ?sScale@?L@??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4MB .bss$00B4C85C
+S ?sStateIsSet@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4_NA .bss$00B4C860
+S ?sState@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4UcSC4PackedRenderState@@A .bss$00B4C864
+S ?$S1@?3??DrawGrid@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@PAVcSTEVertBufExtn@@@Z@4IA .bss$00B4C86C
+R ??0cS3DVector4@@QAE@XZ
+R ??0cS3DVector3@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@47400000
+R __real@3f800000
+R __real@00000000
+R __real@40000000
+R __real@3f000000
+R _DAT_00b0d72c
+N _DAT_00b0d72c _DAT_00b0d72c$00B0D72C
+N __real@47400000 __real@47400000$00AB4374

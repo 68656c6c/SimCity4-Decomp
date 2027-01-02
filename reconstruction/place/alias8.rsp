@@ -588,6 +588,7 @@
 "/alternatename:?AI_PursueGoal@cSC4Helicopter@@QAEXM@Z=?AI_PursueGoal@cSC4Helicopter_0053BBA0@@QAEXM@Z"
 "/alternatename:?AI_Reset@cSC4Helicopter_0053BBA0@@QAEXXZ=?AI_StartEngine@cSC4Helicopter@@QAEXXZ"
 "/alternatename:?ATM57get_00576BB0@@YAPAUATM57_00576BB0@@XZ=?ATM@@YAPAXXZ"
+"/alternatename:?ATM@SL@@YAPAVcISC4AnimationTimerManager@@XZ=?ATM@@YAPAXXZ"
 "/alternatename:?ATM@SL@@YAPAVcISC4AnimationTimer_006CB9A0@@XZ=?ATM@@YAPAXXZ"
 "/alternatename:?ATM_00494DA0@@YAPAUDisp_00494DA0@@XZ=?ATM@@YAPAXXZ"
 "/alternatename:?ATM_00602600_00645E90@@YAPAUATM_645E90_00645E90@@XZ=?ATM@@YAPAXXZ"
@@ -634,4 +635,3 @@
 "/alternatename:?A_007cbe40@G219W_007CD6E0@@QAEXXZ=?UpdateCameraZoomAndRotationParams@cSC4CameraControl_007CBE40@@QAEXXZ"
 "/alternatename:?A_0080D950@G88B_0080E000@@QAEXXZ=?DoMonthlySimulation@OrdSim87_0080D950@@QAEXXZ"
 "/alternatename:?A_0082CAE0@T_0082F970@@QAEXHH@Z=?DrawPointQuads@Drawer_0082CAE0_0082CAE0@@QAEXPBUcS3DVector2@@H@Z"
-"/alternatename:?A_0082CC60@T_0082E9D0@@QAEXHH@Z=?DrawEllipses@cGZDrawContext_0082CC60@@QAEXPBMH@Z"

@@ -13,32 +13,34 @@ struct cS3DVector4
 	cS3DVector4() : x(DAT_00b4c7c0), y(DAT_00b4c7c0), z(DAT_00b4c7c0), w(DAT_00b4c7c0) {}   // 0x004B8860
 	cS3DVector4(float x, float y, float z, float w) : x(x), y(y), z(z), w(w) {}
 	cS3DVector4(const cS3DVector4 &o) { const float ax = o.x, ay = o.y, az = o.z, aw = o.w; x = ax; y = ay; z = az; w = aw; }
-	cS3DVector4 &operator=(const cS3DVector4 &o) { const float ax = o.x, ay = o.y, az = o.z, aw = o.w; x = ax; y = ay; z = az; w = aw; return *this; }
-	cS3DVector4 operator-() const { const float nx = -x, ny = -y, nz = -z, nw = -w; cS3DVector4 result; result.x = nx; result.y = ny; result.z = nz; result.w = nw; return result; }
+	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+	cS3DVector4 operator-() const { return cS3DVector4(-x, -y, -z, -w); }
 	float &operator[](int i) { switch (i) { case 0: return x; case 1: return y; case 2: return z; default: return w; } }
-	const float & operator[](int i) const { switch (i) { case 0: return x; case 1: return y; case 2: return z; default: return w; } }
+	const float &operator[](int i) const { switch (i) { case 0: return x; case 1: return y; case 2: return z; default: return w; } }
 };
 // The inverse has the structure of SVL, the Simple Vector Library by Andrew Willmott, as in the draft of 00738A50: recognised from memory,
 // no SVL source was copied or looked at. Each component of the 4-D cross product is DotProduct(column, CrossProduct(column, column)).
 // Not confirmed by the binary: the class interfaces. Reading by name or by subscript was chosen by the score.
-// codegen-only, chosen because they decide the order of x87 operands and change nothing else: which element is read by name and which by
-// subscript, operator[] as a switch that returns a reference, the reference parameters of the 3-vector constructor, and the values that are
-// read into names first and then stored (copy constructor, assignment and negation of the 4-vector, rows of the matrix assignment and of the
-// constructor from 16 floats, the column number in SetColumn, the small names in UnitFloatToByte and Reciprocal). cl orders the operands by
-// the number of names in the whole function and in front of the place; these forms give the numbers the binary needs.
+// codegen-only, chosen because they decide the order of x87 operands and change nothing else: operator[] as a switch that returns a
+// reference, vector copies that read all values before they store them, the named result of CrossProduct, the cofactors collected in a
+// matrix of their own and read through operator(), the matrix assignment element by element, and the two places where Cross and the
+// determinant read an element by name or subscript. The order follows the number of values cl has named before each place.
+// __forceinline: without it cl calls these functions, the binary has no such calls.
 struct cS3DVector3
 {
 	float x, y, z;
 
 	cS3DVector3() : x(DAT_00b4c7c0), y(DAT_00b4c7c0), z(DAT_00b4c7c0) {}
-	cS3DVector3(const float &x_, const float &y_, const float &z_) { x = x_; y = y_; z = z_; }
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { const float ax = o[0], ay = o[1], az = o[2]; (*this)[0] = ax; (*this)[1] = ay; (*this)[2] = az; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 };
 inline cS3DVector3 CrossProduct(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	return cS3DVector3(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
+	cS3DVector3 result(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
+	return result;
 }
 inline float DotProduct(const cS3DVector3 &a, const cS3DVector3 &b)
 {
@@ -47,22 +49,16 @@ inline float DotProduct(const cS3DVector3 &a, const cS3DVector3 &b)
 // The vector normal to three others
 __forceinline cS3DVector4 Cross(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c)
 {
+	cS3DVector3 column0, column1, column2, column3;
+	column3 = cS3DVector3(a.w, b[3], c[3]);
+	column2 = cS3DVector3(a.z, b[2], c[2]);
+	column1 = cS3DVector3(a.y, b[1], c[1]);
+	column0 = cS3DVector3(a[0], b[0], c[0]);
 	cS3DVector4 result;
-	result[0] = DotProduct(cS3DVector3(a.y, b[1], c[1]), CrossProduct(cS3DVector3(a.z, b[2], c[2]), cS3DVector3(a.w, b[3], c[3])));
-	result[1] = -DotProduct(cS3DVector3(a[0], b[0], c[0]), CrossProduct(cS3DVector3(a[2], b[2], c[2]), cS3DVector3(a[3], b[3], c[3])));
-	result[2] = DotProduct(cS3DVector3(a[0], b[0], c[0]), CrossProduct(cS3DVector3(a[1], b[1], c[1]), cS3DVector3(a[3], b[3], c[3])));
-	result[3] = -DotProduct(cS3DVector3(a[0], b[0], c[0]), CrossProduct(cS3DVector3(a[1], b[1], c[1]), cS3DVector3(a[2], b[2], c[2])));
-	return result;
-}
-// codegen-only: the same function a second time for the third and fourth product: a.x by name, all others by subscript. The binary shows
-// only the operand order.
-__forceinline cS3DVector4 CrossByName(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c)
-{
-	cS3DVector4 result;
-	result[0] = DotProduct(cS3DVector3(a[1], b[1], c[1]), CrossProduct(cS3DVector3(a[2], b[2], c[2]), cS3DVector3(a[3], b[3], c[3])));
-	result[1] = -DotProduct(cS3DVector3(a.x, b[0], c[0]), CrossProduct(cS3DVector3(a[2], b[2], c[2]), cS3DVector3(a[3], b[3], c[3])));
-	result[2] = DotProduct(cS3DVector3(a.x, b[0], c[0]), CrossProduct(cS3DVector3(a[1], b[1], c[1]), cS3DVector3(a[3], b[3], c[3])));
-	result[3] = -DotProduct(cS3DVector3(a.x, b[0], c[0]), CrossProduct(cS3DVector3(a[1], b[1], c[1]), cS3DVector3(a[2], b[2], c[2])));
+	result[0] = DotProduct(column1, CrossProduct(column2, column3));
+	result[1] = -DotProduct(column0, CrossProduct(column2, column3));
+	result[2] = DotProduct(column0, CrossProduct(column1, column3));
+	result[3] = -DotProduct(column0, CrossProduct(column1, column2));
 	return result;
 }
 struct cS3DMatrix4
@@ -72,76 +68,56 @@ struct cS3DMatrix4
 	__forceinline cS3DMatrix4() {}
 	__forceinline cS3DMatrix4(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c, const cS3DVector4 &d)
 	{
-		rows[0].x = a.x;
-		rows[0].y = a.y;
-		rows[0].z = a.z;
-		rows[0].w = a.w;
-		rows[1].x = b.x;
-		rows[1].y = b.y;
-		rows[1].z = b.z;
-		rows[1].w = b.w;
-		rows[2].x = c.x;
-		rows[2].y = c.y;
-		rows[2].z = c.z;
-		rows[2].w = c.w;
-		rows[3].x = d.x;
-		rows[3].y = d.y;
-		rows[3].z = d.z;
-		rows[3].w = d.w;
+		rows[0] = a;
+		rows[1] = b;
+		rows[2] = c;
+		rows[3] = d;
 	}
 	__forceinline cS3DMatrix4(const float (&m)[16])
 	{
-		const cS3DVector4 row0(m[0], m[1], m[2], m[3]);
-		const cS3DVector4 row1(m[4], m[5], m[6], m[7]);
-		const cS3DVector4 row2(m[8], m[9], m[10], m[11]);
-		const cS3DVector4 row3(m[12], m[13], m[14], m[15]);
-		rows[0] = row0;
-		rows[1] = row1;
-		rows[2] = row2;
-		rows[3] = row3;
+		rows[0] = cS3DVector4(m[0], m[1], m[2], m[3]);
+		rows[1] = cS3DVector4(m[4], m[5], m[6], m[7]);
+		rows[2] = cS3DVector4(m[8], m[9], m[10], m[11]);
+		rows[3] = cS3DVector4(m[12], m[13], m[14], m[15]);
 	}
-	__forceinline void SetIdentity()
+	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector4(1.0f, 0.0f, 0.0f, 0.0f));
 		SetColumn(1, cS3DVector4(0.0f, 1.0f, 0.0f, 0.0f));
 		SetColumn(2, cS3DVector4(0.0f, 0.0f, 1.0f, 0.0f));
 		SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
 	}
-	// codegen-only: __forceinline; plain it stays a call here, the binary has none.
-	__forceinline void SetColumn(int i, const cS3DVector4 &v) { const int column = i; rows[0][column] = v[0]; rows[1][column] = v[1]; rows[2][column] = v[2]; rows[3][column] = v[3]; }
+	float &operator()(int row, int column) { return rows[row][column]; }
+	const float &operator()(int row, int column) const { return rows[row][column]; }
+	void SetColumn(int i, const cS3DVector4 &v) { (*this)(0, i) = v[0]; (*this)(1, i) = v[1]; (*this)(2, i) = v[2]; (*this)(3, i) = v[3]; }
 	__forceinline cS3DMatrix4 &operator=(const cS3DMatrix4 &other)
 	{
-		const cS3DVector4 &row0 = other.rows[0], &row1 = other.rows[1], &row2 = other.rows[2], &row3 = other.rows[3];
-		rows[0] = row0;
-		rows[1] = row1;
-		rows[2] = row2;
-		rows[3] = row3;
+		rows[0][0] = other.rows[0][0];
+		rows[0][1] = other.rows[0][1];
+		rows[0][2] = other.rows[0][2];
+		rows[0][3] = other.rows[0][3];
+		rows[1][0] = other.rows[1][0];
+		rows[1][1] = other.rows[1][1];
+		rows[1][2] = other.rows[1][2];
+		rows[1][3] = other.rows[1][3];
+		rows[2][0] = other.rows[2][0];
+		rows[2][1] = other.rows[2][1];
+		rows[2][2] = other.rows[2][2];
+		rows[2][3] = other.rows[2][3];
+		rows[3][0] = other.rows[3][0];
+		rows[3][1] = other.rows[3][1];
+		rows[3][2] = other.rows[3][2];
+		rows[3][3] = other.rows[3][3];
 		return *this;
 	}
-	__forceinline void Invert()
-	{
-		cS3DVector4 a, b, c, d;
-		a = Cross(rows[1], rows[2], rows[3]);
-		b = -Cross(rows[0], rows[2], rows[3]);
-		c = CrossByName(rows[0], rows[1], rows[3]);
-		d = -CrossByName(rows[0], rows[1], rows[2]);
-		float determinant = rows[0][0] * a.x + rows[0][1] * a.y + rows[0][2] * a.z + rows[0][3] * a.w;
-		float inverse[16] = {
-			a[0] / determinant, b[0] / determinant, c[0] / determinant, d[0] / determinant,
-			a[1] / determinant, b[1] / determinant, c[1] / determinant, d[1] / determinant,
-			a[2] / determinant, b[2] / determinant, c[2] / determinant, d[2] / determinant,
-			a[3] / determinant, b[3] / determinant, c[3] / determinant, d[3] / determinant };
-		*this = cS3DMatrix4(inverse);
-	}
 };
-// codegen-only: [0][0] of the first matrix by subscript, all other elements by name; it decides the order of the additions in row 0.
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
 	return cS3DMatrix4(
-		cS3DVector4((b.rows[0].x * a.rows[0][0] + b.rows[1].x * a.rows[0].y + b.rows[2].x * a.rows[0].z + b.rows[3].x * a.rows[0].w),
-			(b.rows[0].y * a.rows[0][0] + b.rows[1].y * a.rows[0].y + b.rows[2].y * a.rows[0].z + b.rows[3].y * a.rows[0].w),
-			(b.rows[0].z * a.rows[0][0] + b.rows[1].z * a.rows[0].y + b.rows[2].z * a.rows[0].z + b.rows[3].z * a.rows[0].w),
-			(b.rows[0].w * a.rows[0][0] + b.rows[1].w * a.rows[0].y + b.rows[2].w * a.rows[0].z + b.rows[3].w * a.rows[0].w)),
+		cS3DVector4((b.rows[0].x * a.rows[0].x + b.rows[1].x * a.rows[0].y + b.rows[2].x * a.rows[0].z + b.rows[3].x * a.rows[0].w),
+			(b.rows[0].y * a.rows[0].x + b.rows[1].y * a.rows[0].y + b.rows[2].y * a.rows[0].z + b.rows[3].y * a.rows[0].w),
+			(b.rows[0].z * a.rows[0].x + b.rows[1].z * a.rows[0].y + b.rows[2].z * a.rows[0].z + b.rows[3].z * a.rows[0].w),
+			(b.rows[0].w * a.rows[0].x + b.rows[1].w * a.rows[0].y + b.rows[2].w * a.rows[0].z + b.rows[3].w * a.rows[0].w)),
 		cS3DVector4((b.rows[0].x * a.rows[1].x + b.rows[1].x * a.rows[1].y + b.rows[2].x * a.rows[1].z + b.rows[3].x * a.rows[1].w),
 			(b.rows[0].y * a.rows[1].x + b.rows[1].y * a.rows[1].y + b.rows[2].y * a.rows[1].z + b.rows[3].y * a.rows[1].w),
 			(b.rows[0].z * a.rows[1].x + b.rows[1].z * a.rows[1].y + b.rows[2].z * a.rows[1].z + b.rows[3].z * a.rows[1].w),
@@ -159,6 +135,8 @@ __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 struct cRZRect
 {
 	int left, top, right, bottom;
+	// codegen-only: the binary has no trace of the zeros (they are overwritten before use).
+	cRZRect() : left(0), top(0), right(0), bottom(0) {}
 	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 struct cSC4PackedRenderState
@@ -236,11 +214,9 @@ inline uint8_t UnitFloatToByte(float value)
 	const float shift = 49152.0f;
 	value += shift;
 	uint32_t bits = *reinterpret_cast<uint32_t *>(&value) - zeroBits;
-	const uint32_t fraction = bits >> 8;
-	const uint8_t result = (uint8_t)(bits - fraction);
-	return result;
+	return (uint8_t)(bits - (bits >> 8));
 }
-inline float Reciprocal(float value) { const float one = 1.0f; const float result = one / value; return result; }
+inline float Reciprocal(float value) { return 1.0f / value; }
 
 class cSTETerrainView3D
 {
@@ -255,9 +231,48 @@ public:
 	int firstVisibleRow;                             // +0x98
 	int lastVisibleRow;                              // +0x9c
 };
+// codegen-only: this helper is inferred, the binary has no trace of it: its name, its border, __forceinline and that it also sets the cells.
+// With the same lines written out in DrawGrid the registers of the loop over the vertices change.
+__forceinline void SetGridTransform(SC4DrawContext *context, cRZRect &cells)
+{
+	cS3DMatrix4 transform;
+	context->ResetModelViewTransform();
+	context->GetModelViewTransform(&transform);
+	{
+		cS3DVector4 a = Cross(transform.rows[1], transform.rows[2], transform.rows[3]);
+		cS3DVector4 b = -Cross(transform.rows[0], transform.rows[2], transform.rows[3]);
+		cS3DVector4 c = Cross(transform.rows[0], transform.rows[1], transform.rows[3]);
+		cS3DVector4 d = -Cross(transform.rows[0], transform.rows[1], transform.rows[2]);
+		float determinant = transform.rows[0].x * a.x + transform.rows[0][1] * a.y + transform.rows[0][2] * a.z + transform.rows[0][3] * a.w;
+		cS3DMatrix4 cofactors;
+		cofactors.rows[0] = a;
+		cofactors.rows[1] = b;
+		cofactors.rows[2] = c;
+		cofactors.rows[3] = d;
+		float inverse[16] = {
+			cofactors(0, 0) / determinant, cofactors(1, 0) / determinant, cofactors(2, 0) / determinant, cofactors(3, 0) / determinant,
+			cofactors(0, 1) / determinant, cofactors(1, 1) / determinant, cofactors(2, 1) / determinant, cofactors(3, 1) / determinant,
+			cofactors(0, 2) / determinant, cofactors(1, 2) / determinant, cofactors(2, 2) / determinant, cofactors(3, 2) / determinant,
+			cofactors(0, 3) / determinant, cofactors(1, 3) / determinant, cofactors(2, 3) / determinant, cofactors(3, 3) / determinant };
+		transform = cS3DMatrix4(inverse);
+	}
+	cS3DMatrix4 projection;
+	projection.SetIdentity();
+	const float textureScale = DAT_00b0d72c;
+	projection.rows[0][0] = textureScale;
+	projection.rows[1][1] = 0.0f;
+	projection.rows[2][1] = textureScale;
+	cells = cRZRect(0, 0, gVertexCountX, gVertexCountZ);
+	context->SetTexTransform4(transform * projection, 0);
+}
 #pragma code_seg(".text$00757650")
 bool cSTETerrainView3D::DrawGrid(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer)
 {
+	// codegen-only: that these constants have names is inferred from the operand order.
+	const float fadeStart = 2.0f;
+	const float fadeRange = 2.0f;
+	const int stage = 0;
+	const int wrapMode = 3;
 	const uint32_t transparent = 0;
 	const uint32_t opaque = 255;
 	if (gridTexture == 0 || context->holder->caps->field_0x39c)
@@ -271,22 +286,12 @@ bool cSTETerrainView3D::DrawGrid(SC4DrawContext *context, cSTEVertBufExtn *verte
 	}
 	context->SetRenderState(sState);
 	uint32_t texture = *gridTexture->texture;
-	context->SetTexture(texture, 0);
-	context->SetTexCoord(1, 7, 0);
-	context->SetTexWrapModes(3, 3, 0);
+	context->SetTexture(texture, stage);
+	context->SetTexCoord(1, 7, stage);
+	context->SetTexWrapModes(wrapMode, wrapMode, stage);
 
-	cS3DMatrix4 transform;
-	context->ResetModelViewTransform();
-	context->GetModelViewTransform(&transform);
-	transform.Invert();
-	cS3DMatrix4 projection;
-	projection.SetIdentity();
-	const float textureScale = DAT_00b0d72c;
-	projection.rows[0][0] = textureScale;
-	projection.rows[1][1] = 0.0f;
-	projection.rows[2][1] = textureScale;
-	cRZRect cells(0, 0, gVertexCountX, gVertexCountZ);
-	context->SetTexTransform4(transform * projection, 0);
+	cRZRect cells;
+	SetGridTransform(context, cells);
 
 	for (int row = firstVisibleRow; row < lastVisibleRow; ++row)
 	{
@@ -298,9 +303,9 @@ bool cSTETerrainView3D::DrawGrid(SC4DrawContext *context, cSTEVertBufExtn *verte
 			static const float sScale = Reciprocal(2.0f);
 			float ground = gTerrainVertices[i].y;
 			float water = gWaterVertices[i].y;
-			float height = ground - water - 2.0f;
+			float height = ground - water - fadeStart;
 			uint32_t alpha;
-			if (height >= 2.0f)
+			if (height >= fadeRange)
 				alpha = opaque;
 			else if (height < 0.0f)
 				alpha = transparent;
@@ -316,11 +321,7 @@ bool cSTETerrainView3D::DrawGrid(SC4DrawContext *context, cSTEVertBufExtn *verte
 	else
 		DrawCells(cells, context);
 	context->driver->vfn_0x88(1, 1);
-	context->ClearTexTransform(0);
+	context->ClearTexTransform(stage);
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: 68656c6c; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00757650

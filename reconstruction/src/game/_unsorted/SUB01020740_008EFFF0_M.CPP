@@ -1248,5 +1248,3 @@ bindEnd2:
 	return (TEX_CLAMP(state0) << 3) | (useColor ? 1 : 0) | (useDepth ? 4 : 0) | flags;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

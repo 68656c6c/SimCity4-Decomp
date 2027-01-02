@@ -2941,6 +2941,9 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00756D20	1	noratheexplora	Claude Opus 5.6	match	00756D20	file	SUB12270125_00756D20_MU.cpp		
 007571D0	1	wave5-a	claude-opus-5-5	match	007571D0	file	SUB11302052_007571D0_MU.cpp		
 00757560	1	noratheexplora	Claude Opus 5.6	match	00757560	file	SUB12262138_00757560_MU.cpp		
+00757650	1	alfrothull	claude-opus-5-6	match	00757650	file	SUB01020740_00757650_M.CPP		
+00757650	2	68656c6c	claude-opus-5-6	match	00757650	file	SUB01020740_00757650_M.CPP		
+00757650	3	noratheexplora	Claude Opus 5.6	match	00757650	file	SUB01020740_00757650_M.CPP		b3d3bcc3c478
 00758EA0	1	noratheexplora	Claude Opus 5.6	match	00758EA0	file	SUB12291003_00758EA0_MU.cpp		
 00759A80	1	alfrothull	claude-opus-5-6	match	00759A80	file	SUB12311300_00759A80_M.cpp		770831b16c33
 0075A230	1	noratheexplora	Claude Opus 5.6	merge	0075A230	line	GM1070_00649820_M.cpp		
@@ -4985,6 +4988,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 008EDEE0	1	noratheexplora	Claude Opus 5.6	match	008EDEE0 008EE020	file	SUB12271510_008EDEE0_MU.cpp		
 008EE0A0	1	noratheexplora	Claude Opus 5.6	match	008EE0A0	file	SUB12270351_008EE0A0_MU.cpp		
 008EE900	1	noratheexplora	Claude Opus 5.6	match	008EE900	file	SUB12270125_008EE900_MU.cpp		
+008EFFF0	1	alfrothull	claude-opus-5-6	match	008EFFF0	file	SUB01020740_008EFFF0_M.CPP		
+008EFFF0	2	noratheexplora	Claude Opus 5.6	match	008EFFF0	file	SUB01020740_008EFFF0_M.CPP		4d64866fa3d4
 008F2CA0	1	alfrothull	Claude Opus 5.6	match	008F2CA0	file	SUB12280903_008F2CA0_MU.cpp		
 008F3640	1	noratheexplora	Claude Opus 5.6	match	008F3640	file	SUB12222137_008F3640_MU.cpp		
 008F37E0	1	e5-b	claude-fable-5-2	fix	008F37E0	line	SUB12150703_008F37E0_MU.cpp	fixes-bug: draft leaked the temporary IDirectDraw on success: the original calls tmp->Release() on both the QueryInterface success and failure paths	
