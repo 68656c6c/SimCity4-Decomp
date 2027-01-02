@@ -4935,3 +4935,46 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	007572A0	G85_007572A0::M	cSTETerrainView3D::DrawWaterLayers	cSTETerrainView3D::DrawWaterLayers	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	007574A0	G75_007574A0	cSTETerrainView3D::ChangeTerrainType	cSTETerrainView3D::ChangeTerrainType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	0075BD10	TV::FUN_0075bd10	cSTETerrainView3D::DrawTerrainSurface	cSTETerrainView3D::DrawTerrainSurface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004FC910	Air_E_004FC910::Load	cSC4Airplane::LoadDriveParameters	cSC4Airplane::LoadDriveParameters	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	004FCCA0	Plane::Load	cSC4Airplane::LoadPlayerDriveParameters	cSC4Airplane::LoadPlayerDriveParameters	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004FD290	cThing::Get	cSC4Airplane::GetCallNumber	cSC4Airplane::GetCallNumber	archive pair	likely	0.927	4.cf51.3
+2027-01-02	004FD2C0	cSC4Airplane_004FD2C0::Shutdown	cSC4Airplane::Shutdown	cSC4Airplane::Shutdown	archive pair	likely	0.927	4.cf51.3
+2027-01-02	004FD640	cSC4Airplane_004FD640::HandleEnterState	cSC4Airplane::HandleEnterState	cSC4Airplane::HandleEnterState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	004FD790	cSC4Airplane_004FD790::EvaluateClearance	cSC4Airplane::EvaluateClearance	cSC4Airplane::EvaluateClearance	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004FF840	Phys_f840_004FF840::FUN_004ff840	cSC4Airplane::CalculateClimbSlope	cSC4Airplane::CalculateClimbSlope	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004FFAE0	cSC4Airplane_004FFAE0::GetSteadyGlideSlope	cSC4Airplane::CalculateDescentSlope	cSC4Airplane::CalculateDescentSlope	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	004FFD80	cSC4Airplane_004FFD80::GetSteadyTurnRate	cSC4Airplane::CalculateTurnRate	cSC4Airplane::CalculateTurnRate	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005000B0	cSC4Airplane_005000B0::PlanApproach	cSC4Airplane::PickApproachBox	cSC4Airplane::PickApproachBox	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005004A0	cSC4Airplane_005004A0::AI_TurnToVector	cSC4Airplane::AI_TurnToVector	cSC4Airplane::AI_TurnToVector	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00502850	cSC4Airplane_00502850::AI_TakeOff	cSC4Airplane::AI_TakeOff	cSC4Airplane::AI_TakeOff	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00502BC0	cSC4Airplane_00502BC0::AI_GotoDestination	cSC4Airplane::AI_GotoDestination	cSC4Airplane::AI_GotoDestination	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00504590	cSC4Airplane_00504590::AI_PursueGoal	cSC4Airplane::AI_PursueGoal	cSC4Airplane::AI_PursueGoal	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D9FA0	F73_005D9FA0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D9FD0	op5	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D9FF0	G190_F_005D9FF0	operator>>	operatorGTGT	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005DA030	G190_F_005DA030	operator<<	operatorLTLT	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	005DA070	G77_Rd3_005DA070	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA0A0	G69op_005DA0A0	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA1A0	G11op	operator<<	operatorLTLT	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005DA1C0	G154_Rd_005DA1C0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA240	G161_op_005DA240	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA2A0	F005DA2A0	operator>>	operatorGTGT	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005DA2E0	G90F_005DA2E0	operator<<	operatorLTLT	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	005DA4F0	G18Rd	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA520	op4	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA550	G78Rd_005DA550	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA580	Op70_005DA580	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA5B0	G130Rd_005DA5B0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA600	G120_Out005DA600	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DA650	F005DA650	operator>>		nothing	none		4.cf51.3
+2027-01-02	005DA710	FUN_005da710_005DA710	operator>>	operatorGTGT	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005DAC40	G994_WriteBVV_005DAC40	operator<<	operatorLTLT	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	005DAD50	G22Out	operator<<	operatorLTLT	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	005DADA0	G132E_Out	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DAEA0	G64_005DAEA0	operator<<	operatorLTLT	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005DAFF0	Shl	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DB190	G174Op_005DB190	operator<<	operatorLTLT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DB350	Rd_005DB350_005DB350	operator>>	operatorGTGT	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005DB3C0	G170Z_005DB3C0_005DB3C0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DB520	G137Rd_005DB520	operator>>	operatorGTGT	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005DB5D0	F_005DB5D0	operator>>	operatorGTGT	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

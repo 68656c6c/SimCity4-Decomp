@@ -10,14 +10,14 @@
 <text x='52' y='121.5' fill='#8b949e' text-anchor='end' font-size='11'>75%</text>
 <line x1='60' x2='650' y1='58.0' y2='58.0' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
 <text x='52' y='62.0' fill='#8b949e' text-anchor='end' font-size='11'>100%</text>
-<line x1='141.4' x2='141.4' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
-<text x='141.4' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 7</text>
-<line x1='283.8' x2='283.8' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
-<text x='283.8' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 14</text>
-<line x1='426.2' x2='426.2' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
-<text x='426.2' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 21</text>
-<line x1='568.6' x2='568.6' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
-<text x='568.6' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 28</text>
+<line x1='138.7' x2='138.7' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
+<text x='138.7' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 7</text>
+<line x1='276.3' x2='276.3' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
+<text x='276.3' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 14</text>
+<line x1='414.0' x2='414.0' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
+<text x='414.0' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 21</text>
+<line x1='551.7' x2='551.7' y1='296' y2='301' stroke='#8b949e' stroke-width='1'/>
+<text x='551.7' y='315' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 28</text>
 <text x='14' y='177' fill='#8b949e' font-size='11' transform='rotate(-90 14 177)' text-anchor='middle'></text>
 <rect x='60' y='10' width='12' height='12' rx='3' fill='#2f9e44'/>
 <text x='78' y='21' fill='#8b949e'>Original, 90%+ sure</text>
@@ -29,39 +29,40 @@
 <text x='78' y='43' fill='#8b949e'>Evidence against</text>
 <rect x='215' y='32' width='12' height='12' rx='3' fill='#d9508a'/>
 <text x='233' y='43' fill='#8b949e'>No real name</text>
-<polygon points='60.0,259.0 141.4,258.2 161.7,258.4 202.4,258.6 222.8,258.9 243.1,259.3 263.4,259.7 283.8,259.5 304.1,259.3 324.5,259.3 344.8,259.1 365.2,259.0 385.5,259.0 405.9,259.0 446.6,258.0 466.9,257.4 527.9,256.6 548.3,253.6 568.6,253.0 589.0,234.3 609.3,234.0 629.7,230.6 650.0,220.6 650.0,296.0 629.7,296.0 609.3,296.0 589.0,296.0 568.6,296.0 548.3,296.0 527.9,296.0 466.9,296.0 446.6,296.0 405.9,296.0 385.5,296.0 365.2,296.0 344.8,296.0 324.5,296.0 304.1,296.0 283.8,296.0 263.4,296.0 243.1,296.0 222.8,296.0 202.4,296.0 161.7,296.0 141.4,296.0 60.0,296.0' fill='#2f9e44' fill-opacity='0.75'/>
-<text x='658' y='262.3' fill='#8b949e' font-weight='600'>Original, 90%+ sure 32%</text>
-<polygon points='60.0,246.9 141.4,246.2 161.7,246.4 202.4,246.7 222.8,247.1 243.1,247.7 263.4,248.1 283.8,247.9 304.1,247.7 324.5,247.8 344.8,247.6 365.2,247.5 385.5,247.5 405.9,247.5 446.6,246.5 466.9,245.9 527.9,245.0 548.3,241.6 568.6,240.9 589.0,222.1 609.3,221.6 629.7,216.8 650.0,206.2 650.0,218.6 629.7,228.6 609.3,232.0 589.0,232.3 568.6,251.0 548.3,251.6 527.9,254.6 466.9,255.4 446.6,256.0 405.9,257.0 385.5,257.0 365.2,257.0 344.8,257.1 324.5,257.3 304.1,257.3 283.8,257.5 263.4,257.7 243.1,257.3 222.8,256.9 202.4,256.6 161.7,256.4 141.4,256.2 60.0,257.0' fill='#3b8eea' fill-opacity='0.75'/>
-<text x='658' y='217.4' fill='#8b949e' font-weight='600'>Probably original 6%</text>
-<polygon points='60.0,171.0 141.4,170.6 161.7,171.1 202.4,171.6 222.8,171.2 243.1,170.9 263.4,172.3 283.8,172.4 304.1,172.2 324.5,172.0 344.8,171.8 365.2,171.8 385.5,171.8 405.9,171.8 446.6,171.0 466.9,170.5 527.9,169.9 548.3,166.4 568.6,165.8 589.0,146.7 609.3,146.0 629.7,140.8 650.0,131.0 650.0,204.2 629.7,214.8 609.3,219.6 589.0,220.1 568.6,238.9 548.3,239.6 527.9,243.0 466.9,243.9 446.6,244.5 405.9,245.5 385.5,245.5 365.2,245.5 344.8,245.6 324.5,245.8 304.1,245.7 283.8,245.9 263.4,246.1 243.1,245.7 222.8,245.1 202.4,244.7 161.7,244.4 141.4,244.2 60.0,244.9' fill='#8a8f98' fill-opacity='0.75'/>
-<text x='658' y='172.6' fill='#8b949e' font-weight='600'>Chosen, no proof 32%</text>
-<polygon points='60.0,140.7 141.4,140.3 161.7,140.9 202.4,141.6 222.8,141.2 243.1,141.2 263.4,143.0 283.8,143.1 304.1,142.9 324.5,142.8 344.8,142.7 365.2,142.7 385.5,142.7 405.9,142.7 446.6,141.9 466.9,141.3 527.9,140.8 548.3,137.2 568.6,137.7 589.0,124.2 609.3,123.5 629.7,120.3 650.0,117.6 650.0,129.0 629.7,138.8 609.3,144.0 589.0,144.7 568.6,163.8 548.3,164.4 527.9,167.9 466.9,168.5 446.6,169.0 405.9,169.8 385.5,169.8 365.2,169.8 344.8,169.8 324.5,170.0 304.1,170.2 283.8,170.4 263.4,170.3 243.1,168.9 222.8,169.2 202.4,169.6 161.7,169.1 141.4,168.6 60.0,169.0' fill='#e8963a' fill-opacity='0.75'/>
-<text x='658' y='128.3' fill='#8b949e' font-weight='600'>Evidence against 6%</text>
-<polygon points='60.0,58.0 141.4,58.0 161.7,58.0 202.4,58.0 222.8,58.0 243.1,58.0 263.4,58.0 283.8,58.0 304.1,58.0 324.5,58.0 344.8,58.0 365.2,58.0 385.5,58.0 405.9,58.0 446.6,58.0 466.9,58.0 527.9,58.0 548.3,58.0 568.6,58.0 589.0,58.0 609.3,58.0 629.7,58.0 650.0,58.0 650.0,115.6 629.7,118.3 609.3,121.5 589.0,122.2 568.6,135.7 548.3,135.2 527.9,138.8 466.9,139.3 446.6,139.9 405.9,140.7 385.5,140.7 365.2,140.7 344.8,140.7 324.5,140.8 304.1,140.9 283.8,141.1 263.4,141.0 243.1,139.2 222.8,139.2 202.4,139.6 161.7,138.9 141.4,138.3 60.0,138.7' fill='#d9508a' fill-opacity='0.75'/>
-<text x='658' y='91.8' fill='#8b949e' font-weight='600'>No real name 25%</text>
-<rect x='60.0' y='58' width='40.7' height='238' fill-opacity='0'><title>2026-12-03: 3,652 proven, 1,199 probable, 7,504 open, 2,987 against, 8,173 unnamed</title></rect>
-<rect x='100.7' y='58' width='50.9' height='238' fill-opacity='0'><title>2026-12-07: 3,790 proven, 1,212 probable, 7,587 open, 3,035 against, 8,263 unnamed</title></rect>
-<rect x='151.6' y='58' width='30.5' height='238' fill-opacity='0'><title>2026-12-08: 3,809 proven, 1,217 probable, 7,628 open, 3,058 against, 8,397 unnamed</title></rect>
-<rect x='182.1' y='58' width='30.5' height='238' fill-opacity='0'><title>2026-12-10: 3,816 proven, 1,220 probable, 7,669 open, 3,069 against, 8,538 unnamed</title></rect>
-<rect x='212.6' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-11: 3,832 proven, 1,225 probable, 7,840 open, 3,102 against, 8,596 unnamed</title></rect>
-<rect x='232.9' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-12: 3,842 proven, 1,226 probable, 8,043 open, 3,119 against, 8,717 unnamed</title></rect>
-<rect x='253.3' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-13: 3,882 proven, 1,236 probable, 8,101 open, 3,139 against, 9,082 unnamed</title></rect>
-<rect x='273.6' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-14: 3,933 proven, 1,241 probable, 8,126 open, 3,158 against, 9,157 unnamed</title></rect>
-<rect x='294.0' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-15: 3,972 proven, 1,251 probable, 8,182 open, 3,173 against, 9,185 unnamed</title></rect>
-<rect x='314.3' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-16: 4,002 proven, 1,255 probable, 8,271 open, 3,188 against, 9,247 unnamed</title></rect>
-<rect x='334.7' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-17: 4,069 proven, 1,264 probable, 8,350 open, 3,212 against, 9,333 unnamed</title></rect>
-<rect x='355.0' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-18: 4,088 proven, 1,267 probable, 8,369 open, 3,217 against, 9,360 unnamed</title></rect>
-<rect x='375.3' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-19: 4,094 proven, 1,271 probable, 8,381 open, 3,223 against, 9,374 unnamed</title></rect>
-<rect x='395.7' y='58' width='30.5' height='238' fill-opacity='0'><title>2026-12-20: 4,101 proven, 1,271 probable, 8,396 open, 3,227 against, 9,386 unnamed</title></rect>
-<rect x='426.2' y='58' width='30.5' height='238' fill-opacity='0'><title>2026-12-22: 4,264 proven, 1,292 probable, 8,456 open, 3,273 against, 9,403 unnamed</title></rect>
-<rect x='456.7' y='58' width='40.7' height='238' fill-opacity='0'><title>2026-12-23: 4,370 proven, 1,305 probable, 8,548 open, 3,306 against, 9,446 unnamed</title></rect>
-<rect x='497.4' y='58' width='40.7' height='238' fill-opacity='0'><title>2026-12-26: 4,511 proven, 1,324 probable, 8,600 open, 3,330 against, 9,469 unnamed</title></rect>
-<rect x='538.1' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-27: 5,108 proven, 1,452 probable, 9,073 open, 3,524 against, 9,548 unnamed</title></rect>
-<rect x='558.4' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-28: 5,244 proven, 1,469 probable, 9,157 open, 3,426 against, 9,709 unnamed</title></rect>
-<rect x='578.8' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-29: 7,579 proven, 1,504 probable, 9,258 open, 2,760 against, 8,134 unnamed</title></rect>
-<rect x='599.1' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-30: 7,653 proven, 1,531 probable, 9,334 open, 2,775 against, 8,089 unnamed</title></rect>
-<rect x='619.5' y='58' width='20.3' height='238' fill-opacity='0'><title>2026-12-31: 8,109 proven, 1,712 probable, 9,416 open, 2,535 against, 7,723 unnamed</title></rect>
-<rect x='639.8' y='58' width='10.2' height='238' fill-opacity='0'><title>2027-01-01: 9,322 proven, 1,790 probable, 9,301 open, 1,648 against, 7,377 unnamed</title></rect>
+<polygon points='60.0,259.0 138.7,258.2 158.3,258.4 197.7,258.6 217.3,258.9 237.0,259.3 256.7,259.7 276.3,259.5 296.0,259.3 315.7,259.3 335.3,259.1 355.0,259.0 374.7,259.0 394.3,259.0 433.7,258.0 453.3,257.4 512.3,256.6 532.0,253.6 551.7,253.0 571.3,234.3 591.0,234.0 610.7,230.6 630.3,220.6 650.0,220.5 650.0,296.0 630.3,296.0 610.7,296.0 591.0,296.0 571.3,296.0 551.7,296.0 532.0,296.0 512.3,296.0 453.3,296.0 433.7,296.0 394.3,296.0 374.7,296.0 355.0,296.0 335.3,296.0 315.7,296.0 296.0,296.0 276.3,296.0 256.7,296.0 237.0,296.0 217.3,296.0 197.7,296.0 158.3,296.0 138.7,296.0 60.0,296.0' fill='#2f9e44' fill-opacity='0.75'/>
+<text x='658' y='262.2' fill='#8b949e' font-weight='600'>Original, 90%+ sure 32%</text>
+<polygon points='60.0,246.9 138.7,246.2 158.3,246.4 197.7,246.7 217.3,247.1 237.0,247.7 256.7,248.1 276.3,247.9 296.0,247.7 315.7,247.8 335.3,247.6 355.0,247.5 374.7,247.5 394.3,247.5 433.7,246.5 453.3,245.9 512.3,245.0 532.0,241.6 551.7,240.9 571.3,222.1 591.0,221.6 610.7,216.8 630.3,206.2 650.0,205.9 650.0,218.5 630.3,218.6 610.7,228.6 591.0,232.0 571.3,232.3 551.7,251.0 532.0,251.6 512.3,254.6 453.3,255.4 433.7,256.0 394.3,257.0 374.7,257.0 355.0,257.0 335.3,257.1 315.7,257.3 296.0,257.3 276.3,257.5 256.7,257.7 237.0,257.3 217.3,256.9 197.7,256.6 158.3,256.4 138.7,256.2 60.0,257.0' fill='#3b8eea' fill-opacity='0.75'/>
+<text x='658' y='217.2' fill='#8b949e' font-weight='600'>Probably original 6%</text>
+<polygon points='60.0,171.0 138.7,170.6 158.3,171.1 197.7,171.6 217.3,171.2 237.0,170.9 256.7,172.3 276.3,172.4 296.0,172.2 315.7,172.0 335.3,171.8 355.0,171.8 374.7,171.8 394.3,171.8 433.7,171.0 453.3,170.5 512.3,169.9 532.0,166.4 551.7,165.8 571.3,146.7 591.0,146.0 610.7,140.8 630.3,131.0 650.0,130.7 650.0,203.9 630.3,204.2 610.7,214.8 591.0,219.6 571.3,220.1 551.7,238.9 532.0,239.6 512.3,243.0 453.3,243.9 433.7,244.5 394.3,245.5 374.7,245.5 355.0,245.5 335.3,245.6 315.7,245.8 296.0,245.7 276.3,245.9 256.7,246.1 237.0,245.7 217.3,245.1 197.7,244.7 158.3,244.4 138.7,244.2 60.0,244.9' fill='#8a8f98' fill-opacity='0.75'/>
+<text x='658' y='172.3' fill='#8b949e' font-weight='600'>Chosen, no proof 32%</text>
+<polygon points='60.0,140.7 138.7,140.3 158.3,140.9 197.7,141.6 217.3,141.2 237.0,141.2 256.7,143.0 276.3,143.1 296.0,142.9 315.7,142.8 335.3,142.7 355.0,142.7 374.7,142.7 394.3,142.7 433.7,141.9 453.3,141.3 512.3,140.8 532.0,137.2 551.7,137.7 571.3,124.2 591.0,123.5 610.7,120.3 630.3,117.6 650.0,117.5 650.0,128.7 630.3,129.0 610.7,138.8 591.0,144.0 571.3,144.7 551.7,163.8 532.0,164.4 512.3,167.9 453.3,168.5 433.7,169.0 394.3,169.8 374.7,169.8 355.0,169.8 335.3,169.8 315.7,170.0 296.0,170.2 276.3,170.4 256.7,170.3 237.0,168.9 217.3,169.2 197.7,169.6 158.3,169.1 138.7,168.6 60.0,169.0' fill='#e8963a' fill-opacity='0.75'/>
+<text x='658' y='128.1' fill='#8b949e' font-weight='600'>Evidence against 6%</text>
+<polygon points='60.0,58.0 138.7,58.0 158.3,58.0 197.7,58.0 217.3,58.0 237.0,58.0 256.7,58.0 276.3,58.0 296.0,58.0 315.7,58.0 335.3,58.0 355.0,58.0 374.7,58.0 394.3,58.0 433.7,58.0 453.3,58.0 512.3,58.0 532.0,58.0 551.7,58.0 571.3,58.0 591.0,58.0 610.7,58.0 630.3,58.0 650.0,58.0 650.0,115.5 630.3,115.6 610.7,118.3 591.0,121.5 571.3,122.2 551.7,135.7 532.0,135.2 512.3,138.8 453.3,139.3 433.7,139.9 394.3,140.7 374.7,140.7 355.0,140.7 335.3,140.7 315.7,140.8 296.0,140.9 276.3,141.1 256.7,141.0 237.0,139.2 217.3,139.2 197.7,139.6 158.3,138.9 138.7,138.3 60.0,138.7' fill='#d9508a' fill-opacity='0.75'/>
+<text x='658' y='91.7' fill='#8b949e' font-weight='600'>No real name 25%</text>
+<rect x='60.0' y='58' width='39.3' height='238' fill-opacity='0'><title>2026-12-03: 3,652 proven, 1,199 probable, 7,504 open, 2,987 against, 8,173 unnamed</title></rect>
+<rect x='99.3' y='58' width='49.2' height='238' fill-opacity='0'><title>2026-12-07: 3,790 proven, 1,212 probable, 7,587 open, 3,035 against, 8,263 unnamed</title></rect>
+<rect x='148.5' y='58' width='29.5' height='238' fill-opacity='0'><title>2026-12-08: 3,809 proven, 1,217 probable, 7,628 open, 3,058 against, 8,397 unnamed</title></rect>
+<rect x='178.0' y='58' width='29.5' height='238' fill-opacity='0'><title>2026-12-10: 3,816 proven, 1,220 probable, 7,669 open, 3,069 against, 8,538 unnamed</title></rect>
+<rect x='207.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-11: 3,832 proven, 1,225 probable, 7,840 open, 3,102 against, 8,596 unnamed</title></rect>
+<rect x='227.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-12: 3,842 proven, 1,226 probable, 8,043 open, 3,119 against, 8,717 unnamed</title></rect>
+<rect x='246.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-13: 3,882 proven, 1,236 probable, 8,101 open, 3,139 against, 9,082 unnamed</title></rect>
+<rect x='266.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-14: 3,933 proven, 1,241 probable, 8,126 open, 3,158 against, 9,157 unnamed</title></rect>
+<rect x='286.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-15: 3,972 proven, 1,251 probable, 8,182 open, 3,173 against, 9,185 unnamed</title></rect>
+<rect x='305.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-16: 4,002 proven, 1,255 probable, 8,271 open, 3,188 against, 9,247 unnamed</title></rect>
+<rect x='325.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-17: 4,069 proven, 1,264 probable, 8,350 open, 3,212 against, 9,333 unnamed</title></rect>
+<rect x='345.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-18: 4,088 proven, 1,267 probable, 8,369 open, 3,217 against, 9,360 unnamed</title></rect>
+<rect x='364.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-19: 4,094 proven, 1,271 probable, 8,381 open, 3,223 against, 9,374 unnamed</title></rect>
+<rect x='384.5' y='58' width='29.5' height='238' fill-opacity='0'><title>2026-12-20: 4,101 proven, 1,271 probable, 8,396 open, 3,227 against, 9,386 unnamed</title></rect>
+<rect x='414.0' y='58' width='29.5' height='238' fill-opacity='0'><title>2026-12-22: 4,264 proven, 1,292 probable, 8,456 open, 3,273 against, 9,403 unnamed</title></rect>
+<rect x='443.5' y='58' width='39.3' height='238' fill-opacity='0'><title>2026-12-23: 4,370 proven, 1,305 probable, 8,548 open, 3,306 against, 9,446 unnamed</title></rect>
+<rect x='482.8' y='58' width='39.3' height='238' fill-opacity='0'><title>2026-12-26: 4,511 proven, 1,324 probable, 8,600 open, 3,330 against, 9,469 unnamed</title></rect>
+<rect x='522.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-27: 5,108 proven, 1,452 probable, 9,073 open, 3,524 against, 9,548 unnamed</title></rect>
+<rect x='541.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-28: 5,244 proven, 1,469 probable, 9,157 open, 3,426 against, 9,709 unnamed</title></rect>
+<rect x='561.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-29: 7,579 proven, 1,504 probable, 9,258 open, 2,760 against, 8,134 unnamed</title></rect>
+<rect x='581.2' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-30: 7,653 proven, 1,531 probable, 9,334 open, 2,775 against, 8,089 unnamed</title></rect>
+<rect x='600.8' y='58' width='19.7' height='238' fill-opacity='0'><title>2026-12-31: 8,109 proven, 1,712 probable, 9,416 open, 2,535 against, 7,723 unnamed</title></rect>
+<rect x='620.5' y='58' width='19.7' height='238' fill-opacity='0'><title>2027-01-01: 9,322 proven, 1,790 probable, 9,301 open, 1,648 against, 7,377 unnamed</title></rect>
+<rect x='640.2' y='58' width='9.8' height='238' fill-opacity='0'><title>2027-01-02: 9,343 proven, 1,804 probable, 9,298 open, 1,637 against, 7,356 unnamed</title></rect>
 <line x1='60' x2='650' y1='58.0' y2='58.0' stroke='#2f9e44' stroke-width='2' stroke-dasharray='6 4'/>
 <text x='658' y='62.0' fill='#8b949e' font-weight='600'>Target: 100%</text>
 </svg>

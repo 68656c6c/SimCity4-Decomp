@@ -2,19 +2,19 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>29,128 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>29,059 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
-<rect x='330' y='40' width='46.5' height='18' rx='3' fill='#e8963a'/>
-<text x='384.5' y='54' fill='#8b949e' font-weight='600'>3,562 (9%)</text>
+<rect x='330' y='40' width='46.6' height='18' rx='3' fill='#e8963a'/>
+<text x='384.6' y='54' fill='#8b949e' font-weight='600'>3,562 (9%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
-<rect x='330' y='68' width='42.9' height='18' rx='3' fill='#e8963a'/>
-<text x='380.9' y='82' fill='#8b949e' font-weight='600'>3,292 (8%)</text>
+<rect x='330' y='68' width='43.0' height='18' rx='3' fill='#e8963a'/>
+<text x='381.0' y='82' fill='#8b949e' font-weight='600'>3,290 (8%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='96' width='22.6' height='18' rx='3' fill='#e8963a'/>
-<text x='360.6' y='110' fill='#8b949e' font-weight='600'>1,732 (4%)</text>
+<rect x='330' y='96' width='22.5' height='18' rx='3' fill='#e8963a'/>
+<text x='360.5' y='110' fill='#8b949e' font-weight='600'>1,724 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='124' width='16.2' height='18' rx='3' fill='#e8963a'/>
-<text x='354.2' y='138' fill='#8b949e' font-weight='600'>1,245 (3%)</text>
+<rect x='330' y='124' width='16.3' height='18' rx='3' fill='#e8963a'/>
+<text x='354.3' y='138' fill='#8b949e' font-weight='600'>1,244 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='152' width='6.0' height='18' rx='3' fill='#e8963a'/>
 <text x='344.0' y='166' fill='#8b949e' font-weight='600'>460 (1%)</text>
