@@ -1,4 +1,4 @@
-bool __fastcall FUN_006dadb0(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
+bool __fastcall GetWaterProducerInfo(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
 int FUN_005fd480(...);
 
 
@@ -6,7 +6,7 @@ struct V0 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3
 #define VC0(o,n) ((V0*)(o))->s##n()
 
 #pragma code_seg(".text$006DADB0")
-bool __fastcall FUN_006dadb0(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7)
+bool __fastcall GetWaterProducerInfo(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7)
 {
 
   unsigned int *pu1;

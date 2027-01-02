@@ -24,10 +24,10 @@ struct Sim712_006F8070 {
     char pad_0x2f4[0x348 - 0x2f4];
     unsigned __int64 total;
     void FUN_006f7d00_006F8070(unsigned, unsigned);
-    void Post();
+    void PostPopulationChange();
 };
 #pragma code_seg(".text$006F8070")
-void Sim712_006F8070::Post()
+void Sim712_006F8070::PostPopulationChange()
 {
     int avg;
     int n = fa8;

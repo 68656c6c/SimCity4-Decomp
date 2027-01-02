@@ -28,7 +28,7 @@ extern const float DAT_00a81054_006B0900;   // 0.0
 class cSC4FloraSimulator_006B0900
 {
 public:
-	float GetSuitability(uint32_t type, float x, float z);
+	float GetPropagationScoreForFlora(uint32_t type, float x, float z);
 	int GetRow(float x, float z, bool flag);   // 0x006B02E0
 
 private:
@@ -38,7 +38,7 @@ private:
 
 #pragma code_seg(".text$006B0900")
 // Suitability (0 to 1) of the cell for the flora type, 0 for an unknown type.
-float cSC4FloraSimulator_006B0900::GetSuitability(uint32_t type, float x, float z)
+float cSC4FloraSimulator_006B0900::GetPropagationScoreForFlora(uint32_t type, float x, float z)
 {
 	FloraDataMap_006B0900::iterator it = DAT_00b49050_006B0900.find(type);
 	if (it != DAT_00b49050_006B0900.end())

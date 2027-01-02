@@ -13,10 +13,10 @@ struct Own_6B_006B9900 {
     bool loaded;
     char unknown_0x0d[0x1b];
     std::list<Item_6B_006B9900*> items;
-    bool FUN_006b9900(IStrm_6B_006B9900* s);
+    bool Read(IStrm_6B_006B9900* s);
 };
 #pragma code_seg(".text$006B9900")
-bool Own_6B_006B9900::FUN_006b9900(IStrm_6B_006B9900* s)
+bool Own_6B_006B9900::Read(IStrm_6B_006B9900* s)
 {
     loaded = true;
     unsigned short ver;

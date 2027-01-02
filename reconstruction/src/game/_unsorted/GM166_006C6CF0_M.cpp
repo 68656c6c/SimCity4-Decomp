@@ -6,10 +6,10 @@ struct G166D_Map_006C6CF0 {
 struct G166D_Obj_006C6CF0 {
     char unknown_0x00[0xfc];
     G166D_Map_006C6CF0 map;
-    void Get(const int *k, unsigned *a, unsigned char *b, unsigned char *c);
+    void GetBoundaryLotTexture(const int *k, unsigned *a, unsigned char *b, unsigned char *c);
 };
 #pragma code_seg(".text$006C6CF0")
-void G166D_Obj_006C6CF0::Get(const int *k, unsigned *a, unsigned char *b, unsigned char *c)
+void G166D_Obj_006C6CF0::GetBoundaryLotTexture(const int *k, unsigned *a, unsigned char *b, unsigned char *c)
 {
     G166D_Node_006C6CF0 *it;
     int key = ((k[0] * 16 + k[1]) * 16 + k[2]) * 16 + k[3];

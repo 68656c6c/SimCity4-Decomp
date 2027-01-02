@@ -44,10 +44,10 @@ struct G149Node_006CF8D0 { G149Node_006CF8D0* next; G149Node_006CF8D0* prev; G14
 struct G149Nb_006CF8D0 {
     char unknown_0x00[0x20];
     G149Node_006CF8D0* head;
-    long long Total();
+    long long GetTotalMonthlyNeighborDealExpense();
 };
 #pragma code_seg(".text$006CF8D0")
-long long G149Nb_006CF8D0::Total()
+long long G149Nb_006CF8D0::GetTotalMonthlyNeighborDealExpense()
 {
     long long sum = 0;
     for (G149Node_006CF8D0* n = head->next; n != head; n = n->next) {

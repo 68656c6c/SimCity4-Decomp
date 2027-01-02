@@ -67,7 +67,7 @@ struct G149Src_006C6340 {
     virtual G149List_006C6340* GetList();
 };
 #pragma code_seg(".text$006C6340")
-void __stdcall G149Upd_006C6340(G149Src_006C6340* s)
+void __stdcall UpdateTravelPopulations(G149Src_006C6340* s)
 {
     G149List_006C6340* l = s->GetList();
     for (G149Node_006C6340* n = l->head->next; n != l->head; n = n->next)

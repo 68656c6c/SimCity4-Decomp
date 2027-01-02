@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void  FUN_006ce820(int x, int z, int *ox, int *oz, int *city);
+void  ConvertConnectionCellToNeighboringRegionCell(int x, int z, int *ox, int *oz, int *city);
 extern unsigned char DAT_00b43c94;
 
 /* mac: cSC4LotDeveloper::RemoveNetworkConnectionNodes (mac 000f1758, fp) */
@@ -13,7 +13,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 #define VC2(o,n,a0,a1) ((V2*)(o))->s##n((int)(a0),(int)(a1))
 
 #pragma code_seg(".text$006CE820")
-void  FUN_006ce820(int x, int z, int *ox, int *oz, int *city)
+void  ConvertConnectionCellToNeighboringRegionCell(int x, int z, int *ox, int *oz, int *city)
 {
     int h;
     int *c = city;

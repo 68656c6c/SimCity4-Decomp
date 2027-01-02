@@ -24,10 +24,10 @@ struct Lot6C1_006C1430
     V16 V16 V4 V4 V4 V1 V1 virtual int Slot46(int a); V4 V4 V4 V1 V1 V1 virtual void Slot62(Map6C1_006C1430* m);
     char pad_u1[0x7e];
     unsigned char b82;
-    void FUN_006c1430();
+    void UpdatePrimaryOccupantWealth();
 };
 #pragma code_seg(".text$006C1430")
-void Lot6C1_006C1430::FUN_006c1430()
+void Lot6C1_006C1430::UpdatePrimaryOccupantWealth()
 {
     It6C1_006C1430 c_108;
     {

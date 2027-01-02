@@ -34,10 +34,10 @@ public:
     bool a339;
     int *T() { return tot; }
     void Update_006EC570(int);
-    void Advance();
+    void DoMonthlySimulation();
 };
 #pragma code_seg(".text$006EC570")
-void Pow_006EC570::Advance()
+void Pow_006EC570::DoMonthlySimulation()
 {
     f2ac = DAT_00b43d90_006EC570->Get(0x911e117, 0);
     if (++month >= 12)

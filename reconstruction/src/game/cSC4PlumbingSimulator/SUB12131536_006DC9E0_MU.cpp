@@ -28,10 +28,10 @@ struct T_006DC9E0_006DC9E0 {
     Curve_006DC9E0_006DC9E0 c1a0;
     Curve_006DC9E0_006DC9E0 c1b0;
     char c1c0[4];
-    void Init();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006DC9E0")
-void T_006DC9E0_006DC9E0::Init()
+void T_006DC9E0_006DC9E0::ReadSimulatorTunableValues()
 {
     Mgr_006DC9E0_006DC9E0* mgr = DAT_00b43ca8_006DC9E0;
     Key_006DC9E0_006DC9E0 key;

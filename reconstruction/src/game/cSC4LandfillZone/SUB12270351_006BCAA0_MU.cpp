@@ -34,7 +34,7 @@ public:
 class cSC4LandfillZone_006BCAA0
 {
 public:
-	void RemoveCell(int x, int z, bool demolish, bool removeOccupants);
+	void DezoneCell(int x, int z, bool demolish, bool removeOccupants);
 	void FUN_006ba120_006BCAA0(int x, int z);
 	void FUN_006bc930_006BCAA0(int x, int z);
 	void LevelRect_006BCAA0(const SC4Rect<int32_t> &cells, float height, bool immediate);   // 0x006BA6B0
@@ -56,7 +56,7 @@ public:
 };
 
 #pragma code_seg(".text$006BCAA0")
-void cSC4LandfillZone_006BCAA0::RemoveCell(int x, int z, bool demolish, bool removeOccupants)
+void cSC4LandfillZone_006BCAA0::DezoneCell(int x, int z, bool demolish, bool removeOccupants)
 {
 	if (mZot)
 	{

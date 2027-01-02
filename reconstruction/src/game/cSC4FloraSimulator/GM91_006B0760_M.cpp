@@ -3,9 +3,9 @@ struct G91Svc_006B0760 { virtual void v0(); virtual void v1(); virtual void v2()
   virtual int Get(G91Obj_006B0760 **out, unsigned id); };
 extern G91Svc_006B0760 *DAT_00b43ca8;
 void G91CB_006B03B0();
-struct G91_006B0760 { void Load(); void Tail_006B05E0(); };
+struct G91_006B0760 { void LoadAllStandardFloraTypes(); void Tail_006B05E0(); };
 #pragma code_seg(".text$006B0760")
-void G91_006B0760::Load()
+void G91_006B0760::LoadAllStandardFloraTypes()
 {
     G91Svc_006B0760 *s = DAT_00b43ca8;
     if (s) {

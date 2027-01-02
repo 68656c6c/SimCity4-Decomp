@@ -5,10 +5,10 @@ struct G164P_006EB350 {
     void Exp_006eae20(G164Rc_006EB350 *r);
     void Exp_006eafd0(G164Rc_006EB350 *r);
     void Exp_006eb230(G164Rc_006EB350 *r);
-    bool Cell(unsigned a, unsigned b, unsigned c, unsigned d);
+    bool CellChanged(unsigned a, unsigned b, unsigned c, unsigned d);
 };
 #pragma code_seg(".text$006EB350")
-bool G164P_006EB350::Cell(unsigned a, unsigned b, unsigned c, unsigned d)
+bool G164P_006EB350::CellChanged(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     G164Rc_006EB350 r;
     r.l = a; r.r = c; r.t = b; r.b = d;

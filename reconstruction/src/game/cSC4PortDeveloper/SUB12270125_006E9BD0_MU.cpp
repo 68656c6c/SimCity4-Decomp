@@ -48,7 +48,7 @@ public:
 	virtual void OnStageChange_006E9BD0(cPortLot_006E9BD0 *port);               // +0x34
 	virtual void vfn_0x38_006E9BD0(); virtual void vfn_0x3c_006E9BD0(); virtual void vfn_0x40_006E9BD0();
 	virtual void UpdateBudget_006E9BD0();                          // +0x44
-	bool GrowPorts();                                     // 0x006E9BD0
+	bool GrowPortsToNextStage();                          // 0x006E9BD0
 	bool ReplaceLot_006E9BD0(cPortLot_006E9BD0 *port, int lotType);         // 0x006E92A0
 private:
 	char pad_0x04[0x28];
@@ -58,7 +58,7 @@ private:
 };
 
 #pragma code_seg(".text$006E9BD0")
-bool cSC4PortDeveloper_006E9BD0::GrowPorts()
+bool cSC4PortDeveloper_006E9BD0::GrowPortsToNextStage()
 {
 	for (std::list<cPortLot_006E9BD0 *>::iterator it = mPorts.begin(); it != mPorts.end(); ++it)
 	{

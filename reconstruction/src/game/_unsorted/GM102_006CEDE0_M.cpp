@@ -4,10 +4,10 @@ struct G102H_C_006CEDE0 {
 };
 char __cdecl G102H_6ce920(int a, int b, int* l1, int* l2, G102H_C_006CEDE0** l0, int* pa, int* pb);
 struct G102H_006CEDE0 {
-    int Find(int a, int b, int c);
+    int FindConnectionOnOtherSide(int a, int b, int c);
 };
 #pragma code_seg(".text$006CEDE0")
-int G102H_006CEDE0::Find(int a, int b, int c) {
+int G102H_006CEDE0::FindConnectionOnOtherSide(int a, int b, int c) {
     G102H_C_006CEDE0* l0 = 0; int l1, l2;
     if (G102H_6ce920(b, c, &l2, &l1, &l0, &b, &c))
         return l0->M(a, b, c);

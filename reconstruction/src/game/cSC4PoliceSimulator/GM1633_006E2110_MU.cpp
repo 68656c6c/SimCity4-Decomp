@@ -47,10 +47,10 @@ struct PSim_006E2110 {
     float m158;
     float m15c;
     float m160;
-    void ReadTunables();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006E2110")
-void PSim_006E2110::ReadTunables()
+void PSim_006E2110::ReadSimulatorTunableValues()
 {
     m34 = 2;
     m38 = 0x28;

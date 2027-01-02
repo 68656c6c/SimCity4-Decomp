@@ -6,11 +6,11 @@ struct cThing_006DC6C0
     uint32_t a;
     uint32_t b;
 
-    uint32_t Diff();
+    uint32_t GetNumUnwateredBuildings();
 };
 
 #pragma code_seg(".text$006DC6C0")
-uint32_t cThing_006DC6C0::Diff()
+uint32_t cThing_006DC6C0::GetNumUnwateredBuildings()
 {
     return a - b;
 }

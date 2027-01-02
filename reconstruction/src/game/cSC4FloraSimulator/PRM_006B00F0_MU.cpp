@@ -35,10 +35,10 @@ struct Flora_6B_006B00F0 {
     char pad_0xa4[0xb0 - 0xa4];
     float mb0;
     float mb4;
-    void Read();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006B00F0")
-void Flora_6B_006B00F0::Read()
+void Flora_6B_006B00F0::ReadSimulatorTunableValues()
 {
     float f;
     Res_6B_006B00F0 *res;

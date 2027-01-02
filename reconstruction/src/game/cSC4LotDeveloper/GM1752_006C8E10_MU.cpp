@@ -48,10 +48,10 @@ extern IAlloc_006C8E10 *DAT_00b207e4_006C8E10;
 ISvc_006C8E10 *__stdcall FUN_008793ec_006C8E10();
 struct Dev_006C8E10 {
     char p[0x24]; ILots_006C8E10 *m24; IFind_006C8E10 *m28;
-    void Light(IOcc_006C8E10 *occ, int p2);
+    void LightBuildingAndProps(IOcc_006C8E10 *occ, int p2);
 };
 #pragma code_seg(".text$006C8E10")
-void Dev_006C8E10::Light(IOcc_006C8E10 *occ, int p2)
+void Dev_006C8E10::LightBuildingAndProps(IOcc_006C8E10 *occ, int p2)
 {
     ISvc_006C8E10 *s;
     occ->s17(p2);

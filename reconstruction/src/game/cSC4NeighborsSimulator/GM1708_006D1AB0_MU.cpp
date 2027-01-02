@@ -61,10 +61,10 @@ struct X {
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void f40(void* l);
-    void Run(List6D1_006D1AB0* list, char a2);
+    void GetAllConnectedCities(List6D1_006D1AB0* list, char a2);
 };
 #pragma code_seg(".text$006D1AB0")
-void X::Run(List6D1_006D1AB0* list, char a2) {
+void X::GetAllConnectedCities(List6D1_006D1AB0* list, char a2) {
     list->clear();
     C* self = g_gs_006D1AB0->f90();
     if (self) self->AddRef();

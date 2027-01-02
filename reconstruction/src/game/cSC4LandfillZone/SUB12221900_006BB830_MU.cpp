@@ -35,10 +35,10 @@ struct G152L_006BB830_006BB830 {
     char pad[0x10]; int n; char p1[0x1c-0x14]; G152E_006BB830_006BB830 *b; G152E_006BB830_006BB830 *e; char p2[0x34-0x24]; unsigned total;
     char p3[0x64-0x38]; G152X_006BB830_006BB830 *x;
     unsigned Fn_006BB180_006BB830(int n);
-    unsigned Recalc();
+    unsigned RecalculateCapacity();
 };
 #pragma code_seg(".text$006BB830")
-unsigned G152L_006BB830_006BB830::Recalc()
+unsigned G152L_006BB830_006BB830::RecalculateCapacity()
 {
     unsigned unitValue = 0;
     unsigned count = 0;

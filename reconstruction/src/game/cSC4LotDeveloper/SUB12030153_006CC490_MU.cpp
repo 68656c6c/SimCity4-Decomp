@@ -78,10 +78,10 @@ struct Dev_006CC490 {
     void PickUnitToJoin_006CC490(Occ_006CC490*);
     char RemoveLotProp_006CC490(Occ_006CC490*, int);
     void ClearLotBlockingObjects_006CC490(Occ_006CC490*, Prop_006CC490*, int, bool);
-    bool Place(Occ_006CC490* occ, Prop_006CC490* b, int lot, bool a4);
+    bool StartConstruction(Occ_006CC490* occ, Prop_006CC490* b, int lot, bool a4);
 };
 #pragma code_seg(".text$006CC490")
-bool Dev_006CC490::Place(Occ_006CC490* occ, Prop_006CC490* b, int lot, bool a4)
+bool Dev_006CC490::StartConstruction(Occ_006CC490* occ, Prop_006CC490* b, int lot, bool a4)
 {
     R_006CC490 *r;
     bool result = false;

@@ -43,10 +43,10 @@ struct G150D_006CF860 {
 struct G150N_006CF860 { G150N_006CF860* next; G150N_006CF860* prev; G150D_006CF860* d; };
 struct G150T_006CF860 {
     char unknown_0x00[0x20]; G150N_006CF860* head;
-    __int64 Total();
+    __int64 GetTotalMonthlyNeighborDealIncome();
 };
 #pragma code_seg(".text$006CF860")
-__int64 G150T_006CF860::Total()
+__int64 G150T_006CF860::GetTotalMonthlyNeighborDealIncome()
 {
     __int64 sum = 0;
     for (G150N_006CF860* n = head->next; n != head; n = n->next) {

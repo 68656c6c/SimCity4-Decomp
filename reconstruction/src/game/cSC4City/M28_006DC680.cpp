@@ -1,7 +1,7 @@
 #include "cSC4City.h"
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
-unsigned int __fastcall FUN_006dadb0(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
+unsigned int __fastcall GetWaterProducerInfo(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
 void  FUN_006db060(int arg1, unsigned int arg2, int arg3, int arg4, int arg5);
 unsigned int __fastcall FUN_006db090(int arg1, int _edx, int *arg2);
 unsigned int __fastcall FUN_006db2b0(int arg1, int _edx, unsigned int arg2, unsigned int arg3, int arg4, unsigned int arg5);
@@ -12,7 +12,7 @@ void  FUN_006dc6d0();
 void  FUN_006dc6e0();
 void  FUN_006dc6f0();
 void  FUN_006dc700();
-int __fastcall FUN_006dc710(int arg1);
+int __fastcall GetNumWaterSources(int arg1);
 extern unsigned char DAT_00b207e4;
 extern unsigned char PTR_FUN_00ab21fc;
 extern unsigned char PTR_FUN_00ab2214;
@@ -20,7 +20,7 @@ extern unsigned char PTR_FUN_00ab2228;
 extern unsigned char PTR_PTR_00a80784;
 extern unsigned char PTR_PTR_00a81174;
 
-unsigned int __fastcall FUN_006dadb0(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
+unsigned int __fastcall GetWaterProducerInfo(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
 void  FUN_006db060(int arg1, unsigned int arg2, int arg3, int arg4, int arg5);
 unsigned int __fastcall FUN_006db090(int arg1, int _edx, int *arg2);
 unsigned int __fastcall FUN_006db2b0(int arg1, int _edx, unsigned int arg2, unsigned int arg3, int arg4, unsigned int arg5);
@@ -62,7 +62,7 @@ cISC4OrdinanceSimulator *cSC4City::GetOrdinanceSimulator() const
 }
 
 #pragma code_seg(".text$006DC710")
-int __fastcall FUN_006dc710(int arg1)
+int __fastcall GetNumWaterSources(int arg1)
 {
   unsigned int *pu1;
   int i2;

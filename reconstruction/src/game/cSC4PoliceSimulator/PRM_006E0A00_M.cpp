@@ -1,8 +1,8 @@
 struct G100_006E0A00 {
 	char unknown_0x00[0xd8]; int a; char unknown_0xdc[4]; int e0; char pad_0xe4[0xf4 - 0xe4]; int f4; char pad_0xf8[0xfc - 0xf8]; float f;
-	int Reset(); };
+	int ResetUnjailedCriminals(); };
 #pragma code_seg(".text$006E0A00")
-int G100_006E0A00::Reset()
+int G100_006E0A00::ResetUnjailedCriminals()
 {
     int c=(int)((float)a*f);
     int e=e0;

@@ -240,10 +240,10 @@ struct C6B_006BFD20 {
     virtual Occ6B_006BFD20 *GetOcc_006BFD20();
     char pad_0x4[0x79 - 4];
     unsigned char f79;
-    void Update();
+    void UpdateNeedsPower();
 };
 #pragma code_seg(".text$006BFD20")
-void C6B_006BFD20::Update()
+void C6B_006BFD20::UpdateNeedsPower()
 {
     int t = Kind_006BFD20();
     if (t >= 3 && t <= 4) {

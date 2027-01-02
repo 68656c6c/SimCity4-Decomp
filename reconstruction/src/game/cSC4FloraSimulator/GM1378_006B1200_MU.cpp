@@ -35,9 +35,9 @@ struct Occ8_006B1200 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void GetPos(cS3DVector3* p); virtual void SetPos(cS3DVector3* p); };
-struct Self8_006B1200 { char pad[0x14]; Ntf8_006B1200* ntf; int p18, p1c; Ter8_006B1200* ter; Hgt8_006B1200* hgt; void Adjust(Occ8_006B1200* o, Typ8_006B1200* t); };
+struct Self8_006B1200 { char pad[0x14]; Ntf8_006B1200* ntf; int p18, p1c; Ter8_006B1200* ter; Hgt8_006B1200* hgt; void AdjustFloraPositionFromTerrainChange(Occ8_006B1200* o, Typ8_006B1200* t); };
 #pragma code_seg(".text$006B1200")
-void Self8_006B1200::Adjust(Occ8_006B1200* o, Typ8_006B1200* t)
+void Self8_006B1200::AdjustFloraPositionFromTerrainChange(Occ8_006B1200* o, Typ8_006B1200* t)
 {
     float sea = ter->GetSea();
     MN8_006B1200* it;

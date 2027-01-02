@@ -76,7 +76,7 @@ __forceinline void AddCity_006D01E0(CSet_006D01E0& cities, Grid_006D01E0* grid, 
         cities.insert(*c);
 }
 #pragma code_seg(".text$006D01E0")
-void __stdcall GetNeighborCities_006D01E0(CList_006D01E0& out, bool all)
+void __stdcall GetAdjacentCities(CList_006D01E0& out, bool all)
 {
     out.clear();
     CSet_006D01E0 cities;

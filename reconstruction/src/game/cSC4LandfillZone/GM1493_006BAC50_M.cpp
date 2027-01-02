@@ -1,4 +1,4 @@
-bool __fastcall FUN_006bac50(int arg1, int _edx, int *arg2);
+bool __fastcall GetFirstRoadTileNeighbor(int arg1, int _edx, int *arg2);
 extern unsigned char DAT_00b43cec;
 
 
@@ -8,7 +8,7 @@ struct V4 { virtual int s0(int,int,int,int); virtual int s1(int,int,int,int); vi
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 
 #pragma code_seg(".text$006BAC50")
-bool __fastcall FUN_006bac50(int arg1, int _edx, int *arg2)
+bool __fastcall GetFirstRoadTileNeighbor(int arg1, int _edx, int *arg2)
 { // KEEP-WORSE: rewritten from the original; draft had stores after returns and a wrong loop start
     int x0 = 0;
     int z0 = 0;

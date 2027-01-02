@@ -19,7 +19,7 @@ extern AgentMap_006B3570 g_agents_006B3570;
 extern std::vector<unsigned long> g_agentIds_006B3570;
 extern LinkMap_006B3570 g_links_006B3570;
 #pragma code_seg(".text$006B3570")
-bool __stdcall RegisterAgent_006B3570(Agent_006B3570* a)
+bool __stdcall AddStaticFloraData(Agent_006B3570* a)
 {
     unsigned long id = a->id;
     if (g_agents_006B3570.find(id) == g_agents_006B3570.end())

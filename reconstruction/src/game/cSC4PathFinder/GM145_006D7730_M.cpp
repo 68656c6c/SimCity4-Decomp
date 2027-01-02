@@ -16,10 +16,10 @@ struct G145H_006D7730 {
     char *cur;
     char *limit;
     int idx;
-    G145Nd_006D7730 *Get(unsigned key);
+    G145Nd_006D7730 *GetNode(unsigned key);
 };
 #pragma code_seg(".text$006D7730")
-G145Nd_006D7730 *G145H_006D7730::Get(unsigned key)
+G145Nd_006D7730 *G145H_006D7730::GetNode(unsigned key)
 {
     unsigned h = (key * 0x9e3779b1u) % 0xc07;
     for (G145Nd_006D7730 *q = buckets[h]; q; q = q->next)
