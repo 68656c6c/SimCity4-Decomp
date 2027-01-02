@@ -32,10 +32,10 @@ struct C2List_00516530 { C2Node_00516530* head; };
 struct C2Grid_00516530 { C2List_00516530* GetTractByWorldPos(float x, float z); };
 struct C2Ctl_00516530 {
     char pad_u1[0x1c]; C2Grid_00516530 grid; char pad_0x1d[0x34 - 0x1d]; char f34[0x55 - 0x34]; char b55;
-    C2Attr_00516530* Find(C2Obj_00516530* o, C2P_00516530* out, int* outId, float* outS);
+    C2Attr_00516530* GetCompositeAttractionEffect(C2Obj_00516530* o, C2P_00516530* out, int* outId, float* outS);
 };
 #pragma code_seg(".text$00516530")
-C2Attr_00516530* C2Ctl_00516530::Find(C2Obj_00516530* o, C2P_00516530* out, int* outId, float* outS)
+C2Attr_00516530* C2Ctl_00516530::GetCompositeAttractionEffect(C2Obj_00516530* o, C2P_00516530* out, int* outId, float* outS)
 {
     C2Attr_00516530* best = 0;
     if (b55 != 0 && o != 0)

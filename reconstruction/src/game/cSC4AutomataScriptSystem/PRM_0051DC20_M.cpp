@@ -13,10 +13,10 @@ char __cdecl FUN_005fb4e0(LuaS*, const char*, void*, int);
 char __cdecl FUN_005fb6a0(LuaS*, const char*, int);
 char __cdecl FUN_005fc100(LuaS*, IVec*, int);
 void RZSTLFree(void *block);
-struct ScriptSys650 { char pad_u2[0x18]; LuaS* L; char Import(void* a, char* p); };
+struct ScriptSys650 { char pad_u2[0x18]; LuaS* L; char ImportPlayerDriveParams(void* a, char* p); };
 #define RF(fn,name,off) fn(t.L, name, p + off, t.idx); if (t.idx == -1) goto done;
 #pragma code_seg(".text$0051DC20")
-char ScriptSys650::Import(void* a, char* p)
+char ScriptSys650::ImportPlayerDriveParams(void* a, char* p)
 {
     LuaRef t;
     t.ctor(L, a);

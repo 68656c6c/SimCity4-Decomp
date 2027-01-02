@@ -14,10 +14,10 @@ struct C_50B_0050B290 : Fill_50B_0050B290<52> {
     cRZAutoRefCount<W_50B_0050B290> m98;
     char pad_0x9c[0xb4 - 0x9c];
     std::vector<E_50B_0050B290 *> v;
-    bool Remove(W_50B_0050B290 *p);
+    bool HandleRemoveController(W_50B_0050B290 *p);
 };
 #pragma code_seg(".text$0050B290")
-bool C_50B_0050B290::Remove(W_50B_0050B290 *p)
+bool C_50B_0050B290::HandleRemoveController(W_50B_0050B290 *p)
 {
     if (p)
     {

@@ -25,7 +25,7 @@ public:
 	V16 V16 V4 V1 V1 V1
 	virtual void GetEdgeFromVector_00559C30(cISC4NetworkOccupant *tile, int arg, uint8_t *direction, int flag);   // +0x2ac
 
-	bool EnterNextTile(int arg);
+	bool ChooseNewPlayerDriveDestination(int arg);
 
 	char pad_0x004[0x1ec - 4];
 	cISC4NetworkOccupant *tile;         // +0x1ec
@@ -37,7 +37,7 @@ public:
 };
 
 #pragma code_seg(".text$00559C30")
-bool cSC4Train_00559C30::EnterNextTile(int arg)
+bool cSC4Train_00559C30::ChooseNewPlayerDriveDestination(int arg)
 {
 	cISC4TrafficNetworkMap *manager = DAT_00b43d54_00559C30;
 	uint8_t exit = direction;

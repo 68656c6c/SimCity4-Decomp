@@ -6,10 +6,10 @@ struct G152E_0050EBB0_0050EBB0 {
     char unknown_0x00[0x40]; char f40[0x18]; char f58[0x94-0x58]; int f94; char pad_0x98[0x110-0x98]; std::vector<G152D_0050EBB0_0050EBB0 *> v;
     char pad_0x11c[0x18c-0x11c]; G152S_0050EBB0_0050EBB0 sub;
     void Fn_0050D6A0_0050EBB0();
-    void Init();
+    void InitEffectsList();
 };
 #pragma code_seg(".text$0050EBB0")
-void G152E_0050EBB0_0050EBB0::Init()
+void G152E_0050EBB0_0050EBB0::InitEffectsList()
 {
     if (!v.empty()) {
     sub.Set(v.front());

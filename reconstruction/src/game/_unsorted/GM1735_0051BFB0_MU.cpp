@@ -15,10 +15,10 @@ struct G1735_A_BFB0_0051BFB0 {
     char unknown_0x14[0x30];
     L_83F0_0051BFB0 list;
     int size;
-    bool Handle(P_83F0_0051BFB0 *q, int state);
+    bool HandleEnterState(P_83F0_0051BFB0 *q, int state);
 };
 #pragma code_seg(".text$0051BFB0")
-bool G1735_A_BFB0_0051BFB0::Handle(P_83F0_0051BFB0 *q0, int state)
+bool G1735_A_BFB0_0051BFB0::HandleEnterState(P_83F0_0051BFB0 *q0, int state)
 {
     P_83F0_0051BFB0 *q = q0;
     if (o && o->cnt > 0)

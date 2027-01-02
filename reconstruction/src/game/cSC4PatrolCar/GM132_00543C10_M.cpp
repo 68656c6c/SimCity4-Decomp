@@ -119,10 +119,10 @@ virtual int State();
 virtual void G132H_d27();
 virtual void G132H_d28();
 virtual void Act();
- bool Handle(int);
+ bool DoHandlingEventTick(int);
 };
 #pragma code_seg(".text$00543C10")
-bool G132H_00543C10::Handle(int)
+bool G132H_00543C10::DoHandlingEventTick(int)
 {
  bool b = DAT_00b43cec->GetX()->Q();
  switch (State()) {

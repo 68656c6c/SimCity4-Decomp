@@ -1,8 +1,8 @@
 struct G80U_00525100 { virtual void u0(); virtual void u1(); virtual void Release(); };
 struct G80M_00525100 { virtual bool QI(unsigned iid, void *out); };
-struct G80X_00525100 { char unknown_0x00[0xa50]; G80M_00525100 *m; G80U_00525100 *Get(); };
+struct G80X_00525100 { char unknown_0x00[0xa50]; G80M_00525100 *m; G80U_00525100 *GetTargetAsAutomaton(); };
 #pragma code_seg(".text$00525100")
-G80U_00525100 *G80X_00525100::Get()
+G80U_00525100 *G80X_00525100::GetTargetAsAutomaton()
 {
     G80M_00525100 *q = m;
     G80U_00525100 *r = 0;

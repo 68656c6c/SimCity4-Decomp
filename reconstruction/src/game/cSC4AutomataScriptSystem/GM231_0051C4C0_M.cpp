@@ -8,10 +8,10 @@ G231Svc_0051C4C0 *FUN_0090ddf1();
 extern int DAT_00b09a4c, DAT_00b09a48, DAT_00b09a50, DAT_00b09a54, DAT_00b09a58, DAT_00b09a5c, DAT_00b09a60;
 struct G231_0051C4C0 {
   char unknown_0x00[0x18]; G231X_0051C4C0 *p;
-  bool Init();
+  bool InitScripts();
 };
 #pragma code_seg(".text$0051C4C0")
-bool G231_0051C4C0::Init()
+bool G231_0051C4C0::InitScripts()
 {
   if (!p) {
     G231Svc_0051C4C0 *s = FUN_0090ddf1();

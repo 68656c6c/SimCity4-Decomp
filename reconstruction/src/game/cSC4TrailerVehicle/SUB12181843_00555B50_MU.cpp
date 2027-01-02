@@ -41,7 +41,7 @@ struct Veh_555_00555B50 { // cSC4TrailerVehicle; TODO(layout): only the members 
     Unk_555_00555B50 *f2dc;
     unsigned f2e0;
     bool BaseTick_00555B50(int n, float dt); // cSC4Vehicle::DoAnimationTick
-    bool Tick(int n, float dt);
+    bool DoAnimationTick(int n, float dt);
     Veh_555_00555B50 *Top_00555B50() { return mStack.empty() ? this : mStack.back(); }
     void SetUnk_00555B50(Unk_555_00555B50 *m)
     {
@@ -50,7 +50,7 @@ struct Veh_555_00555B50 { // cSC4TrailerVehicle; TODO(layout): only the members 
     }
 };
 #pragma code_seg(".text$00555B50")
-bool Veh_555_00555B50::Tick(int n, float dt)
+bool Veh_555_00555B50::DoAnimationTick(int n, float dt)
 {
     bool result = BaseTick_00555B50(n, dt);
     if (f2d0 < 0.0f || f2d8 < 0.0f)

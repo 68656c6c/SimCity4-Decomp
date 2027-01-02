@@ -12,7 +12,7 @@ extern float DAT_00b21d1c;
 extern float DAT_00b21d20;
 extern float DAT_00b21d18;
 #pragma code_seg(".text$00507BF0")
-bool G196F_00507BF0()
+bool CalculateSimSpeedModifier()
 {
     G196S_00507BF0 *s = DAT_00b43d5c;
     DAT_00b09964 = 1.0f;

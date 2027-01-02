@@ -70,10 +70,10 @@ struct Sel0054C2E0_0054C2E0 {
     V64 V64 V64 virtual void v300_0054C2E0(); virtual void v304_0054C2E0();
     Sub_0054C2E0 sub; char p8[0x38]; int m40; int p44; int m48; char p4c[0xc4];
     ObVec_0054C2E0 obs; char p11c[0x19c]; Ob_0054C2E0* m2b8; Proc_0054C2E0 m2bc;
-    void Run();
+    void UpdateTurretGhostModel();
 };
 #pragma code_seg(".text$0054C2E0")
-void Sel0054C2E0_0054C2E0::Run()
+void Sel0054C2E0_0054C2E0::UpdateTurretGhostModel()
 {
     if (sub.kind() == 0x496e5783 && sub.kind() == 0x897f7ec2)
         return;

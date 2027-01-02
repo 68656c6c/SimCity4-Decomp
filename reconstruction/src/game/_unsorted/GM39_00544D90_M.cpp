@@ -5,5 +5,5 @@ struct G39A { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0
  virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual int T(); };
 extern char DAT_00b43cec[];
 #pragma code_seg(".text$00544D90")
-int F00544D90() { return ((G39A*)*(G39A**)DAT_00b43cec)->T(); }
+int GetTrafficAutomataManager() { return ((G39A*)*(G39A**)DAT_00b43cec)->T(); }
 #pragma code_seg()

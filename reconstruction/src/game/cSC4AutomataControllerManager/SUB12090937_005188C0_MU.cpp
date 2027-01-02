@@ -19,11 +19,11 @@ struct M_5188C0_005188C0 {
         unsigned size() const { return e - b; }
         HN_5188C0_005188C0 *&operator[](unsigned i) { return b[i]; }
     } bk;
-    bool Run(unsigned k);
+    bool MoveControllers(unsigned k);
 };
 #pragma code_seg(".text$005188C0")
 struct It_5188C0_005188C0 { HN_5188C0_005188C0 *n; It_5188C0_005188C0(HN_5188C0_005188C0 *p) : n(p) {} bool operator!=(const It_5188C0_005188C0 &o) const { return n != o.n; } };
-bool M_5188C0_005188C0::Run(unsigned k)
+bool M_5188C0_005188C0::MoveControllers(unsigned k)
 {
     HN_5188C0_005188C0 *f = bk[k % bk.size()];
     while (f && f->key != k)

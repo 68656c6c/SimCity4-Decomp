@@ -1,4 +1,4 @@
-// cSC4CrewMember::Setup: the crew leaves its vehicle: chooses the place of this member and of its second model from the state of the vehicle.
+// cSC4CrewMember::SetupFireCrew: the crew leaves its vehicle: chooses the place of this member and of its second model from the state of the vehicle.
 // Twin of cSC4RiotPolice::SetupRiotPolice (0x00546F30).
 #include <math.h>
 #include "cRZRect.h"
@@ -191,7 +191,7 @@ public:
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetSpeed(float speed, float animationSpeed);               // +0x84
 
-	void Setup();
+	void SetupFireCrew();
 	void AdjustPosition(cS3DVector3_00547EF0 *position);                             // 0x00547930
 	void PostSound(unsigned int id, cISC4Occupant *source, unsigned int sound, int, int, int);   // 0x00546D20
 
@@ -214,7 +214,7 @@ public:
 };
 
 #pragma code_seg(".text$00547EF0")
-void cSC4CrewMember_00547EF0::Setup()
+void cSC4CrewMember_00547EF0::SetupFireCrew()
 {
 	cISC4TrafficNetworkMap *trafficNetwork = DAT_00b43cec_00547EF0->GetTrafficNetwork();
 	if (trafficNetwork)

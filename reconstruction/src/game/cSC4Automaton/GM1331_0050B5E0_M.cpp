@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_0050b5e0(int *arg1);
+void __fastcall UnregisterInGameDataRegistry(int *arg1);
 uint FUN_008793ec(...);
 
 
@@ -17,7 +17,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 
 struct H_0050B5E0_1331 { int *p; void Rel_00424E70(); };
 #pragma code_seg(".text$0050B5E0")
-void __fastcall FUN_0050b5e0(int *arg1)
+void __fastcall UnregisterInGameDataRegistry(int *arg1)
 {
     H_0050B5E0_1331 h;
     VC0(arg1,5);

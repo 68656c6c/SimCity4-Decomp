@@ -26,7 +26,7 @@ struct V383d_0051D120 {
     virtual void G55(S383d_0051D120 *s);
 };
 #pragma code_seg(".text$0051D120")
-unsigned FUN_0051d120_0051D120(V383d_0051D120 *v)
+unsigned GetHexFromVariant(V383d_0051D120 *v)
 {
     {
         if (v->G3() == 0x800e)

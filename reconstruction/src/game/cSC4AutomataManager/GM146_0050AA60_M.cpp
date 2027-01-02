@@ -131,10 +131,10 @@ struct G146M_0050AA60 {
     virtual void Drop(G146O_0050AA60 *o);
     char pad_0x4[0x3c - 4];
     int cur; int val; G146N_0050AA60 *head; unsigned lim;
-    void SetMax(int n);
+    void SetMaxCount(int n);
 };
 #pragma code_seg(".text$0050AA60")
-void G146M_0050AA60::SetMax(int n)
+void G146M_0050AA60::SetMaxCount(int n)
 {
     if (n < 0) n = 0;
     else if (n > 5000) n = 5000;

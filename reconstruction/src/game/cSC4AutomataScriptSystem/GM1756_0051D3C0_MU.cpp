@@ -26,7 +26,7 @@ extern int PTR_FUN_00a80810_0051D3C0;
 void *RZSTLAlloc(unsigned size);
 void RZSTLFree(void *block);
 #pragma code_seg(".text$0051D3C0")
-char sCreateController818_0051D3C0(int a1, Lua818_0051D3C0* a2, Lua818_0051D3C0* a3, Lua818_0051D3C0* a4)
+char sCreateController(int a1, Lua818_0051D3C0* a2, Lua818_0051D3C0* a3, Lua818_0051D3C0* a4)
 {
     int ctx = a4->Y(a4->X(a1));
     Ctl818_0051D3C0* c = DAT_00b43cec_0051D3C0->Get();

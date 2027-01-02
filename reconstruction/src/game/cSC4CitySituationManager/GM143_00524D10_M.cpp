@@ -14,7 +14,7 @@ struct G143M_00524D10 { G143O_00524D10 *Ctor_009134D6(); };
 void *__cdecl G143New_009133DA(unsigned n);
 extern G143S_00524D10 *DAT_00b43ccc;
 #pragma code_seg(".text$00524D10")
-void __stdcall G143Post_00524D10(unsigned a, unsigned b, unsigned c)
+void __stdcall PostMessageToSelf(unsigned a, unsigned b, unsigned c)
 {
     void *m = G143New_009133DA(0x2c);
     G143O_00524D10 *o = m ? ((G143M_00524D10 *)m)->Ctor_009134D6() : 0;

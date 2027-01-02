@@ -1,4 +1,4 @@
-// A game COM director (director ID 0xA9791441; name not known) with thirty
+// A game COM director (director ID 0xA9791441) with thirty
 // class factories. Several classes have their own operator new (pooled
 // allocators at 0x0055B970, 0x00557290 and 0x00544890), and some constructors
 // take a 0 and a zeroed three-value struct.
@@ -559,7 +559,7 @@ uint32_t cCOMDirectorA9791441::GetDirectorID() const
 }
 
 #pragma code_seg(".text$00514C30")
-cRZCOMDllDirector *GetCOMDirectorA9791441()
+cRZCOMDllDirector *SC4AutomataGetCOMDirector()
 {
 	static cCOMDirectorA9791441 sDirector;
 	return &sDirector;

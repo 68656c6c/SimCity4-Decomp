@@ -35,10 +35,10 @@ typedef std::list<R_50D_0050D490, A50D_0050D490<R_50D_0050D490> > L50D_0050D490;
 struct C_50D_0050D490 {
     char unknown_0x00[0x188];
     L50D_0050D490 l;
-    void Add(IU_50D_0050D490 *p);
+    void AddCallback(IU_50D_0050D490 *p);
 };
 #pragma code_seg(".text$0050D490")
-void C_50D_0050D490::Add(IU_50D_0050D490 *p)
+void C_50D_0050D490::AddCallback(IU_50D_0050D490 *p)
 {
     if (p) {
         if (std::find(l.begin(), l.end(), p) == l.end())

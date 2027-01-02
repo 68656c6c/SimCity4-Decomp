@@ -7,7 +7,7 @@
 #include <vector>
 #include <hash_map>
 #include "cRZString.h"
-// cSC4AutomataScriptSystem_00520DF0::ImportOccupantGroup (00520DF0), name is a guess from the callers
+// cSC4AutomataScriptSystem_00520DF0::ImportSingleOccupantGroup (00520DF0)
 class cIGZLua5Thread_00520DF0
 {
 public:
@@ -88,14 +88,14 @@ public:
 	virtual void vfn_0x38_00520DF0(); virtual void vfn_0x3c_00520DF0(); virtual void vfn_0x40_00520DF0();
 	virtual cISC4AutomataController_00520DF0 *GetControllerTemplate_00520DF0(const cRZString *name);          // +0x44
 	bool ImportModels_00520DF0(short index, ModelList_00520DF0 &models);   // 0x51ECA0
-	OccupantGroup_00520DF0 *ImportOccupantGroup(const cRZString *name, short index);
+	OccupantGroup_00520DF0 *ImportSingleOccupantGroup(const cRZString *name, short index);
 	char pad_0x04[0x14];
 	cRZAutoRefCount<cIGZLua5Thread_00520DF0> mThread;             // +0x18
 	char pad_0x1c[0x30];
 	GroupMap_00520DF0 groups;                                     // +0x4C
 };
 #pragma code_seg(".text$00520DF0")
-OccupantGroup_00520DF0 *cSC4AutomataScriptSystem_00520DF0::ImportOccupantGroup(const cRZString *name, short index)
+OccupantGroup_00520DF0 *cSC4AutomataScriptSystem_00520DF0::ImportSingleOccupantGroup(const cRZString *name, short index)
 {
 	uint32_t groupID = 0;
 	if (PushField_00520DF0(mThread, "group_id", index))

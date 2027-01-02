@@ -47,11 +47,11 @@ struct CellBounds_00515290
     unsigned char w, h;      // 0x0c
     unsigned char rowShift;  // 0x0e
 
-    void Calculate(BoundsProvider_00515290 *q, unsigned char *o);
+    void GetGridBounds(BoundsProvider_00515290 *q, unsigned char *o);
     void MoveController(BoundsProvider_00515290 *controller);
 };
 #pragma code_seg(".text$00515290")
-void CellBounds_00515290::Calculate(BoundsProvider_00515290 *q, unsigned char *o)
+void CellBounds_00515290::GetGridBounds(BoundsProvider_00515290 *q, unsigned char *o)
 {
     float b[3];
     float a[3];
@@ -76,7 +76,7 @@ void CellBounds_00515290::MoveController(BoundsProvider_00515290 *controller)
 {
     CellRect *current = controller->GetCellBounds();
     CellRect moved;
-    Calculate(controller, &moved.left);
+    GetGridBounds(controller, &moved.left);
     if (moved.left == current->left && moved.top == current->top &&
         moved.right == current->right && moved.bottom == current->bottom)
         return;

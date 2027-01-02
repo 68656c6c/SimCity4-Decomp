@@ -10,10 +10,10 @@ void FUN_0090f574(Str*, const char*, ...);
 struct Sys {
   char pad_u1[0x18]; Lua* lua; char q[0x48 - 0x1c]; char busy;
   bool InitScripts(); bool A(); bool B(); bool C(); bool D(); bool E(); bool F(); void H(); void I();
-  bool Exec();
+  bool ExecuteScripts();
 };
 #pragma code_seg(".text$00523B10")
-bool Sys::Exec()
+bool Sys::ExecuteScripts()
 {
   bool r = 0;
   Tm tm(4);

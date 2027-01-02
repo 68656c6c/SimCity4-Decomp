@@ -7,10 +7,10 @@ struct G89A2_D_005263D0 {
     G89A2_L_005263D0 list;
     char pad_0xa08[0xa2c - 0xa08];
     G89A2_G_005263D0 *g;
-    void Clear();
+    void ClearSituationTrackList();
 };
 #pragma code_seg(".text$005263D0")
-void G89A2_D_005263D0::Clear()
+void G89A2_D_005263D0::ClearSituationTrackList()
 {
     G89A2_N_005263D0 *h = list.head;
     G89A2_N_005263D0 *n = h->next;

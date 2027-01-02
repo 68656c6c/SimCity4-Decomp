@@ -252,11 +252,11 @@ virtual void d131_0052F870();
 virtual void Set(void *o, unsigned char a, unsigned char b, char c);
 char pad_0x4[0x1ec - 4];
 W_prmw_0052F870<int> f1ec;
-long Validate();
+long ValidateNetworkOccupant();
 };
 template <class T> inline T *W_addr_0052F870(T &r) { return &r; }
 #pragma code_seg(".text$0052F870")
-long G195T_0052F870_0052F870::Validate()
+long G195T_0052F870_0052F870::ValidateNetworkOccupant()
 {
     if (f1ec == 0) {
         cS3DVector3 v(DAT_00b22814_0052F870, DAT_00b22814_0052F870, DAT_00b22814_0052F870);

@@ -29,10 +29,10 @@ struct G137M_00529AF0 {
 	G137P_00529AF0* src;
 	char pad_0x9f8[0xa60 - 0x9f8];
 	unsigned idx;
-	void Get(G137Out_00529AF0* out);
+	void GetCurrentTargetGroups(G137Out_00529AF0* out);
 };
 #pragma code_seg(".text$00529AF0")
-void G137M_00529AF0::Get(G137Out_00529AF0* out)
+void G137M_00529AF0::GetCurrentTargetGroups(G137Out_00529AF0* out)
 {
 	if (src) {
 		if (src->Multi()) {

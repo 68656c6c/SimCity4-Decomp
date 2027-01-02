@@ -32,7 +32,7 @@ typedef std::hash_map<unsigned long, tSpawnRecord_00512940> tSpawnMap_00512940;
 extern tSpawnMap_00512940 gSpawnRecords_00512940;   // 0x00B21D60
 
 #pragma code_seg(".text$00512940")
-void __cdecl LoadSpawnRecord_00512940(cISCPropertyHolder *holder, unsigned long propertyID, unsigned long key)
+void __cdecl ReadSpawnRecallParameters(cISCPropertyHolder *holder, unsigned long propertyID, unsigned long key)
 {
     tSpawnMap_00512940::iterator it;
     it = gSpawnRecords_00512940.find(key);

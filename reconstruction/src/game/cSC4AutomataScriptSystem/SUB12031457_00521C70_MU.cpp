@@ -50,10 +50,10 @@ struct Sys_00521C70 {
     void ImportWater_00521C70(int, void*);
     char ImportPD_00521C70(int, void*);
     char ImportKeys_00521C70(int, G_00521C70*);
-    unsigned char ImportGroups();
+    unsigned char ImportAutomataGroups();
 };
 #pragma code_seg(".text$00521C70")
-unsigned char Sys_00521C70::ImportGroups()
+unsigned char Sys_00521C70::ImportAutomataGroups()
 {
     Lua_00521C70 *c_916;
     Lua_00521C70 *c_619;

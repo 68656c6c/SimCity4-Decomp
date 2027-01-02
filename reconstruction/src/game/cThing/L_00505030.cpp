@@ -4,11 +4,11 @@ struct cThing
 {
     uint8_t pad0[0x2ca];
     uint16_t field;
-    uint16_t GetField();
+    uint16_t GetCallNumber();
 };
 
 #pragma code_seg(".text$00505030")
-uint16_t cThing::GetField()
+uint16_t cThing::GetCallNumber()
 {
     return field;
 }

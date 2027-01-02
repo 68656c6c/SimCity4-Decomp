@@ -24,7 +24,7 @@ struct G147C_00509BD0 {
 };
 int __cdecl G147Fn_0051d120(int a);
 #pragma code_seg(".text$00509BD0")
-bool G147Play_00509BD0(int a, G147C_00509BD0 *ctx, int unused, G147S_00509BD0 *s)
+bool sPlaySfx(int a, G147C_00509BD0 *ctx, int unused, G147S_00509BD0 *s)
 {
 	G147Q_00509BD0 *q = s->Get(s->Map(a));
 	G147X_00509BD0 *x = 0;

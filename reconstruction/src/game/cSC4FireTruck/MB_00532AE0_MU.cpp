@@ -18,10 +18,10 @@ extern E5App_00532AE0* g_b43cec_00532AE0;
 struct E5Truck_00532AE0 {
     V64 V64 V64 V1 virtual float Radius_00532AE0();
     char pad_0x4[0x40 - 4]; float x40; W_prmw_00532AE0<int> p44; W_prmw_00532AE0<float> x48;
-    void Get(int* a, int* b);
+    void GetToxicSpillCount(int* a, int* b);
 };
 #pragma code_seg(".text$00532AE0")
-void E5Truck_00532AE0::Get(int* a, int* b)
+void E5Truck_00532AE0::GetToxicSpillCount(int* a, int* b)
 {
     void **a_119;
     E5Obj_00532AE0* p = 0;

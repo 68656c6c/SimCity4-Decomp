@@ -63,12 +63,12 @@ struct Auto_00510910 {
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void vfn_0x70(); virtual void vfn_0x74();
     virtual void SetFlag(int,int);
-    bool Add(Par_00510910* p);
+    bool AddToCollisionSystem(Par_00510910* p);
     char pad_0x4[0x40 - 4]; cS3DVector3 pos40; char pad_0x4c[0x58 - 0x4c]; cS3DVector3 dir58;
     char pad_0x64[0x94 - 0x64]; float f94; char pad_0x98[0x110 - 0x98]; G_00510910** g110; G_00510910** g114;
 };
 #pragma code_seg(".text$00510910")
-bool Auto_00510910::Add(Par_00510910* p)
+bool Auto_00510910::AddToCollisionSystem(Par_00510910* p)
 {
     if (g110 != g114)
     {

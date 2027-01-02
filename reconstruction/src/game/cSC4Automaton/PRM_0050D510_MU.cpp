@@ -1,8 +1,8 @@
 void *__cdecl Memmove_009EEB70_0050D510(void *d, const void *s, unsigned n);
 struct V_0050D510 { virtual void s0(void *); };
-struct S { char unknown_0x00[0xb4]; V_0050D510 **start, **finish; void Run_0050D510(); };
+struct S { char unknown_0x00[0xb4]; V_0050D510 **start, **finish; void ClearStateStack(); };
 #pragma code_seg(".text$0050D510")
-void S::Run_0050D510()
+void S::ClearStateStack()
 {
     V_0050D510 **p = start;
     if (p != finish)
