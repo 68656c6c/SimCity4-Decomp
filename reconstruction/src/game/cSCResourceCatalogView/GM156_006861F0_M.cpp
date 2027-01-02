@@ -4,10 +4,10 @@ struct G156_V_006861F0 {
     G156_I_006861F0 *p;
     void A(int f);
     void B();
-    bool Press(unsigned id);
+    bool doButtonPress(unsigned id);
 };
 #pragma code_seg(".text$006861F0")
-bool G156_V_006861F0::Press(unsigned id)
+bool G156_V_006861F0::doButtonPress(unsigned id)
 {
     bool r = false;
     switch (id) {

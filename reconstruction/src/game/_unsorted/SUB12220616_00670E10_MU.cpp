@@ -4,7 +4,7 @@
 
 #pragma code_seg(".text$00670E10")
 // Takes the next comma_00670E10-separated token of text; a token in double quotes is returned without them.
-cRZString GetUnquotedString_00670E10(cRZString *text)
+cRZString getUnquotedString(cRZString *text)
 {
 	cRZString result;
 	cRZString comma_00670E10(",");

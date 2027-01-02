@@ -243,10 +243,10 @@ struct cSCResourceCatalogView_00685AE0 {
     char unknown_0x10c[4];
     cSCGrid_00685AE0* grid;
     void SetKey(cGZPersistResourceKey* key);
-    void UpdateKeyList(cGZPersistResourceKey* key);
+    void updateKeyList(cGZPersistResourceKey* key);
 };
 #pragma code_seg(".text$00685AE0")
-void cSCResourceCatalogView_00685AE0::UpdateKeyList(cGZPersistResourceKey* key)
+void cSCResourceCatalogView_00685AE0::updateKeyList(cGZPersistResourceKey* key)
 {
     cISCResourceManager_00685AE0* mgr = gResourceManager_00685AE0;
     if (types.empty())

@@ -19,7 +19,7 @@ unsigned __cdecl A2_ParseInt_006798D0(A2Str_006798D0* s);
 extern void* A2_vt_a80810_006798D0[];
 extern const char* A2_g_b0d08c_006798D0;
 #pragma code_seg(".text$006798D0")
-void __stdcall A2_EvalParse_006798D0(A2Vec_006798D0* args, A2Parser_006798D0* parser)
+void __stdcall Parse(A2Vec_006798D0* args, A2Parser_006798D0* parser)
 {
     A2Str_006798D0* a = args->first;
     if (3 != args->last - args->first)

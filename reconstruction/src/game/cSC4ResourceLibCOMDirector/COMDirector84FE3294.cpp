@@ -1,5 +1,5 @@
 
-// A game COM director (director ID 0x84FE3294; name not known): twenty-five
+// A game COM director (director ID 0x84FE3294): twenty-five
 // class factories (the window classes built on 0x00687C20 are still in the
 // scaffold); on start it registers one system service and adds its hooks.
 #include "GZCOMDirectorSupport.h"
@@ -430,7 +430,7 @@ bool cCOMDirector84FE3294::OnStart(cIGZCOM *com)
 }
 
 #pragma code_seg(".text$00664B60")
-cRZCOMDllDirector *GetCOMDirector84FE3294()
+cRZCOMDllDirector *GetSC4ResourceLibCOMDirector()
 {
 	static cCOMDirector84FE3294 sDirector;
 	return &sDirector;

@@ -159,10 +159,10 @@ struct G133V_0066DE90 {
   virtual void d145();
   virtual void F248(int x);
   G133B_0066DE90 *p;
-  void Kill(int a);
+  void KillSelf(int a);
 };
 #pragma code_seg(".text$0066DE90")
-void G133V_0066DE90::Kill(int a)
+void G133V_0066DE90::KillSelf(int a)
 {
     if (F10C(0x1000)) p->Send(15, this, a);
     else F248(F2C(1, this, 0, 0));

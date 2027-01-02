@@ -13,10 +13,10 @@ struct Obj_6837D0_006837D0 : I0_6837D0_006837D0, cRZRefCount_6837D0_006837D0 {
 struct P_6837D0_006837D0 {
     int pad[3];
     X_6837D0_006837D0 x;
-    bool Create(I0_6837D0_006837D0 **out);
+    bool Clone(I0_6837D0_006837D0 **out);
 };
 #pragma code_seg(".text$006837D0")
-bool P_6837D0_006837D0::Create(I0_6837D0_006837D0 **out)
+bool P_6837D0_006837D0::Clone(I0_6837D0_006837D0 **out)
 {
     Obj_6837D0_006837D0 *p = new Obj_6837D0_006837D0(x);
     if (p)

@@ -7,7 +7,7 @@ class cLineReader_0067E0B0
 {
 public:
 	bool ReadLine(const char **first, const char **last);   // 0x0067C240
-	bool ReadKeyAndValue(cRZString &key, cRZString &value);
+	bool GetDataEntry(cRZString &key, cRZString &value);
 };
 
 inline const char *Find_0067E0B0(const char *first, const char *last, char value)
@@ -17,7 +17,7 @@ inline const char *Find_0067E0B0(const char *first, const char *last, char value
 
 #pragma code_seg(".text$0067E0B0")
 // Splits the next line at the first '='.
-bool cLineReader_0067E0B0::ReadKeyAndValue(cRZString &key, cRZString &value)
+bool cLineReader_0067E0B0::GetDataEntry(cRZString &key, cRZString &value)
 {
 	const char *first, *last;
 	{

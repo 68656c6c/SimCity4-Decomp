@@ -14,12 +14,12 @@ struct Macro
 {
 	char pad_0x00[0x14];   // TODO(layout): members not used here
 	std::vector<cRZString> parameters;   // 0x14: the names of the parameters
-	void Expand(cRZString &text, const std::vector<cRZString> &arguments);
+	void SubstituteParams(cRZString &text, const std::vector<cRZString> &arguments);
 };
 
 #pragma code_seg(".text$00678000")
 // Replaces every parameter reference ("$name" or "${name}") in the text with the argument of the same index.
-void Macro::Expand(cRZString &text, const std::vector<cRZString> &arguments)
+void Macro::SubstituteParams(cRZString &text, const std::vector<cRZString> &arguments)
 {
 	cRZString result;
 	uint32_t pos = 0;

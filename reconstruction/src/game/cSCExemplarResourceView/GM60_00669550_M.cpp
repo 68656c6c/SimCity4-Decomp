@@ -3,10 +3,10 @@ struct G60_P_00669550 { virtual void p0(); virtual void p1(); virtual void p2();
 struct G60_00669550 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void Changed();
 	char unknown_0x04[8]; int a, b, c;
-	void Set(const G60_V3_00669550 *v);
+	void SetKeyToView(const G60_V3_00669550 *v);
 };
 #pragma code_seg(".text$00669550")
-void G60_00669550::Set(const G60_V3_00669550 *v)
+void G60_00669550::SetKeyToView(const G60_V3_00669550 *v)
 {
 	if (a != v->a || b != v->b || c != v->c)
 		Changed();

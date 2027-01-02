@@ -116,7 +116,7 @@ std::string operator+(const std::string &left, const char *right);   // 0x41E270
 int ParseInteger_006866E0(const char *text);                   // 0x90FE93
 
 #pragma code_seg(".text$006866E0")
-void RegisterTypesFromIni_006866E0(const cRZString &key, const cRZString &value, cSCResourceCatalogView_006866E0 *catalog)
+void registerTypesFromIni(const cRZString &key, const cRZString &value, cSCResourceCatalogView_006866E0 *catalog)
 {
 	tResourceViewType_006866E0 viewType;
 	cRZString remainder(value);

@@ -25,12 +25,12 @@ struct T {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30();
-    virtual void Close(int); void Run(); 
+    virtual void Close(int); void addKey(); 
     char unknown_0x04[0xf4]; int field_0xf8; int field_0xfc; int field_0x100; Sink_00684280 *field_0x104; char unknown_0x108[0x15];
     char field_0x11d;
 };
 #pragma code_seg(".text$00684280")
-void T::Run()
+void T::addKey()
 {
     T* self = this;
     Var_00684280 out_s1;

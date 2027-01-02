@@ -262,7 +262,7 @@ __forceinline bool Eq14_0067AAF0(const StrB14_0067AAF0* s, const char* p)
     return (unsigned int)(s->e - s->b) == len && memcmp(s->b, p, len) == 0;
 }
 #pragma code_seg(".text$0067AAF0")
-int __cdecl ParseEnum14_0067AAF0(N14_0067AAF0* n, Ent14_0067AAF0* table, Ent14_0067AAF0* table2)
+int __cdecl ParseEnum(N14_0067AAF0* n, Ent14_0067AAF0* table, Ent14_0067AAF0* table2)
 {
     for (; table->name; table++)
     {

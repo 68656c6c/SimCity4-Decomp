@@ -24,7 +24,7 @@ struct O15Wcm_0066E9F0 {
     virtual O15Win_0066E9F0* Create(int, int, void*, void*, int, int); };
 O15Wcm_0066E9F0* __cdecl O15WCM_0066E9F0();
 #pragma code_seg(".text$0066E9F0")
-void __cdecl O15Create_0066E9F0(O15Win_0066E9F0** out, unsigned inst, unsigned grp, int id, void* text)
+void __cdecl createButton(O15Win_0066E9F0** out, unsigned inst, unsigned grp, int id, void* text)
 {
     O15Buf_0066E9F0 buf;
     buf.Ctor(0);

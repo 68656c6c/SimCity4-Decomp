@@ -132,7 +132,7 @@ typedef std::vector<int> tIndexList;
 
 int ArgumentToInt(const cRZString &argument);               // 0x0067BC00
 float ArgumentToFloat(const cRZString &argument);           // 0x0067BBA0
-cRZColorF ArgumentToColor(const cRZString &argument);       // 0x0067BE90
+cRZColorF ParseColorAlpha(const cRZString &argument);       // 0x0067BE90
 cS3DVector3 ArgumentToVector(const cRZString &argument);    // 0x0067C060
 void FloatToArgument(double value, cRZString &argument);    // 0x00679E00
 // looks for the switch and returns the indices of its values
@@ -191,7 +191,7 @@ void cSetCommand::Parse(const tArgumentList *arguments, cCommandParser *parser)
 	}
 	else if (command == setCommandNames_00677510[2])
 	{
-		cRZColorF color = ArgumentToColor(value);
+		cRZColorF color = ParseColorAlpha(value);
 		if (FindSwitch(&indices, arguments, "scale", 1))
 		{
 			float scale = ArgumentToFloat((*arguments)[indices[0]]);
@@ -201,7 +201,7 @@ void cSetCommand::Parse(const tArgumentList *arguments, cCommandParser *parser)
 		}
 		if (FindSwitch(&indices, arguments, "mult", 1))
 		{
-			cRZColorF factor = ArgumentToColor((*arguments)[indices[0]]);
+			cRZColorF factor = ParseColorAlpha((*arguments)[indices[0]]);
 			color.a = color.a * factor.a;
 			color.r = color.r * factor.r;
 			color.g = color.g * factor.g;
@@ -209,7 +209,7 @@ void cSetCommand::Parse(const tArgumentList *arguments, cCommandParser *parser)
 		}
 		if (FindSwitch(&indices, arguments, "add", 1))
 		{
-			cRZColorF offset = ArgumentToColor((*arguments)[indices[0]]);
+			cRZColorF offset = ParseColorAlpha((*arguments)[indices[0]]);
 			color.a += offset.a;
 			color.r += offset.r;
 			color.g += offset.g;

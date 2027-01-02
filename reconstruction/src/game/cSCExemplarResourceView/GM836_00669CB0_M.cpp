@@ -13,9 +13,9 @@ struct Obj836a { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void 
 struct This836a {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual Q836a *M18(); char unknown_0x04[0xe8]; int fec; void Sel(); void assignCohort_00669b90(void *o); };
+    virtual Q836a *M18(); char unknown_0x04[0xe8]; int fec; void selectAndAssignCohort(); void assignCohort_00669b90(void *o); };
 #pragma code_seg(".text$00669CB0")
-void This836a::Sel()
+void This836a::selectAndAssignCohort()
 {
 	unsigned key[3];
 	char ok;

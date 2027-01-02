@@ -60,7 +60,7 @@ __forceinline void DestroyString_00672670(StringObject_00672670 *t) {
 }
 struct ScopedString_00672670 : StringObject_00672670 { ~ScopedString_00672670() { DestroyString_00672670(this); } };
 #pragma code_seg(".text$00672670")
-void PropertiesSectionCallback_00672670(SectionLine_00672670 *key, StringObject_00672670 *value)
+void propertiesSectionCallback(SectionLine_00672670 *key, StringObject_00672670 *value)
 {
   PropertyInfo_00672670 info;
   char tag;

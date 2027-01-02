@@ -24,7 +24,7 @@ unsigned int  CreateInstance_0067D820(int arg1, unsigned int arg2, unsigned int 
 unsigned int  FUN_0067d8d0(int arg1, unsigned int arg2, unsigned int *arg3);
 void __fastcall FUN_0067da00(int arg1, int _edx, int *arg2, unsigned int arg3);
 void __fastcall FUN_0067dce0(int arg1, int _edx, int *arg2, unsigned int arg3);
-unsigned int  FUN_00680890();
+unsigned int  GZCOM_nSCRes_cFileParserCLSID();
 uint __fastcall FUN_006808d0(int arg1, int _edx, int *arg2);
 unsigned char __fastcall FUN_00680920(int arg1);
 void __fastcall SetParser_00680930(int arg1, int _edx, int arg2);
@@ -151,7 +151,7 @@ LAB_00679cf2:
 }
 
 #pragma code_seg(".text$00680890")
-unsigned int  FUN_00680890()
+unsigned int  GZCOM_nSCRes_cFileParserCLSID()
 {
   return 0x5cf9459a;
 }

@@ -228,10 +228,10 @@ struct G225_00687960 {
     virtual void V40();
     virtual int F41();
     virtual int F42();
-    void Run();
+    void AddBackgroundFillControl();
 };
 #pragma code_seg(".text$00687960")
-void G225_00687960::Run()
+void G225_00687960::AddBackgroundFillControl()
 {
     G225B_00687960* b = 0;
     if (G225F_0090ddf1()->Get(0xc2afa76e, 0xc2afa76f, &b)) {

@@ -7,10 +7,10 @@ struct G152P_006857E0 {
 };
 struct G152V_006857E0 {
     char unknown_0x00[0x110]; G152P_006857E0 *p;
-    bool Get(G152R_006857E0 *out);
+    bool GetSelectedKey(G152R_006857E0 *out);
 };
 #pragma code_seg(".text$006857E0")
-bool G152V_006857E0::Get(G152R_006857E0 *out)
+bool G152V_006857E0::GetSelectedKey(G152R_006857E0 *out)
 {
     int a, b;
     p->G1(&b, &a);
