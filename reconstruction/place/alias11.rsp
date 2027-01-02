@@ -1,5 +1,3 @@
-"/alternatename:?Base99ccf0@cSC4WinLoadHeightField_0079D740@@QAE_NPAUG223Msg_0079D740@@@Z=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
-"/alternatename:?Base@@YG_NIPAPAX@Z=?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z"
 "/alternatename:?Base@A_DF5_0055DF50@@QAEMXZ=?GetSpeedModifier@cSC4Automaton@@UBEMXZ"
 "/alternatename:?Base@B309_004ADC90@@QAEXXZ=??1gm1282_D5E8@@QAE@XZ"
 "/alternatename:?Base@B309_004F0570@@QAEXXZ=@FUN_005e95c0@4"
@@ -914,3 +912,5 @@
 "/alternatename:?ChildAdd@cIGZWin@@UAE_NPAV1@@Z=?ChildAdd@cGZWin@@UAE_NPAVcIGZWin@@@Z"
 "/alternatename:?ChildDelete@cGZWin_007BE4E0@@UAE_NPAVcIGZWin@@@Z=?ChildDelete@cGZWin@@UAE_NPAVcIGZWin@@@Z"
 "/alternatename:?ChildDeleteAbsolute@cGZWin_007BE4E0@@UAE_NPAVcIGZWin@@@Z=?ChildDeleteAbsolute@cGZWin@@UAE_NPAVcIGZWin@@@Z"
+"/alternatename:?ChildDeleteAll@cGZWin_007BE4E0@@UAE_NXZ=?ChildDeleteAll@cGZWin@@UAE_NXZ"
+"/alternatename:?ChildExists@cGZWin_007BE4E0@@UAE_NPAVcIGZWin@@@Z=?ChildExists@cGZWin@@UAE_NPAVcIGZWin@@@Z"

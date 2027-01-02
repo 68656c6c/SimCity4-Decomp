@@ -2,16 +2,9 @@
 // (flags at +0x34 of that part), and cSC4MySimAgentSimulator factory/helpers.
 #include <vector>
 #include "gzcom.h"
+#include "cSC4Advice.h"
 #define F(T, o) (*(T *)((char *)this + (o)))
 
-class cSC4Advice
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	char pad_0x4[0xc0 - 4];
-};
 struct AdvPrim
 {
 	virtual void pad00() = 0;

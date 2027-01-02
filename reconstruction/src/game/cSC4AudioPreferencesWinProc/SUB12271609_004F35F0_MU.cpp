@@ -436,13 +436,7 @@ struct cResourceKey_004F44C0
 	uint32_t group;
 	uint32_t instance;
 };
-class cSLString_004F44C0 : public cRZString
-{
-public:
-	cSLString_004F44C0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
-};
+// cSLString: 0x00603580
 class cIGZBuffer;
 // Loads an image resource and holds its buffer.
 class cSLBuffer_004F44C0
@@ -685,7 +679,7 @@ __forceinline void cSC4AudioPreferencesWinProc_004F44C0::InsertSongs(int playlis
 			while (first + (row - firstRow) != end && i < 0x1e)
 			{
 				uint8_t exists = AudioFileExists(playlist, first[row - firstRow].fileID);
-				title = cSLString_004F44C0(0x8a635d24, first[row - firstRow].titleID, true);
+				title = cSLString(0x8a635d24, first[row - firstRow].titleID, true);
 				songButton = new cGZWinBtn();
 				songButton->AddRef();
 				songButton->vfn_0x30(4, 0, 0);

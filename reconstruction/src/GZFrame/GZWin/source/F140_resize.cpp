@@ -7,17 +7,9 @@
 #include <new>
 #include "cRZString.h"
 #include "cElemB.h"
+#include "cElemA.h"
 
-struct cElemA
-{
-	uint8_t b0, b1;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemA();   // 0x0076BD20
-};
+// cElemA: 0x0076BD20
 
 struct cElemC
 {

@@ -4837,7 +4837,6 @@ $L8431
 ??0cSLString_004A6CD0@@QAE@II_N@Z
 ??0cSLString_004D0190@@QAE@II_N@Z
 ??0cSLString_004D0EE0_004D0EE0@@QAE@IIH@Z
-??0cSLString_004F44C0@@QAE@II_N@Z
 ??0cSLString_006AC1D0_006AC1D0@@QAE@KK_N@Z
 ??0cSLString_0077DAB0@@QAE@IIH@Z
 ??0cSLWinLocationSaver_0044C320@@QAE@XZ
@@ -6986,7 +6985,6 @@ $L8431
 ??2cRZMessage2Standard_00763450@@SAPAXI@Z
 ??2cRZMessage2Standard_00793400@@SAPAXI@Z
 ??2cRZMessage2Standard_007CBA90@@SAPAXI@Z
-??2cRZVariant@@SAPAXI@Z
 ??2cS3DCamera_004202F0@@SAPAXI@Z
 ??2cS3DModelProcessor_0046F240@@SAPAXI@Z
 ??2cSC4AudioPreferencesWinProc_007AFAA0@@SAPAXI@Z
@@ -55900,17 +55898,9 @@ $L8431
 ?_M_push_back_aux_v@?$deque@UcTileCell_00A6CF00@@V?$allocator@UcTileCell_00A6CF00@@@_STL@@@_STL@@IAEXABUcTileCell_00A6CF00@@@Z
 ?_M_push_back_aux_v@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXABUs12@@@Z
 ?_M_push_back_aux_v@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXABUsInst@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008ECEC0@@V?$allocator@UsInst_008ECEC0@@@_STL@@@_STL@@IAEXABUsInst_008ECEC0@@@Z
 ?_M_push_back_aux_v@?$deque@UsInst_008ED280_008ED280@@V?$allocator@UsInst_008ED280_008ED280@@@_STL@@@_STL@@IAEXABUsInst_008ED280_008ED280@@@Z
 ?_M_push_back_aux_v@?$deque@UsInst_008ED480@@V?$allocator@UsInst_008ED480@@@_STL@@@_STL@@IAEXABUsInst_008ED480@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008ED530@@V?$allocator@UsInst_008ED530@@@_STL@@@_STL@@IAEXABUsInst_008ED530@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008ED7B0@@V?$allocator@UsInst_008ED7B0@@@_STL@@@_STL@@IAEXABUsInst_008ED7B0@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008ED990@@V?$allocator@UsInst_008ED990@@@_STL@@@_STL@@IAEXABUsInst_008ED990@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008EDAD0@@V?$allocator@UsInst_008EDAD0@@@_STL@@@_STL@@IAEXABUsInst_008EDAD0@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008EDB70@@V?$allocator@UsInst_008EDB70@@@_STL@@@_STL@@IAEXABUsInst_008EDB70@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008EDC10@@V?$allocator@UsInst_008EDC10@@@_STL@@@_STL@@IAEXABUsInst_008EDC10@@@Z
 ?_M_push_back_aux_v@?$deque@UsInst_008EE900@@V?$allocator@UsInst_008EE900@@@_STL@@@_STL@@IAEXABUsInst_008EE900@@@Z
-?_M_push_back_aux_v@?$deque@UsInst_008EFEC0@@V?$allocator@UsInst_008EFEC0@@@_STL@@@_STL@@IAEXABUsInst_008EFEC0@@@Z
 ?_M_push_back_aux_v@?$deque@UsMapped_008EBE30@@V?$allocator@UsMapped_008EBE30@@@_STL@@@_STL@@IAEXABUsMapped_008EBE30@@@Z
 ?_M_push_back_aux_v@?$deque@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@V?$allocator@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@_STL@@@_STL@@IAEXABUtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@Z
 ?_M_push_back_aux_v@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@IAEXABV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@Z

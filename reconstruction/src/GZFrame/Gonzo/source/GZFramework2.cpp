@@ -21,13 +21,13 @@
 #include "cIGZCmdLine.h"
 #include "cIGZOStream.h"
 #include "cGZFramework.h"
+#include "cIGZUnknownEnumerator.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
 class cIGZDebugStream;
 class cIGZCmdLine;
-class cIGZUnknownEnumerator;
 class cRZCmdLine;
 class cRZExceptionNotification;
 
@@ -54,12 +54,6 @@ protected:
 // puts the module's path into the command line as its first argument
 // (0x0091479D; name not known)
 void RZSetCommandLineModulePath(cIGZCmdLine &cmdLine, const cIGZString *modulePath);
-
-class cIGZUnknownEnumerator : public cIGZUnknown
-{
-public:
-	virtual void Enumerate(cIGZUnknown *object, cIGZUnknown *context, uint32_t iid) = 0;
-};
 
 // (reversePriority: lowest priority first; the copies are made by appending an
 // empty pointer and assigning the service to it)

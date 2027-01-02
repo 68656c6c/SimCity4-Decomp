@@ -8,6 +8,7 @@
 #include <new>
 #include "gzcom.h"
 #include "cSndValue.h"
+#include "cGZSndMgr.h"
 
 void operator delete(void *p);   // 0x005E5620
 
@@ -26,24 +27,6 @@ struct TNode
 	void *p3;
 	uint32_t key;
 	void *value;
-};
-struct TIter
-{
-	TIter(TNode *x) : n(x) {}
-	TIter(const TIter &o) : n(o.n) {}
-	TNode *n;
-};
-
-template <class T> class cRefA
-{
-public:
-	cRefA() : p(0) {}
-	~cRefA()
-	{
-		if (p)
-			p->Release();
-	}
-	T *p;
 };
 
 struct cRefD

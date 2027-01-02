@@ -7,9 +7,6 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-
-
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
@@ -18,6 +15,7 @@ typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef 
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
+#include "cGZSndMgr.h"
 
 class cIGZService000005A4;
 template <class T, uint32_t iid, uint32_t srv>
@@ -80,7 +78,6 @@ public:
 	virtual void a154(cWinV *w, uint32_t v) = 0;
 	virtual void a155() = 0;
 };
-template <class T> struct cRefHand { cRefHand &Assign(T *); T *p; };
 struct cResP2 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual cISrc *Create(cGuid3 *g, uint32_t id) = 0; };

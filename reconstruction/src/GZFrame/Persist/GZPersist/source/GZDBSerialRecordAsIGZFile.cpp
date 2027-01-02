@@ -2,70 +2,12 @@
 #include "cRZFile.h"
 #include "cIGZDBSerialRecordAsIGZFile.h"
 #include "cIGZPersistDBRecord.h"
+#include "cIGZPersistDBSerialRecord.h"
 // cGZDBSerialRecordAsIGZFile: presents a serial database record as a
 // cIGZFile (vtables 0x00AD8468, cIGZFile part 0x00AD83E8). Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
 // Scion and only declared here. Unlike Scion, the file methods call the
 // serial record's own size and position methods.
-
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-	virtual void GetFields04() = 0;
-	virtual void GetFields05() = 0;
-	virtual void GetFields06() = 0;
-	virtual void GetFields07() = 0;
-	virtual void GetFields08() = 0;
-	virtual void GetFields09() = 0;
-	virtual void GetFields10() = 0;
-	virtual void GetFields11() = 0;
-	virtual void GetFields12() = 0;
-	virtual void GetFields13() = 0;
-	virtual void GetFields14() = 0;
-	virtual void GetFields15() = 0;
-	virtual void GetFields16() = 0;
-	virtual void GetFields17() = 0;
-	virtual void GetFields18() = 0;
-	virtual void GetFields19() = 0;
-	virtual void GetFields20() = 0;
-	virtual void GetFields21() = 0;
-	virtual void GetFields22() = 0;
-	virtual void GetFields23() = 0;
-	virtual void GetFieldString() = 0;
-	virtual void GetFieldResKey() = 0;
-	virtual void GetFieldVariant() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual void SetFields28() = 0;
-	virtual void SetFields29() = 0;
-	virtual void SetFields30() = 0;
-	virtual void SetFields31() = 0;
-	virtual void SetFields32() = 0;
-	virtual void SetFields33() = 0;
-	virtual void SetFields34() = 0;
-	virtual void SetFields35() = 0;
-	virtual void SetFields36() = 0;
-	virtual void SetFields37() = 0;
-	virtual void SetFields38() = 0;
-	virtual void SetFields39() = 0;
-	virtual void SetFields40() = 0;
-	virtual void SetFields41() = 0;
-	virtual void SetFields42() = 0;
-	virtual void SetFields43() = 0;
-	virtual void SetFields44() = 0;
-	virtual void SetFields45() = 0;
-	virtual void SetFields46() = 0;
-	virtual void SetFields47() = 0;
-	virtual void SetFieldString() = 0;
-	virtual void SetFieldResKey() = 0;
-	virtual void SetFieldVariant() = 0;
-	virtual bool SetFieldVoid(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
 
 class cGZDBSerialRecordAsIGZFile : public cIGZDBSerialRecordAsIGZFile, public cIGZFile
 {

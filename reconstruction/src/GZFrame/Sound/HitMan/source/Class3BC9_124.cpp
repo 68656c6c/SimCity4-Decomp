@@ -9,9 +9,10 @@
 #include "gzcom.h"
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cSegCtor.h"
 
 struct LNode { LNode *next; LNode *prev; void *value; };
-struct cSegCtor { cSegCtor(cIGZString *name, uint32_t a, uint32_t b); char d[0x20]; };   // 0x0093A42E
+   // 0x0093A42E
 struct cLB { LNode *head; void Remove(cSegCtor *const &v); };   // 0x009D74D9
 
 class cIEntry { public:

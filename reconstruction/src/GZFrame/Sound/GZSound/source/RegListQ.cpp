@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iterator>
 #include "gzcom.h"
+#include "cGZSndMgr.h"
 
 void operator delete(void *p);   // 0x005E5620
 
@@ -18,12 +19,6 @@ struct TNode
 	void *p3;
 	uint32_t key;
 	void *value;
-};
-struct TIter
-{
-	TIter(TNode *x) : n(x) {}
-	TIter(const TIter &o) : n(o.n) {}
-	TNode *n;
 };
 TNode *TreeInc(TNode *n);   // 0x0040D4C0
 

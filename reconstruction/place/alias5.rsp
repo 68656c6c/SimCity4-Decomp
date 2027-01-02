@@ -431,7 +431,6 @@
 "/alternatename:??0cSLString_004A6CD0@@QAE@II_N@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
 "/alternatename:??0cSLString_004D0190@@QAE@II_N@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
 "/alternatename:??0cSLString_004D0EE0_004D0EE0@@QAE@IIH@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
-"/alternatename:??0cSLString_004F44C0@@QAE@II_N@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
 "/alternatename:??0cSLString_006AC1D0_006AC1D0@@QAE@KK_N@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
 "/alternatename:??0cSLString_0077DAB0@@QAE@IIH@Z=??0cSLString_603580_00603580@@QAE@HHH@Z"
 "/alternatename:??0cSLWinLocationSaver_0044C320@@QAE@XZ=??0gm1256_C603C80@@QAE@XZ"
@@ -968,3 +967,4 @@
 "/alternatename:??1?$cRZSysServPtrGame@VcIGZDrawSystem@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGame@VcIGZDriverUser_0044C320@@$0PKMAOCBJ@$0BKMAOBBK@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGame@VcIGZFontEffects_0044D810@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
+"/alternatename:??1?$cRZSysServPtrGame@VcIGZFontService@@$0GFGLIOPM@$0FGLJAGO@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"

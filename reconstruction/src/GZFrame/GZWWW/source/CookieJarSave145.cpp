@@ -8,6 +8,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "cRZIniFile.h"
 
 extern "C" const char *G_B1613C;
 extern "C" const char *G_B16140;
@@ -16,22 +17,12 @@ extern "C" long __cdecl time(long *t);
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);   // 0x0090F574
 extern "C" const char *G_B16138;
 void CharStringToRZString(const std::string &in, cRZString &out);     // 0x0090FBE5 (cdecl)
-class cRZIniFile
-{
-public:
-	cRZIniFile(const cRZString &path);      // 0x0091CEE3
-	virtual ~cRZIniFile();                  // 0x0091CDE3
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
-	virtual void v7();
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
-	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
-	virtual void v11();
-	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
-private:
-	uint8_t data[0x3c - 4];
-};
+// cRZIniFile: 0x0091CEE3
+// cRZIniFile: 0x0091CDE3
+// cRZIniFile: 0x0091CBB3
+// cRZIniFile: 0x0091C84F
+// cRZIniFile: 0x0091D168
+// cRZIniFile: 0x0091C722
 struct sJarRec
 {
 	std::string name;

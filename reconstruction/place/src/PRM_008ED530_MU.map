@@ -3,4 +3,4 @@ R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ?_M_push_back_aux_v@?$deque@UsInst_008ED530@@V?$allocator@UsInst_008ED530@@@_STL@@@_STL@@IAEXABUsInst_008ED530@@@Z
+R ?_M_push_back_aux_v@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXABUsInst@@@Z

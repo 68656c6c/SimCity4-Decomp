@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include "cISC4City.h"
+#include "cRZVariant.h"
 typedef unsigned int uint32_t;
 
 // codegen-only: novtable, the binary has no vtable store for the interface bases
@@ -344,14 +345,8 @@ public:
 	virtual void vfn_0x24();
 	virtual void* HiddenPause();   // 0x28
 };
-class cRZVariant
-{
-public:
-	void* vtable;
-	int pad_0x04[4];
-	cRZVariant(void* value);                 // 0x00915CB7
-	static void* operator new(uint32_t size);   // 0x005E55E0
-};
+// cRZVariant: 0x00915CB7
+// cRZVariant: 0x005E55E0
 extern cISC4City* DAT_00b43cec;
 extern cISC4Simulator* DAT_00b43d5c;
 cIGZCOM* RZGetFramework_COM();                 // 0x0090DDF1

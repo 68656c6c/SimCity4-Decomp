@@ -11,6 +11,7 @@
 #include "cRZFile.h"
 #include "tHashIterator.h"
 #include "cIGZDBSegmentPackedFile.h"
+#include "tMapIterator.h"
 
 typedef void *HANDLE;
 
@@ -52,11 +53,6 @@ class tRecordIndex
 {
 public:
 	tRecordDataInfo *Find(const KeyTGI &key);   // 0x0096EEA9
-};
-
-struct tMapIterator
-{
-	void *node;
 };
 
 inline bool operator!=(const tMapIterator &a, const tMapIterator &b)

@@ -7475,3 +7475,12 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	004FD2A0	cSC4Airplane_004FD2A0::SetCallNumber	cSC4Airplane::SetCallNumber	cSC4Airplane::SetCallNumber	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006FEA50	cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForSchools	cSC4ResidentialSimulator::GetGlobalAutoBudgetForSchools	cSC4ResidentialSimulator::GetGlobalAutoBudgetForSchools	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006FEA70	cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForHospitals	cSC4ResidentialSimulator::GetGlobalAutoBudgetForHospitals	cSC4ResidentialSimulator::GetGlobalAutoBudgetForHospitals	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	008EC190	cAsm_008EC190::EmitOp	cAsm::EmitOp		nothing	none		4.cf51.3
+2027-01-02	008ECEC0	cAsm_008ECEC0::MovRI	cAsm::MovRI		nothing	none		4.cf51.3
+2027-01-02	008ED530	cAsm_008ED530::Op3RR_8ED530	cAsm::Op3RR_8ED530		nothing	none		4.cf51.3
+2027-01-02	008ED7B0	cAsm_008ED7B0::Cmp16RR	cAsm::Cmp16RR		nothing	none		4.cf51.3
+2027-01-02	008ED990	cAsm_008ED990::Op2bRR_8ED990	cAsm::Op2bRR_8ED990		nothing	none		4.cf51.3
+2027-01-02	008EDAD0	cAsm_008EDAD0::OpC1RI	cAsm::OpC1RI		nothing	none		4.cf51.3
+2027-01-02	008EDB70	cAsm_008EDB70::OpC1RI_8EDB70	cAsm::OpC1RI_8EDB70		nothing	none		4.cf51.3
+2027-01-02	008EDC10	cAsm_008EDC10::OpC1RI_8EDC10	cAsm::OpC1RI_8EDC10		nothing	none		4.cf51.3
+2027-01-02	008EFEC0	cAsm_008EFEC0::MmxMaskmovq	cAsm::MmxMaskmovq		nothing	none		4.cf51.3

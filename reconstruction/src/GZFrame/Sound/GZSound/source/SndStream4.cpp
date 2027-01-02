@@ -3,6 +3,7 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cISink.h"
+#include "cGZSndMgr.h"
 
 class cIOut : public cIGZUnknown
 {
@@ -11,11 +12,7 @@ public:
 	virtual void Sig5();    // +0x14
 };
 
-template <class T> struct cRefHand
-{
-	cRefHand &Assign(T *q);   // 0x005447B0
-	T *p;
-};
+// cRefHand: 0x005447B0
 template <class T> struct cRefHand2
 {
 	cRefHand2 &Assign(T *q);   // 0x0094909A

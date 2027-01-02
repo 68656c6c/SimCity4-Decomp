@@ -3,6 +3,7 @@
 // one or two slots of its target interface with fixed interface ids.
 #include <list>
 #include "gzcom.h"
+#include "cGZSndMgr.h"
 
 class cITarget
 {
@@ -184,13 +185,7 @@ struct TNode
 	uint32_t key;
 	void *value;
 };
-struct Tree
-{
-	TNode *header;
-	uint32_t count;
-	uint32_t pad;
-	TNode *Find(const uint32_t &key);   // 0x0098129C
-};
+// Tree: 0x0098129C
 
 class cRegTable
 {

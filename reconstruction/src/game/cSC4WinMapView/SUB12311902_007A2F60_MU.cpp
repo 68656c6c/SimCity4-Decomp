@@ -8,14 +8,8 @@
 #include "cISC4City.h"
 #include "cISTETerrain.h"
 #include "cIGZWin.h"
+#include "cIGZBuffer.h"
 
-struct cGZBufferColorType
-{
-	int type;
-	int bitsPerPixel;
-	cGZBufferColorType(int colorType, int bits) : type(colorType), bitsPerPixel(bits) {}
-	cGZBufferColorType(const cGZBufferColorType &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
-};
 struct cCell
 {
 	int row, column;
@@ -83,19 +77,6 @@ typedef cGameVector<cGameVector<int16_t> > tSint16Grid;
 typedef cSC4SimGrid<float> cFloatMap;
 typedef cGameVector<cGameVector<float> > tFloatGrid;
 
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int width, int height, cGZBufferColorType colorType);   // 0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);   // 0x18
-	virtual bool Unlock(uint32_t flags);   // 0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cGZBufferColorType GetColorType();   // 0x3c
-	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void Fill(uint32_t color, int flags);   // 0x48
-};
 class cGZWin
 {
 public:
