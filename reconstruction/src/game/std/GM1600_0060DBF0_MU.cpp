@@ -4,9 +4,9 @@
 struct O_Obj_0060DBF0 { virtual void vfn_0x0(); virtual void AddRef(); };
 typedef std::set<O_Obj_0060DBF0*> O_Set_0060DBF0;
 typedef std::hash_map<unsigned long, std::vector<O_Obj_0060DBF0*> > O_M_0060DBF0;
-struct O_This_0060DBF0 { char unknown_0x00[0x20]; O_M_0060DBF0 tbl; void Collect(O_Set_0060DBF0* s); };
+struct O_This_0060DBF0 { char unknown_0x00[0x20]; O_M_0060DBF0 tbl; void GetNetworkLotConfigurationSet(O_Set_0060DBF0* s); };
 #pragma code_seg(".text$0060DBF0")
-void O_This_0060DBF0::Collect(O_Set_0060DBF0* s)
+void O_This_0060DBF0::GetNetworkLotConfigurationSet(O_Set_0060DBF0* s)
 {
     s->clear();
 

@@ -15,10 +15,10 @@ struct Elem_00633FA0 { char Find(Query_00633FA0* q, RecVec_00633FA0** out); };
 struct Entry_00633FA0 { char pad_u1[0x24]; Elem_00633FA0** b; Elem_00633FA0** e; char pad_0x2c[0x114 - 0x2c]; };
 extern Entry_00633FA0 g_b452c8_00633FA0[];
 struct Tool_00633FA0 {
-    char FUN_00633fa0(Pos_00633FA0* pos, int dir, int* outV, unsigned char* outLo, unsigned char* outHi);
+    char SolveMultiTypeSeparation(Pos_00633FA0* pos, int dir, int* outV, unsigned char* outLo, unsigned char* outHi);
 };
 #pragma code_seg(".text$00633FA0")
-char Tool_00633FA0::FUN_00633fa0(Pos_00633FA0* pos, int dir, int* outV, unsigned char* outLo, unsigned char* outHi)
+char Tool_00633FA0::SolveMultiTypeSeparation(Pos_00633FA0* pos, int dir, int* outV, unsigned char* outLo, unsigned char* outHi)
 {
     Entry_00633FA0* en = &g_b452c8_00633FA0[dir];
     int n = en->e - en->b;

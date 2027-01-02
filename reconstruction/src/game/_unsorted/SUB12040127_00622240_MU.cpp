@@ -18,7 +18,7 @@ public:
 typedef std::basic_string<unsigned short> WStr_00622240_00622240;
 void __cdecl FUN_0090fbe5_00622240(const std::string&, ZRS_00622240_00622240&);
 #pragma code_seg(".text$00622240")
-bool FUN_00622240_00622240(SFile_00622240* f, SOut_00622240* out)
+bool ReadLine(SFile_00622240* f, SOut_00622240* out)
 {
     bool result = false;
     bool isOpen = f->IsOpen();

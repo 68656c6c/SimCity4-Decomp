@@ -4,7 +4,7 @@ struct G93Occ_006056D0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 bool __cdecl F5FD480_93(G93C_006056D0 *c, unsigned id, int *out);
 void __cdecl F5FE3C0_93(G93C_006056D0 *c, unsigned id, int v);
 #pragma code_seg(".text$006056D0")
-int __cdecl G93_006056D0(G93Occ_006056D0 *o)
+int __cdecl RemoveCrewFromNetworkOccupant(G93Occ_006056D0 *o)
 {
   int v = 0;
   G93C_006056D0 *c = o->Mid()->Get();

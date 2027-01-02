@@ -6,10 +6,10 @@ struct G182W_0064DAE0 {
 	G182E_0064DAE0* first;
 	G182E_0064DAE0* last;
 	void Break_0064A560(G182E_0064DAE0* e, int d);
-	void Break(int d);
+	void BreakAllConnectionsAtDestination(int d);
 };
 #pragma code_seg(".text$0064DAE0")
-void G182W_0064DAE0::Break(int d)
+void G182W_0064DAE0::BreakAllConnectionsAtDestination(int d)
 {
 	G182E_0064DAE0* e = first;
 	G182E_0064DAE0* end = last;

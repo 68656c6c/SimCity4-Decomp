@@ -25,13 +25,13 @@ struct G221_00619550 {
     char _4[0xac - 4];
     float u0, v0; char pad_u1[0x10]; float u1, v1; char pad_u2[0x10]; float u2, v2; char pad_u3[0x10]; float u3, v3;
     char pad_0xfc[8]; uchar rot;
-    void SetTC(uchar r);
+    void SetTextureCoordinates(uchar r);
     void DrawOneWayArrow(Ctx* ctx, char two, void* state, uchar m);
 };
 extern float DAT_00aa7d98[4], DAT_00aa7d88[4];
 #define SW(X, Y) { float t = X; *(int *)&X = *(int *)&Y; Y = t; }
 #pragma code_seg(".text$00619550")
-void G221_00619550::SetTC(uchar r)
+void G221_00619550::SetTextureCoordinates(uchar r)
 {
     unsigned char m = r & 3;
     unsigned i = m;
@@ -111,7 +111,7 @@ void G221_00619550::DrawOneWayArrow(Ctx* ctx, char two, void* state, uchar m)
     }
     ctx->FUN_007d4530(DAT_00b45260);
     ctx->FUN_007d4070(**t, 0);
-    SetTC(r);
+    SetTextureCoordinates(r);
     char* idx = Has(0x1000000) ? DAT_00aa7d34 : DAT_00aa7d28;
     if (Has(0x2000000))
     {
@@ -137,6 +137,6 @@ void G221_00619550::DrawOneWayArrow(Ctx* ctx, char two, void* state, uchar m)
         ctx->FUN_007d4530(state);
     }
     ctx->FUN_007d4530(state);
-    SetTC(rot);
+    SetTextureCoordinates(rot);
 }
 #pragma code_seg()

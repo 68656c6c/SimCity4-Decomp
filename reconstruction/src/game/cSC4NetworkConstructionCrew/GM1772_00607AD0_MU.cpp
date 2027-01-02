@@ -25,11 +25,11 @@ struct NCC879_00607AD0 {
     void Place_00607AD0(Occ879_00607AD0*, Occ879_00607AD0*, void*, unsigned char);
     void Destroy(void*);
     void Send_00607AD0(unsigned, int, int, int);
-    bool MoveNext(Crew879_00607AD0* c);
+    bool MoveConstructionCrewToNextCell(Crew879_00607AD0* c);
     void SendA_00607AD0(Occ879_00607AD0 *const &o) { Send_00607AD0(0xa9f10e45, o->f48(), 0, o->f12()); }
 };
 #pragma code_seg(".text$00607AD0")
-bool NCC879_00607AD0::MoveNext(Crew879_00607AD0* c)
+bool NCC879_00607AD0::MoveConstructionCrewToNextCell(Crew879_00607AD0* c)
 {
     bool r = false;
     Occ879_00607AD0* const old = c->x8;

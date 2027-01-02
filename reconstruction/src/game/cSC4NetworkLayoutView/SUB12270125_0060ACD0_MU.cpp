@@ -126,7 +126,7 @@ struct cQuadVertex_0060ACD0
 class cSC4NetworkQuadBuilder_0060ACD0
 {
 public:
-	void Build();
+	void RebuildMap();
 
 private:
 	char pad_0x00[0x0c];
@@ -157,7 +157,7 @@ inline float GetSurfaceHeight_0060ACD0(cISTETerrain *terrain, uint32_t x, uint32
 }
 
 #pragma code_seg(".text$0060ACD0")
-void cSC4NetworkQuadBuilder_0060ACD0::Build()
+void cSC4NetworkQuadBuilder_0060ACD0::RebuildMap()
 {
 	uint32_t x, z;
 	OccupantList_0060ACD0 occupants;

@@ -6,10 +6,10 @@ struct G141A_0063B130 { unsigned k; int dx, dy; };
 extern G141M_0063B130 DAT_00b452b0;
 struct G141T_0063B130 {
     G141C_0063B130* Cell(unsigned key);
-    void Mark(G141A_0063B130* a, char f);
+    void MarkIntersection(G141A_0063B130* a, char f);
 };
 #pragma code_seg(".text$0063B130")
-void G141T_0063B130::Mark(G141A_0063B130* a, char f)
+void G141T_0063B130::MarkIntersection(G141A_0063B130* a, char f)
 {
     unsigned key = a->k;
     G141R_0063B130& r = DAT_00b452b0.Get(&key);

@@ -10,10 +10,10 @@ struct G179_C_0060F980 {
   virtual int P(int a, int b); virtual int Q(int a, int b);
   void F510(int a, int b, G179_Y_0060F980* y);
   void F2D0(G179_Y_0060F980* y, int a, int b, int c, int d);
-  void Run(int a, int b);
+  void UpdateRoadsInCell(int a, int b);
 };
 #pragma code_seg(".text$0060F980")
-void G179_C_0060F980::Run(int a, int b)
+void G179_C_0060F980::UpdateRoadsInCell(int a, int b)
 {
   G179_Y_0060F980* y = DAT_00b43cec->Sub()->Get(a, b, 0x1f4f, 1);
   if (y) {

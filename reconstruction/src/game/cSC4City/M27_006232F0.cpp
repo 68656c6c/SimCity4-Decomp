@@ -1,6 +1,6 @@
 unsigned char  FUN_006232f0();
 unsigned int __fastcall FUN_00623b70(int arg1);
-double __fastcall FUN_00623b90(int arg1);
+double __fastcall GetBridgeAltitudeOverride(int arg1);
 void __fastcall FUN_00624f70(int arg1);
 void __fastcall FUN_0062be40(int *arg1);
 void __fastcall FUN_0062bf20(int *arg1);
@@ -24,7 +24,7 @@ unsigned int __fastcall FUN_00623b70(int arg1)
 }
 
 #pragma code_seg(".text$00623B90")
-double __fastcall FUN_00623b90(int arg1)
+double __fastcall GetBridgeAltitudeOverride(int arg1)
 {
   return (double)*(float *)(arg1 + 0x204);
 }

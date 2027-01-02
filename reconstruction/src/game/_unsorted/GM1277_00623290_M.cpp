@@ -6,13 +6,13 @@ typedef int code();
 /* mac: cSC4NetworkPreview::SetVertexPositions (mac 004cae48, fp) */
 
 struct gm1277_Sec_623 { virtual void s0(); };
-struct gm1277_A_623 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
+struct gm1277_A_623 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
 struct gm1277_B_623 : gm1277_A_623, gm1277_Sec_623 {
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
     void AddRef();
 };
 #pragma code_seg(".text$00623290")
-bool gm1277_B_623::QI(unsigned id, void **out)
+bool gm1277_B_623::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 1:

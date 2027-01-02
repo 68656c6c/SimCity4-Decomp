@@ -1,7 +1,7 @@
 typedef unsigned char byte;
 unsigned int __fastcall FUN_00605020(unsigned int arg1, int _edx, byte arg2);
 unsigned char  StaticShutdown_00605640();
-unsigned int  FUN_0060a7c0();
+unsigned int  GZCOM_cSC4NetworkLayoutCustomViewCLSID();
 unsigned int  FUN_0060c720();
 int FUN_00604ca0(...);
 int FUN_0061e300(...);
@@ -27,7 +27,7 @@ unsigned char  StaticShutdown_00605640()
 }
 
 #pragma code_seg(".text$0060A7C0")
-unsigned int  FUN_0060a7c0()
+unsigned int  GZCOM_cSC4NetworkLayoutCustomViewCLSID()
 {
   return 0x4b8ea424;
 }

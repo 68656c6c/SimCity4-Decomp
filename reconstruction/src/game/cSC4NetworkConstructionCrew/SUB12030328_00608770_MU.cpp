@@ -58,10 +58,10 @@ struct G2Crew_00608770
     void Init(G2CD_00608770 *d);
     void Particle_00608770(G2CD_00608770 *d);
     void Create(int a, int b, std::list<G2Occ_00608770 *> *l);
-    void Begin();
+    void BeginConstruction();
 };
 #pragma code_seg(".text$00608770")
-void G2Crew_00608770::Begin()
+void G2Crew_00608770::BeginConstruction()
 {
     int n = segs.size() + 1;
     int c = segs.size();

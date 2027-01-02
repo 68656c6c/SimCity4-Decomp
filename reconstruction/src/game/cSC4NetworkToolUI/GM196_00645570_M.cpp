@@ -9,10 +9,10 @@ extern G196G_00645570 *DAT_00b43cec;
 struct G196A_00645570 {
     char unknown_0x00[0x14]; G196P1_00645570 *p1; char p1x[4]; G196P2_00645570 *p2; char p2x[5]; bool f25, f26, f27; char p3; bool f29; char pad_0x2a[0x130-0x2a];
     G196H_00645570 *h;
-    void Abort();
+    void AbortPlacement();
 };
 #pragma code_seg(".text$00645570")
-void G196A_00645570::Abort()
+void G196A_00645570::AbortPlacement()
 {
     if (f25) {
         G196H_00645570 *hh = h;

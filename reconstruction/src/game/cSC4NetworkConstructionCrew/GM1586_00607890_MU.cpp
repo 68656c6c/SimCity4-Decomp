@@ -27,10 +27,10 @@ struct G1519NCC_00607890_00607890 {
     void CreateAutomata_00607890(G1519Cr_00607890_00607890 *c);
     void Send_00607890(unsigned msg, void *a, unsigned b, unsigned c);
     void PlaceLeadVehicle_00607890(std::list<G1519Ob_00607890_00607890 *> *l, G1519Ob_00607890_00607890 *o, int *p, bool b);
-    void CreateCrewEffect(G1519Cr_00607890_00607890 *c);
+    void CreateConstructionCrewParticleEffect(G1519Cr_00607890_00607890 *c);
 };
 #pragma code_seg(".text$00607890")
-void G1519NCC_00607890_00607890::CreateCrewEffect(G1519Cr_00607890_00607890 *c)
+void G1519NCC_00607890_00607890::CreateConstructionCrewParticleEffect(G1519Cr_00607890_00607890 *c)
 {
     if (!c->vehicles.empty())
     {

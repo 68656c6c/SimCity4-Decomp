@@ -22,7 +22,7 @@ struct Info {
 };
 #define DEG 0.017453292f
 #pragma code_seg(".text$0063CBE0")
-static __declspec(noinline) bool LoadInfo_0063CBE0(Info* info, uint instance)
+static __declspec(noinline) bool LoadPlacementParams(Info* info, uint instance)
 {
     ResKey_0063CBE0 key;
     key.type = 0x6534284a;
@@ -104,7 +104,7 @@ struct S0063D460_0063CBE0 { char unknown_0x00[0x50]; Info info; char unknown_0xf
 #pragma code_seg(".text$0063D460")
 void S0063D460_0063CBE0::F(int x)
 {
-    LoadInfo_0063CBE0(&info, x);
+    LoadPlacementParams(&info, x);
     f100 = (float)tan(info.a[0]) * K_a8d45c;
     f104 = f100 * K_aa8c50_0063CBE0;
     f108 = (float)tan(info.a[2]) * K_a8d45c;

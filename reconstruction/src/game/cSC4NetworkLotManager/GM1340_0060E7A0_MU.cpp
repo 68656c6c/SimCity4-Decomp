@@ -6,10 +6,10 @@ struct G122L_0060E7A0_0060E7A0 {
 struct G122M_0060E7A0_0060E7A0 { std::vector<unsigned long> &At_0060E3C0(const unsigned &k); };
 struct G122_0060E7A0_0060E7A0 {
 	char unknown_0x00[0x20]; G122M_0060E7A0_0060E7A0 m;
-	void Add(G122L_0060E7A0_0060E7A0 *l);
+	void AddLotConfiguration(G122L_0060E7A0_0060E7A0 *l);
 };
 #pragma code_seg(".text$0060E7A0")
-void G122_0060E7A0_0060E7A0::Add(G122L_0060E7A0_0060E7A0 *l)
+void G122_0060E7A0_0060E7A0::AddLotConfiguration(G122L_0060E7A0_0060E7A0 *l)
 {
 	l->AddRef();
 	unsigned k = l->Key();

@@ -9,11 +9,11 @@ public:
     char pad_0xc4[0xf4 - 0xc4];
     Seg_0064C470 segs[2];        // +0xf4
     void Fn_0064c2c0_0064C470(int a, int b, Seg_0064C470* s);
-    void FUN_0064c470();
+    void CreateWalls();
 };
 
 #pragma code_seg(".text$0064C470")
-void C64C_0064C470::FUN_0064c470()
+void C64C_0064C470::CreateWalls()
 {
     for (int k = 0; k < 2; k++) {
         char flag;

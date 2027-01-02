@@ -5,11 +5,11 @@ struct cThing_006493A0
     uint8_t pad0[0x55];
     uint8_t field;
 
-    void SetByte(uint8_t v);
+    void SetPreview(uint8_t v);
 };
 
 #pragma code_seg(".text$006493A0")
-void cThing_006493A0::SetByte(uint8_t v)
+void cThing_006493A0::SetPreview(uint8_t v)
 {
     field = v;
 }

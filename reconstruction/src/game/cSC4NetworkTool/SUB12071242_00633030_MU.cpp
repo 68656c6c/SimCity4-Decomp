@@ -6,12 +6,12 @@
 struct Occ_00633030 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual char f8(unsigned); V1 V1 V1 virtual int f12(); V4 virtual char f17(); V4 virtual char f22(int); V4 V4 V1 V1 V1 virtual void f34(void*); V1 V1 V1 virtual int f38(int); V16 V4 V4 V4 V1 V1 virtual char f69(); };
 struct Info {
   int x,z,v8; Occ_00633030* occ; char b10; int i14; int arr[13]; int i4c; char b50,b51,b52,b53,b54,b55,b56,b57; int q58[4]; int r[8]; int s[8]; int c0,c1,c2,c3; int e;
-  void FUN_00647850(); char FUN_00647830(); Info* FUN_00632d50(Info*);
+  void FUN_00647850(); char RecomputeEdgesFromAllTypes(); Info* FUN_00632d50(Info*);
 };
 struct Cache_00633030 { Info* FUN_00647e10(unsigned); };
-struct Tool_00633030 { char pad_u1[0x1c]; Cache_00633030 c; char pad_0x1d[0x248-0x1d]; int w; char pad_0x24c[0x364-0x24c]; int a364; Info* FUN_00633030(unsigned cell); char FUN_00624b70_00633030(int,int,int,Occ_00633030**); };
+struct Tool_00633030 { char pad_u1[0x1c]; Cache_00633030 c; char pad_0x1d[0x248-0x1d]; int w; char pad_0x24c[0x364-0x24c]; int a364; Info* ComputeAndStoreCellInfo(unsigned cell); char FUN_00624b70_00633030(int,int,int,Occ_00633030**); };
 #pragma code_seg(".text$00633030")
-Info* Tool_00633030::FUN_00633030(unsigned cell)
+Info* Tool_00633030::ComputeAndStoreCellInfo(unsigned cell)
 {
     Info info;
     Info *c;
@@ -84,7 +84,7 @@ Info* Tool_00633030::FUN_00633030(unsigned cell)
         }
         while (i<4);
     }
-    info.FUN_00647830();
+    info.RecomputeEdgesFromAllTypes();
     {
         c = this->c.FUN_00647e10(cell);
         c->FUN_00632d50(&info);

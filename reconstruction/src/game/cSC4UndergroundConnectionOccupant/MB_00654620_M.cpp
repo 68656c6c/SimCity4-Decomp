@@ -1,4 +1,4 @@
-void __fastcall FUN_00654620(int arg1, int _edx, int *arg2);
+void __fastcall SetBuildingOccupant(int arg1, int _edx, int *arg2);
 extern unsigned char DAT_00b43d0c;
 
 
@@ -8,7 +8,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 
 #pragma code_seg(".text$00654620")
-void __fastcall FUN_00654620(int arg1, int _edx, int *arg2)
+void __fastcall SetBuildingOccupant(int arg1, int _edx, int *arg2)
 {
 
   int *pi1;

@@ -23,7 +23,7 @@ void  FUN_00647230();
 unsigned int  FUN_006472d0();
 unsigned int __fastcall FUN_006474f0(int arg1);
 void __fastcall FUN_00647530(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00647830(int arg1);
+void __fastcall RecomputeEdgesFromAllTypes(int arg1);
 void __fastcall FUN_00647850(int arg1);
 void __fastcall FUN_006479b0(int arg1);
 unsigned int * __fastcall FUN_00647a20(int arg1, int _edx, uint arg2);
@@ -149,7 +149,7 @@ cISC4VehicleManager *cSC4City_00647570::GetVehicleManager() const
 }
 
 #pragma code_seg(".text$00647830")
-void __fastcall FUN_00647830(int arg1)
+void __fastcall RecomputeEdgesFromAllTypes(int arg1)
 {
   uint u1;
   uint *pu2;

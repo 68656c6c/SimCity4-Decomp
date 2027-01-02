@@ -10,7 +10,7 @@ struct CI878 {
     char unknown_0x11[7];
     TNC878 nb[14];
     unsigned char b50;
-    void FUN_00647830();
+    void RecomputeEdgesFromAllTypes();
 };
 struct Row878 { unsigned start, end, pad; };
 struct Cell878 { int x, z; };
@@ -93,7 +93,7 @@ void NT878::AssignEdgeMajorTypes(int type)
             }
             ci->nb[type].FUN_00621440();
             ci->nb[type].FUN_00620f00(&nb);
-            ci->FUN_00647830();
+            ci->RecomputeEdgesFromAllTypes();
         }
     }
 }

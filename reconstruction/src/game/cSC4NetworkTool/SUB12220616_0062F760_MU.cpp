@@ -93,7 +93,7 @@ public:
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0();
 	virtual bool AllowBridges();                         // +0x0f4
-	void IdentifyBridges(int &rowCount, int networkType);
+	void IdentifyBridgeCells(int &rowCount, int networkType);
 	bool AddBridge(int firstRow, int lastRow, float height, int networkType);
 
 private:
@@ -480,7 +480,7 @@ bool cSC4NetworkTool::AddBridge(int firstRow, int lastRow, float height, int net
 #pragma code_seg(".text$00632830")
 // Looks for rows of the dragged network that cross water and adds a bridge for each such stretch.
 // rowCount is cut to the first row that needs a bridge none can be found for.
-void cSC4NetworkTool::IdentifyBridges(int &rowCount, int networkType)
+void cSC4NetworkTool::IdentifyBridgeCells(int &rowCount, int networkType)
 {
 	if (!AllowBridges())
 		return;

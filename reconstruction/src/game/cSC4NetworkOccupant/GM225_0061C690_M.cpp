@@ -95,7 +95,7 @@ extern G225X_0061C690 DAT_00b45260, DAT_00b45268, DAT_00b45270;
 extern G225C_0061C690 DAT_00b4528c;
 extern int DAT_00aa7d40[];
 #pragma code_seg(".text$0061C690")
-bool __cdecl G225_0061C690()
+bool __cdecl StaticInit_0061C690()
 {
     if (!DAT_00b45250) {
         DAT_00b45250 = 1;

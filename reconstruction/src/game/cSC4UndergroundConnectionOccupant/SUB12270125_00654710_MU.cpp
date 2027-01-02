@@ -173,7 +173,7 @@ class cSC4UndergroundConnectionOccupant_00654710 : public cSC4UndergroundOccupan
 public:
 	void ResetState_00654710();                              // 0x005E8C90
 	void UpdateModel_00654710();                             // 0x00654260
-	bool Initialize(int pieceID, int rotation);
+	bool Init(int pieceID, int rotation);
 private:
 	char pad_0x04[0x34 - 4];
 	char messageTarget[0xc8 - 0x34];                // +0x34, second interface
@@ -200,7 +200,7 @@ private:
 };
 
 #pragma code_seg(".text$00654710")
-bool cSC4UndergroundConnectionOccupant_00654710::Initialize(int newPieceID, int newRotation)
+bool cSC4UndergroundConnectionOccupant_00654710::Init(int newPieceID, int newRotation)
 {
 	if (!gConnectionDrawReady_00654710)
 	{

@@ -43,7 +43,7 @@ static __declspec(noinline) void AppendNetworkName_0063E240(Str_0063E340_0063E24
 }
 
 #pragma code_seg(".text$0063E340")
-void __cdecl FUN_0063e340_0063E240(Obj_0063E340_0063E240 *o, int a, int b, int extra)
+void __cdecl ReadMultiTypeIntersectionSolutions(Obj_0063E340_0063E240 *o, int a, int b, int extra)
 {
     Str_0063E340_0063E240 key;
     SINIT_0063E240(key);

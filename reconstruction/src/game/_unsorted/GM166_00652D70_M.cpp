@@ -7,10 +7,10 @@ struct G166I_Obj_00652D70 {
     float f2a4;
     char pad_0x2a8[0x2bc - 0x2a8];
     float f2bc;
-    float Alt(float a, float b);
+    float GetAltitude(float a, float b);
 };
 #pragma code_seg(".text$00652D70")
-float G166I_Obj_00652D70::Alt(float a, float b)
+float G166I_Obj_00652D70::GetAltitude(float a, float b)
 {
     float y = f274;
     float x = a - f270;

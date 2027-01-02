@@ -12,9 +12,9 @@ struct H44_00632EF0 {
     virtual float Height(int idx); };
 struct NTP_00632EF0 { float f; char unknown_0x04[0x110]; };
 extern NTP_00632EF0 DAT_00b4534c_00632EF0[]; extern unsigned DAT_00aa8980_00632EF0[];
-struct NT_00632EF0 { char pad_u2[0x1c]; NWC_00632EF0 cache; H44_00632EF0 *m44; char pad_0x48[0x248 - 0x48]; int w; CI_00632EF0 *Placeholder(int x, int z, int type); };
+struct NT_00632EF0 { char pad_u2[0x1c]; NWC_00632EF0 cache; H44_00632EF0 *m44; char pad_0x48[0x248 - 0x48]; int w; CI_00632EF0 *CreatePlaceholderCellInfo(int x, int z, int type); };
 #pragma code_seg(".text$00632EF0")
-CI_00632EF0 *NT_00632EF0::Placeholder(int x, int z, int type)
+CI_00632EF0 *NT_00632EF0::CreatePlaceholderCellInfo(int x, int z, int type)
 {
     int key = (z << 16) + x;
     CI_00632EF0 *r = cache.GetCell(key);

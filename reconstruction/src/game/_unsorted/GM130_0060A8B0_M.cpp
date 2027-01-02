@@ -6,10 +6,10 @@ struct G130C_0060A8B0 {
     int a, b, c;
     G130P_0060A8B0 *p0c;
     G130O_0060A8B0 *p10;
-    bool Shut_0060A8B0();
+    bool ShutdownCustomView();
 };
 #pragma code_seg(".text$0060A8B0")
-bool G130C_0060A8B0::Shut_0060A8B0()
+bool G130C_0060A8B0::ShutdownCustomView()
 {
     G130V_0060A8B0 *sv = DAT_00b43dd0;
     if (p10) {

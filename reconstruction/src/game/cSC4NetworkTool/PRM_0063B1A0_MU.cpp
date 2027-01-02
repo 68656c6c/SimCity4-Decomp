@@ -11,10 +11,10 @@ struct K63_E_0063B1A0 { unsigned long rule; int x; int z; int pad[2]; int order;
 struct K63_T_0063B1A0 {
     char pad[0x78]; int f78; char pad2[0xcc - 0x7c];
     std::vector<K63_E_0063B1A0> pieces;
-    void Remove(K63_Set_0063B1A0 &set);
+    void RemoveHighwayIntersectionPiecesFromSetOfCellsToBeSolved(K63_Set_0063B1A0 &set);
 };
 #pragma code_seg(".text$0063B1A0")
-void K63_T_0063B1A0::Remove(K63_Set_0063B1A0 &set)
+void K63_T_0063B1A0::RemoveHighwayIntersectionPiecesFromSetOfCellsToBeSolved(K63_Set_0063B1A0 &set)
 {
     std::vector<K63_E_0063B1A0>::iterator it = pieces.begin();
     std::vector<K63_E_0063B1A0>::iterator end = pieces.end();

@@ -1,6 +1,6 @@
 typedef unsigned int uint; typedef unsigned char byte;
 void  FUN_00620d80(byte arg1, unsigned char *arg2, unsigned char *arg3);
-void __fastcall FUN_00620da0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
+void __fastcall GetCell(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
 void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, unsigned int *arg3, int *arg4, int *arg5);
 int * __fastcall FUN_00622750(int *arg1);
 void *RZSTLAlloc(unsigned size);
@@ -16,7 +16,7 @@ void  FUN_00620d80(byte arg1, unsigned char *arg2, unsigned char *arg3)
 }
 
 #pragma code_seg(".text$00620DA0")
-void __fastcall FUN_00620da0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5)
+void __fastcall GetCell(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5)
 {
   char c1;
   

@@ -9,10 +9,10 @@ struct Sub_656BF0_00656BF0 : virtual VB_656BF0_00656BF0 { };
 struct C_656BF0_00656BF0 : A_656BF0_00656BF0, Sub_656BF0_00656BF0 {
     char p40[0x6c]; std::vector<SX006240D0_006240D0_00656BF0> items; char pb8[0xc4]; bool x17c; char p17d[3]; char x180[0xc]; char x18c[4];
     void Reset_656150_00656BF0();
-    void Update(int a, int b);
+    void SetHighlight(int a, int b);
 };
 #pragma code_seg(".text$00656BF0")
-void C_656BF0_00656BF0::Update(int a, int b)
+void C_656BF0_00656BF0::SetHighlight(int a, int b)
 {
     if (a == 0)
         items.clear();

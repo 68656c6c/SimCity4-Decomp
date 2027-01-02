@@ -22,9 +22,9 @@ struct S61_00612300 { V64 V16 V4 V4 V4 V1 virtual unsigned W(); virtual unsigned
 extern S61_00612300* DAT_00b43cec_00612300;
 extern int DAT_00aa7a18_00612300[4];
 extern int DAT_00aa7a28_00612300[4];
-struct M61_00612300 { char FUN_00612300(Occ61_00612300* o, L61_00612300* l, G61_00612300* g, int a4, int a5); };
+struct M61_00612300 { char GetAllIntersectionPieces2(Occ61_00612300* o, L61_00612300* l, G61_00612300* g, int a4, int a5); };
 #pragma code_seg(".text$00612300")
-char M61_00612300::FUN_00612300(Occ61_00612300* o, L61_00612300* l, G61_00612300* g, int a4, int a5)
+char M61_00612300::GetAllIntersectionPieces2(Occ61_00612300* o, L61_00612300* l, G61_00612300* g, int a4, int a5)
 {
     o->AddRef();
     int id = o->GetId();
@@ -63,7 +63,7 @@ char M61_00612300::FUN_00612300(Occ61_00612300* o, L61_00612300* l, G61_00612300
                     }
                     if (p == l->head && net->Check(a4))
                     {
-                        FUN_00612300((Occ61_00612300*)net, l, g, a4, a5);
+                        GetAllIntersectionPieces2((Occ61_00612300*)net, l, g, a4, a5);
                     }
                 }
                 found->Release();

@@ -19,11 +19,11 @@ struct Item_00644710 { unsigned key; int x; int y; char p[0x1c]; };
 struct NTool_00644710 {
     char pad_u2[0xcc]; Item_00644710* mcc; Item_00644710* md0; char pad_0xd4[0x358 - 0xd4]; Tun_00644710* m358;
     Cell_00644710* FUN_00633220_00644710(int);
-    void FUN_00644710(Sat_00644710* sat);
+    void InsertIntersectionConstraints(Sat_00644710* sat);
 };
 __forceinline int gm959_key_00644710(const int &x, const int &y) { return (y << 16) + x; }
 #pragma code_seg(".text$00644710")
-void NTool_00644710::FUN_00644710(Sat_00644710* sat)
+void NTool_00644710::InsertIntersectionConstraints(Sat_00644710* sat)
 {
     HVal_00644710* v;
     Item_00644710* it = mcc;
