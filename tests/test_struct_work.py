@@ -151,25 +151,6 @@ class Patch(unittest.TestCase):
         self.write('reconstruction/include/cTwo.h', 'int a;\n')
         self.assertEqual(gate.contribution(self.base, None, 'me')[1], [('reconstruction/include/cTwo.h', 'one new header per pull request')])
 
-    def test_contribution_size_of_names(self):
-        many = [P.replace('Foo.cpp', 'F%d.cpp' % i) for i in range(gate.MAX_RENAMED + 1)]
-        old = 'struct T { int F(); int a; };\nint G(T* t) { return t->F() + t->a; }\n'
-        new = old.replace('F(', 'Get(')
-        for p in many:
-            self.write(p, old)
-        self.base = self.commit()
-        for p in many[:-1]:
-            self.write(p, '// Get() was F()\n' + new)
-        ask = lambda: gate.contribution(self.base, None, 'me')[1]
-        self.assertEqual(ask(), [])
-        self.write(many[-1], new)
-        self.assertIn('more than %d' % gate.MAX_RENAMED, ask()[0][1])
-        self.write(many[-1], old)
-        for other in (new.replace('t->a;', 't->b;'), new.replace('struct T', 'struct U').replace('T*', 'U*'), new.replace('int a;', 'int a, b;'),
-                      new.replace('return', 'return -')):
-            self.write(many[0], other)
-            self.assertIn('more than %d' % gate.MAX_SOURCES, ask()[0][1], other)
-
     def test_where_the_branch_left_main(self):
         self.git('update-ref', 'refs/remotes/origin/main', self.base)
         self.git('checkout', '-qb', 'mine')

@@ -98,7 +98,7 @@ Comments with facts, evidence, origin or credit stay.
    `./sc4 struct deal mine --out .local/deal --type cRZRect --shards 1 --size 25` lists files with a private copy of a type, with the linter's
    findings; `--rule` and `--list` choose otherwise. It leaves out what others have claimed or change in an
    open pull request, but it claims nothing for you.
-2. **Edit on a branch from the current `main`.** One topic, 25 sources at most, or one shared header with the sources converted to it. A pull request that only changes names (of functions, their declarations and calls; no types or members, every function the same bytes) may have up to 100 sources, all from one area. A new
+2. **Edit on a branch from the current `main`.** One topic, 100 sources at most, or one shared header with the sources converted to it. A new
    header is welcome where none exists, one per pull request: say in it what shows its layout.
 3. **For names:** `./sc4 names evidence show <address>` before you choose. If you know something the tool does not, add it with `support` or `dispute`, then
    `record --by <your GitHub login>`.
