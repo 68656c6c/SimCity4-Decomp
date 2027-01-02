@@ -7500,3 +7500,28 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	006E7040	cSC4PollutionSimulator_006E7040::AddRadiationToCity	cSC4PollutionSimulator::AddRadiationToCity	cSC4PollutionSimulator::AddRadiationToCity	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006E7130	cSC4PollutionSimulator_006E7130::Init	cSC4PollutionSimulator::Init	cSC4PollutionSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006E7FD0	cSC4PollutionSimulator_006E7FD0::DoDailySimulation	cSC4PollutionSimulator::DoDailySimulation	cSC4PollutionSimulator::DoDailySimulation	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006AFBE0	GetStageForAge_006AFBE0	GetStateForAge		nothing	none		4.cf51.3
+2027-01-02	006AFC40	cSC4FloraSimulator_006AFC40::AddNewFloraOccupant	cSC4FloraSimulator::AddNewFloraOccupant	cSC4FloraSimulator::AddNewFloraOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006AFC80	A2::f	cSC4FloraSimulator::GetCostOfOccupantDemolition	cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition	both Mac pairings and header	certain		4.cf51.3
+2027-01-02	006AFD10	F6AFD10_006AFD10::F	cSC4FloraBlockingOccupantFilter::IsOccupantIncluded	cSC4FloraBlockingOccupantFilter::IsOccupantIncluded	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	006AFEE0	cSC4FloraSimulator_006AFEE0::Write	cSC4FloraSimulator::Write	cSC4FloraSimulator::Write	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006AFFE0	cSC4FloraSimulator_006AFFE0::Read	cSC4FloraSimulator::Read	cSC4FloraSimulator::Read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B04F0	Self9_006B04F0::F	cSC4FloraSimulator::DoOccupantInserted	cSC4FloraSimulator::DoOccupantInserted	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006B0900	cSC4FloraSimulator_006B0900::GetPropagationScoreForFlora	cSC4FloraSimulator::GetPropagationScoreForFlora	cSC4FloraSimulator::GetPropagationScoreForFlora	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B0A80	cSC4FloraSimulator_006AFBE0::SimulateExistingFloraOccupant	cSC4FloraSimulator::SimulateExistingFloraOccupant	cSC4FloraSimulator::SimulateExistingFloraOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B0DA0	FUN_006b0da0_006B0DA0	cSC4FloraSimulator::AdvanceClusterType	cSC4FloraSimulator::AdvanceClusterType	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006B0F10	cSC4FloraSimulator_006B0F10::GetAllFloraFamilyTypes	cSC4FloraSimulator::GetAllFloraFamilyTypes	cSC4FloraSimulator::GetAllFloraFamilyTypes	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B15F0	G6B1_006B15F0::F	cSC4FloraSimulator::RemoveDeadFlora		nothing	none		4.cf51.3
+2027-01-02	006B1790	cSC4FloraSimulator_006B1790_006B1790::KillFloraOccupant	cSC4FloraSimulator::KillFloraOccupant	cSC4FloraSimulator::KillFloraOccupant	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B19E0	G198_006B19E0::F	cSC4FloraSimulator::EnableFlora	cSC4FloraSimulator::EnableFlora	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	006B1AB0	S_006B1AB0_006B1AB0::F	cSC4FloraSimulator::DoTerrainAltitudeChange	cSC4FloraSimulator::DoTerrainAltitudeChange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B1C70	cSC4FloraSimulator_006B1C70::LocationIsOKForNewFlora	cSC4FloraSimulator::LocationIsOKForNewFlora	cSC4FloraSimulator::LocationIsOKForNewFlora	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B1EA0	cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant	cSC4FloraSimulator::AddNewFloraOccupant	cSC4FloraSimulator::AddNewFloraOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B23A0	cSC4FloraSimulator_006B23A0::GetFloraTypesByFilter	cSC4FloraSimulator::GetFloraTypesByFilter	cSC4FloraSimulator::GetFloraTypesByFilter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B24F0	cSC4FloraSimulator_006B24F0::DemolishFloraInCellArea	cSC4FloraSimulator::DemolishFloraInCellArea	cSC4FloraSimulator::DemolishFloraInCellArea	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B2620	cSC4FloraSimulator_006B2620::DemolishFloraInBoundingBox	cSC4FloraSimulator::DemolishFloraInBoundingBox	cSC4FloraSimulator::DemolishFloraInBoundingBox	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B2760	cSC4FloraSimulator_006B2760::SaveObliterated	cSC4FloraSimulator::SaveObliterated	cSC4FloraSimulator::SaveObliterated	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006B2940	g29Make006B2940	GZCOM_CreatecSC4FloraSimulator	GZCOM_CreatecSC4FloraSimulator	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	006B2CB0	Flora_006B2CB0::Update	cSC4FloraSimulator::DoMonthlySimulation	cSC4FloraSimulator::DoMonthlySimulation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006B2F70	cSC4FloraSimulator_006B2F70::DoMessage	cSC4FloraSimulator::DoMessage	cSC4FloraSimulator::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0073CB10	G27C_0073cb10::g	cSTEOverlayManager::InitOverlayCells	vector::resize	plain function, similar body, class cannot be checked	none		4.cf51.3

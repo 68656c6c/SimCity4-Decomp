@@ -12779,7 +12779,7 @@
 00000000 X ?f@G2@@QAE_NXZ  # src/game/cSC4ViewInputControl/GM10_005FB150_M.cpp
 00000000 X ?f@B6@@QAEXPAM@Z  # src/game/cSC4UndergroundOccupant/GM10_0065B020_M.cpp
 00000000 X ?QueryInterface@G5@@QAE_NIPAPAX@Z  # src/game/cSCStandardTypeEntryView/GM10_00687910_M.cpp
-00000000 X ?f@A2@@QAE_JHH@Z  # src/game/cSC4FloraSimulator/GM10_006AFC80_M.cpp
+00000000 X ?GetCostOfOccupantDemolition@cSC4FloraSimulator@@UAE_JPAVcISC4Occupant@@H@Z  # src/game/cSC4FloraSimulator/GM10_006AFC80_M.cpp
 00000000 X ?HasCapacity@cSC4Lot@@UBE_NXZ  # src/game/cSC4Lot/GM10_006C2160_M.cpp
 00000000 X ?f@A3@@QAE_NHHHH@Z  # src/game/cSC4ViewInputControl/GM10_00735290_M.cpp
 00000000 X ?SetAlignment@C3@@QAEXH@Z  # src/game/cWinBMPView/GM10_007C0800_M.cpp
@@ -12975,7 +12975,7 @@
 00000000 X ?Write@G18PF@@QAEXXZ  # src/game/cSC4PathInfoFactory/GM18_005E16E0_M.cpp
 00000000 X ?Prelight@G18D@@QAEXXZ  # src/game/cSC4NetworkOccupantModelInstance/GM18_00614350_M.cpp
 00000000 X ?G18Eval@@YANPAUG18P@@@Z  # src/game/anonymous_namespace/GM18_0067AC30_M.cpp
-00000000 X ?Release@G18_006B0480@@QAEIXZ  # src/game/cSC4FloraSimulator/GM18_006B0480_M.cpp
+00000000 X ?Release@cSC4FloraSimulator@@UAEIXZ  # src/game/cSC4FloraSimulator/GM18_006B0480_M.cpp
 00000000 X ?Release@G18_006B3D00@@QAEHXZ  # src/game/cSC4GrowthDeveloper/GM18_006B3D00_M.cpp
 00000000 X ?GetDaysSinceLastStateChange@cSC4Lot@@UBEIXZ  # src/game/cSC4Lot/GM18_006BF630_M.cpp
 00000000 X ?Release@G18_006DA610@@QAEHXZ  # src/game/cSC4PlumbingSimulator/GM18_006DA610_M.cpp
@@ -13004,7 +13004,7 @@
 00000000 X ?QueryInterface@G22Q@@QAE_NIPAPAX@Z  # src/game/cSC4NetworkLot/GM22_0060C800_M.cpp
 00000000 X ?LeaveUI@G22L@@QAEXXZ  # src/game/cSC4NetworkToolUI/GM22_00645340_M.cpp
 00000000 X ?GZOnCommand@G22A@@QAE_NIPAX@Z  # src/game/cSCGeneralResponseCurveEntryView/GM22_0066DCE0_M.cpp
-00000000 X ?DemolishFloraOccupant@G22Fs@@QAEXHH@Z  # src/game/cSC4FloraSimulator/GM22_006AFC60_M.cpp
+00000000 X ?DemolishFloraOccupant@cSC4FloraSimulator@@UAE_NPAVcISC4Occupant@@H@Z  # src/game/cSC4FloraSimulator/GM22_006AFC60_M.cpp
 00000000 X ?GetWasteToEnergyCurrentCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  # src/game/cSC4PollutionSimulator/GM22_006E2DF0_M.cpp
 00000000 X ?Rain@G22Sw@@QAE_KHHHH@Z  # src/game/cSTESurfaceWater/GM22_0073EAB0_M.cpp
 00000000 X ?Nb@G22T@@QAEEHH@Z  # src/game/cSTETerrain/GM22_00741710_M.cpp
@@ -13070,7 +13070,7 @@
 00000000 X ?FindPipeConnectionOccupant@cSC4NetworkManager_00610570@@QAEHHHH@Z  # src/game/cSC4NetworkManager/GM23_00610570_M.cpp
 00000000 X ?SetVisibility@GM23T@@QAEXHH@Z  # src/game/cSC4NetworkOccupantWithPreBuiltModel/GM23_0061F430_M.cpp
 00000000 X ?Init@GM23B@@QAE_NXZ  # src/game/cSC4UndergroundOccupant/GM23_0065C070_M.cpp
-00000000 X ?AddNewFloraOccupant@cSC4FloraSimulator_006AFC40@@QAE_NH@Z  # src/game/cSC4FloraSimulator/GM23_006AFC40_M.cpp
+00000000 X ?AddNewFloraOccupant@cSC4FloraSimulator@@UAE_NPAVcISC4Occupant@@@Z  # src/game/cSC4FloraSimulator/GM23_006AFC40_M.cpp
 00000000 X ?HideWindow@GM23B2@@QAEXXZ  # src/game/cSC4WinMapView/GM23_007A64D0_M.cpp
 00000000 X ?DoCityEstablished@GM23W@@QAEXXZ  # src/game/cSC4View3DWin/GM23_007EBF30_M.cpp
 00000000 X ?G24SetFontAlias@@YAXHH@Z  # src/game/cSC4App/GM24_004499D0_M.cpp
@@ -13949,7 +13949,7 @@
 00000000 X ?g29Make006A6F30@@YAPADXZ  # src/game/cSC4DemandSimulator/GM29_006A6F30_M.cpp
 00000000 X ?g29Make006AB7A0@@YAPADXZ  # src/game/cSC4DepartmentBudget/GM29_006AB7A0_M.cpp
 00000000 X ?CreateFireProtectionSimulator@@YAPAVcSC4FireProtectionSimulator@@XZ  # src/game/cSC4FireProtectionSimulator/GM29_006ADB80_M.cpp
-00000000 X ?g29Make006B2940@@YAPADXZ  # src/game/cSC4FloraSimulator/GM29_006B2940_M.cpp
+00000000 X ?GZCOM_CreatecSC4FloraSimulator@@YAPAVcISC4FloraSimulator@@XZ  # src/game/cSC4FloraSimulator/GM29_006B2940_M.cpp
 00000000 X ?g29Make006B98E0@@YAPADXZ  # src/game/cSC4LandfillDeveloper/GM29_006B98E0_M.cpp
 00000000 X ?g29Make006C0EB0@@YAPADXZ  # src/game/_unsorted/GM29_006C0EB0_M.cpp
 00000000 X ?g29Make006CF940@@YAPADXZ  # src/game/cSC4NeighborDeal/GM29_006CF940_M.cpp
@@ -14675,7 +14675,7 @@
 00000000 X ?startAdvisorWindow@cSC4AdvisorSystem@@UAEXXZ  # src/game/cSC4AdvisorSystem/GM74_004187B0_M.cpp
 00000000 X ?RemoveAll@G74M_Mgr_0041D530@@QAEXXZ  # src/game/cSC4AdvisorUIAdvisorWinProc/GM74_0041D530_M.cpp
 00000000 X ?Teleport@G74X_Dsp_00431C70@@QAEXXZ  # src/game/cSC4MySimDispatch/GM74_00431C70_M.cpp
-00000000 X ?Release@G74R_Flora_00472C70@@QAEHXZ  # src/game/cSC4StaticFloraData/GM74_00472C70_M.cpp
+00000000 X ?Release@cSC4StaticFloraData@@QAEIXZ  # src/game/cSC4StaticFloraData/GM74_00472C70_M.cpp
 00000000 X ?GZCOM_CreatecSC4LandfillOccupant@@YAXXZ  # src/game/_unsorted/GM74_004776B0_M.cpp
 00000000 X ?SetActiveRegion@G74E_Nation_004972F0@@QAEXI@Z  # src/game/cSC4Nation/GM74_004972F0_M.cpp
 00000000 X ?Cleanup@G74V_Tb_004DA180@@QAEXXZ  # src/game/cSC4ViewInputControlTollBooth/GM74_004DA180_M.cpp
@@ -15063,7 +15063,7 @@
 00000000 X ?KeyDown@G91_005EDAA0@@QAE_ND@Z  # src/game/cSC4View3DWin/GM91_005EDAA0_M.cpp
 00000000 X ?Load@G91_006100D0@@QAEXXZ  # src/game/cSC4NetworkLotManager/GM91_006100D0_M.cpp
 00000000 X ?OnMouseUpL@G91_00661F50@@QAE_NHHI@Z  # src/game/cSC4ViewInputControlNetworkTool/GM91_00661F50_M.cpp
-00000000 X ?LoadAllStandardFloraTypes@G91_006B0760@@QAEXXZ  # src/game/cSC4FloraSimulator/GM91_006B0760_M.cpp
+00000000 X ?LoadAllStandardFloraTypes@cSC4FloraSimulator@@QAEXXZ  # src/game/cSC4FloraSimulator/GM91_006B0760_M.cpp
 00000000 X ?Shutdown@G91_00700E90@@QAE_NXZ  # src/game/cSC4SeaportDeveloper/GM91_00700E90_M.cpp
 00000000 X ?TransitSwitchEntryCost@cSC4TrafficSimulator@@QAEMK@Z  # src/game/cSC4TrafficSimulator/GM91_0071CB20_M.cpp
 00000000 X ?G91_0075C9F0@@YA_NXZ  # src/game/cSTEVertBufExtn/GM91_0075C9F0_M.cpp
@@ -15368,7 +15368,7 @@
 00000000 X ?Shutdown@G103I_0080C190@@QAEXXZ  # src/game/cSC4OrdinanceSimple/GM103_0080C190_M.cpp
 00000000 X ?Release@G103S_0082CF10@@QAEHXZ  # src/GZFrame/Graphic/GZDraw/source/GM103_0082CF10_M.cpp
 00000000 X ?SetActivePylon@G102AA_00469630@@QAEXPAUG102AA_P_00469630@@@Z  # src/game/_unsorted/GM102_00469630_M.cpp
-00000000 X ?IsFeatureEnabled@G102U_0046FA80@@QAE_NH@Z  # src/game/std/GM102_0046FA80_M.cpp
+00000000 X ?IsFeatureEnabled@G102U_0046FA80@@QAE_NK@Z  # src/game/std/GM102_0046FA80_M.cpp
 00000000 X ?RemoveAndRelease@G102S_004A28A0@@QAEXPAUG102S_L_004A28A0@@@Z  # src/game/cSC4PropManager/GM102_004A28A0_M.cpp
 00000000 X ?DoMessage@G102K_004EFE50@@QAE_NPAUG102K_M_004EFE50@@@Z  # src/game/cSC4AudioEventHandler/GM102_004EFE50_M.cpp
 00000000 X ?Erase@G102G_0050F1E0@@QAEXPAU1@@Z  # src/game/_unsorted/GM102_0050F1E0_M.cpp
@@ -15685,7 +15685,7 @@
 00000000 X ?F004C9F20@@YA_NIIIPAUG114I_004C9F20@@@Z  # src/game/cSC4ViewInputControlQuery/GM114_004C9F20_M.cpp
 00000000 X ?F004C9FA0@@YA_NIIIPAUG114I_004C9FA0@@@Z  # src/game/cSC4ViewInputControlQuery/GM114_004C9FA0_M.cpp
 00000000 X ?QueryInterface@G114L_00577400@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM114_00577400_M.cpp
-00000000 X ?AddUnknownTokenReplacementMethod@G114R_00600410@@QAE_NHHD@Z  # src/game/std/GM114_00600410_M.cpp
+00000000 X ?AddUnknownTokenReplacementMethod@G114R_00600410@@QAEXKPAXD@Z  # src/game/std/GM114_00600410_M.cpp
 00000000 X ?M@G114C_00603890@@QAE_NHH@Z  # src/game/_unsorted/GM114_00603890_M.cpp
 00000000 X ?QueryInterface@G114M_0067C150@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM114_0067C150_M.cpp
 00000000 X ?RemoveLotFoundation@G114W_006C3EB0@@QAE_NHH@Z  # src/game/cSC4LotDeveloper/GM114_006C3EB0_M.cpp
@@ -16201,7 +16201,7 @@
 00000000 X ?Erase_0059B490@G140R_Vec_0059B490@@QAEPAUG140R_Elt_0059B490@@PAU2@0@Z  # src/game/anonymous_namespace/GM140_0059B490_M.cpp
 00000000 X ?CreateParticle_005B7C20@G140E_Eff_005B7C20@@QAEPAUG140E_Part_005B7C20@@XZ  # src/game/cSC4ParticlesEffect/GM140_005B7C20_M.cpp
 00000000 X ?Write_0069EC50@G140T_Sim_0069EC50@@QAE_NPAUG140T_Str_0069EC50@@@Z  # src/game/_unsorted/GM140_0069EC50_M.cpp
-00000000 X ?AddStaticFloraDataStatic_006B03B0@G140a_Sim_006B03B0@@SAXIPAUG140a_O_006B03B0@@@Z  # src/game/cSC4FloraSimulator/GM140_006B03B0_M.cpp
+00000000 X ?AddStaticFloraDataStatic@cSC4FloraSimulator@@SAXABUcGZPersistResourceKey@@PAX@Z  # src/game/cSC4FloraSimulator/GM140_006B03B0_M.cpp
 00000000 X ?UpdateLotFoundation_006C3F80@G140F_Dev2_006C3F80@@QAEXPAUG140F_Obj_006C3F80@@@Z  # src/game/cSC4LotDeveloper/GM140_006C3F80_M.cpp
 00000000 X ?Read_006CF0F0@G140L_Conn_006CF0F0@@QAE_NPAUG140L_Str_006CF0F0@@@Z  # src/game/cSC4NeighborConnection/GM140_006CF0F0_M.cpp
 00000000 X ?GetOccupantMonthlyUpkeepCost_006DA640@G140U_Sim_006DA640@@QAE_NPAUG140U_Occ_006DA640@@PAUG140U_Out_006DA640@@@Z  # src/game/cSC4PlumbingSimulator/GM140_006DA640_M.cpp
@@ -16224,7 +16224,7 @@
 00000000 X ?F@G138_00624860@@QAEXPAUG138I_00624860@@HHHH@Z  # src/game/cSC4NetworkTool/GM138_00624860_M.cpp
 00000000 X ?Rebuild@G138_0065ADD0@@QAEXH@Z  # src/game/cSC4UndergroundOccupant/GM138_0065ADD0_M.cpp
 00000000 X ?OnMouseExit@G138_00660DE0@@QAE_NXZ  # src/game/cSC4ViewInputControlNetworkIntxTool/GM138_00660DE0_M.cpp
-00000000 X ?GetAllFloraTypes_006B0420@@YGIPAI0@Z  # src/game/cSC4FloraSimulator/GM138_006B0420_M.cpp
+00000000 X ?GetAllFloraTypes@cSC4FloraSimulator@@UAEIPAIAAI@Z  # src/game/cSC4FloraSimulator/GM138_006B0420_M.cpp
 00000000 X ?MoveDecal@cSTEOverlayManager@@UAEXIABUcS3DVector2@@@Z  # src/game/cSTEOverlayManager/GM138_0073AD80_M.cpp
 00000000 X ?Init@G138_007DCD90@@QAE_NXZ  # src/game/cSC4PathView/GM138_007DCD90_M.cpp
 00000000 X ?F@G138_007E5F40@@SAXXZ  # src/game/cSC4View3DWin/GM138_007E5F40_M.cpp
@@ -16447,7 +16447,7 @@
 00000000 X ?S3DTransformLegacySave@@YAXPAUG153St_005DAA80@@PBH@Z  # src/game/_unsorted/GM153_005DAA80_M.cpp
 00000000 X ?SetUnderTexture@cSC4NetworkOccupant@@UAEXI@Z  # src/game/cSC4NetworkOccupant/GM153_0061B880_M.cpp
 00000000 X ?updateView@G153_00684E70@@QAEXH@Z  # src/game/cSCResKeyTableEntryView/GM153_00684E70_M.cpp
-00000000 X ?PostFloraTypesUpdatedMessage@G153_006B05E0@@QAEXXZ  # src/game/cSC4FloraSimulator/GM153_006B05E0_M.cpp
+00000000 X ?PostFloraTypesUpdatedMessage@cSC4FloraSimulator@@QAEXXZ  # src/game/cSC4FloraSimulator/GM153_006B05E0_M.cpp
 00000000 X ?RecordHistoryData@G153_006B8BC0@@QAEXHH@Z  # src/game/cSC4LandfillDeveloper/GM153_006B8BC0_M.cpp
 00000000 X ?Write@G153_006CF080@@QAE_NPAUG153St_006CF080@@@Z  # src/game/_unsorted/GM153_006CF080_M.cpp
 00000000 X ?DoMessage@G153_0075FA70@@QAE_NPAUG153Msg_0075FA70@@@Z  # src/game/cSTEVolcanoLava/GM153_0075FA70_M.cpp
@@ -16936,7 +16936,7 @@
 00000000 X ?F@G190_S_004E3F00@@QAEDHH@Z  # src/game/_unsorted/GM190_004E3F00_M.cpp
 00000000 X ?F@G190_S_0051B2A0@@QAEXXZ  # src/game/_unsorted/GM190_0051B2A0_M.cpp
 00000000 X ?G190_F_005894C0@@YAPAUG190E_005894C0@@PAU1@00@Z  # src/game/_unsorted/GM190_005894C0_M.cpp
-00000000 X ?F@G190_S_006C62F0@@QAEXPAUG190_H_006C62F0@@@Z  # src/game/std/GM190_006C62F0_M.cpp
+00000000 X ?F@G190_S_006C62F0@@QAEXAAV?$list@PAUG190_O_006C62F0@@V?$allocator@PAUG190_O_006C62F0@@@_STL@@@_STL@@@Z  # src/game/std/GM190_006C62F0_M.cpp
 00000000 X ?F@G190_S_0078DCE0@@QAE_NHPAH@Z  # src/game/_unsorted/GM190_0078DCE0_M.cpp
 00000000 X ?G190_F_007CEC00@@YAPAUG190_S_007CEC00@@PAU1@00@Z  # src/game/cSC4ConfigRuleManager/GM190_007CEC00_M.cpp
 00000000 X ?M@G191_00514CE0@@QAEHHH@Z  # src/game/_unsorted/GM191_00514CE0_M.cpp
@@ -17071,7 +17071,7 @@
 00000000 X ?SetTextColor@G198_005F7B50@@QAEXUcS3DVector3@@@Z  # src/game/cSC4TextDecalOccupant/GM198_005F7B50_M.cpp
 00000000 X ?LocationIsOKForNewBuilding@cSC4BuildingDevelopmentSimulator@@UAE_NIMM@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM198_00695590_M.cpp
 00000000 X ?CalculateEconomicFactors@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM198_0069F780_M.cpp
-00000000 X ?F@G198_006B19E0@@QAEX_N@Z  # src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
+00000000 X ?EnableFlora@cSC4FloraSimulator@@QAEX_N@Z  # src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
 00000000 X ?IsLotObjectFoundationRequired@G198_006C5590@@QAE_NPAUG198P_006C5590@@0@Z  # src/game/cSC4LotDeveloper/GM198_006C5590_M.cpp
 00000000 X ?CanDispatch@cSC4ProtectionSimulator@@UAE_NMMPA_N@Z  # src/game/cSC4ProtectionSimulator/GM198_006F5A80_M.cpp
 00000000 X ?F@G198_0078C2B0@@QAEXXZ  # src/game/cSC4TimeDisplayMiniWindowWinProc/GM198_0078C2B0_M.cpp
@@ -17384,7 +17384,7 @@
 00000000 X ?OnPlayerTakeOver@cSC4Helicopter@@QAEXXZ  # src/game/cSC4Helicopter/GM227_00533FA0_M.cpp
 00000000 X ?Assist_PickNewDir@cSC4Watercraft@@QAEXHHAAH@Z  # src/game/cSC4Watercraft/GM227_00566F60_M.cpp
 00000000 X ?Read@Tn227_00622800@@QAE_NPAUSt227_00622800@@@Z  # src/game/cSC4TileNeighborhoodCompact/GM227_00622800_M.cpp
-00000000 X ?GetFloraTypesByFilter@cSC4FloraSimulator_006B23A0@@QAEHPAUHs227_006B23A0@@PAUFl227_006B23A0@@@Z  # src/game/cSC4FloraSimulator/GM227_006B23A0_M.cpp
+00000000 X ?GetFloraTypesByFilter@cSC4FloraSimulator@@UAEIAAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@PAVcISC4FloraTypeFilter@@@Z  # src/game/cSC4FloraSimulator/GM227_006B23A0_M.cpp
 00000000 X ?Run@Z227_006BD390@@QAEXPAH@Z  # src/game/cSC4LandfillZone/GM227_006BD390_M.cpp
 00000000 X ?DoAnimationTick@Rw227_00761E70@@QAEXI@Z  # src/game/cSTEWaterRipple/GM227_00761E70_M.cpp
 00000000 X ?Init@G231_00466EF0@@QAE_NXZ  # src/game/cSC4Demolition/GM231_00466EF0_M.cpp
@@ -18331,7 +18331,7 @@
 00000000 X ?_M_insert_overflow@?$vector@UQ279_007CF380@@V?$allocator@UQ279_007CF380@@@_STL@@@_STL@@IAEXPAUQ279_007CF380@@ABU3@ABU__false_type@2@I_N@Z  # src/game/std/GM279_007CF380_M.cpp
 00000000 X ?_M_push_back_aux_v@?$deque@UE279_0080FF30@@V?$allocator@UE279_0080FF30@@@_STL@@@_STL@@IAEXABUE279_0080FF30@@@Z  # src/game/std/GM279_0080FF30_M.cpp
 00000000 X ?Clip@T279_00826210@@QAE_NPAUV279_00826210@@PAUR279_00826210@@11@Z  # src/GZFrame/Graphic/GZDraw/source/GM279_00826210_M.cpp
-00000000 X ?LUAExtension_building_is_group@@YAHPAUlua_State_0040A1B0@@@Z  # src/game/_unsorted/PRM_0040A1B0_M.cpp
+00000000 X ?LUAExtension_building_is_group@@YAHPAUlua_State@@@Z  # src/game/_unsorted/PRM_0040A1B0_M.cpp
 00000000 X ?GetHQAsText@cSC4MySim@@UAE_NAAVcIGZString@@@Z  # src/game/cSC4MySim/PRM_00424D00_M.cpp
 00000000 X ?DetachAutomaton@G163_S_0043D3A0@@QAE_NXZ  # src/game/cSC4MyStreetSim/PRM_0043D3A0_M.cpp
 00000000 X ?RevokeDispatchByID@cSC4DispatchManager_0046AEC0@@QAE_NH@Z  # src/game/cSC4DispatchManager/PRM_0046AEC0_M.cpp
@@ -18464,7 +18464,7 @@
 00000000 X ?SetUtilityAdvisorName@G27C_004abbe0@@QAEXXZ  # src/game/_unsorted/GM27_004ABBE0_M.cpp
 00000000 X ?g@G27C_004be0a0@@QAEXXZ  # src/game/_unsorted/GM27_004BE0A0_M.cpp
 00000000 X ?f@G27C_00676000@@QAEXXZ  # src/game/_unsorted/GM27_00676000_M.cpp
-00000000 X ?g@G27C_0073cb10@@QAEXXZ  # src/game/std/GM27_0073CB10_M.cpp
+00000000 X ?InitOverlayCells@cSTEOverlayManager@@QAEXXZ  # src/game/std/GM27_0073CB10_M.cpp
 00000000 X ?Rel@G29A_005be840@@QAEIXZ  # src/game/_unsorted/GM29_005BE840_M.cpp
 00000000 X ?Release@G29A_005ffe90@@QAEIXZ  # src/game/_unsorted/GM29_005FFE90_M.cpp
 00000000 X ?Release@G29A_0060c740@@QAEIXZ  # src/game/_unsorted/GM29_0060C740_M.cpp
@@ -20364,7 +20364,7 @@
 00000000 X ?Run@Sub_598990_00598990@@QAEXXZ  # src/game/_unsorted/GM364_00598990_M.cpp
 00000000 X ?F@C_6244B0_006244B0@@QAEIII@Z  # src/game/cSC4NetworkTool/GM364_006244B0_M.cpp
 00000000 X ?On@H_769ED0_00769ED0@@QAE_NIPAI@Z  # src/game/_unsorted/GM364_00769ED0_M.cpp
-00000000 X ?ReleaseOccupantList@@YGXPAULs369q_0049EF30@@@Z  # src/game/std/GM369_0049EF30_M.cpp
+00000000 X ?ReleaseOccupantList@@YGXPAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  # src/game/std/GM369_0049EF30_M.cpp
 00000000 X ?G369_595000@@YAPAUE369j_00595000@@PAU1@00@Z  # src/game/_unsorted/GM369_00595000_M.cpp
 00000000 X ?G369_5F3870@@YAXPAUEn369k_005F3870@@0@Z  # src/game/_unsorted/GM369_005F3870_M.cpp
 00000000 X ?F@G369r_006A9860@@QAEX_K@Z  # src/game/_unsorted/GM369_006A9860_M.cpp
@@ -20395,7 +20395,7 @@
 00000000 X ?F4461C0@@YA_NPBUQ4461C0_004461C0@@0@Z  # src/game/cSC4AnimationCoordinator/GM371_004461C0_M.cpp
 00000000 X ?F@T4A9890_004A9890@@QAEXH@Z  # src/game/_unsorted/GM371_004A9890_M.cpp
 00000000 X ?F5A2770@@YGPAUN5A2770_005A2770@@PAX@Z  # src/game/_unsorted/GM371_005A2770_M.cpp
-00000000 X ?F@F6AFD10_006AFD10@@QAE_NPAUO6AFD10_006AFD10@@@Z  # src/game/cSC4FloraSimulator/GM371_006AFD10_M.cpp
+00000000 X ?IsOccupantIncluded@cSC4FloraBlockingOccupantFilter@@UAE_NPAVcISC4Occupant@@@Z  # src/game/cSC4FloraSimulator/GM371_006AFD10_M.cpp
 00000000 X ?F7AA8E0@@YA_NPBUQ7AA8E0_007AA8E0@@0@Z  # src/game/_unsorted/GM371_007AA8E0_M.cpp
 00000000 X ?QueryInterface@T473A40_00473A40@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM372_00473A40_M.cpp
 00000000 X ?IsOccupantIncluded@T61F560_0061F560@@QAE_NPAUM61F560_0061F560@@@Z  # src/game/_unsorted/GM372_0061F560_M.cpp
@@ -20471,8 +20471,8 @@
 00000000 X ?F@T_00647E20@@QAEXXZ  # src/game/_unsorted/GM381_00647E20_M.cpp
 00000000 X ?CreateNetworkOccupant@T_00657740@@QAEXHPAHHH@Z  # src/game/_unsorted/GM381_00657740_M.cpp
 00000000 X ?Adj_006a6e40@@YAXPAHHHHUM_006A6E40@@@Z  # src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
-00000000 X ?DemolishFloraInCellArea@cSC4FloraSimulator_006B24F0@@QAE_NPAHH@Z  # src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
-00000000 X ?DemolishFloraInBoundingBox@cSC4FloraSimulator_006B2620@@QAE_NHHH@Z  # src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+00000000 X ?DemolishFloraInCellArea@cSC4FloraSimulator@@UAE_NABU?$SC4Rect@H@@H@Z  # src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+00000000 X ?DemolishFloraInBoundingBox@cSC4FloraSimulator@@UAE_NPBM0H@Z  # src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
 00000000 X ?Adj_006b4a90@@YAXPAUE_006B4A90@@HHU1@P6A_N00@Z@Z  # src/game/cSC4GrowthDeveloper/GM381_006B4A90_M.cpp
 00000000 X ?F@T_00764B70@@QAEXXZ  # src/game/cSC4BudgetUIWinProc/GM381_00764B70_M.cpp
 00000000 X ?TestURL_0078D0C0@@YG_NPAUX_0078D0C0@@@Z  # src/game/_unsorted/GM381_0078D0C0_M.cpp
@@ -21351,7 +21351,7 @@
 00000000 X ?SetPosition@cSC4PowerPoleOccupant@@UAEXPBUcS3DVector3@@@Z  # src/game/cSC4PowerPoleOccupant/GM1041_0064C540_M.cpp
 00000000 X ?Shutdown@L12Full@@UAE_NXZ  # src/game/cSC4DisasterInstanceEffect/GM1046_005770E0_M.cpp
 00000000 X ?processExemplarAdd@D4Cache@@QAE_NPAX_N@Z  # src/game/cSCExemplarCache/GM1046_00668C90_M.cpp
-00000000 X ?DoDailySimulation@C3Sim@@QAEXXZ  # src/game/cSC4FloraSimulator/GM1046_006B16D0_M.cpp
+00000000 X ?DoDailySimulation@cSC4FloraSimulator@@QAEXXZ  # src/game/cSC4FloraSimulator/GM1046_006B16D0_M.cpp
 00000000 X ?CountSpans@K11Terr@@QAE_NABUK11Rect@@P81@AE_NH@ZM@Z  # src/game/cSTETerrain/GM1046_00742590_M.cpp
 00000000 X ?F@Filt18@@QAE_NPAUOcc18@@@Z  # src/game/_unsorted/GM1047_00526650_M.cpp
 00000000 X ?F@Self3@@QAEXPAUSrc3@@@Z  # src/game/_unsorted/GM1047_00683310_M.cpp
@@ -21616,7 +21616,7 @@
 00000000 X ?FUN_0068c180@@YAHPAUSrc16@@H0HHPAUSvc16@@@Z  # src/game/cSC4AuraSimulator/GM1144_0068C180_M.cpp
 00000000 X ??A?$map@IV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@1@ABI@Z  # src/game/std/GM1144_0069AB40_M.cpp
 00000000 X ?StaticShutdown@TV@@SADXZ  # src/game/cSTETerrainView3D/GM1144_00758BC0_M.cpp
-00000000 X ?GetBestFloraTypeForLocation@FloraSim990@@QAEHHHPAM@Z  # src/game/cSC4FloraSimulator/GM1145_006B07B0_M.cpp
+00000000 X ?GetBestFloraTypeForLocation@cSC4FloraSimulator@@UAEIMMAAM@Z  # src/game/cSC4FloraSimulator/GM1145_006B07B0_M.cpp
 00000000 X ?Switch@LD_6cb@@QAEXH@Z  # src/game/cSC4LotDeveloper/GM1145_006CBE50_M.cpp
 00000000 X ?GetCurrentCapacity@cSC4PollutionSimulator@@UAE_NIPAVcISC4Occupant@@AAI@Z  # src/game/cSC4PollutionSimulator/GM1145_006E4300_MK.cpp
 00000000 X ?LoadWaterInfo@cSTESurfaceWater@@QAE_NPAVcIGZPersistDBSegment@@@Z  # src/game/cSTESurfaceWater/GM1145_00740060_M.cpp
@@ -22467,7 +22467,7 @@
 00000000 X ?F@G1264T_004E3100@@QAE_NHH@Z  # src/game/_unsorted/GM1264_004E3100_M.cpp
 00000000 X ?_M_copy@?$_Rb_tree@KU?$pair@$$CBKUG1264AR_005D2990@@@_STL@@U?$_Select1st@U?$pair@$$CBKUG1264AR_005D2990@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUG1264AR_005D2990@@@_STL@@@2@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBKUG1264AR_005D2990@@@_STL@@@2@PAU32@0@Z  # src/game/std/GM1264_005D2990_M.cpp
 00000000 X ?F@G1264W_0063D3E0@@SAXPAUG217I_0063D3E0@@PBD@Z  # src/game/_unsorted/GM1264_0063D3E0_M.cpp
-00000000 X ?GetAllFloraFamilyTypes@cSC4FloraSimulator_006B0F10@@QAEXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z  # src/game/cSC4FloraSimulator/GM1264_006B0F10_MK.cpp
+00000000 X ?GetAllFloraFamilyTypes@cSC4FloraSimulator@@UAEXAAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  # src/game/cSC4FloraSimulator/GM1264_006B0F10_MK.cpp
 00000000 X ?Ins@G1264T_00750BC0@@QAEPAUG1264V_00750BC0@@PBI@Z  # src/game/cSTESelectedTerrainArea/GM1264_00750BC0_M.cpp
 00000000 X ?F@G1264C_007FB070@@QAEHI@Z  # src/game/_unsorted/GM1264_007FB070_M.cpp
 00000000 X ?Run@G1264C_008041C0@@QAE_NHPAPAUG1264L_008041C0@@@Z  # src/game/_unsorted/GM1264_008041C0_M.cpp
@@ -22942,7 +22942,7 @@
 00000000 X ??0C_6AAr@@QAE@XZ  # src/game/cSC4City/GM1297_006AAB90_M.cpp
 00000000 X ??_7C_6AAr@@6BB1_6AAr@@@  # src/game/cSC4City/GM1297_006AAB90_M.cpp
 00000000 X ??_7C_6AAr@@6BI0_6AAr@@@  # src/game/cSC4City/GM1297_006AAB90_M.cpp
-00000000 X ?MakeDefaultStaticFloraData_006B0220@@YGXPAI@Z  # src/game/cSC4FloraSimulator/GM1297_006B0220_M.cpp
+00000000 X ?MakeDefaultStaticFloraData@cSC4FloraSimulator@@QAEXPAVcSC4StaticFloraData@@@Z  # src/game/cSC4FloraSimulator/GM1297_006B0220_M.cpp
 00000000 X ??0cSC4TrafficAutomataManager_00554360@@QAE@XZ  # src/game/cSC4TrafficAutomataManager/GM1296_00554360_M.cpp
 00000000 X ??_7cSC4TrafficAutomataManager_00554360@@6BI0_00554360@@@  # src/game/cSC4TrafficAutomataManager/GM1296_00554360_M.cpp
 00000000 X ??_7cSC4TrafficAutomataManager_00554360@@6BI1_00554360@@@  # src/game/cSC4TrafficAutomataManager/GM1296_00554360_M.cpp
@@ -23347,7 +23347,7 @@
 00000000 X ?F@X79_0079DB60@@QAEXAAUD79_0079DB60@@@Z  # src/game/_unsorted/GM1327_0079DB60_MU.cpp
 00000000 X ??0Task_00440F30_00440F30@@QAE@XZ  # src/game/cSC4TutorialTask/GM1328_00440F30_MU.cpp
 00000000 X ?DoMessage@G82_00646A80_00646A80@@QAE_NPAUG82M_00646A80_00646A80@@@Z  # src/game/cSC4NetworkToolUI/GM1328_00646A80_MU.cpp
-00000000 X ?Write@cSC4FloraSimulator_006AFEE0@@UAE_NAAVcIGZOStream@@@Z  # src/game/cSC4FloraSimulator/GM1328_006AFEE0_M.cpp
+00000000 X ?Write@cSC4FloraSimulator@@UAE_NAAVcIGZOStream@@@Z  # src/game/cSC4FloraSimulator/GM1328_006AFEE0_M.cpp
 00000000 X ??1C_4429C0_004429C0@@UAE@XZ  # src/game/_unsorted/GM1330_004429C0_MU.cpp
 00000000 X ??1C_004DFB40_004DFB40@@QAE@XZ  # src/game/_unsorted/GM1330_004DFB40_MU.cpp
 00000000 X ?GetFullCostOfLoan@O1330_0068FF50_0068FF50@@QAE_JHH@Z  # src/game/cSC4BudgetSimulator/GM1330_0068FF50_MU.cpp
@@ -23966,7 +23966,7 @@
 00000000 X ?SetFade@R18Obj_0050B360@@QAEXMM@Z  # src/game/cSC4Automaton/GM1479_0050B360_MU.cpp
 00000000 X ?ChangeZoomLevel@@YGXPAUA7_00655520@@@Z  # src/game/cSC4UndergroundConnectionOccupant/GM1479_00655520_MKU.cpp
 00000000 X ?SetOrGetRCIBuildingWealthLevel_004D3500@@YA_NPAUISrc_004D3500@@I_NI@Z  # src/game/cSC4ViewInputControlQuery/GM1486_004D3500_MU.cpp
-00000000 X ?LoadObliterated@Sim6b_006B0660@@QAE_NH@Z  # src/game/cSC4FloraSimulator/GM1489_006B0660_MU.cpp
+00000000 X ?LoadObliterated@cSC4FloraSimulator@@QAE_NPAVcIGZPersistDBSegment@@@Z  # src/game/cSC4FloraSimulator/GM1489_006B0660_MU.cpp
 00000000 X ?Read@PyO_af0_005F0AF0@@QAE_NPAUPyS_af0_005F0AF0@@@Z  # src/game/cSC4PylonOccupant/GM1490_005F0AF0_MU.cpp
 00000000 X ?SetAllFlags@SOcc_005F4A90@@QAEXI@Z  # src/game/cSC4SignpostOccupant/GM1492_005F4A90_MU.cpp
 00000000 X ?ClearCellPreviews@Tool64_0064F3F0@@QAEXXZ  # src/game/cSC4PowerLineTool/GM1492_0064F3F0_MU.cpp
@@ -24322,7 +24322,7 @@
 00000000 X ?Create@T62_006204B0@@QAEPAUN62_006204B0@@ABUP62_006204B0@@@Z  # src/game/_unsorted/GM1529_006204B0_MU.cpp
 00000000 X ?F_0068BD50_0068BD50@@YA_NHPAUA68_0068BD50@@HPAUO68_0068BD50@@@Z  # src/game/cSC4AuraSimulator/GM1529_0068BD50_MU.cpp
 00000000 X ?GetConditionalBuildingStatus@S69_0069D8D0@@QAEPBUV69_0069D8D0@@K@Z  # src/game/_unsorted/GM1529_0069D8D0_MU.cpp
-00000000 X ?GetDemand@C6A_006A2960@@QAEPAUD6A_006A2960@@II@Z  # src/game/std/GM1529_006A2960_MU.cpp
+00000000 X ?GetDemand@C6A_006A2960@@QAEPAVcISC4Demand@@II@Z  # src/game/std/GM1529_006A2960_MU.cpp
 00000000 X ??0S6A_006A2FD0@@QAE@ABU0@@Z  # src/game/std/GM1529_006A2FD0_MU.cpp
 00000000 X ?GetPoliceStationArrestCount@cSC4PoliceSimulator@@UAEIPAVcISC4Occupant@@@Z  # src/game/cSC4PoliceSimulator/GM1529_006E14D0_MU.cpp
 00000000 X ?GetPoliceStationCrimeCount@cSC4PoliceSimulator@@UAEIPAVcISC4Occupant@@@Z  # src/game/cSC4PoliceSimulator/GM1529_006E1520_MU.cpp
@@ -24399,7 +24399,7 @@
 00000000 X ?QueryInterface@D6577F0_006577F0@@UAE_NIPAPAX@Z  # src/game/cSC4UndergroundNetworkTool/GM1523_006577F0_MU.cpp
 00000000 X ?F@Own660_00660130@@QAEXKK@Z  # src/game/cSC4VertexHtConstraintSatisfier/GM1523_00660130_MU.cpp
 00000000 X ?CompactProperties@X67_0067CD50@@QAEXXZ  # src/game/_unsorted/GM1523_0067CD50_MU.cpp
-00000000 X ?GetAllFloraTypes@@YGXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z  # src/game/cSC4FloraSimulator/GM1523_006B0E90_MU.cpp
+00000000 X ?GetAllFloraTypes@cSC4FloraSimulator@@UAEXAAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  # src/game/cSC4FloraSimulator/GM1523_006B0E90_MU.cpp
 00000000 X ??$_M_insert_dispatch@U?$_List_iterator@UE_4B65F0@@U?$_Const_traits@UE_4B65F0@@@_STL@@@_STL@@@?$list@UE_4B65F0@@V?$allocator@UE_4B65F0@@@_STL@@@_STL@@QAEXU?$_List_iterator@UE_4B65F0@@U?$_Nonconst_traits@UE_4B65F0@@@_STL@@@1@U?$_List_iterator@UE_4B65F0@@U?$_Const_traits@UE_4B65F0@@@_STL@@@1@1ABU__false_type@1@@Z  # src/game/std/GM1528_004B65F0_M.cpp
 00000000 X ?Reset@G50_Occ_0050D3C0@@QAE_NXZ  # src/game/cSC4Automaton/GM1528_0050D3C0_MU.cpp
 00000000 X ?Get@H5_00555400@@QAEPAUVal5_00555400@@ABI@Z  # src/game/gnu_cxx/GM1528_00555400_MU.cpp
@@ -24453,7 +24453,7 @@
 00000000 X ?erase@?$hashtable@KKUH809@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@QAEIABK@Z  # src/game/std/GM1542_00809600_M.cpp
 00000000 X ?erase@?$deque@PAUQP7E50@@V?$allocator@PAUQP7E50@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAUQP7E50@@U?$_Nonconst_traits@PAUQP7E50@@@_STL@@@2@U32@0@Z  # src/game/std/GM1546_006C7E50_M.cpp
 00000000 X ??$_S_sort@VE527@@V?$allocator@VE527@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VE527@@V?$allocator@VE527@@@_STL@@@0@P6A_NABVE527@@1@Z@Z  # src/game/std/GM1548_00527920_M.cpp
-00000000 X ?DoOccupantRemoved@G128F_006B1190_006B1190@@QAEXPAUG128U_006B1190_006B1190@@I@Z  # src/game/cSC4FloraSimulator/GM1548_006B1190_MU.cpp
+00000000 X ?DoOccupantRemoved@cSC4FloraSimulator@@QAEXPAVcISC4Occupant@@I@Z  # src/game/cSC4FloraSimulator/GM1548_006B1190_MU.cpp
 00000000 X ?PushEvent@cSC4AdvisorSystem@@UAE_NHPAVcISC4AdviceSubject@@@Z  # src/game/cSC4AdvisorSystem/GM1544_004190B0_MU.cpp
 00000000 X ?UpdateAnimatableOccupants@N_Coord_00446420@@QAEXPAV?$hash_set@PAUN_Occ_00446420@@UN_Hash_00446420@@U?$equal_to@PAUN_Occ_00446420@@@_STL@@V?$allocator@PAUN_Occ_00446420@@@4@@_STL@@HH@Z  # src/game/cSC4AnimationCoordinator/GM1544_00446420_MU.cpp
 00000000 X ?Copy@H616_006165B0@@QAEXABU1@@Z  # src/game/_unsorted/GM1544_006165B0_MU.cpp
@@ -24559,7 +24559,7 @@
 00000000 X ?GetValue@HCV66BD70_0066BD70@@QAEXPAUV66BD70_0066BD70@@@Z  # src/game/cSCHappinessCurveEntryView/PRM_0066BD70_MU.cpp
 00000000 X ??4G251E_686_00686290@@QAEAAU0@ABU0@@Z  # src/game/cSCResourceCatalogView/PRM_00686290_MU.cpp
 00000000 X ?F@C6a5_006A52D0@@QAE_NPAUI6a5_006A52D0@@@Z  # src/game/cSC4DemandSimulator/PRM_006A52D0_MU.cpp
-00000000 X ?GetElevationIndex@G207F_006B02E0@@QAEHMM_N@Z  # src/game/cSC4FloraSimulator/PRM_006B02E0_MU.cpp
+00000000 X ?GetElevationIndex@cSC4FloraSimulator@@QAEHMM_N@Z  # src/game/cSC4FloraSimulator/PRM_006B02E0_MU.cpp
 00000000 X ?SetPopulation@cSC4Lot@@UAE_NHG@Z  # src/game/cSC4Lot/PRM_006C1940_MU.cpp
 00000000 X ?F6FCE10_006FCE10@@YAPAULst_006FCE10@@PAPAU1@0PAU1@PB_N@Z  # src/game/_unsorted/PRM_006FCE10_MU.cpp
 00000000 X ?M@G181_00734860_00734860@@QAEPAUG181_00734860_N_00734860@@XZ  # src/game/_unsorted/PRM_00734860_MU.cpp
@@ -24777,7 +24777,7 @@
 00000000 X ?GetMaxFootprintForPropFamilies_00489F50@@YGXABV?$vector@KV?$allocator@K@_STL@@@_STL@@AAUSize_489F50_00489F50@@@Z  # src/game/std/GM1649_00489F50_MU.cpp
 00000000 X ?LoadBuildingProperties@cSC4BuildingDevelopmentSimulator@@QAE_NPAVcISC4BuildingOccupant@@I@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM1649_00698490_MU.cpp
 00000000 X ?OnMessage@Sim_006A68E0@@QAEXPAUSrc_006A68E0@@HM@Z  # src/game/cSC4DemandSimulator/GM1649_006A68E0_MU.cpp
-00000000 X ?F@S_006B1AB0_006B1AB0@@QAEXPAH@Z  # src/game/cSC4FloraSimulator/GM1649_006B1AB0_MU.cpp
+00000000 X ?DoTerrainAltitudeChange@cSC4FloraSimulator@@QAEXABU?$SC4Rect@H@@@Z  # src/game/cSC4FloraSimulator/GM1649_006B1AB0_MU.cpp
 00000000 X ?GetFirstOccupantByPosition@Grid_0049E4D0@@QAE_NPAPAUIObj_0049E4D0@@MMPAUIFilter_0049E4D0@@@Z  # src/game/_unsorted/GM1650_0049E4D0_MU.cpp
 00000000 X ?F@S533_00533410@@QAEXPAH0@Z  # src/game/cSC4FireTruck/GM1650_00533410_MU.cpp
 00000000 X ?F@T14_00701A60@@QAEXIHH@Z  # src/game/cSC4SeaportDeveloper/GM1650_00701A60_MU.cpp
@@ -24817,7 +24817,7 @@
 00000000 X ??_C@_08FJHKGEJA@tankshot?$AA@  # src/game/cSC4Tank/GM1641_0054C880_MU.cpp
 00000000 X ??_C@_0P@ILPEANCC@fx_00_tankshot?$AA@  # src/game/cSC4Tank/GM1641_0054C880_MU.cpp
 00000000 X ?Init@Tank_0054C880@@QAEDXZ  # src/game/cSC4Tank/GM1641_0054C880_MU.cpp
-00000000 X ?F@Self9_006B04F0@@QAEXPAUObj9_006B04F0@@I@Z  # src/game/cSC4FloraSimulator/GM1641_006B04F0_MU.cpp
+00000000 X ?DoOccupantInserted@cSC4FloraSimulator@@QAEXPAVcISC4Occupant@@I@Z  # src/game/cSC4FloraSimulator/GM1641_006B04F0_MU.cpp
 00000000 X __real@7effffff  # src/game/cSC4FloraSimulator/GM1641_006B04F0_MU.cpp
 00000000 X ?IsLotConfigurationIncluded@cSC4LotConfigurationFilterMonopoly@@QAE_NPAUCfg_4BEDD0_004BEDD0@@@Z  # src/game/cSC4LotConfigurationFilterMonopoly/GM1644_004BEDD0_MU.cpp
 00000000 X ?FUN_00522590@@YAXPAUT521@@000UCmp521@@@Z  # src/game/_unsorted/GM1644_00522590_M.cpp
@@ -25812,7 +25812,7 @@
 00000000 X ?F@G363E_0072CAE0@@QAEXIIII@Z  # src/game/cSC4ZoneDeveloper/GM1708_0072CAE0_MU.cpp
 00000000 X ??_C@_0CA@JFDNMJCG@game?4LUAExtension_camera_jump?$CI?$CJ?$AA@  # src/game/_unsorted/GM1710_0040AF90_MU.cpp
 00000000 X ??_C@_0CK@MHONPJAB@The?5subject?5for?5camera?5jump?5is?5u@  # src/game/_unsorted/GM1710_0040AF90_MU.cpp
-00000000 X ?LUAExtension_camera_jump_0040AF90@@YAHPAUlua_State_0040AF90@@@Z  # src/game/_unsorted/GM1710_0040AF90_MU.cpp
+00000000 X ?LUAExtension_camera_jump_0040AF90@@YAHPAUlua_State@@@Z  # src/game/_unsorted/GM1710_0040AF90_MU.cpp
 00000000 X ?SetParamVelocity_004E1530@@YG_NM@Z  # src/game/cSC4AudioAEMSEventSystem/GM1710_004E1530_MU.cpp
 00000000 X __real@42fe0000  # src/game/cSC4AudioAEMSEventSystem/GM1710_004E1530_MU.cpp
 00000000 X ?SetParamWobble_004E1610@@YG_NM@Z  # src/game/cSC4AudioAEMSEventSystem/GM1710_004E1610_MU.cpp
@@ -25850,7 +25850,7 @@
 00000000 X ?ParseDrawOptions@@YAXPAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAI@Z  # src/game/anonymous_namespace/GM1713_005A1220_MU.cpp
 00000000 X ??4?$vector@UG1713W@@V?$allocator@UG1713W@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z  # src/game/std/GM1713_005B0450_M.cpp
 00000000 X ?G1713_F005C30A0_005C30A0@@YGHPBDPAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z  # src/game/std/GM1713_005C30A0_MU.cpp
-00000000 X ?GetFloraTypesByFamily_006B2460@@YGHPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@I@Z  # src/game/cSC4FloraSimulator/GM1713_006B2460_MU.cpp
+00000000 X ?GetFloraTypesByFamily@cSC4FloraSimulator@@UAEIAAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@I@Z  # src/game/cSC4FloraSimulator/GM1713_006B2460_MU.cpp
 00000000 X ?F@Amb_004E78E0_004E78E0@@QAEXXZ  # src/game/cSC4AudioAmbienceLayer/GM1712_004E78E0_MU.cpp
 00000000 X ?AddAlarmOccupant@cSC4AudioAmbienceManager_004EA690@@QAE_NPAUIAlarmOcc_004EA690@@IABV?$vector@MV?$allocator@M@_STL@@@_STL@@_N@Z  # src/game/cSC4AudioAmbienceManager/GM1712_004EA690_MU.cpp
 00000000 X ?_M_create_node@?$list@UsAlarmInfo_004EA690@@V?$allocator@UsAlarmInfo_004EA690@@@_STL@@@_STL@@IAEPAU?$_List_node@UsAlarmInfo_004EA690@@@2@ABUsAlarmInfo_004EA690@@@Z  # src/game/cSC4AudioAmbienceManager/GM1712_004EA690_MU.cpp
@@ -25882,7 +25882,7 @@
 00000000 X ?DrawTexturedViewportRectangle@Objq_007C2400@@QAEXPAHHMHH@Z  # src/game/cSC43DRender/GM1715_007C2400_MU.cpp
 00000000 X ?GetTerrainLighting@cSC4LightingManager_007D8B20@@QAEXPBUcS3DVector3@@PAE11@Z  # src/game/cSC4LightingManager/GM1715_007D8B20_MU.cpp
 00000000 X ?G304_004C7F00_004C7F00@@YA_NHH_NH@Z  # src/game/cSC4ViewInputControlQuery/PRM_004C7F00_MU.cpp
-00000000 X ?ReadSimulatorTunableValues@Flora_6B_006B00F0@@QAEXXZ  # src/game/cSC4FloraSimulator/PRM_006B00F0_MU.cpp
+00000000 X ?ReadSimulatorTunableValues@cSC4FloraSimulator@@QAEXXZ  # src/game/cSC4FloraSimulator/PRM_006B00F0_MU.cpp
 00000000 X ?F@S6B_006BA330@@QAEIXZ  # src/game/_unsorted/PRM_006BA330_MU.cpp
 00000000 X ?DetermineQuadCoordinates@STE75_00750960_00750960@@QAEXPAMI@Z  # src/game/cSTESelectedTerrainArea/PRM_00750960_MU.cpp
 00000000 X ?GetViewLoadRect_0075D680_0075D680@@YGXPAUQObj_0075D680@@PAH@Z  # src/game/cSTEVolcanoLava/PRM_0075D680_MKU.cpp
@@ -26657,7 +26657,7 @@
 00000000 X ?insert_unique_noresize@?$hashtable@UPt5260@@U1@UPtHash5260@@U?$_Identity@UPt5260@@@_STL@@U?$equal_to@UPt5260@@@4@V?$allocator@UPt5260@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UPt5260@@U?$_Nonconst_traits@UPt5260@@@_STL@@U1@UPtHash5260@@U?$_Identity@UPt5260@@@3@U?$equal_to@UPt5260@@@3@V?$allocator@UPt5260@@@3@@_STL@@_N@2@ABUPt5260@@@Z  # src/game/std/GM1757_005260C0_M.cpp
 00000000 X ?EndBlock@@YGXPAUT1@@@Z  # src/game/anonymous_namespace/GM1757_0059E780_MU.cpp
 00000000 X ?Add@Mgr_006683B0@@QAE_NPAUObj_006683B0@@_N@Z  # src/game/_unsorted/GM1757_006683B0_MU.cpp
-00000000 X ?F@G6B1_006B15F0@@QAEXH@Z  # src/game/cSC4FloraSimulator/GM1757_006B15F0_MU.cpp
+00000000 X ?RemoveDeadFlora@cSC4FloraSimulator@@QAEXH@Z  # src/game/cSC4FloraSimulator/GM1757_006B15F0_MU.cpp
 00000000 X ?FUN_0072fab0@TS_0072FAB0_0072FAB0@@QAEXHHPAH0@Z  # src/game/cSC4ZoneDeveloper/GM1757_0072FAB0_MU.cpp
 00000000 X ?AddRange758_00758B10@@YGXPAUL758_00758B10@@PBUR758_00758B10@@@Z  # src/game/cSTETerrainView3D/GM1757_00758B10_MU.cpp
 00000000 X ?GZOnMouseExit@G195T_007E96E0_007E96E0@@QAE_NH@Z  # src/game/cSC4View3DWin/GM1757_007E96E0_MU.cpp
@@ -27008,8 +27008,8 @@
 00000000 X ?AddControllers@cSC4AutomataControllerManager_00517060@@QAE_NPAUA517_00517060@@@Z  # src/game/cSC4AutomataControllerManager/GM1787_00517060_MU.cpp
 00000000 X ?Read@C5e_005E10B0@@QAE_NPAUSt5e_005E10B0@@@Z  # src/game/_unsorted/GM1787_005E10B0_MU.cpp
 00000000 X ?F@Th_00659500@@QAEXHH@Z  # src/game/cSC4UndergroundNetworkTool/GM1787_00659500_MU.cpp
-00000000 X ?Shutdown@C6a_006AFDA0@@QAE_NXZ  # src/game/cSC4FloraSimulator/GM1787_006AFDA0_MU.cpp
-00000000 X ?FUN_006b0da0_006B0DA0@@YGIII@Z  # src/game/cSC4FloraSimulator/GM1787_006B0DA0_MU.cpp
+00000000 X ?Shutdown@cSC4FloraSimulator@@UAE_NXZ  # src/game/cSC4FloraSimulator/GM1787_006AFDA0_MU.cpp
+00000000 X ?AdvanceClusterType@cSC4FloraSimulator@@QAEIII@Z  # src/game/cSC4FloraSimulator/GM1787_006B0DA0_MU.cpp
 00000000 X ?TestPower@LotDev830_006CABB0@@QAEHPAULot830_006CABB0@@DH@Z  # src/game/cSC4LotDeveloper/GM1787_006CABB0_MU.cpp
 00000000 X ?F@Th_0072FCA0@@QAEPAUQi_0072FCA0@@HHI@Z  # src/game/cSC4ZoneDeveloper/GM1787_0072FCA0_MU.cpp
 00000000 X ?_M_fill_insert@?$vector@US12_004477B0@@V?$allocator@US12_004477B0@@@_STL@@@_STL@@QAEXPAUS12_004477B0@@IABU3@@Z  # src/game/std/GM1788_004477B0_M.cpp
@@ -27375,7 +27375,7 @@
 00000000 X ?getDefaultValue_00670940@@YA_NPAUObj_00670940@@HHPAURZSrcStr_00670940@@@Z  # src/game/_unsorted/SUB12030252_00670940_MU.cpp
 00000000 X ??_C@_0BD@LABHHFFE@cSC4FloraSimulator?$AA@  # src/game/cSC4FloraSimulator/SUB12030252_006B2960_MU.cpp
 00000000 X ??_C@_0L@CGPKFEIE@PlaceFlora?$AA@  # src/game/cSC4FloraSimulator/SUB12030252_006B2960_MU.cpp
-00000000 X ?Init@Sim_006B2960@@QAEDXZ  # src/game/cSC4FloraSimulator/SUB12030252_006B2960_MU.cpp
+00000000 X ?Init@cSC4FloraSimulator@@UAE_NXZ  # src/game/cSC4FloraSimulator/SUB12030252_006B2960_MU.cpp
 00000000 X ?Run_006DCEE0@Me_006DCEE0@@QAEDHD@Z  # src/game/cSC4PlumbingSimulator/SUB12030252_006DCEE0_MU.cpp
 00000000 X ?ConfirmTrips@TS__0071D920@@QAEXPAVcISC4TrafficSource@@@Z  # src/game/cSC4TrafficSimulator/SUB12030252_0071D920_MU.cpp
 00000000 X ?insert_equal@?$_Rb_tree@UV3@@U1@U?$_Identity@UV3@@@_STL@@U?$less@UV3@@@3@V?$allocator@UV3@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UV3@@U?$_Nonconst_traits@UV3@@@_STL@@@2@U32@ABUV3@@@Z  # src/game/std/SUB12030252_007A0B30_M.cpp
@@ -27615,7 +27615,7 @@
 00000000 X __real@3f5db3d7  # src/game/cGZWinColorPicker2/SUB12040040_00664E90_MU.cpp
 00000000 X __real@3fc00000  # src/game/cGZWinColorPicker2/SUB12040040_00664E90_MU.cpp
 00000000 X __real@3fddb3d7  # src/game/cGZWinColorPicker2/SUB12040040_00664E90_MU.cpp
-00000000 X ?LocationIsOKForNewFlora@cSC4FloraSimulator_006B1C70@@QAE_NIMMPAUFlOcc_006B1C70@@@Z  # src/game/cSC4FloraSimulator/SUB12040040_006B1C70_MU.cpp
+00000000 X ?LocationIsOKForNewFlora@cSC4FloraSimulator@@UAE_NIMMPAVcISC4Occupant@@@Z  # src/game/cSC4FloraSimulator/SUB12040040_006B1C70_MU.cpp
 00000000 X ?BeginJailbreak@g868g_Pol_006E1AF0@@QAE_NPAUg868g_Occ_006E1AF0@@@Z  # src/game/cSC4PoliceSimulator/SUB12040040_006E1AF0_MU.cpp
 00000000 X ??_C@_05KJNJLLGA@level?$AA@  # src/game/cSTETerrainView3D/SUB12040040_0075A770_MU.cpp
 00000000 X ??_C@_07ECAAGNOG@unlevel?$AA@  # src/game/cSTETerrainView3D/SUB12040040_0075A770_MU.cpp
@@ -27695,7 +27695,7 @@
 00000000 X ?GetGlyphTexture@GM_005D9120@@QAEDPAUKey@@PAPAUGI_005D9120@@@Z  # src/game/_unsorted/SUB12041011_005D9120_MU.cpp
 00000000 X ?GetIntArray_005FC210@@YA_NPAUcISC4Lua_005FC210@@AAUUIntVector_005FC210@@H@Z  # src/game/SCLuaHelp/SUB12041011_005FC210_MU.cpp
 00000000 X ?AddGroupingInfo@@YIXPAUTool63_006383A0@@HH@Z  # src/game/cSC4NetworkTool/SUB12041011_006383A0_MU.cpp
-00000000 X ?Update@Flora_006B2CB0@@QAEXXZ  # src/game/cSC4FloraSimulator/SUB12041011_006B2CB0_MU.cpp
+00000000 X ?DoMonthlySimulation@cSC4FloraSimulator@@QAEXXZ  # src/game/cSC4FloraSimulator/SUB12041011_006B2CB0_MU.cpp
 00000000 X ??_C@_06DDLLCOJG@action?$AA@  # src/game/cSC4HTMLLinkHandler/SUB12041011_0078D140_MU.cpp
 00000000 X ??_C@_06LOJAGNOB@advice?$AA@  # src/game/cSC4HTMLLinkHandler/SUB12041011_0078D140_MU.cpp
 00000000 X ?DoURL@@YG_NPAUcIGZUrl_0078D140@@H@Z  # src/game/cSC4HTMLLinkHandler/SUB12041011_0078D140_MU.cpp
@@ -30671,7 +30671,7 @@
 00000000 X ??_C@_09KJCPLCHH@Bar?5Value?$AA@  # src/game/cSCHappinessCurveEntryView/SUB12171053_0066C5F0_MU.cpp
 00000000 X ??_C@_0L@OLGBBFFE@Bar?5Value?3?$AA@  # src/game/cSCHappinessCurveEntryView/SUB12171053_0066C5F0_MU.cpp
 00000000 X ?Init@V593_0066C5F0@@QAEDXZ  # src/game/cSCHappinessCurveEntryView/SUB12171053_0066C5F0_MU.cpp
-00000000 X ?SimulateExistingFloraOccupant@cSC4FloraSimulator_006AFBE0@@QAEXPAUOcc0A80_006AFBE0@@@Z  # src/game/cSC4FloraSimulator/SUB12171053_006AFBE0_MU.cpp
+00000000 X ?SimulateExistingFloraOccupant@cSC4FloraSimulator@@QAEXPAVcISC4FloraOccupant@@@Z  # src/game/cSC4FloraSimulator/SUB12171053_006AFBE0_MU.cpp
 00000000 X ?DoMessage@Tgt621_006F4E90@@QAE_NPAUMsg621_006F4E90@@@Z  # src/game/cSC4PropDeveloper/SUB12171053_006F4E90_MU.cpp
 00000000 X ?BuildWaterAccessMap@F1_Sim_00701BB0@@QAEXXZ  # src/game/cSC4SeaportDeveloper/SUB12171053_00701BB0_MU.cpp
 00000000 X ?Build@cSC4TractDeveloper@@QAEHPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12171053_0070B440_MU.cpp
@@ -30689,7 +30689,7 @@
 00000000 X ?DoOccupantRemoved@cSC4ModelMaker@@QAEXPAVcISC4Occupant@@_NI@Z  # src/game/cSC4ModelMaker/SUB12171229_00494310_MU.cpp
 00000000 X ?EnableDeferredOccupantOperations@cSC4ModelMaker_00494B30@@QAEXXZ  # src/game/cSC4ModelMaker/SUB12171229_00494B30_MU.cpp
 00000000 X ??$__unguarded_partition@PAUE522@@U1@UE522Less@@@_STL@@YAPAUE522@@PAU1@0U1@UE522Less@@@Z  # src/game/std/SUB12171229_00522270_M.cpp
-00000000 X ?AddStaticFloraData@@YG_NPAUAgent_006B3570@@@Z  # src/game/_unsorted/SUB12171229_006B3570_MU.cpp
+00000000 X ?AddStaticFloraData@cSC4FloraSimulator@@UAE_NPAVcSC4StaticFloraData@@@Z  # src/game/_unsorted/SUB12171229_006B3570_MU.cpp
 00000000 X ?F@TS_007155D0@@QAEXPAUOcc_007155D0@@_NH@Z  # src/game/cSC4TrafficSimulator/SUB12171229_007155D0_MU.cpp
 00000000 X ?DoWinProcMessage@G994_SAW_007B2500@@QAE_NPAUG994_W2_007B2500@@PAI@Z  # src/game/cSC4RegionSignpostAnimatorWinProc/SUB12171229_007B2500_MU.cpp
 00000000 X __real@3f45d867c3ece2a5  # src/game/cSC4RegionSignpostAnimatorWinProc/SUB12171229_007B2500_MU.cpp
@@ -30821,13 +30821,13 @@
 00000000 X ?OnViewModeButtonSelected@View_007A0F30_0079E540@@QAEXIH@Z  # src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
 00000000 X ?ShowWindow@MV878_0079E5A0@@UAEXXZ  # src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
 00000000 X ?Find@cPrefixLookup_006772C0@@UAEIPBD@Z  # src/game/_unsorted/SUB12180747_006772C0_MU.cpp
-00000000 X ?KillFloraOccupant@cSC4FloraSimulator_006B1790_006B1790@@QAE_NPAVcISC4Occupant@@@Z  # src/game/cSC4FloraSimulator/SUB12180747_006B1790_MU.cpp
+00000000 X ?KillFloraOccupant@cSC4FloraSimulator@@UAE_NPAVcISC4Occupant@@@Z  # src/game/cSC4FloraSimulator/SUB12180747_006B1790_MU.cpp
 00000000 X ?GetTrainJunctionKeys@cSC4TrafficNetworkMap@@UBEHPAVcISC4NetworkOccupant@@EAAV?$vector@IV?$allocator@I@_STL@@@_STL@@AAG@Z  # src/game/std/SUB12181146_004B1B60_MU.cpp
 00000000 X ?Remove@C_4B3_004B3620@@QAEXPAUR_4B3_004B3620@@@Z  # src/game/_unsorted/SUB12181146_004B3620_MU.cpp
 00000000 X ?AddPathVertex@cSC4PathViewDD_007DDB30@@QAEXABUV3DD_007DDB30@@@Z  # src/game/cSC4PathView/SUB12181234_007DDB30_MU.cpp
 00000000 X __real@3ee4f8b588e368f1  # src/game/cSC4PathView/SUB12181234_007DDB30_MU.cpp
 00000000 X ?CalculateClimbSlope@cSC4Airplane@@QAEMXZ  # src/game/cSC4Airplane/SUB12181310_004FF840_MU.cpp
-00000000 X ?DropSeed@Flora14_006B0980@@QAE_NIMM@Z  # src/game/cSC4FloraSimulator/SUB12181632_006B0980_MU.cpp
+00000000 X ?DropSeed@cSC4FloraSimulator@@QAE_NIMM@Z  # src/game/cSC4FloraSimulator/SUB12181632_006B0980_MU.cpp
 00000000 X ?Pop@TripNodePriorityQueue@cSC4PathFinder@@QAEPAUTripNode@2@XZ  # src/game/cSC4PathFinder/SUB12181632_006D6380_MU.cpp
 00000000 X ?GetVertexBufferExtension_0075CD40@@YAPAUG991_Ext_0075CD40@@PAUG991_Src_0075CD40@@@Z  # src/game/cSTEVertBufExtn/SUB12181701_0075CD40_MU.cpp
 00000000 X ?RayIntersectsBoundingBox@@YADPAM0000@Z  # src/game/SC4GeometryUtilities/SUB12181828_005D6580_MU.cpp
@@ -31116,11 +31116,11 @@
 00000000 X ??$__partial_sort@PAKKUFloatMapLess@@@_STL@@YAXPAK000UFloatMapLess@@@Z  # src/game/std/SUB12220154_006A8300_M.cpp
 00000000 X ?DoOccupantUpdate@cSC4FlammabilitySimulator_006AF380@@QAEXPAVcISC4Occupant@@_N@Z  # src/game/cSC4FlammabilitySimulator/SUB12220154_006AF380_MU.cpp
 00000000 X ?DoDaily@cSC4FlammabilitySimulator_006AF8D0@@QAEXH@Z  # src/game/cSC4FlammabilitySimulator/SUB12220154_006AF8D0_MU.cpp
-00000000 X ?SaveObliterated@cSC4FloraSimulator_006B2760@@QAE_NPAUcIGZPersistDBSegment_006B2760@@@Z  # src/game/cSC4FloraSimulator/SUB12220154_006B2760_MU.cpp
+00000000 X ?SaveObliterated@cSC4FloraSimulator@@UAE_NPAVcIGZPersistDBSegment@@@Z  # src/game/cSC4FloraSimulator/SUB12220154_006B2760_MU.cpp
 00000000 X ??_C@_05MJLNJANM@blast?$AA@  # src/game/cSC4FloraSimulator/SUB12220154_006B2F70_MU.cpp
 00000000 X ??_C@_08ILAKLJGO@preserve?$AA@  # src/game/cSC4FloraSimulator/SUB12220154_006B2F70_MU.cpp
 00000000 X ??_C@_0M@KAJKOHEP@propogation?$AA@  # src/game/cSC4FloraSimulator/SUB12220154_006B2F70_MU.cpp
-00000000 X ?DoMessage@cSC4FloraSimulator_006B2F70@@UAE_NPAVcIGZMessage2Standard@@@Z  # src/game/cSC4FloraSimulator/SUB12220154_006B2F70_MU.cpp
+00000000 X ?DoMessage@cSC4FloraSimulator@@UAE_NPAVcIGZMessage2@@@Z  # src/game/cSC4FloraSimulator/SUB12220154_006B2F70_MU.cpp
 00000000 X ??0C_006B7310_006B7310@@QAE@XZ  # src/game/_unsorted/SUB12220154_006B7310_MU.cpp
 00000000 X ?CalculateRoadAccess@cSC4Lot@@QAE_NXZ  # src/game/cSC4Lot/SUB12220154_006C1A30_MU.cpp
 00000000 X ?UpdateTrafficVolume@cSC4Lot@@UAEXXZ  # src/game/cSC4Lot/SUB12220154_006C27E0_MU.cpp
@@ -36466,7 +36466,7 @@
 00000000 X ?lib_A63EE0_00A63EE0@@YGHPAEPAXHPAH@Z  # src/Codex/cmn/SUB12280128_00A63EE0_MU.cpp
 00000000 X ?QueryInterface@Impl_675F50_00675F50@@UAE_NIPAPAX@Z  # src/game/_unsorted/SUB12280903_00675F50_MU.cpp
 00000000 X ?DoBudgetGroupChanged@cSC4BudgetSimulator_00690E80@@QAEXI@Z  # src/game/cSC4BudgetSimulator/SUB12280903_00690E80_MU.cpp
-00000000 X ?AddNewFloraOccupant@cSC4FloraSimulator_006B1EA0@@UAEPAVcISC4Occupant@@IPAUcS3DVector3@@_N@Z  # src/game/cSC4FloraSimulator/SUB12280903_006B1EA0_MU.cpp
+00000000 X ?AddNewFloraOccupant@cSC4FloraSimulator@@UAEPAVcISC4Occupant@@IPAM_N@Z  # src/game/cSC4FloraSimulator/SUB12280903_006B1EA0_MU.cpp
 00000000 X ?FUN_0084BC70@@YAXPBIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  # src/GZFrame/Graphic/GZDraw/source/SUB12280903_0084BC70_MU.cpp
 00000000 X ?FUN_0084CB80@@YAXPBIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  # src/GZFrame/Graphic/GZDraw/source/SUB12280903_0084CB80_MU.cpp
 00000000 X ?FUN_0084DB50@@YAXPBIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  # src/GZFrame/Graphic/GZDraw/source/SUB12280903_0084DB50_MU.cpp
@@ -37140,7 +37140,7 @@
 00000000 X ?GetAltitude@cSC4NetworkOccupant@@UBEMMM@Z  # src/game/_unsorted/SUB12290508_006197F0_MU.cpp
 00000000 X ??0tCellPattern_00627080@@QAE@HHPAVcSC4NetworkTool@@H_N@Z  # src/game/_unsorted/SUB12290508_00627080_MU.cpp
 00000000 X ??_7tCellPattern_00627080@@6B@  # src/game/_unsorted/SUB12290508_00627080_MU.cpp
-00000000 X ?GetPropagationScoreForFlora@cSC4FloraSimulator_006B0900@@QAEMKMM@Z  # src/game/cSC4FloraSimulator/SUB12290508_006B0900_MU.cpp
+00000000 X ?GetPropagationScoreForFlora@cSC4FloraSimulator@@QAEMIMM@Z  # src/game/cSC4FloraSimulator/SUB12290508_006B0900_MU.cpp
 00000000 X ?DoDailySimulation@cSC4PollutionSimulator@@QAEXXZ  # src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
 00000000 X __real@46fffe00  # src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
 00000000 X ??_C@_08EDNKADGG@buzzards?$AA@  # src/game/cSC4ResidentialSimulator/SUB12290508_006FA450_MU.cpp
@@ -37574,7 +37574,7 @@
 00000000 X ?UpdateViewTransform@cS3DCamera@@QAEXXZ  # src/game/cS3DCamera/SUB12141141_007FF3D0_MU.cpp
 00000000 X ?sfnt_CharToGlyph_0089AFD4@@YAGPAUsfntClass_0089AFD4@@G@Z  # src/GZFrame/Graphic/GZFont/Freetype2/src/sfnt/SUB12271752_0089AFD4_MU.cpp
 00000000 X ?sfnt_LoadCmap_0089AFD4@@YAXPAUsfntClass_0089AFD4@@@Z  # src/GZFrame/Graphic/GZFont/Freetype2/src/sfnt/SUB12271752_0089AFD4_MU.cpp
-00000000 X ?LUAExtension_nd_cancel_0040AC10@@YAHPAUlua_State_0040AC10@@@Z  # src/game/_unsorted/SUB12291548_0040AC10_MU.cpp
+00000000 X ?LUAExtension_nd_cancel_0040AC10@@YAHPAUlua_State@@@Z  # src/game/_unsorted/SUB12291548_0040AC10_MU.cpp
 00000000 X ?PostInit@cSC4Automaton@@UAE_NXZ  # src/game/cSC4Automaton/SUB12291548_0050CE60_MU.cpp
 00000000 X ?HandleAutomatonDisabled@cSC4CitySituationManager@@QAEXPAVcISC4Automaton@@@Z  # src/game/cSC4CitySituationManager/SUB12291548_0052C020_MU.cpp
 00000000 X ?NextFrame@cSC4Helicopter@@QAEXPAUHELI_DATA@@M@Z  # src/game/cSC4Helicopter/SUB12291548_005397C0_MU.cpp
@@ -38384,7 +38384,7 @@
 00000000 X ?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z  # src/game/nSCRes/PRM_0067BBA0_M.cpp
 00000000 X ??_C@_0BF@GOFJJCCG@Bad?5unsigned?5integer?$AA@  # src/game/nSCRes/GM1262_0067BC70_M.cpp
 00000000 X ?ParseUint_0067BC70@@YAKPAUtToken_0067BC70@@@Z  # src/game/nSCRes/GM1262_0067BC70_M.cpp
-00000000 X ?Read@cSC4FloraSimulator_006AFFE0@@UAE_NAAVcIGZIStream@@@Z  # src/game/cSC4FloraSimulator/PRM_006AFFE0_M.cpp
+00000000 X ?Read@cSC4FloraSimulator@@UAE_NAAVcIGZIStream@@@Z  # src/game/cSC4FloraSimulator/PRM_006AFFE0_M.cpp
 00000000 X ??_E?$tObject_0078D080@$0A@@@UAEPAXI@Z  # src/game/_unsorted/GM1249_0078D080_M.cpp
 00000000 X ??_G?$tObject_0078D080@$0A@@@UAEPAXI@Z  # src/game/_unsorted/GM1249_0078D080_M.cpp
 00000000 X ??0cObject_00794060@@QAE@XZ  # src/game/_unsorted/GM1216_00794060_M.cpp
