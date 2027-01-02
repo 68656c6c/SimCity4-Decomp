@@ -5,7 +5,7 @@ struct G76O_007523F0 {
 	virtual unsigned S14();
 };
 #pragma code_seg(".text$007523F0")
-void __cdecl G76F_007523F0(G76O_007523F0 *o, unsigned *r)
+void __cdecl FindTerrainRectangle(G76O_007523F0 *o, unsigned *r)
 {
 	unsigned a = o->S9();
 	r[0] = a >> 16;

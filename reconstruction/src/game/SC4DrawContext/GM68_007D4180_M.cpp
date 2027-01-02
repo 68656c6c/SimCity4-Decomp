@@ -4,10 +4,10 @@ struct G68C_007D4180 { char pad[0x17c]; bool on; };
 struct G68B_007D4180 { int pad[3]; G68C_007D4180 *c; };
 struct G68_007D4180 {
 	char unknown_0x00[0x30]; G68I_007D4180 *dev; char unknown_0x34[4]; G68B_007D4180 *b; char pad_0x3c[0xe0-0x3c]; G68E_007D4180 *tab;
-	void Set(int v, unsigned idx);
+	void SetTexCoord(int v, unsigned idx);
 };
 #pragma code_seg(".text$007D4180")
-void G68_007D4180::Set(int v, unsigned idx)
+void G68_007D4180::SetTexCoord(int v, unsigned idx)
 {
 	if (idx == 0 || b->c->on) {
 		if (tab[idx].v != v) {

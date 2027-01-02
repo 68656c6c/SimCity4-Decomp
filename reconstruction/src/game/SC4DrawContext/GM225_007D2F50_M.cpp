@@ -28,10 +28,10 @@ struct G225_007D2F50 {
     G225I_007D2F50* p30;
     char pad_0x34[0x80-0x34];
     unsigned b0:10; unsigned fnv:3; unsigned b13:8; unsigned av:4; unsigned b25:7;
-    void Set(int fn, float ref);
+    void SetAlphaFunc(int fn, float ref);
 };
 #pragma code_seg(".text$007D2F50")
-void G225_007D2F50::Set(int fn, float ref)
+void G225_007D2F50::SetAlphaFunc(int fn, float ref)
 {
     unsigned a = fnv;
     float b = (float)av * 0.06666667f;

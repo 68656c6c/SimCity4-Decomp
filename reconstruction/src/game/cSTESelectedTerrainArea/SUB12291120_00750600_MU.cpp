@@ -25,7 +25,7 @@ extern bool gSelectionStatesReady_00b4bd8c_00750600;
 extern bool gSelectionStatesOpaque_00b4bd8d_00750600;
 
 #pragma code_seg(".text$00750600")
-void __cdecl FUN_00750600(bool opaque)
+void __cdecl InitRenderState(bool opaque)
 {
 	if (opaque)
 	{

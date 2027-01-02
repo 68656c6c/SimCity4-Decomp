@@ -12,10 +12,10 @@ struct G124_0075D930 {
     void F75CE60(int m);
     void F75D050(G124C_0075D930 *c, int a);
     void F75CED0(G124C_0075D930 *c);
-    void Draw(G124C_0075D930 *c, int a);
+    void DrawLavaSurface(G124C_0075D930 *c, int a);
 };
 #pragma code_seg(".text$0075D930")
-void G124_0075D930::Draw(G124C_0075D930 *c, int a)
+void G124_0075D930::DrawLavaSurface(G124C_0075D930 *c, int a)
 {
     if (c->mode != cur) {
         F75CE60(c->mode);

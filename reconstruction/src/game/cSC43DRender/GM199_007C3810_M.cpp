@@ -6,7 +6,7 @@ extern cIGZGSnapshotExtension *DAT_00b4e1f4;
 void G199A_007C2910();
 void G199B_007C27A0();
 #pragma code_seg(".text$007C3810")
-void G199S_007C3810(cIGZGDriver *driver)
+void StaticSetGDriver(cIGZGDriver *driver)
 {
   if (driver != DAT_00b4e1ec) {
     if (DAT_00b4e1ec) G199A_007C2910();

@@ -134,7 +134,7 @@ public:
 
 // rotates a cell rectangle into terrain orientation
 #pragma code_seg(".text$007D6540")
-static void RotateRect_007D6540(int rotation, int width, int height, const SC4Rect<int32_t> *in, SC4Rect<int32_t> *out)
+static void HillToTerrainRect(int rotation, int width, int height, const SC4Rect<int32_t> *in, SC4Rect<int32_t> *out)
 {
 	switch (rotation)
 	{
@@ -166,7 +166,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 			FindHillShadows_007D6540();
 			if (shadowArea.top >= 0)
 			{
-				RotateRect_007D6540(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
+				HillToTerrainRect(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
 				terrainView->InvalidateArea(&dirtyArea);
 				terrainView->UpdateArea(0, 0, &dirtyArea, 0);
 			}
@@ -204,7 +204,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 				FindHillShadows_007D6540();
 				if (shadowArea.top >= 0)
 				{
-					RotateRect_007D6540(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
+					HillToTerrainRect(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
 					terrainView->InvalidateArea(&dirtyArea);
 				}
 			}

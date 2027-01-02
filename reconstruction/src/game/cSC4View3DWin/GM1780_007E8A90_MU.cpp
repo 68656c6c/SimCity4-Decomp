@@ -164,9 +164,9 @@ struct G207Q_007E8A90 {
 };
 struct G207Buf_007E8A90 { int a; int val; char unknown_0x08[0x25]; void Ctor00602b70(int,u32_007E8A90,u32_007E8A90,int,int); void Dtor00602be0(); };
 extern G207City_007E8A90 *DAT_00b43cec_007E8A90; extern G207C_007E8A90 *DAT_00b43d5c_007E8A90;
-struct G207W_007E8A90 { char unknown_0x00[0xc]; G207Q_007E8A90 q; void Upd007E8A90(); };
+struct G207W_007E8A90 { char unknown_0x00[0xc]; G207Q_007E8A90 q; void UpdateAlertBorder(); };
 #pragma code_seg(".text$007E8A90")
-void G207W_007E8A90::Upd007E8A90()
+void G207W_007E8A90::UpdateAlertBorder()
 {
     AR207_007E8A90 o;
     if (q.Q(0x6a5e44b6, 0xca5d3290, &o.p))

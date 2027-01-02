@@ -35,7 +35,7 @@ extern G129_M_0074FDC0* DAT_00b4bc40;
 void __cdecl G129_Init_0074FB60();
 void __cdecl G129_Cb_0074FC70();
 #pragma code_seg(".text$0074FDC0")
-void G129_F_0074FDC0()
+void ReadBrushDescriptions()
 {
     if (DAT_00b4bc40) {
         G129_Init_0074FB60();

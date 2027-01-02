@@ -15,10 +15,10 @@ extern float DAT_00b0d788_0075D540;
 extern const float DAT_00a81054_0061D840_0075D540;
 struct C1735_D540_0075D540 {
     char pad_u1[0x14]; B1735_D540_0075D540* b; char pad_u2[0x2c]; Ent1735_D540_0075D540* e; float* f;
-    bool IsGood(int i);
+    bool IsGoodVertexForPlacingSteam(int i);
 };
 #pragma code_seg(".text$0075D540")
-bool C1735_D540_0075D540::IsGood(int i)
+bool C1735_D540_0075D540::IsGoodVertexForPlacingSteam(int i)
 {
     if (f[i] <= DAT_00b0d788_0075D540 || !b->m745950(i))
         return false;

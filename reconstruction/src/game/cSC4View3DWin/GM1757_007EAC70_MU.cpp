@@ -30,9 +30,9 @@ struct Str_007EAC70 {
 void FUN_005f9ab0_007EAC70(int v, int n, Str_007EAC70* s);
 struct E { int x, y, idx; };
 extern E DAT_00b0e298_007EAC70[9];
-struct View_007EAC70 { char p[0x3b0]; int m3b0; int m3b4; int m3b8; char q[0x3d0 - 0x3bc]; Tex_007EAC70* m3d0; int m3d4; void FUN_007eac70(); };
+struct View_007EAC70 { char p[0x3b0]; int m3b0; int m3b4; int m3b8; char q[0x3d0 - 0x3bc]; Tex_007EAC70* m3d0; int m3d4; void RenderCostIndicator(); };
 #pragma code_seg(".text$007EAC70")
-void View_007EAC70::FUN_007eac70()
+void View_007EAC70::RenderCostIndicator()
 {
     int r[4];
     if ((m3b4 != 0) && (m3d0 != 0 && m3d4 != 0))

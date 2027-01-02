@@ -30,7 +30,7 @@ bool __cdecl G998_GPd_00760060(void*, unsigned, int*);
 bool __cdecl G998_GPe_00760060(void*, unsigned, G998_VF_00760060*);
 __forceinline int G998_Floor_00760060(float v) { float t = v - 0.5f + 12582912.0f; int i = *(int*)&t - 0x4b400000; int j = i + 1; if ((float)j == v) i = j; return i; }
 #pragma code_seg(".text$00760060")
-void G998_ReadTuningParameters_00760060()
+void ReadTuningParameters()
 {
     G998_Key_00760060 key;
     key.t = 0x6534284a;

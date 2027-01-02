@@ -73,10 +73,10 @@ struct G225_007C50F0_007C50F0 {
     Cam_007C50F0_007C50F0* f88;
     char pad_0x8c[0x198 - 0x8c];
     int f198;
-    unsigned char Pick(int px, int py, int a, int b);
+    unsigned char PickTerrainAlways(int px, int py, int a, int b);
 };
 #pragma code_seg(".text$007C50F0")
-unsigned char G225_007C50F0_007C50F0::Pick(int px, int py, int a, int b)
+unsigned char G225_007C50F0_007C50F0::PickTerrainAlways(int px, int py, int a, int b)
 {
     bool r = false;
     if (f88 != 0 && f198 != 0)

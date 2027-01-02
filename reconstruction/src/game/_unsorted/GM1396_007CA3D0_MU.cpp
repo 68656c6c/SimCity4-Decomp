@@ -7,10 +7,10 @@ struct G991_Grid_007CA3D0 { bool RemoveElement(G991_Model_007CA3D0*); };
 struct G991_Render_007CA3D0 {
     char unknown_0x00[0x120]; G991_Grid_007CA3D0* grid; char unknown_0x124[0xa0]; G991_Queue_007CA3D0 queue;
     void ProcessModelChangeQueue_007CA3D0(); void DoFullViewUpdate_007CA3D0(int);
-    bool Remove(G991_Occ_007CA3D0* occ);
+    bool RemoveModel(G991_Occ_007CA3D0* occ);
 };
 #pragma code_seg(".text$007CA3D0")
-bool G991_Render_007CA3D0::Remove(G991_Occ_007CA3D0* occ)
+bool G991_Render_007CA3D0::RemoveModel(G991_Occ_007CA3D0* occ)
 {
     bool result = false;
     occ->AddRef();

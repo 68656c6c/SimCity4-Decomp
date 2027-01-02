@@ -11,7 +11,7 @@ void __cdecl F005fd480_153(int a, int b, int *c);
 void __cdecl F005fd4f0_153(int a, int b, float *c);
 void __cdecl F007c5e20_153(int a, int b, int n, float *c);
 #pragma code_seg(".text$007DA490")
-void __stdcall GetDecalShadowParams_153(int h, int *p2, float *p3, float *p4, float *p5, float *p6, float *p7)
+void __stdcall GetDecalShadowParams(int h, int *p2, float *p3, float *p4, float *p5, float *p6, float *p7)
 {
     *p2 = DAT_00b0dc7c;
     *p3 = DAT_00b0dc78;

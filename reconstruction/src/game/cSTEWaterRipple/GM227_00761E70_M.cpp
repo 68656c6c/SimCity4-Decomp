@@ -31,10 +31,10 @@ struct Rw227_00761E70 {
     char pad_0x80[0xa0 - 0x80]; unsigned thr;
     char pad_0xa4[0xb4 - 0xa4]; Sup227_00761E70* sup;
     void Detect(); void Create();
-    void Tick(unsigned d);
+    void DoAnimationTick(unsigned d);
 };
 #pragma code_seg(".text$00761E70")
-void Rw227_00761E70::Tick(unsigned d)
+void Rw227_00761E70::DoAnimationTick(unsigned d)
 {
     if (!on) return;
     if (st) {

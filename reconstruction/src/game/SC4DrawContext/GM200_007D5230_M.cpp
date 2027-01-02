@@ -8,10 +8,10 @@ struct G200_007D5230 {
     char unknown_0x00[0x30]; G200D_007D5230 *dev; char pad_0x34[0x80 - 0x34]; unsigned f80; char unknown_0x84[4]; unsigned f88;
     char pad_0x8c[0xe0 - 0x8c]; G200S_007D5230 *b, *e;
     void SetRS_007D4530(unsigned *p);
-    void Reset();
+    void SetDefaultRenderStateUnilaterally();
 };
 #pragma code_seg(".text$007D5230")
-void G200_007D5230::Reset()
+void G200_007D5230::SetDefaultRenderStateUnilaterally()
 {
     for (unsigned i = 0; i < (unsigned)(e - b); i++) {
         dev->S0(i);

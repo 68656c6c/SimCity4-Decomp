@@ -16,7 +16,7 @@ float GetCityWidthFromOrthoView_007CBE40(float cells, int zoom);                
 class cSC4CameraControl_007CBE40
 {
 public:
-	void UpdateCameraParams();
+	void UpdateCameraZoomAndRotationParams();
 
 	char pad_0x000[0xc];
 	cS3DCamera_007CBE40 *camera;                // +0x00c
@@ -36,7 +36,7 @@ public:
 };
 
 #pragma code_seg(".text$007CBE40")
-void cSC4CameraControl_007CBE40::UpdateCameraParams()
+void cSC4CameraControl_007CBE40::UpdateCameraZoomAndRotationParams()
 {
 	int zoomLevel = zoom;
 	float pixels = (float)gZoomCellSizes_007CBE40[zoomLevel] * magnification;

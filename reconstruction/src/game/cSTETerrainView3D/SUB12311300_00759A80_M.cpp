@@ -1,4 +1,4 @@
-// cSTETerrainView3D::DrawPipeCells (0x00759A80): draws the cells of the underground view in the colour of their water state.
+// cSTETerrainView3D::DrawPlumbingInfo (0x00759A80): draws the cells of the underground view in the colour of their water state.
 #include <list>
 #include <new>
 #include "gzcom.h"
@@ -159,7 +159,7 @@ extern int *gRowBegin;                    // 0x00B4C6D8
 class cSTETerrainView3D
 {
 public:
-	bool DrawPipeCells(SC4DrawContext *context);
+	bool DrawPlumbingInfo(SC4DrawContext *context);
 
 private:
 	char pad_0x00[0x20];
@@ -171,7 +171,7 @@ private:
 };
 
 #pragma code_seg(".text$00759A80")
-bool cSTETerrainView3D::DrawPipeCells(SC4DrawContext *context)
+bool cSTETerrainView3D::DrawPlumbingInfo(SC4DrawContext *context)
 {
 	int cornerOffsets[4] = { 0, gVertexStride, gVertexStride + 1, 1 };
 	int corners[6] = { 0, 1, 2, 0, 2, 3 };

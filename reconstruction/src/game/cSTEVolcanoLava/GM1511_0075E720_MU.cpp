@@ -4,7 +4,7 @@ typedef unsigned long long ulonglong_0075E720;
 typedef signed char sbyte_0075E720;
 typedef int code(...);
  typedef unsigned short wchar_t;
-unsigned int __fastcall FUN_0075e720(int arg1);
+unsigned int __fastcall Shutdown(int arg1);
 uint FUN_0075e5b0_0075E720(...);
 uint FUN_0075e670_0075E720(...);
 extern undefined DAT_00b43ccc_0075E720;
@@ -54,10 +54,10 @@ struct Lava75_0075E720 {
     Rel75_0075E720 *f13c;
     void FUN_0075e5b0_0075E720();
     void FUN_0075e670_0075E720();
-    bool FUN_0075e720();
+    bool Shutdown();
 };
 #pragma code_seg(".text$0075E720")
-bool Lava75_0075E720::FUN_0075e720()
+bool Lava75_0075E720::Shutdown()
 {
     if (on) {
         on = false;

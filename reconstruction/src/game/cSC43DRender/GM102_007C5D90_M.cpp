@@ -1,10 +1,10 @@
 void __cdecl G102AC_Call7c5c80(void* slot, int a, int c);
 struct G102AC_007C5D90 {
     char unknown_0x00[0x65]; char dirty; char pad_0x66[0x188 - 0x66]; int s0, s1, s2, s3;
-    bool Add(int a, int kind, int c);
+    bool AddViewObject(int a, int kind, int c);
 };
 #pragma code_seg(".text$007C5D90")
-bool G102AC_007C5D90::Add(int a, int kind, int c) {
+bool G102AC_007C5D90::AddViewObject(int a, int kind, int c) {
     if (kind == 3) {
         G102AC_Call7c5c80(&s0, a, c);
         return true;

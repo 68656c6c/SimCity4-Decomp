@@ -24,11 +24,11 @@ struct G994_R3D_007C9220 {
     virtual void Remove28_007C9220(G994_Occ_007C9220*);
     char unknown_0x04[0x1c0]; G994_Queue_007C9220 q;
     void DoFullViewUpdate_007C9220(int); bool MoveGridElement_007C9220(G994_Model_007C9220*, G994_Occ_007C9220*);
-    bool Add(G994_Occ_007C9220*);
+    bool MoveModel(G994_Occ_007C9220*);
 };
 struct G994_Ref_007C9220 { G994_Occ_007C9220* p; G994_Ref_007C9220(G994_Occ_007C9220* o) : p(o) { p->AddRef(); } ~G994_Ref_007C9220() { p->Release(); } };
 #pragma code_seg(".text$007C9220")
-bool G994_R3D_007C9220::Add(G994_Occ_007C9220* occ)
+bool G994_R3D_007C9220::MoveModel(G994_Occ_007C9220* occ)
 {
     G994_Ref_007C9220 r(occ);
     if (G994_Model_007C9220* m = occ->GetModel())

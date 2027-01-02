@@ -4,10 +4,10 @@ struct G71_C_007D4070 { char unknown_0x00[0xc]; G71_B_007D4070 *b; };
 struct G71_T_007D4070 { int tex; char unknown_0x04[0x64]; };
 struct G71_007D4070 {
 	char unknown_0x00[0x30]; G71_I_007D4070 *dev; int padx; G71_C_007D4070 *c; char unknown_0x3c[0xa4]; G71_T_007D4070 *slots;
-	void Set(void *t, unsigned s);
+	void SetTexture(void *t, unsigned s);
 };
 #pragma code_seg(".text$007D4070")
-void G71_007D4070::Set(void *t, unsigned s)
+void G71_007D4070::SetTexture(void *t, unsigned s)
 {
 	if (s == 0 || c->b->flag)
 		dev->Tex(t, s);

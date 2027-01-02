@@ -4,10 +4,10 @@ struct G96E_007D4FB0 { char unknown_0x00[0x18]; G96V3_007D4FB0 v; };
 struct G96W_007D4FB0 {
     char pad_u1[0x30]; G96D_007D4FB0 *dev; char pad_u2[0x20]; char *tbl; char pad_u3[0x28]; unsigned flags;
     char pad_u4[0x50]; G96V3_007D4FB0 col; G96E_007D4FB0 *e;
-    void Base(void *p); void Set(int idx);
+    void Base(void *p); void SetRenderStateHighlight(int idx);
 };
 #pragma code_seg(".text$007D4FB0")
-void G96W_007D4FB0::Set(int idx)
+void G96W_007D4FB0::SetRenderStateHighlight(int idx)
 {
     Base(&((char *)this)[0xcc]);
     dev->A(0, 1, tbl + idx * 16);

@@ -48,7 +48,7 @@ class cDrawContext_007D4340
 {
 public:
 	void EnableTextureStateFlag_007D4340(int flag, int stage);   // 0x007D4180
-	void SetTextureMatrix(const cS3DMatrix_007D4340 *matrix, int stage);
+	void SetTexTransform4(const cS3DMatrix_007D4340 *matrix, int stage);
 
 	char pad_0x00[0x30];
 	cIGZGDriver *driver;       // +0x30
@@ -59,7 +59,7 @@ public:
 };
 
 #pragma code_seg(".text$007D4340")
-void cDrawContext_007D4340::SetTextureMatrix(const cS3DMatrix_007D4340 *matrix, int stage)
+void cDrawContext_007D4340::SetTexTransform4(const cS3DMatrix_007D4340 *matrix, int stage)
 {
 	if (stage == 0 || info->caps->multitexture)
 	{

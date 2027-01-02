@@ -47,10 +47,10 @@ struct cSTESelectedTerrainArea_00750FC0 {
   int pad2[2];
   unsigned width;
   void FUN_00750820_00750FC0(cS3DVector3* out, unsigned key);
-  unsigned char FUN_00750fc0(DrawCtx_00750FC0* dc);
+  unsigned char DrawUntexturedSelections(DrawCtx_00750FC0* dc);
 };
 #pragma code_seg(".text$00750FC0")
-unsigned char cSTESelectedTerrainArea_00750FC0::FUN_00750fc0(DrawCtx_00750FC0* dc)
+unsigned char cSTESelectedTerrainArea_00750FC0::DrawUntexturedSelections(DrawCtx_00750FC0* dc)
 {
     static cS3DVector3 tbl[5] = { DAT_00b0d6b4, DAT_00b0d6cc, DAT_00b0d6d8, DAT_00b0d6c0, DAT_00b4bd94_00750FC0 };
     if (table.num != 0)

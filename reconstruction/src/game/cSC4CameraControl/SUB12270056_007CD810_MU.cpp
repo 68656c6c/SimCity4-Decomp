@@ -29,10 +29,10 @@ struct C {
     int f14c, f150;
     void M_007CC290_007CD810();
     void M_007CCC60_007CD810();
-    bool Set(const cS3DVector3 &position);
+    bool SetViewTargetPosition(const cS3DVector3 &position);
 };
 #pragma code_seg(".text$007CD810")
-bool C::Set(const cS3DVector3 &position)
+bool C::SetViewTargetPosition(const cS3DVector3 &position)
 {
     if (IsNaN_007CD810(position.x))
     {

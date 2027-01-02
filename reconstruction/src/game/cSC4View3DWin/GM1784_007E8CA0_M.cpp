@@ -1,4 +1,4 @@
-void __fastcall FUN_007e8ca0(int *arg1, int _edx, int arg2);
+void __fastcall HidePanel(int *arg1, int _edx, int arg2);
 int FUN_007696b0(...);
 int FUN_007696c0(...);
 int FUN_0076b6a0(...);
@@ -17,7 +17,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 struct W7E8 { void FUN_0076e8e0(); char FUN_0076b6a0(); void FUN_0076e470(); char FUN_007696c0(); void FUN_007696b0(); };
 struct PV7E8 { int **b, **e, **c; };
 #pragma code_seg(".text$007E8CA0")
-void __fastcall FUN_007e8ca0(int *arg1, int _edx, int arg2)
+void __fastcall HidePanel(int *arg1, int _edx, int arg2)
 {
     int *pi3;
     int **it;

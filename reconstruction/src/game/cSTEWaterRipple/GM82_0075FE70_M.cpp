@@ -9,10 +9,10 @@ struct G82O_0075FE70 {
 struct G82C_0075FE70 { bool Test(float *a, float *b); };
 struct G82_0075FE70 {
     char pad[0xb4]; G82R_0075FE70 *tbl;
-    void Draw(G82Rip_0075FE70 *r, G82O_0075FE70 *o);
+    void DrawRipple(G82Rip_0075FE70 *r, G82O_0075FE70 *o);
 };
 #pragma code_seg(".text$0075FE70")
-void G82_0075FE70::Draw(G82Rip_0075FE70 *r, G82O_0075FE70 *o)
+void G82_0075FE70::DrawRipple(G82Rip_0075FE70 *r, G82O_0075FE70 *o)
 {
     if (tbl) {
         if (o->cam->Test(&r->p34[0], &r->p40)) {

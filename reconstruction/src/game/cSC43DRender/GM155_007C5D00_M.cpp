@@ -8,10 +8,10 @@ struct G155_007C5D00 {
     G155S_007C5D00 s;
     int padx;
     G155S_007C5D00 t;
-    void Set(G155I_007C5D00 *p);
+    void SetGraphicSystem(G155I_007C5D00 *p);
 };
 #pragma code_seg(".text$007C5D00")
-void G155_007C5D00::Set(G155I_007C5D00 *p)
+void G155_007C5D00::SetGraphicSystem(G155I_007C5D00 *p)
 {
     if (p) p->AddRef();
     if (a) a->Release();

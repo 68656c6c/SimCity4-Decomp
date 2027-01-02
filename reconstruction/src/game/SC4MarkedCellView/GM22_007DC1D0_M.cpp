@@ -1,7 +1,7 @@
 extern const float DAT_00a81228;
-struct G22C { char unknown_0x00[0x1c]; float a, b, ia, ib; void Set(float x, float y); };
+struct G22C { char unknown_0x00[0x1c]; float a, b, ia, ib; void SetCellSize(float x, float y); };
 #pragma code_seg(".text$007DC1D0")
-void G22C::Set(float x, float y)
+void G22C::SetCellSize(float x, float y)
 {
     float t = DAT_00a81228 / x;
     a = x; b = y;

@@ -47,7 +47,7 @@ struct View3D712 {
     V16 V16 V16 V4 V4 V4 virtual void CloseMenu();
     char unknown_0x04[0x200];
     unsigned f204;
-    Menu *FUN_007f06b0(unsigned, RbSet *, RbSet *, int, int);
+    Menu *CreateBuildingMenu(unsigned, RbSet *, RbSet *, int, int);
     void FUN_007eaeb0(unsigned, int, unsigned, Menu *, unsigned, void *);
     void DoTransportMenu(int arg, Msg712 *msg);
 };
@@ -101,7 +101,7 @@ void View3D712::DoTransportMenu(int arg, Msg712 *msg)
     }
     else
     {
-        Menu *m = FUN_007f06b0(0x7bddf1c, &a, &b, style, -1);
+        Menu *m = CreateBuildingMenu(0x7bddf1c, &a, &b, style, -1);
         FUN_007eaeb0(id, arg, id, m, 0x14215ed2, p);
         m->Release();
     }

@@ -4,10 +4,10 @@ extern G_75d* DAT_00b43dd8;
 struct VL_75d {
     char unknown_0x00[0x1c]; float m1c; char pad_0x20[0x38 - 0x20]; int m38; int m3c; int pad40;
     Pt_75d* m44; int* m48; char pad_0x4c[0x130 - 0x4c]; int m130;
-    void Assign(int); void Init();
+    void Assign(int); void InitSurfacePoints();
 };
 #pragma code_seg(".text$0075DBF0")
-void VL_75d::Init()
+void VL_75d::InitSurfacePoints()
 {
     int n = m38 * m3c;
     m44 = (Pt_75d*)operator new(n * 32);

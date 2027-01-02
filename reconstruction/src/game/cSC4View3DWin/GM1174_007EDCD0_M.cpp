@@ -10,10 +10,10 @@ void RZSTLFree(void *block);
 struct View879 {
     void AddAutomata(int, Map879*);
     short Invoke(int, int, int, CV879*, unsigned, int);
-    void DoEarned(int a1, int a2, int a3, int a4);
+    void DoEarnedVehicleCatalogView(int a1, int a2, int a3, int a4);
 };
 #pragma code_seg(".text$007EDCD0")
-void View879::DoEarned(int a1, int a2, int a3, int a4)
+void View879::DoEarnedVehicleCatalogView(int a1, int a2, int a3, int a4)
 {
     Map879 m;
     m.h = 0;

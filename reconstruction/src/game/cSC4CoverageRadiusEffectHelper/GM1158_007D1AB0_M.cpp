@@ -5,10 +5,10 @@ extern G151_A_007D1AB0 *DAT_00b43d78;
 extern G151_B_007D1AB0 *DAT_00b43d98;
 bool __cdecl G151_Has_005FD480(G151_Occ_007D1AB0 *o, unsigned id, unsigned *out);
 struct G151_H_007D1AB0 {
-    unsigned Cats(G151_Occ_007D1AB0 *o);
+    unsigned GetCategoriesForOccupant(G151_Occ_007D1AB0 *o);
 };
 #pragma code_seg(".text$007D1AB0")
-unsigned G151_H_007D1AB0::Cats(G151_Occ_007D1AB0 *o)
+unsigned G151_H_007D1AB0::GetCategoriesForOccupant(G151_Occ_007D1AB0 *o)
 {
     unsigned r = 0;
     unsigned t;

@@ -8,10 +8,10 @@ struct cInst { char unknown_0x00[0x18]; cBoxSrc *f18; };
 struct cView { bool IsBoundingBoxInViewFrustum(const cS3DVector3 &a, const cS3DVector3 &b); bool IsBoundingBoxInDrawFrustum(const cS3DVector3 &a, const cS3DVector3 &b); };
 struct cRenderer {
     char unknown_0x00[0x114]; cView *f114;
-    bool IsVisible(cInst *a, int mode);
+    bool IsModelVisible(cInst *a, int mode);
 };
 #pragma code_seg(".text$007C5260")
-bool cRenderer::IsVisible(cInst *a, int mode)
+bool cRenderer::IsModelVisible(cInst *a, int mode)
 {
     Box b;
     b.lo.x = 1.0f; b.lo.y = 1.0f; b.lo.z = 1.0f;

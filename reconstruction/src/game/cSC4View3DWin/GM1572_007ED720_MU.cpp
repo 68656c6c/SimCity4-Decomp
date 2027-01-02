@@ -34,7 +34,7 @@ struct View650_007ED720 {
   void f7ec620_007ED720(unsigned, unsigned, unsigned, unsigned, void*);
   void f7ec680_007ED720(unsigned, unsigned, unsigned, unsigned, void*);
   void f7e5c10_007ED720(unsigned, unsigned, unsigned, unsigned);
-  void DoMenu(unsigned a1, Evt650_007ED720* evt);
+  void DoLandscapeMenu(unsigned a1, Evt650_007ED720* evt);
 };
 #define SOUND_007ED720(S, C, BIT) \
   if (S) { \
@@ -65,7 +65,7 @@ struct View650_007ED720 {
     } \
   }
 #pragma code_seg(".text$007ED720")
-void View650_007ED720::DoMenu(unsigned a1, Evt650_007ED720* evt)
+void View650_007ED720::DoLandscapeMenu(unsigned a1, Evt650_007ED720* evt)
 {
     int flags = 0;
     volatile int vv = flags;

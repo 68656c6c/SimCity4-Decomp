@@ -163,9 +163,9 @@ bool G88X_006CE260_005D4AF0_005EEED0::QI_005D4AF0(unsigned id_005D4AF0, void **o
 struct G88P_006CE260_00825D00_005EEED0 { virtual void p0_00825D00(); virtual void AddRef_00825D00(); };
 struct G88S_006CE260_00825D00_005EEED0 { virtual void s0_00825D00(); };
 struct G88X_006CE260_00825D00_005EEED0 : G88P_006CE260_00825D00_005EEED0, G88S_006CE260_00825D00_005EEED0 {
-  bool QI_00825D00(unsigned id_00825D00, void **out_00825D00); };
+  bool QueryInterface(unsigned id_00825D00, void **out_00825D00); };
 #pragma code_seg(".text$00825D00")
-bool G88X_006CE260_00825D00_005EEED0::QI_00825D00(unsigned id_00825D00, void **out_00825D00)
+bool G88X_006CE260_00825D00_005EEED0::QueryInterface(unsigned id_00825D00, void **out_00825D00)
 {
     if (id_00825D00 != 1 && id_00825D00 != 0x20732180) {
         if (id_00825D00 != 0x86d72b57) return false;

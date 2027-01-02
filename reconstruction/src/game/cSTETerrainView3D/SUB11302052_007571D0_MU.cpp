@@ -10,7 +10,7 @@ extern std::list<int> gIdLists_007571D0[];
 extern int gCurrentList_007571D0;
 extern void** gTables_007571D0[];
 #pragma code_seg(".text$007571D0")
-void __cdecl Setup7571D0_007571D0(int t)
+void __cdecl SetUpTexturesForCurrentTerrainTypeAndZoom(int t)
 {
     if ((t >= 0 || t < 5) && !gLoaded_007571D0[t])
     {
