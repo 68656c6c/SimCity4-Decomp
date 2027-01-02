@@ -1,6 +1,6 @@
 // flags: o1
 // cAdDerived (vtable 0x00AD2164, names inferred; the "BackEnd%d" log backend):
-// constructors, Slot7 (timestamped message writer) and the base-class dump
+// constructors, Output (timestamped message writer) and the base-class dump
 // DumpOutputLevels. Base layout copied from h2_adbase.cpp.
 #include <string.h>
 #include <string>
@@ -49,7 +49,7 @@ public:
 	virtual bool Slot4(const char *key, int value);
 	virtual int Slot5(const char *key);
 	virtual void DumpOutputLevels(cAdOutBase *out);
-	virtual void Slot7(const char *a, int b, const char *c) = 0;
+	virtual void Output(const char *a, int b, const char *c) = 0;
 	virtual void Slot8(const char *key);
 	virtual void Slot9(uint32_t a);
 	virtual ~cAdBase();
@@ -67,7 +67,7 @@ class cAdDerived : public cAdBase
 public:
 	cAdDerived();
 	cAdDerived(const char *n, cIFxAd *p, bool flag);
-	virtual void Slot7(const char *a, int b, const char *c);
+	virtual void Output(const char *a, int b, const char *c);
 	virtual ~cAdDerived() {}
 protected:
 	bool flag;                  // +0x30
@@ -104,7 +104,7 @@ cAdDerived::cAdDerived(const char *n, cIFxAd *p, bool f)
 }
 
 #pragma code_seg(".text$009353CC")
-void cAdDerived::Slot7(const char *a, int b, const char *c)
+void cAdDerived::Output(const char *a, int b, const char *c)
 {
 	if (ptr.p)
 	{

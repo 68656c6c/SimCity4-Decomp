@@ -15,7 +15,7 @@ extern "C" long __cdecl time(long *t);
 
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);   // 0x0090F574
 extern "C" const char *G_B16138;
-void RZCharStringToRZString(const std::string &in, cRZString &out);   // 0x0090FBE5 (cdecl)
+void CharStringToRZString(const std::string &in, cRZString &out);     // 0x0090FBE5 (cdecl)
 class cRZIniFile
 {
 public:
@@ -91,7 +91,7 @@ bool cJar::WriteCookieDataFile()
 				}
 				else
 				{
-					RZCharStringToRZString(r.name, val);
+					CharStringToRZString(r.name, val);
 					ini.WriteEntry(section, key, val);
 				}
 			}

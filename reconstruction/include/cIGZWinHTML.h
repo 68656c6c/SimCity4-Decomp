@@ -34,7 +34,7 @@ public:
 	virtual bool SetURL(const cRZString &url, bool reload) = 0;   // slot 18
 	virtual bool SetURL(cRZURL &url, bool reload) = 0;            // slot 17
 	virtual bool SetBaseURL(const cRZString &url) = 0;
-	virtual bool AppendToURL(const cRZString &suffix) = 0;     // slot 20, 0x008FC2BD, our name: appends to the current URL
+	virtual bool SetRelativeURL(const cRZString &suffix) = 0;   // slot 20, 0x008FC2BD: appends to the current URL
 	virtual bool GetDocument(std::string &text) = 0;
 	virtual bool SetDocument(const std::string &text, const cRZString &baseURL) = 0;
 	virtual void SetMissingBitmapPath(const cIGZString &path) = 0;   // a tail jump to the assignment of the string: a result cannot be excluded

@@ -23,7 +23,7 @@ bool cGZCheatCodeManager::DoDefaultCheatCodeProcessing(const cIGZString &str, ui
 	{
 		sDate8_00921621 date;
 		SendCheatNotifications(str, *id);
-		AddHistory(*id, date.b, 0, 0);
+		AddCheatCodeHistoryRecord(*id, date.b, 0, 0);
 		return true;
 	}
 	if (enableStr.empty() && disableStr.empty())

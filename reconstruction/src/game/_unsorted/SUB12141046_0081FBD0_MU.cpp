@@ -53,7 +53,7 @@ extern char G_00AC0F08_0081FBD0[];
 extern char G_00AC0F28_0081FBD0[];
 extern char G_00AC0F44_0081FBD0[];
 struct Logger_0081FBD0 { void** vtbl; };
-struct Obj_0081FBD0_0081FBD0 { char p[8]; int id; const char* Get(); void Log(Logger_0081FBD0* lg);};
+struct Obj_0081FBD0_0081FBD0 { char p[8]; int id; const char* Get(); void GetErrorString(Logger_0081FBD0* lg);};
 #pragma code_seg(".text$0081FBD0")
 const char* Obj_0081FBD0_0081FBD0::Get()
 {
@@ -114,7 +114,7 @@ const char* Obj_0081FBD0_0081FBD0::Get()
 }
 #pragma code_seg()
 #pragma code_seg(".text$0081FEA0")
-void Obj_0081FBD0_0081FBD0::Log(Logger_0081FBD0* lg)
+void Obj_0081FBD0_0081FBD0::GetErrorString(Logger_0081FBD0* lg)
 {
     typedef void (__cdecl *LogFn)(Logger_0081FBD0*, const char*, int, const char*);
     ((LogFn)lg->vtbl[0x6c / 4])(lg, G_00AC0F68_0081FBD0, id, Get());

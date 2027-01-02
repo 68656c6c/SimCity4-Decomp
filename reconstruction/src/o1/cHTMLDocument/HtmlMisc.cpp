@@ -23,7 +23,7 @@ unsigned sCacheBuf::Release()
 }
 
 #pragma code_seg(".text$008FC447")
-long CurrentTime()
+long GetTimeNow()
 {
 	return time(0);
 }

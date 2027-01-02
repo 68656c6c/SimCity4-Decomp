@@ -7,12 +7,12 @@
 
 void *newSvc(unsigned int size);   // 0x005E55E0
 void RZFree(void *p);              // 0x005E5620
-bool RZSplitPath(const char *path, char (*parts)[260], int *count);   // 0x00917D1A
+bool SplitDirectory(const char *path, char (*parts)[260], int *count);   // 0x00917D1A
 
 // (the parts of a path into an array of strings; surplus parts are inserted
 // into the last string)
 #pragma code_seg(".text$0091958B")
-bool RZSplitPathStrings(const cRZString *path, cRZString *out, int *count)
+bool SplitDirectory(const cRZString *path, cRZString *out, int *count)
 {
 	char *base = (char *)newSvc(0x2080);
 	int n;
@@ -21,7 +21,7 @@ bool RZSplitPathStrings(const cRZString *path, cRZString *out, int *count)
 	const char *ps = path->c_str();
 	n = 32;
 	r = false;
-	if (RZSplitPath(ps, (char (*)[260])base, &n))
+	if (SplitDirectory(ps, (char (*)[260])base, &n))
 	{
 		if (*count > n)
 			*count = n;

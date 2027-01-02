@@ -33,13 +33,13 @@ bool cGZWinFileBrowser::ClearFilterList()
 	return true;
 }
 
-void __cdecl RZSplitPath(const char *path, char (*out)[260], int32_t *count);   // 0x00917D1A (name inferred)
+void __cdecl SplitDirectory(const char *path, char (*out)[260], int32_t *count);   // 0x00917D1A (name inferred)
 #pragma code_seg(".text$009A2BC4")
 bool cGZWinFileBrowser::GoToParentDirectory()
 {
 	char parts[2][260];
 	int32_t count = 2;
-	RZSplitPath(currentDirectory.c_str(), parts, &count);
+	SplitDirectory(currentDirectory.c_str(), parts, &count);
 	if (count > 1)
 	{
 		cRZString parent(parts[1]);

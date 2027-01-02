@@ -46,7 +46,7 @@ bool cGZWinHTML::InternalSetDocument(const std::string &text, const cRZString &b
 	{
 		if (!refreshTimer.IsRunning())
 		{
-			refreshTimer.SetCallback(OnRefreshTimer, this);
+			refreshTimer.SetCallbackFunction(OnRefreshTimer, this);
 			refreshTimer.StartPeriodic(500, 0);
 		}
 	}

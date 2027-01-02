@@ -1,5 +1,5 @@
 // flags: o1
-// NM 0090A24D cLineLayout_0090A24D::Flush: orig 258 B, ours 258 B, 16 diff lines; register allocation (same size)
+// NM 0090A24D cLineLayout_0090A24D::RenderOneLine: orig 258 B, ours 258 B, 16 diff lines; register allocation (same size)
 // NM 0090C443 cGimexLoad::LoadWith_0090A24D: orig 300 B, ours 293 B, 29 diff lines; register allocation / cdq-idiv shape
 // NM 0091479D SetCmdLineModulePath: orig 659 B, ours 664 B, 25 diff lines; string temp lifetimes and tail merging
 // NM 00908B04 FindFont: orig 418 B, ours 465 B, 28 diff lines; original tail-merges the three fallback paths, ours duplicates them (11% big)
@@ -59,12 +59,12 @@ int F90A8F5_0090A24D(void *strobj, int n);   // cdecl
 
 struct cLineLayout_0090A24D
 {
-	bool Flush(cHtmlCtxD4_0090A24D *ctx);
+	bool RenderOneLine(cHtmlCtxD4_0090A24D *ctx);
 	char unknown_0x00[0x40];
 };
 
 #pragma code_seg(".text$0090A24D")
-bool cLineLayout_0090A24D::Flush(cHtmlCtxD4_0090A24D *ctx)
+bool cLineLayout_0090A24D::RenderOneLine(cHtmlCtxD4_0090A24D *ctx)
 {
     {
         int w2;

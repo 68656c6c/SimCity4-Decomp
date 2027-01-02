@@ -48,7 +48,7 @@ typedef DWORD (WINAPI *GetLongPathNameAFn)(LPCSTR, LPSTR, DWORD);
 
 // (kind 1: creation time, 2: modification time, 3: access time; 0 if the file is missing)
 #pragma code_seg(".text$00918D35")
-bool RZGetTempPath(cRZString *out)
+bool GetTempDirectory(cRZString *out)
 {
     wchar_t wide[0x106];
     char narrow[0x105];

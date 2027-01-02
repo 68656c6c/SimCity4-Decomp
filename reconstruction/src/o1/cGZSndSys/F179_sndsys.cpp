@@ -80,7 +80,7 @@ bool cGZSndSys::Init()
 		timer.Start();
 		fader = new cRZCallbackTimer;
 		fader->SetResolution(0x14);
-		fader->SetCallback(SndTickUpdate, this);
+		fader->SetCallbackFunction(SndTickUpdate, this);
 		bool prev = fader->StartPeriodic(0x14, 0);
 		fader->GetScheduler()->SetPriority(4);
 		SetFlag3D(prev);

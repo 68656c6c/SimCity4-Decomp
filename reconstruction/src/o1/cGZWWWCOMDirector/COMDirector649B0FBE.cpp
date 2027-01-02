@@ -4,7 +4,7 @@
 // director as a child.
 #include "GZCOMDirectorSupport.h"
 
-cRZCOMDllDirector *GetCOMDirectorA49B0FD1();  // 0x008FC398
+cRZCOMDllDirector *GetGZWWWWin32COMDllDirector();  // 0x008FC398
 uint32_t GetClassID8FA317();                   // 0x008FA317
 cIGZUnknown *CreateClass8FBDBD();              // 0x008FBDBD
 
@@ -18,7 +18,7 @@ public:
 #pragma code_seg(".text$008F673E")
 cCOMDirector649B0FBE::cCOMDirector649B0FBE()
 {
-	AddDirector(GetCOMDirectorA49B0FD1());
+	AddDirector(GetGZWWWWin32COMDllDirector());
 	AddCls(GetClassID8FA317(), CreateClass8FBDBD);
 }
 
@@ -29,7 +29,7 @@ uint32_t cCOMDirector649B0FBE::GetDirectorID() const
 }
 
 #pragma code_seg(".text$008F677C")
-cRZCOMDllDirector *GetCOMDirector649B0FBE()
+cRZCOMDllDirector *GetGZWWWCOMDllDirector()
 {
 	static cCOMDirector649B0FBE sDirector;
 	return &sDirector;

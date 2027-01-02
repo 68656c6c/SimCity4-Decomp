@@ -22,7 +22,7 @@ uint32_t __cdecl RZConvertText(const void *src, uint32_t length, int encoding, v
 
 // converts a UTF-8 text in place to the system encoding
 #pragma code_seg(".text$00923D58")
-static __declspec(noinline) void ConvertToSystemEncoding(cIGZString &text)
+static __declspec(noinline) void ConvertUTF8StringToDestinationFormat(cIGZString &text)
 {
 	char systemText[256];
 	char convertedText[256];
@@ -859,7 +859,7 @@ bool cRZLanguageUtility::GetCurrencySymbol(cIGZString &outString)
 		outString.FromChar("Untranslated");
 		ok = false;
 	}
-	ConvertToSystemEncoding(outString);
+	ConvertUTF8StringToDestinationFormat(outString);
 	return ok;
 }
 
@@ -1022,7 +1022,7 @@ bool cRZLanguageManager::GetLanguageLocalName(cIGZString &name, uint32_t languag
 		name.FromChar(untranslated);
 		ok = false;
 	}
-	ConvertToSystemEncoding(name);
+	ConvertUTF8StringToDestinationFormat(name);
 	return ok;
 }
 
@@ -1284,7 +1284,7 @@ bool cRZLanguageUtility::GetDayName(uint8_t v, cIGZString &outString)
 		outString.FromChar("Untranslated");
 		ok = false;
 	}
-	ConvertToSystemEncoding(outString);
+	ConvertUTF8StringToDestinationFormat(outString);
 	return ok;
 }
 
@@ -1496,7 +1496,7 @@ bool cRZLanguageUtility::GetAbbrDayName(uint8_t v, cIGZString &outString)
 		outString.FromChar("Untranslated");
 		ok = false;
 	}
-	ConvertToSystemEncoding(outString);
+	ConvertUTF8StringToDestinationFormat(outString);
 	return ok;
 }
 
@@ -1797,7 +1797,7 @@ bool cRZLanguageUtility::GetMonthName(uint8_t v, cIGZString &outString)
 		outString.FromChar("Untranslated");
 		ok = false;
 	}
-	ConvertToSystemEncoding(outString);
+	ConvertUTF8StringToDestinationFormat(outString);
 	return ok;
 }
 
@@ -2099,7 +2099,7 @@ bool cRZLanguageUtility::GetAbbrMonthName(uint8_t v, cIGZString &outString)
 		outString.FromChar("Untranslated");
 		ok = false;
 	}
-	ConvertToSystemEncoding(outString);
+	ConvertUTF8StringToDestinationFormat(outString);
 	return ok;
 }
 
@@ -2109,7 +2109,7 @@ bool cRZLanguageUtility::GetAbbrMonthName(uint8_t v, cIGZString &outString)
 bool cRZLanguageUtility::Init()
 {
 	space = "\302\240";
-	ConvertToSystemEncoding(space);
+	ConvertUTF8StringToDestinationFormat(space);
 	return true;
 }
 

@@ -55,12 +55,12 @@ struct sElemC2 { char b[0x50]; sElemC2(); ~sElemC2(); };
 
 struct cBackend2
 {
-	int Request(cURL2c *url, void *req, int mode, int extra);
+	int LoadFileDocument(cURL2c *url, void *req, int mode, int extra);
 	char unknown_0x00[0x80];
 };
 
 #pragma code_seg(".text$008F84EA")
-int cBackend2::Request(cURL2c *url, void *req, int mode, int extra)
+int cBackend2::LoadFileDocument(cURL2c *url, void *req, int mode, int extra)
 {
 	int result = 0;
 	bool ok = false;

@@ -4,7 +4,7 @@ int RZGetSystemCodePage_00910855();
 uint32_t __cdecl RZCharLength_00910855(const char *text, uint32_t length, int encoding);
 #pragma code_seg(".text$00910855")
 // (the summed RZCharLength_00910855 of count characters of text; encoding -2 means 8, -1 the system code page)
-uint32_t __cdecl RZCharsToBytes_00910855(const char *text, uint32_t count, int encoding)
+uint32_t __cdecl LengthFromGlyphCount(const char *text, uint32_t count, int encoding)
 {
 	uint32_t total = 0;
 	if (encoding == -2)

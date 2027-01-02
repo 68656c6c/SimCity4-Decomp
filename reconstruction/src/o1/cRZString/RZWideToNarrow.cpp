@@ -13,7 +13,7 @@ struct sStr78
 struct WVecF90 { u16 *start, *finish; };
 
 #pragma code_seg(".text$0090E901")
-void RZWideToNarrow(const WVecF90 *src, sStr78 *dst)
+void WideStringToRZString(const WVecF90 *src, sStr78 *dst)
 {
 	dst->s.resize(0);
 	int i = 0;

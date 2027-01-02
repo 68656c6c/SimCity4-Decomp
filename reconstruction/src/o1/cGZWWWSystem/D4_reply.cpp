@@ -45,17 +45,17 @@ struct cRZFileLocalN { cRZFileLocalN(const void *name); ~cRZFileLocalN(); bool O
 struct sElemC { char b[0x50]; sElemC(); ~sElemC(); void Assign(const sElemC *o); };   // 0x8F7284, 0x8F729B, 0x8F80F2 (copy-assign)
 struct sListIt { void *node; sListIt() {} sListIt(void *n) { node = n; } sListIt(const sListIt &o) { node = o.node; } };
 struct sListC { void Erase(sListIt *out, sListIt it); };   // 0x8F7451
-void RZCharStringToRZString(const std::string &in, cRZString &out);   // 0x90FBE5 (cdecl)
+void CharStringToRZString(const std::string &in, cRZString &out);     // 0x90FBE5 (cdecl)
 void RZStringToStd(cRZString *in, std::string *out);   // 0x90F31B (cdecl)
 
 struct cBackend
 {
-	bool OnReply(void *msg);
+	bool DoFTPJobResultMessage(void *msg);
 	char unknown_0x00[0x80];
 };
 
 #pragma code_seg(".text$008F815F")
-bool cBackend::OnReply(void *msg)
+bool cBackend::DoFTPJobResultMessage(void *msg)
 {
 	sListIt out;
 	bool found = false;
@@ -86,7 +86,7 @@ bool cBackend::OnReply(void *msg)
 			AT(void *, &e, 0x40) = data;
 			if (AT(int, &e, 0x28) != 3) {
 				cRZString path;
-				RZCharStringToRZString(AT(std::string, &e, 0x30), path);
+				CharStringToRZString(AT(std::string, &e, 0x30), path);
 				cRZFileLocalN f(&path);
 				if (f.Open(1, 2, 1)) {
 					unsigned len = f.Length();

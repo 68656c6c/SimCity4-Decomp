@@ -9,7 +9,7 @@ int __cdecl IsHexDigit_00823000(int character);             // 0x009EF657
 int __cdecl HexTextToInt_00823000(const char *digits);      // 0x0090FCEF
 
 #pragma code_seg(".text$00823000")
-bool DecodePercentEscapes_00823000(const cRZString &source, cRZString &result)
+bool ConvertPathFromEndodedForm(const cRZString &source, cRZString &result)
 {
 	cRZString decoded;
 	const int length = source.size();
@@ -45,7 +45,7 @@ bool ConvertPathFromURLToLocalForm_00823000(const cRZString &source, cRZString &
 		path[2] = ':';
 		path.erase(0, 1);
 	}
-	DecodePercentEscapes_00823000(path, path);
+	ConvertPathFromEndodedForm(path, path);
 	for (uint32_t i = 0; i < path.size(); i++)
 	{
 		if (path[i] == '/')

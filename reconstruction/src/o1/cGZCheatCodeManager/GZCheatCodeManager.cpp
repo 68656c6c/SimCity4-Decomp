@@ -248,7 +248,7 @@ uint32_t cGZCheatCodeManager::GetListOfAllCheatStrings(cIGZString **out, uint32_
 }
 
 #pragma code_seg(".text$009215A3")
-void cGZCheatCodeManager::AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+void cGZCheatCodeManager::AddCheatCodeHistoryRecord(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
 	if (historyEnabled)
 	{
@@ -268,12 +268,12 @@ bool cGZCheatCodeManager::SetCheatState(uint32_t id, bool state)
 	if (state)
 	{
 		states.insert(id);
-		AddHistory(id, date.b, 1, 0);
+		AddCheatCodeHistoryRecord(id, date.b, 1, 0);
 	}
 	else
 	{
 		states.erase(id);
-		AddHistory(id, date.b, 2, 0);
+		AddCheatCodeHistoryRecord(id, date.b, 2, 0);
 	}
 	return true;
 }

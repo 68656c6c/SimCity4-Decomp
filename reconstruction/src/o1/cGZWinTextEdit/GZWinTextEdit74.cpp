@@ -31,7 +31,7 @@ cTESvcB *RZGetTESvcB();   // 0x00913C9E
 uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
 uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
 uint32_t GetComposedCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
-uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x00912632
+uint32_t GetPreviousComposedCharLength(const char *text, uint32_t length, int encoding);   // 0x00912632
 
 #pragma code_seg(".text$009BCCCE")
 void cGZWinTextEdit::DoCursorScroll()
@@ -305,7 +305,7 @@ void cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter(int32_t count
 			count = -count;
 			do
 			{
-				insertion.index -= RZClusterPreviousCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
+				insertion.index -= GetPreviousComposedCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
 			} while (--count);
 		}
 	}

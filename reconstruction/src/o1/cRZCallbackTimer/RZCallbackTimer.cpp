@@ -222,7 +222,7 @@ bool cRZCallbackTimer::IsRunning()
 }
 
 #pragma code_seg(".text$00932A4A")
-bool cRZCallbackTimer::SetCallback(TimerFunc f, void *a)
+bool cRZCallbackTimer::SetCallbackFunction(TimerFunc f, void *a)
 {
 	func = f;
 	arg = a;

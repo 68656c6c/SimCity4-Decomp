@@ -11,11 +11,11 @@ struct cChunkPoolP
     uint8_t pad0[0x24];
     cChunkPool *pool;
 
-    void Alloc(uint32_t);
+    void AllocBlock(uint32_t);
 };
 
 #pragma code_seg(".text$0090D8C2")
-void cChunkPoolP::Alloc(uint32_t)
+void cChunkPoolP::AllocBlock(uint32_t)
 {
     pool->Alloc(0xe);
 }

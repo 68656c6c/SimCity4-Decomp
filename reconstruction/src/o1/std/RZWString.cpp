@@ -34,9 +34,9 @@ template <> void tWString::reserve(size_t n)
 }
 #pragma code_seg()
 
-void RZWidenString(const cRZStr *src, tWString *dst);
+void RZStringToWideString(const cRZStr *src, tWString *dst);
 #pragma code_seg(".text$0090E953")
-void RZWidenString(const cRZStr *src, tWString *dst)
+void RZStringToWideString(const cRZStr *src, tWString *dst)
 {
 	dst->resize(0, 0);
 	int n = src->s.size();

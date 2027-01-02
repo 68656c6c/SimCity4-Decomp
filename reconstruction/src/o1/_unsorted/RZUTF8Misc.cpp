@@ -3,7 +3,7 @@
 typedef unsigned char uint8_t;
 
 #pragma code_seg(".text$00910003")
-__declspec(naked) void RZFillDwords(void *dest, unsigned value, unsigned count)
+__declspec(naked) void memset32(void *dest, unsigned value, unsigned count)
 {
 	__asm {
 		push edi

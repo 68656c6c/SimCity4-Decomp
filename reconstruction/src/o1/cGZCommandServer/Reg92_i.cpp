@@ -21,10 +21,10 @@ struct cLazyF83
 	RefBF83 rc;
 	RefAF83 r10, r14;
 	RefBF83 r18;
-	bool Create();   // 0x0092A8B0
+	bool Init();     // 0x0092A8B0
 };
 #pragma code_seg(".text$0092A8B0")
-bool cLazyF83::Create()
+bool cLazyF83::Init()
 {
 	if (!r8.p)
 	{

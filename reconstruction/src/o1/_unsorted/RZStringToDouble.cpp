@@ -3,7 +3,7 @@
 double RZIntPowDouble(int base, int exp);   // 0x0091040D
 
 #pragma code_seg(".text$00910426")
-double RZStringToDouble(const char *s, char **end)
+double RZStrtodEnglishA(const char *s, char **end)
 {
 	double v = 0;
 	char sign = '+';

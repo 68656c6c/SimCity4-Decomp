@@ -76,7 +76,7 @@ cRZKernel32Functions::cRZKernel32Functions()
 
 // (0x00917BCB, a _splitpath-like drive/dir/name/ext splitter, is a near miss)
 
-// (RZSplitPath, 0x00917D1A, is a near miss: register allocation differs)
+// (SplitDirectory, 0x00917D1A, is a near miss: register allocation differs)
 
 // (a drive-rooted "X:\" or UNC "\\" path without "\." or "/." in it)
 #pragma code_seg(".text$00918080")

@@ -11,7 +11,7 @@
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
 // splits a path into its directory and its file name (count: in, the number
 // of parts wanted)
-bool RZSplitPath(const char *path, char (*parts)[260], uint32_t *count);   // 0x00917D1A
+bool SplitDirectory(const char *path, char (*parts)[260], uint32_t *count);   // 0x00917D1A
 
 struct RZFileFindData
 {
@@ -109,7 +109,7 @@ bool cRZDirectory::SplitDirectoryPath(const cRZString &path, cRZString &director
 {
 	char parts[2][260];
 	uint32_t count = 2;
-	if (RZSplitPath(path.c_str(), parts, &count))
+	if (SplitDirectory(path.c_str(), parts, &count))
 	{
 		directory = parts[0];
 		name = parts[1];

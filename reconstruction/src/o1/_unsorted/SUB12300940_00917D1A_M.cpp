@@ -10,7 +10,7 @@
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
 
 #pragma code_seg(".text$00917D1A")
-bool RZSplitPath(const char *path, char (*parts)[260], int *count)
+bool SplitDirectory(const char *path, char (*parts)[260], int *count)
 {
 	int length = strlen(path);
 	if (length > 0)

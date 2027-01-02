@@ -28,14 +28,14 @@ struct cPolyVertex_00932700
 class cSpanList_00932700
 {
 public:
-	void FillPolygon(const float *points, int32_t count);                    // 0x00932700
+	void SetPolygonSimple(const float *points, int32_t count);               // 0x00932700
 	void ScanPolygon_00932700(const cPolyVertex_00932700 *vertices_00932700, int32_t count);            // 0x00932450
 
 	std::vector<cSpan_00932700> spans;
 };
 
 #pragma code_seg(".text$00932700")
-void cSpanList_00932700::FillPolygon(const float *points, int32_t count)
+void cSpanList_00932700::SetPolygonSimple(const float *points, int32_t count)
 {
 	spans.erase(spans.begin(), spans.end());
 	if (count > 2)

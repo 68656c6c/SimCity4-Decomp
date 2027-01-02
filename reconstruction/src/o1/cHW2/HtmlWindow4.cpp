@@ -1,9 +1,9 @@
 // flags: o1
-// cGZWinHTML::AppendToURL: loads the current URL with something added at its end.
+// cGZWinHTML::SetRelativeURL: loads the current URL with something added at its end.
 #include "cGZWinHTML.h"
 
 #pragma code_seg(".text$008FC2BD")
-bool cGZWinHTML::AppendToURL(const cRZString &suffix)
+bool cGZWinHTML::SetRelativeURL(const cRZString &suffix)
 {
 	cRZString url;
 	url = currentURL.GetFullURL();

@@ -1,6 +1,6 @@
 // flags: o1
 // Logger service, log interface (+0x1C, vtable 0xAD20D0) slot 9 (inferred
-// SetLevel): sets the level of one backend, of a group, or of everything, then
+// SetOutputLevel): sets the level of one backend, of a group, or of everything, then
 // forwards the call to every backend.
 #include <string>
 #include "cRZString.h"
@@ -40,7 +40,7 @@ struct cF99LogIfY {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual bool FindBackend(const char *name, cF99Be **out) = 0;   // slot 8
-	void SetLevel(const char *backend, const char *group, int32_t level);   // 0x00935042 (slot 9)
+	void SetOutputLevel(const char *backend, const char *group, int32_t level);   // 0x00935042 (slot 9)
 
 	unsigned char unknown_0x04[8];
 	unsigned *backends;        // +0x0C: list header
@@ -51,7 +51,7 @@ struct cF99LogIfY {
 };
 
 #pragma code_seg(".text$00935042")
-void cF99LogIfY::SetLevel(const char *backend, const char *group, int32_t level)
+void cF99LogIfY::SetOutputLevel(const char *backend, const char *group, int32_t level)
 {
 	if (backend)
 	{

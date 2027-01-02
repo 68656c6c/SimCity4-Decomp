@@ -75,7 +75,7 @@ public:
 	virtual bool SetURL(const cRZString &url, bool reload);    // 0x008FBBF7
 	virtual bool SetURL(cRZURL &url, bool reload);             // 0x008FB168
 	virtual bool SetBaseURL(const cRZString &url);             // 0x008FBBB9
-	virtual bool AppendToURL(const cRZString &suffix);         // 0x008FC2BD, our name
+	virtual bool SetRelativeURL(const cRZString &suffix);      // 0x008FC2BD
 	virtual bool GetDocument(std::string &text);               // 0x008FC0C5
 	virtual bool SetDocument(const std::string &text, const cRZString &baseURL);   // 0x008FBF73
 	virtual void SetMissingBitmapPath(const cIGZString &path);   // 0x008FB73A

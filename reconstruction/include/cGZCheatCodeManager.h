@@ -53,7 +53,7 @@ public:
 	std::list<sKey2> targets2;      // +0x30
 	std::set<uint32_t, sLessU> states;      // +0x34
 	std::vector<sRec> history;      // +0x40
-	void AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+	void AddCheatCodeHistoryRecord(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 	cGZCheatCodeManager *Ctor();           // 0x00921970
 	void Dtor();                 // 0x00921A6B
 	cGZCheatCodeManager *SDel(unsigned flags);   // 0x00921B02

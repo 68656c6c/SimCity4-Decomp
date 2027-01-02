@@ -1,5 +1,5 @@
 // flags: o2 (default flags: the body shows /O2 code)
-// cSpanList_009322D0::FillEllipse (0x009322D0): the spans of the ellipse inscribed in a rectangle.
+// cSpanList_009322D0::SetEllipse (0x009322D0): the spans of the ellipse inscribed in a rectangle.
 // The height is a float (three x87 copies); the loop runs on the first row itself (stored early).
 #define NOMINMAX
 #include <math.h>
@@ -19,12 +19,12 @@ class cSpanList_009322D0
 {
 public:
 	void Add(int32_t left, int32_t right, int32_t y);
-	void FillEllipse(float left, float top, float right, float bottom);
+	void SetEllipse(float left, float top, float right, float bottom);
 	std::vector<cSpan_009322D0> spans;
 };
 
 #pragma code_seg(".text$009322D0")
-void cSpanList_009322D0::FillEllipse(float left, float top, float right, float bottom)
+void cSpanList_009322D0::SetEllipse(float left, float top, float right, float bottom)
 {
 	int32_t y = (int32_t)ceil(top - 0.5f);
 	int32_t lastRow = (int32_t)ceil(bottom - 0.5f);

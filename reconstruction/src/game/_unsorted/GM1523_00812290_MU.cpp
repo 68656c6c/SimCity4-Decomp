@@ -6,7 +6,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 
-void RZCharStringToRZString(const std::string &src, cRZString &dst);   // 0x0090FBE5
+void CharStringToRZString(const std::string &src, cRZString &dst);     // 0x0090FBE5
 int RZGetCurrentTime(int *time);                                       // 0x009EFB59, TODO(layout): name
 
 class cRZThread
@@ -137,7 +137,7 @@ bool cGZFTPClient::GetCurrentDirectory(cRZString *directory)
 	if (mListener)
 	{
 		cRZString text;
-		RZCharStringToRZString(mReply, text);
+		CharStringToRZString(mReply, text);
 		Notify(0x57386931, 0, this, 0, &text, result ? 1 : 0, 0);
 	}
 	return result;

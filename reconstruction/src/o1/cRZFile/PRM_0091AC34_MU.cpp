@@ -28,7 +28,7 @@ bool RZRemoveFile_0091AC34(const cIGZString &path);                  // 0x0091A1
 
 // (can a file of that name be opened or created)
 #pragma code_seg(".text$0091AC34")
-bool RZCanOpenFile_0091AC34(const cIGZString &path)
+bool IsFileWritable(const cIGZString &path)
 {
     if (RZFileExists_0091AC34(path))
     {

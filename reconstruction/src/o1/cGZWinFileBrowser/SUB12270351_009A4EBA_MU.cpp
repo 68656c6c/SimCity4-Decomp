@@ -9,7 +9,7 @@
 #include "cRZDirectory.h"
 #include "cRZPathParts.h"
 
-bool __cdecl RZSplitPath(const char *path, char (*parts)[260], int32_t *count);                      // 0x00917D1A
+bool __cdecl SplitDirectory(const char *path, char (*parts)[260], int32_t *count);                   // 0x00917D1A
 bool __cdecl RZWildcardMatchStrings_007CE900(const cRZString &name, const cRZString &pattern, bool caseSensitive);   // 0x00918EE2
 bool __cdecl RZGetFileExtension(const cIGZString &path, cIGZString &extension);                      // 0x00918417
 extern const char *gRZAllFilesPattern_009A4EBA;   // 0x00B17B08
@@ -50,7 +50,7 @@ bool cGZWinFileBrowser::UpdateFileList()
 
 		char parts[2][260];
 		int32_t count = 2;
-		RZSplitPath(currentDirectory.data(), parts, &count);
+		SplitDirectory(currentDirectory.data(), parts, &count);
 		bool isRoot = count <= 1;
 		if (!isRoot && IsFlagBitSet(kShowParentDirectory))
 		{
