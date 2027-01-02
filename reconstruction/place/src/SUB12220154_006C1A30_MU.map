@@ -6,4 +6,4 @@ R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
-R ??A?$map@W4DeveloperType_006C1A30@cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30@@EU?$less@W4DeveloperType_006C1A30@cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30@@@_STL@@V?$allocator@U?$pair@$$CBW4DeveloperType_006C1A30@cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30@@E@_STL@@@4@@_STL@@QAEAAEABW4DeveloperType_006C1A30@cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30@@@Z
+R ??A?$map@H_NU?$less@H@_STL@@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAEAA_NABH@Z

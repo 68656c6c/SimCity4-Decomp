@@ -6799,3 +6799,58 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	006C2200	cSC4Lot_006C2130::SetBuildingType	cSC4Lot::SetBuildingType	cSC4Lot::SetBuildingType	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006C2230	cSC4Lot_006C2130::SetHistorical	cSC4Lot::SetHistorical	cSC4Lot::SetHistorical	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006C3B00	FUN_006c3b00	cSC4LotDeveloper::GetGZCLSID	cSC4LotDeveloper::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	0058DD30	G234_0058DD30_0058DD30::Do	cSC4EffectsManager::UpdateSnowline	cSC4EffectsManager::UpdateSnowline	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0058E260	IsTrackedOccupant_0058E260	IsTrackedOccupant	IsStaticBuilding	plain function, 64-bit Mac pair	none		4.cf51.3
+2027-01-02	0058E340	Controller_0058E340::Update	cSC4EffectsManager::StopAncilliary	cSC4EffectsManager::StopAncilliary	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0058E720	cSC4View_0058E260::AddOccupant	cSC4EffectsManager::DoOccupantInserted	cSC4EffectsManager::DoOccupantInserted	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0058E870	cSC4EffectsManager_0058E870::DrawScreenAnimation	cSC4EffectsManager::DrawScreenFlashes	cSC4EffectsManager::DrawScreenFlashes	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0058EC40	G26b_T_0058EC40::Tick	cSC4EffectsManager::UpdateLightingTint	cSC4EffectsManager::UpdateLightingTint	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0058F160	G167X_58F160::F	cSC4EffectsManager::DoSnowCheat	cSC4EffectsManager::DoSnowCheat	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005900A0	cSC4EffectsManager_005900A0::EndCollection	cSC4EffectsManager::EndCollection	cSC4EffectsManager::EndCollection	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00590380	cSC4View_00590380::DoOccupantInserted	cSC4EffectsManager::DoOccupantRemoved	cSC4EffectsManager::DoOccupantRemoved	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	005908A0	cSC4EffectsManager_005908A0::StartSequence	cSC4EffectsManager::StartAncilliary		nothing	none		4.cf51.3
+2027-01-02	00591730	cSC4EffectsManager_00591730::CreateComponentFromDescription	cSC4EffectsManager::CreateComponentFromDescription	cSC4EffectsManager::CreateComponentFromDescription	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005919D0	cSC4EffectsManager_00591730::UpdateVisualEffect	cSC4EffectsManager::UpdateVisualEffect	cSC4EffectsManager::UpdateVisualEffect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00593120	cSC4EffectsManager_00593120::Update	cSC4EffectsManager::Update	cSC4EffectsManager::Update	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00593E10	cSC4EffectsManager_00593E10::DoRenderPropertiesChanged	cSC4EffectsManager::DoRenderPropertiesChanged	cSC4EffectsManager::DoRenderPropertiesChanged	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00594120	cSC4EffectsManager_00594120::DoMessage	cSC4EffectsManager::DoMessage	cSC4EffectsManager::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006ACEC0	FUN_006acec0	cSC4FireProtectionSimulator::GetGZCLSID	cSC4FireProtectionSimulator::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006ACF70	FUN_006acf70	cSC4FireProtectionSimulator::DoDailySimulation	cSC4FireProtectionSimulator::DoDailySimulation	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	006ACFA0	cSC4FireProtectionSimulator::GetDispatchAutomataProperties	cSC4FireProtectionSimulator::CanHandleDispatchType	cSC4FireProtectionSimulator::CanHandleDispatchType	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006ACFB0	F006AC710_006ACFB0	cSC4FireProtectionSimulator::GetDispatchesAtStation	cSC4FireProtectionSimulator::GetDispatchesAtStation	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006AD100	cSC4FireProtectionSimulator_006AD100::EndStrike	cSC4FireProtectionSimulator::EndStrike	cSC4FireProtectionSimulator::EndStrike	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006AD430	Sim_6ad_006AD430::Calc	cSC4FireProtectionSimulator::GetStationEfficiency	cSC4FireProtectionSimulator::GetStationEfficiency	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006AD6B0	Obj_006AD6B0_006AD6B0::Get	cSC4FireProtectionSimulator::ProtectionGetStationFunding	cSC4FireProtectionSimulator::ProtectionGetStationFunding	second 64-bit table, candidate	open	0.852	4.cf51.3
+2027-01-02	006AD950	cSC4FireProtectionSimulator_006AD950::GetChanceOfStrike	cSC4FireProtectionSimulator::GetChanceOfStrike	cSC4FireProtectionSimulator::GetChanceOfStrike	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006ADA30	FUN_006ada30	cSC4FireProtectionSimulator::GetFireStationCount	cSC4FireProtectionSimulator::GetFireStationCount	archive pair	likely	0.927	4.cf51.3
+2027-01-02	006ADB80	g29Make006ADB80	CreateFireProtectionSimulator		nothing	none		4.cf51.3
+2027-01-02	006ADBC0	cSC4FireProtectionSimulator_006ADBC0::UpdateStrikingState	cSC4FireProtectionSimulator::UpdateStrikingState	cSC4FireProtectionSimulator::UpdateStrikingState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006AE240	cSC4FireProtectionSimulator_006AE240::Init	cSC4FireProtectionSimulator::Init	cSC4FireProtectionSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BF800	cSC4Lot_006BF800::GetJobs	cSC4Lot::GetJobs	cSC4Lot::GetJobs	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006BFF70	cSC4Lot_006BFF70::GetLotOccupants	cSC4Lot::GetLotOccupants	cSC4Lot::GetLotOccupants	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C05A0	G139C_006C05A0_006C05A0::F	cSC4Lot::GetCapacity	cSC4Lot::GetCapacity	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	006C0640	cSC4Lot_006C0640::GetAvailableCapacity	cSC4Lot::GetAvailableCapacity	cSC4Lot::GetAvailableCapacity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C08B0	G318T::F	cSC4BusinessUnit::Remove	cSC4BusinessUnit::Remove	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	006C0CF0	cSC4Lot_006C0CF0::GetOccupancy	cSC4Lot::GetOccupancy	cSC4Lot::GetOccupancy	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006C10F0	cSC4Lot_006C10F0::GetOccupancyByType	cSC4Lot::GetOccupancyByType	cSC4Lot::GetOccupancyByType	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C15D0	S_006C15D0::F	cSC4Lot::CalculateFerryTerminalRoadAccess	cSC4Lot::CalculateFerryTerminalRoadAccess	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006C17E0	cOcc270_006C17E0_006C17E0::Set	cSC4Lot::CalculateOrganicRoadAccess	cSC4Lot::CalculateOrganicRoadAccess	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006C1A30	cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess	cSC4Lot::CalculateRoadAccess	cSC4Lot::CalculateRoadAccess	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006C27E0	cSC4Lot_006C27E0::UpdateTrafficVolume	cSC4Lot::UpdateTrafficVolume	cSC4Lot::UpdateTrafficVolume	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	006C3100	cSC4Lot_006C3100::SetState	cSC4Lot::SetState	cSC4Lot::SetState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006C35F0	cSC4Lot_006C35F0::Read	cSC4Lot::Read	cSC4Lot::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E0140	FUN_006e0140	cSC4FireProtectionSimulator::GetStrikeLength	cSC4FireProtectionSimulator::GetStrikeLength	archive, by position only	open		4.cf51.3
+2027-01-02	006E0180	G56C_006E0180::F006E0180	cSC4FireProtectionSimulator::GetFireStations	cSC4FireProtectionSimulator::GetFireStations	archive, by position only	disputed		4.cf51.3
+2027-01-02	006E0F60	G97B_006E0F60::R	cSC4FireProtectionSimulator::GetStationDispatchRadius	cSC4FireProtectionSimulator::GetStationDispatchRadius	archive, by position only	open		4.cf51.3
+2027-01-02	006F6F30	F006F6F30_89B	cSC4FireProtectionSimulator::IsStationOnStrike	cSC4FireProtectionSimulator::IsStationOnStrike	archive, by position only	open		4.cf51.3
+2027-01-02	007364F0	G163_S_007364F0_007364F0::F	cSTEOverlayManager::SetOverlayFlags	cSTEOverlayManager::SetOverlayFlags	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00736580	G104O_00736580::F	cSTEOverlayManager::OverlayIsEnabled	cSTEOverlayManager::OverlayIsEnabled	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00736640	g1344_O_736_00736640::GetColor	cSTEOverlayManager::OverlayColor	cSTEOverlayManager::OverlayColor	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	00737E50	G163_S_00737E50::F	cSTEOverlayManager::SetOverlayEnabled	cSTEOverlayManager::SetOverlayEnabled	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00737F00	cSTEOverlayManager_00737F00::SetOverlayAlpha	cSTEOverlayManager::SetOverlayAlpha	cSTEOverlayManager::SetOverlayAlpha	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00738010	G143_00738010::F	cSTEOverlayManager::SetOverlayColor	cSTEOverlayManager::SetOverlayColor	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007380C0	G143_00738010::G	cSTEOverlayManager::SetOverlayDrawMode	cSTEOverlayManager::SetOverlayDrawMode	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007382E0	G189S_007382E0_007382E0::F	cSTEOverlayManager::SDSRemove	cSTEOverlayManager::SDSRemove	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00739490	G46A_00739490::M	cSTEOverlayManager::Update	cSTEOverlayManager::Update	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0073C0B0	C70_0073C0B0::M	cSTEOverlayManager::AddDecal	cSTEOverlayManager::AddDecal	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	0073CB60	cSTEOverlayManager_0073CB60::Init	cSTEOverlayManager::Init	cSTEOverlayManager::Init	unique text or constant	likely	0.953	4.cf51.3

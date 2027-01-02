@@ -320,7 +320,6 @@
 "/alternatename:??$__uninitialized_copy@PAU?$ARef0D40@Ug88C@@@@PAU1@@_STL@@YAPAU?$ARef0D40@Ug88C@@@@PAU1@00ABU__false_type@0@@Z=?G53C_0058DFE0@@YAPAPAUG53U_0058DFE0@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAU?$ARef_00497CF0_00497CF0@URegion_00497CF0_00497CF0@@@@PAU1@@_STL@@YAPAU?$ARef_00497CF0_00497CF0@URegion_00497CF0_00497CF0@@@@PAU1@00ABU__false_type@0@@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAU?$SC4Rect@H@@PAU1@@_STL@@YAPAU?$SC4Rect@H@@PAU1@00ABU__false_type@0@@Z=?G123_Copy_00637E20@@YAPAUG123_S_00637E20@@PAU1@00@Z"
-"/alternatename:??$__uninitialized_copy@PAU?$tCountedPtr@VcISC4Lot@@@@PAU1@@_STL@@YAPAU?$tCountedPtr@VcISC4Lot@@@@PAU1@00ABU__false_type@0@@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUARC_005AAE80_005AAE80@@PAU1@@_STL@@YAPAUARC_005AAE80_005AAE80@@PAU1@00ABU__false_type@0@@Z=?G69Cp_00586BF0_005A63B0@@YAPAUG69R_00586BF0_005A63B0_006138B0@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUARefG42_0042F4A0@@PAU1@@_STL@@YAPAUARefG42_0042F4A0@@PAU1@00ABU__false_type@0@@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUBehaviorState_00522860@@PAU1@@_STL@@YAPAUBehaviorState_00522860@@PAU1@00ABU__false_type@0@@Z=?G46H_00520940_fn@@YAPAUG46H_00520940@@PBU1@0PAU1@@Z"
@@ -434,3 +433,4 @@
 "/alternatename:??$__uninitialized_copy@PAUtPlacedIntersection_0063B340@@PAU1@@_STL@@YAPAUtPlacedIntersection_0063B340@@PAU1@00ABU__false_type@0@@Z=?F00627160@@YAPAUG65E_00627160@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUtPoleConnection_0064D510@@PAU1@@_STL@@YAPAUtPoleConnection_0064D510@@PAU1@00ABU__false_type@0@@Z=?G61G_0064D270@@YAPAUG61B_0064D270@@PBU1@0PAU1@@Z"
 "/alternatename:??$__uninitialized_copy@PAUtResourceViewType_006866E0@@PAU1@@_STL@@YAPAUtResourceViewType_006866E0@@PAU1@00ABU__false_type@0@@Z=?G61H_00686260@@YAPAUG61C_00686260@@PBU1@0PAU1@@Z"
+"/alternatename:??$__uninitialized_copy@PAUtShoreObject_00761A00@@PAU1@@_STL@@YAPAUtShoreObject_00761A00@@PAU1@00ABU__false_type@0@@Z=?F_0058B2D0_007616E0@@YAPAUE_0058B2D0_007616E0@@PBU1@0PAU1@@Z"

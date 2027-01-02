@@ -7,12 +7,12 @@ R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ??E?$_Rb_tree_iterator@U?$pair@$$CBKG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAEAAU01@XZ
 R ??F?$_Rb_tree_iterator@U?$pair@$$CBKG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAEAAU01@XZ
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
-R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKUSC4Percentage@@@_STL@@U?$_Select1st@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUSC4Percentage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@@Z
 R ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKG@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKG@2@0@Z
 R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKG@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBKG@2@@Z
 R ?_M_insert_overflow@?$vector@JV?$allocator@J@_STL@@@_STL@@IAEXPAJABJABU__true_type@2@I_N@Z
-R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUSC4Percentage@@@_STL@@U?$_Select1st@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUSC4Percentage@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUSC4Percentage@@@_STL@@@2@@2@U32@ABU?$pair@$$CBKUSC4Percentage@@@2@@Z
+R ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIUSC4Percentage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUSC4Percentage@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUSC4Percentage@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIUSC4Percentage@@@2@@Z
 R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKG@_STL@@@2@@2@U32@ABU?$pair@$$CBKG@2@@Z
 R ?push_back@?$vector@JV?$allocator@J@_STL@@@_STL@@QAEXABJ@Z
-R ??A?$map@KUSC4Percentage@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUSC4Percentage@@@_STL@@@3@@_STL@@QAEAAUSC4Percentage@@ABK@Z
+R ??A?$map@IUSC4Percentage@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUSC4Percentage@@@_STL@@@3@@_STL@@QAEAAUSC4Percentage@@ABI@Z
 R ??A?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAEAAGABK@Z
