@@ -28,6 +28,12 @@ public:
 		uint32_t pathKey;
 		bool isLast;              // +0x08, no piece follows this one, ChooseLookaheadTiles()
 	};
+	// One network piece that the automaton has passed, cSC4Vehicle::GetPathHistory().
+	struct tPathNode
+	{
+		cRZAutoRefCount<cISC4NetworkOccupant> occupant;
+		uint32_t pathKey;
+	};
 	// One cell of a route. The Mac build has it as cISC4PathFinder::RouteData.
 	struct tRouteStep
 	{

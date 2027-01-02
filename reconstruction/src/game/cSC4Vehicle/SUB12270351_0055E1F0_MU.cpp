@@ -1,4 +1,4 @@
-// cSC4Vehicle_0055E1F0::DoPlummetTick: a vehicle that lost the ground below it. It rocks for a while, then falls until it hits the
+// cSC4Vehicle::DoPlummetTick: a vehicle that lost the ground below it. It rocks for a while, then falls until it hits the
 // terrain or the water, where a splash effect is started.
 #include "cRZRandom.h"
 #include "cISC4City.h"
@@ -6,14 +6,9 @@
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
 #include "cS3DTransform.h"
+#include "cSC4Vehicle.h"
 
 extern const float DAT_00b0a0e8_0055E1F0;    // 1.0f
-
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
 extern cISTETerrain *DAT_00b43cf4_0055E1F0;
 extern cISC4City *DAT_00b43cec_0055E1F0;
@@ -21,65 +16,32 @@ extern cISC4EffectsManager *DAT_00b43d1c_0055E1F0;
 extern const char *PTR_00b0a0d4_0055E1F0;    // name of the splash effect
 extern cRZRandomSuper DAT_00b21d78_0055E1F0;
 
-struct cPlummetState_0055E1F0
-{
-	char pad_0x00[0x28];
-	float fallSpeed;                    // +0x28
-	float rockSpeed;                    // +0x2c
-	float rockCenter;                   // +0x30
-	float rockTime;                     // +0x34
-	float sinkTime;                     // +0x38
-	cISC4VisualEffect *splash;          // +0x3c
-};
-
 // Speed change per second into speed change per tick (60 ticks a second). The binary initialises the static at the first
 // call although the value is known, so it does not come from a constant expression.
 inline float PerSecondSquared_0055E1F0(float speed) { return speed * 0.0002777778f; }
 
 template <class T> const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 
-class cSC4Vehicle_0055E1F0
-{
-public:
-	V4 V4 V4 V1
-	virtual void Remove(int visible);                         // +0x34
-	V1 V1
-	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
-	V4 V4 V4 V1 V1
-	virtual bool CheckAutomataFlag_0055E1F0(int flag);                               // +0x7c
-	V1
-	virtual void SetOpacity_0055E1F0(float opacity, float step);           // +0x84
-	V16 V4 V1 V1
-	virtual cPlummetState_0055E1F0 *GetState_0055E1F0();                     // +0xe0
-
-	bool DoPlummetTick(float elapsed);
-
-	char pad_0x004[0x40 - 4];
-	cS3DVector3 position;               // +0x40
-	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3 direction;              // +0x58
-};
-
 #pragma code_seg(".text$0055E1F0")
-bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
+bool cSC4Vehicle::DoPlummetTick(float elapsed)
 {
 	static float gravity = PerSecondSquared_0055E1F0(-3.0f);
-	if (CheckAutomataFlag_0055E1F0(1))
+	if (CheckAutomataFlag(1))
 		return true;
-	cPlummetState_0055E1F0 *state = GetState_0055E1F0();
+	tAutomataStatePlummet *state = static_cast<tAutomataStatePlummet *>(GetState());
 	if (state->rockTime > 0.0f)
 	{
 		state->rockTime -= elapsed;
 		cS3DVector3 newDirection = direction;
 		newDirection[1] += (elapsed * 0.01f) * state->rockSpeed;
-		if (newDirection[1] < state->rockCenter - 0.05f)
+		if (newDirection[1] < state->startSlope - 0.05f)
 		{
-			newDirection[1] = state->rockCenter - 0.05f;
+			newDirection[1] = state->startSlope - 0.05f;
 			state->rockSpeed = -state->rockSpeed;
 		}
-		else if (newDirection[1] > state->rockCenter + 0.05f)
+		else if (newDirection[1] > state->startSlope + 0.05f)
 		{
-			newDirection[1] = state->rockCenter + 0.05f;
+			newDirection[1] = state->startSlope + 0.05f;
 			state->rockSpeed = -state->rockSpeed;
 		}
 		newDirection *= DAT_00b0a0e8_0055E1F0 / newDirection.Length();
@@ -101,10 +63,10 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 					state->splash->Release();
 					state->splash = 0;
 				}
-				Remove(0);
+				Remove(false);
 			}
 		}
-		if (!CheckAutomataFlag_0055E1F0(1))
+		if (!CheckAutomataFlag(1))
 		{
 			state->fallSpeed += gravity * elapsed;
 			if (DAT_00b43cec_0055E1F0->LocationIsInBounds(newPosition[0], newPosition[2]))
@@ -122,18 +84,18 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 						state->splash->SetSourceTransform(transform);
 						state->splash->Start(0);
 						float fade = (float)DAT_00b21d78_0055E1F0.RandomDoubleUniform();
-						SetOpacity_0055E1F0(0.0f, fade);
+						SetOpacity(0.0f, fade);
 						state->sinkTime = fade * 1000.0f;
 					}
 					else
 					{
 						state->sinkTime = 0.0f;
-						Remove(0);
+						Remove(false);
 					}
 				}
 			}
 			else
-				Remove(0);
+				Remove(false);
 		}
 		MoveTo(&newPosition, 0);
 	}

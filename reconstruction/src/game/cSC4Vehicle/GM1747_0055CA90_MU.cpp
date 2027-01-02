@@ -1,29 +1,17 @@
-#include <vector>
-template<int N> struct Idx_G55C_0055CA90 {};
-template<int N> struct Fill_G55C_0055CA90 : Fill_G55C_0055CA90<N-1> { virtual void f(Idx_G55C_0055CA90<N>); };
-template<> struct Fill_G55C_0055CA90<0> { virtual void f(Idx_G55C_0055CA90<0>); };
-struct St_G55C_0055CA90 { int a; int kind; };
-struct Veh_G55C_0055CA90 : Fill_G55C_0055CA90<0x2e4/4 - 1> {
-    virtual bool A(int);
-    virtual bool B(int);
-    char pad_0x4[0xb4 - 4];
-    std::vector<St_G55C_0055CA90 *> st;
-    bool Chk_00550090_0055CA90(int); // 0x550090
-    bool DoStateTick(int x);
-};
-#pragma code_seg(".text$0055CA90")
-bool Veh_G55C_0055CA90::DoStateTick(int x)
-{
-    bool r = Chk_00550090_0055CA90(x);
-    if (!st.empty() && !r)
-    {
-        switch (st.back()->kind)
-        {
-        case 0xe: return A(x);
-        case 0x15: return B(x);
-        }
-    }
-    return r;
+#include "cSC4Vehicle.h"
 
+#pragma code_seg(".text$0055CA90")
+bool cSC4Vehicle::DoStateTick(float elapsed)
+{
+	bool result = cSC4TrafficAutomaton::DoStateTick(elapsed);
+	if (!states.empty() && !result)
+	{
+		switch (states.back()->stateType)
+		{
+		case 0xe: return DoPlummetTick(elapsed);
+		case 0x15: return DoPullOverTick(elapsed);
+		}
+	}
+	return result;
 }
 #pragma code_seg()

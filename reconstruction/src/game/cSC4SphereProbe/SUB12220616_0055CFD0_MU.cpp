@@ -1,16 +1,11 @@
 // cSC4Vehicle::FindBackPosition (slot 182): finds the point where the rear end of the vehicle lies.
 // The path is walked back from its last point, then the earlier paths of the history; when no point fits,
-// the position is moved back along the path or along the heading.
+// the front is moved back along the path or along the direction of the vehicle.
 // Declarations as in the matched siblings 0055D5A0 and 00550B60.
-#include <deque>
 #include <math.h>
-#include <vector>
 #pragma intrinsic(sqrt, fabs)
-#include "cRZAutoRefCount.h"
 #include "cISC4City.h"
-#include "cISC4NetworkOccupant.h"
-#include "gzcom.h"
-#include "cISC4PathInfo.h"
+#include "cSC4Vehicle.h"
 
 extern const float DAT_00b0a0e8;    // 1.0f
 extern float DAT_00b22978;          // fill value of an unset vector component
@@ -24,42 +19,18 @@ inline float Dot(const cS3DVector3 &vector, float x, float y, float z) { return 
 
 extern cISC4City *DAT_00b43cec;
 
-struct tPathNode
-{
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // 0x00
-	uint32_t pathKey;                                 // 0x04
-};
-typedef std::deque<tPathNode> cPathHistory;
-
-class cSC4Vehicle
-{
-public:
-	bool FindBackPosition(const cS3DVector3 &position, cS3DVector3 &back, float distance, const cPathHistory &history);
-	// 0x0055BB10, does not use this
-	char IntersectSegmentSphere(const cS3DVector3 &from, const cS3DVector3 &to, const cS3DVector3 &center, float radius,
-		cS3DVector3 &first, cS3DVector3 &second);
-	// 0x0055CFD0
-	bool FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector3 &end, const cS3DVector3 &center, float radius, cS3DVector3 &hit, float minCosine);
-
-	char pad_0x000[0x58];
-	cS3DVector3 direction;              // +0x58
-	char pad_0x064[0x1f8 - 0x64];
-	const cISC4PathInfo::tPathPoints *path;            // +0x1f8
-	int segment;                        // +0x1fc
-};
-
 #pragma code_seg(".text$0055BB10")
-char cSC4Vehicle::IntersectSegmentSphere(const cS3DVector3 &from, const cS3DVector3 &to, const cS3DVector3 &center, float radius,
-	cS3DVector3 &first, cS3DVector3 &second)
+uint8_t cSC4Vehicle::LineIntersectsSphere(const cS3DVector3 &from, const cS3DVector3 &to, const cS3DVector3 &center, float sphereRadius,
+	cS3DVector3 &first, cS3DVector3 &second) const
 {
-	char count = 0;
+	uint8_t count = 0;
 	float t1 = 0.0f;
 	float t2 = 0.0f;
 	cS3DVector3 offset = from - center;
 	cS3DVector3 along = to - from;
 	float a = along.LengthSquared();
 	float b = along.Dot(offset) * 2.0f;
-	float c = offset.LengthSquared() - radius * radius;
+	float c = offset.LengthSquared() - sphereRadius * sphereRadius;
 	float discriminant = b * b - c * a * 4.0f;
 	if (discriminant >= 0.0f)
 	{
@@ -83,24 +54,24 @@ char cSC4Vehicle::IntersectSegmentSphere(const cS3DVector3 &from, const cS3DVect
 #pragma code_seg()
 
 #pragma code_seg(".text$0055CFD0")
-bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector3 &end, const cS3DVector3 &center, float radius, cS3DVector3 &hit, float minCosine)
+bool cSC4Vehicle::FindPathIntersection(const cS3DVector3 &start, const cS3DVector3 &end, const cS3DVector3 &center, float circleRadius, cS3DVector3 &hit, float minCosine)
 {
     bool found = false;
     if (!IsNear(start, end))
     {
         cS3DVector3 secondHit(DAT_00b22978);
-        cS3DVector3 direction = end - start;
-        Scale(direction, DAT_00b0a0e8 / direction.Length());
-        unsigned char hits = IntersectSegmentSphere(start, end, center, radius, hit, secondHit);
+        cS3DVector3 pathDirection = end - start;
+        Scale(pathDirection, DAT_00b0a0e8 / pathDirection.Length());
+        unsigned char hits = LineIntersectsSphere(start, end, center, circleRadius, hit, secondHit);
         if (hits == 2)
         {
             cS3DVector3 toCenter(DAT_00b22978);
             toCenter = center - secondHit;
-            float distance = toCenter.Length();
-            if (distance > 1e-5f)
+            float centerDistance = toCenter.Length();
+            if (centerDistance > 1e-5f)
             {
-                Scale(toCenter, DAT_00b0a0e8 / distance);
-                if (Dot(direction, toCenter.x, toCenter.y, toCenter.z) >= minCosine)
+                Scale(toCenter, DAT_00b0a0e8 / centerDistance);
+                if (Dot(pathDirection, toCenter.x, toCenter.y, toCenter.z) >= minCosine)
                 {
                     hit = secondHit;
                     found = true;
@@ -111,12 +82,12 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
         {
             cS3DVector3 toCenter(DAT_00b22978);
             toCenter = center - hit;
-            float distance = toCenter.Length();
-            if (distance > 1e-5f)
+            float centerDistance = toCenter.Length();
+            if (centerDistance > 1e-5f)
             {
                 cS3DVector3 facing = toCenter;
-                Scale(facing, DAT_00b0a0e8 / distance);
-                if (Dot(direction, facing.x, facing.y, facing.z) >= minCosine)
+                Scale(facing, DAT_00b0a0e8 / centerDistance);
+                if (Dot(pathDirection, facing.x, facing.y, facing.z) >= minCosine)
                 {
                     found = true;
                 }
@@ -128,14 +99,14 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
 #pragma code_seg()
 
 #pragma code_seg(".text$0055FE60")
-bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &back, float distance, const cPathHistory &history)
+bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &front, cS3DVector3 &back, float distance, const std::deque<tPathNode> &history)
 {
 	DAT_00b43cec->GetTrafficNetwork();
 	const cISC4PathInfo::tPathPoints *points = path;
 	cS3DVector3 point(DAT_00b22978);
 	cS3DVector3 lastPoint(DAT_00b22978);
 	bool found = false;
-	cPathHistory::const_reverse_iterator it = history.rend();
+	std::deque<tPathNode>::const_reverse_iterator it = history.rend();
 	if (points)
 	{
 		lastPoint = points->back();
@@ -147,7 +118,7 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 				if (i < points->size())
 				{
 					point = (*points)[i];
-					found = FindHitFacingCenter(point, lastPoint, position, distance, back, 0.1f);
+					found = FindPathIntersection(point, lastPoint, front, distance, back, 0.1f);
 					if (found)
 						break;
 					lastPoint = point;
@@ -177,20 +148,20 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 	}
 	if (!found)
 	{
-		if (path && segment >= 0 && segment < path->size() - 1)
+		if (path && pathPointIndex >= 0 && pathPointIndex < path->size() - 1)
 		{
-			cS3DVector3 step = (*path)[segment + 1] - (*path)[segment];
+			cS3DVector3 step = (*path)[pathPointIndex + 1] - (*path)[pathPointIndex];
 			float length = step.Length();
 			if (length >= 1e-5f)
 			{
 				step *= DAT_00b0a0e8 / length;
-				back = position - step * distance;
+				back = front - step * distance;
 			}
 			else
-				back = position - direction * distance;
+				back = front - direction * distance;
 		}
 		else
-			back = position - direction * distance;
+			back = front - direction * distance;
 	}
 	return found;
 }

@@ -1,21 +1,15 @@
 #include <math.h>
 #include "cRZRect.h"
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "cSC4Vehicle.h"
 
 struct Vec2_0055C480 { float x, z; };
 extern cISC4City *gCity_0055C480;   // 0xB43CEC
-class cSC4Vehicle_0055C480
-{
-public:
-	void Check2DIntersection_0055C480(float x0, float z0, float x1, float z1, const cS3DVector3 &from, float length, cS3DVector3 &to, float &nearest);   // 0x55C350
-	void RestrictPlayerDrivePosition(const cS3DVector3 &from, cS3DVector3 &to);
-};
 #pragma code_seg(".text$0055C480")
-void cSC4Vehicle_0055C480::RestrictPlayerDrivePosition(const cS3DVector3 &from, cS3DVector3 &to)
+void cSC4Vehicle::RestrictPlayerDrivePosition(const cS3DVector3 &from, cS3DVector3 &to)
 {
 	cISC4City *city = gCity_0055C480;
 	cISC4LotManager *lotManager = city->GetLotManager();
@@ -40,10 +34,10 @@ void cSC4Vehicle_0055C480::RestrictPlayerDrivePosition(const cS3DVector3 &from, 
 			city->CellCornerToPosition(rect.left, rect.top, low.x, low.z);
 			city->CellCornerToPosition(rect.right + 1, rect.bottom + 1, high.x, high.z);
 			float nearest = 3.4028235e38f;
-			Check2DIntersection_0055C480(low.x, low.z, high.x, low.z, from, length, to, nearest);
-			Check2DIntersection_0055C480(high.x, low.z, high.x, high.z, from, length, to, nearest);
-			Check2DIntersection_0055C480(high.x, high.z, low.x, high.z, from, length, to, nearest);
-			Check2DIntersection_0055C480(low.x, high.z, low.x, low.z, from, length, to, nearest);
+			Check2DIntersection(low.x, low.z, high.x, low.z, from, length, to, nearest);
+			Check2DIntersection(high.x, low.z, high.x, high.z, from, length, to, nearest);
+			Check2DIntersection(high.x, high.z, low.x, high.z, from, length, to, nearest);
+			Check2DIntersection(low.x, high.z, low.x, low.z, from, length, to, nearest);
 		}
 	}
 }

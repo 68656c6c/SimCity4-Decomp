@@ -1,50 +1,38 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Sub55_0055B6D0 { float *FUN_0046b4a0(); };
-struct Prm55_0055B6D0 { int pad[2]; float f8; };
-struct Obj55_0055B6D0 { char pad[0xc]; Sub55_0055B6D0 *s; char unknown_0x10[0x54]; Prm55_0055B6D0 *p; };
-struct Msg55_0055B6D0 { int pad[1]; int type; char unknown_0x08[0x28]; int f30; float f34; };
-struct Veh55_0055B6D0 { V64 V1 V1 V1 virtual Obj55_0055B6D0 *Get(); bool H(Msg55_0055B6D0 *); bool HandleEnterState(Msg55_0055B6D0 *); };
+#include "cSC4Vehicle.h"
+
+struct Sub55_0055B6D0 { float *FUN_0046b4a0(); };   // gives the tAutomataPlayerDriveParams of the parent group
+struct Obj55_0055B6D0 { char pad_0x00[0xc]; Sub55_0055B6D0 *parent; char pad_0x10[0x54]; tAutomataPlayerDriveParams *params; };   // cSC4OccupantGroupTemplate
+
 #pragma code_seg(".text$0055B6D0")
-bool Veh55_0055B6D0::HandleEnterState(Msg55_0055B6D0 *m)
+bool cSC4Vehicle::HandleEnterState(tAutomataState *state)
 {
-    if (m->type == 0x10)
-    {
-        m->f30 = 0;
-        Obj55_0055B6D0 *o = Get();
-        if (o != 0)
-        {
-            Prm55_0055B6D0 *p;
-            if (o->p != 0)
-            {
-                p = o->p;
-            }
-            else
-            {
-                if (o->s == 0)
-                {
-                    goto fail;
-                }
-                else
-                {
-                    p = (Prm55_0055B6D0 *)o->s->FUN_0046b4a0();
-                }
-            }
-            if (p != 0)
-            {
-                m->f34 = p->f8;
-            }
-            else
-            {
-                fail:
-                m->f34 = 1.0f;
-            }
-        }
-    }
-    return H(m);
+	if (state->stateType == 0x10)
+	{
+		tAutomataStatePlayerDrive *drive = static_cast<tAutomataStatePlayerDrive *>(state);
+		drive->field_0x30 = 0.0f;
+		// GetAutomataGroup() gives a pointer, its declared result type is wrong
+		Obj55_0055B6D0 *group = reinterpret_cast<Obj55_0055B6D0 *>(GetAutomataGroup());
+		if (group != 0)
+		{
+			tAutomataPlayerDriveParams *params;
+			if (group->params != 0)
+				params = group->params;
+			else
+			{
+				if (group->parent == 0)
+					goto fail;
+				else
+					params = reinterpret_cast<tAutomataPlayerDriveParams *>(group->parent->FUN_0046b4a0());
+			}
+			if (params != 0)
+				drive->field_0x34 = params->maxSpeed;
+			else
+			{
+			fail:
+				drive->field_0x34 = 1.0f;
+			}
+		}
+	}
+	return cSC4TrafficAutomaton::HandleEnterState(state);
 }
 #pragma code_seg()

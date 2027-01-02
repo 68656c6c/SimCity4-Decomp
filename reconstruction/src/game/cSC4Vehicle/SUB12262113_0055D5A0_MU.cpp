@@ -1,55 +1,18 @@
-// cSC4Vehicle_0055D5A0::SetPath: puts the vehicle on a path of a network occupant and reports the change to the automata manager.
+// cSC4Vehicle::SetPath: puts the vehicle on a path of a network occupant and reports the change to the traffic network map.
 #include <math.h>
-#include <vector>
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cISC4City.h"
-#include "gzcom.h"
-#include "cISC4NetworkOccupant.h"
-#include "cISC4TrafficNetworkMap.h"
-#include "cISC4PathInfo.h"
+#include "cSC4Vehicle.h"
 
 extern const float DAT_00b0a0e8_0055D5A0;    // 1.0f
 extern float DAT_00b22978_0055D5A0;          // fill value of an unset vector component
 
-
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-
-template <class T> class cRZAutoRefCount
+// The copy assignment of cRZAutoRefCount with the test for the same object, which the program has here (0x0055D5A0). The one in the shared header has no test.
+inline void Assign(cRZAutoRefCount<cISC4PathInfo> &to, const cRZAutoRefCount<cISC4PathInfo> &from)
 {
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *object) : p(object) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(T *object)
-	{
-		T *old = p;
-		if (object != old)
-		{
-			if (object)
-				object->AddRef();
-			p = object;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	T *p;
-};
+	if (&from != &to)
+		to = from.p;
+}
 
 class cSoundPlayer_0055D5A0
 {
@@ -61,126 +24,90 @@ public:
 };
 cSoundPlayer_0055D5A0 *GetSoundPlayer_0055D5A0();      // 0x00602640
 
-class cSC4Vehicle_0055D5A0;
 extern cISC4City *DAT_00b43cec_0055D5A0;
 
+// cRZAutoRefCount::operator=(T *), called for `leader` and not expanded here
 class cTrafficCounter_0055D5A0
 {
 public:
-	void Set(int trafficType);   // 0x005447B0
-};
-
-class cSC4Vehicle_0055D5A0
-{
-public:
-	V16
-	virtual void MoveTo_0055D5A0(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
-	V4 V4 V4 V1
-	virtual void SetAutomataFlag(int flag, int on);                      // +0x78
-	V1 V1
-	virtual void SetOpacity_0055D5A0(float opacity, float step);          // +0x84
-	V16 V4 V1 V1 V1
-	virtual void *FindState_0055D5A0(int kind);                       // +0xe4
-	V64 V4 V4 V4 V1 V1
-	virtual uint32_t GetPathKey_0055D5A0();                               // +0x220
-	V4 V4 V1 V1 V1
-	virtual int GetTrafficType_0055D5A0();                                // +0x250
-	V1
-	virtual bool GetDetectCollisions_0055D5A0();                                    // +0x258
-	V4 V1 V1
-	virtual void OffsetPathPoint_0055D5A0(cS3DVector3 &point);               // +0x274
-
-	void SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition);
-
-	char pad_0x004[0x7c - 4];
-	float length;                       // +0x7c
-	char pad_0x080[0xb0 - 0x80];
-	cTrafficCounter_0055D5A0 counter;            // +0xb0
-	char pad_0x0b1[0x1ec - 0xb1];
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo> pathInfo;          // +0x1f0
-	uint32_t pathKey;                   // +0x1f4
-	const cISC4PathInfo::tPathPoints *path;            // +0x1f8
-	int segment;                        // +0x1fc
-	char pad_0x200[0x264 - 0x200];
-	cS3DVector3 front;                  // +0x264
+	void Set(int automaton);   // 0x005447B0
 };
 
 #pragma code_seg(".text$0055D5A0")
-void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition)
+void cSC4Vehicle::SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition)
 {
 	cRZAutoRefCount<cISC4PathInfo> info;
-	cRZAutoRefCount<cISC4NetworkOccupant> oldOccupant_0055D5A0(occupant);
-	uint32_t oldPathKey = GetPathKey_0055D5A0();
-	occupant = newOccupant;
+	cRZAutoRefCount<cISC4NetworkOccupant> oldOccupant(networkOccupant);
+	uint32_t oldPathKey = GetPathKey();
+	networkOccupant = newOccupant;
 	if (newOccupant)
 	{
-		info = occupant->GetPathInfo();
+		info = networkOccupant->GetPathInfo();
 		if (info && !newPath)
 			newPath = info->GetPath(newPathKey, 0);
 	}
 	if (newPath && info)
 	{
 		pathKey = newPathKey;
-		pathInfo = info;
+		Assign(pathInfo, info);
 		path = newPath;
-		cS3DVector3 position(DAT_00b22978_0055D5A0);
+		cS3DVector3 newPosition(DAT_00b22978_0055D5A0);
 		cS3DVector3 next(DAT_00b22978_0055D5A0);
-		cS3DVector3 direction(DAT_00b22978_0055D5A0);
-		segment = 0;
+		cS3DVector3 newDirection(DAT_00b22978_0055D5A0);
+		pathPointIndex = 0;
 		if (keepPosition)
-			SetAutomataFlag(4, 0);
+			SetAutomataFlag(4, false);
 		else
 		{
-			position = (*newPath)[0];
-			OffsetPathPoint_0055D5A0(position);
+			newPosition = (*newPath)[0];
+			OffsetPathPoint(newPosition);
 			next = (*path)[1];
-			OffsetPathPoint_0055D5A0(next);
-			front = position;
-			cS3DVector3 step = next - position;
+			OffsetPathPoint(next);
+			pathPosition = newPosition;
+			cS3DVector3 step = next - newPosition;
 			step *= DAT_00b0a0e8_0055D5A0 / step.Length();
-			direction = step;
-			position = front - direction * length * 0.5f;
-			MoveTo_0055D5A0(position, direction);
+			newDirection = step;
+			newPosition = pathPosition - newDirection * radius * 0.5f;
+			MoveTo(&newPosition, &newDirection);
 		}
 	}
 	else
 	{
 		path = 0;
 		pathInfo = 0;
-		segment = 0;
+		pathPointIndex = 0;
 	}
-	if (occupant != oldOccupant_0055D5A0)
+	if (networkOccupant != oldOccupant)
 	{
 		cRZAutoRefCount<cIGZUnknown> before;
 		cRZAutoRefCount<cIGZUnknown> now;
-		if (occupant && occupant->HasNetworkFlag(0x80000))
-			occupant->QueryInterface(0x8a4bd52b, (void **)&now.p);
-		if (oldOccupant_0055D5A0 && oldOccupant_0055D5A0->HasNetworkFlag(0x80000))
-			oldOccupant_0055D5A0->QueryInterface(0x8a4bd52b, (void **)&before.p);
+		if (networkOccupant && networkOccupant->HasNetworkFlag(0x80000))
+			networkOccupant->QueryInterface(0x8a4bd52b, (void **)now.AsPPObj());
+		if (oldOccupant && oldOccupant->HasNetworkFlag(0x80000))
+			oldOccupant->QueryInterface(0x8a4bd52b, (void **)before.AsPPObj());
 		if (now && !before)
 		{
-			SetOpacity_0055D5A0(0.0f, 0.8f);
-			if (FindState_0055D5A0(0x10))
+			SetOpacity(0.0f, 0.8f);
+			if (FindState(0x10))
 				GetSoundPlayer_0055D5A0()->Play(0xe);
 		}
 		else if (before)
 		{
-			SetOpacity_0055D5A0(1.0f, 0.1f);
-			if (FindState_0055D5A0(0x10))
+			SetOpacity(1.0f, 0.1f);
+			if (FindState(0x10))
 				GetSoundPlayer_0055D5A0()->Stop(0xe);
 		}
 	}
-	cISC4TrafficNetworkMap *manager = DAT_00b43cec_0055D5A0->GetTrafficNetwork();
-	if (manager)
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_0055D5A0->GetTrafficNetwork();
+	if (network)
 	{
-		if (oldOccupant_0055D5A0)
-			manager->ExitNetwork(reinterpret_cast<cSC4TrafficAutomaton *>(this), oldOccupant_0055D5A0, oldPathKey);
-		if (occupant)
+		if (oldOccupant)
+			network->ExitNetwork(this, oldOccupant, oldPathKey);
+		if (networkOccupant)
 		{
-			manager->EnterNetwork(reinterpret_cast<cSC4TrafficAutomaton *>(this), occupant);
-			if (GetDetectCollisions_0055D5A0())
-				counter.Set(GetTrafficType_0055D5A0());
+			network->EnterNetwork(this, networkOccupant);
+			if (GetDetectCollisions())
+				reinterpret_cast<cTrafficCounter_0055D5A0 *>(&leader)->Set(reinterpret_cast<int>(FindLeader()));
 		}
 	}
 }

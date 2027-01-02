@@ -105,6 +105,7 @@ public:
 struct cTimedValue
 {
 	float GetCurrent() const;   // 0x004FA960
+	void Set(float newTarget, float newDuration);   // 0x004FDF90, name is ours
 
 	float start;
 	float target;
@@ -197,6 +198,15 @@ public:
 	cRZAutoRefCount<cIS3DModelInstanceAnimated> model;   // +0x28, HandleExitState() removes it
 	uint32_t field_0x2c;
 	uint32_t field_0x30;
+};
+
+// State 0x15 (0x44 bytes), cSC4Vehicle::DoPullOverTick() (0x0055E550), constructor 0x00506330.
+class tAutomataStatePullOver : public tAutomataState
+{
+public:
+	float time;                                   // +0x28, milliseconds since it began
+	cS3DVector3 along;                            // +0x2c, direction of travel
+	cS3DVector3 side;                             // +0x38, direction of the roadside, away from the occupant of the controller
 };
 
 // State 0x10, driven by the player (0x274 bytes). HandleEnterState() sets the fields; the use of most of them is still open.
