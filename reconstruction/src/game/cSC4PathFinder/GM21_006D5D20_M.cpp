@@ -1,15 +1,16 @@
-struct G21Q006D5D20 { virtual void s0(); virtual void AddRef(); bool QueryInterface(unsigned id, void **out); };
-#pragma code_seg(".text$006D5D20")
-bool G21Q006D5D20::QueryInterface(unsigned id, void **out)
-{
-    switch (id) {
-    case 1:
-    case 0xaa0db766:
+#include "cSC4PathFinder.h"
 
-        *out = this;
-        AddRef();
-        return true;
-    }
-    return false;
+#pragma code_seg(".text$006D5D20")
+bool cSC4PathFinder::QueryInterface(uint32_t riid, void **ppvObj)
+{
+	switch (riid)
+	{
+	case 1:            // cIGZUnknown
+	case 0xaa0db766:   // cISC4PathFinder
+		*ppvObj = this;
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

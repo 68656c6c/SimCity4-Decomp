@@ -2,7 +2,8 @@
 #include "gzcom.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
-#include "SC4Rect.h"
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 
 
 struct cCell_006D7E50
@@ -14,15 +15,6 @@ struct cCell_006D7E50
 
 extern cISC4LotManager *gLotManager_006D7E50;   // 0x00B43D08
 
-class cPathNodeMap_006D7E50
-{
-public:
-	uint8_t pad_0x0[0x4c];
-	std::vector<std::vector<uint8_t> > modes;   // +0x4C, travel modes per cell, with a border of one cell
-	uint8_t pad_0x58[0x1b0 - 0x58];
-	uint32_t nodeCounts[4];                     // +0x1B0, per travel mode
-};
-
 // How far the cell is from the rectangle, counted along the two axes.
 inline int32_t DistanceTo_006D7E50(const SC4Rect<int32_t> &rect, int32_t x, int32_t z)
 {
@@ -31,74 +23,53 @@ inline int32_t DistanceTo_006D7E50(const SC4Rect<int32_t> &rect, int32_t x, int3
 	return distanceZ + distanceX;
 }
 
-class cSC4PathFinder_006D7E50
+// Whether a cell has a destination that the trip looks for.
+inline bool IsUsable(const cSC4PathFinder *finder, int32_t x, int32_t z)
 {
-public:
-	bool RecalculateNodeScores();
-private:
-	bool IsUsable_006D7E50(int32_t x, int32_t z) const
-	{
-		return (mTravelModes & mNodeMap->modes[x + 1][z + 1]) != 0;
-	}
-
-	// same method as in 0x006D7070
-	bool IsInCity_006D7E50(int32_t x, int32_t z) const { return (uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight; }
-
-	uint8_t pad_0x0[0x0c];
-	cPathNodeMap_006D7E50 *mNodeMap;       // +0x0C
-	uint8_t pad_0x10[0x18 - 0x10];
-	SC4Rect<int32_t> mSource;                // +0x18
-	SC4Rect<int32_t> mTarget;                // +0x28
-	uint8_t pad_0x38[0x48 - 0x38];
-	SC4Rect<int32_t> mExcluded;              // +0x48
-	uint8_t pad_0x58[0x84 - 0x58];
-	uint8_t mTravelModes;         // +0x84
-	uint8_t pad_0x85[0xb8 - 0x85];
-	uint32_t mCityWidth;          // +0xB8
-	uint32_t mCityHeight;         // +0xBC
-};
+	return (finder->destinationFlags & finder->trafficSimulator->destinationFlags[x + 1][z + 1]) != 0;
+}
 
 #pragma code_seg(".text$006D7E50")
-bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
+bool cSC4PathFinder::FindNearestStandardDest()
 {
-	bool hasNodes = false;
-	for (int32_t mode = 0; mode < 4; mode++)
+	bool hasDestination = false;
+	for (int32_t wealth = 0; wealth < 4; wealth++)
 	{
-		if ((mTravelModes & (1 << mode)) && mNodeMap->nodeCounts[mode] > 0)
+		if ((destinationFlags & (1 << wealth)) && trafficSimulator->destinationCounts[wealth] > 0)
 		{
-			hasNodes = true;
+			hasDestination = true;
 			break;
 		}
 	}
-	if (!hasNodes)
+	if (!hasDestination)
 		return false;
 
 	// A source that lies outside the city on one side may only be left through that side.
-	SC4Rect<int32_t> limit(-1, -1, mCityWidth, mCityHeight);
-	if (mSource.left < 0)
+	SC4Rect<int32_t> limit(-1, -1, cellCountX, cellCountZ);
+	if (startRect.left < 0)
 	{
 		limit.left = 0;
-		mExcluded.Set(-1, -1, -1, mCityHeight);
+		excludedRect.Set(-1, -1, -1, cellCountZ);
 	}
-	else if (mSource.right == mCityWidth)
+	else if (startRect.right == cellCountX)
 	{
-		limit.right = mCityWidth - 1;
-		mExcluded.Set(mCityWidth, -1, mCityWidth, mCityHeight);
+		limit.right = cellCountX - 1;
+		excludedRect.Set(cellCountX, -1, cellCountX, cellCountZ);
 	}
-	else if (mSource.top < 0)
+	else if (startRect.top < 0)
 	{
 		limit.top = 0;
-		mExcluded.Set(-1, -1, mCityWidth, -1);
+		excludedRect.Set(-1, -1, cellCountX, -1);
 	}
-	else if (mSource.bottom == mCityHeight)
+	else if (startRect.bottom == cellCountZ)
 	{
-		limit.bottom = mCityHeight - 1;
-		mExcluded.Set(-1, mCityHeight, mCityWidth, mCityHeight);
+		limit.bottom = cellCountZ - 1;
+		excludedRect.Set(-1, cellCountZ, cellCountX, cellCountZ);
 	}
 
 	// Grow the source one ring at a time until a ring has usable cells.
 	std::vector<cCell_006D7E50> cells;
-	SC4Rect<int32_t> ring(mSource.left, mSource.top, mSource.right, mSource.bottom);   // copied by members, as the original does
+	SC4Rect<int32_t> ring(startRect.left, startRect.top, startRect.right, startRect.bottom);   // copied by members, as the original does
 	int32_t x, z;
 	bool growing[4] = { true, true, true, true };   // left, top, right, bottom
 	while (cells.empty())
@@ -125,25 +96,25 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 		if (growing[0])
 		{
 			for (z = ring.top; z <= ring.bottom; z++)
-				if (IsUsable_006D7E50(ring.left, z) && !mExcluded.Contains(ring.left, z))
+				if (IsUsable(this, ring.left, z) && !excludedRect.Contains(ring.left, z))
 					cells.push_back(cCell_006D7E50(ring.left, z));
 		}
 		if (growing[2])
 		{
 			for (z = ring.top; z <= ring.bottom; z++)
-				if (IsUsable_006D7E50(ring.right, z) && !mExcluded.Contains(ring.right, z))
+				if (IsUsable(this, ring.right, z) && !excludedRect.Contains(ring.right, z))
 					cells.push_back(cCell_006D7E50(ring.right, z));
 		}
 		if (growing[1])
 		{
 			for (x = ring.left; x <= ring.right; x++)
-				if (IsUsable_006D7E50(x, ring.top) && !mExcluded.Contains(x, ring.top))
+				if (IsUsable(this, x, ring.top) && !excludedRect.Contains(x, ring.top))
 					cells.push_back(cCell_006D7E50(x, ring.top));
 		}
 		if (growing[3])
 		{
 			for (x = ring.left; x <= ring.right; x++)
-				if (IsUsable_006D7E50(x, ring.bottom) && !mExcluded.Contains(x, ring.bottom))
+				if (IsUsable(this, x, ring.bottom) && !excludedRect.Contains(x, ring.bottom))
 					cells.push_back(cCell_006D7E50(x, ring.bottom));
 		}
 	}
@@ -155,18 +126,18 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 	for (; it != cells.end(); ++it)
 	{
 		cCell_006D7E50 cell = *it;
-		if (IsInCity_006D7E50(cell.x, cell.z))
+		if (IsInCity(cell.x, cell.z))
 			candidates.push_back(cell);
 	}
 	if (candidates.empty())
 		candidates.swap(cells);
 
 	cCell_006D7E50 best = candidates.front();
-	int32_t bestDistance = DistanceTo_006D7E50(mSource, best.x, best.z);
+	int32_t bestDistance = DistanceTo_006D7E50(startRect, best.x, best.z);
 	for (it = candidates.begin() + 1; it != candidates.end(); ++it)
 	{
 		cCell_006D7E50 cell = *it;
-		int32_t distance = DistanceTo_006D7E50(mSource, cell.x, cell.z);
+		int32_t distance = DistanceTo_006D7E50(startRect, cell.x, cell.z);
 		if (distance < bestDistance)
 		{
 			best = cell;
@@ -174,16 +145,16 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 		}
 	}
 
-	if (IsInCity_006D7E50(best.x, best.z))
+	if (IsInCity(best.x, best.z))
 	{
 		cISC4Lot *lot = gLotManager_006D7E50->GetLot(best.x, best.z, 0);
 		if (lot)
-			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(mTarget));
+			lot->GetBoundingRect(endRect);
 		else
 			return false;
 	}
 	else
-		mTarget.Set(best.x, best.z, best.x, best.z);
+		endRect.Set(best.x, best.z, best.x, best.z);
 	return true;
 }
 #pragma code_seg()

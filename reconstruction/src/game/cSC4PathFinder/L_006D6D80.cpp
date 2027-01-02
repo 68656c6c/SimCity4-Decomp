@@ -1,13 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006D6D80
-{
-    void ClearAllDestinationFlags();
-};
+#include "cSC4PathFinder.h"
 
 #pragma code_seg(".text$006D6D80")
-void cThing_006D6D80::ClearAllDestinationFlags()
+void cSC4PathFinder::ClearAllDestinationFlags()
 {
-    *(uint8_t *)((char *)this + 0x84) = 0;
+	destinationFlags = 0;
 }
 #pragma code_seg()

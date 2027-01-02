@@ -2,14 +2,14 @@
 #include <list>
 #include <new>
 #include <vector>
-#include <stddef.h>
 #include "gzcom.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
-#include "SC4Rect.h"
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006D7960;
 
@@ -37,119 +37,75 @@ public:
 };
 extern cISC4OccupantManager_006D7960 *gOccupantManager_006D7960;                         // 0xB43D0C
 
-class cISCPropertyHolder;
-
 extern cISC4LotManager *gLotManager_006D7960;   // 0x00B43D08
 
 extern const int32_t gNeighborX_006D7960[4];   // 0x00AB20D8
 extern const int32_t gNeighborZ_006D7960[4];   // 0x00AB20E8
 
-class cSC4TrafficSimulator_006D7960
-{
-public:
-	cISCPropertyHolder *GetNeighborPoolPropertyHolder(int32_t travelType, int32_t x, int32_t z);   // 0x007114E0
-	uint8_t pad_0x0[0x4c];
-	std::vector<std::vector<uint8_t> > modes;   // +0x4C, travel modes per cell, with a border of one cell
-	uint8_t pad_0x58[0x1b0 - 0x58];
-	uint32_t nodeCounts[4];                     // +0x1B0, per travel mode
-};
-
-class cSC4PathFinder_006D7960
-{
-public:
-	bool AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellOnly);
-private:
-	bool IsInCity_006D7960(int32_t x, int32_t z) const   // 0x006D5CF0
-	{
-		return (uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight;
-	}
-	bool CheckDestinationCapacity_006D7960(cISCPropertyHolder *holder, uint8_t mode);   // 0x006D5D80
-
-	uint8_t pad_0x0[0x0c];
-	cSC4TrafficSimulator_006D7960 *mTrafficSimulator;   // +0x0C
-	uint8_t pad_0x10[0x18 - 0x10];
-	SC4Rect<int32_t> mSource;     // +0x18
-	SC4Rect<int32_t> mTarget;     // +0x28
-	uint8_t pad_0x38[0x48 - 0x38];
-	SC4Rect<int32_t> mExcluded;   // +0x48
-	int32_t mDestinationX, mDestinationZ;   // +0x58
-	uint8_t pad_0x60[0x68 - 0x60];
-	uint32_t mMaxTrips;           // +0x68
-	uint32_t mTrips;              // +0x6C
-	uint8_t pad_0x70[0x80 - 0x70];
-	int32_t mDestinationType;     // +0x80, same name as in 0x006D8710
-	uint8_t mTravelModes;         // +0x84
-	uint8_t pad_0x85[0x88 - 0x85];
-	cISC4OccupantFilter *mFilter; // +0x88
-	uint8_t pad_0x8c[0xb8 - 0x8c];
-	uint32_t mCityWidth;          // +0xB8
-	uint32_t mCityHeight;         // +0xBC
-};
-
 // Tells whether a path may end at this cell and stores where it ends and how many trips it can carry.
 #pragma code_seg(".text$006D7960")
-bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellOnly)
+bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool isBlocked)
 {
-	switch (mDestinationType)
+	switch (destinationFilter)
 	{
-	case 0:   // a lot or neighbor connection with room for more trips
-		if (!IsInCity_006D7960(x, z) && !mSource.Contains(x, z) && !mExcluded.Contains(x, z))
+	case kDestinationStandard:   // a lot or neighbor connection with room for more trips
+		if (!IsInCity(x, z) && !startRect.Contains(x, z) && !excludedRect.Contains(x, z))
 		{
-			uint8_t &cell = mTrafficSimulator->modes[x + 1][z + 1];
-			cISCPropertyHolder *connection = mTrafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
+			uint8_t &cell = trafficSimulator->destinationFlags[x + 1][z + 1];
+			cISCPropertyHolder *connection = trafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
 			if (connection)
 			{
-				for (int32_t mode = 0; mode < 4; mode++)
+				for (int32_t wealth = 0; wealth < 4; wealth++)
 				{
-					uint8_t modeBit = 1 << mode;
-					if (mTravelModes & cell & modeBit)
+					uint8_t flag = 1 << wealth;
+					if (destinationFlags & cell & flag)
 					{
-						if (CheckDestinationCapacity_006D7960(connection, mode))
+						if (CheckDestinationCapacity(connection, wealth))
 						{
-							mDestinationX = x;
-							mDestinationZ = z;
+							endCellX = x;
+							endCellZ = z;
 							return true;
 						}
-						cell &= ~modeBit;
+						cell &= ~flag;
 					}
 				}
 			}
 			return false;
 		}
-		if (cellOnly)
+		if (isBlocked)
 			return false;
 		for (int32_t i = 0; i < 4; i++)
 		{
 			int32_t nextX = gNeighborX_006D7960[i] + x;
 			int32_t nextZ = gNeighborZ_006D7960[i] + z;
-			if (IsInCity_006D7960(nextX, nextZ)
-				&& !mSource.Contains(nextX, nextZ))
+			if (IsInCity(nextX, nextZ)
+				&& !startRect.Contains(nextX, nextZ))
 			{
-				uint8_t cellModes = mTrafficSimulator->modes[nextX + 1][nextZ + 1];
-				if (cellModes & mTravelModes)
+				uint8_t cellFlags = trafficSimulator->destinationFlags[nextX + 1][nextZ + 1];
+				if (cellFlags & destinationFlags)
 				{
 					cISC4Lot *lot = gLotManager_006D7960->GetLot(nextX, nextZ, 0);
 					if (lot)
 					{
 						cISCPropertyHolder *holder = lot->AsPropertyHolder();
-						for (int32_t mode = 0; mode < 4; mode++)
+						for (int32_t wealth = 0; wealth < 4; wealth++)
 						{
-							uint8_t modeBit = 1 << mode;
-							if (mTravelModes & modeBit & cellModes)
+							uint8_t flag = 1 << wealth;
+							if (destinationFlags & flag & cellFlags)
 							{
-								if (CheckDestinationCapacity_006D7960(holder, mode))
+								if (CheckDestinationCapacity(holder, wealth))
 								{
-									mDestinationX = nextX;
-									mDestinationZ = nextZ;
+									endCellX = nextX;
+									endCellZ = nextZ;
 									return true;
 								}
 								SC4Rect<int32_t> cells;
 								lot->GetBoundingRect(cells);
 								for (int32_t cellX = cells.left; cellX <= cells.right; cellX++)
 									for (int32_t cellZ = cells.top; cellZ <= cells.bottom; cellZ++)
-										mTrafficSimulator->modes[cellX + 1][cellZ + 1] &= ~modeBit;
-								if (mTrafficSimulator->nodeCounts[mode] > 0)
-									mTrafficSimulator->nodeCounts[mode]--;
+										trafficSimulator->destinationFlags[cellX + 1][cellZ + 1] &= ~flag;
+								if (trafficSimulator->destinationCounts[wealth] > 0)
+									trafficSimulator->destinationCounts[wealth]--;
 							}
 						}
 					}
@@ -158,47 +114,47 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 		}
 		return false;
 
-	case 3:   // the target rectangle
-		if (mTarget.Contains(x, z) && (!cellOnly || !IsInCity_006D7960(x, z)))
+	case kDestinationRect:   // the target rectangle
+		if (endRect.Contains(x, z) && (!isBlocked || !IsInCity(x, z)))
 		{
-			mDestinationX = x;
-			mDestinationZ = z;
-			mTrips = mMaxTrips;
+			endCellX = x;
+			endCellZ = z;
+			trafficArrived = trafficDensity;
 			return true;
 		}
-		if (!IsInCity_006D7960(mTarget.left, mTarget.top))
+		if (!IsInCity(endRect.left, endRect.top))
 			return false;
 		for (int32_t i = 0; i < 4; i++)
 		{
 			int32_t nextX = gNeighborX_006D7960[i] + x;
 			int32_t nextZ = gNeighborZ_006D7960[i] + z;
-			if (mTarget.Contains(nextX, nextZ)
-				&& (!cellOnly || !IsInCity_006D7960(nextX, nextZ)))
+			if (endRect.Contains(nextX, nextZ)
+				&& (!isBlocked || !IsInCity(nextX, nextZ)))
 			{
-				mTrips = mMaxTrips;
-				mDestinationX = nextX;
-				mDestinationZ = nextZ;
+				trafficArrived = trafficDensity;
+				endCellX = nextX;
+				endCellZ = nextZ;
 				return true;
 			}
 		}
 		return false;
 
-	case 2:   // an occupant that the filter accepts, at most one cell away
+	case kDestinationOccupant:   // an occupant that the filter accepts, at most one cell away
 		{
 			OccupantList_006D7960 occupants;
 			cCellPoint_006D7960 low, high;
 			low.x = std::max<int>(x - 1, 0);
 			low.z = std::max<int>(z - 1, 0);
-			high.x = std::min<int>(x + 1, mCityWidth - 1);
-			high.z = std::min<int>(z + 1, mCityHeight - 1);
+			high.x = std::min<int>(x + 1, cellCountX - 1);
+			high.z = std::min<int>(z + 1, cellCountZ - 1);
 			gOccupantManager_006D7960->GetOccupants(occupants, low, high, 0, -1);
 			bool found = false;
 			for (OccupantList_006D7960::iterator it = occupants.begin(); it != occupants.end(); ++it)
 			{
 				cISC4Occupant *occupant = *it;
-				if (mFilter->IsOccupantIncluded(occupant))
+				if (occupantFilter->IsOccupantIncluded(occupant))
 				{
-					mTrips = mMaxTrips;
+					trafficArrived = trafficDensity;
 					found = true;
 				}
 				occupant->Release();

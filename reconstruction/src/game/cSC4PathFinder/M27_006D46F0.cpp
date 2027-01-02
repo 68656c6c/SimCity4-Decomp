@@ -1,20 +1,9 @@
 // cSC4PathFinder::FindPath: searches the cheapest way from the trip's start to a destination, one node per cell, entry side
-// and travel type. Returns kPathFound, kNoPath or, when the time for one call is used up, kOutOfTime (the next call goes on).
-#include <hash_map>
-#include <list>
-#include <vector>
+// and travel type. Returns kPathFound, kPathNotFound or, when the time for one call is used up, kPathOutOfTime (the next call goes on).
 #include "cRZString.h"
 #include "cSC4ResponseCurve.h"
-
-enum { kReturnToGoal = 2, kKeepStart = 4, kUseBridge = 8, kIgnoreFerries = 0x10 };   // tripFlags
-enum { kNoPath = 0, kPathFound = 1, kOutOfTime = 2 };
-
-struct cRect
-{
-	int left, top, right, bottom;
-	void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-	void Grow(int cells) { left -= cells; top -= cells; right += cells; bottom += cells; }
-};
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 
 // How many nodes are handled between two looks at the clock, adapted to how long they take.
 struct cWorkTuning
@@ -82,149 +71,7 @@ private:
 	cWorkTuning *mTuning;
 };
 
-struct cTripNode
-{
-	uint32_t key;
-	cTripNode *previous;
-	float cost;                                                // +0x08
-	float score;                                               // cost and the estimate for the rest
-	bool isQueued;                                             // +0x10
-	bool isClosed;
-	uint8_t entrySide;                                         // +0x12
-	uint8_t travelType;
-	int16_t x;                                                 // +0x14
-	int16_t z;
-	cTripNode *nextInBucket;                                   // +0x18
-	int bucket;
-};
-class cTripNodeQueue                                               // binary heap, see 0x006D6380
-{
-public:
-	cTripNode *Pop();                                          // 0x006D6380
-	void Push(cTripNode *node);                                // 0x006D88B0
-	bool IsEmpty() const { return count == 0; }
-private:
-	std::vector<cTripNode *> nodes;
-	int count;                                                 // +0x0c
-	int top;
-};
-class cTripNodeHashMap
-{
-public:
-	cTripNode *First() const
-	{
-		for (cTripNode *const *bucket = buckets; bucket < bucketsEnd; ++bucket)
-		{
-			if (*bucket)
-				return *bucket;
-		}
-		return 0;
-	}
-	cTripNode *Next(const cTripNode *node) const
-	{
-		if (node->nextInBucket)
-			return node->nextInBucket;
-		for (cTripNode *const *bucket = &buckets[node->bucket + 1]; bucket < bucketsEnd; ++bucket)
-		{
-			if (*bucket)
-				return *bucket;
-		}
-		return 0;
-	}
-private:
-	cTripNode **bucketsEnd;
-	cTripNode *buckets[1];                                     // more than one, the size is not known here
-};
-
-struct cRoadSegment                                                // what 0x0070FB30 finds for a network and a cell
-{
-	float trafficScale;
-	char pad_0x04;
-	uint8_t roadType;                                          // +0x05
-	char pad_0x06[2];
-	float extraCost;                                           // +0x08
-};
-struct cTrafficCell
-{
-	uint16_t connections[9];                                   // by travel type, four bits per entry side
-	uint16_t transfers[9];                                     // +0x12, by travel type, four bits per side
-	uint16_t turns[4];                                         // +0x24, by entry side
-	uint8_t flags;                                             // +0x2c
-	char pad_0x2d;
-};
-enum { kCellHasTransfer = 1, kCellHasTunnel = 2, kCellHasFerry = 4 };
-struct cTunnelExit                                                 // names from the use here: the other end and what it costs
-{
-	uint8_t x, z;
-	uint16_t travelTypes;
-	float costs[9];
-};
-struct cCell
-{
-	int16_t x, z;
-};
-struct cFerryLink
-{
-	int16_t fromX;
-	int16_t x, z;
-	float cost;                                                // +0x08
-};
-struct cFerryPath
-{
-	cCell from;
-	cCell to;
-	float cost;                                                // +0x08
-};
-struct cFerryRoute                                                 // same class as in 0x0071E2F0
-{
-	char pad_0x00[0x0c];
-	uint16_t travelTypes;                                      // +0x0c
-	std::list<cFerryLink> links;                               // +0x10
-	std::list<cFerryPath> paths;                               // +0x14
-};
-typedef std::list<cFerryRoute> FerryRouteList;
-typedef std::hash_map<uint16_t, FerryRouteList::iterator> FerryRouteMap;   // by the key of a cell
-typedef std::hash_map<uint16_t, cTunnelExit> TunnelMap;                  // by the key of a cell
-
-template <class T> class cSimGrid
-{
-public:
-	typedef std::vector<std::vector<T> > Cells;
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual Cells &GetData();                                  // +0x60
-};
-class cSC4TrafficSimulator
-{
-public:
-	cRoadSegment *GetNetworkInfo(int network, int x, int z);   // 0x0070FB30
-	float GetJunctionCost(uint32_t junction);                  // 0x0071CB20
-	const cTrafficCell &GetCell(int x, int z) const { return cells[(x << 8) | z]; }
-
-	char pad_0x00[0x58];
-	cTrafficCell *cells;                                       // +0x58
-	char pad_0x5c[0xc8 - 0x5c];
-	TunnelMap tunnels;                                         // +0xc8
-	FerryRouteMap ferryRoutes;                                 // +0xdc
-	char pad_0xf0[0x164 - 0xf0];
-	std::vector<cSimGrid<float> *> trafficGrids;               // +0x164, by network
-	char pad_0x170[0x700 - 0x164 - sizeof(std::vector<cSimGrid<float> *>)];
-	cSimGrid<uint32_t> *grid_0x700;
-	cSimGrid<uint32_t> *junctionGrid;                          // +0x704
-	char pad_0x708[0x7a4 - 0x708];
-	int field_0x7a4;
-	char pad_0x7a8[0xc3d - 0x7a8];
-	bool canReachGoal[9];                                      // +0xc3d, by travel type
-	char pad_0xc46[0xc78 - 0xc46];
-	float startingCosts[9];                                    // +0xc78, by travel type
-	char pad_0xc9c[0xcf8 - 0xc9c];
-	float heuristicWeight;                                     // +0xcf8
-};
-extern cSC4ResponseCurve DAT_00b4b2f0;                             // speed factor by traffic
+extern cSC4ResponseCurve DAT_00b4b2f0;                             // factor of a cost by traffic: 1 / speed factor (0x007170C0)
 extern bool DAT_00b4b100[];                                        // by travel type: traffic slows it down
 extern float DAT_00b4b110[][13];                                   // cost of a cell by travel type and road type
 extern int DAT_00ab20d8[4];                                        // step in x by side
@@ -244,125 +91,84 @@ inline uint8_t GetSide(int x, int z, int neighbourX, int neighbourZ)
 }
 inline uint16_t MakeCellKey(uint8_t x, int z) { return (x << 8) | z; }
 
-class cSC4PathFinder
+// The first node of a bucket, and the one after a node, in the order of the buckets.
+inline cSC4PathFinder::TripNode *GetFirstNode(const cSC4PathFinder::TripNodeHashMap &nodes)
 {
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int FindPath();                                    // +0x5c
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void ReleasePathNodes();                           // +0x7c
-
-private:
-	bool IsInCity(uint32_t x, uint32_t z) const { return x < sizeX && z < sizeZ; }
-	void FillDistances();                                      // 0x006D6040
-	void AddStartArea();                                       // 0x006D6780
-	bool RecalculateNodeScores();                              // 0x006D7E50
-	bool AddStartNodes();                                      // 0x006D8A90
-	bool IsGoal(int x, int z, int travelType, bool isBlocked);   // 0x006D7960
-	void DoSuccessfulTrip();                                   // 0x006D8710
-	void AddTripNode(int x, int z, uint8_t entrySide, uint8_t travelType, float cost, cTripNode *previous, float limit, bool isOutside);   // 0x006D8FA0
-	float DistanceToRectangle(int x, int z, cRect rect);       // 0x006D5E50
-
-	char pad_0x04[8];
-	cSC4TrafficSimulator *trafficSimulator;                    // +0x0c
-	cTripNode *lastNode;                                       // +0x10
-	float heuristicWeight;
-	cRect startArea;                                           // +0x18
-	cRect goalArea;                                            // +0x28
-	cRect searchArea;                                          // +0x38
-	cRect excludedArea;                                        // +0x48
-	char pad_0x58[8];
-	float tripLength;                                          // +0x60
-	uint16_t travelTypes;
-	uint16_t startTravelTypes;
-	int trafficDensity;
-	int trafficArrived;                                        // +0x6c
-	uint32_t tripFlags;                                        // +0x70
-	void *route;                                               // +0x74
-	int reserved78, reserved7C;
-	int destinationFilter;                                     // +0x80
-	char pad_0x84[0x90 - 0x84];
-	float *startingCosts;                                      // +0x90
-	float costLimits[9];                                       // +0x94, by travel type
-	uint32_t sizeX;                                            // +0xb8
-	uint32_t sizeZ;
-	int maxWorkTime;                                           // +0xc0
-	bool resume;
-	int rejectedNodes[9];                                      // +0xc8, by travel type
-	uint8_t rejectedTypes;                                     // +0xec
-	int16_t bridgeX;                                           // +0xee
-	int16_t bridgeZ;
-	uint8_t bridgeSide;                                        // +0xf2
-	char pad_0xf3[0x10c - 0xf3];
-	int *xDistanceBase;                                        // +0x10c, distance of a column to the goal, from -1
-	int *zDistanceBase;
-	cTripNodeQueue queue;                                      // +0x114
-	cTripNodeHashMap nodes;                                    // +0x128
-};
+	for (cSC4PathFinder::TripNode *const *bucket = nodes.buckets; bucket < nodes.bucketsEnd; ++bucket)
+	{
+		if (*bucket)
+			return *bucket;
+	}
+	return 0;
+}
+inline cSC4PathFinder::TripNode *GetNextNode(const cSC4PathFinder::TripNodeHashMap &nodes, const cSC4PathFinder::TripNode *node)
+{
+	if (node->nextInBucket)
+		return node->nextInBucket;
+	for (cSC4PathFinder::TripNode *const *bucket = &nodes.buckets[node->bucket + 1]; bucket < nodes.bucketsEnd; ++bucket)
+	{
+		if (*bucket)
+			return *bucket;
+	}
+	return 0;
+}
 #define SC4_ASSERT(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
-SC4_ASSERT(cell, sizeof(cTrafficCell) == 0x2e);
 SC4_ASSERT(timer, sizeof(cWorkTimer) == 0x18);
 
 #pragma code_seg(".text$006D6040")
 // Visible in the original: FindPath goes on using ecx after the call.
-void cSC4PathFinder::FillDistances()
+void cSC4PathFinder::SetupDistanceTables()
 {
-	int left = goalArea.left;
-	int right = goalArea.right;
-	int endX = sizeX + 1;
+	int left = endRect.left;
+	int right = endRect.right;
+	int endX = cellCountX + 1;
 	int x;
 	for (x = -1; x < left; ++x)
-		xDistanceBase[x] = left - x;
+		distanceX[x] = left - x;
 	for (; x <= right; ++x)
-		xDistanceBase[x] = 0;
+		distanceX[x] = 0;
 	for (; x < endX; ++x)
-		xDistanceBase[x] = x - right;
+		distanceX[x] = x - right;
 
-	int top = goalArea.top;
-	int bottom = goalArea.bottom;
-	int endZ = sizeZ + 1;
+	int top = endRect.top;
+	int bottom = endRect.bottom;
+	int endZ = cellCountZ + 1;
 	int z;
 	for (z = -1; z < top; ++z)
-		zDistanceBase[z] = top - z;
+		distanceZ[z] = top - z;
 	for (; z <= bottom; ++z)
-		zDistanceBase[z] = 0;
+		distanceZ[z] = 0;
 	for (; z < endZ; ++z)
-		zDistanceBase[z] = z - bottom;
+		distanceZ[z] = z - bottom;
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$006D91B0")
-int cSC4PathFinder::FindPath()
+cISC4PathFinder::FindPathResult cSC4PathFinder::FindPath()
 {
 	static cWorkTuning sTuning;                                // 0x00B49B34, guard 0x00B49B3C
 	cWorkTimer timer(maxWorkTime, &sTuning);
 
 	trafficArrived = 0;
-	bool keepsStart = (tripFlags & kKeepStart) != 0;
-	bool hasBridge = (tripFlags & kUseBridge) != 0;
-	if (!hasBridge)
+	bool keepsNodes = (tripFlags & kTripKeepsNodes) != 0;
+	bool usesParking = (tripFlags & kTripUsesParking) != 0;
+	if (!usesParking)
 	{
-		bridgeX = -2;
-		bridgeZ = -2;
+		parkingX = -2;
+		parkingZ = -2;
 	}
 
 	const float *costs = startingCosts;
 	if (!costs)
-		costs = trafficSimulator->startingCosts;
+		costs = trafficSimulator->startingCosts[0];
 	for (int type = 0; type < 9; ++type)
 		costLimits[type] = costs[type] + tripLength;
 
 	if (!resume)
 	{
-		if (!keepsStart)
+		if (!keepsNodes)
 		{
-			excludedArea.Set(-2, -2, -2, -2);
+			excludedRect.Set(-2, -2, -2, -2);
 			ReleasePathNodes();
 		}
 		lastNode = 0;
@@ -371,66 +177,66 @@ int cSC4PathFinder::FindPath()
 		rejectedTypes = 0;
 	}
 
-	const std::vector<std::vector<uint32_t> > &junctions = trafficSimulator->junctionGrid->GetData();
-	trafficSimulator->grid_0x700->GetData();
+	const std::vector<std::vector<uint32_t> > &transitSwitches = trafficSimulator->transitSwitchGrid->GetGridData();
+	trafficSimulator->field_0x700->GetGridData();
 	uint16_t allowedTypes = travelTypes;
-	bool isRestricted = trafficSimulator->field_0x7a4 == 1;
+	bool isRestricted = trafficSimulator->strikeState == 1;
 	if (isRestricted)
 		allowedTypes &= 0x33;
-	bool ignoresFerries = (tripFlags & kIgnoreFerries) != 0;
+	bool ignoresFerries = (tripFlags & kTripIgnoresFerries) != 0;
 
 	if (!resume)
 	{
-		searchArea = startArea;
-		searchArea.Grow(4);
+		nearStartRect = startRect;
+		nearStartRect.Inflate(4);
 		switch (destinationFilter)
 		{
 		default:
-			FillDistances();
+			SetupDistanceTables();
 			heuristicWeight = 1.0f;
 			break;
-		case 3:
-			FillDistances();
+		case kDestinationRect:
+			SetupDistanceTables();
 			heuristicWeight = trafficSimulator->heuristicWeight;
 			break;
-		case 0:
+		case kDestinationStandard:
 			heuristicWeight = trafficSimulator->heuristicWeight;
-			if (!RecalculateNodeScores())
-				return kNoPath;
-			FillDistances();
-			if (keepsStart)
-				AddStartArea();
+			if (!FindNearestStandardDest())
+				return kPathNotFound;
+			SetupDistanceTables();
+			if (keepsNodes)
+				RecalculateNodeScores();
 			break;
 		}
 		if (startTravelTypes == 0)
-			return kNoPath;
-		if (!keepsStart && !AddStartNodes())
-			return kNoPath;
+			return kPathNotFound;
+		if (!keepsNodes && !CreateStartNodes())
+			return kPathNotFound;
 	}
 
 	std::vector<std::vector<float> > *trafficGrids[6];
 	for (int network = 0; network < 6; ++network)
-		trafficGrids[network] = &trafficSimulator->trafficGrids[network]->GetData();
+		trafficGrids[network] = &trafficSimulator->trafficGrids[network]->GetGridData();
 	resume = false;
 
 	while (!queue.IsEmpty())
 	{
-		cTripNode *node = queue.Pop();
+		TripNode *node = queue.Pop();
 		uint8_t nodeType = node->travelType;
 		int x = node->x;
 		int z = node->z;
 		bool isInCity = IsInCity(x, z);
 		int type = nodeType;
-		bool isBlocked = !trafficSimulator->canReachGoal[type];
+		bool isBlocked = !trafficSimulator->canReachDestination[type];
 		if (!isBlocked && isInCity)
 		{
-			const cRoadSegment *road = trafficSimulator->GetNetworkInfo(gNetworkOfTravelType_006DA060[type], x, z);
+			const cSC4TrafficSimulator::NetworkInfo *road = trafficSimulator->GetNetworkInfo(gNetworkOfTravelType_006DA060[type], x, z);
 			if (road)
-				isBlocked = !DAT_00ab2138[road->roadType];
+				isBlocked = !DAT_00ab2138[road->networkType];
 		}
-		if (!isInCity || junctions[x][z] == 0)
+		if (!isInCity || transitSwitches[x][z] == 0)
 		{
-			if (IsGoal(x, z, type, isBlocked))
+			if (AtGoal(x, z, type, isBlocked))
 			{
 				lastNode = node;
 				queue.Push(node);
@@ -440,12 +246,12 @@ int cSC4PathFinder::FindPath()
 		}
 		if (isInCity)
 		{
-			const cTrafficCell &cell = trafficSimulator->GetCell(x, z);
-			uint32_t exits = (cell.connections[type] >> (node->entrySide * 4)) & 0xf;
+			const cSC4TrafficSimulator::CellConnections &cell = trafficSimulator->GetCellConnections(x, z);
+			uint32_t exits = (cell.connections[type] >> (node->entryEdge * 4)) & 0xf;
 			uint32_t transfers = cell.transfers[type];
 			bool checksTurns = gNetworkOfTravelType_006DA060[type] == 1 && node->previous;
 			if (DAT_00ab211c[type] && node->previous)
-				exits &= ~((1 << node->previous->entrySide) | (1 << node->entrySide));
+				exits &= ~((1 << node->previous->entryEdge) | (1 << node->entryEdge));
 
 			for (int side = 0; side < 4; ++side)
 			{
@@ -456,35 +262,35 @@ int cSC4PathFinder::FindPath()
 					uint8_t network = gNetworkOfTravelType_006DA060[type];
 					if (IsInCity(nextX, nextZ))
 					{
-						uint8_t entrySide = GetSide(nextX, nextZ, x, z);
-						const cRoadSegment *road = trafficSimulator->GetNetworkInfo(network, nextX, nextZ);
+						uint8_t entryEdge = GetSide(nextX, nextZ, x, z);
+						const cSC4TrafficSimulator::NetworkInfo *road = trafficSimulator->GetNetworkInfo(network, nextX, nextZ);
 						if (road)
 						{
-							if (!checksTurns || (cell.turns[node->entrySide] & (1 << (node->previous->entrySide + side * 4))))
+							if (!checksTurns || (cell.turns[node->entryEdge] & (1 << (node->previous->entryEdge + side * 4))))
 							{
-								float cost = DAT_00b4b110[type][road->roadType];
+								float cost = DAT_00b4b110[type][road->networkType];
 								if (DAT_00b4b100[type])
 								{
 									float traffic = (*trafficGrids[network])[nextX][nextZ] * road->trafficScale;
 									cost *= DAT_00b4b2f0.GetOutputValue(traffic);
 								}
-								AddTripNode(nextX, nextZ, entrySide, nodeType, cost + road->extraCost, node, costLimits[type], false);
+								AddTripNode(nextX, nextZ, entryEdge, nodeType, cost + road->extraCost, node, costLimits[type], false);
 							}
 						}
 						else
 						{
-							uint32_t junction = junctions[nextX][nextZ];
-							if (junction)
+							uint32_t transitSwitch = transitSwitches[nextX][nextZ];
+							if (transitSwitch)
 							{
-								float cost = trafficSimulator->GetJunctionCost(junction);
-								AddTripNode(nextX, nextZ, entrySide, nodeType, cost, node, costLimits[type], false);
+								float cost = trafficSimulator->TransitSwitchEntryCost(transitSwitch);
+								AddTripNode(nextX, nextZ, entryEdge, nodeType, cost, node, costLimits[type], false);
 							}
 						}
 					}
 					else
 					{
-						uint8_t entrySide = GetSide(x, z, nextX, nextZ);
-						AddTripNode(x, z, entrySide, nodeType, node->score - node->cost, node, costLimits[type], true);
+						uint8_t entryEdge = GetSide(x, z, nextX, nextZ);
+						AddTripNode(x, z, entryEdge, nodeType, node->score - node->cost, node, costLimits[type], true);
 					}
 				}
 
@@ -494,25 +300,25 @@ int cSC4PathFinder::FindPath()
 					int nextX = DAT_00ab20d8[side] + x;
 					int nextZ = DAT_00ab20e8[side] + z;
 					uint8_t network = gNetworkOfTravelType_006DA060[otherType];
-					uint8_t entrySide = GetSide(nextX, nextZ, x, z);
-					uint32_t junction = junctions[nextX][nextZ];
-					if (junction)
+					uint8_t entryEdge = GetSide(nextX, nextZ, x, z);
+					uint32_t transitSwitch = transitSwitches[nextX][nextZ];
+					if (transitSwitch)
 					{
-						float cost = trafficSimulator->GetJunctionCost(junction);
-						AddTripNode(nextX, nextZ, entrySide, otherType, cost, node, costLimits[otherType], false);
+						float cost = trafficSimulator->TransitSwitchEntryCost(transitSwitch);
+						AddTripNode(nextX, nextZ, entryEdge, otherType, cost, node, costLimits[otherType], false);
 					}
 					else
 					{
-						const cRoadSegment *road = trafficSimulator->GetNetworkInfo(network, nextX, nextZ);
+						const cSC4TrafficSimulator::NetworkInfo *road = trafficSimulator->GetNetworkInfo(network, nextX, nextZ);
 						if (road)
 						{
-							float cost = DAT_00b4b110[otherType][road->roadType];
+							float cost = DAT_00b4b110[otherType][road->networkType];
 							if (DAT_00b4b100[otherType])
 							{
 								float traffic = (*trafficGrids[network])[nextX][nextZ] * road->trafficScale;
 								cost *= DAT_00b4b2f0.GetOutputValue(traffic);
 							}
-							AddTripNode(nextX, nextZ, entrySide, otherType, cost + road->extraCost, node, costLimits[otherType], false);
+							AddTripNode(nextX, nextZ, entryEdge, otherType, cost + road->extraCost, node, costLimits[otherType], false);
 						}
 					}
 				}
@@ -523,37 +329,37 @@ int cSC4PathFinder::FindPath()
 			uint8_t cellFlags = cell.flags;
 			if (cellFlags)
 			{
-				if (cellFlags & kCellHasTunnel)
+				if (cellFlags & cSC4TrafficSimulator::CellConnections::kHasTunnel)
 				{
-					TunnelMap::iterator tunnel = trafficSimulator->tunnels.find(MakeCellKey(x, z));
+					std::hash_map<uint16_t, cSC4TrafficSimulator::TunnelInfo>::iterator tunnel = trafficSimulator->tunnels.find(MakeCellKey(x, z));
 					if (tunnel != trafficSimulator->tunnels.end() && (tunnel->second.travelTypes & (1 << type)))
-						AddTripNode(tunnel->second.x, tunnel->second.z, node->entrySide, nodeType, tunnel->second.costs[type], node, costLimits[type], false);
+						AddTripNode(tunnel->second.x, tunnel->second.z, node->entryEdge, nodeType, tunnel->second.costs[type], node, costLimits[type], false);
 				}
 				if (!isRestricted)
 				{
-					if (cellFlags & kCellHasTransfer)
+					if (cellFlags & cSC4TrafficSimulator::CellConnections::kHasSubwayChange)
 					{
 						uint16_t otherType = nodeType == 6 ? 0 : 6;
 						for (int side = 0; side < 4; ++side)
 						{
-							if ((uint16_t)(cell.connections[type] >> (node->entrySide * 4)))
+							if ((uint16_t)(cell.connections[type] >> (node->entryEdge * 4)))
 								AddTripNode(x, z, side, otherType, 0.0f, node, costLimits[otherType], false);
 						}
 					}
-					if (!ignoresFerries && (cellFlags & kCellHasFerry))
+					if (!ignoresFerries && (cellFlags & cSC4TrafficSimulator::CellConnections::kHasFerry))
 					{
-						FerryRouteMap::iterator found = trafficSimulator->ferryRoutes.find(MakeCellKey(x, z));
-						if (found != trafficSimulator->ferryRoutes.end())
+						std::hash_map<uint16_t, std::list<cSC4TrafficSimulator::FerryTerminal>::iterator>::iterator found = trafficSimulator->ferryTerminals.find(MakeCellKey(x, z));
+						if (found != trafficSimulator->ferryTerminals.end())
 						{
-							cFerryRoute &ferry = *found->second;
+							cSC4TrafficSimulator::FerryTerminal &ferry = *found->second;
 							if (ferry.travelTypes & (1 << type))
 							{
-								for (std::list<cFerryLink>::iterator link = ferry.links.begin(), last = ferry.links.end(); link != last; ++link)
+								for (std::list<cSC4TrafficSimulator::FerryTerminalLink>::iterator link = ferry.terminalLinks.begin(), last = ferry.terminalLinks.end(); link != last; ++link)
 									AddTripNode(link->x, link->z, 0, nodeType, link->cost, node, costLimits[type], false);
-								for (std::list<cFerryPath>::iterator path = ferry.paths.begin(), last = ferry.paths.end(); path != last; ++path)
+								for (std::list<cSC4TrafficSimulator::FerryNeighborConnectionLink>::iterator path = ferry.neighborLinks.begin(), last = ferry.neighborLinks.end(); path != last; ++path)
 								{
-									uint8_t entrySide = GetSide(path->to.x, path->to.z, path->from.x, path->from.z);
-									AddTripNode(path->to.x, path->to.z, entrySide, nodeType, path->cost, node, costLimits[type], true);
+									uint8_t entryEdge = GetSide(path->insideX, path->insideZ, path->outsideX, path->outsideZ);
+									AddTripNode(path->insideX, path->insideZ, entryEdge, nodeType, path->cost, node, costLimits[type], true);
 								}
 							}
 						}
@@ -561,13 +367,13 @@ int cSC4PathFinder::FindPath()
 				}
 			}
 
-			if (hasBridge && x == bridgeX && z == bridgeZ)
+			if (usesParking && x == parkingX && z == parkingZ)
 			{
-				int16_t nextX = DAT_00ab20d8[bridgeSide] + x;
-				int16_t nextZ = DAT_00ab20e8[bridgeSide] + z;
+				int16_t nextX = DAT_00ab20d8[parkingEdge] + x;
+				int16_t nextZ = DAT_00ab20e8[parkingEdge] + z;
 				bool isOutside = !IsInCity(nextX, nextZ);
-				uint8_t entrySide = GetSide(nextX, nextZ, x, z);
-				AddTripNode(nextX, nextZ, entrySide, 1, 0.0f, node, costLimits[type], isOutside);
+				uint8_t entryEdge = GetSide(nextX, nextZ, x, z);
+				AddTripNode(nextX, nextZ, entryEdge, 1, 0.0f, node, costLimits[type], isOutside);
 			}
 		}
 		node->isClosed = true;
@@ -575,20 +381,20 @@ int cSC4PathFinder::FindPath()
 		if (maxWorkTime && timer.Tick())
 		{
 			resume = true;
-			return kOutOfTime;
+			return kPathOutOfTime;
 		}
 	}
 
-	if ((tripFlags & kReturnToGoal) && destinationFilter == 3 && route)
+	if ((tripFlags & kTripGoesNearest) && destinationFilter == kDestinationRect && route)
 	{
-		cTripNode *node = nodes.First();
+		TripNode *node = GetFirstNode(nodes);
 		if (node)
 		{
-			cTripNode *best = node;
-			float bestDistance = DistanceToRectangle(node->x, node->z, goalArea);
-			for (node = nodes.Next(node); node; node = nodes.Next(node))
+			TripNode *best = node;
+			float bestDistance = DistanceToRectangle(node->x, node->z, endRect);
+			for (node = GetNextNode(nodes, node); node; node = GetNextNode(nodes, node))
 			{
-				float distance = DistanceToRectangle(node->x, node->z, goalArea);
+				float distance = DistanceToRectangle(node->x, node->z, endRect);
 				if (distance < bestDistance)
 				{
 					bestDistance = distance;
@@ -600,90 +406,10 @@ int cSC4PathFinder::FindPath()
 			return kPathFound;
 		}
 	}
-	return kNoPath;
+	return kPathNotFound;
 }
 #pragma code_seg()
 
-typedef unsigned long long ulonglong_006D46F0;
-typedef int code(...);
-typedef double float10_006D46F0;
-uint32_t  FUN_006d38d0();
-void __fastcall FUN_006d4640(int *arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4);
-void __fastcall FindDealsAll_006D4670(int arg1);
-uint8_t __fastcall GetVisitedThisCycle_006D4730(int arg1);
-void __fastcall FUN_006d4820(int arg1, int _edx, uint32_t *arg2);
-uint32_t  FUN_006d5050();
-uint32_t __fastcall FUN_006d5060(int *arg1, int _edx, uint32_t arg2, int *arg3);
-int __fastcall FUN_006d5140(int *arg1);
-bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006d58b0(int arg1);
-uint32_t __fastcall FUN_006d5cf0(int arg1, int _edx, uint32_t arg2, uint32_t arg3);
-uint32_t __fastcall FUN_006d5d50(int *arg1);
-void  FUN_006d5df0(int arg1, uint8_t *arg2, uint16_t *arg3, uint16_t *arg4);
-float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
-char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
-float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
-void __fastcall FUN_006d6040(int arg1);
-void  FUN_006d6130(uint16_t *arg1, uint16_t *arg2, uint16_t *arg3);
-float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
-int __fastcall FUN_006d61b0(int *arg1);
-uint32_t __fastcall FUN_006d61e0(int arg1);
-uint32_t __fastcall FUN_006d6380(int *arg1);
-void __fastcall FUN_006d6460(int *arg1, int _edx, int arg2);
-uint32_t __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
-void  FUN_006d66f0(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3);
-void __fastcall ReleasePathNodes_006D6730(int arg1);
-void __fastcall FUN_006d6780(int arg1);
-void  FUN_006d6880(int arg1, int arg2, uint8_t *arg3);
-void __fastcall FUN_006d6bd0(int arg1);
-void __fastcall FUN_006d6d90(int arg1, int _edx, uint16_t arg2, char arg3);
-void __fastcall FUN_006d6e10(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
-void __fastcall FUN_006d6e40(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
-uint32_t * __fastcall FUN_006d6fd0(int arg1, int _edx, uint32_t *arg2);
-extern uint8_t DAT_00b0d3d8;
-extern uint8_t DAT_00b207e4;
-extern uint8_t DAT_00b43d8c;
-extern uint8_t PTR_FUN_00ab1fa0_006D46F0;
-extern uint8_t PTR_FUN_00ab1fb8_006D46F0;
-extern uint8_t PTR_FUN_00ab201c_006D46F0;
-extern uint8_t PTR_FUN_00ab2034_006D46F0;
-extern uint8_t PTR_FUN_00ab2084_006D46F0;
-extern uint8_t PTR_FUN_00ab209c_006D46F0;
-extern uint8_t PTR_FUN_00ab20ac_006D46F0;
-extern uint8_t PTR_FUN_00ab2150_006D46F0;
-extern uint8_t PTR_PTR_00a80784_006D46F0;
-extern uint8_t PTR_PTR_00a81174_006D46F0;
-extern uint8_t PTR_PTR_00ab1800_006D46F0;
-extern uint8_t PTR_PTR_00ab1e7c_006D46F0;
-uint32_t  FUN_006d38d0();
-void __fastcall FUN_006d4640(int *arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4);
-void __fastcall FindDealsAll_006D4670(int arg1);
-uint8_t __fastcall GetVisitedThisCycle_006D4730(int arg1);
-uint32_t __fastcall FUN_006d5060(int *arg1, int _edx, uint32_t arg2, int *arg3);
-int __fastcall FUN_006d5140(int *arg1);
-bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006d58b0(int arg1);
-uint32_t __fastcall FUN_006d5d50(int *arg1);
-void  FUN_006d5df0(int arg1, uint8_t *arg2, uint16_t *arg3, uint16_t *arg4);
-float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
-char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
-float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
-void  FUN_006d6130(uint16_t *arg1, uint16_t *arg2, uint16_t *arg3);
-float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
-int __fastcall FUN_006d61b0(int *arg1);
-uint32_t __fastcall FUN_006d61e0(int arg1);
-uint32_t __fastcall FUN_006d6380(int *arg1);
-void __fastcall FUN_006d6460(int *arg1, int _edx, int arg2);
-uint32_t __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
-void  FUN_006d66f0(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3);
-void __fastcall ReleasePathNodes_006D6730(int arg1);
-void __fastcall FUN_006d6780(int arg1);
-void  FUN_006d6880(int arg1, int arg2, uint8_t *arg3);
-void __fastcall FUN_006d6bd0(int arg1);
-void __fastcall FUN_006d6d90(int arg1, int _edx, uint16_t arg2, char arg3);
-void __fastcall FUN_006d6e10(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
-void __fastcall FUN_006d6e40(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
-uint32_t * __fastcall FUN_006d6fd0(int arg1, int _edx, uint32_t *arg2);
 class cSC4NeighborConnection_006D46F0
 {
 public:
@@ -767,64 +493,41 @@ uint32_t __fastcall FUN_006d5cf0(int arg1, int _edx, uint32_t arg2, uint32_t arg
   }
   return 0;
 }
-void __fastcall FUN_006d6040(int arg1);
-class cSC4PathFinder_006D6CF0
-{
-public:
-  void SetFlag(uint32_t mask);
-  void ClearFlag(uint32_t mask);
-  void SetDestinationFlag(unsigned char mask);
-  void ClearDestinationFlag(unsigned char mask);
-  void ClearTravelTypeFlag(uint16_t mask);
-  float GetTripLength();
-  void GetEndCell(uint32_t *x, uint32_t *z);
-
-  char unknown_0x00[0x58];
-  uint32_t endCellX;
-  uint32_t endCellZ;
-  float tripLength;
-  uint16_t travelTypeFlags[2];
-  char unknown_0x68[0x8];
-  uint32_t flags;
-  char unknown_0x74[0x10];
-  unsigned char destinationFlags;
-};
-
 #pragma code_seg(".text$006D6CF0")
-void cSC4PathFinder_006D6CF0::SetFlag(uint32_t mask)
+void cSC4PathFinder::SetFlag(TripSettings flag)
 {
-  flags = flags | mask;
+  tripFlags = tripFlags | flag;
 }
 #pragma code_seg(".text$006D6D00")
-void cSC4PathFinder_006D6CF0::ClearFlag(uint32_t mask)
+void cSC4PathFinder::ClearFlag(TripSettings flag)
 {
-  flags = flags & ~mask;
+  tripFlags = tripFlags & ~flag;
 }
 #pragma code_seg(".text$006D6D40")
-void cSC4PathFinder_006D6CF0::SetDestinationFlag(unsigned char mask)
+void cSC4PathFinder::SetDestinationFlag(DestinationFlag flag)
 {
-  destinationFlags = destinationFlags | mask;
+  destinationFlags = destinationFlags | flag;
 }
 #pragma code_seg(".text$006D6D60")
-void cSC4PathFinder_006D6CF0::ClearDestinationFlag(unsigned char mask)
+void cSC4PathFinder::ClearDestinationFlag(DestinationFlag flag)
 {
-  destinationFlags = destinationFlags & ~mask;
+  destinationFlags = destinationFlags & ~flag;
 }
 #pragma code_seg(".text$006D6DB0")
-void cSC4PathFinder_006D6CF0::ClearTravelTypeFlag(uint16_t mask)
+void cSC4PathFinder::ClearTravelTypeFlag(uint32_t flag)
 {
-  travelTypeFlags[0] = travelTypeFlags[0] & ~mask;
-  travelTypeFlags[1] = travelTypeFlags[1] & ~mask;
+  travelTypes = travelTypes & ~flag;
+  startTravelTypes = startTravelTypes & ~flag;
 }
 #pragma code_seg(".text$006D6E90")
-float cSC4PathFinder_006D6CF0::GetTripLength()
+float cSC4PathFinder::GetTripLength()
 {
   return tripLength;
 }
 #pragma code_seg(".text$006D6EA0")
-void cSC4PathFinder_006D6CF0::GetEndCell(uint32_t *x, uint32_t *z)
+void cSC4PathFinder::GetEndCell(int32_t &x, int32_t &z) const
 {
-  *x = endCellX;
-  *z = endCellZ;
+  x = endCellX;
+  z = endCellZ;
 }
 #pragma code_seg()

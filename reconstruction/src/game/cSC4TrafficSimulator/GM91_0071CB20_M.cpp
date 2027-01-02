@@ -1,19 +1,16 @@
-struct G91E_0071CB20 { int a; float x; float y; float z; };
-struct G91M_0071CB20 { G91E_0071CB20 *Find_006D90F0(float *key); };
-struct G91G_0071CB20 { float Fn_005F4250(float v); };
+#include "cSC4ResponseCurve.h"
+#include "cSC4TrafficSimulator.h"
+
 extern const float DAT_00ab32c4, DAT_00ab1390;
-extern G91G_0071CB20 DAT_00b4b2f0;
-struct G91_0071CB20 {
-    char unknown_0x00[0x70c]; G91M_0071CB20 map; char unknown_0x70d[0x720 - 0x70c - 1]; float f720;
-    float TransitSwitchEntryCost(float key);
-};
+extern cSC4ResponseCurve DAT_00b4b2f0;   // factor of a cost by traffic: 1 / speed factor (0x007170C0)
+
 #pragma code_seg(".text$0071CB20")
-float G91_0071CB20::TransitSwitchEntryCost(float key)
+float cSC4TrafficSimulator::TransitSwitchEntryCost(unsigned long transitSwitch)
 {
-    G91E_0071CB20 *e = map.Find_006D90F0(&key);
-    key = e->x / e->z;
-    if (key < DAT_00ab32c4)
-        return DAT_00b4b2f0.Fn_005F4250(key) * f720 * e->y;
-    return DAT_00ab1390;
+	TransitSwitch &entry = transitSwitches[transitSwitch];
+	float load = entry.traffic / entry.capacity;
+	if (load < DAT_00ab32c4)
+		return DAT_00b4b2f0.GetOutputValue(load) * transitSwitchCostScale * entry.entryCost;
+	return DAT_00ab1390;
 }
 #pragma code_seg()

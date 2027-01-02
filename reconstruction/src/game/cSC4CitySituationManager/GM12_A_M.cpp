@@ -1,3 +1,5 @@
+#include "cSC4PathFinder.h"
+
 extern signed char DAT_00b50a78;
 extern char DAT_00abd414[];
 struct gm12V { char unknown_0x00[0x7e]; unsigned char facing; bool OnMouseDownR(int, int, unsigned); unsigned GetFacing(); };
@@ -19,9 +21,13 @@ struct gm12W { int GZOnMouseWheel(int a); };
 #pragma code_seg(".text$005DEB90")
 int gm12W::GZOnMouseWheel(int a) { return Ext90d91c(a, 0xe); }
 
-struct gm12P { char p[0x64]; unsigned short a, b; void SetTravelTypeFlag(unsigned f, bool x); };
 #pragma code_seg(".text$006D6D90")
-void gm12P::SetTravelTypeFlag(unsigned f, bool x) { a |= (unsigned short)f; if (x) b |= (unsigned short)f; }
+void cSC4PathFinder::SetTravelTypeFlag(uint32_t flag, bool canStart)
+{
+	travelTypes |= (uint16_t)flag;
+	if (canStart)
+		startTravelTypes |= (uint16_t)flag;
+}
 
 #pragma code_seg(".text$00800C50")
 int __stdcall GetStatsString_00800C50(void **p) { typedef int (__cdecl *F)(void *, char *); return ((F *)*p)[27](p, DAT_00abd414); }
