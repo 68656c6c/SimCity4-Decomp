@@ -84,7 +84,7 @@ public:
 	void NotifyChanged();              // 0x008D2C7D
 	void NotifyStation(uint32_t a, uint32_t b);  // 0x008D2BFF
 	void ApplyVolume(const cRZString *song);   // 0x008D3132
-	void PostSong(const cRZString &song);       // 0x008D3BF8
+	void SendPlayMessage(const cRZString &song);   // 0x008D3BF8
 
 protected:
 	bool initialized;                  // +0x24

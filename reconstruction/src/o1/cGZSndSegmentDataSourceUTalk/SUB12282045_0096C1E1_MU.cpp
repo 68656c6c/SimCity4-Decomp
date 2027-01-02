@@ -79,7 +79,7 @@ public:
 	virtual void v20(uint32_t);
 	virtual ~cStmUTM_0096C1E1();
 
-	bool Parse();   // 0x0096C1E1
+	bool OpenRecords();   // 0x0096C1E1
 	void CloseRecords();   // 0x0096C0EF
 
 	uint32_t refCount;                   // +4
@@ -101,7 +101,7 @@ public:
 };
 
 #pragma code_seg(".text$0096C1E1")
-bool cStmUTM_0096C1E1::Parse()
+bool cStmUTM_0096C1E1::OpenRecords()
 {
     if (buf3c)
         return true;

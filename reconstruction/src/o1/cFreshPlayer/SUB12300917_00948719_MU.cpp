@@ -37,7 +37,7 @@ inline int32_t RandomIndex(int32_t random, bool secondByte, int32_t count)
 // cFreshPlayer::GetCellToAdd in the Mac build. As in the original, nothing uses the results of IsInRange, IsPlaying and
 // size, and the candidate list stays empty.
 #pragma code_seg(".text$00948719")
-bool cFreshPlayer::FindBestCell(int32_t &outX, int32_t &outY, int32_t type)
+bool cFreshPlayer::GetCellToAdd(int32_t &outX, int32_t &outY, int32_t type)
 {
 	int32_t best = 0;
 	std::list<uint32_t> candidates;

@@ -84,7 +84,7 @@ struct cSndCreatorRef_00936BCC
 };
 
 #pragma code_seg(".text$00936BCC")
-bool cSndConfig::LoadSndCreators()
+bool cSndConfig::InitSndCreators()
 {
 	tSndEntryMap_00936BCC entries;
 	cRZString section("SndCreators");

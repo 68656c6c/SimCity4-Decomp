@@ -30,10 +30,10 @@ public:
 	bool InitTrackDataBlocks();
 	bool InitHitManTypeGroups();
 	bool LoadSndDataSourceCreators();
-	bool LoadSndCreators();
+	bool InitSndCreators();
 	bool InitResourceFactories();
 	bool InitPackedDBSegments();
-	bool AddGroupEntry(uint32_t id, cRZString &text);
+	bool ProcessDBSegmentDirectoryFilesEntry(uint32_t id, cRZString &text);
 	bool ProcessPackedDBSegmentEntry(uint32_t key, const cRZString &text);
 	bool ProcessDBSegmentsEntryCreate(uint32_t key, const cIGZString &clsidText);
 

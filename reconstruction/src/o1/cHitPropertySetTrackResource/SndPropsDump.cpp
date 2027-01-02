@@ -18,7 +18,7 @@ public:
 	virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0;
 	virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0; virtual void s7() = 0;
 	virtual bool GetValue(uint32_t *key, cSndValue *value) = 0;   // +0x20
-	bool Dump(void *out, uint32_t a, uint32_t b);
+	bool Write_OldFormat(void *out, uint32_t a, uint32_t b);
 };
 class cIWriteF113
 {
@@ -36,7 +36,7 @@ public:
 #define ENTRY(K, FMT) key = K; if (GetValue(&key, &v)) { tmp.Sprintf(FMT, v.value); line.Strcat(tmp.ToChar()); } else line.Strcat(sep.ToChar())
 
 #pragma code_seg(".text$00940E5C")
-bool cSndPropsF113::Dump(void *out, uint32_t a, uint32_t b)
+bool cSndPropsF113::Write_OldFormat(void *out, uint32_t a, uint32_t b)
 {
 	cRZString tmp;
 	cRZString line("TKDT,2,");

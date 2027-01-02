@@ -55,7 +55,7 @@ struct cResPtrU
 };
 
 // decodes the packed body at buf into the table (0x0096D461)
-void __cdecl DecodeUTM(const uint8_t *buf, void *table);
+void __cdecl utalkinit(const uint8_t *buf, void *table);
 
 class cStmUTM
 {
@@ -68,7 +68,7 @@ public:
 	virtual bool v4(uint32_t);
 	virtual bool SetKey(const uint32_t *v);
 	virtual bool GetKey(uint32_t *v);
-	virtual bool v7();
+	virtual bool Open();
 	virtual bool Close();
 	virtual bool IsOpen();
 	virtual uint32_t GetSize();
@@ -111,7 +111,7 @@ cStmUTM::~cStmUTM()
 }
 
 #pragma code_seg(".text$0096C2E9")
-bool cStmUTM::v7()
+bool cStmUTM::Open()
 {
 	x44 = 0;
 	if (Parse())
@@ -123,7 +123,7 @@ bool cStmUTM::v7()
 			return false;
 		}
 		src->Read(buf3c, x40);
-		DecodeUTM((const uint8_t *)buf3c, table);
+		utalkinit((const uint8_t *)buf3c, table);
 		x30 = 0;
 		SetReady(true);
 	}

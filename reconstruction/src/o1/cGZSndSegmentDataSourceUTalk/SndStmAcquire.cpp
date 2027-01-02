@@ -43,7 +43,7 @@ public:
 	bool f4c;
 	bool f4d;
 
-	bool Acquire(void **out, uint32_t *size);
+	bool Lock(void **out, uint32_t *size);
 	void Reset();
 	bool Free();
 	bool Parse();
@@ -51,7 +51,7 @@ public:
 };
 
 #pragma code_seg(".text$0096C073")
-bool cStmC::Acquire(void **out, uint32_t *size)
+bool cStmC::Lock(void **out, uint32_t *size)
 {
 	if (++cnt38 == 1)
 	{

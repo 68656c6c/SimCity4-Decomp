@@ -1,7 +1,7 @@
 // flags: o1
 // The property value store objects of the sound framework (names inferred): two implementations of one
 // serialization interface, a 12-byte binary one (vtable 0x00AD40F8) and the 0x54-byte text one (vtable 0x00AD442C).
-// ReadObj reads the type tag of a stream, goes back to its start and loads the matching object.
+// Read reads the type tag of a stream, goes back to its start and loads the matching object.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZPersistDBSerialRecord.h"
@@ -65,11 +65,11 @@ public:
 struct cHelperF101_009408A5
 {
 	uint32_t x, y;
-	bool ReadObj(cIGZUnknown *stream, uint32_t arg);   // 0x009408A5
+	bool Read(cIGZUnknown *stream, uint32_t arg);      // 0x009408A5
 };
 
 #pragma code_seg(".text$009408A5")
-bool cHelperF101_009408A5::ReadObj(cIGZUnknown *stream, uint32_t arg)
+bool cHelperF101_009408A5::Read(cIGZUnknown *stream, uint32_t arg)
 {
 	cRZAutoRefCount<cIGZPersistDBSerialRecord> sized;
 	uint32_t type;

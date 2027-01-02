@@ -216,7 +216,7 @@ public:
 	virtual bool Unlock();                       // 12
 	virtual bool IsLocked();                     // 13
 	virtual void V14();
-	virtual bool Forward();                      // 15
+	virtual bool ReadReset();                    // 15
 	virtual char *GetName();                     // 16
 	virtual void V17();
 	virtual bool SetDataIsValid(bool value);     // 18
@@ -269,7 +269,7 @@ bool cStmA::IsLocked()
 }
 
 #pragma code_seg(".text$0096C06E")
-bool cStmA::Forward()
+bool cStmA::ReadReset()
 {
 	return V7();
 }

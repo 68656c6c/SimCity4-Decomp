@@ -105,15 +105,15 @@ void cFreshPlayer::Tick(uint32_t)
 					ok = false;
 				if (ok && diff < limitB)
 				{
-					ok = FindBestCell(px, py, type);
+					ok = GetCellToAdd(px, py, type);
 					gTickBC++;
 					if (!ok && type && chance == 0x13)
-						ok = FindBestCell(px, py, type);
+						ok = GetCellToAdd(px, py, type);
 					if (!ok && type && chance == 0x13)
-						ok = FindBestCell(px, py, type);
+						ok = GetCellToAdd(px, py, type);
 					if (!ok && diff < limitA)
 					{
-						ok = FindBestCell(px, py, type);
+						ok = GetCellToAdd(px, py, type);
 						gTickBC++;
 					}
 					if (ok)

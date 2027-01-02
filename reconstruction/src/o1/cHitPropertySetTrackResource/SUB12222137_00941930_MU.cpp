@@ -161,7 +161,7 @@ unsigned long RZStringToULong_00941930(const char *text);   // 0x0090FE93
 class cSndPropLoaderD21_00941930 : public cIPropMap_00941930
 {
 public:
-	bool Load(cIGZUnknown *resource, uint32_t, uint32_t);   // 0x00941930
+	bool ReadLegacyFormat(cIGZUnknown *resource, uint32_t, uint32_t);   // 0x00941930
 
 	char pad_0x04[0x20];
 	uint32_t typeId;                                        // +0x24
@@ -177,7 +177,7 @@ public:
 	}
 
 #pragma code_seg(".text$00941930")
-bool cSndPropLoaderD21_00941930::Load(cIGZUnknown *resource, uint32_t, uint32_t)
+bool cSndPropLoaderD21_00941930::ReadLegacyFormat(cIGZUnknown *resource, uint32_t, uint32_t)
 {
 	uint32_t header = 0;
 	cRZString buffer;

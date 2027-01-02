@@ -18,13 +18,13 @@ struct cSecF146
 {
 	void *vp;
 	u32 sel;
-	bool DispA(u32 a, u32 b, u32 c);   // 0x0093FF4A
+	bool Write(u32 a, u32 b, u32 c);   // 0x0093FF4A
 	bool DispB(u32 a, u32 b, u32 c);   // 0x0093FF76
 	bool DispC(u32 a, u32 b, u32 c);   // 0x0093FFA2
 };
 
 #pragma code_seg(".text$0093FF4A")
-bool cSecF146::DispA(u32 a, u32 b, u32 c)
+bool cSecF146::Write(u32 a, u32 b, u32 c)
 {
 	switch (sel)
 	{

@@ -1,5 +1,5 @@
 // flags: o1
-// cFreshCellPlayer_0094680F::StartCell (0x0094680F): starts playing the given cell data: sets the state, a random fade,
+// cFreshCellPlayer_0094680F::StartCellExternal (0x0094680F): starts playing the given cell data: sets the state, a random fade,
 // the repeat count and a random pitch from the data's range, resolves the sound id from the cell's file name
 // and sets up the voice (types follow SndCellPlayer.cpp; names inferred).
 #include <string>
@@ -57,7 +57,7 @@ extern const float gVolumeScale_0094680F;   // 0x00A931FC
 class cFreshCellPlayer_0094680F
 {
 public:
-	bool StartCell(cFreshCell_0094680F *cell);
+	bool StartCellExternal(cFreshCell_0094680F *cell);
 protected:
 	void UpdateVolume_0094680F();                       // 0x00945820
 	bool IsHexId_0094680F(const cIGZString &text);     // 0x00945F38
@@ -84,7 +84,7 @@ protected:
 	cRZAutoRefCount<cIBDD9D7A5Sound_0094680F> sound; // +0x54
 };
 #pragma code_seg(".text$0094680F")
-bool cFreshCellPlayer_0094680F::StartCell(cFreshCell_0094680F *cell)
+bool cFreshCellPlayer_0094680F::StartCellExternal(cFreshCell_0094680F *cell)
 {
 	gCellStartCount_0094680F++;
 	state = 2;

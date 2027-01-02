@@ -88,7 +88,7 @@ public:
 	virtual bool IsOnTheAir() = 0;
 	virtual void SetPlaylistMode(u32 v) = 0;
 	virtual void SetShuffleStrategy(u32 v) = 0;
-	virtual void Slot14(std::list<cRZString> *src) = 0;
+	virtual void SetModifierList(std::list<cRZString> *src) = 0;
 };
 
 class cRZDiskRadioStation : public cIRadioStation
@@ -116,7 +116,7 @@ public:
 	virtual bool IsOnTheAir() { return f8; }
 	virtual void SetPlaylistMode(u32 v) { lf8 = v; }
 	virtual void SetShuffleStrategy(u32 v);
-	virtual void Slot14(std::list<cRZString> *src);
+	virtual void SetModifierList(std::list<cRZString> *src);
 	virtual void LoadAllPlaylists();
 	virtual void Slot17(u32 a);
 	virtual void ShufflePlayList(void *dir, void *items, int strategy);
@@ -363,7 +363,7 @@ struct sStrQ   // a string local with the plain destructor (ctor 0x00578390, ass
 };
 
 #pragma code_seg(".text$008D5409")
-void cRZDiskRadioStation::Slot14(std::list<cRZString> *src)
+void cRZDiskRadioStation::SetModifierList(std::list<cRZString> *src)
 {
 	std::list<cRZString> &mine = *(std::list<cRZString> *)&lf4;
 	mine.clear();
