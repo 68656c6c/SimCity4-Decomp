@@ -1,32 +1,22 @@
-struct G137Rec_00699E20 {
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void Release();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual unsigned Val();
-};
-struct G137Svc_00699E20 {
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual bool Get(void* a, unsigned id, G137Rec_00699E20** out, int x, int y);
-};
-extern G137Svc_00699E20* DAT_00b43ca8;
-bool G137Chk_005FD480(unsigned v, unsigned k, unsigned* out);
-struct G137Self_00699E20 { void Use_006991A0(unsigned v); };
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
+#include "cSCPropertyHelp.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+extern cIGZPersistResourceManager *DAT_00b43ca8;
+
 #pragma code_seg(".text$00699E20")
-void InitDynamicDataFromExemplar(void* ex, G137Self_00699E20* self)
+void cSC4BuildingDevelopmentSimulator::InitDynamicDataFromExemplar(const cGZPersistResourceKey &key, void *simulator)
 {
-	G137Rec_00699E20* p = 0;
-	if (DAT_00b43ca8->Get(ex, 0xa52160f5, &p, 0, 0)) {
-		unsigned v = p->Val();
-		unsigned n = 0;
-		if (G137Chk_005FD480(v, 0x10, &n) && n == 4)
-			self->Use_006991A0(v);
+	cISCResExemplar *exemplar = 0;
+	if (DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0)) {
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+		uint32_t exemplarType = 0;
+		if (cSCPropertyHelp::GetPropertyValue(properties, 0x10, exemplarType) && exemplarType == 4)
+			static_cast<cSC4BuildingDevelopmentSimulator *>(simulator)->CreateDeveloper(properties);
 	}
-	if (p) p->Release();
+	if (exemplar)
+		exemplar->Release();
 }
 #pragma code_seg()

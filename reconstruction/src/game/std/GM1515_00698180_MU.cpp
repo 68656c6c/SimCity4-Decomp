@@ -1,22 +1,17 @@
-#include <vector>
-#include <hash_set>
-struct Id_698_00698180;
-extern std::hash_set<unsigned int> g_set_B485CC_00698180;
-struct Mgr_698180_00698180 {
-    unsigned int GetAllLotRetainingWallTypes(std::vector<Id_698_00698180 *> &out);
-};
+#include "cGZPersistResourceKey.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+typedef std::hash_map<uint32_t, cGZPersistResourceKey> KeyMap_00698180;
+extern KeyMap_00698180 gLotRetainingWallKeys;   // 0x00B485CC, mLotRetainingWallKeyMap, name not certain
+
 #pragma code_seg(".text$00698180")
-unsigned int Mgr_698180_00698180::GetAllLotRetainingWallTypes(std::vector<Id_698_00698180 *> &out)
+size_t cSC4BuildingDevelopmentSimulator::GetAllLotRetainingWallTypes(std::vector<uint32_t> &types)
 {
-    out.clear();
-    for (std::hash_set<unsigned int>::iterator it = g_set_B485CC_00698180.begin(); it != g_set_B485CC_00698180.end(); ++it)
-    {
-        Id_698_00698180 *v = (Id_698_00698180 *)*it;
-        out.push_back(v);
-    }
-    return g_set_B485CC_00698180.size();
+	types.clear();
+	for (KeyMap_00698180::iterator it = gLotRetainingWallKeys.begin(); it != gLotRetainingWallKeys.end(); ++it) {
+		uint32_t type = (*it).first;
+		types.push_back(type);
+	}
+	return gLotRetainingWallKeys.size();
 }
 #pragma code_seg()
-
-
-

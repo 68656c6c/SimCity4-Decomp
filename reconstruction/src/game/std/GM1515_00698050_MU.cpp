@@ -1,22 +1,17 @@
-#include <vector>
-#include <hash_set>
-struct Id_698_00698050;
-extern std::hash_set<unsigned int> g_set_B485B8_00698050;
-struct Mgr_698050_00698050 {
-    unsigned int GetAllFoundationTypes(std::vector<Id_698_00698050 *> &out);
-};
+#include "cGZPersistResourceKey.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+typedef std::hash_map<uint32_t, cGZPersistResourceKey> KeyMap_00698050;
+extern KeyMap_00698050 gFoundationKeys;   // 0x00B485B8, mFoundationKeyMap, name not certain
+
 #pragma code_seg(".text$00698050")
-unsigned int Mgr_698050_00698050::GetAllFoundationTypes(std::vector<Id_698_00698050 *> &out)
+size_t cSC4BuildingDevelopmentSimulator::GetAllFoundationTypes(std::vector<uint32_t> &types)
 {
-    out.clear();
-    for (std::hash_set<unsigned int>::iterator it = g_set_B485B8_00698050.begin(); it != g_set_B485B8_00698050.end(); ++it)
-    {
-        Id_698_00698050 *v = (Id_698_00698050 *)*it;
-        out.push_back(v);
-    }
-    return g_set_B485B8_00698050.size();
+	types.clear();
+	for (KeyMap_00698050::iterator it = gFoundationKeys.begin(); it != gFoundationKeys.end(); ++it) {
+		uint32_t type = (*it).first;
+		types.push_back(type);
+	}
+	return gFoundationKeys.size();
 }
 #pragma code_seg()
-
-
-

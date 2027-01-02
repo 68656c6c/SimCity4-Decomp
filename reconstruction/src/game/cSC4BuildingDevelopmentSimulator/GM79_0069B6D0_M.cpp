@@ -1,11 +1,15 @@
 #include "cRZTimer.h"
-struct Bd79_0069B6D0 { char pad_u1[0xdc]; char fdc; void A(); void B(); void C(); void DoDailySimulation(int x); };
+#include "cSC4BuildingDevelopmentSimulator.h"
+
 #pragma code_seg(".text$0069B6D0")
-void Bd79_0069B6D0::DoDailySimulation(int x)
+void cSC4BuildingDevelopmentSimulator::DoDailySimulation(int32_t)
 {
-    cRZTimer g(4);
-    g.Start();
-    if (fdc) A(); else B();
-    C();
+	cRZTimer timer(4);
+	timer.Start();
+	if (usesGrowthPlan)
+		ExecuteGrowthPlan();
+	else
+		Grow();
+	ExecuteDeclinePlan();
 }
 #pragma code_seg()
