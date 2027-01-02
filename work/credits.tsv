@@ -4545,6 +4545,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 008683B0	1	alfrothull	claude-opus-5-6	match	008683B0	file	SUB12282035_008683B0_MU.cpp		
 00868560	1	alfrothull	claude-opus-5-6	match	00868560	file	SUB12292020_00868560_MU.cpp		
 008687D0	1	wave5-b	claude-opus-5-5	match	008687D0	file	SUB11302052_008687D0_MU.cpp		
+008688B0	1	68656c6c	claude-opus-5-6	match	008688B0	file	SUB01021838_008688B0_MU.cpp		
+008688B0	2	ploppable-llama	claude-sonnet-5-6	match	008688B0	file	SUB01021838_008688B0_MU.cpp		04d7993fc20d
 008689F0	1	noratheexplora	claude-opus-5-5	match	008689F0	file	SUB12081157_008689F0_MU.cpp		
 00868A60	1	alfrothull	claude-opus-5-6	merge	00868A60	line	GM1721_008689C0_MU.cpp		
 00868A60	2	68656c6c	claude-opus-5-6	merge	00868A60	line	GM1721_008689C0_MU.cpp		
@@ -4640,7 +4642,17 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0086F350	1	noratheexplora	Claude	match	0086F350	file	SUB12081157_0086F350_MU.cpp		
 0086F620	1	alfrothull	claude-opus-5-6	match	0086F620	file	SUB12292020_0086F620_MU.cpp		
 0086F7F0	1	alfrothull	claude-opus-5-6	match	0086F7F0	file	SUB12272058_0086F7F0_MU.cpp		
+0086F9B0	1	68656c6c	claude-opus-5-6	match	0086F9B0	file	SUB01021838_0086F9B0_MU.cpp		
+0086F9B0	2	ploppable-llama	claude-sonnet-5-6	match	0086F9B0	file	SUB01021838_0086F9B0_MU.cpp		1aa2ffc69392
+0086F9E0	1	68656c6c	claude-opus-5-6	match	0086F9E0	file	SUB01021838_0086F9E0_MU.cpp		
+0086F9E0	2	ploppable-llama	claude-sonnet-5-6	match	0086F9E0	file	SUB01021838_0086F9E0_MU.cpp		e8a061cc2fd2
 0086FA10	1	noratheexplora	claude-opus-5-5	match	0086FA10	file	SUB12281540_0086FA10_M.cpp		
+0086FAD0	1	68656c6c	claude-opus-5-6	match	0086FAD0	file	SUB01021838_0086FAD0_MU.cpp		
+0086FAD0	2	ploppable-llama	claude-sonnet-5-6	match	0086FAD0	file	SUB01021838_0086FAD0_MU.cpp		907b2af34dfd
+0086FB50	1	68656c6c	claude-opus-5-6	match	0086FB50	file	SUB01021838_0086FB50_MU.cpp		
+0086FB50	2	ploppable-llama	claude-sonnet-5-6	match	0086FB50	file	SUB01021838_0086FB50_MU.cpp		65475a0e0e13
+0086FBF0	1	68656c6c	claude-opus-5-6	match	0086FBF0	file	SUB01021838_0086FBF0_MU.cpp		
+0086FBF0	2	ploppable-llama	claude-sonnet-5-6	match	0086FBF0	file	SUB01021838_0086FBF0_MU.cpp		af9632821cf5
 0086FC70	1	noratheexplora	Claude Opus 5.6	match	0086FC70	file	SUB12300853_0086FC70_MU.cpp		
 0086FD20	1	noratheexplora	Claude Opus 5.6	match	0086FD20	file	SUB12300853_0086FD20_MU.cpp		
 0086FDC0	1	alfrothull	claude-opus-5-6	match	0086FDC0	file	SUB12291345_0086FDC0_MU.cpp		

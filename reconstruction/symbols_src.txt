@@ -39905,3 +39905,9 @@
 00000000 X __real@46800000  # src/o1/_unsorted/SUB01021712_00A69E86_M.CPP
 00000000 X ?SNDMEMI_allocz@@YAPAXH@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_008689C0_MU.cpp
 00000000 X ?SNDMEMI_constrain@@YAXPAI0@Z  # src/GZFrame/Package/EASnd/source/snd/dev/cmn/GM1721_008689C0_MU.cpp
+00000000 X _FUN_0086FAD0  # src/GZFrame/Package/EASnd/source/snd/dev/mix/SUB01021838_0086FAD0_MU.cpp
+00000000 X _FUN_0086FB50  # src/GZFrame/Package/EASnd/source/snd/dev/mix/SUB01021838_0086FB50_MU.cpp
+00000000 X _FUN_0086FBF0  # src/GZFrame/Package/EASnd/source/snd/dev/mix/SUB01021838_0086FBF0_MU.cpp
+00000000 X _FUN_0086F9B0  # src/GZFrame/Package/EASnd/source/snd/dev/mix/SUB01021838_0086F9B0_MU.cpp
+00000000 X _FUN_0086F9E0  # src/GZFrame/Package/EASnd/source/snd/dev/mix/SUB01021838_0086F9E0_MU.cpp
+00000000 X _FUN_008688B0  # src/game/_unsorted/SUB01021838_008688B0_MU.cpp

@@ -437,7 +437,7 @@
 0081EA30 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cRZNetCommandGenerator::Init, port number
 00977054 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cGZPersistDBSerialRecord::GetFieldString, 16-bit characters
 # rejected: 00660E80 and 00770740 (pcmpgtd/emms are jump-table data mis-disassembled), 008E0100 (emms only:
-# _mm_empty()), 007A2F60 007F1C10 0086FB50 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
+# _mm_empty()), 007A2F60 007F1C10 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
 # 004CC240 00695790 (already integrated), 0081FD70 (not a function start in fndb).
 00812390 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPConnection::cFTPConnection, port number
 # 30 Dec 2026, decided under the owner's mandate for the open questions:
@@ -465,3 +465,10 @@
 00A6A25B guarded __asm in the source (MMX: pmaddwd, pmulhw) MpegDecoder::SynthMmx, MPEG audio synthesis window
 # 2 Jan 2027, approved by the owner:
 00A69E86 sc4_asm.h: RZSwap32Result, RoundToShort (bswap; fld, fistp word) MpegDecoder::DecodeLayer3
+# 2 Jan 2027, approved by the owner: whole hand-written functions of the sound library
+0086FAD0 sc4_asm.h: SC4_DEFINE_MIX_SAMPLES_X87 (x87: fld, fmul, fadd, fxch, fstp) sound library: mix with a level
+0086FB50 sc4_asm.h: SC4_DEFINE_MIX_SAMPLES_SSE (SSE: movss, mulps, addps, movaps) sound library: mix with a level
+0086FBF0 sc4_asm.h: SC4_DEFINE_SAMPLES_TO_FLOAT_X87 (x87: fild, fxch, fstp) sound library: 16-bit samples to float
+0086F9B0 sc4_asm.h: SC4_DEFINE_CPUID_TEST (pushfd, popfd) sound library: has the processor cpuid
+0086F9E0 sc4_asm.h: SC4_DEFINE_CPUID (cpuid) sound library: one cpuid leaf
+008688B0 sc4_asm.h: SC4_DEFINE_ZERO_FILL (x87: fld, fst qword) sound library: fill with zero bytes

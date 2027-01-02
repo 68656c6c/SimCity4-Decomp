@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-6,433.4 KB of 6,449.9 KB of code. The target is all of it.
+6,434.1 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 11,213 | 38.08% |
+| Original, 90%+ sure | the original name, at least 90% likely | 11,213 | 38.07% |
 | Probably original | some evidence for it, but weaker or not measured | 2,053 | 6.97% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,240 | 31.38% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 346 | 1.18% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 6,593 | 22.39% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,240 | 31.37% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 346 | 1.17% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 6,599 | 22.41% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 3,873 | 1,555 | 18,477 | 77% |
+| Functions | 3,879 | 1,555 | 18,477 | 77% |
 | Types | 22,451 | 1,711 | 14,685 | 38% |
 | Members | 18,912 | 14,131 | 31,324 | 49% |
 | Virtual methods | 10,078 | 1,729 | 21,224 | 64% |
-| Parameters | 4,037 | 16,313 | 28,388 | 58% |
-| Locals | 3,339 | 26,998 | 55,899 | 65% |
+| Parameters | 4,037 | 16,313 | 28,405 | 58% |
+| Locals | 3,339 | 26,998 | 55,905 | 65% |
 | Globals | 3,723 | 12 | 1,505 | 29% |
-| Other | 431 | 143 | 5,384 | 90% |
-| **All** | 66,844 | 62,592 | 176,886 | 58% |
+| Other | 431 | 143 | 5,391 | 90% |
+| **All** | 66,850 | 62,592 | 176,916 | 58% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -102,7 +102,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 4,321.5 KB of 4,328.2 KB | **99.84%** | 19,559 of 19,562 |
 | Game code near or better | 4,324.5 KB | 99.91% | 19,561 |
-| Whole executable integrated | 6,433.4 KB of 6,449.9 KB | 99.74% | 35,627 of 35,649 |
+| Whole executable integrated | 6,434.1 KB of 6,449.9 KB | 99.75% | 35,633 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 2.5 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -111,7 +111,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 99.84% | 99.91% | 0.0 | 3.0 | 3.8 | 0.0 | 0.0 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 99.83% | 99.89% | 2.5 | 0.8 | 0.0 | 1.7 | 0.0 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 99.88% | 99.93% | 2.5 | 0.8 | 0.0 | 1.0 | 0.0 | 0.0 |
 | Libraries and runtime (elsewhere) | 3,742 | 626.2 | 98.83% | 98.83% | 0.0 | 0.0 | 0.0 | 7.3 | 0.0 | 0.0 |
 
 <details>
