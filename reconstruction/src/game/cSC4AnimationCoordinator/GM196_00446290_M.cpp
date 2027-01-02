@@ -7,10 +7,10 @@ struct G196Q_00446290 { virtual void a0(); virtual void a1(); virtual void a2();
 struct G196A_00446290 {
     char unknown_0x00[0x1c]; G196Q_00446290 *q;
     void F446210(float *out, G196Ob_00446290 *o, unsigned a);
-    bool Should(G196Ob_00446290 *o);
+    bool ShouldAnimate(G196Ob_00446290 *o);
 };
 #pragma code_seg(".text$00446290")
-bool G196A_00446290::Should(G196Ob_00446290 *o)
+bool G196A_00446290::ShouldAnimate(G196Ob_00446290 *o)
 {
     G196O_00446290 *c = o->V18();
     if (c->Vc(0xea5393ed)) {

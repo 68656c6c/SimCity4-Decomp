@@ -8,10 +8,10 @@ struct G130V_0046D310 {
     G130N_0046D310 **Find_0046BE40(G130N_0046D310 **out, int id);
     void Upd_0046C8B0(G130I_0046D310 *p);
     bool Chk_0046C1F0(G130I_0046D310 *p);
-    void Set_0046D310(int id, int v);
+    void SetActiveIndicator(int id, int v);
 };
 #pragma code_seg(".text$0046D310")
-void G130V_0046D310::Set_0046D310(int id, int v)
+void G130V_0046D310::SetActiveIndicator(int id, int v)
 {
     G130N_0046D310 *tmp;
     if (id != cur) {

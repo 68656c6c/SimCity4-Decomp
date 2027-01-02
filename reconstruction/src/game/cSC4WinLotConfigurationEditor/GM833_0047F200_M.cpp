@@ -36,7 +36,7 @@ void *__cdecl NewArr833(u32 n);   // 0x005E55E0
 void __cdecl DelArr833(void *p);   // 0x005E5620
 void __cdecl Splitpath833(cRZString833 *p, void *a, void *b, cRZString833 *c, cRZString833 *d);   // 0x009194A0
 #pragma code_seg(".text$0047F200")
-bool __cdecl GetIdentityInfo833(cRZString833 *path, Info833 *out)
+bool __cdecl GetIdentityInfoForLotConfigurationExemplarPath(cRZString833 *path, Info833 *out)
 {
     bool found = false;
     cRZString833 dir;

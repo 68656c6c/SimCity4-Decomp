@@ -19,7 +19,7 @@ struct Ref_00496AC0 {
 };
 extern "C" char FUN_005ff510_00496AC0(Props_00496AC0 *, unsigned, VecU_00496AC0 *);
 #pragma code_seg(".text$00496AC0")
-extern "C" bool FUN_00496ac0_00496AC0(Occ_00496AC0 *o, unsigned *arr, unsigned n) {
+extern "C" bool HasOccupantModelClass(Occ_00496AC0 *o, unsigned *arr, unsigned n) {
     VecU_00496AC0 v;
     if (FUN_005ff510_00496AC0(o->GetProps(), 0xea123cef, &v)) {
         if (o->Kind() == 0xa823821e && !o->GetProps()->Has(0x4a70d491)) {

@@ -8,7 +8,7 @@ template <class T> inline void Close_4498_004498C0(T *&p) { if (p) { p->Shut(); 
 struct A0_4498_004498C0 { virtual void a0_004498C0(); virtual void a1_004498C0(); virtual void a2(); virtual void a3_004498C0(); virtual void a4_004498C0(); virtual void a5_004498C0(); virtual void a6_004498C0(); virtual void a7_004498C0(); virtual void a8(); virtual void A9_004498C0(); };
 struct C4_4498_004498C0 { virtual void c0_004498C0(); int c4; };
 struct B_4498_004498C0 { virtual void b0_004498C0(); virtual void b1_004498C0(); virtual void b2_004498C0(); virtual void b3_004498C0(); virtual void b4_004498C0(); virtual void b5_004498C0(); virtual void b6_004498C0(); virtual void b7_004498C0(); virtual void b8_004498C0(); virtual void b9_004498C0(); virtual void b10_004498C0(); virtual void b11_004498C0(); virtual void b12_004498C0(); virtual void b13_004498C0(); virtual void B14_004498C0(); virtual void b15_004498C0(); virtual void b16_004498C0(); virtual void B17_004498C0(); char bp[0x1c]; };
-struct D_4498_004498C0 { virtual bool Shutdown(); };
+struct D_4498_004498C0 { virtual bool PreFrameWorkShutdown(); };
 struct F_4498_004498C0 : A0_4498_004498C0, C4_4498_004498C0, B_4498_004498C0, D_4498_004498C0 {
     char pad_0x30[0x1e8 - 0x30];
     Reg_4498_004498C0 reg;              // 0x1e8
@@ -21,10 +21,10 @@ struct F_4498_004498C0 : A0_4498_004498C0, C4_4498_004498C0, B_4498_004498C0, D_
     R2_4498_004498C0 *rb;               // 0x63c
     R2_4498_004498C0 *rc;               // 0x640
     R1_4498_004498C0 *rd;               // 0x644
-    bool Shutdown();
+    bool PreFrameWorkShutdown();
 };
 #pragma code_seg(".text$004498C0")
-bool F_4498_004498C0::Shutdown()
+bool F_4498_004498C0::PreFrameWorkShutdown()
 {
     if (t1.IsRunning())
         t1.Stop();

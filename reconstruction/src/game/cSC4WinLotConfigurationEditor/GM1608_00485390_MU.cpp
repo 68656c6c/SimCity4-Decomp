@@ -64,10 +64,10 @@ struct Ed_00485390 {
   Host* h; char _8[0x154]; Chooser_00485390* ch; int _160; Ident_00485390 info; Cfg_00485390* cfg;
   void FUN_0047d610_00485390(Str_00485390*, int);
   char FUN_004852a0_00485390(int,int);
-  char FUN_00485390(char a1, int a2, int a3);
+  char SaveAs(char a1, int a2, int a3);
 };
 #pragma code_seg(".text$00485390")
-char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
+char Ed_00485390::SaveAs(char a1, int a2, int a3)
 {
     Dlg_00485390 *c_670;
     Ident_00485390 *a_1313;

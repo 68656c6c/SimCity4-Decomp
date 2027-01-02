@@ -16,7 +16,7 @@ extern CNode_0047F750** DAT_00b21698_0047F750;
 extern char PTR_FUN_00a80810_0047F750[];
 void *RZSTLAlloc(unsigned size);
 void RZSTLFree(void *block);
-struct Ed_0047F750 { void Name(unsigned,RStr_0047F750*,Family_0047F750*); void Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam); };
+struct Ed_0047F750 { void Name(unsigned,RStr_0047F750*,Family_0047F750*); void GetBuildingFamilyName(unsigned id, RStr_0047F750* out, Family_0047F750* fam); };
 
 struct CIt_0047F750 { CNode_0047F750* cur; void* ht_0047F750; CIt_0047F750(CNode_0047F750* c, void* h) : cur(c), ht_0047F750(h) {} };
 __forceinline CIt_0047F750 FindC_0047F750(unsigned id) {
@@ -25,7 +25,7 @@ __forceinline CIt_0047F750 FindC_0047F750(unsigned id) {
     return CIt_0047F750(n, DAT_00b21694_0047F750);
 }
 #pragma code_seg(".text$0047F750")
-void Ed_0047F750::Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam)
+void Ed_0047F750::GetBuildingFamilyName(unsigned id, RStr_0047F750* out, Family_0047F750* fam)
 {
     HSet_0047F750 hs;
     hs.b = 0;

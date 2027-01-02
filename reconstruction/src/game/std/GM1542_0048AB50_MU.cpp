@@ -6,10 +6,10 @@ struct Auto_48A_0048AB50_0048AB50 {
 };
 extern std::hash_map<unsigned long, Auto_48A_0048AB50_0048AB50 *> g_autos_B216C8_0048AB50x_0048AB50;
 struct Mgr_48A_0048AB50_0048AB50 {
-    int Collect(std::hash_set<unsigned long> *out, int x, int z);
+    int GetLotConfigurationIDsBySize(std::hash_set<unsigned long> *out, int x, int z);
 };
 #pragma code_seg(".text$0048AB50")
-int Mgr_48A_0048AB50_0048AB50::Collect(std::hash_set<unsigned long> *out, int x, int z)
+int Mgr_48A_0048AB50_0048AB50::GetLotConfigurationIDsBySize(std::hash_set<unsigned long> *out, int x, int z)
 {
     int n = 0;
     for (std::hash_map<unsigned long, Auto_48A_0048AB50_0048AB50 *>::iterator it = g_autos_B216C8_0048AB50x_0048AB50.begin(); it != g_autos_B216C8_0048AB50x_0048AB50.end(); ++it) {

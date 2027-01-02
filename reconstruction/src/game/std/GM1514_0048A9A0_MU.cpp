@@ -8,7 +8,7 @@ typedef std::hash_map<unsigned long, Auto_A9A0_0048A9A0 *, HA_A9A0_0048A9A0> M_A
 typedef std::hash_set<unsigned long, HB_A9A0_0048A9A0> S_A9A0_0048A9A0;
 extern M_A9A0_0048A9A0 g_autos_A9A0_0048A9A0;
 #pragma code_seg(".text$0048A9A0")
-int __stdcall Collect_A9A0_0048A9A0(S_A9A0_0048A9A0 *out, Flt_A9A0_0048A9A0 *flt)
+int __stdcall GetLotConfigurationIDsByFilter(S_A9A0_0048A9A0 *out, Flt_A9A0_0048A9A0 *flt)
 {
     int cnt = 0;
     for (M_A9A0_0048A9A0::iterator it = g_autos_A9A0_0048A9A0.begin(); it != g_autos_A9A0_0048A9A0.end(); ++it)

@@ -4,7 +4,7 @@ extern G21Dir DAT_00b214f8;
 extern void __cdecl F009ef059(void (__cdecl *f)(void));
 extern void __cdecl F00a7ae10(void);
 #pragma code_seg(".text$00460F80")
-G21Dir *__cdecl G21GetDir()
+G21Dir *__cdecl SC4GetCOMDirector()
 {
     if (!(DAT_00b21544 & 1)) {
         DAT_00b21544 |= 1;

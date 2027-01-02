@@ -36,10 +36,10 @@ struct Rend_00493A00 {
 struct Alloc { int cap; void* heap; char buf[0x28]; Inst_00493A00** FUN_0048ee50(uint n); };
 struct MM_00493A00 {
   char p0[0x14]; Rend_00493A00* f14; char p1[0xe4 - 0x18]; std::vector<Cmd_00493A00> defer; int ff0;
-  void FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv);
+  void DoOccupantHilighted(Occ_00493A00* o, uint oldv, uint newv);
 };
 #pragma code_seg(".text$00493A00")
-void MM_00493A00::FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv)
+void MM_00493A00::DoOccupantHilighted(Occ_00493A00* o, uint oldv, uint newv)
 {
   if (oldv != newv) {
     if (ff0) {

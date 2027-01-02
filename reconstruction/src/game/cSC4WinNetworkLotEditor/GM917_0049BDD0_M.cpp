@@ -39,11 +39,11 @@ struct Ed49 {
   void FUN_00483a20(int, int);
   char FUN_0047b700();
   char DoShowHelpUI_0047CB70(int);
-  void Popup(int x, int y);
+  void DoEditAreaMenu(int x, int y);
 };
 struct EdV49 { V64 V64 V16 V4 V4 virtual void Save2(int, int, int); V4 V1 V1 virtual void Refresh(); };
 #pragma code_seg(".text$0049BDD0")
-void Ed49::Popup(int x, int y)
+void Ed49::DoEditAreaMenu(int x, int y)
 {
     Vec49 v;
     v.b = 0;

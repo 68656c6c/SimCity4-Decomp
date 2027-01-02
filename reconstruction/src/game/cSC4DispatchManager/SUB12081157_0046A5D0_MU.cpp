@@ -14,10 +14,10 @@ struct V46_0046A5D0 {
 };
 struct G108C_0046A5D0_0046A5D0 {
     char unknown_0x00[0x40]; V46_0046A5D0 v;
-    void Unregister(G108Obj_0046A5D0_0046A5D0 *o);
+    void UnregisterDispatchSource(G108Obj_0046A5D0_0046A5D0 *o);
 };
 #pragma code_seg(".text$0046A5D0")
-void G108C_0046A5D0_0046A5D0::Unregister(G108Obj_0046A5D0_0046A5D0 *o)
+void G108C_0046A5D0_0046A5D0::UnregisterDispatchSource(G108Obj_0046A5D0_0046A5D0 *o)
 {
     for (RP46_0046A5D0 *it = v.begin(); it != v.end(); ++it)
         if (it->p == o) { v.erase(it); return; }

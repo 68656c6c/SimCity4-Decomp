@@ -15,10 +15,10 @@ unsigned __cdecl A13_GetProp1(unsigned id, int a, int m);
 __forceinline const int& A13_max(const int& x, const int& y) { return x < y ? y : x; }
 struct A13MM {
     char pad_u1[0x10]; A13RM* rm;
-    A13Inst* CreatePlaceHolder(A13Occ* o, int a2, int rot, int a4, bool c);
+    A13Inst* CreatePlaceHolderModelInstance(A13Occ* o, int a2, int rot, int a4, bool c);
 };
 #pragma code_seg(".text$0048F920")
-A13Inst* A13MM::CreatePlaceHolder(A13Occ* o, int a2, int rot, int a4, bool c)
+A13Inst* A13MM::CreatePlaceHolderModelInstance(A13Occ* o, int a2, int rot, int a4, bool c)
 {
     unsigned ids[5];
     A13Key key;

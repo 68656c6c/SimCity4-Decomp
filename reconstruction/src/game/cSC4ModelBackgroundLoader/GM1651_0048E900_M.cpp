@@ -3,7 +3,7 @@ typedef unsigned bool undefined;
 typedef int code(...);
  typedef unsigned short wchar_t;
 void __fastcall FUN_0048cf10(int arg1);
-char __fastcall FUN_0048e900(int arg1, int _edx, int *arg2);
+char __fastcall Init(int arg1, int _edx, int *arg2);
 uint FUN_0048e8f0(...);
 extern undefined DAT_00b43ca8;
 extern undefined DAT_00b43cc4;
@@ -27,7 +27,7 @@ void * __cdecl op_new48E(unsigned int);
 int __fastcall FUN_00496790_(void *);
 inline void Asg48(V0 *&d, V0 *s) { d = s; if (d) d->s1(); }
 #define G48(a) (*(V0 **)&DAT_##a)
-char __fastcall FUN_0048e900(int arg1, int _edx, int *arg2)
+char __fastcall Init(int arg1, int _edx, int *arg2)
 {
     if (*(char *)(arg1 + 4) != '\0')
     {

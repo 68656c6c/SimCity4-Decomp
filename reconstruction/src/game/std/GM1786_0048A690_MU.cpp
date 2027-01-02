@@ -11,10 +11,10 @@ extern HMap48_0048A690 g_HMap48_0048A690;   // 0xB216C8
 extern HSet48_0048A690 g_HSet48_0048A690;   // 0xB216DC
 struct HMgr_0048A690 {
     void FUN_0048a080_0048A690();
-    char Register(HCfg_0048A690 *c, char add);
+    char AddLotConfiguration(HCfg_0048A690 *c, char add);
 };
 #pragma code_seg(".text$0048A690")
-char HMgr_0048A690::Register(HCfg_0048A690 *c, char add)
+char HMgr_0048A690::AddLotConfiguration(HCfg_0048A690 *c, char add)
 {
     unsigned id = c->Id();
     HMap48_0048A690::iterator it = g_HMap48_0048A690.find(id);

@@ -76,7 +76,7 @@ public:
 class cSC4ModelMaker_00495D90
 {
 public:
-	void LoadVisibleModels();
+	void DoViewTranslationChange();
 private:
 	void RefocusBackgroundLoader_00495D90();                                           // 0x0048EAE0
 	void ChangeOccupantModel_00495D90(cISC4Occupant *occupant, int rotation, int zoom);   // 0x00495430
@@ -103,7 +103,7 @@ private:
 };
 
 #pragma code_seg(".text$00495D90")
-void cSC4ModelMaker_00495D90::LoadVisibleModels()
+void cSC4ModelMaker_00495D90::DoViewTranslationChange()
 {
 	if (field_0xc3)
 		return;

@@ -57,7 +57,7 @@ public:
 class cSC4WinLotConfigurationEditor_00484530
 {
 public:
-    void SetSpecialObject(int objectID, bool add);
+    void AddLotFoundation(int objectID, bool add);
 private:
     void UpdateTitle_00484530();                            // 0x0047F0B0
     char pad_0x00[0x12c];
@@ -67,7 +67,7 @@ private:
 };
 
 #pragma code_seg(".text$00484530")
-void cSC4WinLotConfigurationEditor_00484530::SetSpecialObject(int objectID, bool add)
+void cSC4WinLotConfigurationEditor_00484530::AddLotFoundation(int objectID, bool add)
 {
     for (int i = 0, count = mLot->mObjects.size(); i < count; ++i)
     {

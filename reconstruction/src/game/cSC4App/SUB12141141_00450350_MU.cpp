@@ -100,7 +100,7 @@ extern char G519Flag_00450350;
 #define G519SVCI_00450350(p, A, B, sz, C) { p = 0; if (!com->GetClassObject(A, B, &p)) { G519K_00450350* m = G519N_00450350(sz); G519Obj_00450350* o = m ? m->C() : 0; p = o ? (G519Obj_00450350*)((char*)o + 0x1c) : 0; p->AddRef(); } G519ADD_00450350(p) p->Release(); }
 #define G519NEW_00450350(p, sz, C) { G519K_00450350* m = G519N_00450350(sz); p = m ? m->C() : 0; p->AddRef(); G519ADD_00450350(p) p->Release(); }
 #pragma code_seg(".text$00450350")
-void __fastcall G519AddSystemServices_00450350(G519Home_00450350* self)
+void __fastcall AddSystemServices(G519Home_00450350* self)
 {
     void* tmp = 0;
     G519Framework_00450350* fw = RZGetFramework();

@@ -30,10 +30,10 @@ struct IV_0047E650 { unsigned* b; unsigned* e; unsigned* c; unsigned size() cons
 struct Obj_0047E650 { char unknown_0x00[0x28]; IV_0047E650 ids; };
 struct Ed_0047E650 {
     void *vt; Kid_0047E650* k;
-    void FUN_0047e650(Obj_0047E650* o);
+    void DoSetNetworkNodePathUI(Obj_0047E650* o);
 };
 #pragma code_seg(".text$0047E650")
-void Ed_0047E650::FUN_0047e650(Obj_0047E650* o)
+void Ed_0047E650::DoSetNetworkNodePathUI(Obj_0047E650* o)
 {
     long g = DAT_00b43dc8_0047E650;
     K3_0047E650 key;

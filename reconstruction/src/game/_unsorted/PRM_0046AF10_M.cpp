@@ -39,10 +39,10 @@ struct This990 {
   virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
   virtual Obj990* f15(unsigned);
   char pad_0x4[0x1c - 4]; Mgr990* m1c;
-  int Count(unsigned id);
+  int GetAvailablePylonCount(unsigned id);
 };
 #pragma code_seg(".text$0046AF10")
-int This990::Count(unsigned id)
+int This990::GetAvailablePylonCount(unsigned id)
 {
     int count = 0;
     Obj990* o = f15(id);

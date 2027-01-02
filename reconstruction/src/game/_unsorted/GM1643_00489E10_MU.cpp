@@ -29,9 +29,9 @@ struct LCMgr_00489E10 {
     virtual LotCfg_00489E10 *Get(unsigned);   // +0xa0
 };
 struct FootRect_00489E10 { float x, z, a, b; };
-struct LCOwner_00489E10 { char p[0x14]; LCMgr_00489E10 *mgr; void GetMaxFootprint(IdVec_00489E10 *ids, FootRect_00489E10 *out); };
+struct LCOwner_00489E10 { char p[0x14]; LCMgr_00489E10 *mgr; void GetMaxFootprintForBuildingFamilies(IdVec_00489E10 *ids, FootRect_00489E10 *out); };
 #pragma code_seg(".text$00489E10")
-void LCOwner_00489E10::GetMaxFootprint(IdVec_00489E10 *ids, FootRect_00489E10 *out)
+void LCOwner_00489E10::GetMaxFootprintForBuildingFamilies(IdVec_00489E10 *ids, FootRect_00489E10 *out)
 {
     LCMgr_00489E10 *m = mgr;
     out->a = 0;

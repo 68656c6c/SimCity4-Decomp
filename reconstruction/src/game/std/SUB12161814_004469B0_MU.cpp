@@ -31,7 +31,7 @@ public:
 	void GetVisibleRect(const float *area, SC4Rect<int32_t> &rect);   // 0x445E80
 	void GetChangedRectCells(std::vector<tCell> *cells, const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b);   // 0x4469B0
 	void UpdateAnimatableOccupants(tOccupantSet *occupants, int x, int z);   // 0x446420
-	void UpdateVisibleRect();
+	void UpdateVisibleOccupantSetRect();
 
 private:
 	char pad_0x00[0x28];
@@ -75,7 +75,7 @@ void cSC4AnimationCoordinator::GetChangedRectCells(std::vector<tCell> *cells, co
 #pragma code_seg()
 #pragma code_seg(".text$00446D20")
 // Starts and stops the animations of the occupants in the cells that came into view or left it.
-void cSC4AnimationCoordinator::UpdateVisibleRect()
+void cSC4AnimationCoordinator::UpdateVisibleOccupantSetRect()
 {
 	if (DAT_00b43dd8)
 	{

@@ -40,10 +40,10 @@ extern IMgr_0047ED90 *DAT_00b43d18_0047ED90;
 struct Chooser_0047ED90 {
     char pad_u1[4]; IWin_0047ED90 *m4;
     uint FUN_0049a7f0_0047ED90(); char FUN_0047d940_0047ED90(); char FUN_0047d9c0_0047ED90(uint);
-    void DoRequestDelete();
+    void DoRequestDeleteLotConfiguration();
 };
 #pragma code_seg(".text$0047ED90")
-void Chooser_0047ED90::DoRequestDelete()
+void Chooser_0047ED90::DoRequestDeleteLotConfiguration()
 {
     if (!FUN_0049a7f0_0047ED90())
     {

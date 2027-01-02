@@ -9,10 +9,10 @@ struct G113T_0048A3F0_0048A3F0 {
 };
 struct G113S_0048A3F0_0048A3F0 {
     char unknown_0x00[0x20]; G113T_0048A3F0_0048A3F0 t;
-    void Unreg(int key);
+    void UnregisterLotConfigurationFilter(int key);
 };
 #pragma code_seg(".text$0048A3F0")
-void G113S_0048A3F0_0048A3F0::Unreg(int key)
+void G113S_0048A3F0_0048A3F0::UnregisterLotConfigurationFilter(int key)
 {
     G113T_0048A3F0_0048A3F0 *tp = &t;
     G113N_0048A3F0_0048A3F0 *x;

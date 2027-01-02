@@ -13,7 +13,7 @@ struct G194O_0048C420 {
     virtual void o5();
     virtual G194X_0048C420 *S18();
 };
-void __cdecl FUN_00496670(G194O_0048C420 *o, int *a, int *b);
+void __cdecl GetOccupantOrientationAndState(G194O_0048C420 *o, int *a, int *b);
 struct G194_0048C420 {
     char unknown_0x00[0xc]; int f0c; int f10;
     unsigned F_0048c300(G194O_0048C420 *o, int a, int b, int c, int d, int e);
@@ -27,7 +27,7 @@ unsigned G194_0048C420::M(G194O_0048C420 *o)
     G194X_0048C420 *x = o->S18();
     l0 = 0; l1 = 0;
     *(char *)&c = x->S0c(0xe83a081d);
-    FUN_00496670(o, &l0, &l1);
+    GetOccupantOrientationAndState(o, &l0, &l1);
     unsigned r = F_0048c300(o, f0c, f10, l0, l1, c);
     if (r == 2) {
         int i = 4;

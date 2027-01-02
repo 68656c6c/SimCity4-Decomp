@@ -90,11 +90,11 @@ struct G603T_00491CD0 {
     G603Lk_00491CD0 *m68;
     int pad6c;
     G603Grid_00491CD0 *m70;
-    bool FUN_00491cd0(G603Rc_00491CD0 *r, bool flag);
+    bool DoTerrainHidingForCells(G603Rc_00491CD0 *r, bool flag);
 };
 
 #pragma code_seg(".text$00491CD0")
-bool G603T_00491CD0::FUN_00491cd0(G603Rc_00491CD0 *r, bool flag)
+bool G603T_00491CD0::DoTerrainHidingForCells(G603Rc_00491CD0 *r, bool flag)
 {
     if (flag)
     {

@@ -12,10 +12,10 @@ struct Mgr_00493750 {
     std::vector<Cmd_00493750> cmds;
     unsigned flag;
     bool Other(Obj_00493750 *o, int b);
-    void Destroyed(Obj_00493750 *o, int unused, int b);
+    void DoOccupantDestroyed(Obj_00493750 *o, int unused, int b);
 };
 #pragma code_seg(".text$00493750")
-void Mgr_00493750::Destroyed(Obj_00493750 *o, int unused, int b)
+void Mgr_00493750::DoOccupantDestroyed(Obj_00493750 *o, int unused, int b)
 {
     if (q->Check(b))
     {

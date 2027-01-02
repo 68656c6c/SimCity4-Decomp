@@ -29,10 +29,10 @@ struct C_46A_0046ACE0 {
     virtual X_46A_0046ACE0 *Find(int id); virtual void c16_0046ACE0(); virtual void c17_0046ACE0(); virtual Ref_46A_0046ACE0 *GetCur_0046ACE0(); virtual void SetCur_0046ACE0(Ref_46A_0046ACE0 *r);
     char pad_0x4[0x18 - 4]; Q_46A_0046ACE0 *m18; char pad_0x1c[0x28 - 0x1c]; M28_46A_0046ACE0 *m28; char pad_0x2c[0x3c - 0x2c]; int f3c;
     void F_0046aa20_0046ACE0(X_46A_0046ACE0 *x, Ref_46A_0046ACE0 *r);
-    bool Remove(E_46A_0046ACE0 *e);
+    bool EndDispatch(E_46A_0046ACE0 *e);
 };
 #pragma code_seg(".text$0046ACE0")
-bool C_46A_0046ACE0::Remove(E_46A_0046ACE0 *e)
+bool C_46A_0046ACE0::EndDispatch(E_46A_0046ACE0 *e)
 {
     e->b10 = false;
     X_46A_0046ACE0 *x = Find(e->id);

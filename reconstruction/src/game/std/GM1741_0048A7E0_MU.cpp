@@ -8,10 +8,10 @@ struct Auto_48A_0048A7E0_0048A7E0 {
 };
 extern std::hash_map<unsigned long, Auto_48A_0048A7E0_0048A7E0 *> g_autos_B216C8_0048A7E0_0048A7E0;
 struct Mgr_48A_0048A7E0_0048A7E0 {
-    int Collect(Set48A_0048A7E0_0048A7E0 *out, int what);
+    int GetLotConfigurationsByFamily(Set48A_0048A7E0_0048A7E0 *out, int what);
 };
 #pragma code_seg(".text$0048A7E0")
-int Mgr_48A_0048A7E0_0048A7E0::Collect(Set48A_0048A7E0_0048A7E0 *out, int what)
+int Mgr_48A_0048A7E0_0048A7E0::GetLotConfigurationsByFamily(Set48A_0048A7E0_0048A7E0 *out, int what)
 {
     int n = 0;
     for (std::hash_map<unsigned long, Auto_48A_0048A7E0_0048A7E0 *>::iterator it = g_autos_B216C8_0048A7E0_0048A7E0.begin(); it != g_autos_B216C8_0048A7E0_0048A7E0.end(); ++it) {

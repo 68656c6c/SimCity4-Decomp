@@ -8,10 +8,10 @@ struct G200C_00489AA0_00489AA0 {
     virtual std::vector<G200E_00489AA0_00489AA0> *Objs();
 };
 struct G200_00489AA0_00489AA0 {
-    static bool __stdcall Has(G200C_00489AA0_00489AA0 *cfg, unsigned id, G200E_00489AA0_00489AA0 **out);
+    static bool __stdcall LotConfigurationHasBuildingFamily(G200C_00489AA0_00489AA0 *cfg, unsigned id, G200E_00489AA0_00489AA0 **out);
 };
 #pragma code_seg(".text$00489AA0")
-bool __stdcall G200_00489AA0_00489AA0::Has(G200C_00489AA0_00489AA0 *cfg, unsigned id, G200E_00489AA0_00489AA0 **out)
+bool __stdcall G200_00489AA0_00489AA0::LotConfigurationHasBuildingFamily(G200C_00489AA0_00489AA0 *cfg, unsigned id, G200E_00489AA0_00489AA0 **out)
 {
     if (out)
         *out = 0;

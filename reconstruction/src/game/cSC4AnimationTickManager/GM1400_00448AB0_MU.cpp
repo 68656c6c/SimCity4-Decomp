@@ -8,9 +8,9 @@ struct S8ab0_00448AB0 {
 struct Res8ab0_00448AB0 { void* cur; void* ht; bool ok; };
 struct H8ab0_00448AB0 { int a, b, c, d; unsigned n; void Resize(unsigned); void* Insert(Res8ab0_00448AB0* out, void** v); };
 bool __cdecl FUN_005d9730_00448AB0(S8ab0_00448AB0*, unsigned, void**, int);
-struct C8ab0_00448AB0 { char unknown_0x00[0xc0]; H8ab0_00448AB0 h[1]; bool Load(S8ab0_00448AB0* s); };
+struct C8ab0_00448AB0 { char unknown_0x00[0xc0]; H8ab0_00448AB0 h[1]; bool Read(S8ab0_00448AB0* s); };
 #pragma code_seg(".text$00448AB0")
-bool C8ab0_00448AB0::Load(S8ab0_00448AB0* s)
+bool C8ab0_00448AB0::Read(S8ab0_00448AB0* s)
 {
     unsigned short ver;
     s->R16(&ver);

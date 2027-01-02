@@ -2,9 +2,9 @@ struct G102AB_Obj_0048C0A0_0048C0A0 { virtual void vfn_0x0(); virtual void vfn_0
 struct G102AB_Svc_0048C0A0_0048C0A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();  virtual void Send(int a, G102AB_Obj_0048C0A0_0048C0A0* o, int b); };
 struct G102AB_Msg_0048C0A0_0048C0A0 { int type; int id; int val; };
 G102AB_Svc_0048C0A0_0048C0A0* G102AB_Get913c46_0048C0A0();
-struct G102AB_0048C0A0_0048C0A0 { bool DoMsg(G102AB_Obj_0048C0A0_0048C0A0* o, G102AB_Msg_0048C0A0_0048C0A0* m); };
+struct G102AB_0048C0A0_0048C0A0 { bool DoMessage(G102AB_Obj_0048C0A0_0048C0A0* o, G102AB_Msg_0048C0A0_0048C0A0* m); };
 #pragma code_seg(".text$0048C0A0")
-bool G102AB_0048C0A0_0048C0A0::DoMsg(G102AB_Obj_0048C0A0_0048C0A0* o, G102AB_Msg_0048C0A0_0048C0A0* m) {
+bool G102AB_0048C0A0_0048C0A0::DoMessage(G102AB_Obj_0048C0A0_0048C0A0* o, G102AB_Msg_0048C0A0_0048C0A0* m) {
     if (o->Id() == 0x2a5cfb2c && m->type == 3 && m->id == 0x287259f6) {
         int v = m->val;
         G102AB_Svc_0048C0A0_0048C0A0* s = G102AB_Get913c46_0048C0A0();

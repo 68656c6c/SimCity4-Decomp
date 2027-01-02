@@ -135,7 +135,7 @@ bool KeysEqual_00495430(const ResourceKey_00495430 &a, const ResourceKey_0049543
 class cSC4ModelMaker_00495430
 {
 public:
-	void UpdateResourcesForOccupant(cISC4Occupant *occupant, int zoom, int rotation);
+	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation);
 	void LoadModel_00495430(cISC4Occupant *occupant, int zoom, int rotation, uint32_t type, int flags);   // 0x00494390
 	void UnloadModel_00495430(cISC4Occupant *occupant, uint32_t type);                                    // 0x00493340
 	int ZoomFromMask_00495430(uint32_t mask);                                                             // 0x0048EA00
@@ -146,7 +146,7 @@ public:
 };
 
 #pragma code_seg(".text$00495430")
-void cSC4ModelMaker_00495430::UpdateResourcesForOccupant(cISC4Occupant *occupant, int zoom, int rotation)
+void cSC4ModelMaker_00495430::LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation)
 {
 	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	uint32_t zoomMask = 1 << zoom;

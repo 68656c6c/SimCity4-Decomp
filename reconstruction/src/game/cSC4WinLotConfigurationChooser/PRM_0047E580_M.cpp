@@ -4,7 +4,7 @@ extern G320I_0047E580 *g320_b43d18;
 int __cdecl G320h_0049A7F0();
 struct G320R_0047E580 { int a, b, c; };
 #pragma code_seg(".text$0047E580")
-bool __stdcall G320_0047E580(G320R_0047E580 *r)
+bool __stdcall GetSelectedLotConfigurationKey(G320R_0047E580 *r)
 {
     int k = G320h_0049A7F0();
     if (k && g320_b43d18)
