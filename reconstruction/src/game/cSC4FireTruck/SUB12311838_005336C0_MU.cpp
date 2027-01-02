@@ -1,10 +1,10 @@
 // cSC4FireTruck::SetDispatchState: once the truck has arrived, a fire crew gets out when there is a fire or a toxic spill to fight;
-// for the way back a new crew is made and sent to work at once; in every other state the crew is taken away.
+// when its route is blocked, a new crew is made and sent to work at once; in every other state the crew is taken away.
 // Names from the Mac symbols; the parameter types of the helpers and the names of the locals are inferred.
-#include "cISC4Automaton.h"
 #include "cISC4AutomataManager.h"
 #include "cISC4City.h"
 #include "cRZAutoRefCount.h"
+#include "cSC4EmergencyVehicle.h"
 
 class cSC4FireTruck;
 
@@ -23,21 +23,15 @@ public:
 
 extern cISC4City *DAT_00b43cec_005336C0;
 
-class cSC4EmergencyVehicle : public cISC4Automaton
-{
-public:
-	void SetDispatchState(uint32_t state);
-	char pad_0x004[0x2e0 - 0x4];
-};
-
 class cSC4FireTruck : public cSC4EmergencyVehicle
 {
 public:
-	void SetDispatchState(uint32_t state);
+	virtual void SetDispatchState(uint32_t state);
 	void GetFireCount(int32_t &count, int32_t &total);
 	void GetToxicSpillCount(int32_t &count, int32_t &total);
 	void CreateFireCrew();
 	void ReleaseFireCrew();
+	char pad_0x2d8[0x2e0 - 0x2d8];
 	cRZAutoRefCount<cSC4SimFireCrew> fireCrew;      // +0x2e0
 };
 
@@ -51,7 +45,7 @@ void cSC4FireTruck::SetDispatchState(uint32_t state)
 	bool releaseCrew = false;
 	switch (GetDispatchState())
 	{
-	case 5:
+	case cISC4DispatchManager::kDispatchHandlingEvent:
 	{
 		ReleaseFireCrew();
 		int32_t fireTotal;
@@ -62,12 +56,13 @@ void cSC4FireTruck::SetDispatchState(uint32_t state)
 		{
 			int32_t spillTotal, count;
 			GetToxicSpillCount(count, spillTotal);
+			// GetBehavior() gives the number of the state (0x00509920), its declared result type is wrong
 			if (fireTotal > 0 || spillTotal > 0 || reinterpret_cast<uint32_t>(GetBehavior()) == 0x10)
 				CreateFireCrew();
 		}
 		break;
 	}
-	case 1:
+	case cISC4DispatchManager::kDispatchRouteBlocked:
 		ReleaseFireCrew();
 		fireCrew = new cSC4SimFireCrew(this);
 		DAT_00b43cec_005336C0->GetPedestrianManager()->AddAutomaton(reinterpret_cast<cISC4Automaton *>(fireCrew.p));

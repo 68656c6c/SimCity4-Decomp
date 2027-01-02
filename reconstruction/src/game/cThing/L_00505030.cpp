@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing
-{
-    uint8_t pad0[0x2ca];
-    uint16_t field;
-    uint16_t GetCallNumber();
-};
+#include "cSC4EmergencyVehicle.h"
 
 #pragma code_seg(".text$00505030")
-uint16_t cThing::GetCallNumber()
+uint16_t cSC4EmergencyVehicle::GetCallNumber() const
 {
-    return field;
+	return callNumber;
 }
 #pragma code_seg()
