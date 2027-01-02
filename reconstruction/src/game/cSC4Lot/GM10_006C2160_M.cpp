@@ -1,4 +1,8 @@
-struct H5 { char unknown_0x00[0x7f]; unsigned char b; bool HasCapacity(); };
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006C2160")
-bool H5::HasCapacity() { return b >= 2 && b < 4; }
+bool cSC4Lot::HasCapacity() const
+{
+	return mState >= kStateConstruction && mState < kStateAbandoned;
+}
 #pragma code_seg()

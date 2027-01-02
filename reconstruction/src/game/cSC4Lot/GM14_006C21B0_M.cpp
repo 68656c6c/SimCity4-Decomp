@@ -1,5 +1,8 @@
-struct G14Lot { char unknown_0x00[0x79]; unsigned char a:4; unsigned char b:1; unsigned char c:3;
- unsigned char GetHasPower(); };
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006C21B0")
-unsigned char G14Lot::GetHasPower() { return b; }
+bool cSC4Lot::GetHasPower() const
+{
+	return (mFlags & kFlagHasPower) ? true : false;
+}
 #pragma code_seg()

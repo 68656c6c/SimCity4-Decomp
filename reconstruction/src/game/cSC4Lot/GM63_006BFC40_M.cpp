@@ -1,17 +1,11 @@
-struct G63Z_006BFC40 {
-	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
-	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
-	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
-	virtual unsigned char Q(unsigned a, unsigned b);
-};
-extern G63Z_006BFC40 *DAT_00b43d14;
-struct cSC4Lot_006BFC40 {
-	char unknown_0x00[0x7a]; unsigned char a, b; char unknown_0x7c[5]; unsigned char r;
-	void UpdateZoneType();
-};
+#include "cSC4Lot.h"
+#include "cISC4ZoneManager.h"
+
+extern cISC4ZoneManager *DAT_00b43d14;
+
 #pragma code_seg(".text$006BFC40")
-void cSC4Lot_006BFC40::UpdateZoneType()
+void cSC4Lot::UpdateZoneType()
 {
-	r = DAT_00b43d14->Q(a, b);
+	mZoneType = DAT_00b43d14->GetZoneType(mLocationX, mLocationZ);
 }
 #pragma code_seg()
