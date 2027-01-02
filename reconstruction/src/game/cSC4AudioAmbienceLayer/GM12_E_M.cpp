@@ -1,5 +1,6 @@
 #include "cIGZOStream.h"
 #include "cISC4Occupant.h"
+#include "cSC4ProtectionSimulator.h"
 #include "SC4LoadSave.h"
 
 struct gm12PF { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
@@ -16,10 +17,18 @@ void RZSTLFree(void *block);
 #pragma code_seg(".text$004E6240")
 bool gm12AL::RemoveAmbienceLoop(int v) { gm12LN *h = head; for (gm12LN *n = h->next; n != h; n = n->next) { if (n->val == v) { gm12LN *nx = n->next; gm12LN *pv = n->prev; pv->next = nx; nx->prev = pv; RZSTLFree(n); return true; } } return false; }
 
-struct gm12PS { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void Disp(int, int, int, int *);
- char pad_0x4[0x7c - 4]; gm12LN *list; int GetMaxPossibleDispatchCount(); };
 #pragma code_seg(".text$006F5B00")
-int gm12PS::GetMaxPossibleDispatchCount() { int total = 0; int out = 0; for (gm12LN *n = list->next; n != list; n = n->next) { Disp(n->val, 0, 0, &out); total += out; } return total; }
+uint32_t cSC4ProtectionSimulator::GetMaxPossibleDispatchCount()
+{
+	uint32_t total = 0;
+	uint32_t count = 0;
+	for (SC4OccupantList::iterator it = stations.begin(); it != stations.end(); ++it)
+	{
+		GetDispatchesAtStation(*it, 0, 0, &count);
+		total += count;
+	}
+	return total;
+}
 
 #pragma code_seg(".text$005DAFF0")
 cIGZOStream &operator<<(cIGZOStream &stream, const SC4OccupantList &occupants)

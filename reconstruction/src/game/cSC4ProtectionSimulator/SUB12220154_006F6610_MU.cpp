@@ -1,149 +1,67 @@
-#include <list>
-#include <vector>
 #include <algorithm>
+#include <vector>
+#include "cISC4BudgetSimulator.h"
+#include "cISC4DepartmentBudget.h"
 #include "cISC4Occupant.h"
-#include "SC4Percentage.h"
-// List allocator on the game's allocator service (allocate = 00413DD0, not inlined here).
-template <class T> struct ServiceAllocator_006F6610 {
-    typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-    typedef T &reference; typedef const T &const_reference;
-    typedef size_t size_type; typedef ptrdiff_t difference_type;
-    template <class U> struct rebind { typedef ServiceAllocator_006F6610<U> other; };
-    ServiceAllocator_006F6610() {}
-    ServiceAllocator_006F6610(const ServiceAllocator_006F6610 &) {}
-    template <class U> ServiceAllocator_006F6610(const ServiceAllocator_006F6610<U> &) {}
-    T *allocate(size_t count, const void *hint = 0);
-    void deallocate(T *block, size_t count);
-    size_t max_size() const { return size_t(-1) / sizeof(T); }
-    void construct(T *place, const T &value) { new (place) T(value); }
-    void destroy(T *place) { place->~T(); }
-};
-template <class T, class U> inline bool operator==(const ServiceAllocator_006F6610<T> &, const ServiceAllocator_006F6610<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ServiceAllocator_006F6610<T> &, const ServiceAllocator_006F6610<U> &) { return false; }
-struct ProtectionInfo_006F6610 { float x; float z; float radius; int peak; int edge; int field_0x14; };
-struct ModelKey_006F6610 { int instance; int field_0x04[6]; SC4Percentage variant; };
-class cISCPropertyHolder;
-#define SLOT_006F6610(n) virtual void vfn_##n();
-#define SLOTS4_006F6610(n) SLOT_006F6610(n##0) SLOT_006F6610(n##1) SLOT_006F6610(n##2) SLOT_006F6610(n##3)
-#define SLOTS16_006F6610(n) SLOTS4_006F6610(n##0) SLOTS4_006F6610(n##1) SLOTS4_006F6610(n##2) SLOTS4_006F6610(n##3)
-class cIOverlay_006F6610 { public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual void Attach(cISCPropertyHolder *model, int property); };
-class cIOverlayManager_006F6610
+#include "cSC4ProtectionSimulator.h"
+
+// The body of 0x006F6110, which cl has expanded in the function below.
+inline void cSC4ProtectionSimulator::UpdateBothGridsByPosition(float x, float z, float radius)
 {
-public:
-	SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOTS4_006F6610(c) SLOTS4_006F6610(d) virtual cIOverlay_006F6610 *GetOverlay(int instance);
-	SLOTS16_006F6610(e) SLOTS4_006F6610(f) SLOT_006F6610(g0) SLOT_006F6610(g1) virtual bool GetModelKey(cISCPropertyHolder *model, int property, ModelKey_006F6610 *key);
-};
-class cISimGrid_006F6610
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual float GetCellsPerMeter(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void WorldToCell(float x, float z, int *cellX, int *cellZ);
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual int GetData();
-};
-class cIResultGrid_006F6610 { public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual int GetData(); };
-class cIStationInfo_006F6610 { public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void GetVehicleSlots_006F6610(cISC4Occupant *station, int kind, unsigned *first, unsigned *count); };
-class cProtectionBase_006F6610
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void ProtectionSetStationAvailabilityFlags_006F6610(cISC4Occupant *station, unsigned mask);
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool ProtectionGetStationEffect_006F6610(cISC4Occupant *station, ProtectionInfo_006F6610 *info);
-	virtual void ProtectionSetStationBaseCallNumber_006F6610(cISC4Occupant *station, unsigned first);
-};
-class cSC4ProtectionSimulator_006F6610 : public cProtectionBase_006F6610, public cIStationInfo_006F6610
-{
-public:
-	char pad_0x08[0x64];
-	cIOverlayManager_006F6610 *overlays;                 // 0x6c
-	char pad_0x70[8];
-	cISimGrid_006F6610 *grid;                            // 0x78
-	cIResultGrid_006F6610 *result;                       // 0x7c
-	std::list<cISC4Occupant *, ServiceAllocator_006F6610<cISC4Occupant *> > stations;        // 0x80
-	char pad_0x84[0x20];
-	unsigned vehicleCount;                      // 0xa4
-	int overlayProperty;                        // 0xa8
-	void UpdateUnadjustedProtectionGrid_006F6610();                                           // 0x6F5C30
-	void UpdateProtectionGrid_006F6610(int cellX, int cellZ, int radius, int result, int source);  // 0x6F5EB0
-	void UpdateBothGridsByPosition(float x, float z, float radius);                     // 0x6F6110
-	void AddStation(cISC4Occupant *station);
-};
-inline void cSC4ProtectionSimulator_006F6610::UpdateBothGridsByPosition(float x, float z, float radius)
-{
-	int cellX, cellZ;
-	grid->WorldToCell(x, z, &cellX, &cellZ);
-	int cellRadius = (int)(grid->GetCellsPerMeter() * radius);
-	UpdateUnadjustedProtectionGrid_006F6610();
-	UpdateProtectionGrid_006F6610(cellX, cellZ, cellRadius, result->GetData(), grid->GetData());
+	int32_t tractX, tractZ;
+	protectionGrid->PositionToTract(x, z, tractX, tractZ);
+	int32_t tractRadius = (int32_t)(protectionGrid->GetOneOverTractWidthX() * radius);
+	UpdateUnadjustedProtectionGrid();
+	CalculateAndWriteAdjustedGridDataByCell(tractX, tractZ, tractRadius, unadjustedGrid->GetGridData(), protectionGrid->GetGridData());
 }
+
 #pragma code_seg(".text$006F6610")
-void cSC4ProtectionSimulator_006F6610::AddStation(cISC4Occupant *station)
+void cSC4ProtectionSimulator::DoOccupantInserted(cISC4Occupant *station)
 {
-	ProtectionInfo_006F6610 info;
-	if (station->GetType() == 0x278128a0 && ProtectionGetStationEffect_006F6610(station, &info))
+	ProtectionEffect effect;
+	if (station->GetType() == 0x278128a0 && ProtectionGetStationEffect(station, &effect))
 	{
 		station->AddRef();
 		stations.push_back(station);
-		unsigned slotCount;
-		GetVehicleSlots_006F6610(station, 0, 0, &slotCount);
-		ProtectionSetStationAvailabilityFlags_006F6610(station, (1 << slotCount) - 1);
-		std::vector<bool> used;
-		used.resize(vehicleCount);
-		for (std::list<cISC4Occupant *, ServiceAllocator_006F6610<cISC4Occupant *> >::iterator it = stations.begin(); it != stations.end(); ++it)
+		uint32_t count;
+		GetDispatchesAtStation(station, 0, 0, &count);
+		ProtectionSetStationAvailabilityFlags(station, (1 << count) - 1);
+		std::vector<bool> isUsed;
+		isUsed.resize(nextCallNumber);
+		for (SC4OccupantList::iterator it = stations.begin(); it != stations.end(); ++it)
 		{
 			if (*it != station)
 			{
-				unsigned firstUsed, usedCount;
-				GetVehicleSlots_006F6610(*it, 0, &firstUsed, &usedCount);
-				for (unsigned i = 0; i < usedCount; i++)
-					used[firstUsed + i] = true;
+				uint32_t firstUsed, usedCount;
+				GetDispatchesAtStation(*it, 0, &firstUsed, &usedCount);
+				for (uint32_t i = 0; i < usedCount; i++)
+					isUsed[firstUsed + i] = true;
 			}
 		}
-		unsigned first = 1;
-		while (first < vehicleCount)
+		// The first gap in the call numbers that is big enough
+		uint32_t first = 1;
+		while (first < nextCallNumber)
 		{
-			unsigned j;
-			for (j = 0; j < slotCount; j++)
+			uint32_t i;
+			for (i = 0; i < count; i++)
 			{
-				if (used[first + j])
+				if (isUsed[first + i])
 					break;
 			}
-			if (j >= slotCount)
+			if (i >= count)
 				break;
-			first += j + 1;
+			first += i + 1;
 		}
-		ProtectionSetStationBaseCallNumber_006F6610(station, first);
-		vehicleCount = std::max(vehicleCount, first + slotCount);
-		ModelKey_006F6610 key;
-		if (overlays->GetModelKey(station->AsPropertyHolder(), overlayProperty, &key))
+		ProtectionSetStationBaseCallNumber(station, first);
+		nextCallNumber = std::max(nextCallNumber, first + count);
+		cISC4BudgetSimulator::BudgetItem item;
+		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), budgetPurpose, item))
 		{
-			cIOverlay_006F6610 *overlay = overlays->GetOverlay(key.instance);
-			if (overlay)
-				overlay->Attach(station->AsPropertyHolder(), overlayProperty);
+			cISC4DepartmentBudget *department = budgetSimulator->GetDepartmentBudget(item.department);
+			if (department)
+				department->AddLocallyFundedObject(station->AsPropertyHolder(), budgetPurpose);
 		}
-		UpdateBothGridsByPosition(info.x, info.z, info.radius);
+		UpdateBothGridsByPosition(effect.x, effect.z, effect.radius);
 	}
 }
 #pragma code_seg()

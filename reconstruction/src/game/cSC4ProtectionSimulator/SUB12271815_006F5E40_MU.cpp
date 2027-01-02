@@ -1,23 +1,17 @@
+#include "cSC4ProtectionSimulator.h"
+
 // Returns the clamped value it writes: caller 006F6A70 keeps the result of this call.
-#include <vector>
-class cSC4ProtectionSimulator_006F5E40
-{
-public:
-	char pad_0x00[0x98];
-	float field_0x98;   // scale of the input values
-	int CalculateAndWriteAdjustedGridDataByCell(int x, int z, const std::vector<std::vector<short> > &input, std::vector<std::vector<unsigned char> > &output);
-};
 #pragma code_seg(".text$006F5E40")
-int cSC4ProtectionSimulator_006F5E40::CalculateAndWriteAdjustedGridDataByCell(int x, int z, const std::vector<std::vector<short> > &input, std::vector<std::vector<unsigned char> > &output)
+int cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell(int32_t tractX, int32_t tractZ, const std::vector<std::vector<int16_t> > &unadjusted, std::vector<std::vector<uint8_t> > &adjusted)
 {
 	// 1.5 * 2^23 leaves the rounded integer in the low bits of the float
-	float scaled = input[x][z] * field_0x98 + 12582912.0f;
+	float scaled = unadjusted[tractX][tractZ] * adjustment + 12582912.0f;
 	int value = *reinterpret_cast<int *>(&scaled) - 0x4b400000;
 	if (value > 255)
 		value = 255;
 	else if (value < 0)
 		value = 0;
-	output[x][z] = static_cast<unsigned char>(value);
+	adjusted[tractX][tractZ] = static_cast<uint8_t>(value);
 	return value;
 }
 #pragma code_seg()

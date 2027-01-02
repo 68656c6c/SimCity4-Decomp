@@ -1,91 +1,64 @@
-#include <list>
-struct Grid_6F5C30_006F5C30;
-void FUN_005e4500_6F5C30_006F5C30(Grid_6F5C30_006F5C30 *g, int w, int h, int cx, int cz, float rad, float peak, float edge);
-void *G20NewArray_6F5C30_006F5C30(unsigned n);
-void G84L_DelArr_6F5C30_006F5C30(void *p);
-struct SimGrid_6F5C30_006F5C30 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual int GetWidth(); virtual int GetHeight(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual float GetCellSize();
-        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-        virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-        virtual Grid_6F5C30_006F5C30 *GetData(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void Fill(int);
+#include "cSC4ProtectionSimulator.h"
+
+void AddRadiusEffect(std::vector<std::vector<int16_t> > &tracts, int32_t tractCountX, int32_t tractCountZ, int32_t tractX, int32_t tractZ, float radius, float strength, float strengthAtEdge);   // 0x005E4500, in cSC4MapUtilities on the Mac
+void *G20NewArray_006F5C30(unsigned n);     // 0x005E55E0
+void G84L_DelArr_006F5C30(void *p);         // 0x005E5620
+extern cISC4DispatchManager *gDispatchManager_00B43D04;
+template <class T> struct TmpArray_006F5C30 {
+	unsigned capacity;
+	T *heap;
+	T buf[64];
+	__forceinline TmpArray_006F5C30() : capacity(0xffffffff), heap(0) {}
+	__forceinline T *Get(unsigned n) {
+		if (capacity == 0xffffffff) {
+			capacity = n;
+			if (n < 64)
+				return buf;
+			heap = (T *)G20NewArray_006F5C30(n * sizeof(T));
+			return heap;
+		}
+		return (T *)G20NewArray_006F5C30(n * sizeof(T));
+	}
+	__forceinline ~TmpArray_006F5C30() {
+		if (capacity != 0xffffffff && heap)
+			G84L_DelArr_006F5C30(heap);
+	}
 };
-struct ProtInfo_6F5C30_006F5C30 { float x; float z; float radius; int peak; int edge; int pad; };
-struct LotRec_6F5C30_006F5C30 { char unknown_0x00[0x10]; bool valid; float x; float y; float z; unsigned type; char unknown_0x24[8]; };
-struct LotMgr_6F5C30_006F5C30 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual bool GetLot(unsigned id, LotRec_6F5C30_006F5C30 *rec);
-    virtual unsigned GetCount(unsigned kind);
-    virtual void GetLots(unsigned kind, unsigned *out, unsigned *count);
-};
-extern LotMgr_6F5C30_006F5C30 *g_lotMgr_b43d04_6F5C30_006F5C30;
-template <class T> struct TmpArray_6F5C30_006F5C30 {
-    unsigned cap_006F5C30;
-    T *heap;
-    T buf[64];
-    __forceinline TmpArray_6F5C30_006F5C30() : cap_006F5C30(0xffffffff), heap(0) {}
-    __forceinline T *Get(unsigned n) {
-        if (cap_006F5C30 == 0xffffffff) {
-            cap_006F5C30 = n;
-            if (n < 64)
-                return buf;
-            heap = (T *)G20NewArray_6F5C30_006F5C30(n * sizeof(T));
-            return heap;
-        }
-        return (T *)G20NewArray_6F5C30_006F5C30(n * sizeof(T));
-    }
-    __forceinline ~TmpArray_6F5C30_006F5C30() {
-        if (cap_006F5C30 != 0xffffffff && heap)
-            G84L_DelArr_6F5C30_006F5C30(heap);
-    }
-};
-class cSC4ProtectionSimulator_6F5C30_006F5C30 {
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void GetInfoForType_006F5C30(unsigned type, ProtInfo_6F5C30_006F5C30 *info);
-    virtual unsigned GetLotKind_006F5C30();
-    virtual void GetInfoForBuilding_006F5C30(void *b, ProtInfo_6F5C30_006F5C30 *info);
-    char unknown_0x04[0x78];
-    SimGrid_6F5C30_006F5C30 *grid;
-    std::list<void *> buildings;
-    void UpdateUnadjustedProtectionGrid();
-};
+
 #pragma code_seg(".text$006F5C30")
-void cSC4ProtectionSimulator_6F5C30_006F5C30::UpdateUnadjustedProtectionGrid()
+void cSC4ProtectionSimulator::UpdateUnadjustedProtectionGrid()
 {
-    float scale = grid->GetCellSize();
-    int w = grid->GetWidth();
-    int h = grid->GetHeight();
-    grid->Fill(0);
-    Grid_6F5C30_006F5C30 *data = grid->GetData();
-    ProtInfo_6F5C30_006F5C30 info;
-    for (std::list<void *>::iterator it = buildings.begin(); it != buildings.end(); ++it) {
-        GetInfoForBuilding_006F5C30(*it, &info);
-        FUN_005e4500_6F5C30_006F5C30(data, w, h, (int)(info.x * scale), (int)(info.z * scale), info.radius * scale, (float)info.peak, (float)info.edge);
-    }
-    LotMgr_6F5C30_006F5C30 *mgr = g_lotMgr_b43d04_6F5C30_006F5C30;
-    if (mgr) {
-        TmpArray_6F5C30_006F5C30<unsigned> arr;
-        unsigned kind = GetLotKind_006F5C30();
-        unsigned count = mgr->GetCount(kind);
-        unsigned *ids = arr.Get(count);
-        if (count > 0) {
-            mgr->GetLots(kind, ids, &count);
-            for (unsigned i = 0; i < count; i++) {
-                LotRec_6F5C30_006F5C30 rec;
-                if (mgr->GetLot(ids[i], &rec) && rec.valid) {
-                    GetInfoForType_006F5C30(rec.type, &info);
-                    FUN_005e4500_6F5C30_006F5C30(data, w, h, (int)(rec.x * scale), (int)(rec.z * scale), info.radius * scale, (float)info.peak, (float)info.edge);
-                }
-            }
-        }
-    }
+	float scale = unadjustedGrid->GetOneOverTractWidthX();
+	int32_t tractCountX = unadjustedGrid->GetTractCountX();
+	int32_t tractCountZ = unadjustedGrid->GetTractCountZ();
+	unadjustedGrid->SetTractValues(0);
+	std::vector<std::vector<int16_t> > &tracts = unadjustedGrid->GetGridData();
+	ProtectionEffect effect;
+	for (SC4OccupantList::iterator it = stations.begin(); it != stations.end(); ++it)
+	{
+		ProtectionGetStationEffect(*it, &effect);
+		AddRadiusEffect(tracts, tractCountX, tractCountZ, (int32_t)(effect.x * scale), (int32_t)(effect.z * scale), effect.radius * scale, (float)effect.strength, (float)effect.strengthAtEdge);
+	}
+	cISC4DispatchManager *dispatchManager = gDispatchManager_00B43D04;
+	if (dispatchManager)
+	{
+		TmpArray_006F5C30<uint32_t> buffer;
+		uint32_t dispatchType = ProtectionGetDispatchType();
+		uint32_t count = dispatchManager->GetDispatchCount(dispatchType);
+		uint32_t *dispatchIDs = buffer.Get(count);
+		if (count > 0)
+		{
+			dispatchManager->GetDispatchIDArray(dispatchType, dispatchIDs, count);
+			for (uint32_t i = 0; i < count; i++)
+			{
+				cISC4DispatchManager::DispatchInfo info;
+				if (dispatchManager->GetDispatchInfo(dispatchIDs[i], info) && info.isActive)
+				{
+					ProtectionGetDispatchEffect(info.station, &effect);
+					AddRadiusEffect(tracts, tractCountX, tractCountZ, (int32_t)(info.position.x * scale), (int32_t)(info.position.z * scale), effect.radius * scale, (float)effect.strength, (float)effect.strengthAtEdge);
+				}
+			}
+		}
+	}
 }
 #pragma code_seg()

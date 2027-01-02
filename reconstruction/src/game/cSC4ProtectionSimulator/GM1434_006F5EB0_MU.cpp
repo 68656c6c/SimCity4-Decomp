@@ -1,68 +1,33 @@
-struct G705_006F5EB0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual int W(); virtual int H(); };
-struct P705_006F5EB0 { char pad_u1[0x78]; G705_006F5EB0* grid; char pad_0x7c[0x98 - 0x7c]; float scale; void Calc(int, int, int, char**, char**); };
-#define CELL705(i) \
-    { \
-        int t = *(short*)(*(char**)(*src + off) + (y + i) * 2); \
-        float f = (float)t * scale + 12582912.0f; \
-        int v = *(int*)&f - 0x4b400000; \
-        if (v > 255) v = 255; \
-        else if (v < 0) v = 0; \
-        *(char*)(*(char**)(*dst + off) + y + i) = (char)v; \
-    }
+#include "cSC4ProtectionSimulator.h"
+
 #pragma code_seg(".text$006F5EB0")
-void P705_006F5EB0::Calc(int x, int y0, int r, char** src, char** dst)
+void cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell(int32_t tractX, int32_t tractZ, int32_t radius, const std::vector<std::vector<int16_t> > &unadjusted, std::vector<std::vector<uint8_t> > &adjusted)
 {
-    int xmin = x - r;
-    int ymin = y0 - r;
-    int ymax = y0 + r;
-    int xmax = x + r;
-    if (xmin < 0)
-    {
-        xmin = 0;
-    }
-    if (ymin < 0)
-    {
-        ymin = 0;
-    }
-    if (xmax > grid->W() - 1)
-    {
-        xmax = grid->W() - 1;
-    }
-    if (ymax > grid->H() - 1)
-    {
-        ymax = grid->H() - 1;
-    }
-    for (int i = xmin; i <= xmax; i++)
-    {
-        for (int y = ymin; y <= ymax; y++)
-        {
-            int t = ((short**)*src)[i * 3][y];
-            float f = (float)t * scale + 12582912.0f;
-            int v = *(int*)&f - 0x4b400000;
-            if (v > 255) v = 255;
-            else if (v < 0) v = 0;
-            ((char**)*dst)[i * 3][y] = (char)v;
-        }
-    }
+	int32_t left = tractX - radius;
+	int32_t top = tractZ - radius;
+	int32_t bottom = tractZ + radius;
+	int32_t right = tractX + radius;
+	if (left < 0)
+		left = 0;
+	if (top < 0)
+		top = 0;
+	if (right > protectionGrid->GetTractCountX() - 1)
+		right = protectionGrid->GetTractCountX() - 1;
+	if (bottom > protectionGrid->GetTractCountZ() - 1)
+		bottom = protectionGrid->GetTractCountZ() - 1;
+	for (int32_t x = left; x <= right; x++)
+	{
+		for (int32_t z = top; z <= bottom; z++)
+		{
+			// 1.5 * 2^23 leaves the rounded integer in the low bits of the float
+			float scaled = unadjusted[x][z] * adjustment + 12582912.0f;
+			int value = *reinterpret_cast<int *>(&scaled) - 0x4b400000;
+			if (value > 255)
+				value = 255;
+			else if (value < 0)
+				value = 0;
+			adjusted[x][z] = static_cast<uint8_t>(value);
+		}
+	}
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
