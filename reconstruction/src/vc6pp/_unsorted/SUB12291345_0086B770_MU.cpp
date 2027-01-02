@@ -19,7 +19,7 @@ void FUN_00868b80_0086B770(void* block);
 void FUN_0086f3a0_0086B770(LowPassFilter_0086B770* filter);
 void FUN_0086f3d0_0086B770(LowPassFilter_0086B770* filter, LowPassSettings_0086B770* settings);
 #pragma code_seg(".text$0086B770")
-void G196F_0086B770(float cutoff)
+void SNDMIX_setmasterlowpass(float cutoff)
 {
     LowPassSettings_0086B770 settings = {0};
     for (int i = 0; i < DAT_00b52885_0086B770; i++) {

@@ -36,7 +36,7 @@ void __cdecl FUN_0086d140_0086BC60(int *list, MixNode_0086BC60 *node);
 void __cdecl FUN_008703b0_0086BC60(MixNode_0086BC60 *node, int src, int index);
 }
 #pragma code_seg(".text$0086BC60")
-extern "C" void __cdecl FUN_0086bc60_0086BC60(int index, int format, int channels, int a, int b, int src,
+extern "C" void __cdecl MIX_playinit(int index, int format, int channels, int a, int b, int src,
                                      int c, int d, int e, int f, int unused11, int unused12, unsigned char mode)
 {
     int kind = 0;

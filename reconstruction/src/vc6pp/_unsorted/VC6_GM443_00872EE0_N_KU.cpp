@@ -64,7 +64,7 @@ void MssSet1C_00872EE0(RD_00872EE0 *s, int v)
 
 
 #pragma code_seg(".text$00873C50")
-int MssCheck_00872EE0(int a)
+int SNDover(int a)
 {
 	if (!gMss_B50A78_00872EE0)
 		return -10;

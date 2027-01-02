@@ -15,7 +15,7 @@ struct MG_0086BE20 { char x; unsigned char channels; };
 extern Em_0086BE20 *g_b52a78_0086BE20;
 extern MG_0086BE20 g_b52884_0086BE20;
 #pragma code_seg(".text$0086BE20")
-void G127_Reset_0086BE20_0086BE20(int i)
+void MIX_play(int i)
 {
 	Em_0086BE20 *e = &g_b52a78_0086BE20[i];
 	Ramp_0086BE20 *ramp = &e->ramp_0x24;

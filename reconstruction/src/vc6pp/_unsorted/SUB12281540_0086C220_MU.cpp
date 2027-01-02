@@ -5,7 +5,7 @@ extern unsigned g_b5288c_0086C220;
 void FUN_0086bf90_0086C220(void *bufs, int n);
 void FUN_00870430_0086C220(int n, short *src, int dst);
 #pragma code_seg(".text$0086C220")
-void FUN_0086c220_0086C220(int *src, int n)
+void MIX_audio(int *src, int n)
 {
 	short *b[2];
 	int arr[4];

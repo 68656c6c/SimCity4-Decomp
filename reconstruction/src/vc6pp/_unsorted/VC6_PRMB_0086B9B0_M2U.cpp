@@ -30,7 +30,7 @@ void __cdecl G202F_0086D140_0086B9B0(void *, void *);
 unsigned __cdecl G202A_00868A60_0086B9B0(unsigned);
 void __cdecl G202Z_008688B0_0086B9B0(unsigned, unsigned);
 #pragma code_seg(".text$0086B9B0")
-void G202_0086B9B0_0086B9B0(unsigned *p)
+void MIX_create(unsigned *p)
 {
     G202F_0086F990_0086B9B0(G202T_0086B990_0086B9B0);
     G202F_0086F9A0_0086B9B0(G202T_0086B9A0_0086B9B0);

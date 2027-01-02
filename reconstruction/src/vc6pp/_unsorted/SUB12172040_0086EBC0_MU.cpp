@@ -35,7 +35,7 @@ void __cdecl FUN_008725d0_0086EBC0(void *fx);
 void __cdecl FUN_00872500_0086EBC0(void *fx);
 }
 #pragma code_seg(".text$0086EBC0")
-extern "C" void __cdecl FUN_0086ebc0_0086EBC0(int rate)
+extern "C" void __cdecl SNDMIXI_initfx(int rate)
 {
     int n, count, i;
     unsigned char *p;

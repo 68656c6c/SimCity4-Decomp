@@ -25,7 +25,7 @@ void Free_868b80_0086BE90(Processor *processor);
 #pragma code_seg(".text$0086BE90")
 // Stops a mixer channel: hands its last sample to the next mix, which fades it out to avoid a click,
 // and frees its processors.
-void FUN_0086BE90(int channelIndex)
+void MIX_stop(int channelIndex)
 {
     Channel_0086BE90 *channel = &g_b52a78_0086BE90[channelIndex];
     g_b52884_0086BE90.effectResidual += channel->effectLevel * channel->lastSample;

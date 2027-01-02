@@ -47,7 +47,7 @@ int __cdecl FUN_0086b850_0086BF90(Channel_0086BF90 *channel);
 void __cdecl FUN_0086be70_0086BF90(int channel);
 #pragma code_seg(".text$0086BF90")
 // Mixes one slice of all playing channels into the buses, runs the effect and converts every bus to its output.
-void FUN_0086bf90_0086BF90(short **outputs, int count)
+void MIX_audioslice(short **outputs, int count)
 {
     int i, bus, effect;
     for (effect = 0; effect < kEffects_0086BF90; effect++) {

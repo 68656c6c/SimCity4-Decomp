@@ -14,7 +14,7 @@ extern int DAT_00b52ff8_0086EAF0;
 int __cdecl FUN_008723a0_0086EAF0(int p, int n);
 void __cdecl FUN_00868b80_0086EAF0(void *p);
 #pragma code_seg(".text$0086EAF0")
-void __cdecl FUN_0086eaf0_0086EAF0()
+void __cdecl SNDMIXI_restorefx2()
 {
     int n = FUN_008723a0_0086EAF0(DAT_00b53010_0086EAF0 * 4 + DAT_00b53000_0086EAF0 + 4, 4);
     if (n != 0)

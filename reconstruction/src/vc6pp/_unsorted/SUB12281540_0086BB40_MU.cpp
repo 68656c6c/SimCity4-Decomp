@@ -9,7 +9,7 @@ void G126F_00864d30_0086BB40();
 void G126F_00868b80_0086BB40(void *p);
 void G126F_0086b770_0086BB40(int v);
 #pragma code_seg(".text$0086BB40")
-void G126Fn_0086BB40()
+void MIX_destroy()
 {
     G126F_00864d10_0086BB40();
     if (DAT_00b529d0_0086BB40)
