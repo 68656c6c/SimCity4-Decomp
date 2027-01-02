@@ -1,95 +1,62 @@
-typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Bmp { char unknown_0x00[0x140]; char m140; char FUN_007b63d0(int inOut); };
-struct WCtrl {
-    V1 virtual void AddRef(); virtual void Release();
-    V4 V4 V1 V1 V1
-    virtual void SetView(Bmp* b);
-    virtual void SetPeer(Bmp* b);
-    V16 V16 V16 V4 V1
-    virtual void Show();
-    virtual void Hide();
-};
-struct WWin { V16 V16 V1 V1 V1 virtual WCtrl* Find(uint id); };
-struct Album {
-    char unknown_0x00[0x20];
-    Bmp* m20;
-    char pad_0x24[0x78 - 0x24];
-    char m78[4];
-    char FUN_007ba9d0(void* path, int a);
-    char FUN_007bca60();
-    char FUN_007bc910();
-    char FUN_007ba580();
-    char FUN_007b6510(WWin* w, uint id);
-    char FUN_007bcbb0();
-    char on_button_activated(WWin* w, uint id);
-};
+#include "cIGZWin.h"
+#include "cRZAutoRefCount.h"
+#include "cSC4WinSnapshotAlbum.h"
+#include "cWinBMPView.h"
+
 #pragma code_seg(".text$007BCFC0")
-char Album::on_button_activated(WWin* w, uint id)
+bool cSC4WinSnapshotAlbum::on_button_activated(cIGZWin *window, uint32_t buttonID)
 {
-    switch (id)
-    {
-    case 0x4a8cd355:
-    case 0x6a8cd222:
-    {
-        w->Find(0xa8cd3ff)->Hide();
-        WCtrl* a = w->Find(0xa8cd3ff);
-        if (a) a->AddRef();
-        a->SetPeer(m20);
-        WCtrl* b = w->Find(0xa8cd3ef);
-        if (b) b->AddRef();
-        b->SetView(m20);
-        w->Find(0xa8cd3ef)->Show();
-        if (m20)
-        {
-            m20->FUN_007b63d0(0);
-            if (m20->m140) FUN_007ba9d0(m78, 0);
-        }
-        b->Release();
-        a->Release();
-        return 1;
-    }
-    case 0x4a8cd356:
-    {
-        w->Find(0xa8cd3ef)->Hide();
-        WCtrl* a = w->Find(0xa8cd3ef);
-        if (a) a->AddRef();
-        a->SetPeer(m20);
-        WCtrl* b = w->Find(0xa8cd3ff);
-        if (b) b->AddRef();
-        b->SetView(m20);
-        w->Find(0xa8cd3ff)->Show();
-        if (m20)
-        {
-            m20->FUN_007b63d0(1);
-            if (m20->m140) FUN_007ba9d0(m78, 0);
-        }
-        b->Release();
-        a->Release();
-        return 1;
-    }
-    case 0x6a8cd21f:
-        FUN_007bca60();
-        return 1;
-    default:
-        return 0;
-    case 0xaa8cd25d:
-        FUN_007bc910();
-        return 1;
-    case 0x42b7c353:
-    case 0xaa8cd14a:
-        FUN_007ba580();
-        FUN_007b6510(w, 0x42b7c353);
-        return 1;
-    case 0xaa8cd139:
-        FUN_007bcbb0();
-        return 1;
-    }
+	switch (buttonID)
+	{
+	case 0x4a8cd355:
+	case 0x6a8cd222:
+	{
+		window->GetChildWindowFromIDRecursive(0x0a8cd3ff)->HideWindow();
+		cRZAutoRefCount<cIGZWin> smallPart(window->GetChildWindowFromIDRecursive(0x0a8cd3ff));
+		smallPart->ChildRemove(picture);
+		cRZAutoRefCount<cIGZWin> largePart(window->GetChildWindowFromIDRecursive(0x0a8cd3ef));
+		largePart->ChildAdd(picture);
+		window->GetChildWindowFromIDRecursive(0x0a8cd3ef)->ShowWindow();
+		if (picture)
+		{
+			picture->SetSizeInOut(false);
+			if (picture->shouldFitImageAtSizeIn)
+				SetCurrentFile(currentFile, false);
+		}
+		return true;
+	}
+	case 0x4a8cd356:
+	{
+		window->GetChildWindowFromIDRecursive(0x0a8cd3ef)->HideWindow();
+		cRZAutoRefCount<cIGZWin> largePart(window->GetChildWindowFromIDRecursive(0x0a8cd3ef));
+		largePart->ChildRemove(picture);
+		cRZAutoRefCount<cIGZWin> smallPart(window->GetChildWindowFromIDRecursive(0x0a8cd3ff));
+		smallPart->ChildAdd(picture);
+		window->GetChildWindowFromIDRecursive(0x0a8cd3ff)->ShowWindow();
+		if (picture)
+		{
+			picture->SetSizeInOut(true);
+			if (picture->shouldFitImageAtSizeIn)
+				SetCurrentFile(currentFile, false);
+		}
+		return true;
+	}
+	case 0x6a8cd21f:
+		GoToPreviousGraphic();
+		return true;
+	default:
+		return false;
+	case 0xaa8cd25d:
+		GoToNextGraphic();
+		return true;
+	case 0x42b7c353:
+	case 0xaa8cd14a:
+		SaveDescriptionOfFile();
+		end_dialog(window, 0x42b7c353);
+		return true;
+	case 0xaa8cd139:
+		DeleteCurrentGraphic();
+		return true;
+	}
 }
 #pragma code_seg()
-
-

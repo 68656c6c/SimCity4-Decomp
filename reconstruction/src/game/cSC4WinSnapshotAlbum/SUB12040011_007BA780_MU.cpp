@@ -1,58 +1,35 @@
-#include <string>
-#include "cRZString.h"
-struct GaObj_007BA780 { virtual void a0_007BA780(); virtual void a1_007BA780(); virtual void a2(); virtual void a3_007BA780(); virtual void a4_007BA780(); virtual void a5_007BA780(); virtual void a6_007BA780(); virtual void a7_007BA780(); virtual void a8(); virtual void a9_007BA780(); virtual void a10_007BA780(); virtual void a11_007BA780(); virtual void Set(cRZString*); };
-struct GaCtl_007BA780 { virtual void a0_007BA780(); virtual void a1_007BA780(); virtual void a2(); virtual void a3_007BA780(); virtual void a4_007BA780(); virtual void a5_007BA780(); virtual void a6_007BA780(); virtual void a7_007BA780(); virtual void a8(); virtual void a9_007BA780(); virtual void a10_007BA780(); virtual void a11_007BA780(); virtual void a12_007BA780(); virtual void a13_007BA780(); virtual void a14_007BA780(); virtual void a15_007BA780();
-    virtual void b0_007BA780(); virtual void b1_007BA780(); virtual void b2_007BA780(); virtual void b3_007BA780(); virtual void b4_007BA780(); virtual void b5_007BA780(); virtual void b6_007BA780(); virtual void b7_007BA780(); virtual void b8_007BA780(); virtual void b9_007BA780(); virtual void b10_007BA780(); virtual void b11_007BA780(); virtual void b12_007BA780(); virtual void b13_007BA780(); virtual void b14_007BA780(); virtual void b15_007BA780();
-    virtual void c0_007BA780(); virtual void c1_007BA780(); virtual void c2_007BA780(); virtual void c3_007BA780(); virtual void c4_007BA780(); virtual void c5_007BA780(); virtual void c6_007BA780(); virtual void c7_007BA780(); virtual void c8_007BA780(); virtual void c9_007BA780(); virtual void c10_007BA780(); virtual void c11_007BA780(); virtual void c12_007BA780(); virtual void c13_007BA780(); virtual void c14_007BA780(); virtual void c15_007BA780();
-    virtual void SetText(cRZString*, int); };
-struct GaAlbum_007BA780 {
-    char pad_u1[0x20];
-    char* m20;
-    char pad_0x24[4];
-    GaCtl_007BA780* m28;
-    char pad_0x2c[4];
-    GaCtl_007BA780* m30;
-    char pad_0x34[0x40 - 0x34];
-    cRZString dir;
-    char pad_0x54[0x60 - 0x54];
-    cRZString ext;
-    char pad_0x74[0x78 - 0x74];
-    cRZString cur;
-    cRZString full;
-    cRZString desc;
-    char GoToGraphic(cRZString* name);
-    char GetInformationOfStandardFile_007BA780(cRZString*, cRZString*);
-    char GetDescriptionOfFile_007BA780(cRZString*, cRZString*);
-    void set_image_count_text_007BA780();
-};
-char __cdecl FileExists(cRZString*);
+#include "cIGZWinTextEdit.h"
+#include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
+#include "cWinBMPView.h"
+
 #pragma code_seg(".text$007BA780")
-char GaAlbum_007BA780::GoToGraphic(cRZString* name)
+bool cSC4WinSnapshotAlbum::GoToGraphic(const cRZString &file)
 {
-    cRZString path(dir);
-    path.append(ext);
-    path.append(*name);
-    if (FileExists(&path))
-    {
-    cur = *name;
-    path = dir;
-    path.append(ext);
-    path.append(cur);
-    ((GaObj_007BA780*)(m20 + 0xfc))->Set(&path);
-    full = path;
-    if (m28)
-    {
-        cRZString info;
-        GetInformationOfStandardFile_007BA780(&path, &info);
-        m28->SetText(&info, 0);
-    }
-    if (m30)
-    {
-        GetDescriptionOfFile_007BA780(&path, &desc);
-        m30->SetText(&desc, 0);
-    }
-    set_image_count_text_007BA780();
-    return 1;
-    }
-    return 0;
+	cRZString path(albumRoot);
+	path.append(currentAlbum);
+	path.append(file);
+	if (cRZFile::FileExists(path))
+	{
+		currentFile = file;
+		path = albumRoot;
+		path.append(currentAlbum);
+		path.append(currentFile);
+		picture->SetBMPFromFile(path);
+		currentPath = path;
+		if (informationText)
+		{
+			cRZString information;
+			GetInformationOfStandardFile(path, information);
+			informationText->SetText(information, false);
+		}
+		if (descriptionText)
+		{
+			GetDescriptionOfFile(path, currentDescription);
+			descriptionText->SetText(currentDescription, false);
+		}
+		set_image_count_text();
+		return true;
+	}
+	return false;
 }
