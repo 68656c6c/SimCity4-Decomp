@@ -15,6 +15,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4TrafficSimulator.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_00719290 { cIGZAllocatorService *p; ~AllocHold_00719290(); };   // 0x411870
@@ -298,11 +299,11 @@ bool cSC4TrafficSimulator_00719290::Shutdown()
 		}
 		if (GetMessageServer_00719290())
 		{
-			GetMessageServer_00719290()->RemoveNotification(this, 0xc2c09554);
+			GetMessageServer_00719290()->RemoveNotification(this, kSC4MessageOrdinanceUpdated);
 			GetMessageServer_00719290()->RemoveNotification(this, 0x8dac3e7);
-			GetMessageServer_00719290()->RemoveNotification(this, 0x99ef1142);
-			GetMessageServer_00719290()->RemoveNotification(this, 0x99ef1143);
-			GetMessageServer_00719290()->RemoveNotification(this, 0x26d31ec1);
+			GetMessageServer_00719290()->RemoveNotification(this, kSC4MessageInsertOccupant);
+			GetMessageServer_00719290()->RemoveNotification(this, kSC4MessageRemoveOccupant);
+			GetMessageServer_00719290()->RemoveNotification(this, kSC4MessagePostCityInit);
 			GetMessageServer_00719290()->RemoveNotification(this, 0xe8bda2e7);
 			GetMessageServer_00719290()->RemoveNotification(this, 0xc53d10aa);
 			GetMessageServer_00719290()->RemoveNotification(this, 0x8a0d15da);

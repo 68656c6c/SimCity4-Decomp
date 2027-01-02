@@ -5,6 +5,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cSCPropertyHelp.h"
 #include "cSC4ResidentialSimulator.h"
+#include "SC4MessageIDs.h"
 
 typedef std::vector<SC4Point<float> > tCurvePoints;
 extern cIGZPersistResourceManager* gResMgr006FBAB0_006FBAB0;
@@ -30,7 +31,7 @@ void cSC4ResidentialSimulator::ReadSimulatorTunableValues()
     health.strikeLength = 10;
     health.minimumStaffGrade.value = 0.9f;
     health.defaultFunding.value = 0.6f;
-    health.messageType = 0x77accd2;
+    health.messageType = kSC4MessageHealthStrike;
     health.minimumFunding.value = 0.25f;
     health.maximumFunding.value = 1.2f;
     health.isOnStrike = false;
@@ -44,7 +45,7 @@ void cSC4ResidentialSimulator::ReadSimulatorTunableValues()
     education.strikeLength = 10;
     education.minimumStaffGrade.value = 0.9f;
     education.defaultFunding.value = 0.6f;
-    education.messageType = 0x77accd0;
+    education.messageType = kSC4MessageSchoolStrike;
     education.minimumFunding.value = 0.25f;
     education.isOnStrike = false;
     education.strikeStart = 0;

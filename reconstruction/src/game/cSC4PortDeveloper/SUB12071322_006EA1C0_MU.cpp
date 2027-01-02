@@ -1,5 +1,6 @@
 #include <list>
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct IChk_006EA1C0_006EA1C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Is(unsigned); };
 struct IOcc_006EA1C0_006EA1C0 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual IChk_006EA1C0_006EA1C0 *Type(); };
 struct IMsg_006EA1C0_006EA1C0 : cIGZUnknown { virtual void vfn_0x0c(); virtual unsigned GetType();
@@ -43,17 +44,17 @@ bool T_006EA1C0_006EA1C0::DoMessage(IMsg_006EA1C0_006EA1C0 *m)
 {
     switch (m->GetType())
     {
-    case 0x66956816:
+    case kSC4MessageSimNewMonth:
         S40();
         F6e9980_006EA1C0();
         break;
-    case 0x26d31ec1:
+    case kSC4MessagePostCityInit:
     {
         for (std::list<Item_006EA1C0_006EA1C0 *>::iterator it = items.begin(); it != items.end(); ++it)
             (*it)->Upd();
         break;
     }
-    case 0x99ef1142:
+    case kSC4MessageInsertOccupant:
     {
         IOcc_006EA1C0_006EA1C0 *o = m->Occ();
         if (o)

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G175_Vec_006E7040;
 struct G175_G_006E7040 {
 	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
@@ -28,7 +29,7 @@ void cSC4PollutionSimulator_006E7040::AddRadiationToCity(float *p, float f2, flo
 		g->S28();
 		G175_Add_006E7040(g->S60(), ix, iz, a, b, f3, f2, 0.0f);
 		Upd();
-		G175_Post_006E7040(0xda6dd35d, 0, 0, 0, 0, 0);
+		G175_Post_006E7040(kSC4MessagePollutionRadiationChange, 0, 0, 0, 0, 0);
 	}
 }
 #pragma code_seg()

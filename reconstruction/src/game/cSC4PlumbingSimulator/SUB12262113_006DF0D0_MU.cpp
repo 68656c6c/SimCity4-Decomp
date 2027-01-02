@@ -16,6 +16,7 @@
 #include "cISC4LineItem.h"
 #include "cISC4OccupantManager.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 class cISC4SimGrid_006DF0D0 : public cIGZUnknown
 {
@@ -187,12 +188,12 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		{
 			messageServer = gMessageServer_006DF0D0;
 			messageServer->AddRef();
-			messageServer->AddNotification(this, 0x99ef1142);
-			messageServer->AddNotification(this, 0x99ef1143);
-			messageServer->AddNotification(this, 0xca1b151c);
+			messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+			messageServer->AddNotification(this, kSC4MessageTypeIngredChangesMade);
 			messageServer->AddNotification(this, 0xea1f0dcd);
 			messageServer->AddNotification(this, 0xea418d8f);
-			messageServer->AddNotification(this, 0x6ac284f3);
+			messageServer->AddNotification(this, kSC4MessageConnectionsReady);
 		}
 		if (!department)
 		{

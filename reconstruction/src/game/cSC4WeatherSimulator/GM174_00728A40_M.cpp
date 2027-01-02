@@ -1,4 +1,5 @@
 #include "RandomIterator.h"
+#include "SC4MessageIDs.h"
 struct G174_Rc_00728A40 { int l, t, r, b; };
 struct G174_WS_00728A40 {
     char unknown_0x00[0x2c];
@@ -23,7 +24,7 @@ bool G174_WS_00728A40::F(int a, int b)
             n--;
         } else {
             it.Reset(true);
-            Post(0x6716a4e6, this, 0, 0);
+            Post(kSC4MessageWeatherCycleCompleted, this, 0, 0);
             flag = true;
         }
     }

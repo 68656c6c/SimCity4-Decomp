@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 void __cdecl operator delete(void *);
 void __cdecl RZSTLFree_DA_006DA900(void *);
 struct RC_DA_006DA900 { virtual void a0_006DA900(); virtual void a1_006DA900(); virtual void Release(); virtual void a3_006DA900(); virtual void Shutdown(); };
@@ -71,12 +72,12 @@ bool Plumb_DA_006DA900::Shutdown()
         if (m1c)
         {
             void *s = (char *)this + 4;
-            m1c->RemoveNotification(s, 0x99ef1142);
-            m1c->RemoveNotification(s, 0x99ef1143);
-            m1c->RemoveNotification(s, 0xca1b151c);
+            m1c->RemoveNotification(s, kSC4MessageInsertOccupant);
+            m1c->RemoveNotification(s, kSC4MessageRemoveOccupant);
+            m1c->RemoveNotification(s, kSC4MessageTypeIngredChangesMade);
             m1c->RemoveNotification(s, 0xea1f0dcd);
             m1c->RemoveNotification(s, 0xea418d8f);
-            m1c->RemoveNotification(s, 0x6ac284f3);
+            m1c->RemoveNotification(s, kSC4MessageConnectionsReady);
             m1c->Release();
             m1c = 0;
         }

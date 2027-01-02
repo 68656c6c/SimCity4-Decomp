@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 struct DmVar { char d[0x14]; DmVar(int); ~DmVar(); };
 struct DmParams {
@@ -60,8 +61,8 @@ bool DmSim::DoMessage(DmMsg* msg) {
     }
     return true;
   }
-  case 0x26d31ec1:
-    srv->Unsub(static_cast<DmTarget*>(this), 0x26d31ec1);
+  case kSC4MessagePostCityInit:
+    srv->Unsub(static_cast<DmTarget*>(this), kSC4MessagePostCityInit);
     Shutdown();
     return true;
   case 0x230e27ac: {

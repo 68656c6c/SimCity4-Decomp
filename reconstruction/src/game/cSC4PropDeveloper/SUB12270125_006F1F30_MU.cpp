@@ -1,6 +1,7 @@
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 extern char PTR_PTR_00a80784_006F1F30;
 extern char PTR_FUN_00ab29b0_006F1F30;
 extern char PTR_FUN_00ab2998_006F1F30;
@@ -138,19 +139,19 @@ bool cSC4PropDeveloper_006F1F30::Init()
         }
         cIGZMessageServer2 *messageServer = DAT_00b43ccc_006F1F30;
         if (messageServer) {
-            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x99ef1142);
-            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x99ef1143);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), kSC4MessageInsertOccupant);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), kSC4MessageRemoveOccupant);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc9da96e8);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc9da96e9);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x44778231);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x44778234);
-            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x26d31ec1);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), kSC4MessagePostCityInit);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xe8bda2e7);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x8a07ae00);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xaa375fe8);
             messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xca5e5027);
-            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x278e6003);
-            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0x678e6e3a);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), kSC4MessageTerrainHeightsChanged);
+            messageServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), kSC4MessageWaterHeightsChanged);
         }
         FUN_00602600_006F1F30()->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(mMessageTarget), 0xc0);
     }

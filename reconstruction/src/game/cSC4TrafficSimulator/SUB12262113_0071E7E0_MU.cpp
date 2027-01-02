@@ -15,6 +15,7 @@
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NeighborConnection.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 struct tLotCursor_0071E7E0;
 class cRefCounted_0071E7E0
@@ -343,15 +344,15 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		{
 			mMessageServer = gMessageServer_0071E7E0;
 			mMessageServer->AddRef();
-			mMessageServer->AddNotification(this, 0x99ef1142);
-			mMessageServer->AddNotification(this, 0x99ef1143);
-			mMessageServer->AddNotification(this, 0x26d31ec1);
+			mMessageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			mMessageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+			mMessageServer->AddNotification(this, kSC4MessagePostCityInit);
 			mMessageServer->AddNotification(this, 0xe8bda2e7);
 			mMessageServer->AddNotification(this, 0xc53d10aa);
 			mMessageServer->AddNotification(this, 0x8a0d15da);
 			mMessageServer->AddNotification(this, 0xea0d163e);
 			mMessageServer->AddNotification(this, 0x8dac3e7);
-			mMessageServer->AddNotification(this, 0xc2c09554);
+			mMessageServer->AddNotification(this, kSC4MessageOrdinanceUpdated);
 		}
 		if (!mCity)
 		{

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G146R_00725940 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G146Q_00725940 {
     virtual void v0(); virtual void v1(); virtual void Release();
@@ -34,7 +35,7 @@ bool G146T_00725940::Shutdown()
         if (o28) { o28->Release(); o28 = 0; }
         if (o20) { o20->Unreg(buf); o20->Release(); o20 = 0; }
         if (o1c) { o1c->Release(); o1c = 0; }
-        if (DAT_00b43ccc) DAT_00b43ccc->Rem(buf, 0x26d31ec1);
+        if (DAT_00b43ccc) DAT_00b43ccc->Rem(buf, kSC4MessagePostCityInit);
         on = 0;
     }
     return true;

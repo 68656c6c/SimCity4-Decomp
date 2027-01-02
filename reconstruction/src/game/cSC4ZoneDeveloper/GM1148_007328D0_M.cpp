@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -93,7 +94,7 @@ struct Zd {
 bool Zd::DoMessage(Msg *msg)
 {
   switch (msg->Type()) {
-  case 0x26d31ec1: {
+  case kSC4MessagePostCityInit: {
     if (!m30) {
       m30 = FUN_00602160();
       m30->AddRef();
@@ -137,7 +138,7 @@ bool Zd::DoMessage(Msg *msg)
       return true;
     }
     break;
-  case 0x99ef1142: {
+  case kSC4MessageInsertOccupant: {
     if (msg->Kind() != 0xc772bf98) break;
     Src *s = msg->GetSrc();
     P *p = 0;
@@ -177,7 +178,7 @@ bool Zd::DoMessage(Msg *msg)
     }
     break;
   }
-  case 0xa6b79602:
+  case kSC4MessageViewZRChange3:
     mcc = *msg->Val();
     break;
   }

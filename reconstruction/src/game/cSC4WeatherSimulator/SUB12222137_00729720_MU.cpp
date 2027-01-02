@@ -3,6 +3,7 @@
 #include "cS3DVector2.h"
 #include "cIGZSerializable.h"
 #include "cISC4WeatherSimulator.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2Standard_00729720
 {
@@ -60,7 +61,7 @@ public:
 bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *message)
 {
 	unsigned int type = message->GetType();
-	if (type == 0x66956814)
+	if (type == kSC4MessageSimNewDay)
 	{
 		cRZDate_00729720 date(message->GetData1());
 		if (date.Month() == windMonth)
@@ -75,21 +76,21 @@ bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *mes
 			return true;
 		}
 	}
-	else if (type == 0x66956815)
+	else if (type == kSC4MessageSimNewWeek)
 	{
 		cRZDate_00729720 date(message->GetData1());
 		int week = message->GetData3();
 		DoWeeklySimulation_00729720(week, date.Year());
 		return true;
 	}
-	else if (type == 0x66956816)
+	else if (type == kSC4MessageSimNewMonth)
 	{
 		cRZDate_00729720 date(message->GetData1());
 		int month = message->GetData3();
 		DoMonthlySimulation_00729720(month, date.Year());
 		return true;
 	}
-	else if (type == 0x26d31ec1)
+	else if (type == kSC4MessagePostCityInit)
 		DoPostCityInit();
 	return true;
 }

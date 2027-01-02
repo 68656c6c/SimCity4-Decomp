@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 extern char PTR_FUN_00a80810[];
 void RZSTLFree(void *block);
@@ -37,8 +38,8 @@ bool PortDev::Init()
         if (!m1c) {
             m1c = DAT_00b43ccc; m1c->AddRef();
             m1c->Reg(m04, 0xe8bda2e7);
-            m1c->Reg(m04, 0x26d31ec1);
-            m1c->Reg(m04, 0x99ef1142);
+            m1c->Reg(m04, kSC4MessagePostCityInit);
+            m1c->Reg(m04, kSC4MessageInsertOccupant);
         }
     }
     return true;

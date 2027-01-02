@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -66,8 +67,8 @@ char Self6e_006E9F60::Shutdown()
                                             if (f1c)
                                             {
                                                 f1c->Unreg(sub4, 0xe8bda2e7);
-                                                f1c->Unreg(sub4, 0x26d31ec1);
-                                                f1c->Unreg(sub4, 0x99ef1142);
+                                                f1c->Unreg(sub4, kSC4MessagePostCityInit);
+                                                f1c->Unreg(sub4, kSC4MessageInsertOccupant);
                                                 f1c->Release();
                                                 f1c = 0;
                                             }

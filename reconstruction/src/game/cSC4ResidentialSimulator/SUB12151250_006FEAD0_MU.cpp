@@ -12,6 +12,7 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4Simulator.h"
 #include "cSC4ResidentialSimulator.h"
+#include "SC4MessageIDs.h"
 
 struct IStatistics_006FEAD0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -94,8 +95,8 @@ bool cSC4ResidentialSimulator::Init()
 		if (!messageServer)
 			return false;
 		messageServer->AddRef();
-		messageServer->AddNotification(this, 0x99ef1142);
-		messageServer->AddNotification(this, 0x99ef1143);
+		messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+		messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
 	}
 	if (!budgetSimulator)
 	{

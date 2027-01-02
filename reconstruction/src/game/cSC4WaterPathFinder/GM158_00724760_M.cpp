@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G158L_00724760 {
   virtual void v0();
   virtual void v1();
@@ -38,12 +39,12 @@ bool G158_00724760::F()
         q->f302c = (int *)((char *)b + 0x1c000);
         q->f3030 = 0;
         G158Memset_00910003(q, 0, 0xc07);
-        DAT_00b43ccc->M18(this, 0x26d31ec1);
-        DAT_00b43ccc->M18(this, 0x278e6003);
-        DAT_00b43ccc->M18(this, 0x678e6e3a);
-        DAT_00b43ccc->M18(this, 0x6a3b0afd);
-        DAT_00b43ccc->M18(this, 0x99ef1142);
-        DAT_00b43ccc->M18(this, 0x99ef1143);
+        DAT_00b43ccc->M18(this, kSC4MessagePostCityInit);
+        DAT_00b43ccc->M18(this, kSC4MessageTerrainHeightsChanged);
+        DAT_00b43ccc->M18(this, kSC4MessageWaterHeightsChanged);
+        DAT_00b43ccc->M18(this, kSC4MessageLongTerrainOperationEnd);
+        DAT_00b43ccc->M18(this, kSC4MessageInsertOccupant);
+        DAT_00b43ccc->M18(this, kSC4MessageRemoveOccupant);
         G158R_00724760 *r = f3044;
         if (r) {
             f3044 = 0;

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct IR { virtual void a0(); virtual void AddRef(); virtual void Release(); };
 struct IA : IR { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(void *, unsigned); };
 struct IC : IR { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(unsigned, unsigned);
@@ -50,8 +51,8 @@ char Park::Init() {
         if (!p30) { p30 = DAT_00b43d08; p30->AddRef(); }
         if (!p28) {
             p28 = DAT_00b43ccc; p28->AddRef();
-            p28->S5(f4, 0x99ef1142);
-            p28->S5(f4, 0x99ef1143);
+            p28->S5(f4, kSC4MessageInsertOccupant);
+            p28->S5(f4, kSC4MessageRemoveOccupant);
         }
         ID *d = DAT_00b43d5c;
         d->AddRef();

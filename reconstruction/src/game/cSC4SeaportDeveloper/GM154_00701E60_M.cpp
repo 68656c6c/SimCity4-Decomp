@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G154_Q_00701E60 { virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3(); virtual void q4(); virtual void q5(); virtual void q6(); virtual void q7(); virtual void q8(); virtual void q9(); virtual void q10(); virtual void q11(); virtual void q12(); virtual void q13(); virtual void q14(); virtual void q15(); virtual void q16(); virtual void q17();  virtual void V18(int a, int b); };
 struct G154_R_00701E60 { virtual void r0();  virtual void V1(); virtual void s0(); virtual void s1(); virtual void s2();  virtual void V5(unsigned a, unsigned b); virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5(); virtual void t6();  virtual void V13(const void *p);
     virtual void u0(); virtual void u1(); virtual void u2();  virtual G154_Q_00701E60 *V17(int a, int b); };
@@ -34,8 +35,8 @@ bool G154_Cls_00701E60::Init()
             f34->V17(1, 0)->V18(1, 0);
         }
         f34->V1();
-        l20->V5(&f8, 0x8a394dc4);
-        l20->V5(&f8, 0x6a3b0afd);
+        l20->V5(&f8, kSC4MessageGrowSeaport);
+        l20->V5(&f8, kSC4MessageLongTerrainOperationEnd);
         F00701BB0();
     }
     }

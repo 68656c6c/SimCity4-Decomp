@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
@@ -49,7 +50,7 @@ char K70_T::Shutdown()
     VC0(this, 23);
     if (ff8)
     {
-        VC2(ff8, 6, f24, 0x26d31ec1);
+        VC2(ff8, 6, f24, kSC4MessagePostCityInit);
         VC2(ff8, 6, f24, 0x8bac4b43);
         VC0(ff8, 2);
         ff8 = 0;

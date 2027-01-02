@@ -3,6 +3,7 @@
 #include <string>
 #include "cRZString.h"
 #include "RandomIterator.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -264,11 +265,11 @@ bool cSC4PollutionSimulator_006E7130::Init()
         {
             m1c = gMsgServer_006E7130;
             m1c->AddRef();
-            m1c->AddNotification((char*)this + 4, 0x99ef1142);
-            m1c->AddNotification((char*)this + 4, 0x99ef1143);
-            m1c->AddNotification((char*)this + 4, 0x26d31ec1);
-            m1c->AddNotification((char*)this + 4, 0xca1b151c);
-            m1c->AddNotification((char*)this + 4, 0xc6cdbf1a);
+            m1c->AddNotification((char*)this + 4, kSC4MessageInsertOccupant);
+            m1c->AddNotification((char*)this + 4, kSC4MessageRemoveOccupant);
+            m1c->AddNotification((char*)this + 4, kSC4MessagePostCityInit);
+            m1c->AddNotification((char*)this + 4, kSC4MessageTypeIngredChangesMade);
+            m1c->AddNotification((char*)this + 4, kSC4MessagePreViewLevelChange);
         }
         int w = gCityGrid_006E7130->GetCellsX() / 8;
         int h = gCityGrid_006E7130->GetCellsZ() / 8;

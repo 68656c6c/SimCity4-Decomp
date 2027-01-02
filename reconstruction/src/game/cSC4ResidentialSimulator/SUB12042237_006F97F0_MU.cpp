@@ -8,6 +8,7 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4Simulator.h"
 #include "cSC4ResidentialSimulator.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4City *g_b43cec_006F97F0;
 
@@ -22,8 +23,8 @@ bool cSC4ResidentialSimulator::Shutdown()
 			simulator->RemoveAgent(this);
 		if (messageServer)
 		{
-			messageServer->RemoveNotification(this, 0x99ef1142);
-			messageServer->RemoveNotification(this, 0x99ef1143);
+			messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+			messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
 			messageServer->Release();
 			messageServer = 0;
 		}

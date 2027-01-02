@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
@@ -167,9 +168,9 @@ char K734_T::Init()
                 }
                 VC0(g,1);
             }
-            VC2(f18,5,&f8,0x99ef1142);
-            VC2(f18,5,&f8,0x26d31ec1);
-            VC2(f18,5,&f8,0xa6b79602);
+            VC2(f18,5,&f8,kSC4MessageInsertOccupant);
+            VC2(f18,5,&f8,kSC4MessagePostCityInit);
+            VC2(f18,5,&f8,kSC4MessageViewZRChange3);
         }
         void* c = k734_g3cac;
         if (c && (char)VC0(k734_g3c94,21))

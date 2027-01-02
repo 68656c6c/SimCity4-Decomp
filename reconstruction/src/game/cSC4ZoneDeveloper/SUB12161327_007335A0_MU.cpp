@@ -1,4 +1,5 @@
 #include <map>
+#include "SC4MessageIDs.h"
 // own comparator type: this file needs its own copy of _M_erase (0x0072AC20)
 struct LessInt_007335A0_007335A0 : std::less<int> {};
 struct IGZUnk2_007335A0 { virtual bool QueryInterface(unsigned int, void **); virtual int AddRef(); virtual int Release(); };
@@ -29,9 +30,9 @@ bool cSC4ZoneDeveloper_007335A0::Shutdown()
             m->s10(0x4ab569c9);
         }
         if (msg) {
-            msg->RemoveNotification(client, 0x99ef1142);
-            msg->RemoveNotification(client, 0x26d31ec1);
-            msg->RemoveNotification(client, 0xa6b79602);
+            msg->RemoveNotification(client, kSC4MessageInsertOccupant);
+            msg->RemoveNotification(client, kSC4MessagePostCityInit);
+            msg->RemoveNotification(client, kSC4MessageViewZRChange3);
             msg->Release();
             msg = 0;
         }

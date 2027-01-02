@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <hash_map>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -84,19 +85,19 @@ char PD_006F2C60::Shutdown()
             ISys_006F2C60* s = DAT_00b43ccc_006F2C60;
             if (s) {
                 void* me = (char*)this + 4;
-                s->Unreg(me, 0x99ef1142);
-                s->Unreg(me, 0x99ef1143);
+                s->Unreg(me, kSC4MessageInsertOccupant);
+                s->Unreg(me, kSC4MessageRemoveOccupant);
                 s->Unreg(me, 0xc9da96e8);
                 s->Unreg(me, 0xc9da96e9);
                 s->Unreg(me, 0x44778231);
                 s->Unreg(me, 0x44778234);
-                s->Unreg(me, 0x26d31ec1);
+                s->Unreg(me, kSC4MessagePostCityInit);
                 s->Unreg(me, 0xe8bda2e7);
                 s->Unreg(me, 0x8a07ae00);
                 s->Unreg(me, 0xaa375fe8);
                 s->Unreg(me, 0xca5e5027);
-                s->Unreg(me, 0x278e6003);
-                s->Unreg(me, 0x678e6e3a);
+                s->Unreg(me, kSC4MessageTerrainHeightsChanged);
+                s->Unreg(me, kSC4MessageWaterHeightsChanged);
             }
         }
         FUN_00602600_006F2C60()->Unreg((char*)this + 4, 0xc0);

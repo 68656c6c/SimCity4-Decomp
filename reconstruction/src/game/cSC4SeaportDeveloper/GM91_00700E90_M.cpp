@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G91R_00700E90 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G91S_00700E90 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void Rem(void *p, unsigned id); };
 struct G91In_00700E90 { bool Fn_006E9F60(); };
@@ -10,8 +11,8 @@ bool G91_00700E90::Shutdown()
 {
     bool r = true;
     if (on) {
-        svc->Rem((char *)this + 8, 0x8a394dc4);
-        svc->Rem((char *)this + 8, 0x6a3b0afd);
+        svc->Rem((char *)this + 8, kSC4MessageGrowSeaport);
+        svc->Rem((char *)this + 8, kSC4MessageLongTerrainOperationEnd);
         r = in.Fn_006E9F60();
         if (obj) {
             obj->Release();
