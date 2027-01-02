@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef int code();
 typedef int bool; typedef unsigned short wchar_t;
 unsigned int  FUN_005f9800(unsigned int param_1, unsigned int param_2);
-void  FUN_005f98f0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
+void  SC4SendMessage2(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
 
 /* mac: cRZSysServPtr<cISC4AnimationTickManager,2259489005ul,2259489004ul>::~cRZSysServPtr (mac 005f61a8, calls) */
 
@@ -42,7 +42,7 @@ void  FUN_005f98f0(unsigned int param_1, unsigned int param_2, unsigned int para
 
 /* mac: SC4SendMessage2 (mac 00024d34, fp) */
 #pragma code_seg(".text$005F98F0")
-void  FUN_005f98f0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6)
+void  SC4SendMessage2(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6)
 {
   ((uint (*)())FUN_005f9800)(0,param_1,param_2,param_3,param_4,param_5,param_6);
   return;

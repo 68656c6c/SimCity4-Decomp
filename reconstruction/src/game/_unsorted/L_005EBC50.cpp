@@ -4,11 +4,11 @@ struct cThing_005EBC50
 {
     uint8_t pad0[0x2c];
     uint32_t value;
-    uint32_t GetBit1();
+    uint32_t IsVisible();
 };
 
 #pragma code_seg(".text$005EBC50")
-uint32_t cThing_005EBC50::GetBit1()
+uint32_t cThing_005EBC50::IsVisible()
 {
     return (value >> 1) & 1;
 }

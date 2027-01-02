@@ -21,10 +21,10 @@ extern int DAT_00aa4f3c[];
 struct Py981m {
     char pad_u1[0x70]; int m70; int m74; char pad_0x78[0x144 - 0x78]; Bind981m *m144; int m148;
     char BuildMySimTexture();
-    bool Rebuild();
+    bool RebuildCurrentTexture();
 };
 #pragma code_seg(".text$005F1610")
-bool Py981m::Rebuild()
+bool Py981m::RebuildCurrentTexture()
 {
     if (m144) {
         m144->Release();

@@ -1,4 +1,4 @@
-bool __fastcall FUN_005fd8b0(int arg1, int _edx, int *arg2);
+bool __fastcall Read(int arg1, int _edx, int *arg2);
 int FUN_005da0d0(...);
 
 
@@ -16,7 +16,7 @@ struct V5_005FD8B0 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_005FD8B0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005FD8B0")
-bool __fastcall FUN_005fd8b0(int arg1, int _edx, int *arg2)
+bool __fastcall Read(int arg1, int _edx, int *arg2)
 {
     char c1;
     long i2;

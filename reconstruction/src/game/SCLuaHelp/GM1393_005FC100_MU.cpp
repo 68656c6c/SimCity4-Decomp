@@ -41,7 +41,7 @@ inline void Erase_5FC100_005FC100(FV_005FC100_005FC100 *v, float *first, float *
     v->e = ne;
 }
 #pragma code_seg(".text$005FC100")
-unsigned char F_005FC100_005FC100(L_005FC100_005FC100 *L, FV_005FC100_005FC100 *v, int idx)
+unsigned char ReadTableAsArray(L_005FC100_005FC100 *L, FV_005FC100_005FC100 *v, int idx)
 {
     if (!L->v72(idx))
     {

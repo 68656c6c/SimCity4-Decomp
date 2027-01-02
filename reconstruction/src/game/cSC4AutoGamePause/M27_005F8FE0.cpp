@@ -1,6 +1,6 @@
 typedef unsigned char byte;
 unsigned int  FUN_005f8fe0(char arg1);
-int FUN_005f91c0(...);
+int SC4GamePause(...);
 unsigned char * __fastcall FUN_005f9320(unsigned char *arg1, int _edx, unsigned int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5);
 unsigned int __fastcall FUN_005f94f0(unsigned int arg1, int _edx, byte arg2);
 unsigned short __fastcall FUN_005fd610(int arg1);
@@ -23,7 +23,7 @@ unsigned char * __fastcall FUN_005f9320(unsigned char *arg1, int _edx, unsigned 
   arg1[1] = (char)arg3;
   arg1[2] = (char)arg4;
   arg1[3] = (char)arg5;
-  FUN_005f91c0(1,arg2,arg3,arg4,arg5);
+  SC4GamePause(1,arg2,arg3,arg4,arg5);
   return arg1;
 }
 

@@ -11,7 +11,7 @@ struct Occ_005E9CA0 { virtual bool QI(unsigned, void*);
     virtual bool IsType(unsigned); };
 char __cdecl FUN_005fd390_005E9CA0(PH_005E9CA0*, unsigned, bool*);
 #pragma code_seg(".text$005E9CA0")
-static __declspec(noinline) int FUN_005e9ca0_005E9CA0(Occ_005E9CA0* o)
+static __declspec(noinline) int SC4GetOccupantViewLevel(Occ_005E9CA0* o)
 {
     int lvl = 1;
     PH_005E9CA0* ph = o->Props();

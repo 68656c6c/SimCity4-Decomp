@@ -11,7 +11,7 @@ struct G150S_005F8970 {
 struct G150S2_005F8970 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual char* Data(unsigned off); };
 unsigned __cdecl FUN_009106a9(char* p, unsigned n, int m);
 #pragma code_seg(".text$005F8970")
-void __cdecl G150F_005F8970(G150S_005F8970* a, G150S_005F8970* b, unsigned limit)
+void __cdecl SC4LimitStringLength(G150S_005F8970* a, G150S_005F8970* b, unsigned limit)
 {
     unsigned pos = 0;
     char* d = a->Data();

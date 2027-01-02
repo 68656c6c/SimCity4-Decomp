@@ -4,7 +4,7 @@ static __forceinline const char* Id(const char* s) { return s; }
 struct S { const char* p; __forceinline S(const char* s) { p = s; } __forceinline operator const char*() { return p; } };
 static __forceinline void ShowErr(const char* msg) { MessageBoxA(0, Id(msg), "SimCity 4", 0); }
 #pragma code_seg(".text$005F8D40")
-void FUN_005f8d40(int lang)
+void SC4DisplayResourceError(int lang)
 {
     const char* m;
     switch (lang) {

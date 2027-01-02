@@ -1,4 +1,4 @@
-bool FUN_005f9670(const void* key, void** out, bool f);
+bool SC4GetResourceAsFile(const void* key, void** out, bool f);
 struct G172T_006210B0 {
     bool ok; char p[3]; void* file; bool b8; char pad_0x9[0x34 - 9]; bool b34; bool b35;
     bool Init(const void* key);
@@ -11,7 +11,7 @@ bool G172T_006210B0::Init(const void* key)
     b8 = 0;
     b34 = 0;
     b35 = 0;
-    b8 = FUN_005f9670(key, &file, false);
+    b8 = SC4GetResourceAsFile(key, &file, false);
     if (!b8) {
         operator delete(file);
         file = 0;

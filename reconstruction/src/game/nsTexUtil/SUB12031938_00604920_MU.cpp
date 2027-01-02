@@ -36,7 +36,7 @@ __forceinline int Bits1_00604920(int f)
     return 0;
 }
 #pragma code_seg(".text$00604920")
-bool TextureResourceToGZBuffer1_00604920(void* key, void** out)
+bool TextureResourceToGZBuffer(void* key, void** out)
 {
     *out = 0;
     Res1_00604920* res;

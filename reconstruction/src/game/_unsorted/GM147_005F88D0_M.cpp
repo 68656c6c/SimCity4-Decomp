@@ -7,7 +7,7 @@ struct G147S_005F88D0 {
 };
 int __cdecl G147Fn_009106a9(char *p, unsigned n, int m);
 #pragma code_seg(".text$005F88D0")
-bool G147Lim_005F88D0(G147S_005F88D0 *s, unsigned max)
+bool SC4LimitStringLength(G147S_005F88D0 *s, unsigned max)
 {
 	unsigned pos = 0;
 	unsigned len = s->Len();

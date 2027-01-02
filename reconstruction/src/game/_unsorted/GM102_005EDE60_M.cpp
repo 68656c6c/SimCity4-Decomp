@@ -4,10 +4,10 @@ struct G102A_005EDE60 {
     G102A_005EDE60I_005EDE60* ctl;
     char pad_0x70[0x84-0x70];
     bool active;
-    bool Activate(bool b);
+    bool ActivateController(bool b);
 };
 #pragma code_seg(".text$005EDE60")
-bool G102A_005EDE60::Activate(bool b) {
+bool G102A_005EDE60::ActivateController(bool b) {
     if (ctl) ctl->Act(b);
     active = b;
     return b;

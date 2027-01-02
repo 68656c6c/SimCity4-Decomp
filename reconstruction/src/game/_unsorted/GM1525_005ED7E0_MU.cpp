@@ -6,10 +6,10 @@ struct C_5ED7E0_005ED7E0 {
     char pad_0x58[0x70 - 0x58];
     cS3DVector3 c;
     float w;
-    void Set(const cS3DVector3 &p, float width);
+    void SetDecalTexture(const cS3DVector3 &p, float width);
 };
 #pragma code_seg(".text$005ED7E0")
-void C_5ED7E0_005ED7E0::Set(const cS3DVector3 &p, float width)
+void C_5ED7E0_005ED7E0::SetDecalTexture(const cS3DVector3 &p, float width)
 {
     w = width;
     c = p;

@@ -30,10 +30,10 @@ struct E5Obj_005EC240 {
   virtual void A(int); virtual void vfn_0x38(); virtual void B(int);
   short m4; short m6; E5Unk_005EC240* m8; E5Unk_005EC240** mc; V5_005EC240 m10; E5Sink_005EC240* m1c; int p[3]; unsigned char m2c;
   void RemoveModelsFromRenderer_005EC240();
-  void Reset();
+  void RemoveAll();
 };
 #pragma code_seg(".text$005EC240")
-void E5Obj_005EC240::Reset()
+void E5Obj_005EC240::RemoveAll()
 {
     if (m2c & 2)
         RemoveModelsFromRenderer_005EC240();

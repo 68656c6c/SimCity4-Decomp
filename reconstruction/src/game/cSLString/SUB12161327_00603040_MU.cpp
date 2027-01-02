@@ -36,7 +36,7 @@ void __cdecl Dtor_00A7BFC0_00603040_00603040();
 void __cdecl Dtor_00A7BFA0_00603040_00603040();
 extern "C" int __cdecl atexit(void (__cdecl *)());
 #pragma code_seg(".text$00603040")
-char FUN_00603040_00603040(Out_00603040* out, int group, uint inst, Flt_00603040* flt)
+char SC4LoadString(Out_00603040* out, int group, uint inst, Flt_00603040* flt)
 {
   Db_00603040* db = DAT_00b43ca8_00603040;
   char ok = 0;

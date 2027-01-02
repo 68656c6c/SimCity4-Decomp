@@ -81,10 +81,10 @@ struct G1724M_00601B80_00601B80 : std::map<cRZString, G1724P_00601B80_00601B80> 
 struct G1724_00601B80_00601B80 {
 	char unknown_0x00[0x14];
 	G1724M_00601B80_00601B80 table;
-	void Set(const cIGZString &name, uint32_t a, uint32_t b);
+	void SetTokenReplacementMethod(const cIGZString &name, uint32_t a, uint32_t b);
 };
 #pragma code_seg(".text$00601B80")
-void G1724_00601B80_00601B80::Set(const cIGZString &name, uint32_t a, uint32_t b)
+void G1724_00601B80_00601B80::SetTokenReplacementMethod(const cIGZString &name, uint32_t a, uint32_t b)
 {
 	cRZString key(name.Data(), name.Strlen());
 	table.At(key) = G1724P_00601B80_00601B80(a, b);

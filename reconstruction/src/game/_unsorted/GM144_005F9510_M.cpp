@@ -9,7 +9,7 @@ struct G144Q_005F9510 {
 };
 extern G144Q_005F9510 *DAT_00b43ca4;
 #pragma code_seg(".text$005F9510")
-int G144_005F9510(int a, int b, int c, int d)
+int SC4TakeSnapshot(int a, int b, int c, int d)
 {
     int r = 0;
     if (DAT_00b43ca4) {

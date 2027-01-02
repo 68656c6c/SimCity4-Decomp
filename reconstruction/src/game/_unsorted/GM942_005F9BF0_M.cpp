@@ -28,7 +28,7 @@ struct RStr {
 };
 extern "C" char FUN_0091917d(RStr *, RStr *, int);
 #pragma code_seg(".text$005F9BF0")
-void FUN_005f9bf0(IStr *in, IStr *out) {
+void SC4SanitizeFileName(IStr *in, IStr *out) {
     RStr s;
     { RStr t(*in); FUN_0091917d(&t, &s, 0); }
     unsigned pos = s.Find("  ", 0, 1);

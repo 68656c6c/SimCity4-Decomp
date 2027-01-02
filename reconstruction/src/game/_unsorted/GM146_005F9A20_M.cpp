@@ -38,7 +38,7 @@ extern G146S_005F9A20 *DAT_00b43ccc;
 struct G146X_005F9A20 { G146B_005F9A20 *Ctor_0040AE00(int x); };
 void *__cdecl G146N_009133DA(unsigned n);
 #pragma code_seg(".text$005F9A20")
-void G146F_005F9A20(int p1, int p2)
+void SC4SendProgressMessage(int p1, int p2)
 {
     void *m = G146N_009133DA(0x2c);
     G146O_005F9A20 *o = m ? (G146O_005F9A20 *)((G146M_005F9A20 *)m)->C() : 0;

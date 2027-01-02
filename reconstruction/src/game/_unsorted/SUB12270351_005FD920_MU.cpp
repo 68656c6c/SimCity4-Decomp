@@ -9,7 +9,7 @@ class cSCResProperty_005FD920 : public cIGZUnknown   // vtable 0x00AA6C10
 public:
 	virtual void vfn_0x0c_005FD920();
 	virtual void vfn_0x10_005FD920(uint32_t);
-	virtual cRZVariant &GetVariant();
+	virtual cRZVariant &GetPropertyValue();
 	virtual cGZPersistResourceKey GetKey_005FD920();   // 0x005FD820
 
 private:
@@ -18,7 +18,7 @@ private:
 };
 
 #pragma code_seg(".text$005FD920")
-cRZVariant &cSCResProperty_005FD920::GetVariant()
+cRZVariant &cSCResProperty_005FD920::GetPropertyValue()
 {
 	if (variant.RefIGZUnknown() == 0)
 	{

@@ -11,7 +11,7 @@ struct Ob5f_005FBF50 { unsigned id; const char *s; int res; Ob5f_005FBF50(const 
 int __cdecl FUN_005f8bb0_005FBF50(unsigned char x);
 int __cdecl FUN_005fb7b0_005FBF50(int a, Ob5f_005FBF50 *o, int b);
 #pragma code_seg(".text$005FBF50")
-int __cdecl FUN_005fbf50_005FBF50(int a1, int a2, const char *s)
+int __cdecl LoadResourceScript(int a1, int a2, const char *s)
 {
     Q5f_005FBF50 q;
     Str5f_005FBF50 str;
