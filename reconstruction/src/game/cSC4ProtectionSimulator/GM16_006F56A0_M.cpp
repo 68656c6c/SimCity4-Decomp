@@ -1,9 +1,10 @@
-struct G16Eff { int a; int b; float f; int i1; int i2; };
+#include "cSC4ProtectionSimulator.h"
+
 #pragma code_seg(".text$006F56A0")
-void __stdcall G16Adjust(G16Eff *p, float m)
+void __stdcall cSC4ProtectionSimulator::AdjustProtectionEffect(ProtectionEffect *effect, float factor)
 {
-    p->f *= m;
-    p->i1 = (int)(p->i1 * m);
-    p->i2 = (int)(p->i2 * m);
+	effect->radius *= factor;
+	effect->strength = (int32_t)(effect->strength * factor);
+	effect->strengthAtEdge = (int32_t)(effect->strengthAtEdge * factor);
 }
 #pragma code_seg()
