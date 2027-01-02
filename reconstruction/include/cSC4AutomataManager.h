@@ -31,10 +31,14 @@ class cISC4TrafficNetworkMap;
 class cISCResExemplar;
 struct cSC4ViewFilterInformation;
 
-// Where a vehicle is sent to (0x14 bytes), TranslateDispatchLocation().
+// Where a vehicle starts or is sent to (0x14 bytes), TranslateDispatchLocation().
 class cISC4AutomataManager::tDispatchLocation
 {
 public:
+	tDispatchLocation() {}
+	tDispatchLocation(const cS3DVector3 &point);   // 0x00469740, type 1
+	tDispatchLocation(cISC4Occupant *target) : type(0), occupant(target) {}
+
 	int32_t type;                                 // +0x00, 0 to 3: which of the four below
 	union
 	{
