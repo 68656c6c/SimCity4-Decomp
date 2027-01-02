@@ -4,9 +4,9 @@ struct G88Q_00566DA0 { virtual void q0(); virtual void q1(); virtual void q2(); 
   virtual bool Has(int id); };
 struct G88B_00566DA0 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4();
   virtual G88Q_00566DA0 *Get();
-  int Is(); };
+  int IsNeighborTravelBoat(); };
 #pragma code_seg(".text$00566DA0")
-int G88B_00566DA0::Is()
+int G88B_00566DA0::IsNeighborTravelBoat()
 {
     if (Get()->Has(0x440f) || Get()->Has(0x440a) || Get()->Has(0x4411)) return 1;
     return 0;

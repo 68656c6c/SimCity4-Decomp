@@ -56,10 +56,10 @@ struct cSC4Watercraft_0056BD80
 	float speed;                     // +0x3e0
 	bool Engine_MovementPossible_0056BD80();  // 0x005698E0
 	bool OnLand_0056BD80();                   // 0x00567DF0
-	bool Undock(float dt);
+	bool DoUndockingTick(float dt);
 };
 #pragma code_seg(".text$0056BD80")
-bool cSC4Watercraft_0056BD80::Undock(float dt)
+bool cSC4Watercraft_0056BD80::DoUndockingTick(float dt)
 {
     if (!Engine_MovementPossible_0056BD80())
     {

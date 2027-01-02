@@ -35,7 +35,7 @@ typedef std::hash_map<cReferencePtr_0056CFE0, cReferencePtr_0056CFE0, tReference
 class cSC4WatercraftManager_0056CFE0
 {
 public:
-	void Done(cIGZUnknown *key, cIGZUnknown *value);
+	void DoneDocking(cIGZUnknown *key, cIGZUnknown *value);
 
 private:
 	char pad_0x00[0xa8c];
@@ -43,7 +43,7 @@ private:
 };
 
 #pragma code_seg(".text$0056CFE0")
-void cSC4WatercraftManager_0056CFE0::Done(cIGZUnknown *key, cIGZUnknown *value)
+void cSC4WatercraftManager_0056CFE0::DoneDocking(cIGZUnknown *key, cIGZUnknown *value)
 {
 	tReferenceMap_0056CFE0::iterator it = references.find(cReferencePtr_0056CFE0(key));
 	if (it != references.end() && it->second.Get() == value)

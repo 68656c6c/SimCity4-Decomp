@@ -120,7 +120,7 @@ class cSC4Watercraft_00569E70
 public:
 	virtual void vfn_0x00_00569E70();
 	void ApplyLean_00569E70(cS3DTransform_00569E70 *transform);         // 0x005682F0
-	void ApplyPitch(cS3DTransform_00569E70 *transform);
+	void Movement_Rotation(cS3DTransform_00569E70 *transform);
 
 	char pad_0x004[0x2dc - 0x04];
 	float speed;                                      // +0x2dc
@@ -131,7 +131,7 @@ public:
 	float maxPitch;                                   // +0x38c
 };
 #pragma code_seg(".text$00569E70")
-void cSC4Watercraft_00569E70::ApplyPitch(cS3DTransform_00569E70 *transform)
+void cSC4Watercraft_00569E70::Movement_Rotation(cS3DTransform_00569E70 *transform)
 {
 	cS3DVector3_00569E70 side(Cross_00569E70(currentDirection, cS3DVector3_00569E70(0.0f, 1.0f, 0.0f)));
 	if (speed != 0.0f)

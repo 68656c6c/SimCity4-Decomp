@@ -18,10 +18,10 @@ struct G200_M_005644E0 { G200_O_005644E0 *Ctor_009134D6(); };
 void *__cdecl G200_New_009133DA(unsigned n);
 struct G200_B_005644E0 {
     char pad[0x64]; G200_N_005644E0 *head;
-    void Send(int a, int b);
+    void SendCallbackMessage(int a, int b);
 };
 #pragma code_seg(".text$005644E0")
-void G200_B_005644E0::Send(int a, int b)
+void G200_B_005644E0::SendCallbackMessage(int a, int b)
 {
     if (head->next != head) {
         void *m = G200_New_009133DA(0x2c);
