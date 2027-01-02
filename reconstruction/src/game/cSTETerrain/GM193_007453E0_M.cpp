@@ -13,10 +13,10 @@ struct G193_007453E0 {
 	int m3c;
 	char pad_0x40[0x70 - 0x40];
 	int m70, m74, m78;
-	bool Save(int arg);
+	bool SaveMiscTerrainData(int arg);
 };
 #pragma code_seg(".text$007453E0")
-bool G193_007453E0::Save(int arg)
+bool G193_007453E0::SaveMiscTerrainData(int arg)
 {
 	G193Ch_007453E0 c;
 	c.FUN_005d9f00(arg, 0x8a91e7e3, 0xe98f9525, 3, 2);

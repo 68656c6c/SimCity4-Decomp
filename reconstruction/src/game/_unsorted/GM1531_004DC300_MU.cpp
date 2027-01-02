@@ -1,6 +1,6 @@
-struct C4DC_004DC300 { bool IsKind(unsigned id); };
+struct C4DC_004DC300 { bool IsRCIZone(unsigned id); };
 #pragma code_seg(".text$004DC300")
-bool C4DC_004DC300::IsKind(unsigned id)
+bool C4DC_004DC300::IsRCIZone(unsigned id)
 {
     switch (id) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:

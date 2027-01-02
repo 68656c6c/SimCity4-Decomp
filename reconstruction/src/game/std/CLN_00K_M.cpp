@@ -3141,9 +3141,9 @@ bool G22Q_004A44E0_00411840::QueryInterface(unsigned id_004A44E0, void **out_004
 }
 
 
-struct G22Q_004ED0D0_00411840 { virtual void s0_004ED0D0(); virtual void AddRef_004ED0D0(); bool QI_004ED0D0(unsigned id_004ED0D0, void **out_004ED0D0); };
+struct G22Q_004ED0D0_00411840 { virtual void s0_004ED0D0(); virtual void AddRef_004ED0D0(); bool QueryInterface(unsigned id_004ED0D0, void **out_004ED0D0); };
 #pragma code_seg(".text$004ED0D0")
-bool G22Q_004ED0D0_00411840::QI_004ED0D0(unsigned id_004ED0D0, void **out_004ED0D0)
+bool G22Q_004ED0D0_00411840::QueryInterface(unsigned id_004ED0D0, void **out_004ED0D0)
 {
     switch (id_004ED0D0) {
     case 1:

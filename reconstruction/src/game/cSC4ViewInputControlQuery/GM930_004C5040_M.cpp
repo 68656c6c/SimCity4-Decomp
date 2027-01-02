@@ -18,7 +18,7 @@ struct Own818 { V16 V16 V16 V16 V16 V4 V4 V4 V1 V1 virtual Gfx818* Gfx(); };
 struct Ctl818 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Own818* Own(); virtual void vfn_0x10(); virtual void Img(int, Img818**); };
 void FUN_008d8bc0(Gfx818*, Img818*, Rc818*, Rc818*, int, int, int);
 #pragma code_seg(".text$004C5040")
-void DrawPerf818(Ctl818* ctl, float frac)
+void DrawPerformanceMeter(Ctl818* ctl, float frac)
 {
     Gfx818* g = ctl->Own()->Gfx();
     Img818* img = 0;

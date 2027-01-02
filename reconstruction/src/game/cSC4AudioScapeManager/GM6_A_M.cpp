@@ -16,10 +16,10 @@ struct cB6A9450 {
 	int state;
 	void StepA();
 	void StepB();
-	void Run();
+	void DoMonthlySimulation();
 };
 #pragma code_seg(".text$006A9450")
-void cB6A9450::Run() { StepA(); StepB(); if (state == 3) state = 0; }
+void cB6A9450::DoMonthlySimulation() { StepA(); StepB(); if (state == 3) state = 0; }
 
 struct cZoomMgr { int Get(); };
 struct cC7E5780 {

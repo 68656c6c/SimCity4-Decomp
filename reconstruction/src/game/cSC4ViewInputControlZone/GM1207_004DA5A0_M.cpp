@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-bool __fastcall FUN_004da5a0(int *arg1);
+bool __fastcall Shutdown(int *arg1);
 uint FUN_005fafd0(...);
 uint FUN_005fb2a0(...);
 extern unsigned char DAT_00b43ccc;
@@ -19,7 +19,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 struct G1207T_005fb2a0 { void FUN_005fb2a0(); };
 struct G1207T_005fafd0 { char FUN_005fafd0(); };
 #pragma code_seg(".text$004DA5A0")
-bool __fastcall FUN_004da5a0(int *arg1)
+bool __fastcall Shutdown(int *arg1)
 {
     int *pi1;
     char c2;

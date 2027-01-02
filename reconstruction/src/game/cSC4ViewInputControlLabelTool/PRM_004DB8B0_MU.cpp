@@ -6,10 +6,10 @@ struct C121_004DB8B0_004DB8B0 {
     bool on;
     bool Base_005FB190_004DB8B0();
     void F_004DB240_004DB8B0();
-    bool Key(int key, unsigned mods);
+    bool OnKeyDown(int key, unsigned mods);
 };
 #pragma code_seg(".text$004DB8B0")
-bool C121_004DB8B0_004DB8B0::Key(int key, unsigned mods)
+bool C121_004DB8B0_004DB8B0::OnKeyDown(int key, unsigned mods)
 {
     if (Base_005FB190_004DB8B0())
     {

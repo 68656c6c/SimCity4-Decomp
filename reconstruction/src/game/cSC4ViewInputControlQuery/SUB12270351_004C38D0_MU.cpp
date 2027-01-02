@@ -131,7 +131,7 @@ public:
 
 #pragma code_seg(".text$004C38D0")
 // file-static with the terrain in esi in the original
-static __declspec(noinline) float GetClampedAltitude_004C38D0(cISTETerrain *terrain, float x, float z)
+static __declspec(noinline) float SafeGetAltitude(cISTETerrain *terrain, float x, float z)
 {
 	float width = terrain->CellCountX() * terrain->CellWidth();
 	float depth = terrain->CellCountZ() * terrain->CellWidth();
@@ -206,7 +206,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			cS3DVector3 center_004C38D0(0);
 			center_004C38D0[0] = (right + left) * 0.5f;
 			center_004C38D0[2] = (bottom + top) * 0.5f;
-			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
+			center_004C38D0[1] = SafeGetAltitude(terrain, center_004C38D0[0], center_004C38D0[2]);
 			for (; route != end; ++route)
 			{
 				cSC4TripData &current = *route;
@@ -239,7 +239,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			cS3DVector3 center_004C38D0(0);
 			center_004C38D0[0] = (right + left) * 0.5f;
 			center_004C38D0[2] = (bottom + top) * 0.5f;
-			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
+			center_004C38D0[1] = SafeGetAltitude(terrain, center_004C38D0[0], center_004C38D0[2]);
 			for (; route != end; ++route)
 			{
 				cSC4TripData &current = *route;
@@ -283,7 +283,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 		lastX = route.destinationX;
 		lastZ = route.destinationZ;
 		// the original passes the still unset point here
-		end.y = GetClampedAltitude_004C38D0(terrain, to[0], to[2]);
+		end.y = SafeGetAltitude(terrain, to[0], to[2]);
 		city->CellCenterToPosition(route.destinationX, route.destinationZ, start.x, start.z);
 	}
 	else
@@ -295,7 +295,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 		lastZ = bounds.top;
 		endX = route.destinationX;
 		endZ = route.destinationZ;
-		start.y = GetClampedAltitude_004C38D0(terrain, start.x, start.z);
+		start.y = SafeGetAltitude(terrain, start.x, start.z);
 		city->CellCenterToPosition(route.destinationX, route.destinationZ, end.x, end.z);
 	}
 	to = start;
@@ -415,7 +415,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 		{
 			cS3DVector3 cellPosition(DAT_00b21858_004C38D0);
 			city->CellCenterToPosition(cell.x, cell.z, cellPosition.x, cellPosition.z);
-			cellPosition.y = GetClampedAltitude_004C38D0(terrain, cellPosition.x, cellPosition.z) + style.height;
+			cellPosition.y = SafeGetAltitude(terrain, cellPosition.x, cellPosition.z) + style.height;
 			if (cell.travelType != lastType)
 			{
 				if (visible && lastType < 9)

@@ -9,7 +9,7 @@ struct G128W_004C3C00 {
 };
 struct G128P_004C3C00 { G128W_004C3C00 *w; int a; int c; };
 #pragma code_seg(".text$004C3C00")
-bool __cdecl G128F_004C3C00(G128P_004C3C00 p)
+bool __cdecl SetStaticControlText(G128P_004C3C00 p)
 {
     bool r = false;
     if (p.w && p.w->Q(p.a, 0x212cdc1f, (void **)&p.w)) {

@@ -67,7 +67,7 @@ extern G162M_004C55A0_004C55A0 *DAT_00b43d08_004C55A0;
 char __cdecl G162Set_009afe69_004C55A0(void *w, unsigned id, bool s);
 bool __cdecl G162Get_009afebc_004C55A0(void *w, unsigned id);
 #pragma code_seg(".text$004C55A0")
-bool __cdecl G162F_004C55A0_004C55A0(void *w, unsigned id, bool set, void *occ)
+bool __cdecl SetOrGetOccupantIsHistorical(void *w, unsigned id, bool set, void *occ)
 {
     G162L_004C55A0_004C55A0 *l = DAT_00b43d08_004C55A0->Find(occ);
     if (l)

@@ -10,10 +10,10 @@ struct cSC4ViewInputControlTerrainScrubber_004D9A30
 	int delay;                        // +0x120
 	int field_0x124;
 	std::list<sStrokeSegment_004D9A30> acts;   // +0x128
-	void AddStrokeSegment(const cS3DVector2 &from, const cS3DVector2 &to);
+	void PushDelayedAction(const cS3DVector2 &from, const cS3DVector2 &to);
 };
 #pragma code_seg(".text$004D9A30")
-void cSC4ViewInputControlTerrainScrubber_004D9A30::AddStrokeSegment(const cS3DVector2 &from, const cS3DVector2 &to)
+void cSC4ViewInputControlTerrainScrubber_004D9A30::PushDelayedAction(const cS3DVector2 &from, const cS3DVector2 &to)
 {
 	sStrokeSegment_004D9A30 act;
 	act.time = timer.GetElapsedTime() + delay;

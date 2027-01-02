@@ -8,10 +8,10 @@ struct G126T_00745760 {
   unsigned count;
   char pad_0x60[0x6c - 0x60];
   char *data;
-  bool Fn_00745760(G126S_00745760 *s);
+  bool LoadVertexProperties(G126S_00745760 *s);
 };
 #pragma code_seg(".text$00745760")
-bool G126T_00745760::Fn_00745760(G126S_00745760 *s)
+bool G126T_00745760::LoadVertexProperties(G126S_00745760 *s)
 {
     G126L_00745760 L;
     L.Ctor_005D9E70(s, 0x8a91e7e0, 0xe98f9525, 2);

@@ -18,10 +18,10 @@ struct G155_0074A390 {
     void F7467f0();
     void F749af0(int dt);
     void F7440c0(void *p);
-    void Tick(int dt);
+    void DoAnimationTick(int dt);
 };
 #pragma code_seg(".text$0074A390")
-void G155_0074A390::Tick(int dt)
+void G155_0074A390::DoAnimationTick(int dt)
 {
     if (e8 && d8 < 2) {
         ++d8;

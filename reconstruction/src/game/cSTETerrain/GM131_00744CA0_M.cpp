@@ -2,10 +2,10 @@ struct V131_00744CA0 { float h; char unknown_0x04[0x1f]; unsigned char fl; };
 extern float DAT_00b0d5dc;
 struct T131_00744CA0 {
   char unknown_0x00[0x24]; char *p24; char pad_0x28[0x6c-0x28]; V131_00744CA0 *vs; char pad_0x70[0x7c-0x70]; float f7c;
-  void Raise(int i, float d);
+  void RaiseVertex(int i, float d);
 };
 #pragma code_seg(".text$00744CA0")
-void T131_00744CA0::Raise(int i, float d) {
+void T131_00744CA0::RaiseVertex(int i, float d) {
   V131_00744CA0 *e = &vs[i];
   if (!(e->fl & 0x40)) {
     float nv = d + e->h;

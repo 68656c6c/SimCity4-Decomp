@@ -8,7 +8,7 @@ struct L_004C4DC0 : FB_004C4DC0<2,E_004C4DC0> { virtual void Rel() = 0; virtual 
 struct D_004C4DC0 : FB_004C4DC0<65,E_004C4DC0> { virtual char s65(int a, int b, Ob_004C4DC0 *o, L_004C4DC0 **l) = 0; };
 extern D_004C4DC0 *DAT_00b43dd0;
 #pragma code_seg(".text$004C4DC0")
-char FUN_004c4dc0(int a, int b, unsigned *out) {
+char PickStoplightProp(int a, int b, unsigned *out) {
   char r = 0;
   *out = 0;
   D_004C4DC0 *d = DAT_00b43dd0;

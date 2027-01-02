@@ -6,10 +6,10 @@ struct G166E_Mgr_0073ADE0 {
     char pad2[0xac - 0x16];
     G166E_Elem_0073ADE0 *arr;
     void Apply_0073A1B0(G166E_Elem_0073ADE0 *e, bool b);
-    void Upd(unsigned id, const G166E_Info_0073ADE0 *in);
+    void UpdateDecalInfo(unsigned id, const G166E_Info_0073ADE0 *in);
 };
 #pragma code_seg(".text$0073ADE0")
-void G166E_Mgr_0073ADE0::Upd(unsigned id, const G166E_Info_0073ADE0 *in)
+void G166E_Mgr_0073ADE0::UpdateDecalInfo(unsigned id, const G166E_Info_0073ADE0 *in)
 {
     if (id != (unsigned)-1 && (id & 0x80000000)) {
         G166E_Elem_0073ADE0 *e = &arr[id & 0x7fffffff];

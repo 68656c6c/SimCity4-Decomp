@@ -8,10 +8,10 @@ struct G106V_007366C0 {
 	G106A_007366C0* a;
 	char pad_0xb0[0xc0 - 0xb0];
 	G106B_007366C0* b;
-	unsigned GetDrawState(int id);
+	unsigned OverlayDrawMode(int id);
 };
 #pragma code_seg(".text$007366C0")
-unsigned G106V_007366C0::GetDrawState(int id)
+unsigned G106V_007366C0::OverlayDrawMode(int id)
 {
 	if (id == -1) return 0;
 	if (id & 0x80000000) {

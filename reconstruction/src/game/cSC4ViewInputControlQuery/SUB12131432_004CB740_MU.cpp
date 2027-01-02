@@ -9,7 +9,7 @@ struct Glob_004CB740 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual v
 extern Glob_004CB740* DAT_00b43d60_004CB740;
 char __cdecl FUN_004c6bf0_004CB740(unsigned a, unsigned b, long v);
 #pragma code_seg(".text$004CB740")
-char __cdecl FUN_004cb740_004CB740(unsigned a, unsigned b, char flag, Src_004CB740* p, unsigned id)
+char __cdecl SetOrGetGoofyStat(unsigned a, unsigned b, char flag, Src_004CB740* p, unsigned id)
 {
     if (flag)
     {

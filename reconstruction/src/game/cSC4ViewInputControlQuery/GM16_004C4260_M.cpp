@@ -1,6 +1,6 @@
 void __cdecl F00603040(void *s, unsigned a, unsigned b, int z);
 #pragma code_seg(".text$004C4260")
-void G16Rating(void *s, float f)
+void GetRatingIn3DegreesFromPercent(void *s, float f)
 {
     if (f < 33.3f) {
         F00603040(s, 0xea5524eb, 0x4a5fe266, 0);

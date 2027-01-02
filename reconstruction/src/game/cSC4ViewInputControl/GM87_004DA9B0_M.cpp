@@ -6,10 +6,10 @@ struct G87_C_004DA9B0 {
 	char unknown_0x20[0x54]; char *b; char *e; char unknown_0x7c[0x14];
 	G87_H_004DA9B0 h; G87_W_004DA9B0 *w;
 	void Base_005FB150();
-	bool Exit_004DA9B0();
+	bool OnMouseExit();
 };
 #pragma code_seg(".text$004DA9B0")
-bool G87_C_004DA9B0::Exit_004DA9B0()
+bool G87_C_004DA9B0::OnMouseExit()
 {
 	Base_005FB150();
 	if (w && w->Chk_004DA9B0())

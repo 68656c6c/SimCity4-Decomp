@@ -21,10 +21,10 @@ struct G1017d_OccMgr_004D7820 {
 extern G1017d_Ctl_004D7820* g1017d_b43dd0_004D7820;
 extern G1017d_OccMgr_004D7820* g1017d_b43d0c_004D7820;
 extern float g1017d_b2191c_004D7820;
-struct G1017d_Sel_004D7820 { char unknown_0x00[0x28]; int f28; G1017d_Unk_004D7820* Pick(int x, int y); };
+struct G1017d_Sel_004D7820 { char unknown_0x00[0x28]; int f28; G1017d_Unk_004D7820* PickSignOrLabel(int x, int y); };
 #include "cRZAutoRefCount.h"
 #pragma code_seg(".text$004D7820")
-G1017d_Unk_004D7820* G1017d_Sel_004D7820::Pick(int x, int y)
+G1017d_Unk_004D7820* G1017d_Sel_004D7820::PickSignOrLabel(int x, int y)
 {
     cRZAutoRefCount<G1017d_Unk_004D7820> r;
     G1017d_Unk_004D7820* v = 0;

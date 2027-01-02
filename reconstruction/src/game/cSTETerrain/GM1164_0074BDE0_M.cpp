@@ -22,7 +22,7 @@ struct G144O_0074BDE0 {
 };
 struct G144V_0074BDE0 { int *data; void Resize(unsigned n, int *fill); };
 #pragma code_seg(".text$0074BDE0")
-unsigned char __stdcall G144_0074BDE0(unsigned base, int s, G144V_0074BDE0 *v)
+unsigned char __stdcall LoadEdgeAltitudes(unsigned base, int s, G144V_0074BDE0 *v)
 {
     unsigned char r = 0;
     G144O_0074BDE0 o(s, 0xa9dd6ff4, 0xe98f9525, (int *)(base + 100));

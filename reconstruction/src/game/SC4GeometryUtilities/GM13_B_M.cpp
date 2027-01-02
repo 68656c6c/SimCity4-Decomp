@@ -29,5 +29,5 @@ struct G13O : G13VO { void SetCostIndicator(int); };
 void G13O::SetCostIndicator(int a) { s42(a, a); }
 
 #pragma code_seg(".text$005D76A0")
-float G13_Len2D(float *a, float *b) { float dx = b[0] - a[0]; float dy = b[1] - a[1]; return (float)sqrt(dx * dx + dy * dy); }
+float LengthOfLine2D(float *a, float *b) { float dx = b[0] - a[0]; float dy = b[1] - a[1]; return (float)sqrt(dx * dx + dy * dy); }
 #pragma code_seg()

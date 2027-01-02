@@ -22,10 +22,10 @@ struct Ter_2B10_00742B10 {
     int p0[14]; int stride;
     int p3c[5]; float w; float hgt;
     int p58[5]; Cell_2B10_00742B10* cells;
-    void GetNormal(float x, float y, V3_2B10_00742B10* out);
+    void GetFaceNormal(float x, float y, V3_2B10_00742B10* out);
 };
 #pragma code_seg(".text$00742B10")
-void Ter_2B10_00742B10::GetNormal(float x, float y, V3_2B10_00742B10* out)
+void Ter_2B10_00742B10::GetFaceNormal(float x, float y, V3_2B10_00742B10* out)
 {
     if (x < 0.0f || x >= w || y < 0.0f || y >= hgt)
         return;

@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-unsigned char  FUN_004ca1e0(int *arg1, int *arg2, int *arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6);
+unsigned char  SetOrGetNeighborConnectionNeighborCityName(int *arg1, int *arg2, int *arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6);
 uint FUN_006ce7a0(...);
 void RZSTLFree(void *block);
 extern unsigned char PTR_FUN_00a80810;
@@ -20,7 +20,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 struct SLStr938 { void *vt; int p; int pad[6]; void Ctor(int a, int b, int c); };
 extern int *g938_b43d8c;
 #pragma code_seg(".text$004CA1E0")
-unsigned char  FUN_004ca1e0(int *arg1, int *arg2, int *arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
+unsigned char  SetOrGetNeighborConnectionNeighborCityName(int *arg1, int *arg2, int *arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
 {
   unsigned int u1;
   unsigned int u2;

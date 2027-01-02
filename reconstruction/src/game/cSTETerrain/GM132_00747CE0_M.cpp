@@ -2,7 +2,7 @@ struct G132W_Vec_00747CE0 { int *b, *e, *c; G132W_Vec_00747CE0() { b = 0; e = 0;
 bool __cdecl G132W_F005ff510(unsigned a, unsigned b, G132W_Vec_00747CE0 *v);
 void RZSTLFree(void *block);
 #pragma code_seg(".text$00747CE0")
-bool __cdecl G132W_Get(unsigned a, unsigned b, int *out)
+bool __cdecl GetEffectIDProperty(unsigned a, unsigned b, int *out)
 {
  G132W_Vec_00747CE0 v;
  if (!G132W_F005ff510(a, b, &v)) goto fail;

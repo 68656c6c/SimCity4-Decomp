@@ -34,7 +34,7 @@ extern F2View* DAT_00b43cec;
 extern F2Res* DAT_00b43c94;
 extern "C" char FUN_009afcfe(F2Win*, char*, int, int);
 #pragma code_seg(".text$004CDCC0")
-char FUN_004cdcc0(F2Win* win, char* ids, char show, F2Occ* occ)
+char SetOrGetResidentialBuildingMySimicon(F2Win* win, char* ids, char show, F2Occ* occ)
 {
     F2Ar ref;
     char done = 0;

@@ -21,7 +21,7 @@ inline Nd74FB60_0074FB60 *Next74FB60_0074FB60(Nd74FB60_0074FB60 *x)
     return x;
 }
 #pragma code_seg(".text$0074FB60")
-void F74FB60_0074FB60()
+void ReleaseBrushDescriptions()
 {
     Nd74FB60_0074FB60 *n = g74FB60_0074FB60.head->left;
     Nd74FB60_0074FB60 *h = g74FB60_0074FB60.head;

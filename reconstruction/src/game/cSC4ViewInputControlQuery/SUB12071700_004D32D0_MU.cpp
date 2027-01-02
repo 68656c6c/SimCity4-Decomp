@@ -38,7 +38,7 @@ extern int DAT_00b09754_004D32D0[];
 extern int DAT_00b09744_004D32D0[];
 int __cdecl FUN_004d3260_004D32D0(Lot_004D32D0*);
 #pragma code_seg(".text$004D32D0")
-Dv_004D32D0* __cdecl FUN_004d32d0_004D32D0(Lot_004D32D0* lot)
+Dv_004D32D0* __cdecl FindBestDeveloper(Lot_004D32D0* lot)
 {
     int r[3];
     int x, z, zone, id;

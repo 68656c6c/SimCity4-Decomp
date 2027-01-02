@@ -24,7 +24,7 @@ extern unsigned* g1017n_b4bc90_0074B460;
 extern int g1017n_b4bc20_0074B460[5];   // family width per texture class
 extern G1017n_VS_0074B460 g1017n_b4bc9c_0074B460[5];
 #pragma code_seg(".text$0074B460")
-void __cdecl G1017n_DetermineTextureFamilyMembers_0074B460()
+void __cdecl DetermineTextureFamilyMembersForGridCells()
 {
     unsigned short zero = 0;
     for (int i = 0; i < 5; i++)

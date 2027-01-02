@@ -2,9 +2,9 @@ struct G102AB_Obj_00734B10 { virtual void vfn_0x0(); virtual void vfn_0x4(); vir
 struct G102AB_Svc_00734B10 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();  virtual void Send(int a, G102AB_Obj_00734B10* o, int b); };
 struct G102AB_Msg_00734B10 { int type; int id; int val; };
 G102AB_Svc_00734B10* G102AB_Get913c46();
-struct G102AB_00734B10 { bool DoMsg(G102AB_Obj_00734B10* o, G102AB_Msg_00734B10* m); };
+struct G102AB_00734B10 { bool DoMessage(G102AB_Obj_00734B10* o, G102AB_Msg_00734B10* m); };
 #pragma code_seg(".text$00734B10")
-bool G102AB_00734B10::DoMsg(G102AB_Obj_00734B10* o, G102AB_Msg_00734B10* m) {
+bool G102AB_00734B10::DoMessage(G102AB_Obj_00734B10* o, G102AB_Msg_00734B10* m) {
     if (o->Id() == 0x10000001 && m->type == 3 && m->id == 0x287259f6) {
         int v = m->val;
         G102AB_Svc_00734B10* s = G102AB_Get913c46();

@@ -3,10 +3,10 @@ struct T111_004DE130 { unsigned &At(P111_004DE130 *p); };
 struct Z111_004DE130 {
     char unknown_0x00[0x364];
     T111_004DE130 t;
-    unsigned Get(int a, int b);
+    unsigned GetDevelopmentFailureCount(int a, int b);
 };
 #pragma code_seg(".text$004DE130")
-unsigned Z111_004DE130::Get(int a, int b)
+unsigned Z111_004DE130::GetDevelopmentFailureCount(int a, int b)
 {
     if (a < 16 && b < 19) {
         P111_004DE130 p;

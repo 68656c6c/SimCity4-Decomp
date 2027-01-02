@@ -45,7 +45,7 @@ struct Br7_0074F4A0 { int p0[3]; float *m0c; int p1[2]; CV7_0074F4A0 m18; };
 struct Cf7_0074F4A0 { char a, b, c, d, e, f; };
 extern "C" Cf7_0074F4A0 DAT_00ab4160_0074F4A0[];
 #pragma code_seg(".text$0074F4A0")
-bool FUN_0074f4a0_0074F4A0(void *h, Br7_0074F4A0 *o)
+bool ReadBrushComponentProperties(void *h, Br7_0074F4A0 *o)
 {
     int cnt = 0;
     unsigned id = 0x8a020200;

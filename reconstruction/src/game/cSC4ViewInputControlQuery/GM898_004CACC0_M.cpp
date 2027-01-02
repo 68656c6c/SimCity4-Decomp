@@ -28,12 +28,12 @@ struct S_X { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
  virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
  virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
  virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void Fill2(void *l); };
-struct T_X { int pad[11]; int id; void Go(); void go_004CACC0(void *a); };
+struct T_X { int pad[11]; int id; void Go(); void SetHighlightState(void *a); };
 extern R_X *g_B43D08;
 extern S_X *g_B43D0C;
 char __cdecl F5fd390(void *, u32, char *);
 #pragma code_seg(".text$004CACC0")
-void T_X::go_004CACC0(void *a)
+void T_X::SetHighlightState(void *a)
 {
     int id = this->id;
     if (id != 0) {

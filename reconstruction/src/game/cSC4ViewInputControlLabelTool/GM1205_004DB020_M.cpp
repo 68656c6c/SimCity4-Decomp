@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_004db020(int arg1);
+void __fastcall EndInput(int arg1);
 uint FUN_005fb150(...);
 uint FUN_00602600(...);
 extern unsigned char PTR_FUN_00a86364;
@@ -19,7 +19,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 struct G1205C { void Dtor(); };
 struct G1205T { void ClearHighlights(); void ShowEffect(int); };
 #pragma code_seg(".text$004DB020")
-void __fastcall FUN_004db020(int arg1)
+void __fastcall EndInput(int arg1)
 {
 
   int i1;

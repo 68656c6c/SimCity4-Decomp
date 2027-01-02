@@ -6,10 +6,10 @@ struct G262T_00747680 {
   char pad_0x28[0x38 - 0x28];
   unsigned w;
   unsigned h;
-  bool Fn_00747680(unsigned x, unsigned y);
+  bool IsLandVertex(unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00747680")
-bool G262T_00747680::Fn_00747680(unsigned x, unsigned y)
+bool G262T_00747680::IsLandVertex(unsigned x, unsigned y)
 {
     if (x >= w) return false;
     if (y >= h) return false;

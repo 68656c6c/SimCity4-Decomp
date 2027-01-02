@@ -3,7 +3,7 @@ struct Obj361a_004CC160 { virtual void v0_004CC160(); virtual void v1_004CC160()
 extern Svc361a_004CC160 *DAT_00b43ca8_004CC160;
 bool __cdecl FUN_004cb740_004CC160(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e);
 #pragma code_seg(".text$004CC160")
-bool __cdecl F361_004CC160_004CC160(unsigned p0, unsigned p1, unsigned p2)
+bool __cdecl SetOrGetAirportLostLuggage(unsigned p0, unsigned p1, unsigned p2)
 {
     Obj361a_004CC160 *o;
     unsigned id[3];

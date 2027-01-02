@@ -17,7 +17,7 @@ bool __cdecl A14_GetPropertyValue_004C9310(void* ph, unsigned id, A14Vec_004C931
 bool __cdecl A14_SetStaticControlSimoleons_004C9310(int a, int b, __int64 v);
 void __cdecl A14_free_004C9310(void* p);
 #pragma code_seg(".text$004C9310")
-bool __cdecl A14_SetOrGetOccupantCost_004C9310(int a1, int a2, bool flag, A14Occ_004C9310* occ)
+bool __cdecl SetOrGetOccupantCost(int a1, int a2, bool flag, A14Occ_004C9310* occ)
 {
     if (flag)
     {

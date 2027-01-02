@@ -3,10 +3,10 @@ struct G165_Svc_00742860 { virtual void v0(); virtual void v1(); virtual void v2
 G165_Svc_00742860 *G165_GetSvc_00742860();
 struct G165_T_00742860 {
     bool Create(void *p);
-    bool FromImage(int arg);
+    bool CreateFromGrayScaleImage(int arg);
 };
 #pragma code_seg(".text$00742860")
-bool G165_T_00742860::FromImage(int arg)
+bool G165_T_00742860::CreateFromGrayScaleImage(int arg)
 {
     void *a = 0;
     G165_Ref_00742860 *b = 0;

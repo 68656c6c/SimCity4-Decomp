@@ -207,7 +207,7 @@ struct sOccupantInfo_004C6830 { int type; };
 void __cdecl ShowQueryTarget_004C6830(cIGZWinBMP *target, int index);   // 0x004C5040
 
 #pragma code_seg(".text$004C6830")
-bool __stdcall QueryOccupantOfType22_004C6830(cIOccupantLike_004C6830 *occupant, sOccupantInfo_004C6830 *info)
+bool __stdcall DoMessage(cIOccupantLike_004C6830 *occupant, sOccupantInfo_004C6830 *info)
 {
 	if (info->type == 0x16)
 	{

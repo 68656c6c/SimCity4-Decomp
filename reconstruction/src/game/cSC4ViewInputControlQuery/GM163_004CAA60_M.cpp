@@ -22,10 +22,10 @@ struct G163_Q_004CAA60 {
     char pad_0x40[0x98 - 0x40];
     int mode;
     void Show(int *r);
-    bool Get();
+    bool GetBuildingOccupantPaths();
 };
 #pragma code_seg(".text$004CAA60")
-bool G163_Q_004CAA60::Get()
+bool G163_Q_004CAA60::GetBuildingOccupantPaths()
 {
     G163_L_004CAA60 *p = DAT_00b43d08->GetLot(*(int*)((char*)this + 0x2c));
     if (p == 0) return false;

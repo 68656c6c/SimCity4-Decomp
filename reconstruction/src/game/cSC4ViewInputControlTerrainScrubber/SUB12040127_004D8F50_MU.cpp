@@ -10,10 +10,10 @@ struct Pt286_004D8F50 { int x, y; };
 struct S286_004D8F50_004D8F50 {
     char unknown_0x00[0x30]; Pt286_004D8F50 a30, a38, a40, a48; int a50, a54; char pad_0x58[0xe8 - 0x58];
     I286_004D8F50_004D8F50* p0; I286_004D8F50_004D8F50* p1; char pad_0xf0[0xfc - 0xf0]; int f;
-    void Upd(bool b);
+    void SetCursorEchoState(bool b);
 };
 #pragma code_seg(".text$004D8F50")
-void S286_004D8F50_004D8F50::Upd(bool b)
+void S286_004D8F50_004D8F50::SetCursorEchoState(bool b)
 {
     Pt286_004D8F50 A, B;
     if (b) {

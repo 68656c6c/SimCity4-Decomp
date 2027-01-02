@@ -2,7 +2,7 @@
 #include "cISC4NetworkOccupant.h"
 
 #pragma code_seg(".text$004C39A0")
-bool __stdcall IsQueryable_004C39A0(cISC4Occupant *occupant)
+bool __stdcall IsOccupantIncluded(cISC4Occupant *occupant)
 {
 	uint32_t type = occupant->GetType();
 	switch (type)

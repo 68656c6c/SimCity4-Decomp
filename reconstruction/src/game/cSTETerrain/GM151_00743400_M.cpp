@@ -18,7 +18,7 @@ struct G151_M_00743400 { G151_O_00743400 *Ctor_009134D6(); };
 void *__cdecl G151_New_009133DA(unsigned n);
 extern G151_L_00743400 *DAT_00b43ccc;
 #pragma code_seg(".text$00743400")
-void __cdecl G151_Post_00743400(unsigned a, unsigned b)
+void __cdecl PostMessageToTarget(unsigned a, unsigned b)
 {
     G151_L_00743400 *l = DAT_00b43ccc;
     if (l) {

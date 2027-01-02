@@ -100,7 +100,7 @@ extern uint32_t gZoneFailedSounds[];                    // 0xA92C00
 class cSC4ViewInputControlZone
 {
 public:
-	bool UpdateSelection();
+	bool ComputeAndMarkSelectedArea();
 	void ClearHighlights();                             // 0x4DAD40
 	void GetFailureReasonString(int failureReason, cRZString *text);   // 0x4DB0D0
 
@@ -148,7 +148,7 @@ void cSC4ViewInputControlZone::GetFailureReasonString(int failureReason, cRZStri
 }
 #pragma code_seg()
 #pragma code_seg(".text$004DB240")
-bool cSC4ViewInputControlZone::UpdateSelection()
+bool cSC4ViewInputControlZone::ComputeAndMarkSelectedArea()
 {
 	if (mFirstCell.x < mLastCell.x)
 	{

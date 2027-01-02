@@ -88,7 +88,7 @@ public:
     bool FUN_004c1110(Vec3_004C3300 *position, int orientation, SC4Rect<int32_t> *rect, bool *state, __int64 *cost, int *result, cRZString *text);
     bool FUN_004beab0_004C3300(void *lot, Vec3_004C3300 *position, int orientation, SC4Rect<int32_t> *rect, __int64 *cost);
     void FUN_004c2660_004C3300(bool placeable, bool state, Vec3_004C3300 *position);
-    bool UpdatePlacement(int x, int y, uint32_t flags);
+    bool OnMouseMove(int x, int y, uint32_t flags);
 };
 // 0x4C1110, defined earlier in the original's source file.
 // codegen-only: declared inline here with its body visible, because cl must know
@@ -146,7 +146,7 @@ inline bool cSC4ViewInputControlPlaceLot_004C3300::FUN_004c1110(Vec3_004C3300 *p
     return placeable;
 }
 #pragma code_seg(".text$004C3300")
-bool cSC4ViewInputControlPlaceLot_004C3300::UpdatePlacement(int x, int y, uint32_t flags)
+bool cSC4ViewInputControlPlaceLot_004C3300::OnMouseMove(int x, int y, uint32_t flags)
 {
     bool placeable = shownPlaceable;
     bool state = shownState;

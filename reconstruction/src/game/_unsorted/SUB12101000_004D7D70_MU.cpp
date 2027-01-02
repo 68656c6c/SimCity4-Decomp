@@ -9,9 +9,9 @@ struct Mdl_4d7_004D7D70 {
     virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
 struct Obj_4d7_004D7D70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Mdl_4d7_004D7D70* GetModel(); };
 extern SC4ViewUtilities* DAT_00b43dd8_004D7D70;
-struct C_4d7_004D7D70 { int pad0; int m4; Obj_4d7_004D7D70* m8; bool Handle(Msg_4d7_004D7D70* m); };
+struct C_4d7_004D7D70 { int pad0; int m4; Obj_4d7_004D7D70* m8; bool DoMessage(Msg_4d7_004D7D70* m); };
 #pragma code_seg(".text$004D7D70")
-bool C_4d7_004D7D70::Handle(Msg_4d7_004D7D70* m)
+bool C_4d7_004D7D70::DoMessage(Msg_4d7_004D7D70* m)
 {
     if (m->id == 0xbe10a20 && 3 == m4 && m8)
     {
