@@ -71,7 +71,7 @@ struct cEPrimary_008F736E
 	virtual uint32_t AddRef();                               // 0x008F68C6
 	virtual uint32_t Release();
 	virtual bool DoMessage(cIGZMessage2Std_008F736E *msg);            // 0x008F698B
-	virtual void v4(); virtual void v5_008F736E(); virtual void v6_008F736E(); virtual void v7_008F736E(); virtual void v8_008F736E(); virtual bool v9(cObjP_008F736E *o, int *out);
+	virtual void v4(); virtual void v5_008F736E(); virtual void v6_008F736E(); virtual void v7_008F736E(); virtual void v8_008F736E(); virtual bool GetRAMDataPreferenceFromMIMEType(cObjP_008F736E *o, int *out);
 	virtual bool v10_008F736E(cObjQ_008F736E *o);
 	virtual bool v11_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v12_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v13_008F736E(cIGZMessage2Std_008F736E *m); virtual bool v14_008F736E(cIGZMessage2Std_008F736E *m);
 	virtual void v15_008F736E(cIGZMessageServer2 *srv, sElem_008F736E *e);     // 0x008F6A9A
@@ -91,7 +91,7 @@ public:
 	virtual bool v11_008F736E(cIGZMessage2Std_008F736E *m);
 	virtual bool v13_008F736E(cIGZMessage2Std_008F736E *m);
 	virtual bool v10_008F736E(cObjQ_008F736E *o);
-	virtual bool v9(cObjP_008F736E *o, int *out);
+	virtual bool GetRAMDataPreferenceFromMIMEType(cObjP_008F736E *o, int *out);
 	char pad_0xc[0x30 - 0xc];
 	cRZCriticalSection cs;
 	cIfB_008F736E *m38;
@@ -111,7 +111,7 @@ public:
 };
 
 #pragma code_seg(".text$008F736E")
-bool cE_008F736E::v9(cObjP_008F736E *o, int *out)
+bool cE_008F736E::GetRAMDataPreferenceFromMIMEType(cObjP_008F736E *o, int *out)
 {
     cRZString s(o->F8238D0());
     cRZString t;

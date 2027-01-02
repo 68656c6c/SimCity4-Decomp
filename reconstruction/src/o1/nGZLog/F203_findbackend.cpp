@@ -79,7 +79,7 @@ extern "C" int __cdecl _stricmp(const char *a, const char *b);   // 0x00A04487
 struct cF99LogIfX
 {
 	virtual void v0();
-	bool FindBackend(const char *name, cF99Be **out);   // 0x0093422F (slot 8)
+	bool GetOutputBackEnd(const char *name, cF99Be **out);   // 0x0093422F (slot 8)
 
 	unsigned char unknown_0x04[8];
 	unsigned *backends;        // +0x0C: list header
@@ -92,7 +92,7 @@ struct cF99LogIfX
 };
 
 #pragma code_seg(".text$0093422F")
-bool cF99LogIfX::FindBackend(const char *name, cF99Be **out)
+bool cF99LogIfX::GetOutputBackEnd(const char *name, cF99Be **out)
 {
 	{
 		cNameSet::iterator e = names->end();

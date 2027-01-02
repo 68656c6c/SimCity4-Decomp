@@ -402,7 +402,7 @@ bool cGZWinScrollbar2::Shutdown()
 {
 	cRZCallbackTimer *timer = &repeatTimer;
 	timer->Stop();
-	timer->SetCallback(0, this);
+	timer->SetCallbackFunction(0, this);
 	arrowImage = 0;
 	trackImage = 0;
 	thumbImage = 0;
@@ -493,7 +493,7 @@ bool cGZWinScrollbar2::Init()
 {
 	if (!IsInitialized())
 	{
-		repeatTimer.SetCallback(TimerCallback, this);
+		repeatTimer.SetCallbackFunction(TimerCallback, this);
 		cIGZWinCtrlMgr *controls = RZGetWinCtrlMgr();
 		if (!arrowImage.p && !trackImage.p)
 		{

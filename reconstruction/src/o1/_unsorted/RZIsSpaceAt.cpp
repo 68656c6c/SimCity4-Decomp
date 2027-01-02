@@ -21,7 +21,7 @@ __forceinline int IsSpaceWide(unsigned short c)
 }
 
 #pragma code_seg(".text$0090A820")
-char RZIsSpaceAt(const char *p, int n)
+char HTMLIsSpace(const char *p, int n)
 {
 	if (n > 0) {
 		if (Fn940DA8() == 8)

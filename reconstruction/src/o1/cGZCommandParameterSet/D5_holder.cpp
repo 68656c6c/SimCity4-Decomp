@@ -82,11 +82,11 @@ struct cHolderD5
 	virtual bool MatchKey(uint32_t key, const char *needle, bool caseSens);   // 11
 	char unknown_0x04[4];
 	char *map;   // +8 (tree header)
-	bool MatchText(int id, const char *needle, bool caseSens);
+	bool CompareParameterString(int id, const char *needle, bool caseSens);
 };
 
 #pragma code_seg(".text$0092A5ED")
-bool cHolderD5::MatchText(int id, const char *needle, bool caseSens)
+bool cHolderD5::CompareParameterString(int id, const char *needle, bool caseSens)
 {
 	if (id == -2)
 	{

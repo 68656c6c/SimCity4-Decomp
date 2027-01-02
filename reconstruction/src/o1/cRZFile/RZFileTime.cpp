@@ -52,7 +52,7 @@ int RZGetFileTime(const cRZString &path, int kind)
 }
 
 #pragma code_seg(".text$00918EE2")
-bool RZWildcardMatchStrings(const cRZString &name, const cRZString &pattern, bool caseSensitive)
+bool WildcardMatch(const cRZString &name, const cRZString &pattern, bool caseSensitive)
 {
 	cRZString a(name, 0, (uint32_t)-1);
 	cRZString b(pattern, 0, (uint32_t)-1);

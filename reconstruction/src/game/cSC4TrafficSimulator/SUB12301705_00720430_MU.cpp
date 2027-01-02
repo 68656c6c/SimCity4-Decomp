@@ -229,7 +229,7 @@ struct cISC4Budget_00720430 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual const float &GetEffectiveness(); };   // +0x28
-void RZFillDwords(void *block, uint32_t value, uint32_t count);    // 0x910003
+void memset32(void *block, uint32_t value, uint32_t count);        // 0x910003
 
 class cSC4TrafficSimulator_00720430
 {
@@ -412,7 +412,7 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 	{
 		case 1:
 		case 14:
-			RZFillDwords(lotCounts, 0, 4);
+			memset32(lotCounts, 0, 4);
 			cellIterator->MoveTo(0, 0);
 			while (!ClearTripDestinations())
 				;

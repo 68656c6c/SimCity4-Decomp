@@ -89,7 +89,7 @@ protected:
 
 // The time part of a generated GUID: seconds since 2 February 1997
 #pragma code_seg(".text$0087B463")
-static uint32_t GuidTime()
+static uint32_t GetGuidGenSeconds()
 {
 	cRZDate start(2, 2, 1997);
 	cRZDate today;
@@ -98,7 +98,7 @@ static uint32_t GuidTime()
 	return ((days * 24 + now.Hour()) * 60 + now.Minute()) * 60 + now.mTime % 60;
 }
 
-// GUIDs: 3 random (or sequence) bits on top of 29 bits of GuidTime(); at most
+// GUIDs: 3 random (or sequence) bits on top of 29 bits of GetGuidGenSeconds(); at most
 // one batch per second
 #pragma code_seg(".text$0087B4C0")
 bool cGZCOM::CreateGuid(uint32_t *outGuid)
@@ -107,7 +107,7 @@ bool cGZCOM::CreateGuid(uint32_t *outGuid)
 	while (time(NULL) < nextGuidGenTime)
 		RZSleep(250000);
 	uint32_t high = rng.RandomUint32Uniform(8) << 29;
-	*outGuid = (GuidTime() & 0x1FFFFFFF) | high;
+	*outGuid = (GetGuidGenSeconds() & 0x1FFFFFFF) | high;
 	nextGuidGenTime = time(NULL) + 1;
 	return true;
 }
@@ -120,7 +120,7 @@ bool cGZCOM::CreateGuids(uint32_t guids[], uint32_t count)
 	{
 		while (time(NULL) < nextGuidGenTime)
 			RZSleep(250000);
-		uint32_t base = GuidTime();
+		uint32_t base = GetGuidGenSeconds();
 		for (uint32_t i = 0; i < count; i++)
 			guids[i] = ((base + (i >> 3)) & 0x1FFFFFFF) | (i << 29);
 		nextGuidGenTime = time(NULL) + (count + 7) / 8;

@@ -22,7 +22,7 @@ uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding);
 bool UTF16IsThaiDecorationChar(uint32_t c);   // 0x00911B3E
 // (the length in bytes of the character that ends at text, with Thai clusters)
 #pragma code_seg(".text$00912632")
-uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int encoding)
+uint32_t GetPreviousComposedCharLength(const char *text, uint32_t length, int encoding)
 {
 	if (length)
 	{

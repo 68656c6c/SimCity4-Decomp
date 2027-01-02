@@ -17,9 +17,9 @@ extern cRZMessagePool gMessagePoolB;                  // 0x00B629F8
 class cIGZPoolAllocator : public cIGZUnknown
 {
 public:
-	virtual void *Alloc(uint32_t size) = 0;
-	virtual void Free(void *p) = 0;
-	virtual void *Realloc(void *p, uint32_t size) = 0;
+	virtual void *Allocate(uint32_t size) = 0;
+	virtual void Deallocate(void *p) = 0;
+	virtual void *Reallocate(void *p, uint32_t size) = 0;
 };
 
 class cRZPoolAllocator : public cIGZPoolAllocator
@@ -29,9 +29,9 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *p);
-	virtual void *Realloc(void *p, uint32_t size);
+	virtual void *Allocate(uint32_t size);
+	virtual void Deallocate(void *p);
+	virtual void *Reallocate(void *p, uint32_t size);
 protected:
 	uint32_t refCount;
 };
@@ -52,19 +52,19 @@ bool cRZPoolAllocator::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$0093057F")
-void *cRZPoolAllocator::Alloc(uint32_t size)
+void *cRZPoolAllocator::Allocate(uint32_t size)
 {
 	return gMessagePoolB.Alloc(size);
 }
 
 #pragma code_seg(".text$00930589")
-void cRZPoolAllocator::Free(void *p)
+void cRZPoolAllocator::Deallocate(void *p)
 {
 	gMessagePoolB.Free(p);
 }
 
 #pragma code_seg(".text$00930593")
-void *cRZPoolAllocator::Realloc(void *p, uint32_t size)
+void *cRZPoolAllocator::Reallocate(void *p, uint32_t size)
 {
 	return gMessagePoolB.Realloc(p, size);
 }

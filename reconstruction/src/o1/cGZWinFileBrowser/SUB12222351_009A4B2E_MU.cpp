@@ -8,7 +8,7 @@
 #include "cIGZBuffer.h"
 #include "cIGZWinGrid.h"
 
-bool __cdecl RZSplitPath(const char *path, char (*parts)[260], int32_t *count);   // 0x00917D1A
+bool __cdecl SplitDirectory(const char *path, char (*parts)[260], int32_t *count);   // 0x00917D1A
 // (0x005F8FE0; its body was visible to the original: the string's end pointer stays in a register
 // across the call and the char argument is widened with xor/mov. Integrated elsewhere, not byte-verified here)
 inline bool RZIsPathSeparator(char c) { return c == '\\' || c == '/'; }
@@ -49,7 +49,7 @@ bool cGZWinFileBrowser::UpdateDirectoryList()
 
 			int32_t count = 48;
 			char (*parts)[260] = new char[48][260];
-			RZSplitPath(currentDirectory.data(), parts, &count);
+			SplitDirectory(currentDirectory.data(), parts, &count);
 			for (int32_t i = count - 2; i >= 0; --i)
 			{
 				cRZString name(parts[i]);

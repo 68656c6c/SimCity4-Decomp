@@ -1,5 +1,5 @@
 // flags: o1
-// cHtmlParserView: the framework's HTML document class (cHTMLDocument in the Mac build), as far as ParseSpan needs it.
+// cHtmlParserView: the framework's HTML document class (cHTMLDocument in the Mac build), as far as ParseSPAN needs it.
 #include <stddef.h>
 #include <string>
 #include <set>
@@ -107,7 +107,7 @@ public:
 	bool Token(int tag);                                       // 0x009065C5
 	bool AddChild(cHtmlItem *item);                            // 0x00907CCA
 	bool AddChild2(cHtmlItem *item);                           // 0x00907135
-	bool ParseSpan(cHtmlSink *sink);                           // 0x009075FD
+	bool ParseSPAN(cHtmlSink *sink);                           // 0x009075FD
 	void EndTagX(const char *function, const char *tag);       // 0x008FF7FD
 	bool TryAttr(const char *name, cRZString &value, bool remove);   // 0x0090072C
 	void Reset();                                              // 0x00902D28: saves the text attributes
@@ -141,7 +141,7 @@ inline __declspec(noinline) bool cHtmlParserView::TryAttr(const char *name, cRZS
 }
 
 #pragma code_seg(".text$009075FD")
-bool cHtmlParserView::ParseSpan(cHtmlSink *sink)
+bool cHtmlParserView::ParseSPAN(cHtmlSink *sink)
 {
 	cRZString style;
 	bool ok = true;

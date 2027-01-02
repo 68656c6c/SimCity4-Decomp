@@ -18,7 +18,7 @@ extern "C" int __cdecl isspace(int);
             digits[count] = digits[count] - 'A' + 10; \
         else \
             break;
-unsigned long RZHexToULong_0090FCEF(const char *s)
+unsigned long RZAtoUint32HexA(const char *s)
 {
     HEAD
     int end = i + 8;

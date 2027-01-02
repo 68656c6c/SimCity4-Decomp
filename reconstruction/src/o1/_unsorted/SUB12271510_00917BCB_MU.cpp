@@ -10,7 +10,7 @@ inline bool RZIsPathSeparator_00917BCB(char c)
 }
 
 #pragma code_seg(".text$00917BCB")
-void RZSplitFileName_00917BCB(const char *path, char *drive, char *dir, char *name, char *ext)
+void Splitpath(const char *path, char *drive, char *dir, char *name, char *ext)
 {
 	const char *dot = 0;
 	if (strlen(path) >= 1 && path[1] == ':')

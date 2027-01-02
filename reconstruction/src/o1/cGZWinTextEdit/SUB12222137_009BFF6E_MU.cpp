@@ -168,8 +168,8 @@ bool cGZWinTextEdit_009BFF6E::InitializeMemberVariables(uint32_t flags)
 	keyTimer.SetUnits(4);
 	repeatDelay = 1000;
 	repeatInterval = 500;
-	blinkTimer.SetCallback(BlinkCallback_009BFF6E, this);
-	scrollTimer.SetCallback(ScrollCallback_009BFF6E, this);
+	blinkTimer.SetCallbackFunction(BlinkCallback_009BFF6E, this);
+	scrollTimer.SetCallbackFunction(ScrollCallback_009BFF6E, this);
 	field_0x28C = 0;
 	return SetEditFlags_009BFF6E(flags);
 }

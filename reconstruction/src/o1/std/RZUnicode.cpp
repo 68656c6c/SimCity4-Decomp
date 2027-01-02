@@ -255,7 +255,7 @@ double RZIntPowDouble(int base, int exponent)
 	return RZIntPow(base, exponent);
 }
 
-double RZStringToDouble(const char *text, char **end);   // 0x00910426 (near miss, below)
+double RZStrtodEnglishA(const char *text, char **end);   // 0x00910426 (near miss, below)
 
 #pragma code_seg(".text$009106A9")
 // (the length in bytes of the character at text)
@@ -414,7 +414,7 @@ bool IsStringValid(const void *text, uint32_t length, int encoding)
 double RZAtofEnglishA(const char *text)
 {
 	char *end;
-	return RZStringToDouble(text, &end);
+	return RZStrtodEnglishA(text, &end);
 }
 
 // (0x00910E18, the conversion itself, is a near miss: same blocks, different

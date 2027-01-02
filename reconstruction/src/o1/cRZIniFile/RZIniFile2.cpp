@@ -15,7 +15,7 @@
 #include "cRZThread.h"
 
 // (copies a plain string into a cRZString)
-void RZCharStringToRZString(const std::string &text, cRZString &result);   // 0x0090FBE5
+void CharStringToRZString(const std::string &text, cRZString &result);     // 0x0090FBE5
 
 // (the nodes of the red-black trees: STLport's _Rb_tree_node_base, then the key at +0x10)
 struct cRZIniTreeNode
@@ -100,7 +100,7 @@ bool cRZIniFile::GetFileLine(cRZString &line)
 			break;
 		position = file->Position();
 	}
-	RZCharStringToRZString(text, line);
+	CharStringToRZString(text, line);
 	return result;
 }
 

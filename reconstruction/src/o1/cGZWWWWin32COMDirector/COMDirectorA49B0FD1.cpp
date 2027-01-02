@@ -22,7 +22,7 @@ uint32_t cCOMDirectorA49B0FD1::GetDirectorID() const
 }
 
 #pragma code_seg(".text$008FC398")
-cRZCOMDllDirector *GetCOMDirectorA49B0FD1()
+cRZCOMDllDirector *GetGZWWWWin32COMDllDirector()
 {
 	static cCOMDirectorA49B0FD1 sDirector;
 	return &sDirector;

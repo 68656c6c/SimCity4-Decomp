@@ -208,7 +208,7 @@ bool cHTMLDocument::ParseSPECIAL(int arg)
 	case 0x40: return SkipUntilToken(0x41);
 	case 0x42: return SkipUntilToken(0x43);
 	case 0x44: return SkipUntilToken(0x45);
-	case 0x46: return ParseSpan((cHtmlSink *)arg);
+	case 0x46: return ParseSPAN((cHtmlSink *)arg);
 	case 0x48: return SkipUntilToken(0x49);
 	case 0x4a: return ParseList2((cHtmlSink *)arg);
 	}

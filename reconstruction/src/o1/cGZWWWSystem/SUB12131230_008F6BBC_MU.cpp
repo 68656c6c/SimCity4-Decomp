@@ -73,7 +73,7 @@ struct cEPrimary_008F6BBC
 	virtual bool DoMessage(cIGZMessage2Std_008F6BBC *msg);            // 0x008F698B
 	virtual void v4(); virtual void v5_008F6BBC(); virtual void v6_008F6BBC(); virtual void v7_008F6BBC(); virtual void v8_008F6BBC(); virtual bool v9_008F6BBC(cObjP_008F6BBC *o, int *out);
 	virtual bool v10_008F6BBC(cObjQ_008F6BBC *o);
-	virtual bool v11(cIGZMessage2Std_008F6BBC *m); virtual bool v12_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v13_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v14_008F6BBC(cIGZMessage2Std_008F6BBC *m);
+	virtual bool DoHTTPJobUpdateMessage(cIGZMessage2Std_008F6BBC *m); virtual bool v12_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v13_008F6BBC(cIGZMessage2Std_008F6BBC *m); virtual bool v14_008F6BBC(cIGZMessage2Std_008F6BBC *m);
 	virtual void v15_008F6BBC(cIGZMessageServer2 *srv, sElem_008F6BBC *e);     // 0x008F6A9A
 	virtual void v16_008F6BBC(cIGZMessageServer2 *srv, void *a, void *b);   // 0x008F6B15
 };
@@ -88,7 +88,7 @@ public:
 	virtual bool DoMessage(cIGZMessage2Std_008F6BBC *msg);
 	virtual void v15_008F6BBC(cIGZMessageServer2 *srv, sElem_008F6BBC *e);
 	virtual void v16_008F6BBC(cIGZMessageServer2 *srv, void *a, void *b);
-	virtual bool v11(cIGZMessage2Std_008F6BBC *m);
+	virtual bool DoHTTPJobUpdateMessage(cIGZMessage2Std_008F6BBC *m);
 	virtual bool v13_008F6BBC(cIGZMessage2Std_008F6BBC *m);
 	virtual bool v10_008F6BBC(cObjQ_008F6BBC *o);
 	virtual bool v9_008F6BBC(cObjP_008F6BBC *o, int *out);
@@ -111,7 +111,7 @@ public:
 };
 
 #pragma code_seg(".text$008F6BBC")
-bool cE_008F6BBC::v11(cIGZMessage2Std_008F6BBC *msg)
+bool cE_008F6BBC::DoHTTPJobUpdateMessage(cIGZMessage2Std_008F6BBC *msg)
 {
     int *key = (int *)msg->GetVoid3();
     sElem_008F6BBC *e = 0;

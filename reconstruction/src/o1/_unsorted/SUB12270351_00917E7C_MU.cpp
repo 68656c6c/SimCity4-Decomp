@@ -11,7 +11,7 @@ bool RZIsPathSeparator_00917E7C(char c);   // 0x005F8FE0
 // (dest may be NULL: the result is then allocated with malloc; size is the
 // size of dest; returns NULL if the path does not fit)
 #pragma code_seg(".text$00917E7C")
-char *RZCombinePath_00917E7C(char *dest, const char *path, int size, const char *base)
+char *Fullpath(char *dest, const char *path, int size, const char *base)
 {
     char buffer[0x209];
     bool trailingSeparator;

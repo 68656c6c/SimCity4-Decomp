@@ -23,7 +23,7 @@ public:
 	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObj);
 	virtual bool Stop();
 	virtual bool IsRunning();
-	virtual bool SetCallback(TimerFunc func, void *arg);
+	virtual bool SetCallbackFunction(TimerFunc func, void *arg);
 	virtual bool SetCallback2(TimerFunc func, void *arg);
 	virtual bool SetEnabled(bool enable);
 	virtual cIGZScheduler *GetScheduler();   // 0x009D8564

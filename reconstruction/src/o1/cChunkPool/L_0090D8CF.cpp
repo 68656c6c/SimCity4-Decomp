@@ -11,11 +11,11 @@ struct cChunkPool
     uint8_t pad0[0x24];
     cThing *thing;
 
-    void Free(uint32_t a, uint32_t b);
+    void FreeBlock(uint32_t a, uint32_t b);
 };
 
 #pragma code_seg(".text$0090D8CF")
-void cChunkPool::Free(uint32_t a, uint32_t b)
+void cChunkPool::FreeBlock(uint32_t a, uint32_t b)
 {
     thing->FUN_0090d5db(b, 0xe);
 }

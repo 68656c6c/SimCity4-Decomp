@@ -13,7 +13,7 @@ int RZHTTPMonth_00818680(const char *name);                    // 0x00817E70
 extern int DAT_00abf8a0_00818680[];                            // days before each month
 
 #pragma code_seg(".text$00818680")
-bool RZParseHTTPDate_00818680(const cRZString *date, int *dayOfWeek, int *day, int *month, uint32_t *year, int *dayOfYear,
+bool ParseDateTimeString(const cRZString *date, int *dayOfWeek, int *day, int *month, uint32_t *year, int *dayOfYear,
 	uint32_t *hour, uint32_t *minute, uint32_t *second)
 {
 	cRZString text(*date);

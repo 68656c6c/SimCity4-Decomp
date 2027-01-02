@@ -9,7 +9,7 @@ void RZWideToNarrow_00916E97(const std::basic_string<unsigned short> &src, cRZSt
 
 // Formats a pointer as "0x%08x" (file-static: the original passes dest in eax).
 #pragma code_seg(".text$00916E97")
-static void PointerToString_00916E97(cRZString &dest, const void *value)
+static void ConvertPointerToString(cRZString &dest, const void *value)
 {
 	dest.Sprintf("0x%08x", value);
 }
@@ -78,7 +78,7 @@ bool cRZVariant::ConvertToString(const cRZVariant &src, cRZString &dest)
 		// effect: the '0' text shared by the array cases stands behind the first of them and ends in the last two instructions of this case.
 		goto done;
 	case tagRZVariant::VoidPtr:
-		PointerToString_00916E97(dest, src.data.ptr);
+		ConvertPointerToString(dest, src.data.ptr);
 	done:
 		break;
 	case tagRZVariant::IGZUnknown:
@@ -88,7 +88,7 @@ bool cRZVariant::ConvertToString(const cRZVariant &src, cRZString &dest)
 		if (unknown && unknown->QueryInterface(0x089B7DC8, (void **)&string))   // GZIID_cIGZString
 			dest = *string;
 		else
-			PointerToString_00916E97(dest, src.data.unk);
+			ConvertPointerToString(dest, src.data.unk);
 		if (string)
 			string->Release();
 		break;
@@ -190,12 +190,12 @@ bool cRZVariant::ConvertToString(const cRZVariant &src, cRZString &dest)
 			if (*values && (*values)->QueryInterface(0x089B7DC8, (void **)&string))   // GZIID_cIGZString
 				dest = *string;
 			else
-				PointerToString_00916E97(dest, *values);
+				ConvertPointerToString(dest, *values);
 			if (string)
 				string->Release();
 		}
 		else
-			PointerToString_00916E97(dest, values);
+			ConvertPointerToString(dest, values);
 		break;
 	}
 	default:

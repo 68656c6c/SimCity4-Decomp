@@ -109,7 +109,7 @@ bool DoQueryDialog_004D3C30(cISC4Occupant *occupant)
 		{
 			view->GetCoverageRadiusHelper()->SetCategories(categories);
 			view->GetCoverageRadiusHelper()->Finished();
-			timer.SetCallback(QueryTimerCallback_004D3C30, 0);
+			timer.SetCallbackFunction(QueryTimerCallback_004D3C30, 0);
 			timer.Start(330, 0);
 		}
 		window->PullToFront();

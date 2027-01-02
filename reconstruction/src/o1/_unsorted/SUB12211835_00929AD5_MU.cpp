@@ -63,10 +63,10 @@ struct d18Link_00929AD5 {
 	char *frame;         // +0xC (sub object at +4, slots at +0x30 / +0x34)
 	d18H_00929AD5 *hA;            // +0x10
 	d18H_00929AD5 *hB;            // +0x14
-	int Bind(int a, d18H_00929AD5 *b, d18H_00929AD5 *c);   // 0x929AD5
+	int ExecuteCommand(int a, d18H_00929AD5 *b, d18H_00929AD5 *c);   // 0x929AD5
 };
 #pragma code_seg(".text$00929AD5")
-int d18Link_00929AD5::Bind(int a, d18H_00929AD5 *b, d18H_00929AD5 *c)
+int d18Link_00929AD5::ExecuteCommand(int a, d18H_00929AD5 *b, d18H_00929AD5 *c)
 {
     int result = 2;
     if (owner)

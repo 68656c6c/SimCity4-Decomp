@@ -505,7 +505,7 @@ void cGZWinBtn::Flash(uint32_t count, uint32_t period)
 		flashTimer.Stop();
 	flashCount = count;
 	on_layout(GetW(), GetH());
-	flashTimer.SetCallback(FlashTick, this);
+	flashTimer.SetCallbackFunction(FlashTick, this);
 	flashTimer.StartPeriodic(period, NULL);
 }
 

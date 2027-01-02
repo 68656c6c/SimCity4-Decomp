@@ -6,7 +6,7 @@
 #include <string>
 #include "cRZFile.h"
 
-bool RZGetTempPath(cRZString *path);              // 0x00918D35
+bool GetTempDirectory(cRZString *path);           // 0x00918D35
 uint32_t __cdecl NextCharLenB(const char *text, uint32_t length, int mode);   // 0x009106A9
 extern int gRZMaxNameBytes;                      // 0x00B16994
 
@@ -37,7 +37,7 @@ bool __cdecl MakeTempPathName(cIGZString &name, const cIGZString *suffix)
 	cRZString prefix(name);
 	cRZString directory;
 	cRZString suffixString;
-	RZGetTempPath(&directory);
+	GetTempDirectory(&directory);
 	if (suffix)
 		suffixString = *suffix;
 	else

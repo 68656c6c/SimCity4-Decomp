@@ -8,7 +8,7 @@ extern "C" int __cdecl isspace(int);
 
 
 #pragma code_seg(".text$0090FD90")
-unsigned __int64 RZHexToUInt64_0090FD90(const char *s)  // (inferred)
+unsigned __int64 RZAtoUint64HexA(const char *s)         // (inferred)
 {
 	int count = 0;
 	int start = 0;

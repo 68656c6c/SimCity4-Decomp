@@ -86,12 +86,12 @@ public:
 	virtual bool DoMessage(cRZMessage2Standard *message) = 0;   // +0x0c
 };
 
-void RZCharStringToRZString(const std::string &source, cRZString &target);   // 0x0090FBE5
+void CharStringToRZString(const std::string &source, cRZString &target);     // 0x0090FBE5
 void RZSplitPath(const char *path, char *drive, char *directory, char *name, char *extension);   // 0x00917BCB
 extern "C" long __cdecl time(long *result);
 extern "C" int __cdecl _vsnprintf(char *buffer, size_t count, const char *format, va_list arguments);
 
-void RZCopyToStd(const cRZString *source, std::string *target);              // 0x0090F31B
+void RZStringToCharString(const cRZString *source, std::string *target);     // 0x0090F31B
 struct Token
 {
 	cRZString name;
@@ -353,7 +353,7 @@ bool cFTPConnection::PutFile(const cRZString &localPath, const cRZString *remote
 	mStep = 501;
 	mBytesTransferred = 0;
 	mStartTime = time(0);
-	RZCopyToStd(&localPath, &mLocalPath);
+	RZStringToCharString(&localPath, &mLocalPath);
 	if (remoteName)
 		mRemoteName = *remoteName;
 	else
@@ -458,7 +458,7 @@ bool cFTPConnection::PutFile(const cRZString &localPath, const cRZString *remote
 			goto done;
 		}
 		CloseListenSocket();
-		RZCharStringToRZString(mLocalPath, path);
+		CharStringToRZString(mLocalPath, path);
 		file.SetPath(path);
 		if (!file.Open(1, 2, 1))
 		{
@@ -618,7 +618,7 @@ bool cFTPConnection::GetFile(const cRZString *remotePath, const cRZString *local
 							if (ok && complete)
 							{
 								CloseListenSocket();
-								RZCharStringToRZString(mLocalPath, path);
+								CharStringToRZString(mLocalPath, path);
 								file.SetPath(path);
 								if (!file.Open(2, 3, 1))
 								{

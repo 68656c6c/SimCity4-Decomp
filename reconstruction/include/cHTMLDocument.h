@@ -85,7 +85,7 @@ public:
 	bool ParseTD(cHtmlRow *row);
 
 	bool ParseFLOW(cHTMLElement *cell);   // 0x008FEEFA
-	bool ParseSpan(cHtmlSink *sink);
+	bool ParseSPAN(cHtmlSink *sink);
 	bool ParseList2(cHtmlSink *sink);
 	bool TokenEq();
 	bool ParseSPECIAL(int arg);

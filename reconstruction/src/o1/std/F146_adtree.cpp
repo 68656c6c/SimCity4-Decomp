@@ -55,11 +55,11 @@ struct cAdBaseF146
 	cAdTree tree;
 	int refCount;
 	int defaultValue;
-	bool Slot4(const char *key, int value);   // 0x00935797 (virtual slot 4)
+	bool SetOutputLevel(const char *key, int value);   // 0x00935797 (virtual slot 4)
 };
 
 #pragma code_seg(".text$00935797")
-bool cAdBaseF146::Slot4(const char *key, int value)
+bool cAdBaseF146::SetOutputLevel(const char *key, int value)
 {
 	if (key)
 	{

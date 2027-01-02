@@ -11,7 +11,7 @@ struct sStr78
 };
 
 #pragma code_seg(".text$0090FBE5")
-void RZCharStringToRZString(const std::string &src, sStr78 &dst)
+void CharStringToRZString(const std::string &src, sStr78 &dst)
 {
 	sStr78 tmp(src);
 	dst = tmp;
