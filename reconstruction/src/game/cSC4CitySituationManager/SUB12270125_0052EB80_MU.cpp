@@ -1,5 +1,6 @@
 #include <set>
 #include "cRZAutoRefCount.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint32_t;
 class cIGZUnknown
 {
@@ -200,11 +201,11 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 			}
 		}
 		break;
-	case 0x0bb324bd:
+	case kSC4MessagePlayerDriveControlCallback:
 		if (field_0x9f4 && !vfn_00524580_0052EB80())
 			vfn_0x9c_0052EB80();
 		break;
-	case 0x09d92fc3:
+	case kSC4MessageAutomataEvent:
 	{
 		uint32_t id = message->vfn_0x28();
 		switch (message->GetData2())
@@ -225,7 +226,7 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 		}
 		break;
 	}
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		if (field_0x9f1 && gAdvisorSystem_0052EB80)
 		{
 			cISC4SituationProvider_0052EB80 *provider = gAdvisorSystem_0052EB80->vfn_0x1c(29);
@@ -243,7 +244,7 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 			}
 		}
 		break;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		vfn_0052E300_0052EB80(message->GetData3());
 		break;
 	case 0x6bb350e4:
@@ -260,7 +261,7 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 			vfn_00525330_0052EB80(field_0xa28);
 		vfn_0052E910_0052EB80(0, 0);
 		break;
-	case 0x8a09fa64:
+	case kSC4MessageAdvisors_AdviceAdded:
 	{
 		cIGZUnknown *object = message->GetIGZUnknown();
 		cRZAutoRefCount<cISC4CitySituationAdvice_0052EB80> situation;
@@ -268,10 +269,10 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 			vfn_0052A380_0052EB80(situation);
 		break;
 	}
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 		vfn_0052A7D0_0052EB80(message->vfn_0x28());
 		break;
-	case 0x8a09fa65:
+	case kSC4MessageAdvisors_AdviceRemoved:
 	{
 		cIGZUnknown *object = message->GetIGZUnknown();
 		cRZAutoRefCount<cISC4CitySituationAdvice_0052EB80> situation;
@@ -279,12 +280,12 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 			HandleSituationUntriggered_0052EB80(situation);
 		break;
 	}
-	case 0x8a09fa67:
+	case kSC4MessageAdvisors_AdviceRemovedAll:
 		break;
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 		vfn_0052E670_0052EB80(message->vfn_0x28());
 		break;
-	case 0xebb67ef7:
+	case kSC4MessageShowSituationPopup:
 	{
 		cIGZUnknown *object = message->GetIGZUnknown();
 		cRZAutoRefCount<cISC4CitySituationAdvice_0052EB80> situation;
@@ -299,7 +300,7 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 		vfn_0052E910_0052EB80(situation, id);
 		break;
 	}
-	case 0xcc0d905f:
+	case kSC4MessageMissionEffectStarted:
 		if (field_0x9f4 && field_0x9f4->vfn_0x3c(8))
 		{
 			cIGZUnknown *object = message->GetIGZUnknown();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -64,8 +65,8 @@ char H::DoMessage(Msg_004EF810* msg)
     if (!msg)
         return 0;
     switch (msg->type()) {
-    case 0x26d31ec1:
-    case 0x26d31ec2:
+    case kSC4MessagePostCityInit:
+    case kSC4MessagePreCityShutdown:
         FULL->FUN_004ee970(msg);
         break;
     case 0xa611b34: {
@@ -87,7 +88,7 @@ char H::DoMessage(Msg_004EF810* msg)
         }
         break;
     }
-    case 0x26d31ec4: {
+    case kSC4MessageCityEstablished: {
         void* p = FUN_009133da_004EF810(0x2c);
         Msg_004EF810* m;
         if (p) m = ((MsgStd_004EF810*)p)->FUN_009134d6(); else m = 0;
@@ -101,7 +102,7 @@ char H::DoMessage(Msg_004EF810* msg)
     case 0x2a3ad653:
         FULL->FUN_004ef010(msg);
         break;
-    case 0x26d31ec5: {
+    case kSC4MessageCityObliterated: {
         void* p = FUN_009133da_004EF810(0x2c);
         Msg_004EF810* m;
         if (p) m = ((MsgStd_004EF810*)p)->FUN_009134d6(); else m = 0;
@@ -116,11 +117,11 @@ char H::DoMessage(Msg_004EF810* msg)
         if (m8)
             m8->f31();
         break;
-    case 0x49e64801:
-    case 0x8a385dd8:
-    case 0xa9e3b6e3:
-    case 0xaa396960:
-    case 0xea3ada33:
+    case kSC4MessagePedestrianChangeState:
+    case kSC4MessageAutomataPlaySFX:
+    case kSC4MessageCrowdReactionResult:
+    case kSC4MessageAutomataStopSFX:
+    case kSC4MessageMySims_MySimMovedIn:
         FULL->FUN_004ee560(msg);
         break;
     case 0x4348b111: {
@@ -137,18 +138,18 @@ char H::DoMessage(Msg_004EF810* msg)
             ((Msg_004EF810*)w.p)->rel();
         break;
     }
-    case 0x49f10111:
+    case kSC4MessageTypeDispatchFollow:
     case 0x894671f6:
-    case 0xc9f1011a:
+    case kSC4MessageTypeDispatchActivate:
     case 0xe94671eb:
         FULL->FUN_004ee300(msg);
         break;
-    case 0x4a7fb7e9: {
+    case kSC4MessageSimSpeedChange: {
         int v = msg->f9();
         FUN_00913c9e_004EF810()->f7(0xbaab7a4, v, 0, 0, 0);
         break;
     }
-    case 0x89f10866:
+    case kSC4MsgConstructionRoadCrewStart:
     case 0xa9f10e45:
         FULL->FUN_004eec10(msg);
         break;

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -41,20 +42,20 @@ bool C51_005110A0::Shutdown()
         N51_005110A0 *s = DAT_00b43ccc_005110A0;
         if (s) {
             void *p = (char *)this + 0xc;
-            s->Reg(p, 0xa6b79602);
-            s->Reg(p, 0xa6b79612);
-            s->Reg(p, 0x6cdb65a);
-            s->Reg(p, 0x26d31ec1);
-            s->Reg(p, 0x26d31ec2);
-            s->Reg(p, 0x99ef1142);
-            s->Reg(p, 0x99ef1143);
-            s->Reg(p, 0x2977ae2f);
-            s->Reg(p, 0x4a7fb807);
-            s->Reg(p, 0xea298d50);
+            s->Reg(p, kSC4MessageViewZRChange3);
+            s->Reg(p, kSC4MessageViewTChange3);
+            s->Reg(p, kSC4MessagePreViewFilterChange);
+            s->Reg(p, kSC4MessagePostCityInit);
+            s->Reg(p, kSC4MessagePreCityShutdown);
+            s->Reg(p, kSC4MessageInsertOccupant);
+            s->Reg(p, kSC4MessageRemoveOccupant);
+            s->Reg(p, kSC4MessageBuildingCompletionChange);
+            s->Reg(p, kSC4MessageSimEmergencyPauseChange);
+            s->Reg(p, kSC4MessageRemoveAutomataController);
             s->Reg(p, 0xc9f775bb);
-            s->Reg(p, 0xcad61e00);
-            s->Reg(p, 0xead61e16);
-            s->Reg(p, 0xebff18a3);
+            s->Reg(p, kSC4MessageMouseScrollBegin);
+            s->Reg(p, kSC4MessageMouseScrollEnd);
+            s->Reg(p, kSC4MessageOccupantGroupChanged);
         }
         m.clear();
         for (E51_005110A0 *e = vb; e != ve; ++e) {

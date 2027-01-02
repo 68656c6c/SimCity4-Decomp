@@ -2,6 +2,7 @@
 #include "cIGZMessageTarget2.h"
 #include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 struct cNetworkOccupantRef_007A8EA0
 {
@@ -86,30 +87,30 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 	uint32_t type = message->GetType();
 	switch (type)
 	{
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		OnCityInit_007A8EA0();
 		Update_007A8EA0();
 		InvalidateSelfAndParents_007A8EA0();
 		return true;
-	case 0x07699455:
+	case kSC4MessageZoningChange:
 	{
 		cRZRect cells_007A8EA0 = *(const cRZRect *)message->GetVoid2();
 		InvalidateCells_007A8EA0(cells_007A8EA0);
 		return true;
 	}
-	case 0x26d31ec2:
+	case kSC4MessagePreCityShutdown:
 		OnCityShutdown_007A8EA0();
 		return true;
-	case 0x278e6003:
-	case 0x678e6e3a:
-	case 0x89171496:
+	case kSC4MessageTerrainHeightsChanged:
+	case kSC4MessageWaterHeightsChanged:
+	case kSC4MessageSeaLevelChanged:
 	{
 		cRZRect cells_007A8EA0((uint32_t)message->GetData2() >> 16, (uint32_t)message->GetData1() >> 16,
 			message->GetData2() & 0xffff, message->GetData1() & 0xffff);
 		InvalidateCells_007A8EA0(cells_007A8EA0);
 		return true;
 	}
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		if (IsWindowVisible_007A8EA0(this))
 		{
 			int ticks = message->GetData3();
@@ -132,8 +133,8 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 			image = 0;
 		}
 		return true;
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cIGZUnknown *occupant = (cIGZUnknown *)message->GetVoid1();
 		if (message->GetData3() == (int)0xc772bf98)
@@ -148,7 +149,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 					uint32_t bit = (cellCountX * z + x) * 2;
 					cellBits[bit >> 5] &= ~(1 << (bit & 0x1f));
 				}
-				if (type == 0x99ef1143)
+				if (type == kSC4MessageRemoveOccupant)
 				{
 					cRZRect cells_007A8EA0(x, z, x, z);
 					InvalidateCells_007A8EA0(cells_007A8EA0);
@@ -159,7 +160,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 		}
 		return true;
 	}
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 	{
 		const int *before = (const int *)message->GetVoid1();
 		const int *after = (const int *)message->GetVoid2();
@@ -168,7 +169,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 		if (before[0] == after[0])
 			return true;
 	}
-	case 0xa6b79612:
+	case kSC4MessageViewTChange3:
 		redrawNeeded = true;
 		return true;
 	case 0xc53d10aa:

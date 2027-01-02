@@ -2,6 +2,7 @@
 #include "cISC4Lot.h"
 #include "gzcom.h"
 #include "cISC4LotManager.h"
+#include "SC4MessageIDs.h"
 #define SC4_ASSERT(name, condition) typedef char name[(condition) ? 1 : -1]
 
 class cISC4Occupant : public cIGZUnknown
@@ -111,10 +112,10 @@ SC4_ASSERT(assert_size_z, offsetof(cSC4ModelMaker, mViewSizeZ) == 0x110);
 bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
 {
     switch (message->GetType()) {
-    case 0x26c63343:
+    case kSC4MessagePreSave:
         mFlag_0xc0 = 1;
         break;
-    case 0x09d8e0b6: {
+    case kSC4MessageBuildingVisualStateChange: {
         cOccupantRef ref;
         ref.object = 0;
         cIGZUnknown *source = message->GetIGZUnknown();
@@ -135,63 +136,63 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
             ref.object->Release();
         break;
     }
-    case 0x06cdb65b: {
+    case kSC4MessagePostViewFilterChange: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoViewFilterChange(occupant, message->GetVoid2());
         break;
     }
-    case 0x26c63345:
+    case kSC4MessagePostSave:
         mFlag_0xc0 = 0;
         break;
-    case 0x2977ae2f:
+    case kSC4MessageBuildingCompletionChange:
         DoBuildingCompletionChanged(static_cast<cISC4Occupant *>(message->GetVoid1()));
         break;
-    case 0x26d31ec1:
+    case kSC4MessagePostCityInit:
         DoPostCityInit();
         break;
-    case 0x49d968c4: {
+    case kSC4MessageDeferOccupantOperations: {
         bool increment = message->GetData1() != 0;
         ChangeCount(increment);
         break;
     }
-    case 0x99ef1141: {
+    case kSC4MessageDestroyOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantDestroyed(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0x99ef1140: {
+    case kSC4MessageCreateOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         if (occupant->vfn_0x14())
             DoOccupantCreated(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         message->GetData2();
         if (mLoader != 0)
             mLoader->Process();
         break;
-    case 0x99ef1142: {
+    case kSC4MessageInsertOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         vf_00494290(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0x99ef1144: {
+    case kSC4MessageShowOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantShown(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0x99ef1143: {
+    case kSC4MessageRemoveOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantRemoved(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0x99ef1145: {
+    case kSC4MessageChangeOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantChanged(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0xa6b79602:
-    case 0xa6b79620:
+    case kSC4MessageViewZRChange3:
+    case kSC4MessagePostViewInit:
         if (mPending_0x44 == 0 && DAT_00b43dd8 != 0) {
             int *p = message->GetVoid2();
             int v0 = p[0];
@@ -202,7 +203,7 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
             mCurrentSizeZ = v1;
         }
         break;
-    case 0xa6b79601: {
+    case kSC4MessageViewZRChange2: {
         int *a = static_cast<int *>(message->GetVoid1());
         int *b = message->GetVoid2();
         if (mPending_0x44 != 0) {
@@ -214,12 +215,12 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
         DoZoomAndRotationChange(a[0], a[1], b[0], b[1]);
         break;
     }
-    case 0x99ef1146: {
+    case kSC4MessageMoveOccupant: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantMoved(occupant, message->GetData2() != 0, message->GetData3());
         break;
     }
-    case 0xa6b79611:
+    case kSC4MessageViewTChange2:
         UpdateModelLoadRect();
         DoViewTranslationChange();
         break;
@@ -229,12 +230,12 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
     case 0xc9da96ea:
         DoLightingChanged();
         break;
-    case 0xe6e85114: {
+    case kSC4MessageOccupantHighlightChange: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         DoOccupantHilighted(occupant, message->GetData2(), message->GetData3());
         break;
     }
-    case 0xcad61e00:
+    case kSC4MessageMouseScrollBegin:
         mPaused_0xc3 = 1;
         if (mLoaderEnabled != 0 && mLoader != 0)
             mLoader->Pause();
@@ -260,14 +261,14 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
         }
         break;
     }
-    case 0xead61e16:
+    case kSC4MessageMouseScrollEnd:
         mPaused_0xc3 = 0;
         UpdateModelLoadRect();
         if (mLoaderEnabled != 0 && mLoader != 0)
             mLoader->Resume();
         DoViewTranslationChange();
         break;
-    case 0xe9c86ddb: {
+    case kSC4MessagePropStateChange: {
         cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
         char state = static_cast<char>(message->GetData2());
         DoPropStateChanged(occupant, state);

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -37,15 +38,15 @@ bool S_4B4000::Shutdown()
             a->f6(key, 0xc0);
         A_4B4000 *m = DAT_00b43ccc;
         if (m) {
-            m->f6(key, 0xa6b79602);
-            m->f6(key, 0xa6b79612);
-            m->f6(key, 0x99ef1142);
-            m->f6(key, 0x89d3e9f3);
-            m->f6(key, 0x99ef1143);
+            m->f6(key, kSC4MessageViewZRChange3);
+            m->f6(key, kSC4MessageViewTChange3);
+            m->f6(key, kSC4MessageInsertOccupant);
+            m->f6(key, kSC4MessageNetworkOccupantUsableChange);
+            m->f6(key, kSC4MessageRemoveOccupant);
             m->f6(key, 0x69247dc7);
-            m->f6(key, 0x26d31ec1);
-            m->f6(key, 0xcad61e00);
-            m->f6(key, 0xead61e16);
+            m->f6(key, kSC4MessagePostCityInit);
+            m->f6(key, kSC4MessageMouseScrollBegin);
+            m->f6(key, kSC4MessageMouseScrollEnd);
         }
         x44 = 0;
         if (x4c) {

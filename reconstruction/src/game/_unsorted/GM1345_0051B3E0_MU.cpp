@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned long long ulonglong_0051B3E0;
 typedef signed char sbyte_0051B3E0;
@@ -42,18 +43,18 @@ bool C_0051B3E0_0051B3E0::Shutdown()
     }
     m = *(IM_0051B3E0_0051B3E0 **)&DAT_00b43ccc_0051B3E0;
     if (m) {
-      m->s6(&f8, 0x99ef1142);
-      m->s6(&f8, 0x99ef1143);
-      m->s6(&f8, 0x26d31ec1);
-      m->s6(&f8, 0x89d3e9f3);
+      m->s6(&f8, kSC4MessageInsertOccupant);
+      m->s6(&f8, kSC4MessageRemoveOccupant);
+      m->s6(&f8, kSC4MessagePostCityInit);
+      m->s6(&f8, kSC4MessageNetworkOccupantUsableChange);
       m->s6(&f8, 0x44778230);
       m->s6(&f8, 0xaa1d07f3);
-      m->s6(&f8, 0xa6b79602);
-      m->s6(&f8, 0xa6b79612);
+      m->s6(&f8, kSC4MessageViewZRChange3);
+      m->s6(&f8, kSC4MessageViewTChange3);
       m->s6(&f8, 0xaa375fe8);
-      m->s6(&f8, 0xcad61e00);
-      m->s6(&f8, 0xead61e16);
-      m->s6(&f8, 0xebff18a3);
+      m->s6(&f8, kSC4MessageMouseScrollBegin);
+      m->s6(&f8, kSC4MessageMouseScrollEnd);
+      m->s6(&f8, kSC4MessageOccupantGroupChanged);
     }
     if (p44) {
       p44->Release();

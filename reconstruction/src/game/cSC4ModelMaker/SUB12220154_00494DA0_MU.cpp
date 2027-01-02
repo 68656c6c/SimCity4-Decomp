@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 
 #define VP_(a,b) a##b
@@ -171,30 +172,30 @@ void cSC4ModelMaker_00494DA0::DoPostCityInit()
     Disp_00494DA0* disp = g_b43ccc_00494DA0;
     if (disp)
     {
-        disp->Sub(this, 0x99ef1140);
-        disp->Sub(this, 0x99ef1141);
-        disp->Sub(this, 0x99ef1145);
-        disp->Sub(this, 0x99ef1146);
+        disp->Sub(this, kSC4MessageCreateOccupant);
+        disp->Sub(this, kSC4MessageDestroyOccupant);
+        disp->Sub(this, kSC4MessageChangeOccupant);
+        disp->Sub(this, kSC4MessageMoveOccupant);
         disp->Sub(this, 0xe99b3d4d);
-        disp->Sub(this, 0xe6e85114);
-        disp->Sub(this, 0x4ab04cbe);
-        disp->Sub(this, 0x4ab04cbf);
-        disp->Sub(this, 0xa6b79601);
-        disp->Sub(this, 0xa6b79602);
-        disp->Sub(this, 0xa6b79611);
-        disp->Sub(this, 0xa6b79620);
-        disp->Sub(this, 0x99ef1142);
-        disp->Sub(this, 0x99ef1143);
-        disp->Sub(this, 0x99ef1144);
-        disp->Sub(this, 0x6cdb65b);
-        disp->Sub(this, 0x2977ae2f);
-        disp->Sub(this, 0x9d8e0b6);
-        disp->Sub(this, 0xe9c86ddb);
-        disp->Sub(this, 0x49d968c4);
+        disp->Sub(this, kSC4MessageOccupantHighlightChange);
+        disp->Sub(this, kSC4MessageMultipleViewChangeBegin);
+        disp->Sub(this, kSC4MessageMultipleViewChangeEnd);
+        disp->Sub(this, kSC4MessageViewZRChange2);
+        disp->Sub(this, kSC4MessageViewZRChange3);
+        disp->Sub(this, kSC4MessageViewTChange2);
+        disp->Sub(this, kSC4MessagePostViewInit);
+        disp->Sub(this, kSC4MessageInsertOccupant);
+        disp->Sub(this, kSC4MessageRemoveOccupant);
+        disp->Sub(this, kSC4MessageShowOccupant);
+        disp->Sub(this, kSC4MessagePostViewFilterChange);
+        disp->Sub(this, kSC4MessageBuildingCompletionChange);
+        disp->Sub(this, kSC4MessageBuildingVisualStateChange);
+        disp->Sub(this, kSC4MessagePropStateChange);
+        disp->Sub(this, kSC4MessageDeferOccupantOperations);
         disp->Sub(this, 0xc9da96ea);
         disp->Sub(this, 0xba44eb51);
-        disp->Sub(this, 0xcad61e00);
-        disp->Sub(this, 0xead61e16);
+        disp->Sub(this, kSC4MessageMouseScrollBegin);
+        disp->Sub(this, kSC4MessageMouseScrollEnd);
         disp->Sub(this, 0xc9f775bb);
     }
     Disp_00494DA0* a = ATM_00494DA0();

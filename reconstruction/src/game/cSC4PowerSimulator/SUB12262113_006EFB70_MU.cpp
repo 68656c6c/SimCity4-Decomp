@@ -11,6 +11,7 @@
 #include "cISC4View3DWin.h"
 #include "cISC4ViewInputControl.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 struct cPoint_006EFB70 { int x, z; };
 class cISCPropertyHolder;
@@ -288,7 +289,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 {
 	switch (message->GetType())
 	{
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 	{
 		int zoneType = message->GetData4();
 		if (zoneType == 4 || zoneType == 5)
@@ -314,7 +315,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 		RemovePowerPolesInArea_006EFB70(&first, &last);
 		break;
 	}
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 	{
 		std::vector<cISC4Occupant *>::iterator it = mPowerLines.begin();
 		while (it != mPowerLines.end())
@@ -334,7 +335,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 			mGridChanged = true;
 		break;
 	}
-	case 0x07699455:
+	case kSC4MessageZoningChange:
 	{
 		const SC4Rect<int32_t> *area = message->GetVoid2();
 		cISC4DataView_006EFB70 *view = GetDataViewManager_006EFB70()->GetDataView(5, 0);
@@ -346,19 +347,19 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 		view->Release();
 		break;
 	}
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		Simulate_006EFB70(5);
 		break;
-	case 0x6695681a:
+	case kSC4MessageSimIdle:
 		Simulate_006EFB70(message->GetData3());
 		break;
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		Advance();
 		break;
-	case 0x6ac284f3:
+	case kSC4MessageConnectionsReady:
 		field_0x014 = true;
 		break;
-	case 0xc2c09554:
+	case kSC4MessageOrdinanceUpdated:
 		if (message->GetData2() == 0xe0d0722e && message->GetData3())
 		{
 			std::list<cRZAutoRefCount<cISC4Lot_006EFB70> > lots;
@@ -376,13 +377,13 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 				DAT_00b43dc4_006EFB70->RemoveCurrentViewInputControl(0);
 		}
 		break;
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 		RemoveOccupant_006EFB70(message->GetVoid1());
 		break;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 		InsertOccupant_006EFB70(message->GetVoid1());
 		break;
-	case 0xca1b151c:
+	case kSC4MessageTypeIngredChangesMade:
 		UpdateCapacity_006EFB70();
 		break;
 	case 0xea418d8f:

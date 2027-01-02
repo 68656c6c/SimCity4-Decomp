@@ -10,6 +10,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4LotDeveloper.h"
+#include "SC4MessageIDs.h"
 
 extern cISC424HourClock *DAT_00b43dbc_006CD940;
 extern cISC4Simulator *DAT_00b43d5c_006CD940;
@@ -42,7 +43,7 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 				SwitchNightChangeBuildings(1);
 				cRZMessage2Standard *note = new cRZMessage2Standard();
 				note->AddRef();
-				note->SetType(0xa6b79621);
+				note->SetType(kSC4MessagePostViewRefresh);
 				mMessageServer->MessagePost(note, false);
 				note->Release();
 			}
@@ -59,7 +60,7 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 				SwitchNightChangeBuildings(2);
 				cRZMessage2Standard *note = new cRZMessage2Standard();
 				note->AddRef();
-				note->SetType(0xa6b79621);
+				note->SetType(kSC4MessagePostViewRefresh);
 				mMessageServer->MessagePost(note, false);
 				note->Release();
 			}
@@ -72,27 +73,27 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 			break;
 		}
 		break;
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 		msg->GetData1();
 		msg->GetData2();
 		msg->GetData4();
 		break;
-	case 0x26d31ec4:
+	case kSC4MessageCityEstablished:
 		field_0x60 = DAT_00b43d5c_006CD940->GetSimDateNumber() + 31;
 		break;
-	case 0x66956814:   // new day
+	case kSC4MessageSimNewDay:   // new day
 		return DoDailySimulation();
 	// The developer is an agent of the simulator for events 0, 4 and 6 (Init, 0x006CB9A0): 0x66956810, new day (0x66956814)
 	// and new month (0x66956816). Only the new day leaves code; the case for 0x66956816 and the empty handler are inferred
 	// from the compare tree, as in the earlier draft.
 	case 0x66956810:
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		OnSimulatorEvent_006CD940();
 		break;
 	case 0x69247dc7:
 		mHasDemand = DAT_00b43d74_006CD940->GetDemand(0x2000, 0x20000)->QueryDemandValue() > DAT_00a81054;
 		break;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		uint32_t occupantType = msg->GetData3();
 		if (occupantType == 0x278128a0)
@@ -104,12 +105,12 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 		}
 		break;
 	}
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		if (mNightMode == 0)
 			return false;
 		DoAnimationTick(msg->GetData2() / 1000);
 		break;
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		uint32_t occupantType = msg->GetData3();
 		if (occupantType != 0x278128a0)

@@ -3,6 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageTarget2.h"
 #include "cRZCmdLine.h"
+#include "SC4MessageIDs.h"
 #define SLOT_0042EFA0(n) virtual void vfn_##n() = 0;
 #define SLOT4_0042EFA0(n) SLOT_0042EFA0(n##0) SLOT_0042EFA0(n##4) SLOT_0042EFA0(n##8) SLOT_0042EFA0(n##c)
 class cISC4Occupant_0042EFA0 : public cIGZUnknown              // the interface names are guesses
@@ -93,50 +94,50 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 			if (arguments.IsSwitchPresent(cRZString("print"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
-				request->SetType(0x0b6f3e27);
+				request->SetType(kSC4MessageMySim_DebugPrintMySimsInfo);
 				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newjob"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
-				request->SetType(0xab6f3e2d);
+				request->SetType(kSC4MessageMySim_DebugPrintMySimChangeJob);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
 				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newhouse"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
-				request->SetType(0x4b6f3ebf);
+				request->SetType(kSC4MessageMySim_DebugPrintMySimChangeHouse);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
 				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("dispatch")))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
-				request->SetType(0x0bb04126);
+				request->SetType(kSC4MessageMySim_DebugPrintMySimDispatch);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
 				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 		}
 		break;
-	case 0x0a36f1e9:
+	case kSC4MessageTornadoLocation:
 		vfn_42e7f0_0042EFA0(message->GetData3(), message->GetData4());
 		break;
-	case 0x8a09fa6c:
+	case kSC4MessageAdvisors_AdviceCommand:
 	{
 		cRZAutoRefCount<cISC4Occupant_0042EFA0> occupant;
 		if (message->GetObject()->QueryInterface(0x0a1da42f, occupant.AsPPVoid()))
 			occupant->vfn_0xa4(message->GetData1());
 		break;
 	}
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 		if (message->GetData4() == 0x278128a0)
 		{
 			uint32_t agent = message->GetData2();
 			vfn_42e880_0042EFA0(agent, message->GetData5());
 		}
 		break;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		uint32_t kind = message->GetData4();
 		if (kind == 0x278128a0)
@@ -145,7 +146,7 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 			vfn_42e750_0042EFA0(message->GetData2());
 	}
 		// fall through
-	case 0x99ef1145:
+	case kSC4MessageChangeOccupant:
 		if (message->GetData4() == 0x278128a0)
 		{
 			uint32_t agent = message->GetData2();
@@ -153,8 +154,8 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 			vfn_42e6f0_0042EFA0(agent);
 		}
 		break;
-	case 0xa6b79602:
-	case 0xa6b79612:
+	case kSC4MessageViewZRChange3:
+	case kSC4MessageViewTChange3:
 		vfn_42eab0_0042EFA0();
 		break;
 	case 0xca1b1e64:

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned u32;
 struct R376i_004E96A0;
 struct Svc376i_004E96A0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(void *t); virtual void v5(u32 a, u32 b, R376i_004E96A0 *r); };
@@ -23,16 +24,16 @@ bool cSC4AudioAmbienceManager_004E96A0::Shutdown() {
     if (r.p) {
         void *q = (char *)this + 4;
         r.p->v6(q, 0x4348b111);
-        r.p->v6(q, 0x8a878385);
-        r.p->v6(q, 0x26d31ec1);
-        r.p->v6(q, 0x26d31ec2);
+        r.p->v6(q, kSC4MessageAutomatonApprochingIntersection);
+        r.p->v6(q, kSC4MessagePostCityInit);
+        r.p->v6(q, kSC4MessagePreCityShutdown);
         r.p->v6(q, 0x8a4a69c7);
-        r.p->v6(q, 0x99ef1142);
-        r.p->v6(q, 0x99ef1146);
-        r.p->v6(q, 0x99ef1143);
+        r.p->v6(q, kSC4MessageInsertOccupant);
+        r.p->v6(q, kSC4MessageMoveOccupant);
+        r.p->v6(q, kSC4MessageRemoveOccupant);
         r.p->v6(q, 0xe8bda2e7);
         r.p->v6(q, 0xe99b3d4d);
-        r.p->v6(q, 0x9d92fc3);
+        r.p->v6(q, kSC4MessageAutomataEvent);
         r.p->v6(q, 0xc53d10aa);
     }
     F4e9660();
