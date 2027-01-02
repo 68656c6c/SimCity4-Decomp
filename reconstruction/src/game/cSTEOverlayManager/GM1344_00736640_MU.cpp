@@ -1,24 +1,16 @@
-struct g1344_Col_736_00736640 {
-    int a, b, c;
-    g1344_Col_736_00736640(int x, int y, int z) : a(x), b(y), c(z) {}
-    g1344_Col_736_00736640(const g1344_Col_736_00736640 &o) : a(o.a), b(o.b), c(o.c) {}
-};
-struct g1344_A_736_00736640 { int p[11]; int f; };
-struct g1344_B_736_00736640 { int a; int f; int q[7]; };
-struct g1344_C_736_00736640 { int a; char q[0x9c]; g1344_Col_736_00736640 col; char r[8]; };
-struct g1344_O_736_00736640 {
-    char unknown_0x00[0x98]; g1344_C_736_00736640 *c; char pad_0x9c[0xac - 0x9c]; g1344_A_736_00736640 *a; char pad_0xb0[0xc0 - 0xb0]; g1344_B_736_00736640 *b;
-    g1344_Col_736_00736640 GetColor(int id);
-};
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00736640")
-g1344_Col_736_00736640 g1344_O_736_00736640::GetColor(int id)
+cS3DVector3 cSTEOverlayManager::OverlayColor(uint32_t id) const
 {
-    if (id == -1) return g1344_Col_736_00736640(0, 0, 0);
-    if (id & 0x80000000) {
-        id = a[id & 0x7fffffff].f;
-        if (id & 0x80000000)
-            id = b[id & 0x7fffffff].f;
-    }
-    return c[id].col;
+	if (id == 0xffffffff)
+		return cS3DVector3(0.0f, 0.0f, 0.0f);
+	if (id & 0x80000000)
+	{
+		id = decals[id & 0x7fffffff].overlay;
+		if (id & 0x80000000)
+			id = ringDecals[id & 0x7fffffff].overlays[0];
+	}
+	return overlays[id].color;
 }
 #pragma code_seg()

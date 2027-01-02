@@ -1,50 +1,43 @@
-struct G143G_00738010 { char unknown_0x00[0x2c]; int link; };
-struct G143K_00738010 { int u; int ids[8]; };
-struct G143I_00738010 { char unknown_0x00[8]; char mode; char unknown_0x09[0x97]; int c[3]; char pad_0xac[0xb4 - 0xac]; };
-struct G143_00738010 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void SetColor(int id, const int *c);
-    virtual void SetMode(int id, int m);
-    char pad_0x4[0x15 - 4]; char noUpdate; char pad_0x16[0x98 - 0x16];
-    G143I_00738010 *items; char pad_0x9c[0xac - 0x9c]; G143G_00738010 *groups; char pad_0xb0[0xc0 - 0xb0]; G143K_00738010 *cells;
-    void Update_00737D40(int id);
-    void F(int id, const int *c);
-    void G(int id, int m);
-};
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00738010")
-void G143_00738010::F(int id, const int *c)
+void cSTEOverlayManager::SetOverlayColor(uint32_t id, const cS3DVector3 &color)
 {
-    if (id == -1) return;
-    if (id & 0x80000000) {
-        id = groups[id & 0x7fffffff].link;
-        if (id & 0x80000000) {
-            G143K_00738010 *k = &cells[id & 0x7fffffff];
-            for (int i = 0; i < 8; i++) SetColor(k->ids[i], c);
-            return;
-        }
-    }
-    int *d = items[id].c;
-    d[0] = c[0];
-    d[1] = c[1];
-    d[2] = c[2];
-    if (!noUpdate) Update_00737D40(id);
+	if (id == 0xffffffff)
+		return;
+	if (id & 0x80000000)
+	{
+		id = decals[id & 0x7fffffff].overlay;
+		if (id & 0x80000000)
+		{
+			cRingDecal &ring = ringDecals[id & 0x7fffffff];
+			for (int i = 0; i < 8; i++)
+				SetOverlayColor(ring.overlays[i], color);
+			return;
+		}
+	}
+	overlays[id].color = color;
+	if (!isDynamic)
+		RedisplayStaticOverlay(id);
 }
 #pragma code_seg(".text$007380C0")
-void G143_00738010::G(int id, int m)
+void cSTEOverlayManager::SetOverlayDrawMode(uint32_t id, tDrawMode mode)
 {
-    if (id == -1) return;
-    if (id & 0x80000000) {
-        id = groups[id & 0x7fffffff].link;
-        if (id & 0x80000000) {
-            G143K_00738010 *k = &cells[id & 0x7fffffff];
-            for (int i = 0; i < 8; i++) SetMode(k->ids[i], m);
-            return;
-        }
-    }
-    items[id].mode = (char)m;
-    if (!noUpdate) Update_00737D40(id);
+	if (id == 0xffffffff)
+		return;
+	if (id & 0x80000000)
+	{
+		id = decals[id & 0x7fffffff].overlay;
+		if (id & 0x80000000)
+		{
+			cRingDecal &ring = ringDecals[id & 0x7fffffff];
+			for (int i = 0; i < 8; i++)
+				SetOverlayDrawMode(ring.overlays[i], mode);
+			return;
+		}
+	}
+	overlays[id].drawMode = (uint8_t)mode;
+	if (!isDynamic)
+		RedisplayStaticOverlay(id);
 }
 #pragma code_seg()
