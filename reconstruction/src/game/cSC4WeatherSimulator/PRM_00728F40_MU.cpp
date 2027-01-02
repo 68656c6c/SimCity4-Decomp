@@ -1,169 +1,157 @@
+#include <vector>
 #include "cIGZIStream.h"
-template <class T> struct W_prmw_00728F40 { T v; W_prmw_00728F40() {} W_prmw_00728F40(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00728F40 &operator=(T x) { v = x; return *this; } };
-struct E16_00728F40 { char a[8]; char b[8]; };
-struct E16Vec_00728F40 { E16_00728F40* b; E16_00728F40* e; E16_00728F40* c; long Resize(unsigned); short Reserve2(unsigned); };
-struct BVec_00728F40 { char* b; char* e; char* c; };
-struct BVecVec_00728F40 { BVec_00728F40* b; BVec_00728F40* e; BVec_00728F40* c; void Erase(BVec_00728F40*, BVec_00728F40*); };
-void FUN_005db9b0_00728F40(cIGZIStream*, void*);
-void FUN_005dbae0_00728F40(cIGZIStream*, void*);
-void FUN_005d9ff0_00728F40(cIGZIStream*, void*);
-void FUN_005db280_00728F40(cIGZIStream*, void*);
-void FUN_005da4f0_00728F40(cIGZIStream*, void*);
-bool FUN_005da2a0_00728F40(cIGZIStream*, void*);
-void RZSTLFree(void *block);
-struct WeatherSim_00728F40 {
-  char unknown_0x00[0xc];
-  char m0c;
-  char unknown_0x0d[0x13];
-  int m20, m24;
-  float m28, m2c, m30, m34, m38, m3c;
-  int m40, m44, m48, m4c, m50, m54;
-  float m58, m5c, m60, m64;
-  char m68[0xc];
-  char m74[0xc];
-  E16Vec_00728F40 m80;
-  char m8c[0x30];
-  int mbc, mc0;
-  float mc4, mc8, mcc;
-  char md0[0xc];
-  char mdc[0xc];
-  float me8, mec, mf0, mf4, mf8, mfc, m100;
-  unsigned m104;
-  W_prmw_00728F40<int> m108;
-  float m10c;
-  char m110[8];
-  float m118;
-  char m11c[8];
-  float m124;
-  char m128[8];
-  float m130;
-  char m134[8];
-  char m13c[0x18];
-  int m154;
-  bool Read(cIGZIStream* s);
-};
-#pragma code_seg(".text$00728F40")
-bool WeatherSim_00728F40::Read(cIGZIStream* s)
+#include "cRZRandom.h"
+#include "cRZRect.h"
+#include "cS3DVector2.h"
+#include "cSC4WeatherSimulator.h"
+#include "GameVector.h"
+#include "RandomIterator.h"
+#include "SC4LoadSave.h"
+
+class cSC4WeatherSimulator_00728F40 : public cSC4WeatherSimulator
 {
-    int i;
-    BVec_00728F40 *q;
-    m0c = 1;
-    unsigned short ver;
-    s->GetUint16(ver);
-    if (2 < ver)
-    {
-        return false;
-    }
-    s->GetSint32(m20);
-    s->GetSint32(m24);
-    s->GetFloat32(m28);
-    s->GetFloat32(m2c);
-    s->GetFloat32(m30);
-    s->GetFloat32(m34);
-    s->GetFloat32(m38);
-    s->GetFloat32(m3c);
-    s->GetSint32(m40);
-    s->GetSint32(m44);
-    s->GetSint32(m48);
-    s->GetSint32(m4c);
-    s->GetSint32(m50);
-    s->GetSint32(m54);
-    s->GetFloat32(m58);
-    s->GetFloat32(m5c);
-    s->GetFloat32(m60);
-    s->GetFloat32(m64);
-    FUN_005db9b0_00728F40(s, m68);
-    FUN_005dbae0_00728F40(s, m74);
-    unsigned n;
-    s->GetUint32(n);
-    m80.Resize(n);
-    {
-        for (i = 0; i < n; i++)
-        {
-            FUN_005d9ff0_00728F40(s, &m80.b[i]);
-        }
-    }
-    FUN_005db280_00728F40(s, m8c);
-    s->GetSint32(mbc);
-    s->GetSint32(mc0);
-    s->GetFloat32(mc4);
-    s->GetFloat32(mc8);
-    s->GetFloat32(mcc);
-    FUN_005db9b0_00728F40(s, md0);
-    FUN_005db9b0_00728F40(s, mdc);
-    s->GetFloat32(me8);
-    s->GetFloat32(mec);
-    s->GetFloat32(mf0);
-    s->GetFloat32(mf4);
-    s->GetFloat32(mf8);
-    s->GetFloat32(mfc);
-    s->GetFloat32(m100);
-    s->GetUint32(m104);
-    s->GetFloat32(m10c);
-    FUN_005da4f0_00728F40(s, m110);
-    s->GetFloat32(m118);
-    FUN_005da4f0_00728F40(s, m11c);
-    s->GetFloat32(m124);
-    FUN_005da4f0_00728F40(s, m128);
-    s->GetFloat32(m130);
-    FUN_005da4f0_00728F40(s, m134);
-    if (ver <= 1)
-    {
-        unsigned n2;
-        s->GetUint32(n2);
-        {
-            E16Vec_00728F40 v1;
-            v1.b = 0;
-            v1.e = 0;
-            v1.c = 0;
-            v1.Reserve2(n2);
-            {
-                unsigned k;
-                k = 0;
-                if (k < n2)
-                {
-                    E16_00728F40* p = v1.b;
-                    do
-                    {
-                        FUN_005da4f0_00728F40(s, p);
-                        FUN_005da4f0_00728F40(s, p->b);
-                        E16_00728F40* c_1679 = p;
-                        k++, p++;
-                    }
-                    while (k < n2);
-                }
-            }
-            {
-                BVecVec_00728F40 v2;
-                v2.b = 0;
-                v2.e = 0;
-                v2.c = 0;
-                FUN_005db9b0_00728F40(s, &v2);
-                v2.Erase(v2.b, v2.e);
-                FUN_005db9b0_00728F40(s, &v2);
-                {
-                    BVec_00728F40* e = v2.e;
-                    for (q = v2.b; q != e; q++)
-                    {
-                        if (0 != q->b)
-                        {
-                            RZSTLFree(q->b);
-                        }
-                    }
-                }
-                if (0 != v2.b)
-                {
-                    RZSTLFree(v2.b);
-                }
-            }
-            if (v1.b != 0)
-            {
-                RZSTLFree(v1.b);
-            }
-        }
-    }
-    FUN_005da2a0_00728F40(s, m13c);
-    s->GetSint32(*(&m154));
-    return !s->GetError();
+public:
+	struct tVectorPair
+	{
+		tVectorPair() : first(0.0f, 0.0f), second(0.0f, 0.0f) {}
+
+		cS3DVector2 first, second;
+	};
+
+	virtual bool Read(cIGZIStream &stream);
+
+private:
+	char pad_0x10[0x8];
+	bool isLoaded;   // +0x18
+	char pad_0x19[0x13];
+	int32_t field_0x2c;
+	int32_t field_0x30;
+	float field_0x34;
+	float field_0x38;
+	float field_0x3c;
+	float field_0x40;
+	float field_0x44;
+	float field_0x48;
+	int32_t field_0x4c;
+	int32_t field_0x50;
+	int32_t field_0x54;
+	int32_t field_0x58;
+	int32_t field_0x5c;
+	int32_t field_0x60;
+	float field_0x64;
+	float field_0x68;
+	float field_0x6c;
+	float field_0x70;
+	std::vector<std::vector<uint8_t> > rows_0x74;
+	std::vector<std::vector<bool> > rows_0x80;
+	std::vector<cRZRect> rects;   // +0x8c
+	RandomIterator iterator;   // +0x98
+	int32_t field_0xc8;
+	int32_t field_0xcc;
+	float field_0xd0;
+	float field_0xd4;
+	float field_0xd8;
+	std::vector<std::vector<uint8_t> > rows_0xdc;
+	std::vector<std::vector<uint8_t> > rows_0xe8;
+	float field_0xf4;
+	float field_0xf8;
+	float field_0xfc;
+	float field_0x100;
+	float field_0x104;
+	float field_0x108;
+	float field_0x10c;
+	uint32_t field_0x110;
+	char pad_0x114[0x4];
+	float field_0x118;
+	cS3DVector2 vector_0x11c;
+	float field_0x124;
+	cS3DVector2 vector_0x128;
+	float field_0x130;
+	cS3DVector2 vector_0x134;
+	float field_0x13c;
+	cS3DVector2 vector_0x140;
+	cRZRandom random;   // +0x148
+	int32_t field_0x160;
+};
+
+#pragma code_seg(".text$00728F40")
+bool cSC4WeatherSimulator_00728F40::Read(cIGZIStream &stream)
+{
+	isLoaded = true;
+	uint16_t version;
+	stream.GetUint16(version);
+	if (version > 2)
+		return false;
+
+	stream.GetSint32(field_0x2c);
+	stream.GetSint32(field_0x30);
+	stream.GetFloat32(field_0x34);
+	stream.GetFloat32(field_0x38);
+	stream.GetFloat32(field_0x3c);
+	stream.GetFloat32(field_0x40);
+	stream.GetFloat32(field_0x44);
+	stream.GetFloat32(field_0x48);
+	stream.GetSint32(field_0x4c);
+	stream.GetSint32(field_0x50);
+	stream.GetSint32(field_0x54);
+	stream.GetSint32(field_0x58);
+	stream.GetSint32(field_0x5c);
+	stream.GetSint32(field_0x60);
+	stream.GetFloat32(field_0x64);
+	stream.GetFloat32(field_0x68);
+	stream.GetFloat32(field_0x6c);
+	stream.GetFloat32(field_0x70);
+	stream >> rows_0x74;
+	stream >> rows_0x80;
+	uint32_t rectCount;
+	stream.GetUint32(rectCount);
+	ResizeVector(rects, rectCount);
+	int32_t i;
+	for (i = 0; i < rectCount; i++)
+		stream >> rects[i];
+	stream >> iterator;
+	stream.GetSint32(field_0xc8);
+	stream.GetSint32(field_0xcc);
+	stream.GetFloat32(field_0xd0);
+	stream.GetFloat32(field_0xd4);
+	stream.GetFloat32(field_0xd8);
+	stream >> rows_0xdc;
+	stream >> rows_0xe8;
+	stream.GetFloat32(field_0xf4);
+	stream.GetFloat32(field_0xf8);
+	stream.GetFloat32(field_0xfc);
+	stream.GetFloat32(field_0x100);
+	stream.GetFloat32(field_0x104);
+	stream.GetFloat32(field_0x108);
+	stream.GetFloat32(field_0x10c);
+	stream.GetUint32(field_0x110);
+	stream.GetFloat32(field_0x118);
+	stream >> vector_0x11c;
+	stream.GetFloat32(field_0x124);
+	stream >> vector_0x128;
+	stream.GetFloat32(field_0x130);
+	stream >> vector_0x134;
+	stream.GetFloat32(field_0x13c);
+	stream >> vector_0x140;
+	if (version <= 1)
+	{
+		// values that older versions saved, read and dropped
+		uint32_t count;
+		stream.GetUint32(count);
+		std::vector<tVectorPair> vectors;
+		vectors.resize(count);   // 0x00728AE0
+		for (uint32_t k = 0; k < count; k++)
+		{
+			stream >> vectors[k].first;
+			stream >> vectors[k].second;
+		}
+		std::vector<std::vector<uint8_t> > rows;
+		stream >> rows;
+		ClearVector(rows);
+		stream >> rows;
+	}
+	stream >> random;
+	stream.GetSint32(field_0x160);
+	return !stream.GetError();
 }
 #pragma code_seg()

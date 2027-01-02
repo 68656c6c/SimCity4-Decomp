@@ -1,50 +1,44 @@
-struct G177_Strm_006AE620 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4();
-    virtual void M14(unsigned char a);
-    virtual void v6();
-    virtual void M1c(int a);
-    virtual void M20(int a);
-    virtual void M24(int a);
-    virtual void v10(); virtual void v11();
-    virtual void M30(int a);
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual unsigned char M48();
-};
-struct G177_Nd_006AE620 { G177_Nd_006AE620 *next, *prev; int a, b, c; };
-struct G177_Lst_006AE620 {
-    G177_Nd_006AE620 *head;
-    unsigned size() const
-    {
-        unsigned n = 0;
-        for (G177_Nd_006AE620 *p = head->next; p != head; p = p->next) n++;
-        return n;
-    }
-};
-struct G177_F_006AE620 {
-    char unknown_0x00[0x50];
-    int f50, f54;
-    unsigned char f58;
-    int f5c;
-    char pad_0x60[0x74 - 0x60];
-    G177_Lst_006AE620 l;
-    bool Write(G177_Strm_006AE620 *s);
-};
-void __cdecl G177_Sub_005D99A0(G177_Strm_006AE620 *s, int v);
-#pragma code_seg(".text$006AE620")
-bool G177_F_006AE620::Write(G177_Strm_006AE620 *s)
+#include <list>
+#include "cIGZOStream.h"
+#include "cSC4FlammabilitySimulator.h"
+#include "SC4LoadSave.h"
+
+class cSC4FlammabilitySimulator_006AE620 : public cSC4FlammabilitySimulator
 {
-    s->M1c(2);
-    G177_Sub_005D99A0(s, f50);
-    G177_Sub_005D99A0(s, f54);
-    s->M30(f5c);
-    s->M14(f58);
-    s->M24(l.size());
-    for (G177_Nd_006AE620 *p = l.head->next; p != l.head; p = p->next) {
-        s->M20(p->a);
-        s->M20(p->b);
-        s->M20(p->c);
-    }
-    return !s->M48();
+public:
+	struct tEntry
+	{
+		int32_t field_0x00, field_0x04, field_0x08;
+	};
+
+	virtual bool Write(cIGZOStream &stream);
+
+private:
+	char pad_0x0c[0x4c];
+	cIGZUnknown *grid_0x58;
+	cIGZUnknown *grid_0x5c;
+	uint8_t field_0x60;
+	char pad_0x61[0x3];
+	float field_0x64;
+	char pad_0x68[0x14];
+	std::list<tEntry> entries;   // +0x7c
+};
+
+#pragma code_seg(".text$006AE620")
+bool cSC4FlammabilitySimulator_006AE620::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(2);
+	SC4WriteGZSerializable(stream, grid_0x58);
+	SC4WriteGZSerializable(stream, grid_0x5c);
+	stream.SetFloat32(field_0x64);
+	stream.SetUint8(field_0x60);
+	stream.SetUint32(entries.size());
+	for (std::list<tEntry>::iterator entry = entries.begin(); entry != entries.end(); ++entry)
+	{
+		stream.SetSint32((*entry).field_0x00);
+		stream.SetSint32((*entry).field_0x04);
+		stream.SetSint32((*entry).field_0x08);
+	}
+	return !stream.GetError();
 }
 #pragma code_seg()

@@ -1,63 +1,50 @@
 #include <list>
-struct St_006AE830{
-virtual void d0_006AE830(){}
-virtual void d1_006AE830(){}
-virtual void d2_006AE830(){}
-virtual void d3_006AE830(){}
-virtual void d4_006AE830(){}
-virtual void vfn_0x14(int*);
-virtual void d6_006AE830(){}
-virtual void vfn_0x1c(short *);
-virtual void vfn_0x20(int*);
-virtual void vfn_0x24(int*);
-virtual void d10_006AE830(){}
-virtual void d11_006AE830(){}
-virtual void vfn_0x30(int*);
-virtual void d13_006AE830(){}
-virtual void d14_006AE830(){}
-virtual void d15(){}
-virtual void d16(){}
-virtual void d17_006AE830(){}
-virtual char vfn_0x48();
-};
-struct Tri_006AE830 { int a, b, c; };
-struct Nd_006AE830 { Nd_006AE830 *next; Nd_006AE830 *prev; Tri_006AE830 v; };
-void FUN_005d9730_006AE830(St_006AE830 *, unsigned, int *, int);
-// Offsets are counted from the interface part at +8 of the object, where "this" points.
-class cSC4FlammabilitySimulator_006AE830
+#include "cIGZIStream.h"
+#include "cSC4FlammabilitySimulator.h"
+#include "SC4LoadSave.h"
+
+class cSC4FlammabilitySimulator_006AE830 : public cSC4FlammabilitySimulator
 {
 public:
-  bool Read(St_006AE830 *stream);
+	struct tEntry
+	{
+		int32_t field_0x00, field_0x04, field_0x08;
+	};
 
-  char unknown_0x00[0x50];
-  int unknown_0x50;
-  int unknown_0x54;
-  int unknown_0x58;
-  int unknown_0x5c;
-  char unknown_0x60[0x14];
-  std::list<Tri_006AE830> list;
+	virtual bool Read(cIGZIStream &stream);
+
+private:
+	char pad_0x0c[0x4c];
+	cIGZUnknown *grid_0x58;
+	cIGZUnknown *grid_0x5c;
+	uint8_t field_0x60;
+	char pad_0x61[0x3];
+	float field_0x64;
+	char pad_0x68[0x14];
+	std::list<tEntry> entries;   // +0x7c
 };
 
 #pragma code_seg(".text$006AE830")
-bool cSC4FlammabilitySimulator_006AE830::Read(St_006AE830 *stream)
+bool cSC4FlammabilitySimulator_006AE830::Read(cIGZIStream &stream)
 {
-  short ver;
-  int n; Tri_006AE830 t;
-  stream->vfn_0x1c(&ver);
-  if (ver != 2) return false;
-  FUN_005d9730_006AE830(stream, 0xc9bd939a, &unknown_0x50, 0);
-  FUN_005d9730_006AE830(stream, 0xc9bd939a, &unknown_0x54, 0);
-  stream->vfn_0x30(&unknown_0x5c);
-  stream->vfn_0x14(&unknown_0x58);
-  stream->vfn_0x24(&n);
-  while (n--) {
-    stream->vfn_0x20(&t.a);
-    stream->vfn_0x20(&t.b);
-    stream->vfn_0x20(&t.c);
-    list.push_back(t);
-  }
-  return !stream->vfn_0x48();
+	uint16_t version;
+	stream.GetUint16(version);
+	if (version != 2)
+		return false;
+
+	SC4ReadGZSerializable(stream, 0xc9bd939a, reinterpret_cast<void **>(&grid_0x58), false);
+	SC4ReadGZSerializable(stream, 0xc9bd939a, reinterpret_cast<void **>(&grid_0x5c), false);
+	stream.GetFloat32(field_0x64);
+	stream.GetUint8(field_0x60);
+	uint32_t count;
+	stream.GetUint32(count);
+	while (count--)
+	{
+		tEntry entry;
+		stream.GetSint32(entry.field_0x00);
+		stream.GetSint32(entry.field_0x04);
+		stream.GetSint32(entry.field_0x08);
+		entries.push_back(entry);
+	}
+	return !stream.GetError();
 }
-
-
-

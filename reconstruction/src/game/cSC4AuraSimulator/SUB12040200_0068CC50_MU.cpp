@@ -1,76 +1,78 @@
-#include <map>
 #include <list>
-struct U_0068CC50_0068CC50 { virtual bool QI_0068CC50(unsigned id, void** pp); virtual void AddRef(); virtual void Release(); };
-struct St_0068CC50_0068CC50 {
-    virtual bool QI_0068CC50(unsigned id, void** pp); virtual void AddRef(); virtual void Release();
-    virtual void v0c_0068CC50(); virtual void v10_0068CC50(); virtual void v14_0068CC50();
-    virtual bool SetUint16(unsigned short v);
-    virtual bool SetUint8(unsigned char v);
-    virtual bool SetSint32(long v);
-    virtual bool SetUint32(unsigned long v);
-    virtual void v28_0068CC50(); virtual void v2c_0068CC50(); virtual void v30_0068CC50(); virtual void v34_0068CC50(); virtual void v38_0068CC50(); virtual void v3c_0068CC50(); virtual void v40_0068CC50(); virtual void v44_0068CC50();
-    virtual bool GetError();
-};
-bool G172W_005D99A0_005D99A0_0068CC50(St_0068CC50_0068CC50* s, U_0068CC50_0068CC50* u);
-struct Tri_0068CC50_0068CC50 { long a, b, c; };
-class Obj_0068CC50_0068CC50 {
-public:
-    bool Write(St_0068CC50_0068CC50* s);
-    char unknown_0x00[0x38];
-    U_0068CC50_0068CC50* m38;
-    int pad3c;
-    U_0068CC50_0068CC50* m40;
-    U_0068CC50_0068CC50* m44;
-    U_0068CC50_0068CC50* m48;
-    U_0068CC50_0068CC50* m4c;
-    U_0068CC50_0068CC50* m50;
-    std::map<unsigned long, U_0068CC50_0068CC50*> m54;
-    U_0068CC50_0068CC50* m60;
-    char unknown_0x64[0x14];
-    long m78;
-    long m7c;
-    char pad_0x80[0xc8 - 0x80];
-    std::list<Tri_0068CC50_0068CC50> mc8;
-    char pad_0xcc[0x140 - 0xcc];
-    long m140;
-    long m144;
-    unsigned short m148;
-    long m14c;
-    long m150;
-    unsigned short m154;
-};
-#pragma code_seg(".text$0068CC50")
-bool Obj_0068CC50_0068CC50::Write(St_0068CC50_0068CC50* s)
+#include <map>
+#include "cIGZOStream.h"
+#include "cSC4AuraSimulator.h"
+#include "SC4LoadSave.h"
+#include "SC4Point.h"
+
+class cSC4AuraSimulator_0068CC50 : public cSC4AuraSimulator
 {
-    s->SetUint8(9);
-    G172W_005D99A0_005D99A0_0068CC50(s, m38);
-    G172W_005D99A0_005D99A0_0068CC50(s, m50);
-    G172W_005D99A0_005D99A0_0068CC50(s, m4c);
-    G172W_005D99A0_005D99A0_0068CC50(s, m40);
-    G172W_005D99A0_005D99A0_0068CC50(s, m44);
-    G172W_005D99A0_005D99A0_0068CC50(s, m48);
-    G172W_005D99A0_005D99A0_0068CC50(s, m60);
-    s->SetUint32(m54.size());
-    std::map<unsigned long, U_0068CC50_0068CC50*>::iterator end = m54.end();
-    for (std::map<unsigned long, U_0068CC50_0068CC50*>::iterator it = m54.begin(); it != end; ++it) {
-        U_0068CC50_0068CC50* v = (*it).second;
-        s->SetUint32((*it).first);
-        G172W_005D99A0_005D99A0_0068CC50(s, v);
-    }
-    s->SetSint32(m78);
-    s->SetSint32(m7c);
-    s->SetSint32(m140);
-    s->SetSint32(m144);
-    s->SetUint16(m148);
-    s->SetSint32(m14c);
-    s->SetSint32(m150);
-    s->SetUint16(m154);
-    s->SetUint32(mc8.size());
-    for (std::list<Tri_0068CC50_0068CC50>::iterator li = mc8.begin(); li != mc8.end(); ++li) {
-        s->SetSint32((*li).a);
-        s->SetSint32((*li).b);
-        s->SetSint32((*li).c);
-    }
-    return !s->GetError();
+public:
+	struct tEntry
+	{
+		int32_t field_0x00, field_0x04, field_0x08;
+	};
+
+	virtual bool Write(cIGZOStream &stream);
+
+private:
+	char pad_0x0c[0x34];
+	cIGZUnknown *grid_0x40;
+	char pad_0x44[0x4];
+	cIGZUnknown *grid_0x48;
+	cIGZUnknown *grid_0x4c;
+	cIGZUnknown *grid_0x50;
+	cIGZUnknown *grid_0x54;
+	cIGZUnknown *grid_0x58;
+	std::map<uint32_t, cIGZUnknown *> grids;   // +0x5c
+	cIGZUnknown *grid_0x68;
+	char pad_0x6c[0x14];
+	int32_t field_0x80;
+	int32_t field_0x84;
+	char pad_0x88[0x48];
+	std::list<tEntry> entries;   // +0xd0
+	char pad_0xd4[0x74];
+	SC4Point<int32_t> point_0x148;
+	int16_t field_0x150;
+	char pad_0x152[0x2];
+	SC4Point<int32_t> point_0x154;
+	int16_t field_0x15c;
+};
+
+#pragma code_seg(".text$0068CC50")
+bool cSC4AuraSimulator_0068CC50::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(9);
+	SC4WriteGZSerializable(stream, grid_0x40);
+	SC4WriteGZSerializable(stream, grid_0x58);
+	SC4WriteGZSerializable(stream, grid_0x54);
+	SC4WriteGZSerializable(stream, grid_0x48);
+	SC4WriteGZSerializable(stream, grid_0x4c);
+	SC4WriteGZSerializable(stream, grid_0x50);
+	SC4WriteGZSerializable(stream, grid_0x68);
+	stream.SetUint32(grids.size());
+	std::map<uint32_t, cIGZUnknown *>::iterator end = grids.end();
+	for (std::map<uint32_t, cIGZUnknown *>::iterator it = grids.begin(); it != end; ++it)
+	{
+		cIGZUnknown *grid = (*it).second;
+		stream.SetUint32((*it).first);
+		SC4WriteGZSerializable(stream, grid);
+	}
+	stream.SetSint32(field_0x80);
+	stream.SetSint32(field_0x84);
+	stream.SetSint32(point_0x148.x);
+	stream.SetSint32(point_0x148.y);
+	stream.SetSint16(field_0x150);
+	stream.SetSint32(point_0x154.x);
+	stream.SetSint32(point_0x154.y);
+	stream.SetSint16(field_0x15c);
+	stream.SetUint32(entries.size());
+	for (std::list<tEntry>::iterator entry = entries.begin(); entry != entries.end(); ++entry)
+	{
+		stream.SetSint32((*entry).field_0x00);
+		stream.SetSint32((*entry).field_0x04);
+		stream.SetSint32((*entry).field_0x08);
+	}
+	return !stream.GetError();
 }
 #pragma code_seg()

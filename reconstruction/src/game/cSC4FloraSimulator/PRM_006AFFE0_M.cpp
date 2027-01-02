@@ -1,57 +1,65 @@
 #include "cIGZIStream.h"
+#include "cRZRandom.h"
+#include "cSC4FloraSimulator.h"
+#include "RandomIterator.h"
+#include "SC4LoadSave.h"
 
-void ReadByte_006AFFE0(cIGZIStream *stream, unsigned char *value);
-void ReadBlock1_006AFFE0(cIGZIStream *stream, int *block);
-void ReadBlock2_006AFFE0(cIGZIStream *stream, int *block);
-void ReadBlock3_006AFFE0(cIGZIStream *stream, int *block);
-
-// Offsets are counted from the interface part at +8 of the object, where "this" points.
-class cSC4FloraSimulator_006AFFE0
+class cSC4FloraSimulator_006AFFE0 : public cSC4FloraSimulator
 {
 public:
-	bool Read(cIGZIStream *stream);
+	virtual bool Read(cIGZIStream &stream);
 
 private:
-	char pad_0x00[0x24];
-	unsigned char f24, f25, f26, f27;
-	float f28, f2c;
-	int f30, f34;
-	unsigned int f38, f3c, f40, f44;
-	unsigned char f48;
-	int f4c;
-	char pad_0x50[0x30];
-	int f80;
-	char pad_0x84[0x18];
-	int f9c;
-	float fa0, fa4;
+	char pad_0x0c[0x20];
+	bool field_0x2c;
+	bool field_0x2d;
+	bool field_0x2e;
+	bool field_0x2f;
+	float field_0x30;
+	float field_0x34;
+	int32_t field_0x38;
+	int32_t field_0x3c;
+	uint32_t field_0x40;
+	uint32_t field_0x44;
+	uint32_t field_0x48;
+	uint32_t field_0x4c;
+	uint8_t field_0x50;
+	char pad_0x51[0x3];
+	RandomIterator iterator;   // +0x54
+	char pad_0x84[0x4];
+	cRZRandom random;   // +0x88
+	char pad_0xa0[0x4];
+	SC4OccupantList occupants;   // +0xa4
+	float field_0xa8;
+	float field_0xac;
 };
 
 #pragma code_seg(".text$006AFFE0")
-bool cSC4FloraSimulator_006AFFE0::Read(cIGZIStream *stream)
+bool cSC4FloraSimulator_006AFFE0::Read(cIGZIStream &stream)
 {
 	uint16_t version;
-	stream->GetUint16(version);
+	stream.GetUint16(version);
 	if (version != 2)
 		return false;
 
-	ReadByte_006AFFE0(stream, &f24);
-	ReadByte_006AFFE0(stream, &f25);
-	ReadByte_006AFFE0(stream, &f26);
-	ReadByte_006AFFE0(stream, &f27);
-	stream->GetFloat32(f28);
-	stream->GetFloat32(f2c);
-	stream->GetSint32(f30);
-	stream->GetSint32(f34);
-	stream->GetUint32(f38);
-	stream->GetUint32(f3c);
-	stream->GetUint32(f40);
-	stream->GetUint32(f44);
-	stream->GetUint8(f48);
-	ReadBlock1_006AFFE0(stream, &f4c);
-	ReadBlock2_006AFFE0(stream, &f80);
-	ReadBlock3_006AFFE0(stream, &f9c);
-	stream->GetFloat32(fa0);
-	stream->GetFloat32(fa4);
-	return stream->GetError() == 0;
+	stream >> field_0x2c;
+	stream >> field_0x2d;
+	stream >> field_0x2e;
+	stream >> field_0x2f;
+	stream.GetFloat32(field_0x30);
+	stream.GetFloat32(field_0x34);
+	stream.GetSint32(field_0x38);
+	stream.GetSint32(field_0x3c);
+	stream.GetUint32(field_0x40);
+	stream.GetUint32(field_0x44);
+	stream.GetUint32(field_0x48);
+	stream.GetUint32(field_0x4c);
+	stream.GetUint8(field_0x50);
+	stream >> iterator;
+	stream >> random;
+	stream >> occupants;
+	stream.GetFloat32(field_0xa8);
+	stream.GetFloat32(field_0xac);
+	return !stream.GetError();
 }
 #pragma code_seg()

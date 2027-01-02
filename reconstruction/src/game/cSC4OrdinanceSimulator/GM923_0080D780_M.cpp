@@ -1,50 +1,33 @@
-struct N323 { int col; N323 *par; N323 *left; N323 *right; unsigned k; int v; };
-struct S323 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
-  virtual void V7(int); virtual void s8(); virtual void V9(int); virtual void V10(int, int);
-  virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual char V18(); };
-void FUN_005d99a0(S323 *s, int v);
-struct O323 { char unknown_0x00[0x10]; int a, b, c, d, e, f; N323 *head; int g; bool Write(S323 *s); };
-#pragma code_seg(".text$0080D780")
-bool O323::Write(S323 *s)
+#include <map>
+#include "cIGZOStream.h"
+#include "cISC4Ordinance.h"
+#include "cSC4OrdinanceSimulator.h"
+#include "SC4LoadSave.h"
+
+class cSC4OrdinanceSimulator_0080D780 : public cSC4OrdinanceSimulator
 {
-    s->V7(4);
-    s->V10(a, b);
-    s->V10(c, d);
-    s->V9(g);
-    N323 *h = head;
-    N323 *n = h->left;
-    while (n != h)
-    {
-        FUN_005d99a0(s, n->v);
-        N323 *x = n;
-        if (n->right != 0)
-        {
-            x = n->right;
-            while (x->left != 0)
-            {
-                x = x->left;
-            }
-        }
-        else
-        {
-            N323 *p = n->par;
-            while (x == p->right)
-            {
-                x = p;
-                p = p->par;
-            }
-            if (x->right != p)
-            {
-                x = p;
-            }
-        }
-        n = x;
-    }
-    s->V10(e, f);
-    return s->V18() == 0;
+public:
+	virtual bool Write(cIGZOStream &stream);
+
+private:
+	char pad_0x0c[0xc];
+	int64_t field_0x18;
+	int64_t field_0x20;
+	int64_t field_0x28;
+	std::map<uint32_t, cISC4Ordinance *> ordinances;   // +0x30
+};
+
+#pragma code_seg(".text$0080D780")
+bool cSC4OrdinanceSimulator_0080D780::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(4);
+	stream.SetSint64(field_0x18);
+	stream.SetSint64(field_0x20);
+	stream.SetUint32(ordinances.size());
+	std::map<uint32_t, cISC4Ordinance *>::iterator end = ordinances.end();
+	for (std::map<uint32_t, cISC4Ordinance *>::iterator it = ordinances.begin(); it != end; ++it)
+		SC4WriteGZSerializable(stream, (*it).second);
+	stream.SetSint64(field_0x28);
+	return !stream.GetError();
 }
 #pragma code_seg()
-
-
-
-
