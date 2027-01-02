@@ -1,21 +1,31 @@
-struct G94H_006AC710 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void *Get(); };
-bool __cdecl G94G_006AC710(void *h, unsigned id, unsigned *out);
+#include "cISC4Occupant.h"
+#include "cSC4FirePlaneDispatchSource.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$006AC710")
-bool __stdcall GetDispatchesAtStation_006AC710(G94H_006AC710 *o, unsigned *pa, unsigned *pb, unsigned *pc)
+bool cSC4FirePlaneDispatchSource::GetDispatchesAtStation(cISC4Occupant *station, uint32_t *availabilityFlags, uint32_t *baseCallNumber, uint32_t *dispatchCount)
 {
-  void *h = o->Get();
-  unsigned b, c;
-  if (!G94G_006AC710(h, 0x0c0afdd7, (unsigned*)&o)) return false;
-  if (pc) *pc = (unsigned)o;
-  if (pa) {
-    if (!G94G_006AC710(h, 0xcc0afddb, &b)) return false;
-    b &= (1u << (unsigned)o) - 1;
-    *pa = b;
-  }
-  if (pb) {
-    if (!G94G_006AC710(h, 0x0c0aff3f, &c)) return false;
-    *pb = c;
-  }
-  return true;
+	cISCPropertyHolder *properties = station->AsPropertyHolder();
+	uint32_t flags;
+	uint32_t callNumber;
+	uint32_t count;
+	if (!cSCPropertyHelp::GetPropertyValue(properties, 0x0c0afdd7, count))
+		return false;
+	if (dispatchCount)
+		*dispatchCount = count;
+	if (availabilityFlags)
+	{
+		if (!cSCPropertyHelp::GetPropertyValue(properties, 0xcc0afddb, flags))
+			return false;
+		flags &= (1u << count) - 1;
+		*availabilityFlags = flags;
+	}
+	if (baseCallNumber)
+	{
+		if (!cSCPropertyHelp::GetPropertyValue(properties, 0x0c0aff3f, callNumber))
+			return false;
+		*baseCallNumber = callNumber;
+	}
+	return true;
 }
 #pragma code_seg()

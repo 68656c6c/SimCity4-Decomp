@@ -1,15 +1,17 @@
-struct IG6AC_006AC9C0 { virtual void v0_006AC9C0(); virtual void v1_006AC9C0(); virtual void v2_006AC9C0(); virtual void v3(); virtual void v4(); virtual void v5_006AC9C0(); virtual void v6_006AC9C0(); virtual void v7_006AC9C0(); virtual void v8_006AC9C0(); virtual void v9_006AC9C0(); virtual void v10_006AC9C0(); virtual unsigned Get(int k); };
-extern IG6AC_006AC9C0 *g6AC_006AC9C0;
-struct C6AC_006AC9C0 { virtual void v0_006AC9C0(); virtual void v1_006AC9C0(); virtual void v2_006AC9C0(); virtual void v3(); virtual void v4(); virtual int Count_006AC9C0(); int m4, m8, mC, m10, m14; bool CanDispatch(int a, int b, bool *out); };
+#include "cSC4FirePlaneDispatchSource.h"
+
+extern cISC4DispatchManager *gDispatchManager_00B43D04;
+
 #pragma code_seg(".text$006AC9C0")
-bool C6AC_006AC9C0::CanDispatch(int a, int b, bool *out)
+bool cSC4FirePlaneDispatchSource::CanDispatch(float x, float z, bool *canDispatch)
 {
-    int n = Count_006AC9C0();
-    if (n > 0 && g6AC_006AC9C0) {
-        unsigned v = g6AC_006AC9C0->Get(m14);
-        *out = !(v < (unsigned)n);
-        return true;
-    }
-    return false;
+	int32_t count = GetMaxPossibleDispatchCount();
+	if (count > 0 && gDispatchManager_00B43D04)
+	{
+		uint32_t dispatched = gDispatchManager_00B43D04->GetDispatchCount(dispatchType);
+		*canDispatch = !(dispatched < (uint32_t)count);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

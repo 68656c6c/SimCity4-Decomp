@@ -1,16 +1,26 @@
-struct G151_S1_006AC550 { virtual void s0(); };
-struct G151_S2_006AC550 { virtual void s0(); };
-struct G151_A_006AC550 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
-struct G151_B_006AC550 : G151_A_006AC550, G151_S1_006AC550, G151_S2_006AC550 {
-    bool QueryInterface(unsigned id, void **out);
-    void AddRef();
-};
+#include "cSC4FirePlaneDispatchSource.h"
+
 #pragma code_seg(".text$006AC550")
-bool G151_B_006AC550::QueryInterface(unsigned id, void **out)
+bool cSC4FirePlaneDispatchSource::QueryInterface(uint32_t iid, void **outPtr)
 {
-    if (id == 0xc9c00435) { *out = (G151_A_006AC550 *)this; AddRef(); return true; }
-    if (id == 0x452294aa) { *out = (G151_S1_006AC550 *)this; AddRef(); return true; }
-    if (id == 0xe4fda3d4) { *out = (G151_S2_006AC550 *)this; AddRef(); return true; }
-    return false;
+	if (iid == 0xc9c00435)
+	{
+		*outPtr = static_cast<cISC4DispatchSource *>(this);
+		AddRef();
+		return true;
+	}
+	if (iid == 0x452294aa)
+	{
+		*outPtr = static_cast<cIGZMessageTarget2 *>(this);
+		AddRef();
+		return true;
+	}
+	if (iid == 0xe4fda3d4)
+	{
+		*outPtr = static_cast<cIGZSerializable *>(this);
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()
