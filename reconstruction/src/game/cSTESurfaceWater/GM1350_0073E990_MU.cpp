@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 struct Info_1350_0073E990 { int a, b, c, d; };
 struct Tgt_1350_0073E990 { virtual void t0_0073E990(); };
 struct Atm_1350_0073E990 { virtual void a0_0073E990(); virtual void a1_0073E990(); virtual void a2(); virtual void a3_0073E990(); virtual void a4_0073E990(); virtual void a5_0073E990();
@@ -55,12 +56,12 @@ bool Water_1350_0073E990::Shutdown()
             sub->Remove(&tgt);
         MsgSrv_1350_0073E990 *ms = DAT_00b43ccc_0073E990;
         if (ms) {
-            ms->Remove(&tgt, 0x26d31ec1);
-            ms->Remove(&tgt, 0x26d31ec4);
-            ms->Remove(&tgt, 0x26d31ec5);
-            ms->Remove(&tgt, 0x89d3e9f3);
-            ms->Remove(&tgt, 0x99ef1142);
-            ms->Remove(&tgt, 0x99ef1143);
+            ms->Remove(&tgt, kSC4MessagePostCityInit);
+            ms->Remove(&tgt, kSC4MessageCityEstablished);
+            ms->Remove(&tgt, kSC4MessageCityObliterated);
+            ms->Remove(&tgt, kSC4MessageNetworkOccupantUsableChange);
+            ms->Remove(&tgt, kSC4MessageInsertOccupant);
+            ms->Remove(&tgt, kSC4MessageRemoveOccupant);
         }
         mWaters.clear();
         if (m14) {

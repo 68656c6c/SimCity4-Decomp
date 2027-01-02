@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G204_O_007E6500 {
     virtual void a0();
     virtual void AddRef();
@@ -34,7 +35,7 @@ void G204_B_007E6500::SetCurrentViewLevelInfo(int *p)
             void *m = G204_New_009133DA(0x2c);
             G204_O_007E6500 *o = m ? ((G204_M_007E6500 *)m)->Ctor_009134D6() : 0;
             o->AddRef();
-            o->M14(0xc6cdbf1a);
+            o->M14(kSC4MessagePreViewLevelChange);
             o->M30((int *)&p);
             o->M44(&nw);
             ms->M0c(o);
@@ -44,7 +45,7 @@ void G204_B_007E6500::SetCurrentViewLevelInfo(int *p)
             void *m = G204_New_009133DA(0x2c);
             G204_O_007E6500 *o = m ? ((G204_M_007E6500 *)m)->Ctor_009134D6() : 0;
             o->AddRef();
-            o->M14(0xc6cdbf1b);
+            o->M14(kSC4MessagePostViewLevelChange);
             o->M30((int *)&p);
             o->M44(&nw);
             ms->M0c(o);

@@ -2,6 +2,7 @@
 #include "SC4Rect.h"
 #include "cIGZMessage2Standard.h"
 #include "cSTETerrainViewBase.h"
+#include "SC4MessageIDs.h"
 
 
 void __cdecl GetMessageCellRect_00757560(cIGZMessage2Standard *message, SC4Rect<int32_t> *rect);   // 0x007523F0
@@ -44,7 +45,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{
-	case 0x678e6e3a:
+	case kSC4MessageWaterHeightsChanged:
 	{
 		SC4Rect<int32_t> rect;
 		GetMessageCellRect_00757560(message, &rect);
@@ -52,7 +53,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 		redrawNeeded = true;
 		break;
 	}
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 	{
 		SC4Rect<int32_t> rect;
 		GetMessageCellRect_00757560(message, &rect);
@@ -60,11 +61,11 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 		redrawNeeded = true;
 		break;
 	}
-	case 0xa6b79601:
-	case 0xa6b79611:
+	case kSC4MessageViewZRChange2:
+	case kSC4MessageViewTChange2:
 		redrawNeeded = true;
 		break;
-	case 0x277a9364:
+	case kSC4MessageToggleTerrainGridDisplay:
 		SetDisplayGridFlag_00757560(!DAT_00b4c741_00757560);
 		break;
 	case 0xc9da96ea:

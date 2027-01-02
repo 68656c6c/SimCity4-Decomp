@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -243,10 +244,10 @@ unsigned char cSTETerrain_0074FEA0::Init()
     IMsg_0074FEA0* m = DAT_00b43ccc_0074FEA0;
     if (m)
     {
-        m->add(msg, 0x26d31ec1);
-        m->add(msg, 0x470bd214);
-        m->add(msg, 0x6716a4e6);
-        m->add(msg, 0xa6b79602);
+        m->add(msg, kSC4MessagePostCityInit);
+        m->add(msg, kSC4MessageTerrainDoErosion);
+        m->add(msg, kSC4MessageWeatherCycleCompleted);
+        m->add(msg, kSC4MessageViewZRChange3);
         m->add(msg, 0xc4a6af0);
         m->add(msg, 0xc4a6af1);
         m->add(msg, 0xc4a6af2);

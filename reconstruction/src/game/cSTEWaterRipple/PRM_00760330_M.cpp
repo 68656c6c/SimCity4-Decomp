@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -84,8 +85,8 @@ char cSTEWaterRipple::Init()
     Msg* b = DAT_00b43ccc;
     if (b != 0)
     {
-        b->v14((char*)this + 0xc, 0x278e6003);
-        b->v14((char*)this + 0xc, 0x89171496);
+        b->v14((char*)this + 0xc, kSC4MessageTerrainHeightsChanged);
+        b->v14((char*)this + 0xc, kSC4MessageSeaLevelChanged);
     }
     return 1;
 }

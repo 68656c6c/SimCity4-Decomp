@@ -2,6 +2,7 @@
 #include "cISC4OccupantFilter.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4View3DWin.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *DAT_00b43ccc_007E63F0;
 
@@ -12,7 +13,7 @@ bool cSC4View3DWin::SetCurrentViewFilterInfo(cSC4ViewFilterInformation &info)
 	cIGZMessageServer2 *server = DAT_00b43ccc_007E63F0;
 	cRZMessage2Standard *message = new cRZMessage2Standard;
 	message->AddRef();
-	message->SetType(0x6cdb65a);
+	message->SetType(kSC4MessagePreViewFilterChange);
 	message->SetVoid1(&previous);
 	message->SetVoid2(&info);
 	server->MessageSend(message);
@@ -27,7 +28,7 @@ bool cSC4View3DWin::SetCurrentViewFilterInfo(cSC4ViewFilterInformation &info)
 	}
 	message = new cRZMessage2Standard;
 	message->AddRef();
-	message->SetType(0x6cdb65b);
+	message->SetType(kSC4MessagePostViewFilterChange);
 	message->SetVoid1(&previous);
 	message->SetVoid2(&info);
 	server->MessageSend(message);

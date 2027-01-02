@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G175_S_004A7830 {
  virtual void d0();
  virtual void d1();
@@ -19,11 +20,11 @@ bool G175_T_004A7830::Init()
 		f0c = 1;
 		if (!DAT_00b217d8) DAT_00b217d8 = 1;
 		G175_S_004A7830 *s = DAT_00b43ccc;
-		s->Add(&sub, 0x26c63342);
-		s->Add(&sub, 0x26c63343);
-		s->Add(&sub, 0x26d31ec1);
-		s->Add(&sub, 0x26d31ec3);
-		s->Add(&sub, 0xca63d517);
+		s->Add(&sub, kSC4MessagePostLoad);
+		s->Add(&sub, kSC4MessagePreSave);
+		s->Add(&sub, kSC4MessagePostCityInit);
+		s->Add(&sub, kSC4MessagePostCityShutdown);
+		s->Add(&sub, kSC4MessageTerrainReconcilation);
 	}
 	return true;
 }

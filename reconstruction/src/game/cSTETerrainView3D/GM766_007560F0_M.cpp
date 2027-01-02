@@ -6,6 +6,7 @@
 #include "cSTESurfaceWater.h"
 #include "cSTETerrain.h"
 #include "cSTETerrainView3D.h"
+#include "SC4MessageIDs.h"
 
 class cISTEOverlayManager : public cIGZUnknown {};       // without its own functions, they are not needed here
 class cSTEOverlayManager : public cISTEOverlayManager, public cISC4ViewObject3D
@@ -53,11 +54,11 @@ void cSTETerrainView3D::Shutdown()
         }
         cIGZMessageServer2 *messageServer = DAT_00b43ccc;
         if (messageServer) {
-            messageServer->RemoveNotification(this, 0x678e6e3a);
-            messageServer->RemoveNotification(this, 0x278e6003);
-            messageServer->RemoveNotification(this, 0x277a9364);
-            messageServer->RemoveNotification(this, 0xa6b79601);
-            messageServer->RemoveNotification(this, 0xa6b79611);
+            messageServer->RemoveNotification(this, kSC4MessageWaterHeightsChanged);
+            messageServer->RemoveNotification(this, kSC4MessageTerrainHeightsChanged);
+            messageServer->RemoveNotification(this, kSC4MessageToggleTerrainGridDisplay);
+            messageServer->RemoveNotification(this, kSC4MessageViewZRChange2);
+            messageServer->RemoveNotification(this, kSC4MessageViewTChange2);
             messageServer->RemoveNotification(this, 0xc9da96ea);
         }
         if (cSTEOverlayManager *firstManager = overlayManagers[0]) {

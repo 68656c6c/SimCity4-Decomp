@@ -1,4 +1,5 @@
 #include "cSTETerrain.h"
+#include "SC4MessageIDs.h"
 struct X88_007434E0 { virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void V5(unsigned id); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void V11(unsigned v); X88_007434E0(); };
 struct S88_007434E0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void V4(X88_007434E0 *x, int z); };
 extern S88_007434E0 *DAT_00b43ccc;
@@ -12,7 +13,7 @@ void cSTETerrain::SetWaterSurfaceDisplayState(bool v)
     X88_007434E0 *n;
     if (p) n = new (p) X88_007434E0(); else n = 0;
     if (n) n->AddRef();
-    n->V5(0x6ab97795);
+    n->V5(kSC4MessageWaterSurfaceStateChanged);
     n->V11(v);
     DAT_00b43ccc->V4(n, 0);
     n->Release();

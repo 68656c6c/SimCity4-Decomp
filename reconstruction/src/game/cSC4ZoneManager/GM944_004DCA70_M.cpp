@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Rect_4DC { int a, b, c, d; };
 extern void* VT_a86364[];
 struct Map_4DC { void* vt; int p[4]; void Dtor(); };
@@ -27,7 +28,7 @@ struct S_4DC { bool DoMessage(IM_4DC* msg); };
 #pragma code_seg(".text$004DCA70")
 bool S_4DC::DoMessage(IM_4DC* msg)
 {
-    if (msg->Type() != 0x99ef1142)
+    if (msg->Type() != kSC4MessageInsertOccupant)
     {
         return true;
     }

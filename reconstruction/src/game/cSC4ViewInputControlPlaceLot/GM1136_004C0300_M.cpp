@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G306Q_004C0300 { void A_007D20E0(); void B_007D1D10(); };
 struct G306P0_004C0300 { virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();
  virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();
@@ -44,11 +45,11 @@ bool G306S_004C0300::F()
         if (r4c) { r4c->Release(); r4c = 0; }
         G306N_004C0300 *n = DAT_00b43ccc;
         if (n) {
-            n->Reg(sub28, 0x277a9364);
-            n->Reg(sub28, 0x99ef1142);
-            n->Reg(sub28, 0x99ef1143);
+            n->Reg(sub28, kSC4MessageToggleTerrainGridDisplay);
+            n->Reg(sub28, kSC4MessageInsertOccupant);
+            n->Reg(sub28, kSC4MessageRemoveOccupant);
             n->Reg(sub28, 0x49d5b83f);
-            n->Reg(sub28, 0xa6b79602);
+            n->Reg(sub28, kSC4MessageViewZRChange3);
             n->Reg(sub28, 0xc9f775bb);
         }
         G_005FAFD0();

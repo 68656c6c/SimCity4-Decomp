@@ -7,6 +7,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4PylonOccupant.h"
 #include "cISTETerrain.h"
+#include "SC4MessageIDs.h"
 
 class cIPickedObject_004BA510
 {
@@ -157,7 +158,7 @@ bool cSC4ViewInputControlDispatch_004BA510::OnMouseDownL(int x, int y, uint32_t 
 			if (automaton)
 			{
 				DAT_00b43cec_004BA510->GetVehicleManager()->SetCameraFollow(automaton);
-				SendNotification(0x49f10111, selected, 0, 0, 0, 0);
+				SendNotification(kSC4MessageTypeDispatchFollow, selected, 0, 0, 0, 0);
 			}
 			result = true;
 		}
@@ -172,7 +173,7 @@ bool cSC4ViewInputControlDispatch_004BA510::OnMouseDownL(int x, int y, uint32_t 
 					if (automaton)
 					{
 						DAT_00b43cec_004BA510->GetVehicleManager()->SetCameraFollow(automaton);
-						SendNotification(0x49f10111, object, 0, 0, 0, 0);
+						SendNotification(kSC4MessageTypeDispatchFollow, object, 0, 0, 0, 0);
 					}
 				}
 				else
@@ -183,7 +184,7 @@ bool cSC4ViewInputControlDispatch_004BA510::OnMouseDownL(int x, int y, uint32_t 
 					mStartDispatchState = object->GetDispatchState();
 					StartDrag(object, x, y);
 					DAT_00b43cec_004BA510->GetVehicleManager()->SetCameraFollow(0);
-					SendNotification(0xc9f1011a, object, 0, 0, 0, 0);
+					SendNotification(kSC4MessageTypeDispatchActivate, object, 0, 0, 0, 0);
 				}
 				result = true;
 			}

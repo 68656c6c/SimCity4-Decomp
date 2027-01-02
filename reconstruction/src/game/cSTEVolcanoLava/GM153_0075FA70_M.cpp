@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G153Msg_0075FA70 {
     virtual void vfn_0x0(); virtual void v4(); virtual void v8(); virtual void vc();
     virtual unsigned Type();
@@ -21,13 +22,13 @@ bool G153_0075FA70::DoMessage(G153Msg_0075FA70 *m)
 {
     if (f4) {
         switch (m->Type()) {
-        case 0x26d31ec2:
+        case kSC4MessagePreCityShutdown:
             ((G153P_0075FA70 *)((char *)this - 0xc))->F0075e720();
             break;
         case 0x69e65264:
             ((G153P_0075FA70 *)((char *)this - 0xc))->F0075e550(m->G24());
             break;
-        case 0x86ad10ee:
+        case kSC4MessageAnimationTick:
             ((G153P_0075FA70 *)((char *)this - 0xc))->F0075f9e0(m->G38());
             break;
         }

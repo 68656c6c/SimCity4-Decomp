@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int u32;
 void *__cdecl Alloc833g(u32 n);   // 0x0090CF54
 void __cdecl Free833g(void *p);   // 0x0090CF63
@@ -94,7 +95,7 @@ void Ter833g::ReconcileEdgesWithNeighboringCities(bool a1, bool a2, u32 a3)
             if (ok) Lock(&map, &h1);
         }
     }
-    PostMsg833g(0xca63d517, a1, found, ok, 0);
+    PostMsg833g(kSC4MessageTerrainReconcilation, a1, found, ok, 0);
 }
 #pragma code_seg()
 

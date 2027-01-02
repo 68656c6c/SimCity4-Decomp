@@ -12,6 +12,7 @@ inline int RoundDown_007467F0(float value)
 void __cdecl PostMessage_007467F0(unsigned int type, int data1, int data2, int data3, int data4);   // 0x743380
 
 #include <math.h>
+#include "SC4MessageIDs.h"
 #include "cSTETerrain.h"
 #include "cSTESurfaceWater.h"
 // 0x741710 as in the integrated source, expanded here: bit i is set when neighbour i lies inside the terrain
@@ -86,7 +87,7 @@ void cSTETerrain::DoFloodFlowStep()
 		isFlooding = false;
 		RestoreWaterLevelsFromTempArray(bounds);
 		SC4Rect<int32_t> &region = floodRegion;
-		PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
+		PostMessage_007467F0(kSC4MessageWaterHeightsChanged, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
 		RedisplayTerrain(false, true, region, 0);
 		return;
 	}
@@ -143,7 +144,7 @@ void cSTETerrain::DoFloodFlowStep()
 	if (region.bottom > (int)cellCountZ)
 		region.bottom = cellCountZ;
 	floodIteration++;
-	PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
+	PostMessage_007467F0(kSC4MessageWaterHeightsChanged, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
 	RedisplayTerrain(false, true, region, 0);
 }
 #pragma code_seg()

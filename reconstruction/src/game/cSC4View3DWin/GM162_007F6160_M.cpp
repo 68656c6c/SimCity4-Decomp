@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G162X_007F6160 { char pad_u1[0x3dc]; bool f3dc; };
 struct G162C0_007F6160 { G162X_007F6160 *x; int pad[2]; void Assign_007f5f00(G162C0_007F6160 *s); };
 struct G162C1_007F6160 { int pad[3]; void Assign_007f6010(G162C1_007F6160 *s); };
@@ -101,7 +102,7 @@ struct G162V_007F6160 {
 #pragma code_seg(".text$007F6160")
 void G162V_007F6160::F()
 {
-    G162Post_005f98c0(0xead61e16, 0, 0, 0, 0, 0);
+    G162Post_005f98c0(kSC4MessageMouseScrollEnd, 0, 0, 0, 0, 0);
     if (DAT_00b43cc4->c0.x->f3dc) {
         DAT_00b43c94->M176();
         G162RP_007F6160 *d = DAT_00b43cc4;

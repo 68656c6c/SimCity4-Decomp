@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct U_4BA_004BA940 {
     virtual bool QueryInterface(unsigned id, void **pp) = 0;
     virtual unsigned AddRef() = 0;
@@ -33,7 +34,7 @@ bool T_4BA_004BA940::DoMessage(Msg_4BA_004BA940 *m)
 {
     switch (m->GetType())
     {
-    case 0x9c8b8ea:
+    case kSC4MessageChangeInputControl:
     {
         void *a = m->V10();
         Obj_4BA_004BA940 *b = m->V15();
@@ -64,7 +65,7 @@ bool T_4BA_004BA940::DoMessage(Msg_4BA_004BA940 *m)
         }
         return true;
     }
-    case 0x99ef1143:
+    case kSC4MessageRemoveOccupant:
     {
         void *a = m->V10();
         if (a == m5c->V3())

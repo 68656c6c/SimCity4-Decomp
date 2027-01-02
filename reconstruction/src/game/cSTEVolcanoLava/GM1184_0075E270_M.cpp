@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -69,7 +70,7 @@ bool cSTEVolcanoLava::Init()
         IMsgL *m = g_b43ccc;
         if (m)
         {
-            m->Add(sub, 0x26d31ec2);
+            m->Add(sub, kSC4MessagePreCityShutdown);
             m->Add(sub, 0x69e65264);
         }
         for (int i = 0; i < 4; i++)

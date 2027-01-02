@@ -7,6 +7,7 @@
 #include "cIGZCommandServer.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cSC4View3DWin.h"
+#include "SC4MessageIDs.h"
 struct sKeyOrButtonEvent_007F3E50 { int field_0x00; int x, y; };           // data3 of message 0x1B
 extern cIGZCommandServer *gCommandServer_007F3E50;                       // 0xB43CB0
 class cSC4HTMLLinkHandler_007F3E50
@@ -97,9 +98,9 @@ bool cSC4View3DWin::DoMessage(cGZMessage &message)
 		cIGZString *url = reinterpret_cast<cIGZString *>(message.data2);
 		return !cSC4HTMLLinkHandler_007F3E50().DoURL(*url, 0);
 	}
-	case 0x6a5bdfcd:
-	case 0x6a720993:
-	case 0xea5bdfbc:
+	case kSC4MessageAdvisors_DataMapWindow:
+	case kSC4MessageAdvisors_GraphWindow:
+	case kSC4MessageAdvisors_BudgetWindow:
 		HandleAdviceLinkMessage(message);
 		break;
 	case 0x30:

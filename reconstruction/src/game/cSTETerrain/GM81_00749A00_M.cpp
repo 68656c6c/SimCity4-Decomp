@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G81Rc_00749A00 { int l, t, r, b; };
 void __cdecl G81F_00743380(unsigned id, int v, int a, int b, int c);
 struct G81_00749A00 {
@@ -10,7 +11,7 @@ struct G81_00749A00 {
 bool G81_00749A00::SetTerrainType(int t){
 	if (type != t) {
 		type = t;
-		G81F_00743380(0xc922eb91, t, 0, 0, 0);
+		G81F_00743380(kSC4MessageTerrainTypeChanged, t, 0, 0, 0);
 		G81Rc_00749A00 r;
 		r.t = 0; r.l = 0; r.r = w; r.b = h;
 		Fn7490b0(&r);

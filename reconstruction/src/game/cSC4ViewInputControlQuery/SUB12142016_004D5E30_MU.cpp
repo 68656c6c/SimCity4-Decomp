@@ -14,6 +14,7 @@
 #include "cISC4ZoneManager.h"
 #include "cISC4Simulator.h"
 #include "cIGZDate.h"
+#include "SC4MessageIDs.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -742,7 +743,7 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x26d31ec2:
+	case kSC4MessagePreCityShutdown:
 		active = false;
 		break;
 	case 0x0a456d96:
@@ -835,7 +836,7 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 			}
 		}
 		break;
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		if (gSimulator->GetSimDate()->DayNumber() % 10 == 0 && gServer && gTarget)
 		{
 			if (gFirstSource)
@@ -844,7 +845,7 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 				gServer->Remove(0x22ba0121, gTarget, gSecondSource);
 		}
 		break;
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 	{
 		int cursorX, cursorY;
 		RZGetWinMgr()->GetCursorScreenPosition(cursorX, cursorY);

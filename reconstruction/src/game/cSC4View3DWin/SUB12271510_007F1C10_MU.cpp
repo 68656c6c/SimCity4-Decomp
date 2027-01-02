@@ -19,6 +19,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4City.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 class cSC4ViewInputControlLabelTool_007F1C10 : public cISC4ViewInputControl
 {
@@ -684,7 +685,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		{
 			cRZMessage2Standard *message = new cRZMessage2Standard;
 			message->AddRef();
-			message->SetType(0x277a9364);
+			message->SetType(kSC4MessageToggleTerrainGridDisplay);
 			messageServer->MessagePost(message, 0);
 			message->Release();
 		}

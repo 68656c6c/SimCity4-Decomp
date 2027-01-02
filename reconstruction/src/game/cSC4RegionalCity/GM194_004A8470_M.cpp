@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G194S_004A8470 {
     virtual void v0();
     virtual void v1();
@@ -23,11 +24,11 @@ bool cSC4RegionalCity_004A8470::Shutdown()
     if (b0c) {
         b0c = 0;
         G194S_004A8470 *s = DAT_00b43ccc;
-        s->S18(f4, 0x26c63342);
-        s->S18(f4, 0x26c63343);
-        s->S18(f4, 0x26d31ec1);
-        s->S18(f4, 0x26d31ec3);
-        s->S18(f4, 0xca63d517);
+        s->S18(f4, kSC4MessagePostLoad);
+        s->S18(f4, kSC4MessagePreSave);
+        s->S18(f4, kSC4MessagePostCityInit);
+        s->S18(f4, kSC4MessagePostCityShutdown);
+        s->S18(f4, kSC4MessageTerrainReconcilation);
         a90.F_00411d70();
         b18c.Clear_00421660();
         b190.Clear_00421660();

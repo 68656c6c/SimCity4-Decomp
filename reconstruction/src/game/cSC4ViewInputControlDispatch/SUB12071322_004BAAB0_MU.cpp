@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 extern char PTR_FUN_00a9023c_004BAAB0;
 extern char PTR_FUN_00a90224_004BAAB0;
 struct cIView_004BAAB0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -54,7 +55,7 @@ bool cSC4ViewInputControlCityScroll_004BAAB0::Init()
         cIMsgServer_004BAAB0* ms = DAT_00b43ccc_004BAAB0;
         if (ms)
         {
-            ms->AddNotification(target, 0x9c8b8ea);
+            ms->AddNotification(target, kSC4MessageChangeInputControl);
             ms->AddNotification(target, 0xe94671eb);
             ms->AddNotification(target, 0xe94671ec);
             ms->AddNotification(target, 0xe94671ed);

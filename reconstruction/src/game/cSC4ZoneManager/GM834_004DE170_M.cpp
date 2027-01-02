@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -51,7 +52,7 @@ char ZoneMgr::Init() {
         if (!m18) {
             m18 = DAT_00b43ccc;
             m18->AddRef();
-            m18->s5(&m4, 0x99ef1142);
+            m18->s5(&m4, kSC4MessageInsertOccupant);
         }
         if (!m14) {
             int a = m1c->s93();

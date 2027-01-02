@@ -1,4 +1,5 @@
 // NM 007CDE60 Cam_007CDE60::SetView: 544 B orig, ours 546; fixed draft bug (prev.b/tgt.b stores were after return). Remaining: orig re-reads cur.a after storing it, and compares against zero via esi (same zero-register pattern as 007CD540).
+#include "SC4MessageIDs.h"
 extern "C" double __cdecl pow(double, double);
 #pragma intrinsic(pow)
 struct IMsg_007CDE60 {
@@ -75,14 +76,14 @@ char Cam_007CDE60::SetView(int a, int b)
                 {
                     m->AddRef();
                 }
-                m->SetType(0x4a9f2ffe);
+                m->SetType(kSC4MessageCameraUpdated);
                 m->SetA(this);
                 disp.p->Send(m);
-                m->SetType(0xa6b79601);
+                m->SetType(kSC4MessageViewZRChange2);
                 m->SetA(ph);
                 m->SetB(pt);
                 disp.p->Send(m);
-                m->SetType(0xa6b79602);
+                m->SetType(kSC4MessageViewZRChange3);
                 disp.p->Send(m);
                 m->Release();
                 disp.FUN_004495c0();

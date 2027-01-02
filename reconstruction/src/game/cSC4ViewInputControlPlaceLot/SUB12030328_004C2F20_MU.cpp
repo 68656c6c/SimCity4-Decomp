@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -41,11 +42,11 @@ char Pl818_004C2F20::Do(Msg818_004C2F20* m)
         case 0x49d5b83f:
         Outer_004C2F20()->FUN_004be0a0();
         return 0;
-        case 0x277a9364:
+        case kSC4MessageToggleTerrainGridDisplay:
         lg.FUN_005fb2d0(!DAT_00b43cf4_004C2F20->Sim()->Paused());
         return 0;
-        case 0x99ef1142:
-        case 0x99ef1143:
+        case kSC4MessageInsertOccupant:
+        case kSC4MessageRemoveOccupant:
         if (!ff0)
         {
             B818_004C2F20* b = Outer_004C2F20();
@@ -56,7 +57,7 @@ char Pl818_004C2F20::Do(Msg818_004C2F20* m)
             }
         }
         break;
-        case 0xa6b79602:
+        case kSC4MessageViewZRChange3:
         case 0xc9f775bb:
         if (e1 && e1->Active())
         {

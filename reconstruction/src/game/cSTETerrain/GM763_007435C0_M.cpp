@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Ref { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2(); };
 struct Atm {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -44,10 +45,10 @@ char cSTETerrain_007435C0::Shutdown()
         Msg* m = DAT_00b43ccc;
         if (m) {
             void* l = (char*)this + 4;
-            m->f6(l, 0x26d31ec1);
-            m->f6(l, 0xa6b79602);
-            m->f6(l, 0x470bd214);
-            m->f6(l, 0x6716a4e6);
+            m->f6(l, kSC4MessagePostCityInit);
+            m->f6(l, kSC4MessageViewZRChange3);
+            m->f6(l, kSC4MessageTerrainDoErosion);
+            m->f6(l, kSC4MessageWeatherCycleCompleted);
             m->f6(l, 0xc4a6af0);
             m->f6(l, 0xc4a6af1);
             m->f6(l, 0xc4a6af2);

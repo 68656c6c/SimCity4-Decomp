@@ -5,6 +5,7 @@
 #include "cISC4City.h"
 #include "gzcom.h"
 #include "cSTESurfaceWater.h"
+#include "SC4MessageIDs.h"
 
 class cISC4Model_00740160 : public cIGZUnknown
 {
@@ -66,26 +67,26 @@ bool cSTESurfaceWater::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		if (areBodiesOfWaterOutdated)
 		{
 			UpdateBodiesOfWater();
 			areBodiesOfWaterOutdated = false;
 		}
 		break;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		if (!gCity_00740160->GetEstablished())
 			break;
-	case 0x26d31ec4:
+	case kSC4MessageCityEstablished:
 		UpdateNeighborConnections();
 		UpdateBodiesOfWater();
 		break;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		if (isAnimated)
 			AnimateWater();
 		break;
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 		if (message->GetData3() == 0x2890d4de)
 		{
 			cRZAutoRefCount<cISC4CellEvent_00740160> event;
@@ -98,7 +99,7 @@ bool cSTESurfaceWater::DoMessage(cIGZMessage2 *message)
 			}
 		}
 		break;
-	case 0x89d3e9f3:
+	case kSC4MessageNetworkOccupantUsableChange:
 		{
 			cRZAutoRefCount<cISC4Occupant_00740160> occupant_00740160(QueryFor_00740160<cISC4Occupant_00740160>(message->GetIGZUnknown(), 0xa821ef94));
 			bool inserted = message->GetData1() != 0;

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G224J_P_004D9AC0;
 struct Msg_004D9AC0 { virtual void m0_004D9AC0(); virtual void m1_004D9AC0(); virtual void m2_004D9AC0(); virtual void m3_004D9AC0(); virtual unsigned Id(); };
 struct Obj_004D9AC0 { virtual void o0_004D9AC0(); virtual void o1(); virtual void o2_004D9AC0(); virtual void o3_004D9AC0(); virtual void o4_004D9AC0(); virtual void o5_004D9AC0(); virtual void o6_004D9AC0(); virtual void o7_004D9AC0(); virtual void o8_004D9AC0(); virtual void o9_004D9AC0(); virtual void o10_004D9AC0(); virtual void o11_004D9AC0(); virtual void o12_004D9AC0(); virtual void o13_004D9AC0(); virtual void o14_004D9AC0(); virtual void o15_004D9AC0(); virtual void o16_004D9AC0(); virtual void o17_004D9AC0(); virtual void o18_004D9AC0(); virtual void o19_004D9AC0(); virtual void o20_004D9AC0(); virtual void o21_004D9AC0(); virtual void o22_004D9AC0(); virtual void o23_004D9AC0(); virtual void o24_004D9AC0(); virtual void o25_004D9AC0(); virtual void o26_004D9AC0(); virtual void o27_004D9AC0(); virtual void o28_004D9AC0(); virtual void o29_004D9AC0(); virtual void o30_004D9AC0(); virtual void o31_004D9AC0(); virtual void o32(); virtual void Pos(int *a, int *b); };
@@ -17,7 +18,7 @@ struct G224J_P_004D9AC0 : Base0_004D9AC0, Msgr_004D9AC0 {
 bool G224J_P_004D9AC0::DoMessage(int m)
 {
     switch (((Msg_004D9AC0 *)m)->Id()) {
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         if (on) {
             fl = 0;
             if (++cnt > 2) {
@@ -27,8 +28,8 @@ bool G224J_P_004D9AC0::DoMessage(int m)
             F_4d9740_004D9AC0(0);
         }
         break;
-    case 0xa6b79602:
-    case 0xa6b79612:
+    case kSC4MessageViewZRChange3:
+    case kSC4MessageViewTChange3:
         if (this == q->Owner()) {
             int y;
             fl = 0;

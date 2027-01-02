@@ -6,6 +6,7 @@
 #include "cISC4WeatherSimulator.h"
 #include "cSC4ResponseCurve.h"
 #include "cSTETerrainView3D.h"
+#include "SC4MessageIDs.h"
 // cl keeps the changed rectangle in registers in 0x749850 only when it can see that no callee holds on to its
 // address, so all of those bodies are here. They do what the functions at those addresses do, but not all of
 // them are byte-exact in this file (0x7440C0 is still open).
@@ -607,13 +608,13 @@ void cSTETerrain_00749850::RedisplayTerrain(bool isShapeChanged, bool isAppearan
 				mDeferredArea.SetUnion(mDeferredArea, *area);
 				redrawn = padded;
 			}
-			PostTerrainMessage_00749850(0x278e6003, (area->left << 16) + area->right, (area->top << 16) + area->bottom, 0, flags);
+			PostTerrainMessage_00749850(kSC4MessageTerrainHeightsChanged, (area->left << 16) + area->right, (area->top << 16) + area->bottom, 0, flags);
 		}
 		if (isAppearanceChanged)
-			PostTerrainMessage_00749850(0x678e6e3a, (area->left << 16) + area->right, (area->top << 16) + area->bottom, 0, flags);
+			PostTerrainMessage_00749850(kSC4MessageWaterHeightsChanged, (area->left << 16) + area->right, (area->top << 16) + area->bottom, 0, flags);
 		float lowest, highest;
 		ComputeMinAndMaxAltitudeForTerrainRedisplay(&redrawn, &lowest, &highest);
-		PostTerrainMessage_00749850(0x870bc918, (redrawn.left << 16) + redrawn.right, (redrawn.top << 16) + redrawn.bottom, ((int)lowest << 16) + (int)highest, flags);
+		PostTerrainMessage_00749850(kSC4MessageRedisplayTerrain, (redrawn.left << 16) + redrawn.right, (redrawn.top << 16) + redrawn.bottom, ((int)lowest << 16) + (int)highest, flags);
 	}
 }
 #pragma code_seg()

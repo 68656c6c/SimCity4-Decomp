@@ -2,6 +2,7 @@
 #include "cRZVariant.h"
 #include "cIGZMessage2Standard.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
@@ -109,7 +110,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 	unsigned int type = message->GetType();
 	switch (type)
 	{
-	case 0x470bd214:
+	case kSC4MessageTerrainDoErosion:
 		DoErosion_0074A470(message->GetData1(), false);
 		GetCityVertRect_0074A470(&erodedArea);
 		RedisplayTerrain_0074A470(1, 1, &erodedArea, 1);
@@ -129,7 +130,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 		}
 		break;
 	}
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		DoPostCityInit_0074A470();
 		return true;
 	default:
@@ -259,7 +260,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 			}
 		}
 		break;
-	case 0xa6b79602:
+	case kSC4MessageViewZRChange3:
 	{
 		int stamp = *static_cast<int *>(message->GetVoid2());
 		if (stamp != textureStamp)
@@ -272,11 +273,11 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 		}
 		break;
 	}
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		DoAnimationTick_0074A470(message->GetData2());
 		break;
-	case 0x66956816:
-	case 0x6716a4e6:
+	case kSC4MessageSimNewMonth:
+	case kSC4MessageWeatherCycleCompleted:
 		break;
 	}
 	return true;
