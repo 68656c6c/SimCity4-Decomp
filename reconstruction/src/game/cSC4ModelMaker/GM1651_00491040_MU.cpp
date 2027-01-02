@@ -1,103 +1,80 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct VB_00491040 { virtual void vfn_0x00(); virtual void f4(); virtual void f8(); virtual void vfn_0x0c(); virtual void f10(void *); };
-struct Sink_00491040 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void f14(VB_00491040 *); };
-struct Rs_00491040 { V64 V16 V16 V4 V1 V1 V1 virtual int f19c(); };
-struct Pr_00491040 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Rs_00491040 *f14(); };
-struct Ps_00491040 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual Pr_00491040 *f24(unsigned); };
-struct Occ_00491040 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual Ps_00491040 *f18(); virtual void vfn_0x1c(); virtual void vfn_0x20();  virtual void vpadn1_0_00491040(); virtual void f28(float *, float *);
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual Sink_00491040 *f4c(); };
-struct Model_00491040 {
-    int x0; int *vbp;
-    __forceinline VB_00491040 *vb() { return (VB_00491040 *)((char *)this + 4 + vbp[1]); }
-    Model_00491040 *FUN_005d5d70(int);
-    void FUN_005d5360(int, int);
-    void FUN_005d53b0(float, float);
-    void FUN_005d5a60(float *);
-    char FUN_005d5a90(int);
-};
-char __cdecl FUN_004965b0_00491040(Occ_00491040 *);
-char __cdecl FUN_005fd4f0_00491040(void *, unsigned, void *);
-Model_00491040 *__cdecl FUN_005d5500_00491040(unsigned);
-struct cSC4ModelMaker_00491040 {
-    char FUN_00490c70_00491040(Occ_00491040 *, int, int, int);
-    char LoadFoundationModels(Occ_00491040 *o, int a1, int a2, int a3);
-};
-#pragma code_seg(".text$00491040")
-char cSC4ModelMaker_00491040::LoadFoundationModels(Occ_00491040 *o, int a1, int a2, int a3)
-{
-    if (!FUN_004965b0_00491040(o))
-    {
+#include "cIGZVariant.h"
+#include "cIS3DModelInstance.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cS3DBox3.h"
+#include "cSC4ModelMaker.h"
+#include "cSCPropertyHelp.h"
 
-        Ps_00491040 *ps = o->f18();
-        float w = 16.0f;
-        int t1 = 0;
-        int t2 = 0;
-        float h = 16.0f;
-        int z = 0;
-        Pr_00491040 *pr = ps->f24(0x68fcff37);
-        if (pr)
-        {
-            t1 = pr->f14()->f19c();
-        }
-        FUN_005fd4f0_00491040(ps, 0xc911eda0, &w);
-        pr = ps->f24(0x68fcff38);
-        if (pr)
-        {
-            t2 = pr->f14()->f19c();
-        }
-        FUN_005fd4f0_00491040(ps, 0xc911eda1, &h);
-        FUN_005fd4f0_00491040(ps, 0x88fcc3e3, &z);
-        Model_00491040 *m = FUN_005d5500_00491040(0x278);
-        if (m)
-        {
-            m = m->FUN_005d5d70(1);
-        }
-        else
-        {
-            m = 0;
-        }
-        float mn[6];
-        mn[0] = 1.0f;
-        mn[1] = 1.0f;
-        mn[2] = 1.0f;
-        mn[3] = 0.0f;
-        mn[4] = 0.0f;
-        mn[5] = 0.0;
-        m->vb()->f4();
-        m->FUN_005d5360(t1, t2);
-        m->FUN_005d53b0(w, h);
-        o->f28(mn, mn + 3);
-        mn[4] = mn[4] + 0.2f;
-        m->FUN_005d5a60(mn);
-        m->FUN_005d5a90(1);
-        m->vb()->f10(o);
-        VB_00491040 *v = m->vb();
-        o->f4c()->f14(v);
-        m->vb()->f8();
-        return 1;
-    }
-    return FUN_00490c70_00491040(o, a1, a2, a3);
+// The walls of a foundation as a model, 0x278 bytes. Names of the functions from the Mac build; only what is used here is declared.
+class cSC4FoundationModel : public virtual cIS3DModelInstance
+{
+public:
+	cSC4FoundationModel();   // 0x005D5D70
+	static void *operator new(size_t size);   // 0x005D5500
+	virtual void vfn_0x00();
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual cIGZUnknown *GetOwner();
+	virtual void SetOwner(cIGZUnknown *);
+	virtual void *GetCustomData();
+	virtual void SetCustomData(void *);
+	virtual void GetBounds(cS3DBoundingBox &);
+	virtual void GetWorldBounds(cS3DBoundingBox &);
+	virtual void GetTransform(cS3DTransform &);
+	virtual void SetTransform(const cS3DTransform &);
+	virtual bool Pick(cSC4PickContext *);
+	virtual int32_t Draw(SC4DrawContext *, bool);
+	virtual int32_t GetProperties();
+	virtual void SetProperties(int32_t);
+	virtual SC4DrawAttributes GetDrawAttributes() const;
+	virtual void SetDrawAttributes(SC4DrawAttributes &);
+	virtual void GetSortValue(uint32_t &) const;
+	virtual cIS3DResModel *GetResModel() const;
+	void SetTextureIDs(uint32_t *, uint32_t *);   // 0x005D5360
+	void SetTextureWorldSize(float width, float height);   // 0x005D53B0
+	void SetWorldBounds(const cS3DBox3 &bounds);   // 0x005D5A60
+	bool AdjustHeightToTerrain(bool);   // 0x005D5A90
+
+	char pad_0x08[0x270 - 0x08];
+};
+
+#pragma code_seg(".text$00491040")
+bool cSC4ModelMaker::LoadFoundationModels(cISC4Occupant *occupant, int32_t zoom, int32_t rotation, uint32_t occupantType)
+{
+	if (!cSC4ModelMakerUtility::FoundationOccupantUsesBuildingStyleModels(occupant))
+	{
+		cISCPropertyHolder *properties = occupant->AsPropertyHolder();
+		float width = 16.0f;
+		uint32_t *firstTextures = 0;
+		uint32_t *secondTextures = 0;
+		float height = 16.0f;
+		uint32_t unused = 0;
+		const cISCProperty *property = properties->GetProperty(0x68fcff37);
+		if (property)
+			firstTextures = property->GetPropertyValue()->RefUint32();
+		cSCPropertyHelp::GetPropertyValue(properties, 0xc911eda0, width);
+		property = properties->GetProperty(0x68fcff38);
+		if (property)
+			secondTextures = property->GetPropertyValue()->RefUint32();
+		cSCPropertyHelp::GetPropertyValue(properties, 0xc911eda1, height);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x88fcc3e3, (float &)unused);
+		cSC4FoundationModel *model = new cSC4FoundationModel;
+		cS3DBox3 bounds;
+		model->AddRef();
+		model->SetTextureIDs(firstTextures, secondTextures);
+		model->SetTextureWorldSize(width, height);
+		occupant->GetBoundingBox(&bounds.min, &bounds.max);
+		bounds.max.y = bounds.max.y + 0.2f;
+		model->SetWorldBounds(bounds);
+		model->AdjustHeightToTerrain(true);
+		model->SetOwner(occupant);
+		cIS3DModelInstance *instance = model;
+		occupant->GetPlaceableObject()->AddModel(instance);
+		model->Release();
+		return true;
+	}
+	return LoadModelsCommon(occupant, zoom, rotation, occupantType);
 }
 #pragma code_seg()
-
-

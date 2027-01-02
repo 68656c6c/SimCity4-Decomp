@@ -20,8 +20,8 @@ public:
 	virtual void GetTransform(cS3DTransform &transform);         // 0x00801DC0
 	virtual void SetTransform(const cS3DTransform &transform);   // 0x00648F10, does nothing
 	virtual bool Pick(cSC4PickContext *context);     // 0x005DEB40, returns false
-	virtual int16_t GetProperties();                 // 0x008018E0
-	virtual void SetProperties(int16_t newProperties);           // 0x008018F0
+	virtual int32_t GetProperties();                 // 0x008018E0
+	virtual void SetProperties(int32_t newProperties);           // 0x008018F0
 	virtual SC4DrawAttributes GetDrawAttributes() const;         // 0x00801E10
 	virtual void SetDrawAttributes(SC4DrawAttributes &attributes);   // 0x00801E50
 	virtual cIS3DResModel *GetResModel() const;      // 0x004E13E0, returns 0

@@ -1,100 +1,16 @@
-typedef unsigned int uint;
-int __stdcall FUN_0048ea30(uint arg1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "cSC4ModelMaker.h"
 
 #pragma code_seg(".text$0048EA30")
-int __stdcall FUN_0048ea30(uint arg1)
+int32_t cSC4ModelMaker::GetRotationFromFlag(uint32_t rotations)
 {
-  int i1;
-  uint u2;
-  
-  if (arg1 != 0) {
-    u2 = 1;
-    i1 = 0;
-    do {
-      if ((arg1 & u2) != 0) {
-        return i1;
-      }
-      i1 = i1 + 1;
-      u2 = u2 << 1;
-    } while (i1 < 4);
-  }
-  return 4;
+	if (rotations)
+	{
+		uint32_t flag = 1;
+		for (int32_t i = 0; i < 4; i++, flag <<= 1)
+		{
+			if (rotations & flag)
+				return i;
+		}
+	}
+	return 4;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

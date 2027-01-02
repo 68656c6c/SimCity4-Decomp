@@ -1,75 +1,38 @@
-class cIGZIStream_0048F090 {
-public:
-    virtual bool QueryInterface(unsigned, void **);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual bool Skip(unsigned);
-    virtual bool GetSint8_0048F090(char &);
-    virtual bool GetUint8_0048F090(unsigned char &);
-    virtual bool GetSint16_0048F090(short &);
-    virtual bool GetUint16(unsigned short &);
-    virtual bool GetSint32(long &);
-    virtual bool GetUint32(unsigned long &);
-    virtual bool GetSint64_0048F090(__int64 &);
-    virtual bool GetUint64_0048F090(unsigned __int64 &);
-    virtual bool GetFloat32(float &);
-    virtual bool GetFloat64_0048F090(double &);
-    virtual bool GetRZCharStr_0048F090(char *, unsigned);
-    virtual bool GetGZStr_0048F090(void *);
-    virtual bool GetGZSerializable_0048F090(void *);
-    virtual bool GetVoid_0048F090(void *, unsigned);
-    virtual bool GetError();
-};
-void __cdecl ReadSerial_5d9730_0048F090(cIGZIStream_0048F090 *s, unsigned id, void *out, int z);
-struct Rect48F090_0048F090 { long x, y, w, h; };
-struct Obj48F090_0048F090 {
-    char unknown_0x00[6];
-    bool loaded;
-    char pad_0x7[0x10 - 7];
-    char ref10[0xc];
-    long a1c, a20, a24, a28;
-    Rect48F090_0048F090 r;
-    char str3c[0x14];
-    char ref50[0x14];
-    char ref64[4];
-    char ref68[4];
-    char ref6c[4];
-    char pad_0x70[0xf0 - 0x70];
-    float f0, f4, f8, fc;
-    long b100, b104, b108, b10c;
-    bool Read(cIGZIStream_0048F090 &s);
-};
+#include "cIGZIStream.h"
+#include "cSC4ModelMaker.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$0048F090")
-bool Obj48F090_0048F090::Read(cIGZIStream_0048F090 &s)
+bool cSC4ModelMaker::Read(cIGZIStream &gzIn)
 {
-    loaded = true;
-    unsigned short version;
-    s.GetUint16(version);
-    if (version != 2)
-        return false;
-    ReadSerial_5d9730_0048F090(&s, 0x681bd529, ref10, 0);
-    s.GetSint32(a1c);
-    s.GetSint32(a20);
-    s.GetSint32(a24);
-    s.GetSint32(a28);
-    Rect48F090_0048F090 *pr = &r;
-    s.GetSint32(pr->x);
-    s.GetSint32(pr->y);
-    s.GetSint32(pr->w);
-    s.GetSint32(pr->h);
-    s.GetUint32(*(unsigned long *)str3c);
-    ReadSerial_5d9730_0048F090(&s, 0xc6bb8334, ref50, 0);
-    ReadSerial_5d9730_0048F090(&s, 0x681905bd, ref64, 0);
-    ReadSerial_5d9730_0048F090(&s, 0x4818e5d2, ref68, 0);
-    ReadSerial_5d9730_0048F090(&s, 0xc70bd37e, ref6c, 0);
-    s.GetFloat32(f0);
-    s.GetFloat32(f4);
-    s.GetFloat32(f8);
-    s.GetFloat32(fc);
-    s.GetSint32(b100);
-    s.GetSint32(b104);
-    s.GetSint32(b108);
-    s.GetSint32(b10c);
-    return !s.GetError();
+	loadedFromSavegame = true;
+	uint16_t version;
+	gzIn.GetUint16(version);
+	if (version != 2)
+		return false;
+	SC4ReadGZSerializable(gzIn, 0x681bd529, (void **)&renderer, false);
+	gzIn.GetSint32(zoom);
+	gzIn.GetSint32(rotation);
+	gzIn.GetSint32(cityWidth);
+	gzIn.GetSint32(cityDepth);
+	SC4Rect<int32_t> *cells = &cityCells;
+	gzIn.GetSint32(cells->left);
+	gzIn.GetSint32(cells->top);
+	gzIn.GetSint32(cells->right);
+	gzIn.GetSint32(cells->bottom);
+	gzIn.GetUint32(field_0x40);
+	SC4ReadGZSerializable(gzIn, 0xc6bb8334, (void **)&occupantManager, false);
+	SC4ReadGZSerializable(gzIn, 0x681905bd, (void **)&lotManager, false);
+	SC4ReadGZSerializable(gzIn, 0x4818e5d2, (void **)&lotDeveloper, false);
+	SC4ReadGZSerializable(gzIn, 0xc70bd37e, (void **)&terrain, false);
+	gzIn.GetFloat32(yaw);
+	gzIn.GetFloat32(viewAngle);
+	gzIn.GetFloat32(pitch);
+	gzIn.GetFloat32(projectedPitch);
+	gzIn.GetSint32(oldZoom);
+	gzIn.GetSint32(oldRotation);
+	gzIn.GetSint32(newZoom);
+	gzIn.GetSint32(newRotation);
+	return !gzIn.GetError();
 }
 #pragma code_seg()

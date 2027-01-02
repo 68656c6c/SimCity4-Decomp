@@ -1,8 +1,10 @@
-#include <vector>
-#include <algorithm>
 #include "cGZPersistResourceKey.h"
 #include "cIGZFramework.h"
 #include "cIGZPersistResourceManager.h"
+#include "cIS3DTextureBindingFactory.h"
+#include "cSC4ModelMaker.h"
+#include <vector>
+#include <algorithm>
 
 // The game's vector differs from the build's STLport in two members: resize takes the fill value by reference,
 // and operator[] indexes the start pointer directly (also declared this way in the integrated files of 0x004E2120,
@@ -32,15 +34,9 @@ template <class T, uint32_t kServiceId, uint32_t kInterfaceId> struct cRZSysServ
 	~cRZSysServPtr();                                   // 0x4495C0
 	T *operator->() const { return object; }
 };
-template <class T> struct cRZAutoRefCount {
-	T *object;
-	cRZAutoRefCount() : object(0) {}
-	~cRZAutoRefCount() { if (object) object->Release(); }
-	T **AsPP() { if (object) { T *old = object; object = 0; old->Release(); } return &object; }
-	operator T *() const { return object; }
-	T *operator->() const { return object; }
-};
-struct tTextureDescription_00492CC0 {
+
+class cS3DTextureBufferInfo {
+public:
 	int i0x00;
 	uint32_t mipCount;                                  // +0x04
 	int width, height;                                  // +0x08
@@ -49,20 +45,13 @@ struct tTextureDescription_00492CC0 {
 	int pixelFormat;                                    // +0x18
 	void **mipData;                                     // +0x1c
 };
+
 struct cIGZTextureImage_00492CC0 {
 	virtual void vfn_0x00_00492CC0(); virtual void vfn_0x04_00492CC0();
 	virtual uint32_t Release();                         // +0x08
-	virtual const tTextureDescription_00492CC0 *GetDescription(); // +0x0c
+	virtual const cS3DTextureBufferInfo *GetDescription(); // +0x0c
 };
-struct cIGZTexture_00492CC0 { bool Release(); };                 // 0x8090E0
-struct cIGZTextureFactory_00492CC0 {
-	virtual void vfn_0x00_00492CC0(); virtual void vfn_0x04_00492CC0(); virtual void vfn_0x08_00492CC0(); virtual void vfn_0x0c_00492CC0();
-	virtual void CreateTexture(const tTextureDescription_00492CC0 *description, cIGZTexture_00492CC0 **texture); // +0x10
-	virtual void vfn_0x14_00492CC0(); virtual void vfn_0x18_00492CC0();
-	virtual void UpdateTexture(cIGZTexture_00492CC0 *texture, const tTextureDescription_00492CC0 *description); // +0x1c
-	virtual void vfn_0x20_00492CC0(); virtual void vfn_0x24_00492CC0(); virtual void vfn_0x28_00492CC0();
-	virtual uint32_t GetTextureGroup();                 // +0x2c
-};
+
 typedef void (*tTintFunction)(void *to, int a, const void *from, int b, uint32_t rows, int columns, uint32_t color);
 void Tint8888_00492CC0(void *, int, const void *, int, uint32_t, int, uint32_t);      // 0x8D08E0
 void Tint888_00492CC0(void *, int, const void *, int, uint32_t, int, uint32_t);       // 0x8D09C0
@@ -83,23 +72,18 @@ union tPackedColor_00492CC0 {
 	uint32_t value;
 	struct { uint8_t blue, green, red, alpha; } channel;
 };
-struct cSC4ModelMaker_00492CC0 {
-	char pad_0x00[0xc4];
-	float red, green, blue;                             // +0xc4
-	cRZAutoRefCount<cIGZTexture_00492CC0> textures[15];          // +0xd0
-	int instanceBase;                                   // +0x10c
-	void RebuildDynamicTexture(uint32_t index);
-};
+
+// Loads a texture of the lot states for the new zoom and tints it with the light of the city.
 #pragma code_seg(".text$00492CC0")
-void cSC4ModelMaker_00492CC0::RebuildDynamicTexture(uint32_t index)
+void cSC4ModelMaker::RebuildDynamicTexture(int32_t index)
 {
 	cRZSysServPtr<cIGZPersistResourceManager, 0x056b906e, 0x656b8efc> resources;
-	cRZSysServPtr<cIGZTextureFactory_00492CC0, 0x1ac0e11a, 0xfac0e219> factory;
-	cGZPersistResourceKey key(0x7ab50e44, factory->GetTextureGroup(), instanceBase + kTextureInstances_00492CC0[index]);
+	cRZSysServPtr<cIS3DTextureBindingFactory, 0x1ac0e11a, 0xfac0e219> factory;
+	cGZPersistResourceKey key(0x7ab50e44, factory->GetResGroup(), newZoom + kTextureInstances_00492CC0[index]);
 	cRZAutoRefCount<cIGZTextureImage_00492CC0> image;
-	if (resources->GetResource(key, 0x1ab50c3f, (void **)image.AsPP(), 0, 0))
+	if (resources->GetResource(key, 0x1ab50c3f, image.AsPPVoid(), 0, 0))
 	{
-		const tTextureDescription_00492CC0 *source = image->GetDescription();
+		const cS3DTextureBufferInfo *source = image->GetDescription();
 		int total = 0;
 		cGameVector_00492CC0<uint8_t> pixels;
 		cGameVector_00492CC0<void *> mipPointers_00492CC0(source->mipCount);
@@ -161,9 +145,9 @@ void cSC4ModelMaker_00492CC0::RebuildDynamicTexture(uint32_t index)
 		pixels.resize((bitsPerPixel * total) >> 3);
 		tPackedColor_00492CC0 color;
 		color.channel.alpha = 0xff;
-		color.channel.red = ColorToByte_00492CC0(red);
-		color.channel.green = ColorToByte_00492CC0(green);
-		color.channel.blue = ColorToByte_00492CC0(blue);
+		color.channel.red = ColorToByte_00492CC0(textureLight.x);
+		color.channel.green = ColorToByte_00492CC0(textureLight.y);
+		color.channel.blue = ColorToByte_00492CC0(textureLight.z);
 		int offset = 0;
 		for (uint32_t mip = 0; mip < source->mipCount; ++mip)
 		{
@@ -171,13 +155,13 @@ void cSC4ModelMaker_00492CC0::RebuildDynamicTexture(uint32_t index)
 			tint_00492CC0(mipPointers_00492CC0[mip], 0, source->mipData[mip], 0, mipSizes_00492CC0[mip] / (uint32_t)blockSize, blockSize, color.value | 0xff000000);
 			offset += mipSizes_00492CC0[mip];
 		}
-		tTextureDescription_00492CC0 description = *source;
+		cS3DTextureBufferInfo description = *source;
 		description.mipData = mipPointers_00492CC0.begin();
-		cRZAutoRefCount<cIGZTexture_00492CC0> &texture = textures[index];
+		cRZAutoRefCount<cS3DTextureBinding> &texture = effectTextures[index];
 		if (texture)
-			factory->UpdateTexture(texture, &description);
+			factory->SetBindingImageData(texture, &description);
 		else
-			factory->CreateTexture(&description, textures[index].AsPP());
+			factory->GetBinding(&description, (cS3DTextureBinding **)effectTextures[index].AsPPVoid());
 	}
 }
 #pragma code_seg()

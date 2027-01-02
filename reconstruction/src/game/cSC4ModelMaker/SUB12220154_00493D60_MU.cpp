@@ -1,44 +1,26 @@
-#include <list>
-#include <new>
-#include <stddef.h>
 #include "cISC4Lot.h"
-#include "cISC4Occupant.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
-#include "SC4Rect.h"
-
-struct CellPoint_00493D60 { int x, z; };
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00493D60;
-struct cISC4OccupantManager_00493D60
-{
-	virtual void vfn_0x0_00493D60(); virtual void vfn_0x4_00493D60(); virtual void vfn_0x8_00493D60(); virtual void vfn_0xc_00493D60(); virtual void vfn_0x10_00493D60(); virtual void vfn_0x14_00493D60(); virtual void vfn_0x18_00493D60(); virtual void vfn_0x1c_00493D60(); virtual void vfn_0x20_00493D60(); virtual void vfn_0x24_00493D60(); virtual void vfn_0x28_00493D60(); virtual void vfn_0x2c_00493D60(); virtual void vfn_0x30_00493D60(); virtual void vfn_0x34_00493D60(); virtual void vfn_0x38_00493D60(); virtual void vfn_0x3c_00493D60(); virtual void vfn_0x40_00493D60(); virtual void vfn_0x44_00493D60(); virtual void vfn_0x48_00493D60(); virtual void vfn_0x4c_00493D60(); virtual void vfn_0x50_00493D60(); virtual void vfn_0x54_00493D60(); virtual void vfn_0x58_00493D60(); virtual void vfn_0x5c_00493D60(); virtual void vfn_0x60_00493D60(); virtual void vfn_0x64_00493D60(); virtual void vfn_0x68_00493D60(); virtual void vfn_0x6c_00493D60(); virtual void vfn_0x70_00493D60(); virtual void vfn_0x74_00493D60(); virtual void vfn_0x78_00493D60(); virtual void vfn_0x7c_00493D60(); virtual void vfn_0x80_00493D60(); virtual void vfn_0x84_00493D60(); virtual void vfn_0x88_00493D60(); virtual void vfn_0x8c_00493D60(); virtual void vfn_0x90_00493D60(); virtual void vfn_0x94_00493D60(); virtual void vfn_0x98_00493D60(); virtual void vfn_0x9c_00493D60();
-	virtual void GetOccupants(OccupantList_00493D60 *out, const CellPoint_00493D60 *from, const CellPoint_00493D60 *to, void *filter, int flags);   // slot 40
-};
-struct cSC4ModelMaker_00493D60
-{
-	char pad_0x0[0x54];
-	cISC4OccupantManager_00493D60 *occupantManager;
-	bool UpdateModel_00493D60(cISC4Occupant *occupant, uint32_t type, int first, int second);   // 0x493C80
-	void UpdateLotModels(cISC4Lot *lot, int second, int first);
-};
+#include "cISC4OccupantManager.h"
+#include "cSC4ModelMaker.h"
+#include "SC4LoadSave.h"
 
 #pragma code_seg(".text$00493D60")
-void cSC4ModelMaker_00493D60::UpdateLotModels(cISC4Lot *lot, int second, int first)
+void cSC4ModelMaker::DoLotStateChanged(cISC4Lot *lot, uint32_t oldState, uint32_t newState)
 {
-	OccupantList_00493D60 occupants;
-	SC4Rect<int32_t> rect;
-	lot->GetBoundingRect(rect);
-	CellPoint_00493D60 from, to;
-	from.x = rect.left;
-	from.z = rect.top;
-	to.x = rect.right;
-	to.z = rect.bottom;
-	occupantManager->GetOccupants(&occupants, &from, &to, 0, -1);
-	OccupantList_00493D60::iterator end = occupants.end();
-	for (OccupantList_00493D60::iterator it = occupants.begin(); it != end; ++it)
+	SC4OccupantList occupants;
+	SC4Rect<int32_t> cells;
+	lot->GetBoundingRect(cells);
+	SC4Point<int32_t> from, to;
+	from.x = cells.left;
+	from.y = cells.top;
+	to.x = cells.right;
+	to.y = cells.bottom;
+	occupantManager->GetOccupantsByStandardCityCells((std::list<cISC4Occupant *> &)occupants, &from, &to, (cISC4OccupantFilter *)0, -1);
+	SC4OccupantList::iterator end = occupants.end();
+	for (SC4OccupantList::iterator it = occupants.begin(); it != end; ++it)
 	{
 		cISC4Occupant *occupant = *it;
 		if (occupant->GetPlaceableObject())
-			UpdateModel_00493D60(occupant, occupant->GetType(), first, second);
+			ApplyStateEffectToModels(occupant, occupant->GetType(), newState, oldState);
 		occupant->Release();
 	}
 }

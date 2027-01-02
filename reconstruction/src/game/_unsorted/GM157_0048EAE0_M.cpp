@@ -1,28 +1,17 @@
-#include <stdlib.h>
-struct G157P_0048EAE0 { int x, y; };
-struct G157T_0048EAE0 { void Fn_0048CB40(void *a, G157P_0048EAE0 *b); };
-struct G157L_0048EAE0 {
-  char unknown_0x00[0x8c];
-  char r8c[16];
-  G157P_0048EAE0 cur;
-  int padx;
-  G157P_0048EAE0 last;
-  char unknown_0xb0[8];
-  unsigned char active;
-  char unknown_0xb9[3];
-  G157T_0048EAE0 *tgt;
-  void Refocus();
-};
+#include "cSC4ModelMaker.h"
+
 #pragma code_seg(".text$0048EAE0")
-void G157L_0048EAE0::Refocus()
+void cSC4ModelMaker::UpdateFocusOfBackgroundLoad()
 {
-  if (active) {
-    int dy = abs(cur.y - last.y);
-    int dx = abs(cur.x - last.x);
-    if ((unsigned)(dy + dx) > 4) {
-      tgt->Fn_0048CB40(r8c, &cur);
-      last = cur;
-    }
-  }
+	if (usesBackgroundLoader)
+	{
+		int32_t distanceZ = abs(viewCenter.y - lastLoadCenter.y);
+		int32_t distanceX = abs(viewCenter.x - lastLoadCenter.x);
+		if ((uint32_t)(distanceZ + distanceX) > 4)
+		{
+			backgroundLoader->RefocusLoadToNewViewLocation(modelLoadRect, viewCenter);
+			lastLoadCenter = viewCenter;
+		}
+	}
 }
 #pragma code_seg()

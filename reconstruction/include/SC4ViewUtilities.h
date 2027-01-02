@@ -71,7 +71,8 @@ public:
 	float viewFar;
 	cS3DVector3 groundCorners[4];   // +0x120, where the edges of the view meet the ground
 	float pixelSize;                // +0x150
-	char unknown_0x154[0x2C];
+	float pixelsPerUnit;            // +0x154, a length in the world times this is compared with a limit (0x00491230, 0x004902E0)
+	char unknown_0x158[0x28];
 	float lowerPlane[4];            // +0x180, lower side of the whole view: its normal, the up vector, then the distance (0x007F83F0)
 	char unknown_0x190[0x98];
 	bool drawsPart;                 // +0x228, only the next rectangle of the viewport is drawn

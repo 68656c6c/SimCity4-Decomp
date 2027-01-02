@@ -1,28 +1,11 @@
+#include "cIS3DModelInstance.h"
+#include "cISCPropertyHolder.h"
+#include "cSC4ModelMaker.h"
+
 #include <math.h>
 #pragma intrinsic(sin, cos)
-#include <vector>
-#include "cRZAutoRefCount.h"
-#include "cISC4Occupant.h"
-#include "cISCPropertyHolder.h"
 
-// Array with room for N elements inside the object; larger ones come from the heap.
-template <class T, int N> class cRZLocalArray_00495430
-{
-public:
-	cRZLocalArray_00495430() : heapCount_00495430(-1), heap(0) {}
-	~cRZLocalArray_00495430()
-	{
-		if (heapCount_00495430 != -1 && heap)
-			FreeHeap_00495430(heap);
-	}
-	T *Allocate(uint32_t count);             // 0x0048EE50
-	static void FreeHeap_00495430(T *block);          // 0x005E5620
-
-	int heapCount_00495430;
-	T *heap;
-	T local[N];
-};
-
+// cS3DTransform of cS3DTransform.h with other inline functions: with those of the header two instructions before the loop come out in another order.
 struct cS3DMatrix3_00495430
 {
 	float m[3][3];
@@ -88,125 +71,68 @@ struct cS3DTransform_00495430
 	}
 };
 
-class cISC43DModel_00495430
-{
-public:
-	virtual void vfn_0x00_00495430() = 0;
-	virtual void vfn_0x04_00495430() = 0;
-	virtual void vfn_0x08_00495430() = 0;
-	virtual void vfn_0x0c_00495430() = 0;
-	virtual void vfn_0x10_00495430() = 0;
-	virtual void vfn_0x14_00495430() = 0;
-	virtual void vfn_0x18_00495430() = 0;
-	virtual void vfn_0x1c_00495430() = 0;
-	virtual void vfn_0x20_00495430() = 0;
-	virtual void GetTransform(cS3DTransform_00495430 *transform) = 0;
-	virtual void SetTransform(const cS3DTransform_00495430 *transform) = 0;
-};
-
-class cISC43DPlaceableObject
-{
-public:
-	virtual void vfn_0x00_00495430() = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t GetModelCount() = 0;
-	virtual void GetModels(cISC43DModel_00495430 **models, uint32_t *count) = 0;
-	virtual void vfn_0x14_00495430() = 0;
-	virtual void vfn_0x18_00495430() = 0;
-	virtual void vfn_0x1c_00495430() = 0;
-	virtual void vfn_0x20_00495430() = 0;
-	virtual void vfn_0x24_00495430() = 0;
-	virtual void vfn_0x28_00495430() = 0;
-	virtual void vfn_0x2c_00495430() = 0;
-	virtual uint32_t GetZoomLevelsCreatedFor() = 0;
-	virtual void SetZoomLevelsCreatedFor(uint32_t mask) = 0;
-	virtual uint32_t GetRotationsCreatedFor() = 0;
-	virtual void SetRotationsCreatedFor(uint32_t mask) = 0;
-};
-
-typedef std::vector<uint32_t> ResourceKey_00495430;
-uint32_t GetResourceKeyType_00495430(cISC4Occupant *occupant);                                            // 0x00496950
-void GetOccupantState_00495430(cISC4Occupant *occupant, uint32_t *variation, uint32_t *state);            // 0x00496670
-void MakeResourceKey_00495430(ResourceKey_00495430 *key, int unused, cISC4Occupant *occupant, int zoom, int rotation,
-	uint32_t state, bool isFixed, uint32_t variation, int, int);                                 // 0x00497120
-bool KeysEqual_00495430(const ResourceKey_00495430 &a, const ResourceKey_00495430 &b);                                      // 0x0048FFA0
-
-class cSC4ModelMaker_00495430
-{
-public:
-	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation);
-	void LoadModel_00495430(cISC4Occupant *occupant, int zoom, int rotation, uint32_t type, int flags);   // 0x00494390
-	void UnloadModel_00495430(cISC4Occupant *occupant, uint32_t type);                                    // 0x00493340
-	int ZoomFromMask_00495430(uint32_t mask);                                                             // 0x0048EA00
-	int RotationFromMask_00495430(uint32_t mask);                                                         // 0x0048EA30
-
-	char pad_0x00[0xf8];
-	float viewAngle;                                                                             // +0xf8
-};
-
 #pragma code_seg(".text$00495430")
-void cSC4ModelMaker_00495430::LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation)
+void cSC4ModelMaker::LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int32_t zoom, int32_t rotation)
 {
 	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
-	uint32_t zoomMask = 1 << zoom;
-	uint32_t rotationMask = 1 << rotation;
-	uint32_t groupZooms = 0;
-	uint32_t groupRotations = 0;
-	cRZAutoRefCount<cISC43DPlaceableObject> group(occupant->GetPlaceableObject());
-	if (group)
+	uint32_t zoomFlag = 1 << zoom;
+	uint32_t rotationFlag = 1 << rotation;
+	uint32_t zoomLevels = 0;
+	uint32_t rotations = 0;
+	cRZAutoRefCount<cISC43DPlaceableObject> models(occupant->GetPlaceableObject());
+	if (models)
 	{
-		groupZooms = group->GetZoomLevelsCreatedFor();
-		groupRotations = group->GetRotationsCreatedFor();
-		if ((groupZooms & zoomMask) && (rotationMask & groupRotations))
+		zoomLevels = models->GetZoomLevelsCreatedFor();
+		rotations = models->GetRotationsCreatedFor();
+		if ((zoomLevels & zoomFlag) && (rotationFlag & rotations))
 			return;
 	}
-	uint32_t modelCount = 0;
-	uint32_t type = occupant->GetType();
-	if (group)
-		modelCount = group->GetModelCount();
-	if (modelCount == 0)
+	uint32_t count = 0;
+	uint32_t occupantType = occupant->GetType();
+	if (models)
+		count = models->GetModelCount();
+	if (count == 0)
 	{
-		LoadModel_00495430(occupant, zoom, rotation, type, 1);
+		AddModels(occupant, zoom, rotation, occupantType, true);
 		return;
 	}
-	if (GetResourceKeyType_00495430(occupant) == 0xaa123bf9)
+	if (cSC4ModelMakerUtility::GetOccupantModelClass(occupant) == 0xaa123bf9)
 		return;
 	bool isFixed = properties->HasProperty(0xe83a081d);
-	int groupZoom = ZoomFromMask_00495430(groupZooms);
-	int groupRotation = RotationFromMask_00495430(groupRotations);
-	ResourceKey_00495430 oldKey_00495430(4);
-	ResourceKey_00495430 newKey_00495430(4);
-	uint32_t variation;
+	int32_t createdZoom = GetZoomFromFlag(zoomLevels);
+	int32_t createdRotation = GetRotationFromFlag(rotations);
+	std::vector<unsigned long> oldInstances(4);
+	std::vector<unsigned long> newInstances(4);
 	uint32_t state;
-	GetOccupantState_00495430(occupant, &variation, &state);
-	MakeResourceKey_00495430(&newKey_00495430, 0, occupant, zoom, rotation, state, isFixed, variation, 0, 0);
-	if (groupZoom != 5 && groupRotation != 4)
-		MakeResourceKey_00495430(&oldKey_00495430, 0, occupant, groupZoom, groupRotation, state, isFixed, variation, 0, 0);
-	bool isChanged = !KeysEqual_00495430(oldKey_00495430, newKey_00495430);
-	if (!isChanged && groupRotation != rotation && properties->GetProperty(0x4835c6a6))
+	int32_t orientation;
+	cSC4ModelMakerUtility::GetOccupantOrientationAndState(occupant, state, orientation);
+	cSC4ModelMakerUtility::GetAllModelInstanceIDs(newInstances, 0, occupant, zoom, rotation, orientation, isFixed, state, 0, 0);
+	if (createdZoom != 5 && createdRotation != 4)
+		cSC4ModelMakerUtility::GetAllModelInstanceIDs(oldInstances, 0, occupant, createdZoom, createdRotation, orientation, isFixed, state, 0, 0);
+	bool isChanged = oldInstances != newInstances;   // 0x0048FFA0
+	if (!isChanged && createdRotation != rotation && properties->GetProperty(0x4835c6a6))
 		isChanged = true;
 	if (isChanged)
 	{
-		UnloadModel_00495430(occupant, type);
-		LoadModel_00495430(occupant, zoom, rotation, type, 1);
+		RemoveModels(occupant, occupantType);
+		AddModels(occupant, zoom, rotation, occupantType, true);
 	}
-	else if (!isFixed && groupRotation != rotation)
+	else if (!isFixed && createdRotation != rotation)
 	{
-		cRZLocalArray_00495430<cISC43DModel_00495430 *, 10> modelArray;
-		cISC43DModel_00495430 **models = modelArray.Allocate(modelCount);
-		group->GetModels(models, &modelCount);
-		for (uint32_t i = 0; i < modelCount; ++i)
+		SC4ModelArray array;
+		cIS3DModelInstance **instances = array.New(count);
+		models->GetModels(instances, count);
+		for (uint32_t i = 0; i < count; ++i)
 		{
-			cISC43DModel_00495430 *model = models[i];
+			cIS3DModelInstance *instance = instances[i];
 			cS3DTransform_00495430 transform;
 			transform.Reset();
-			model->GetTransform(&transform);
+			instance->GetTransform((cS3DTransform &)transform);
 			transform.SetRotation(0.0f, -viewAngle, 0.0f);
-			model->SetTransform(&transform);
+			instance->SetTransform((cS3DTransform &)transform);
 		}
-		group->SetZoomLevelsCreatedFor(zoomMask);
-		group->SetRotationsCreatedFor(rotationMask);
+		models->SetZoomLevelsCreatedFor(zoomFlag);
+		models->SetRotationsCreatedFor(rotationFlag);
 		return;
 	}
 }
