@@ -88,7 +88,7 @@ public:
 	virtual bool Activate(bool activate);   // 0x0050A6B0
 	virtual bool IsActive() const;   // 0x004FBBE0
 	virtual bool AddAutomaton(cISC4Automaton *automaton);   // 0x0050F790
-	virtual bool RemoveAutomaton(cISC4Automaton *automaton, bool param_2);   // 0x0050C990
+	virtual bool RemoveAutomaton(cISC4Automaton *automaton, bool now);   // 0x0050C990
 	virtual void Pause();   // 0x004FBBF0
 	virtual void Resume();   // 0x004FBC00
 	virtual bool IsPaused() const;   // 0x004FBC10
@@ -96,10 +96,9 @@ public:
 	virtual bool IsDrivingMode() const;   // 0x00506940
 	virtual uint32_t GetMinZoom() const;   // 0x004FBC20
 	virtual cISC4Automaton *CreateAutomaton(uint32_t group, const cS3DVector3 &position, uint32_t flags, const cGZPersistResourceKey &modelKey, cIGZMessageTarget2 *callback, uint8_t priority, const cS3DVector3 *direction);   // 0x00505370
-	virtual bool GetRandomCreationPoint(uint32_t group, const cS3DVector3 &center, float minRadius, float maxRadius, cS3DVector3 &point, uint32_t flags, cS3DVector3 *param_7);   // 0x00506DC0
-	// Dispatch(): result as in cISC4AutomataManager.h, but both functions clear the whole register.
-	virtual bool Dispatch(cISC4Automaton *automaton, const tDispatchLocation &from, tDispatchLocation *to, uint32_t param_4, uint8_t param_5, const cGZPersistResourceKey &modelKey, uint8_t param_7);   // 0x005053E0
-	virtual bool Dispatch(cISC4Automaton *automaton, const tDispatchLocation &from, tDispatchLocation *to, uint32_t param_4, uint8_t param_5);   // 0x005053F0
+	virtual bool GetRandomCreationPoint(uint32_t group, const cS3DVector3 &center, float minRadius, float maxRadius, cS3DVector3 &point, uint32_t flags, cS3DVector3 *direction);   // 0x00506DC0
+	virtual cISC4Automaton *Dispatch(uint32_t group, const tDispatchLocation &from, const tDispatchLocation &to, uint32_t flags, uint8_t minLength, const cGZPersistResourceKey &modelKey, uint8_t priority);   // 0x005053E0
+	virtual cISC4Automaton *Dispatch(cISC4Automaton *automaton, const tDispatchLocation &from, const tDispatchLocation &to, uint32_t flags, uint8_t minLength);   // 0x005053F0
 	virtual bool TranslateDispatchLocation(const tDispatchLocation &location, SC4Rect<int32_t> &cells);   // 0x00506F50
 	virtual bool TranslateDispatchLocation(const tDispatchLocation &location, cS3DVector3 &position);   // 0x00507120
 	virtual bool ChaseAutomaton(cISC4Automaton *param_1, cISC4Automaton *param_2);   // 0x005072E0
@@ -163,6 +162,7 @@ public:
 	bool ReadInternal(cIGZIStream &stream, uint16_t version);   // 0x0050FEB0
 	static bool CalculateSimSpeedModifier();   // 0x00507BF0
 	static cISC4AutomataManager *GetAutomataManagerForGroup(uint32_t group);   // 0x0050CCA0
+	static cISC4Automaton *StaticCreateAutomaton(uint32_t group, const cS3DVector3 &position, uint32_t flags, const cGZPersistResourceKey &modelKey, cIGZMessageTarget2 *callback, uint8_t priority);   // 0x0050CDA0
 	static void EnumAutomatonExemplar(const cGZPersistResourceKey &key, void *manager);   // 0x00513A60
 
 	bool isLoaded;                                // +0x10, ReadInternal() sets it

@@ -1,23 +1,16 @@
-extern const float DAT_00a81228;
-extern const float DAT_00a823a4;
-extern const float DAT_00a81054;
-extern const float DAT_00a84d2c;
-struct G126O_0054D630 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22();
-  virtual float M5c_0054D630(int a); };
-struct G126T_0054D630 {
-  char unknown_0x00[0xa3d];
-  bool flag;
-  char pad_0xa3e[0xa84 - 0xa3e];
-  G126O_0054D630 *obj;
-  float Fn_0054D630(int a, int b);
-};
+#include "cSC4TrafficAutomataManager.h"
+#include "cISC4AutomataControllerManager.h"
+
 #pragma code_seg(".text$0054D630")
-float G126T_0054D630::Fn_0054D630(int a, int b)
+float cSC4TrafficAutomataManager::GetCommotionMultiplier(cISC4NetworkOccupant *occupant, int32_t layer)
 {
-    if (!flag) return DAT_00a81228;
-    float v = DAT_00a81228 - obj->M5c_0054D630(a) * DAT_00a823a4;
-    if (v < DAT_00a81054) return DAT_00a81054;
-    if (v > DAT_00a84d2c) return DAT_00a84d2c;
-    return v;
+	if (!field_0xa3d)
+		return 1.0f;
+	float multiplier = 1.0f - controllerManager->GetCompositeAttractionCommotion(occupant) * 0.01f;
+	if (multiplier < 0.0f)
+		return 0.0f;
+	if (multiplier > 0.5f)
+		return 0.5f;
+	return multiplier;
 }
 #pragma code_seg()

@@ -1,272 +1,190 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Occ5 { V16 V16 V16 V4 V1 virtual char IsSlot(int, int, int); };
-struct Tune {
-    float f0, f4, f8, fc;
-    struct Curve { float Eval(float); } curve;
-};
-struct TuneMap { Tune* Get(int*); };
-extern TuneMap g_tune005554E0;
-extern int g_netTypes005554E0[];
-extern float g_mul005554E0;
-extern float g_debugMax005554E0;
-struct ICap {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual float Cap(int, int, int); };
-extern ICap* g_cap005554E0;
-struct IMgr {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual float* Avg(Occ5*, int);
-    virtual void vfn_0x54();
-    virtual unsigned short* Count(Occ5*, int);
-    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-    virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-    virtual char Busy(Occ5*);
-};
-struct Rng {
-    double Uni();
-    double Range(double, double);
-    char unknown_0x00[0xa2c];
-};
-struct Fx { int Flags(int, int); };
-struct LNode { LNode* next; LNode* prev; int val; };
-struct TrackEnt { int type; float m[4][4]; float sum; };
-struct AutoMgr {
-    V4 V4 V4 V1
-    virtual char DebugOn();
-    V16 V4 V4 V1 V1 V1 V1
-    virtual float GetSpeed(int);
-    V16 V4 V4 V4 V1
-    virtual void Fill(Occ5*, int, int, float, float*);
-    virtual int NetOf(int);
-    V4 V1 V1
-    virtual void Spawn(Occ5*, int, int, int, int, float);
-    virtual void Spawn2(int, int);
-    V4 V4 V1
-    virtual int OccId(Occ5*, int);
-    char pad_u1[0x4c];
-    Rng rng;
-    IMgr* mgr; char pad_0xa80[0x14];
-    LNode* list; char pad_0xa98[0x20];
-    Fx fx;
-    void PopulateNetworkOccupant(Occ5*, int, int, int, float);
-};
-#pragma code_seg(".text$005554E0")
-void AutoMgr::PopulateNetworkOccupant(Occ5* occ, int a2, int a3, int a4, float dt)
+#include <hash_map>
+#include "cSC4TrafficAutomataManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficSimulator.h"
+#include "cSC4ResponseCurve.h"
+
+// How automata of a network type appear and go away, read from the tuning parameters (0x00512940). The names are ours.
+struct tSpawnRecallParameters
 {
-    __declspec(align(8)) TrackEnt ents[12];
-    int flags = fx.Flags(a3, a4);
-    if (flags == 3)
-    {
-        return;
-    }
-    float rate = dt * 0.001f;
-    int i = 1;
-    do
-    {
-        if (g_netTypes005554E0[i] == -1)
-        {
-            goto next;
-        }
-        {
-            int id = OccId(occ, i);
-            if (id == -1)
-            {
-                goto next;
-            }
-            float* avg = mgr->Avg(occ, i);
-            unsigned short* cnt = mgr->Count(occ, i);
-            int tmpi = *cnt;
-            int count = 0;
-            float sum = 0.0f;
-            *avg = ((float)tmpi * rate + *avg) / (rate + 1.0f);
-            LNode* end = list;
-            LNode* node = end->next;
-            if (node == end)
-            {
-                goto noents;
-            }
-            {
-                TrackEnt* ep = ents;
-                do
-                {
-                    if (node->val != 8 && NetOf(node->val) == i)
-                    {
-                        TrackEnt* e = ep;
-                        count++;
-                        int v = node->val;
-                        ep = e + 1;
-                        e->type = v;
-                        float sp = GetSpeed(v);
-                        if (e->type == 2)
-                        {
-                            sp = g_mul005554E0 * sp;
-                        }
-                        Fill(occ, a2, e->type, sp, &e->m[0][0]);
-                        e->sum = 0.0f;
-                        int r = 0;
-                        if (r < 4)
-                        {
-                            do
-                            {
-                                for (int c = 0; c < 4; c++)
-                                {
-                                    e->sum += e->m[r][c];
-                                }
-                                r++;
-                            }
-                            while (r < 4);
-                        }
-                        sum += e->sum;
-                    }
-                    node = node->next;
-                }
-                while (node != end);
-                if (count > 0)
-                {
-                    goto have;
-                }
-            }
-            noents:
-            if (!DebugOn())
-            {
-                goto next;
-            }
-            have:
-            float cap = g_cap005554E0->Cap(g_netTypes005554E0[i], a3, a4);
-            if (cap == 0.0f)
-            {
-                goto next;
-            }
-            Tune* t;
-            { int key = id; t = g_tune005554E0.Get(&key); }
-            float f = t->curve.Eval(sum / cap);
-            if (DebugOn())
-            {
-                f = g_debugMax005554E0;
-            }
-            float cur = *avg;
-            if (cur > f && !(flags & 2))
-            {
-                if (f != 0.0f)
-                {
-                    if (!(cur / f > t->fc + 1.0f))
-                    {
-                        goto next;
-                    }
-                }
-                if (rng.Uni() < t->f8)
-                {
-                    Spawn2(a2, i);
-                }
-                goto next;
-            }
-            if (!(f > 0.0f))
-            {
-                goto next;
-            }
-            if (sum > 0.01f == 0)
-            {
-                goto next;
-            }
-            if (flags & 1)
-            {
-                goto next;
-            }
-            if (!(cur / f < t->f4))
-            {
-                goto next;
-            }
-            if (mgr->Busy(occ))
-            {
-                goto next;
-            }
-            if (!(rng.Uni() < t->f0))
-            {
-                goto next;
-            }
-            if (count > 0)
-            {
-                float left = (float)rng.Range(0.01f, sum);
-                TrackEnt* e = ents;
-                do
-                {
-                    left -= e->sum;
-                    if (left <= 0.0f)
-                    {
-                        float pick = (float)rng.Range(0.0f, e->sum);
-                        for (int rr = 0; rr < 4; rr++)
-                        {
-                            for (int cc = 0; cc < 4; cc++)
-                            {
-                                pick -= e->m[rr][cc];
-                                if (pick <= 0.0f)
-                                {
-                                    Spawn(occ, a2, e->type, rr, cc, e->m[rr][cc]);
-                                    goto chk;
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        e++;
-                    }
-                    chk:;
-                }
-                while (left > 0.0f);
-                goto next;
-            }
-            if (!DebugOn())
-            {
-                goto next;
-            }
-            {
-                bool found = 0;
-                int j = 0;
-                do
-                {
-                    if (found)
-                    {
-                        goto next;
-                    }
-                    {
-                        int s = 0;
-                        do
-                        {
-                            if (occ->IsSlot(i, j, s))
-                            {
-                                goto hit;
-                            }
-                        }
-                        while (++s < 4);
-                        goto nxt;
-                        hit:
-                        found = 1;
-                        Spawn(occ, a2, 1, j, s, 0.0f);
-                    }
-                    nxt:
-                    ;
-                }
-                while (4 > ++j);
-            }
-        }
-        next:
-        ;
-    }
-    while (!(++i >= 3));
+	float spawnChance;
+	float spawnBelow;            // +0x04, share of the wanted number
+	float recallChance;          // +0x08
+	float recallAbove;           // +0x0c, what may be over the wanted number, as a share of it
+	cSC4ResponseCurve wanted;    // +0x10, from the share of the capacity that is used
+
+	tSpawnRecallParameters() : spawnChance(0.2f), spawnBelow(0.5f), recallChance(0.2f), recallAbove(0.5f) {}
+};
+
+extern std::hash_map<uint32_t, tSpawnRecallParameters> DAT_00b21d60;
+extern const int32_t DAT_00a9c330[];   // the travel type of each path type, -1: none
+extern float DAT_00b21d40;             // for buses: 1 / the property 0x8c3e8185, 50 by default
+extern float DAT_00b21d38;             // wanted number in driving mode
+extern cISC4TrafficSimulator *DAT_00b43da8;
+
+#pragma code_seg(".text$005554E0")
+// What one layer wants on a piece of the network.
+struct tLayerDensity
+{
+	int32_t layer;
+	float density[4][4];
+	float sum;
+};
+
+// Spawns or recalls an automaton for the path types 1 and 2 on this piece, by what its layers want together.
+void cSC4TrafficAutomataManager::PopulateNetworkOccupant(cISC4NetworkOccupant *occupant, cISC4TrafficNetworkMap::TileInfo *tile, int32_t x, int32_t z, float elapsed)
+{
+	__declspec(align(8)) tLayerDensity layerDensities[12];
+	uint32_t flags = effectManager.GetPopulateFlags(x, z);
+	if (flags == 3)
+		return;
+	float seconds = elapsed * 0.001f;
+	int32_t pathType = 1;
+	do
+	{
+		if (DAT_00a9c330[pathType] == -1)
+			goto next;
+		{
+			int32_t networkType = ChooseNetworkTypeForPathType(occupant, pathType);
+			if (networkType == -1)
+				goto next;
+			float *average = trafficNetwork->GetAutosPerSecond(occupant, pathType);
+			int automataHere = *reinterpret_cast<uint16_t *>(trafficNetwork->GetAutomataCount(occupant, pathType));
+			int layerCount = 0;
+			float sum = 0.0f;
+			*average = ((float)automataHere * seconds + *average) / (seconds + 1.0f);
+			std::list<LayerUpdate>::iterator end = layers.end();
+			std::list<LayerUpdate>::iterator it = layers.begin();
+			if (it == end)
+				goto noLayers;
+			{
+				tLayerDensity *free = layerDensities;
+				do
+				{
+					if (it->layer != 8 && GetPathTypeForLayer(it->layer) == pathType)
+					{
+						tLayerDensity *current = free;
+						layerCount++;
+						int32_t layer = it->layer;
+						free = current + 1;
+						current->layer = layer;
+						float multiplier = GetClockMultiplier(layer);
+						if (current->layer == 2)
+							multiplier = DAT_00b21d40 * multiplier;
+						GetEdgeDensity(occupant, tile, current->layer, multiplier, current->density);
+						current->sum = 0.0f;
+						for (int from = 0; from < 4; from++)
+						{
+							for (int to = 0; to < 4; to++)
+								current->sum += current->density[from][to];
+						}
+						sum += current->sum;
+					}
+					++it;
+				}
+				while (it != end);
+				if (layerCount > 0)
+					goto haveLayers;
+			}
+		noLayers:
+			if (!IsDrivingMode())
+				goto next;
+		haveLayers:
+			float capacity = DAT_00b43da8->GetCapacity(DAT_00a9c330[pathType], x, z);
+			if (capacity == 0.0f)
+				goto next;
+			tSpawnRecallParameters *parameters;
+			{
+				uint32_t key = networkType;
+				parameters = &DAT_00b21d60[key];
+			}
+			float wanted = parameters->wanted.GetOutputValue(sum / capacity);
+			if (IsDrivingMode())
+				wanted = DAT_00b21d38;
+			float now = *average;
+			if (now > wanted && !(flags & 2))
+			{
+				if (wanted != 0.0f)
+				{
+					if (!(now / wanted > parameters->recallAbove + 1.0f))
+						goto next;
+				}
+				if (random.RandomDoubleUniform() < parameters->recallChance)
+					RecallAutomatonFromNetwork(tile, pathType);
+				goto next;
+			}
+			if (!(wanted > 0.0f))
+				goto next;
+			if (sum > 0.01f == 0)
+				goto next;
+			if (flags & 1)
+				goto next;
+			if (!(now / wanted < parameters->spawnBelow))
+				goto next;
+			if (trafficNetwork->IsIntersection(occupant))
+				goto next;
+			if (!(random.RandomDoubleUniform() < parameters->spawnChance))
+				goto next;
+			if (layerCount > 0)
+			{
+				// a random layer, and then a random way, each by its density
+				float left = (float)random.RandomDoubleRangeUniform(0.01f, sum);
+				tLayerDensity *current = layerDensities;
+				do
+				{
+					left -= current->sum;
+					if (left <= 0.0f)
+					{
+						float pick = (float)random.RandomDoubleRangeUniform(0.0f, current->sum);
+						for (int from = 0; from < 4; from++)
+						{
+							for (int to = 0; to < 4; to++)
+							{
+								pick -= current->density[from][to];
+								if (pick <= 0.0f)
+								{
+									SpawnAutomaton(occupant, tile, current->layer, from, to, current->density[from][to]);
+									goto spawned;
+								}
+							}
+						}
+					}
+					else
+						current++;
+				spawned:;
+				}
+				while (left > 0.0f);
+				goto next;
+			}
+			if (!IsDrivingMode())
+				goto next;
+			{
+				bool found = false;
+				int entryEdge = 0;
+				do
+				{
+					if (found)
+						goto next;
+					{
+						int exitEdge = 0;
+						do
+						{
+							if (occupant->PathConnectionExists(pathType, entryEdge, exitEdge))
+								goto connected;
+						}
+						while (++exitEdge < 4);
+						goto nextEdge;
+					connected:
+						found = true;
+						SpawnAutomaton(occupant, tile, 1, entryEdge, exitEdge, 0.0f);
+					}
+				nextEdge:;
+				}
+				while (4 > ++entryEdge);
+			}
+		}
+	next:;
+	}
+	while (!(++pathType >= 3));
 }
 #pragma code_seg()

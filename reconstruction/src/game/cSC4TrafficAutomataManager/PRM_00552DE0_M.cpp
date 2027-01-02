@@ -1,198 +1,89 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#pragma intrinsic(memcpy)
-void RzFree(void* p);
-extern "C" void* memmove(void* d, const void* s, unsigned n);
-struct Item {
-    V1 V1 virtual void Release();
-    V16 V16 V4 V4 V4 V1
-    virtual int Id();
-};
-struct Rng { int r; unsigned Uniform(unsigned n); };
-struct IVec { Item** b; Item** e; Item** cap; };
-struct Tri { int a, b, c; };
-struct Entry {
-    int f0;
-    Item* p4;
-    unsigned cnt;
-    char f0c;
-    unsigned char f0d;
-    char unknown_0x0e[2];
-    int f10;
-    float t;
-    unsigned tries;
-};
-struct Finder {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual char Get(IVec* v, Item* who, int a, int b, int c); };
-struct Spawner {
-    V16 V1 V1
-    virtual int Spawn(int a, int* p, int* q, int b, int c, Tri* t, int d);
-    V16 V16 V16 V4
-    virtual int Attach(Item* it, int a, int b, int c, int d, int e);
-    char unknown_0x04[0x4c];
-    Rng rng;
-    char unknown_0x54[0xa28];
-    Finder* finder;
-    char unknown_0xa80[0x28];
-    Entry* begin;
-    Entry* end;
-    char Tick(float dt);
-};
+#include "cSC4TrafficAutomataManager.h"
+#include "cSC4TrafficAutomaton.h"
+
 #pragma code_seg(".text$00552DE0")
-char Spawner::Tick(float dt)
+// Sends the automata that were called, as many as there is room for. What is left gets another attempt a second later.
+bool cSC4TrafficAutomataManager::UpdateResponseList(float elapsed)
 {
-    Entry* e0 = end;
-    Entry* it = begin;
-    if (it != e0)
-    {
-        Entry* nx = it + 1;
-        do
-        {
-            if ((it->t -= dt) <= 0.0f)
-            {
-                char done = 0;
-                int a, b2;
-                if (it->f0c)
-                {
-                    a = 0;
-                    b2 = 1;
-                }
-                else
-                {
-                    a = it->f0d;
-                    b2 = a + 2;
-                }
-                IVec v;
-                v.b = 0;
-                v.e = 0;
-                v.cap = 0;
-                if (finder->Get(&v, it->p4, b2, a, 0xc49))
-                {
-                    unsigned n = it->cnt;
-                    for (unsigned i = 0; i < n; i++)
-                    {
-                        if (v.b == v.e)
-                        {
-                            break;
-                        }
-                        Item* e = v.b[rng.Uniform(v.e - v.b)];
-                        int r;
-                        if (it->f0c)
-                        {
-                            r = Attach(e, it->f0d, it->f0, it->f10, 0, 0);
-                        }
-                        else
-                        {
-                            int q[5];
-                            q[1] = (int)it->p4;
-                            q[0] = 0;
-                            int p[5];
-                            p[1] = e->Id();
-                            p[0] = 0;
-                            Tri tr;
-                            tr.a = 0;
-                            tr.b = 0;
-                            tr.c = 0;
-                            r = Spawn(it->f0, p, q, it->f10, 3, &tr, 0);
-                        }
-                        if (r)
-                        {
-                            --it->cnt;
-                            if (e)
-                            {
-                                Item** w = v.b;
-                                if (w != v.e)
-                                {
-                                    for (;;)
-                                    {
-                                        if (w == v.e)
-                                        {
-                                            goto cont;
-                                        }
-                                        if (*w == e)
-                                        {
-                                            break;
-                                        }
-                                        ++w;
-                                    }
-                                    e->Release();
-                                    Item** s = w + 1;
-                                    if (s != v.e)
-                                    {
-                                        memmove(w, s, (char*)v.e - (char*)s);
-                                    }
-                                    --v.e;
-                                }
-                            }
-                            cont:
-                            ;
-                        }
-                    }
-                    if (!(it->cnt > 0))
-                    {
-                        done = 1;
-                    }
-                    for (Item** w = v.b; w != v.e; ++w)
-                    {
-                        (*w)->Release();
-                    }
-                    v.e = v.b;
-                    if (done)
-                    {
-                        goto rm;
-                    }
-                }
-                if (++it->tries > 5)
-                {
-                    rm:
-                    it->p4->Release();
-                    if (nx != end)
-                    {
-                        int cn = end - nx;
-                        Entry* d = it;
-                        if (cn > 0)
-                        {
-                            do
-                            {
-                                --cn;
-                                Entry* s = d + 1;
-                                *d = *s;
-                                d = s;
-                            }
-                            while (cn);
-                        }
-                    }
-                    --end;
-                }
-                else
-                {
-                    it->t = 1000.0f;
-                    ++it;
-                    ++nx;
-                }
-                if (v.b)
-                {
-                    RzFree(v.b);
-                }
-            }
-            else
-            {
-                ++it;
-                ++nx;
-            }
-        }
-        while (it != end);
-    }
-    return 1;
+	std::vector<tResponseAutomataInfo>::iterator it = responseAutomata.begin();
+	while (it != responseAutomata.end())
+	{
+		if ((it->delay -= elapsed) <= 0.0f)
+		{
+			bool done = false;
+			int32_t minDistance, maxDistance;
+			if (it->isLocal)
+			{
+				minDistance = 0;
+				maxDistance = 1;
+			}
+			else
+			{
+				minDistance = it->distance;
+				maxDistance = minDistance + 2;
+			}
+			std::vector<cISC4NetworkOccupant *> roads;
+			if (trafficNetwork->GetSurroundingRoads(roads, it->occupant, maxDistance, minDistance, 0xc49))
+			{
+				uint32_t count = it->count;
+				for (uint32_t i = 0; i < count; i++)
+				{
+					if (roads.empty())
+						break;
+					cISC4NetworkOccupant *road = roads[random.RandomUint32Uniform(roads.size())];
+					cISC4Automaton *automaton;
+					if (it->isLocal)
+						automaton = SpawnOccupantAutomaton(road, it->distance, it->group, it->flags, false, 0);
+					else
+					{
+						tDispatchLocation to;
+						to.occupant = it->occupant;
+						to.type = 0;
+						tDispatchLocation from;
+						from.occupant = road->AsOccupant();
+						from.type = 0;
+						automaton = Dispatch(it->group, from, to, it->flags, 3, cGZPersistResourceKey(), 0);
+					}
+					if (automaton)
+					{
+						--it->count;
+						if (road)
+						{
+							for (std::vector<cISC4NetworkOccupant *>::iterator used = roads.begin(); used != roads.end(); ++used)
+							{
+								if (*used == road)
+								{
+									road->Release();
+									roads.erase(used);
+									break;
+								}
+							}
+						}
+					}
+				}
+				if (!(it->count > 0))
+					done = true;
+				for (std::vector<cISC4NetworkOccupant *>::iterator road = roads.begin(); road != roads.end(); ++road)
+					(*road)->Release();
+				roads.clear();
+				if (done)
+					goto remove;
+			}
+			if (++it->attempts > 5)
+			{
+			remove:
+				it->occupant->Release();
+				responseAutomata.erase(it);
+			}
+			else
+			{
+				it->delay = 1000.0f;
+				++it;
+			}
+		}
+		else
+			++it;
+	}
+	return true;
 }
 #pragma code_seg()
