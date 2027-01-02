@@ -3,7 +3,7 @@ extern bool DAT_00B45250;
 void __cdecl F0065AE80();
 bool __cdecl F0061C690();
 #pragma code_seg(".text$0065B040")
-bool G16StaticInit()
+bool StaticInit_0065B040()
 {
     if (!DAT_00B46870) {
         DAT_00B46870 = true;

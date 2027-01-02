@@ -7,10 +7,10 @@ struct A16Sat_0065FDB0 {
     bool Mark(int v, int f);
     ISet_0065FDB0* Find(int v);
     void Merge_0065FDB0(ISet_0065FDB0* a, ISet_0065FDB0* b);
-    void InsertEquality(int a, int b);
+    void InsertEqualityConstraint(int a, int b);
 };
 #pragma code_seg(".text$0065FDB0")
-void A16Sat_0065FDB0::InsertEquality(int a, int b)
+void A16Sat_0065FDB0::InsertEqualityConstraint(int a, int b)
 {
     Mark(a, 8);
     Mark(b, 8);

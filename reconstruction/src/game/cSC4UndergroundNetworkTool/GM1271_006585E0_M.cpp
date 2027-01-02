@@ -22,7 +22,7 @@ struct S2_361 {
 };
 extern S2_361 *DAT_00b43d0c;
 #pragma code_seg(".text$006585E0")
-bool __cdecl F361_006585E0(int a, int b, int c, O361m **out)
+bool __cdecl FindUndergroundConnectionOccupant(int a, int b, int c, O361m **out)
 {
     bool found = false;
     int p[2];

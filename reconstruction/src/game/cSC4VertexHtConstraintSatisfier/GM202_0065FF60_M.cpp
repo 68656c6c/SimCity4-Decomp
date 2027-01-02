@@ -5,10 +5,10 @@ struct G202S_0065FF60 {
     char unknown_0x00[0x40];
     G202N_0065FF60 *head;
     bool Mark_0065ECA0(int v, int k);
-    void Ins(int a, int b, float f);
+    void InsertSlopeConstraint(int a, int b, float f);
 };
 #pragma code_seg(".text$0065FF60")
-void G202S_0065FF60::Ins(int a, int b, float f)
+void G202S_0065FF60::InsertSlopeConstraint(int a, int b, float f)
 {
     if (a != b && Mark_0065ECA0(a, 0x10) && Mark_0065ECA0(b, 0x10)) {
         G202N_0065FF60 *h = head;

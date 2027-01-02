@@ -3,7 +3,7 @@ struct G72_R_0065AE80 { void Set_007D2B50(int a,int b,int c,int d,int e,int f,in
 extern G72_G_0065AE80 *DAT_00b43dd0;
 extern char DAT_00b46878[], DAT_00b46880[], DAT_00b46888[];
 #pragma code_seg(".text$0065AE80")
-void G72_0065AE80()
+void SetupPackedRenderState()
 {
 	if (DAT_00b43dd0) {
 		DAT_00b43dd0->A();
