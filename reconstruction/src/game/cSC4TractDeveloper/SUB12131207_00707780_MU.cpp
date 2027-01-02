@@ -1,52 +1,60 @@
-#include "gzcom.h"
-struct cRZString_7780_00707780 { char d[0x14]; cRZString_7780_00707780(const char *s); ~cRZString_7780_00707780(); };
-struct cIGZMessageServer_7780_00707780 {
-    virtual void aA0(); virtual void aA1(); virtual void aA2(); virtual void aA3();
-    virtual void aB0(); virtual void aB1(); virtual void aB2(); virtual void aB3();
-    virtual void aC0(); virtual void aC1(); virtual void aC2(); virtual void aC3();
-    virtual void aD0(); virtual void aD1(); virtual void aD2(); virtual void aD3();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual bool AddNotification(void *target, int msg, cRZString_7780_00707780 &name, int pri); };
-extern cIGZUnknown *g_b43cec, *g_b43d68, *g_b43d88, *g_b43d20, *g_b43d18, *g_b43d08, *g_b43d94, *g_b43da0, *g_b43da8, *g_b43d14, *g_b43ccc_00707780;
-extern cIGZMessageServer_7780_00707780 *g_b43d5c_00707780;
-extern bool g_b4afc8_00707780;
-#define GET_00707780(m, g) if (!m) { m = g; if (!m) return false; m->AddRef(); }
-struct cSC4TractDeveloper_7780_00707780 {
-    virtual void v0_00707780();
-    int target;
-    int p8;
-    bool initialized;
-    char pad_u1[3];
-    cIGZUnknown *m10;
-    cIGZUnknown *m14, *m18, *m1c, *m20, *m24, *m28, *m2c, *m30, *m34, *m38, *m3c;
-    void Setup_00707780();
-    bool Init();
-};
+#include "cIGZMessageServer2.h"
+#include "cISC4City.h"
+#include "cISC4LandValueSimulator.h"
+#include "cISC4LotConfigurationManager.h"
+#include "cISC4LotDeveloper.h"
+#include "cISC4LotManager.h"
+#include "cISC4PlumbingSimulator.h"
+#include "cISC4PowerSimulator.h"
+#include "cISC4Simulator.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISC4ZoneManager.h"
+#include "cRZString.h"
+#include "cSC4TractDeveloper.h"
+
+extern cISC4City *gCity;                                       // 0x00B43CEC
+extern cISC4BuildingDevelopmentSimulator *g_b43d68;            // the building development simulator
+extern cISC4LandValueSimulator *gLandValueSimulator;           // 0x00B43D88
+extern cISC4LotDeveloper *g_b43d20;                            // the lot developer
+extern cISC4LotConfigurationManager *g_b43d18;                 // the lot configuration manager
+extern cISC4LotManager *gLotManager;                           // 0x00B43D08
+extern cISC4PlumbingSimulator *gPlumbingSimulator;             // 0x00B43D94
+extern cISC4PowerSimulator *gPowerSimulator;                   // 0x00B43DA0
+extern cISC4TrafficSimulator *gTrafficSimulator;               // 0x00B43DA8
+extern cISC4ZoneManager *gZoneManager;                         // 0x00B43D14
+extern cIGZMessageServer2 *gMessageServer;                     // 0x00B43CCC
+extern cISC4Simulator *gSimulator;                             // 0x00B43D5C
+extern bool g_b4afc8_00707780;                                 // mbStaticInitialized
+
+#define SC4_GET_SERVICE(member, service) if (!member) { member = service; if (!member) return false; member->AddRef(); }
+
 #pragma code_seg(".text$00707780")
-bool cSC4TractDeveloper_7780_00707780::Init()
+bool cSC4TractDeveloper::Init()
 {
-    if (!initialized)
-    {
-        if (!g_b4afc8_00707780) g_b4afc8_00707780 = true;
-        Setup_00707780();
-        GET_00707780(m18, g_b43cec)
-        GET_00707780(m1c, g_b43d68)
-        GET_00707780(m20, g_b43d88)
-        GET_00707780(m28, g_b43d20)
-        GET_00707780(m24, g_b43d18)
-        GET_00707780(m2c, g_b43d08)
-        GET_00707780(m30, g_b43d94)
-        GET_00707780(m34, g_b43da0)
-        GET_00707780(m38, g_b43da8)
-        GET_00707780(m3c, g_b43d14)
-        cIGZMessageServer_7780_00707780 *ms = g_b43d5c_00707780;
-        if (!ms) return false;
-        cRZString_7780_00707780 name("cSC4TractDeveloper");
-        ms->AddNotification(&target, 6, name, 2);
-        ms->AddNotification(&target, 7, name, 2);
-        GET_00707780(m14, g_b43ccc_00707780)
-        initialized = true;
-    }
-    return true;
+	if (!mbInitialized)
+	{
+		if (!g_b4afc8_00707780)
+			g_b4afc8_00707780 = true;
+		ReadSimulatorTunableValues();
+		SC4_GET_SERVICE(mCity, gCity)
+		SC4_GET_SERVICE(mBuildingDevelopmentSimulator, g_b43d68)
+		SC4_GET_SERVICE(mLandValueSimulator, gLandValueSimulator)
+		SC4_GET_SERVICE(mLotDeveloper, g_b43d20)
+		SC4_GET_SERVICE(mLotConfigurationManager, g_b43d18)
+		SC4_GET_SERVICE(mLotManager, gLotManager)
+		SC4_GET_SERVICE(mPlumbingSimulator, gPlumbingSimulator)
+		SC4_GET_SERVICE(mPowerSimulator, gPowerSimulator)
+		SC4_GET_SERVICE(mTrafficSimulator, gTrafficSimulator)
+		SC4_GET_SERVICE(mZoneManager, gZoneManager)
+		cISC4Simulator *simulator = gSimulator;
+		if (!simulator)
+			return false;
+		cRZString name("cSC4TractDeveloper");
+		simulator->AddAgent(static_cast<cIGZMessageTarget2 *>(this), 6, name, 2);
+		simulator->AddAgent(static_cast<cIGZMessageTarget2 *>(this), 7, name, 2);
+		SC4_GET_SERVICE(mMessageServer, gMessageServer)
+		mbInitialized = true;
+	}
+	return true;
 }
 #pragma code_seg()

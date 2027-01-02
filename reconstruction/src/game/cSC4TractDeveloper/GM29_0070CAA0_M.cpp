@@ -1,12 +1,8 @@
-void *g29New(unsigned);
-struct G29B_0070CAA0 { G29B_0070CAA0 *Ctor(); };
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$0070CAA0")
-char *g29Make0070CAA0()
+cIGZUnknown *CreateTractDeveloper()   // our name
 {
-	G29B_0070CAA0 *p = (G29B_0070CAA0 *)g29New(0x188);
-	if (p) {
-		return (char *)p->Ctor();
-	}
-	return 0;
+	return static_cast<cISC4TractDeveloper *>(new cSC4TractDeveloper);
 }
 #pragma code_seg()

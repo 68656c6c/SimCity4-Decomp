@@ -1,30 +1,27 @@
-#include <vector>
-struct G135M_007048E0_007048E0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned vfn_0x10(); };
-struct G135C_007048E0_007048E0 {
-	char unknown_0x00[0x78];
-	int lim;
-	char pad_0x7c[0x114 - 0x7c];
-	std::vector<int> v;
-	unsigned cur;
-	int sub;
-	bool DoMessage(G135M_007048E0_007048E0 *m);
-};
+#include "cIGZMessage2.h"
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$007048E0")
-bool G135C_007048E0_007048E0::DoMessage(G135M_007048E0_007048E0 *m)
+bool cSC4TractDeveloper::DoMessage(cIGZMessage2 *message)
 {
-    bool r;
-    switch (m->vfn_0x10())
-    {
-    case 0x66956816:
-        r = true;
-        break;
-    case 0x66956817:
-        if (++sub >= lim) { sub = 0; if (++cur >= v.size()) cur = 0; }
-        r = true;
-        break;
-    default:
-        r = true;
-    }
-    return r;
+	bool result;
+	switch (message->GetType())
+	{
+	case 0x66956816:
+		result = true;
+		break;
+	case 0x66956817:   // a new year
+		if (++mYearsSinceStyleChange >= mYearsBetweenStyleChanges)
+		{
+			mYearsSinceStyleChange = 0;
+			if (++mCurrentStyleIndex >= mActiveStyles.size())
+				mCurrentStyleIndex = 0;
+		}
+		result = true;
+		break;
+	default:
+		result = true;
+	}
+	return result;
 }
 #pragma code_seg()

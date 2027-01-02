@@ -1,18 +1,15 @@
-unsigned int  FUN_007045a0();
-unsigned int  FUN_00704770(int arg1, int arg2);
+#include "cSC4TractDeveloper.h"
 
 #pragma code_seg(".text$007045A0")
-unsigned int  FUN_007045a0()
+uint32_t cSC4TractDeveloper::GetGZCLSID()
 {
-  return 0x2990c142;
+	return 0x2990c142;
 }
 
 #pragma code_seg(".text$00704770")
-unsigned int  FUN_00704770(int arg1, int arg2)
+// The lower score comes first.
+bool cSC4TractDeveloper::CompareCandidateLots(const CandidateLot *left, const CandidateLot *right)
 {
-  if (*(float *)(arg1 + 0x34) < *(float *)(arg2 + 0x34)) {
-    return 1;
-  }
-  return 0;
+	return left->score < right->score;
 }
 #pragma code_seg()
