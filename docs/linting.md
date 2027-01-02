@@ -17,7 +17,7 @@ The copied headers are Microsoft's: they stay in `.local/` and are never committ
 
 ## Use
 
-    ./sc4 lint reconstruction/src/o1/<Class>/<file>.cpp
+    ./sc4 lint reconstruction/src/<folder>/<file>.cpp
     ./sc4 lint --all <file>       # adds bugprone-* and every magic number: mostly noise
     ./sc4 lint --json <file>
 

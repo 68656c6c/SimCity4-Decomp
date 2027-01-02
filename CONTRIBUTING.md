@@ -40,7 +40,7 @@ if you say yes, build image, scaffold, the build tree) and `./sc4 doctor` tells 
   files there, so they do not conflict with each other. (Clean-ups, below, are the exception.)
 - **One integrator merges.** The build has a single integration lane: the
   integrator runs `./sc4 integrate`, which puts each match through a full
-  byte-identical rebuild, moves it into `reconstruction/src/<set>/<Class>/`,
+  byte-identical rebuild, moves it into `reconstruction/src/` (code of a library into that library's folder),
   regrades every function and regenerates the README. You never edit the
   build tree or the generated placement files.
 
@@ -89,7 +89,7 @@ integrator writes the name files, the placement maps and `names/chosen.tsv`. No 
 Comments with facts, evidence, origin or credit stay.
 
 1. **Announce it** with `./sc4 claims area <name> ...`: the class or header (`cRZRect`), or the folder or files
-   (`reconstruction/src/game/cFoo`). It first looks whether somebody else has claimed it or changes it in an open pull request, then posts one comment in the
+   (`reconstruction/src/game/cFoo`, `reconstruction/src/GZFrame/Rizzo/source`). It first looks whether somebody else has claimed it or changes it in an open pull request, then posts one comment in the
    [claims thread](https://github.com/ploppable-llama/SimCity4-Decomp/discussions/32). A claim lasts 3 hours. **If the clean-up takes longer, run the
    same command again to renew it.** Once your pull request is open, it keeps the area taken without a claim. `./sc4 claims areas` lists what is taken;
    `area-done` or `area-abandon` gives an area back. It needs `gh auth login`; without that, write in
@@ -100,6 +100,9 @@ Comments with facts, evidence, origin or credit stay.
    open pull request, but it claims nothing for you.
 2. **Edit on a branch from the current `main`.** One topic, 100 sources at most, or one shared header with the sources converted to it. A new
    header is welcome where none exists, one per pull request: say in it what shows its layout.
+   **Did you branch before the library sources moved (January 2027)?** Merge the current `main` into your branch: git carries your edits to the files'
+   new folders. Look a file up by its name. Should git report a conflict "file location" for a file you added to an old folder, it has already put it
+   into the new one: `git add` it there. Submissions, notes and your drafts in `.local/` need no change.
 3. **For names:** `./sc4 names evidence show <address>` before you choose. If you know something the tool does not, add it with `support` or `dispute`, then
    `record --by <your GitHub login>`.
 4. **Check:** `./sc4 struct verify --pr --by <your GitHub login>` should end with `GOOD`. An edit that changes bytes (`DIFFERENT`) is undone. Only two things may

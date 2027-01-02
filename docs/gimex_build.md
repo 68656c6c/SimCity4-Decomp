@@ -26,7 +26,7 @@ same version string.
 `-WX` treats warnings as errors.
 
 **Effect on code:** none, for every source we compile today. zlib 1.1.3,
-IJG jpeg-6a, libpng 1.0.5 and the integrated `src/icl` sources compile to
+IJG jpeg-6a, libpng 1.0.5 and the integrated `src/Gimex` and `src/Codex` sources compile to
 identical code and data with the original command line and with the build's
 `/O2 /MT` (checked object by object; only `.comment`/`.drectve` differ). For
 new decompiled Gimex code, use the original anyway: `tools/pkt.py` packets give
@@ -41,7 +41,7 @@ may matter (name mangling, exception handling); not tested yet.
 ## Intel C++ outside this region
 
 The 13 functions at 0x823F78-0x825B58 (7,136 bytes) are a video decoder and match with `icl /Od`; five of them were tried with the
-other compilers and fit none. They are in `reconstruction/src/icl/EAMad/`, declared in `reconstruction/include/EAMad.h`,
+other compilers and fit none. They are in `maddec.cpp`, `madidct.cpp` and `maddeca.cpp` in `reconstruction/src/Gimex/cmn/`, declared in `reconstruction/include/EAMad.h`,
 namespace `nEAMad`. **The names are ours**, not the developers'.
 
 What it is: the decoder of Electronic Arts' MAD video codec (FFmpeg: `eamad`). Evidence: the only caller, the movie reader

@@ -10,8 +10,9 @@ entry point 0x009F15DC restored, checksum 0).
 | Part | Source |
 |---|---|
 | Game code not yet decompiled | `scaffold\text\*.c`: one `__declspec(naked)` function of `_emit` bytes per function, in section `.text$<VA>` |
+| Libraries (framework, Gimex, codex, EASnd, ...) | `src\GZFrame\...`, `src\Gimex\...`, `src\Codex\...`, linked as `.lib` files (`archives.txt`); the first line of each file gives its compiler flags, the same sets as below |
 | Decompiled game code | `src\game\<Class>\*.cpp` (compiled with `flags.rsp`, `/O2`), each function in `#pragma code_seg(".text$<VA>")` |
-| Decompiled framework code | `src\o1\<Class>\*.cpp` (compiled with `flags_o1.rsp`, `/O1`) |
+| Other code built with `/O1` | `src\o1\<Class>\*.cpp` (compiled with `flags_o1.rsp`, `/O1`) |
 | Other decompiled code | `src\eh`, `src\o1eh` (`/EHsc`), `src\od` (`flags_od.rsp`, `/Od`), `src\icl` (Intel C++ 6.0), `src\vc6` (Visual C++ 6.0, `C:\SimCity4\ThirdParty\VC6`), `src\vc6pp` (the same with the Processor Pack's back end, `C:\SimCity4\ThirdParty\VC6PP`), `src\vc70` (Visual C++ .NET 2002, `C:\SimCity4\ThirdParty\VC70`); each grouped in `<Class>` folders like the two above |
 | Lua 5.0 | the original Lua 5.0 C sources (`C:\SimCity4\ThirdParty\lua-5.0`), `/O2 /MT` |
 | Static CRT | Microsoft's VS2003 RTM `LIBCMT.lib`, as in the original link |
@@ -22,7 +23,8 @@ entry point 0x009F15DC restored, checksum 0).
 
 The linker sorts grouped sections (`name$suffix`) by suffix, and every piece
 uses its original virtual address as the suffix, so the image comes out in
-the original order. The `<Class>` folders under each flag set only group files
+the original order. That also holds for members of the libraries, which every build
+asks for one by one (`tools/mklibs.py`). The `<Class>` folders under each flag set only group files
 for people (`tools/layout.py` at the repository root decides them); the build
 goes by basename (objects, `place\src\<name>.map`, the link order of
 `obj\src\*.obj`), so basenames are unique across `src`. Supporting tools (all
@@ -31,7 +33,7 @@ C, built by `build.bat`):
 * `tools\objplace.c` renames sections of compiled objects to `<section>$<VA>`,
   removes unplaced library sections, and forces 1-byte alignment for scaffold
   pieces and placed library sections.
-* `tools\mksyms.c` writes absolute COFF symbols, so source code can call and
+* `tools\mksyms.c` writes absolute COFF symbols (except placeholders that an object defines itself), so source code can call and
   reference anything in the original by name (`symbols.txt`).
 * `tools\pefix.c` restores the header layout the Steam tool left behind
   (0x7000-byte headers, NT headers at 0x140, no DOS stub) and the data
@@ -96,7 +98,7 @@ Codegen and placement notes:
   `_STLP_USE_NEWALLOC`; `include\stl\_new.h` and `include\stl\_site_config.h`
   reproduce that for decompiled code.
 * Byte swapping uses `bswap` inline assembly on a stack temporary (forcing an
-  `ebp` frame); see `RZSwap32`/`RZSwap16` in `src\o1\cRZOStream\RZStream.cpp`.
+  `ebp` frame); see `RZSwap32`/`RZSwap16` in `RZStream.cpp`.
 * A vtable slot that MSVC fills with a weak external (`??_E` defaulting to
   `??_G`) is followed to the scalar deleting destructor by check.py.
 * Shared class declarations live in `include\` (`cIGZString.h`,
@@ -104,7 +106,7 @@ Codegen and placement notes:
   its emitted vtable will not match.
 * SEH helpers (`__try`/`__except`) can be decompiled when each `static`
   helper gets its own `code_seg`: its scope table is placed by section name,
-  so a file may contain only one of them (see `src\o1\cGZCOMLibrary\GZCOMLibrary.cpp`).
+  so a file may contain only one of them (see `GZCOMLibrary.cpp`).
   The compiler drops unused parameters from calls to such static functions.
 * Identical template instances were folded into one copy by `/OPT:ICF`;
   check.py binds the second instance to the copy already placed.

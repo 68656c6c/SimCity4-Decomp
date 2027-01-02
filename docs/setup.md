@@ -15,7 +15,11 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   placement maps, game copies), `scaffold/` (`simcity4.rc`, `sources.txt`;
   the rest is generated), `tools/` (objplace, mksyms, pefix), `build.bat`,
   `flags*.rsp`, `decompiled.txt`, `symbols*.txt`.
-  - `src/<set>/<Class>/<file>.cpp`: sources grouped by flag set and class.
+  - `src/GZFrame/...`, `src/Gimex/...`, `src/Codex/...`: the sources of the libraries, in the folders of the original (those of the Mac
+    edition, or of the compile records). `archives.txt` says which folder is which library, and the build links each as a real
+    `.lib` (`tools/mklibs.py`). The first line of a file (`// flags: ...`) picks its compiler flags.
+  - `src/<set>/<Class>/<file>.cpp`: the game's own code (the original linked it as plain objects, not as a library) and what has no known
+    library yet, grouped by flag set and class. Linked as objects.
     `<set>` picks the compiler flags: `game` (/O2 game code), `o1` (framework
     /O1), `eh` and `o1eh` (with /EHsc), `od` (/Od), `icl` (Intel C++ 6.0),
     `vc6pp` (Visual C++ 6.0 with the Processor Pack: the sound code), `vc70`
@@ -24,7 +28,7 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
     when there is none, `std/` for STL helpers. The build goes by basename
     (objects, `place/src/<name>.map`, link order), so basenames are unique
     across all of `src/`. `tools/layout.py` is the one place that knows this
-    layout (`iter_sources`, `find_source`, `set_of`, `dest_for`).
+    layout (`iter_sources`, `find_source`, `set_of`, `dest_for`, `tree_for_vas`). Find a file by its name, not by its folder.
 - `buildroot/`: the build tree, **the only folder mounted in the container**
   (at `C:\SimCity4`). git tracks only the open-source third-party sources
   `build.bat` compiles (`buildroot/ThirdParty/{lua-5.0, STLport-4.6.0, STLport-4.5.3, scion,
@@ -36,7 +40,8 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   end with an IDENTICAL build. git tracks only the current best draft of each
   unfinished function; see `tools/git_dec.py`.
 - `tools/`: the toolchain. `dec.sh` compiles and checks one file, `build.sh`
-  builds and compares, `sync.py` copies `reconstruction/` into `buildroot/`,
+  brings the build tree up to date, builds and compares, `sync.py` copies `reconstruction/` into `buildroot/` and writes the
+  lists of the build,
   `cbox.sh` runs the build service container, `intq2.py` integrates,
   `fndb.py` is the per-function database, `gen_scaffold.py` regenerates the
   scaffold, and `layout.py` knows where sources live.
@@ -151,12 +156,12 @@ doctor` says so when it sees that error. By hand:
     sh tools/cbox.sh ensure                # start the build service container
     venv/Scripts/python.exe tools/gen_scaffold.py work/reference.exe work/functions_all.tsv \
         reconstruction/scaffold reconstruction/decompiled.txt reconstruction/place/libs/ranges.txt
-    python tools/sync.py                   # reconstruction/ -> buildroot/
-    sh tools/build.sh
+    sh tools/build.sh                      # reconstruction/ -> buildroot/ (tools/sync.py), build, compare
 
 Expected: `BUILD OK`, then pecmp prints `IDENTICAL`
 (SHA-256 `ac4b612d44dd3f39a31993bf03cae43d1118ed09ab00e85e5839e7b29d98c0d1`).
-A full clean build takes about 8.5 minutes. Then run
+A full clean build takes about 8.5 minutes. After a `git pull`, run `./sc4 setup` (the scaffold) and then `sh tools/build.sh`: both do only
+what changed. `./sc4 check` and `submit` need neither. Then run
 `venv/Scripts/python.exe tools/fndb.py scan` and `tools/fndb.py build` (or
 unpack the `--caches` tar) before dealing worker lists.
 

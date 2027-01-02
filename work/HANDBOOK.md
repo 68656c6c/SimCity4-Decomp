@@ -100,7 +100,9 @@ asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
 
 ## 4. Directory layout of reconstruction/
 
-- `reconstruction/src/<set>/<Class>/*.cpp`: integrated source. `<set>` by flags (`game/ o1/ o1eh/ eh/ od/ icl/
+- `reconstruction/src/GZFrame/`, `Gimex/`, `Codex/`: integrated source of the libraries, in the folders of the original; `archives.txt`
+  says which folder is which `.lib`. The flags are in the first line of each file.
+- `reconstruction/src/<set>/<Class>/*.cpp`: all other integrated source (the game's own, and no library known). `<set>` by flags (`game/ o1/ o1eh/ eh/ od/ icl/
   vc6pp/ vc70/`); `<Class>` is the class most of the file's functions belong to (`tools/layout.py`:
   Mac symbols, real mangled class names, then neighbours), `_unsorted/` when none, `std/` for STL
   helpers. Only the set matters to the build; basenames are unique across `src/` (objects, maps and
@@ -156,15 +158,15 @@ this chain after every integration batch):
    objects). A first run records the manifest without recopying identical
    files.
 2. `reconstruction/build.bat` (in the container):
-   - compiles every `src/<set>/**.cpp` that has no object (`for /r`) (objects in `obj\text`,
+   - compiles every source that has no object, as listed by `sync.py` (objects in `obj\text`,
      `obj\srcraw`); flags from the file's first line; `:icllibs` compiles
      zlib/jpeg/libpng with icl once (`libsrc\icl*.done` markers); `:iclsrc`
-     compiles `src/icl/**`, `:vc6ppsrc` compiles `src/vc6pp/**`, `:vc70src` `src/vc70/**`.
+     compiles the Intel C++ sources, `:vc6ppsrc` and `:vc70src` those of VC6 and VC 7.0.
    - `objplace.exe` (source `reconstruction/tools/objplace.c`): renames every section to
      `<base>$<VA>`, applies the per-file maps (S/L/K/N/R/U/drops/hhdrops/
      gamecopies renames), `-align1` for scaffold/placed-library sections,
      `-drops` on every src obj.
-   - scaffold compile; link with `/OPT:REF /OPT:ICF` plus alias/srcinc rsp
+   - scaffold compile; `lib.exe` makes the libraries (`archives\`, `tools/mklibs.py`; SC4000 stays objects); link with `/OPT:REF /OPT:ICF` plus alias/srcinc rsp
      files (`/MAP` writes `out\ReleaseSRT\linked.map`).
 3. build.sh compares the exe to the reference and prints **IDENTICAL** (or
    the first differing range); it deletes the exe first and prints "NO EXE

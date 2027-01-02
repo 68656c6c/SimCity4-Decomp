@@ -18,7 +18,7 @@ get stuck there.
    `*(int*)(p+0x1c)` casts; the real STLport 4.6.0 containers
    (`<vector>`, `<map>`, `<list>`, `<string>`) instead of hand-written ones;
    real classes with ctor/dtor where the original has them. Copy types from
-   a matched file of the same class (`reconstruction/src/<set>/<Class>/`).
+   a matched file of the same class (search `reconstruction/src/` by name).
    Read float constants and strings from the binary (`python tools/wk.py rd <addr>`).
 4. **Then the order levers** (`work/burn/RULES_1126.md`): register choice
    follows use counts and declaration order; named locals for call

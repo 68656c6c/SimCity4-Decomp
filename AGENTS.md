@@ -269,8 +269,10 @@ collected codegen levers for MSVC 7.1 (cl 13.10):
 | `work/bt/*_report.md` | recent workers' reports: their "Reusable rules" sections |
 | `docs/STATE.md` | where the project stands and the standing rules |
 
-Templates: matched sources live in `reconstruction/src/<set>/<Class>/`;
-find one for the same class or a sibling function and copy its types.
+Templates: matched sources live in `reconstruction/src/`: libraries in the
+folders of the original (`GZFrame/...`, `Gimex/...`), all else in `<set>/<Class>/`.
+Find one by file name or class and copy its types. The `// flags:` line of a
+file, not its folder, tells how it is compiled.
 
 ## 5. Being a good contributor
 

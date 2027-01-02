@@ -1,7 +1,7 @@
 # Reconstructing the original libraries and file tree
 
 *Survey of 1 January 2027, at commit 7d63abafa; Mac file and symbol lists added the same day. No source has moved because of it; the EA MAD decoder
-(`reconstruction/src/icl/EAMad/`, [`gimex_build.md`](gimex_build.md)) is the first group put together this way.*
+(`maddec`, `madidct` and `maddeca` in `reconstruction/src/Gimex/cmn/`, [`gimex_build.md`](gimex_build.md)) is the first group put together this way.*
 
 ## Goal
 
@@ -328,12 +328,24 @@ The record proves that the module exists, not where it lies. `work/libmap/module
   for `idec_encode` (11) and `idec_decode` (16) all fit. `shpcmn` is weaker: 30 functions are reached only from write, 8 only from read and 8 from both.
 
 **The EA MAD decoder (LR29)**, 0x823F78-0x825B58, may be `cmn\maddec`, `madidct` and `maddeca`, the first three compile records. Its functions stand in this order (decoder, inverse DCT, bit reader and block decoder), and no function at the start of the Intel region fits these names. Its constants are the first in the data section of that region, which fits too,
-but any object linked at this place would have them there. Against it: it lies apart from the other modules, and our sources match only without optimisation, while the records say `-O2`. The table gives it confidence `low`.
+but any object linked at this place would have them there. Against it: it lies apart from the other modules. Our sources match only without optimisation, while the records say `-O2`; `-O2` with `#pragma optimize("", off)` gives the same bytes, so that does not decide it.
+Compiled as these three modules, the constants and static variables get the addresses of the original by themselves; as one module they do not. So the border between decoder and inverse DCT is real, the one before the bit reader only possible. Confidence medium; that EA used the pragma is a guess.
 
 **Placed libraries (LR05 to LR07).** No integrated source has a function of a placed object, so there is nothing to move. `work/libmap/placed.tsv` lists the 425 objects with their file: the compile record for zlib, jpeg-6a, libpng and the Intel runtime, the Mac file for Lua, and only
 the object name for STLport and the CRT. The object names of scion are its own. For 42 of its 48 objects the classes or pairs of their functions name a Mac file, which is a guess.
 
 **Code after the Intel region.** 0xA64110-0xA666C0 is probably `GZDrawContextRenderToHardware.cpp`, the base class of `cGZDrawContextRenderToSimGL`. The class name `cMpegBase` in our source of 0xA64840 is wrong: the MP3 decoder with its own class `CMpegBase` starts later, at 0xA66748, and is in no Mac list. 0xA6D936-0xA6E1A4 is probably `RZFastCompression3.cpp`, by its class.
+
+## Libraries in the build
+
+`reconstruction/archives.txt` names the libraries: which folders of `src/`, and which objects of public sources, each one holds. `tools/sync.py` writes the
+`lib.exe` calls from it, and `build.bat` links the `.lib` files. There is no other way to build. A folder of a library tree without a line there stops the build.
+
+- **Members** are asked for one by one (`/INCLUDE:__member_<object>`), since link 7.10 has no `/WHOLEARCHIVE`.
+- **The order** does not come from the libraries but from the address in each section name (`.text$00823F78`), as for objects. The original order of references is not known.
+- **Plain objects** stay: `SC4000`, whose files were linked in alphabetical order, folder by folder, as objects are (members of a library follow the order of the references), and sources without a known library.
+- **New sources** go to the folder of their neighbours (`layout.tree_for_vas`). `python tools/libmove.py libraries` lists those that `work/libmap/sources.tsv` puts into a library and that are still elsewhere.
+- **`lldcheck` and the fast mode of `intq2`** link plain objects, would miss a clash of names in a library, and are switched off.
 
 ## Rules for moving files
 
@@ -367,7 +379,7 @@ sources with their target and evidence; the move itself follows the rules above.
 
 | Task | What | Evidence | Status |
 |---|---|---|---|
-| LR00 | Layout: the original tree (`src/SC4000/SC4Sim/...`), compiler flags kept per file. First change `tools/layout.py`, the build scripts and the tools that read the set folders, so that both layouts build during the move. Moves are mostly the integrator's job | owner's decision, 1 Jan 2027 | decided; tooling open |
+| LR00 | Layout: the original tree (`src/SC4000/SC4Sim/...`), compiler flags kept per file. First change `tools/layout.py`, the build scripts and the tools that read the set folders, so that both layouts build during the move. Moves are mostly the integrator's job | owner's decision, 1 and 2 Jan 2027 | done for the libraries: they are in their trees and every build links them as `.lib` files (`reconstruction/archives.txt`, `tools/mklibs.py`, `tools/libmove.py`). `SC4000` keeps today's folders and plain objects: the alphabetical link order of its files speaks against a library |
 | **Intel region** | | | |
 | LR01 | `png\`: group its sources out of `src/icl/_unsorted`, anchored modules only | compile records | list ready: `work/libmap/sources.tsv`; no source is in an anchored module, 8 are in two others |
 | LR02 | `jpeg\`: the same | compile records | list ready: `work/libmap/sources.tsv`; 12 sources, 3 of them in anchored modules |
@@ -404,6 +416,6 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR27 | Check the `external/` material for file or library information | - | open |
 | **Unassigned areas** | | | |
 | LR28 | 0x8480C0-0x864A90: which library or libraries | - | done: GZDraw, five files, see above |
-| LR29 | Where the EA MAD decoder belongs: own library or GZDraw | - | perhaps Gimex (`cmn\maddec`, `madidct`, `maddeca`), confidence low, see above |
+| LR29 | Where the EA MAD decoder belongs: own library or GZDraw | - | Gimex (`cmn\maddec`, `madidct`, `maddeca`), confidence medium, see above; its sources are these three modules now |
 | LR30 | Why SC4000App has three blocks (the Mac tree has one `SC4000App/source` folder, no subfolders) | - | open |
 | LR31 | The other game and framework functions with no assignment | - | open |
