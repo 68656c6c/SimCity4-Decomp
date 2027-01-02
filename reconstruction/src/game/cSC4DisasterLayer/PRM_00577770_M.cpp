@@ -8,7 +8,7 @@ struct sDisasterEntry_00577770
 class cSC4DisasterLayer_00577770
 {
 public:
-	bool GetPrevious(int *first, int *second, int *third);
+	bool GetNextDisasterLocation(int *first, int *second, int *third);
 
 private:
 	void Show(sDisasterEntry_00577770 *entry);
@@ -19,7 +19,7 @@ private:
 };
 
 #pragma code_seg(".text$00577770")
-bool cSC4DisasterLayer_00577770::GetPrevious(int *first, int *second, int *third)
+bool cSC4DisasterLayer_00577770::GetNextDisasterLocation(int *first, int *second, int *third)
 {
 	int count = entries.size();
 	if (count == 0)

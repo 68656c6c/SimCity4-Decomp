@@ -7,9 +7,9 @@ extern char DAT_00b22b60[];
 struct G90M_0057C5B0 { char unknown_0x00[0x24]; int mode;
   void Make(const char *n, G90P_0057C5B0 *p, int m, G90E_0057C5B0 **out);
   void Post(unsigned id, int a, int b, int c);
-  void Create(G90P_0057C5B0 *p); };
+  void CreateLeakEffectForPipe(G90P_0057C5B0 *p); };
 #pragma code_seg(".text$0057C5B0")
-void G90M_0057C5B0::Create(G90P_0057C5B0 *p)
+void G90M_0057C5B0::CreateLeakEffectForPipe(G90P_0057C5B0 *p)
 {
     G90E_0057C5B0 **e = &p->eff;
     if (*e) { (*e)->Stop(1); (*e)->Release(); *e = 0; }

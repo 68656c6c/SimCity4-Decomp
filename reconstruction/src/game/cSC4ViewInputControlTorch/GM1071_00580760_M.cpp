@@ -7,9 +7,9 @@ struct KLEff {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void SetXf(KLXf *t); };
-struct KLTorch { char unknown_0x00[0x30]; KLEff *eff; cS3DVector3 pos; void Update(); };
+struct KLTorch { char unknown_0x00[0x30]; KLEff *eff; cS3DVector3 pos; void UpdateTorchEffect(); };
 #pragma code_seg(".text$00580760")
-void KLTorch::Update()
+void KLTorch::UpdateTorchEffect()
 {
     if (eff) {
         KLXf t;

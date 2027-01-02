@@ -11,10 +11,10 @@ struct G142_005807F0 {
   char unknown_0x34[0x2c];
   char flag;
   void Snd(unsigned a, int b, int c, int d);
-  void Shutdown();
+  void ShutdownTorchEffect();
 };
 #pragma code_seg(".text$005807F0")
-void G142_005807F0::Shutdown() {
+void G142_005807F0::ShutdownTorchEffect() {
   if (fx) {
     if (fx->IsX()) fx->SetX(true);
     fx->Rel();

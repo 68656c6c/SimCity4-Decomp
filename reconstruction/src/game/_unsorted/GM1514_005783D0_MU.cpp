@@ -15,10 +15,10 @@ struct T_5783D0_005783D0 {
     char pad_u1[0xbc];
     int last;
     std::vector<E_5783D0_005783D0> v;
-    bool Add(int a, int b, int c, Rc_5783D0_005783D0 *p, int d, bool f);
+    bool RegisterDisasterLocation(int a, int b, int c, Rc_5783D0_005783D0 *p, int d, bool f);
 };
 #pragma code_seg(".text$005783D0")
-bool T_5783D0_005783D0::Add(int a, int b, int c, Rc_5783D0_005783D0 *p, int d, bool f)
+bool T_5783D0_005783D0::RegisterDisasterLocation(int a, int b, int c, Rc_5783D0_005783D0 *p, int d, bool f)
 {
     v.push_back(E_5783D0_005783D0(a, b, c, p, d));
     last = v.size() - 1;

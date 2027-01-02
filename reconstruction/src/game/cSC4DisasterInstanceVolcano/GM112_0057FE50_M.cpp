@@ -9,10 +9,10 @@ struct G112_Pri_0057FE50 {
     virtual void Add(G112_Vol_0057FE50 *p);
 };
 struct G112_0057FE50 {
-    bool Create(void **out);
+    bool CreateVolcanoInstance(void **out);
 };
 #pragma code_seg(".text$0057FE50")
-bool G112_0057FE50::Create(void **out)
+bool G112_0057FE50::CreateVolcanoInstance(void **out)
 {
     void *m = operator new(0x54);
     if (m) {

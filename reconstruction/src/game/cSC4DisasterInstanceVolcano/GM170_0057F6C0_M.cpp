@@ -3,10 +3,10 @@ struct G170Q_B_0057F6C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct G170Q_Obj_0057F6C0 { virtual void o0(); virtual void o1(); virtual void Release(); virtual void o3(); virtual unsigned Type(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void *Owner(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual int Val(); };
 struct G170Q_Msg_0057F6C0 { virtual bool QI(unsigned id, G170Q_Obj_0057F6C0 **out); };
 struct G170Q_T_0057F6C0 {
-  bool F0057F6C0(G170Q_Msg_0057F6C0 *m);
+  bool DoMessage(G170Q_Msg_0057F6C0 *m);
 };
 #pragma code_seg(".text$0057F6C0")
-bool G170Q_T_0057F6C0::F0057F6C0(G170Q_Msg_0057F6C0 *m)
+bool G170Q_T_0057F6C0::DoMessage(G170Q_Msg_0057F6C0 *m)
 {
   G170Q_Obj_0057F6C0 *o = 0;
   m->QI(0x65297976, &o);

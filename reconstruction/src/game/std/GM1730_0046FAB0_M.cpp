@@ -1,4 +1,4 @@
-// cSC4DisasterInstanceFire::RemoveFire (class name from the vtables): stops the effect of a fire occupant, hands it to
+// cSC4DisasterInstanceFire::KillFire (class name from the vtables): stops the effect of a fire occupant, hands it to
 // another fire of the same kind if there is one, and takes the occupant out of the city and out of the fire list.
 #include <list>
 #include <set>
@@ -48,7 +48,7 @@ extern cISC4OccupantManager *gOccupantManager;                    // 0xB43D0C
 class cSC4DisasterInstanceFire
 {
 public:
-	bool RemoveFire(cSC4FireOccupant *fire);
+	bool KillFire(cSC4FireOccupant *fire);
 	void FUN_00579500(cISC4Occupant *occupant, bool);
 	char pad_0x00[0xc];
 	char effectOwner[0xb8];                           // +0x0C, type unknown
@@ -60,7 +60,7 @@ public:
 };
 SC4_ASSERT(offsetof(cSC4DisasterInstanceFire, activeKinds) == 0xf0);
 #pragma code_seg(".text$0057B640")
-bool cSC4DisasterInstanceFire::RemoveFire(cSC4FireOccupant *fire)
+bool cSC4DisasterInstanceFire::KillFire(cSC4FireOccupant *fire)
 {
 	typedef std::list<cRZAutoRefCount<cSC4FireOccupant> > FireList;
 	FireList::iterator end = fires.end();

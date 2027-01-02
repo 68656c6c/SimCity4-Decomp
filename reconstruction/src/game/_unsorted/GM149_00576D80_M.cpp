@@ -15,10 +15,10 @@ struct G149Mgr_00576D80 {
     virtual void Attach(G149Sec_00576D80* s);
     int f4, f8;
     G149Node_00576D80* head;
-    G149Sec_00576D80* Start(int a, int b);
+    G149Sec_00576D80* AttemptDisasterStart(int a, int b);
 };
 #pragma code_seg(".text$00576D80")
-G149Sec_00576D80* G149Mgr_00576D80::Start(int a, int b)
+G149Sec_00576D80* G149Mgr_00576D80::AttemptDisasterStart(int a, int b)
 {
     if (head->next != head) return 0;
     G149Ev_00576D80* e = new G149Ev_00576D80;

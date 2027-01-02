@@ -3,10 +3,10 @@ void g26Fn30(void *sub, float t, float *out);     // 0x575A30 cdecl
 struct G26Q2 {
 	char unknown_0x00[0x48]; char s48[0xc]; char s54[0xc]; bool f60, f61; char unknown_0x62[2]; float f64, f68;
 	bool Fn5B0(float x, float y);                  // 0x5755B0
-	bool Step(G26Pt *a, G26Pt *b);
+	bool GetNextPointsOnFaultLine(G26Pt *a, G26Pt *b);
 };
 #pragma code_seg(".text$00575AC0")
-bool G26Q2::Step(G26Pt *a, G26Pt *b)
+bool G26Q2::GetNextPointsOnFaultLine(G26Pt *a, G26Pt *b)
 {
 	if (f60 && f61) return false;
 	a->ok = !f60;

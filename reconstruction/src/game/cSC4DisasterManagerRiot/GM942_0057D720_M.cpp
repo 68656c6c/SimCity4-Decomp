@@ -13,10 +13,10 @@ struct G230D_Tree {
 struct G230D_Mgr {
     char unknown_0x00[0x24];
     G230D_Tree tree;
-    void Clear_0057D720();
+    void ClearRiotNetworkOccupants();
 };
 #pragma code_seg(".text$0057D720")
-void G230D_Mgr::Clear_0057D720()
+void G230D_Mgr::ClearRiotNetworkOccupants()
 {
     G230D_Tree* t = &tree;
     G230D_Node* n = t->header->left;

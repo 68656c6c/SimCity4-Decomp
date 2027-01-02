@@ -3,7 +3,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-unsigned int __fastcall FUN_0057e770(int arg1);
+unsigned int __fastcall Init(int arg1);
 uint FUN_0057d270(...);
 uint FUN_0057d300(...);
 uint FUN_0057e3d0(...);
@@ -23,7 +23,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 
 struct G9Ri { void FUN_0057e3d0(); void FUN_0057d300(int *, int, int); };
 #pragma code_seg(".text$0057E770")
-char __fastcall FUN_0057e770(char *self)
+char __fastcall Init(char *self)
 {
     if (*(char *)&DAT_00b22b78 == 0)
     {

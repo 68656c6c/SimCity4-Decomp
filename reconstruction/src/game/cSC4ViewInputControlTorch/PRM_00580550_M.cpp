@@ -8,10 +8,10 @@ struct G149Svc_00580550 {
 };
 extern G149Svc_00580550* DAT_00b43cb8;
 struct G149Torch_00580550 {
-    void Send(unsigned a, unsigned b, unsigned c, unsigned d);
+    void SendTorchToolAudioMessage(unsigned a, unsigned b, unsigned c, unsigned d);
 };
 #pragma code_seg(".text$00580550")
-void G149Torch_00580550::Send(unsigned a, unsigned b, unsigned c, unsigned d)
+void G149Torch_00580550::SendTorchToolAudioMessage(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     G149Svc_00580550* s = DAT_00b43cb8;
     G149Ref_00580550 *r;
