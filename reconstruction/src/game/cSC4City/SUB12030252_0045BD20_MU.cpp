@@ -1,4 +1,5 @@
 #include "cRZString.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -120,7 +121,7 @@ bool cSC4Game_45BD20_0045BD20::Init()
     {
         IMsgServ_0045BD20* ms = DAT_00b43ccc_0045BD20;
         void* l = (char*)this + 4;
-        ms->AddNotification(l, 0x26c63343);
+        ms->AddNotification(l, kSC4MessagePreSave);
         ms->AddNotification(l, 0xcbac4b3f);
         ms->AddNotification(l, 0x6bac4b40);
         ms->AddNotification(l, 0xebac4b41);

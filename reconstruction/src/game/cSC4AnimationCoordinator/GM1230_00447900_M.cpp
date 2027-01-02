@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
@@ -23,10 +24,10 @@ bool AC447::Shutdown()
         if (m)
         {
             m->Unreg(this, 0x8a07ae00);
-            m->Unreg(this, 0x6a5fd3fd);
+            m->Unreg(this, kSC4MessageBudgetForOccupantChanged);
             m->Unreg(this, 0x231bbf91);
-            m->Unreg(this, 0xa6b79612);
-            m->Unreg(this, 0xa6b79602);
+            m->Unreg(this, kSC4MessageViewTChange3);
+            m->Unreg(this, kSC4MessageViewZRChange3);
         }
         pi1 = *(int **)(arg1 + 0x24);
         if (pi1 != (int *)0x0)

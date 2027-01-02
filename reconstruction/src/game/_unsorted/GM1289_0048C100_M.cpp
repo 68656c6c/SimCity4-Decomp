@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
@@ -30,7 +31,7 @@ bool Host_gm1289h::Init()
 {
     if (!inited) {
         if (g_b43ccc_gm1289h)
-            g_b43ccc_gm1289h->Reg(&m8, 0xea8ae29a);
+            g_b43ccc_gm1289h->Reg(&m8, kSC4MessagePostCityInitComplete);
         filter = new Filt_gm1289h;
         filter->AddRef();
         inited = true;

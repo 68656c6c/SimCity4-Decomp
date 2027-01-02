@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G212Rec_007CC000;
 struct G212Svc_007CC000 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();  virtual void Add(void*); };
 struct G212Ref_007CC000 {
@@ -32,7 +33,7 @@ void cSC4CameraControl_007CC000::SendPreViewChangeMessage(int mode)
         G212Msg_007CC000* n;
         if (mem) n = ((G212Msg_007CC000*)mem)->Ctor_009134D6(); else n = 0;
         if (n) n->AddRef();
-        n->S14(0xa6b79600);
+        n->S14(kSC4MessageViewZRChange1);
         n->S30(&a);
         n->S44(&b);
         ref.p->Add(n);

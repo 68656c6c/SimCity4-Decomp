@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 struct Msg_007CD540 {
     virtual void vfn_0x00(); virtual void add(); virtual void rel(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void type(uint);
@@ -51,14 +52,14 @@ char Cam_007CD540::F(int n)
             Msg_007CD540 *msg = mem ? ((Msg_007CD540 *)mem)->FUN_009134d6() : 0;
             if (mem && msg)
                 msg->add();
-            msg->type(0x4a9f2ffe);
+            msg->type(kSC4MessageCameraUpdated);
             msg->d1(this);
             s.p->send(msg);
-            msg->type(0xa6b79601);
+            msg->type(kSC4MessageViewZRChange2);
             msg->d1(&m100);
             msg->d2(&m110);
             s.p->send(msg);
-            msg->type(0xa6b79602);
+            msg->type(kSC4MessageViewZRChange3);
             s.p->send(msg);
             msg->rel();
             s.FUN_004495c0();

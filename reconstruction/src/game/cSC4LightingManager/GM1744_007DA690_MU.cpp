@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 void RZSTLFree(void *block);
 struct U7D_007DA690 { virtual void a0_007DA690(); virtual void a1_007DA690(); virtual void Release(); };
 struct L7D_007DA690 { virtual void a0_007DA690(); virtual void a1_007DA690(); virtual void a2(); virtual void a3_007DA690(); virtual void a4_007DA690(); virtual void a5_007DA690(); virtual void Remove(void *, unsigned); };
@@ -20,11 +21,11 @@ bool C7D_007DA690::Shutdown()
     {
         l->Remove(&f4, 0xc53d10aa);
         l->Remove(&f4, 0xc9f775bb);
-        l->Remove(&f4, 0x2b96b3ea);
-        l->Remove(&f4, 0xa6b79601);
-        l->Remove(&f4, 0xea3b0af1);
-        l->Remove(&f4, 0x6a3b0afd);
-        l->Remove(&f4, 0x278e6003);
+        l->Remove(&f4, kSC4MessagePostAppServicesInit);
+        l->Remove(&f4, kSC4MessageViewZRChange2);
+        l->Remove(&f4, kSC4MessageLongTerrainOperationBegin);
+        l->Remove(&f4, kSC4MessageLongTerrainOperationEnd);
+        l->Remove(&f4, kSC4MessageTerrainHeightsChanged);
     }
     f9 = false;
     f10.Reset();

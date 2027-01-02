@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct cSC4AnimationTickManager_00448010;
 struct G120Q_00448010 {
     virtual void q0(); virtual void AddRef(); virtual void q2(); virtual void q3(); virtual void q4();
@@ -45,7 +46,7 @@ bool cSC4AnimationTickManager_00448010::Init()
             void *m = G120_New_009133DA(0x2c);
             f30 = m ? ((G120Q_00448010 *)m)->Ctor_009134D6() : 0;
             f30->AddRef();
-            f30->Set(0x86ad10ee);
+            f30->Set(kSC4MessageAnimationTick);
             f30->X(this);
             f30->Y(this);
         }

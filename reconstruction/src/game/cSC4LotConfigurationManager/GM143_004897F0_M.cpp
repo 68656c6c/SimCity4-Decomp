@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G143R_004897F0 { virtual void r0(); virtual void r1(); virtual void Release(); };
 struct G143S_004897F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
@@ -13,7 +14,7 @@ struct G143_004897F0 {
 bool G143_004897F0::Shutdown()
 {
     if (init) {
-        if (DAT_00b43ccc) DAT_00b43ccc->RemoveNotify(&sub, 0x26d31ec1);
+        if (DAT_00b43ccc) DAT_00b43ccc->RemoveNotify(&sub, kSC4MessagePostCityInit);
         if (p14) { p14->Release(); p14 = 0; }
         if (p18) { p18->Release(); p18 = 0; }
         if (p1c) { p1c->Release(); p1c = 0; }

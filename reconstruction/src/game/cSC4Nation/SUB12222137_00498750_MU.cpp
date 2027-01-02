@@ -15,6 +15,7 @@
 #include "cIGZSerializable.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4RegionalCity.h"
+#include "SC4MessageIDs.h"
 
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > tCityList_00498750;
 class cISC4Region_00498750 : public cIGZUnknown
@@ -141,8 +142,8 @@ bool cSC4Nation_00498750::Init()
 		cIGZMessageServer2 *messageServer = DAT_00b43ccc_00498750;
 		if (messageServer)
 		{
-			messageServer->AddNotification(this, 0x26d31ec1);
-			messageServer->AddNotification(this, 0x26d31ec2);
+			messageServer->AddNotification(this, kSC4MessagePostCityInit);
+			messageServer->AddNotification(this, kSC4MessagePreCityShutdown);
 			messageServer->AddNotification(this, 0xac3b3fa6);
 		}
 		bool found = false;

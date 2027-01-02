@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Base { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct Cam : Base { void SetViewport(float, float); };
 struct Fw {
@@ -49,7 +50,7 @@ void CC::SetCam(Cam* c)
             SP7CD sp;
             Msg* m = new Msg;
             if (m) m->AddRef();
-            m->SetType(0xa6b79620);
+            m->SetType(kSC4MessagePostViewInit);
             m->Set12(m100);
             m->Set17(m110);
             sp.p->Post(m);

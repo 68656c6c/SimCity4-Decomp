@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define F(T,o) (*(T*)((char*)this+(o)))
 template <class T> struct W_prmw_0046A050 { T v; W_prmw_0046A050() {} W_prmw_0046A050(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } T operator->() { return v; } W_prmw_0046A050 &operator=(T x) { v = x; return *this; } };
 struct Msg_0046A050 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void v14(void*,unsigned); };
@@ -41,8 +42,8 @@ char cSC4DispatchManager_0046A050::Init()
     if (!f18)
     {
         ((Msg_0046A050 *&)(f18 = DAT_00b43ccc_0046A050))->AddRef();
-        f18->v14(sub4, 0xa6b79602);
-        f18->v14(sub4, 0x99ef1143);
+        f18->v14(sub4, kSC4MessageViewZRChange3);
+        f18->v14(sub4, kSC4MessageRemoveOccupant);
         f18->v14(sub4, 0xaa1b2002);
     }
     if (!f28)

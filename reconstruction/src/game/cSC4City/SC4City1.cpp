@@ -20,6 +20,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4FloraSimulator.h"
 #include "cISTETerrain.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -314,7 +315,7 @@ void cSC4City::SetEstablished(bool bEstablished)
 		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
-		msg->SetType(bEstablished ? 0x26D31EC4 : 0x26D31EC5);
+		msg->SetType(bEstablished ? kSC4MessageCityEstablished : kSC4MessageCityObliterated);
 		msg->SetVoid1(this);
 		msg->SetIGZUnknown(static_cast<cISC4City *>(this));
 		gMessageServer->MessageSend(msg);
@@ -390,7 +391,7 @@ void cSC4City::SetCityName(const cIGZString &szName)
 	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
-	msg->SetType(0xAB99380);
+	msg->SetType(kSC4MessageCityNameChanged);
 	msg->SetVoid1(this);
 	msg->SetIGZUnknown(static_cast<cISC4City *>(this));
 	gMessageServer->MessagePost(msg, false);
@@ -409,7 +410,7 @@ void cSC4City::SetMayorName(const cIGZString &szName)
 	cIGZMessage2 *msg = new cIGZMessage2;
 	if (msg)
 		msg->AddRef();
-	msg->SetType(0xAB99381);
+	msg->SetType(kSC4MessageMayorNameChanged);
 	msg->SetVoid1(this);
 	msg->SetIGZUnknown(static_cast<cISC4City *>(this));
 	gMessageServer->MessagePost(msg, false);

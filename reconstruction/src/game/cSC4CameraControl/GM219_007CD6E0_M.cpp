@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G219M_007CD6E0 {
     virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4();
     virtual void SetType(unsigned t);
@@ -51,7 +52,7 @@ void G219W_007CD6E0::F(float f)
             void *m0 = G219Heap_009133da(0x2c);
             G219M_007CD6E0 *msg = m0 ? ((G219M_007CD6E0*)m0)->Ctor_009134d6() : 0;
             if (msg) msg->AddRef();
-            msg->SetType(0xa6b79621);
+            msg->SetType(kSC4MessagePostViewRefresh);
             msg->SetC(c100);
             msg->SetD(c110);
             b.p->Post(msg);

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G136Rec_007CC5B0;
 struct G136Svc_007CC5B0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();  virtual void Add(void*); };
 struct G136Ref_007CC5B0 {
@@ -31,7 +32,7 @@ void G136C_007CC5B0::F()
     G136Msg_007CC5B0* n;
     if (mem) n = ((G136Msg_007CC5B0*)mem)->Ctor_009134D6(); else n = 0;
     if (n) n->AddRef();
-    n->S14(0xa6b79620);
+    n->S14(kSC4MessagePostViewInit);
     n->S30(&a);
     n->S44(&b);
     ref.p->Add(n);

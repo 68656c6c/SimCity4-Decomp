@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G199R_00466980 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G199V_00466980 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void Rem(void *t, unsigned id); };
 extern G199V_00466980 *DAT_00b43ccc;
@@ -16,7 +17,7 @@ bool G199D_00466980::Shutdown()
     if (f20) { f20->Release(); f20 = 0; }
     G199V_00466980 *s = DAT_00b43ccc; void *t = (char*)this + 4;
     s->Rem(t, 0xc53d10aa);
-    s->Rem(t, 0x26d31ec1);
+    s->Rem(t, kSC4MessagePostCityInit);
     s->Rem(t, 0xa9ded179);
     f10 = 0;
   }

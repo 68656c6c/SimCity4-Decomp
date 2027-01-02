@@ -15,6 +15,7 @@
 #include "cIGZWinMessageTarget.h"
 #include "cISC4City.h"
 #include "cISC4RegionalCity.h"
+#include "SC4MessageIDs.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 // (as cRZAutoRefCount.h, but the destructor reads the pointer into a local: with the member read twice the
@@ -257,7 +258,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 				{
 					cIGZMessageServer2_00455E20 *server = gMessageServer_00455E20;
 					cRZAutoRefCount<cRZMessage2Standard_00455E20> beginMessage(new cRZMessage2Standard_00455E20);
-					beginMessage->SetType(0x26c63343);
+					beginMessage->SetType(kSC4MessagePreSave);
 					beginMessage->SetVoid1(segment);
 					beginMessage->SetVoid2(tempName);
 					beginMessage->SetVoid3(saveName);
@@ -291,7 +292,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 						if (WriteCity(cityStream.stream, segment))
 						{
 							cRZAutoRefCount<cRZMessage2Standard_00455E20> writtenMessage(new cRZMessage2Standard_00455E20);
-							writtenMessage->SetType(0x26c63344);
+							writtenMessage->SetType(kSC4MessageSave);
 							writtenMessage->SetVoid1(segment);
 							writtenMessage->SetVoid2(tempName);
 							writtenMessage->SetVoid3(saveName);
@@ -299,7 +300,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 							server->MessageSend(writtenMessage);
 
 							cRZAutoRefCount<cRZMessage2Standard_00455E20> endMessage(new cRZMessage2Standard_00455E20);
-							endMessage->SetType(0x26c63345);
+							endMessage->SetType(kSC4MessagePostSave);
 							endMessage->SetVoid2(tempName);
 							endMessage->SetVoid3(saveName);
 							endMessage->SetData4(fastSave ? 1 : 0);

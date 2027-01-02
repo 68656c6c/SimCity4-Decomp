@@ -2,6 +2,7 @@
 #include "cS3DVector3.h"
 #include "cIGZFramework.h"
 #include "cIGZMessageServer2.h"
+#include "SC4MessageIDs.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -219,14 +220,14 @@ void CamCtl_7CD_007CBA90::ClampTargetToScrollBounds()
         cIGZMessage2_007CBA90* m = raw ? (cIGZMessage2_007CBA90*)raw->Construct() : 0;
         if (m)
             m->AddRef();
-        m->SetType(0x4a9f2ffe);
+        m->SetType(kSC4MessageCameraUpdated);
         m->SetVoid1(this);
         svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
-        m->SetType(0xa6b79611);
+        m->SetType(kSC4MessageViewTChange2);
         m->SetVoid1(m100);
         m->SetVoid2(m110);
         svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
-        m->SetType(0xa6b79612);
+        m->SetType(kSC4MessageViewTChange3);
         svc.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(m));
         m->Release();
         svc.Release();
@@ -274,14 +275,14 @@ bool CamCtl_7CD_007CBA90::Move_007CBA90(float angle, float dist)
 		cIGZMessage2_007CBA90 *message = raw ? (cIGZMessage2_007CBA90 *)raw->Construct() : 0;
 		if (message)
 			message->AddRef();
-		message->SetType(0x4a9f2ffe);
+		message->SetType(kSC4MessageCameraUpdated);
 		message->SetVoid1(this);
 		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
-		message->SetType(0xa6b79611);
+		message->SetType(kSC4MessageViewTChange2);
 		message->SetVoid1(m100);
 		message->SetVoid2(m110);
 		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
-		message->SetType(0xa6b79612);
+		message->SetType(kSC4MessageViewTChange3);
 		messageServer.p->MessageSend(reinterpret_cast<cIGZMessage2 *>(message));
 		message->Release();
 		messageServer.Release();

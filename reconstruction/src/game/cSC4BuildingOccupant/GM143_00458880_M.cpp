@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G143N_00458880 {
     virtual void n0(); virtual void n1(); virtual void n2(); virtual void n3(); virtual void n4();
     virtual G143N_00458880* Self();
@@ -38,6 +39,6 @@ void G143_00458880::F(unsigned n)
     } else {
         m.Add(0x899afbad, n, 0);
     }
-    p.Notify(0x99ef1145, 0);
+    p.Notify(kSC4MessageChangeOccupant, 0);
 }
 #pragma code_seg()

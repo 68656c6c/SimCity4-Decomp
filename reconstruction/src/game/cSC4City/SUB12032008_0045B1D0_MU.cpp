@@ -2,6 +2,7 @@
 #include "cIGZMessageTarget2.h"
 #include "gzcom.h"
 #include "cISC4Simulator.h"
+#include "SC4MessageIDs.h"
 struct cIGZProgress_0045B1D0 : cIGZUnknown {
     virtual void S3();
     virtual void S4();
@@ -183,7 +184,7 @@ bool cSC4City0045B1D0_0045B1D0::Shutdown()
         cIGZMessageServer2* ms = g_msgServer0045B1D0_0045B1D0;
         if (ms)
         {
-            ms->RemoveNotification(this, 0x26c63343);
+            ms->RemoveNotification(this, kSC4MessagePreSave);
             ms->RemoveNotification(this, 0xcbac4b3f);
             ms->RemoveNotification(this, 0x6bac4b40);
             ms->RemoveNotification(this, 0xebac4b41);

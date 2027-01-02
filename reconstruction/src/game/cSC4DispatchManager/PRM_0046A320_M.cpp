@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -86,7 +87,7 @@ char cSC4DispatchManager_0046A320::DoMessage(int *message)
                                         {
                                             switch ((uint)VC0(message,4))
                                             {
-                                                case 0x99ef1143:
+                                                case kSC4MessageRemoveOccupant:
                                                 {
                                                     i2 = VC0(message,10);
                                                     pi6 = (int *)*unknown_0x1c;
@@ -179,9 +180,9 @@ char cSC4DispatchManager_0046A320::DoMessage(int *message)
                                                     }
                                                 }
                                                 break;
-                                                case 0x9d92fc3:
+                                                case kSC4MessageAutomataEvent:
                                                 return reinterpret_cast<TC_00469c80_0*>(reinterpret_cast<char *>(this) - 4)->FUN_00469c80(message);
-                                                case 0xa6b79602:
+                                                case kSC4MessageViewZRChange3:
                                                 if (unknown_0x24 == 0)
                                                 {
                                                     break;

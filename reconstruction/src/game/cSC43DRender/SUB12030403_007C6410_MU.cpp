@@ -1,5 +1,6 @@
 #include "cIGZGDriver.h"
 #include "cIGZGBufferRegionExtension.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -74,15 +75,15 @@ char Render_007C6410::Init()
         Notif_007C6410* nf = DAT_00b43ccc_007C6410;
         if (nf)
         {
-            nf->f5(&m4, 0xa6b79601);
-            nf->f5(&m4, 0xa6b79602);
-            nf->f5(&m4, 0xa6b79612);
-            nf->f5(&m4, 0x870bc918);
-            nf->f5(&m4, 0xa6b79621);
-            nf->f5(&m4, 0x26d31ec1);
+            nf->f5(&m4, kSC4MessageViewZRChange2);
+            nf->f5(&m4, kSC4MessageViewZRChange3);
+            nf->f5(&m4, kSC4MessageViewTChange3);
+            nf->f5(&m4, kSC4MessageRedisplayTerrain);
+            nf->f5(&m4, kSC4MessagePostViewRefresh);
+            nf->f5(&m4, kSC4MessagePostCityInit);
             nf->f5(&m4, 0xc9f775bb);
             nf->f5(&m4, 0xc53d10aa);
-            nf->f5(&m4, 0x4a9f2ffe);
+            nf->f5(&m4, kSC4MessageCameraUpdated);
             nf->f5(&m4, 0x8acaa95f);
             nf->f5(&m4, 0x6acb92a9);
         }

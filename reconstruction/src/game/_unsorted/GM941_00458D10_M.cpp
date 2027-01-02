@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G230I_X;
 struct G230I_O {
     virtual void vfn_0x00();
@@ -42,13 +43,13 @@ extern G230I_Disp* DAT_00b43ccc;
 void G230I_D::Post(unsigned id, unsigned x)
 {
     G230I_X::Post(id, x);
-    if (id == 0x99ef1142 || id == 0x99ef1143) {
+    if (id == kSC4MessageInsertOccupant || id == kSC4MessageRemoveOccupant) {
         if (DAT_00b23194 == 0)
             DAT_00b23194 = DAT_00b43ccc;
         void* m = G230I_New_009133DA(0x2c);
         G230I_O* o = m ? ((G230I_M*)m)->Ctor_009134D6() : 0;
         if (o) o->AddRef();
-        o->M14(id == 0x99ef1142 ? 0x8b8b2ced : 0x8b8b2cee);
+        o->M14(id == kSC4MessageInsertOccupant ? kSC4MessageInsertBuildingOccupant : kSC4MessageRemoveBuildingOccupant);
         o->M30(this);
         o->M84(this);
         o->M40(Q80(4));

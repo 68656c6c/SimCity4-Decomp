@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct R49_0049CE20 { virtual void v0_0049CE20(); virtual void v1_0049CE20(); virtual void Release(); virtual void v3(); virtual void Stop(int); };
 void F49CA70_0049CE20(unsigned, int, int, int); // 0x49ca70
 struct C49_0049CE20 {
@@ -21,7 +22,7 @@ void C49_0049CE20::Add(unsigned n)
 {
     total += n;
     if (total > 20000000 && r) { r->Stop(0); r->Release(); r = 0; }
-    if (!r && state != 4) { state = 4; V27_0049CE20(); F49CA70_0049CE20(0xea65224e, 0, 0, 0); }
+    if (!r && state != 4) { state = 4; V27_0049CE20(); F49CA70_0049CE20(kSC4MessageCityObliterationSceneEnded, 0, 0, 0); }
 }
 #pragma code_seg()
 

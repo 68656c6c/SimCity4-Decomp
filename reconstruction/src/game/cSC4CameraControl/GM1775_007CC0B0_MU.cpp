@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Svc_007CC0B0_007CC0B0 { virtual void a(); virtual void b(); virtual void c(); virtual void Add(void *m); };
 struct Ref_007CC0B0_007CC0B0 { Svc_007CC0B0_007CC0B0 *p; void Dtor_004495C0(); };
 struct Msg_007CC0B0_007CC0B0 {
@@ -51,31 +52,31 @@ void S_007CC0B0_007CC0B0::F(int mode)
         }
         if (2 == mode || mode == 3)
         {
-            m->V5(0x4a9f2ffe);
+            m->V5(kSC4MessageCameraUpdated);
             m->V12(this);
             ref.p->Add(m);
         }
         if (mode == 0)
         {
-            m->V5(0xa6b79620);
+            m->V5(kSC4MessagePostViewInit);
         }
         else
         {
             if (mode == 2)
             {
-                m->V5(0xa6b79601);
+                m->V5(kSC4MessageViewZRChange2);
             }
             else
             {
                 if (mode == 3)
                 {
-                    m->V5(0xa6b79611);
+                    m->V5(kSC4MessageViewTChange2);
                 }
                 else
                 {
                     if (mode == 4)
                     {
-                        m->V5(0xa6b79621);
+                        m->V5(kSC4MessagePostViewRefresh);
                     }
                 }
             }
@@ -86,9 +87,9 @@ void S_007CC0B0_007CC0B0::F(int mode)
         if (mode == 2 || mode == 3)
         {
             if (mode == 2)
-                m->V5(0xa6b79602);
+                m->V5(kSC4MessageViewZRChange3);
             else
-                m->V5(0xa6b79612);
+                m->V5(kSC4MessageViewTChange3);
             ref.p->Add(m);
         }
         m->Release();

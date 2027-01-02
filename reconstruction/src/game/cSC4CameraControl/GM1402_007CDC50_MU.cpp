@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 extern "C" double pow(double, double);
 #pragma intrinsic(pow)
 struct ZR_007CDC50 { int zoom; int rot; };
@@ -65,14 +66,14 @@ bool Cam_007CDC50::SetZoom(float z)
             MsgMem_007CDC50 *mem = (MsgMem_007CDC50 *)FUN_009133da_007CDC50(0x2c);
             IMsg2_007CDC50 *m = mem ? mem->Ctor() : 0;
             if (m) m->AddRef();
-            m->SetType(0x4a9f2ffe);
+            m->SetType(kSC4MessageCameraUpdated);
             m->SetVoid1(this);
             svc.p->Send(m);
-            m->SetType(0xa6b79601);
+            m->SetType(kSC4MessageViewZRChange2);
             m->SetVoid1(&z100);
             m->SetVoid2(&z110);
             svc.p->Send(m);
-            m->SetType(0xa6b79602);
+            m->SetType(kSC4MessageViewZRChange3);
             svc.p->Send(m);
             m->Release();
             svc.Dtor();

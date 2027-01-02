@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G220_R_004A2370 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G220_N_004A2370 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Reg(void *p, unsigned id); };
 struct G220_M_004A2370 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void Done(unsigned id); };
@@ -20,9 +21,9 @@ bool G220_S_004A2370::Shutdown()
         if (f14) { f14->Release(); f14 = 0; }
         G220_N_004A2370 *n = *(G220_N_004A2370 **)DAT_00b43ccc;
         if (n) {
-            n->Reg(&vp + 1, 0xa6b79602);
-            n->Reg(&vp + 1, 0x6cdb65b);
-            n->Reg(&vp + 1, 0x26d31ec1);
+            n->Reg(&vp + 1, kSC4MessageViewZRChange3);
+            n->Reg(&vp + 1, kSC4MessagePostViewFilterChange);
+            n->Reg(&vp + 1, kSC4MessagePostCityInit);
             n->Reg(&vp + 1, 0xbeaf1a2);
         }
         (*(G220_M_004A2370 **)DAT_00b43cb0)->Done(0xbeaf1a2);

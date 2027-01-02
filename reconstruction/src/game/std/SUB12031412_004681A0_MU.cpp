@@ -2,6 +2,7 @@
 #include <set>
 #include <stddef.h>
 #include <new>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -115,7 +116,7 @@ void Cls830_004681A0::FUN_004681a0(std::set<Occ830_004681A0 *> *set)
                 void *p = FUN_009133da_004681A0(0x2c);
                 Msg830_004681A0 *m = p ? ((MsgRaw830_004681A0 *)p)->Ctor() : 0;
                 m->AddRef();
-                m->s5(0xaa7a014d);
+                m->s5(kSC4MessagePreDemolishNetworkOccupant);
                 m->s12(o);
                 m->s33(o);
                 ms->s3(m);

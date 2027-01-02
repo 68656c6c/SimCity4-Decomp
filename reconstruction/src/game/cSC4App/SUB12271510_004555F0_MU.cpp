@@ -7,6 +7,7 @@
 #include "cISC4App.h"
 #include "cSC4City.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -124,7 +125,7 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 			pathCopy->AddRef();
 			cIGZMessageServer2 *messageServer = gMessageServer_004555F0;
 			cRZAutoRefCount<cRZMessage2Standard> openMessage_004555F0(new cRZMessage2Standard);
-			openMessage_004555F0->SetType(0x26c63340);
+			openMessage_004555F0->SetType(kSC4MessagePreLoad);
 			openMessage_004555F0->SetVoid1(segment);
 			openMessage_004555F0->SetVoid2(pathCopy);
 			messageServer->MessageSend(openMessage_004555F0);
@@ -141,21 +142,21 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 					window->DestroyCurrentScreen();
 					window->CreateCityScreen();
 					cRZAutoRefCount<cRZMessage2Standard> initMessage_004555F0(new cRZMessage2Standard);
-					initMessage_004555F0->SetType(0x26c63341);
+					initMessage_004555F0->SetType(kSC4MessageLoad);
 					initMessage_004555F0->SetVoid1(segment);
 					initMessage_004555F0->SetVoid2(pathCopy);
 					messageServer->MessageSend(initMessage_004555F0);
 					cRZAutoRefCount<cRZMessage2Standard> loadedMessage_004555F0(new cRZMessage2Standard);
-					loadedMessage_004555F0->SetType(0x26c63342);
+					loadedMessage_004555F0->SetType(kSC4MessagePostLoad);
 					loadedMessage_004555F0->SetVoid1(segment);
 					loadedMessage_004555F0->SetVoid2(pathCopy);
 					messageServer->MessageSend(loadedMessage_004555F0);
-					PostCityMessage_004555F0(city, 0x26d31ec0, 0, 0, 0);
+					PostCityMessage_004555F0(city, kSC4MessagePreCityInit, 0, 0, 0);
 					city->Init();
-					PostCityMessage_004555F0(city, 0x2b96b3ea, 0, 0, 1);
-					PostCityMessage_004555F0(city, 0x26d31ec1, 0, 0, 1);
-					PostCityMessage_004555F0(city, 0xab96b05f, 0, 0, 1);
-					PostCityMessage_004555F0(city, 0xea8ae29a, 0, 0, 1);
+					PostCityMessage_004555F0(city, kSC4MessagePostAppServicesInit, 0, 0, 1);
+					PostCityMessage_004555F0(city, kSC4MessagePostCityInit, 0, 0, 1);
+					PostCityMessage_004555F0(city, kSC4MessagePostAppServicesInitComplete, 0, 0, 1);
+					PostCityMessage_004555F0(city, kSC4MessagePostCityInitComplete, 0, 0, 1);
 					loaded = true;
 				}
 			}
