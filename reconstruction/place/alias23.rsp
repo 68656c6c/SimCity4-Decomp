@@ -1,4 +1,3 @@
-"/alternatename:?Fn93828C@cHldc4D5@@QAEXXZ=?clear@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessC@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ"
 "/alternatename:?Fn93F7EB@SvcBase@@QAEXPAX@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
 "/alternatename:?Fn940DA8@@YAHXZ=?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ"
 "/alternatename:?Fn969AD5@SvcBase@@QAEXXZ=??0?$hash_map@IU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ"
@@ -922,3 +921,4 @@
 "/alternatename:?G175_Post_006E7040@@YAXIHHHHH@Z=_SC4PostMessage2"
 "/alternatename:?G176_Copy_0042E4C0@@YAPAUG176_E_00430A90@@PAU1@00PB_N@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:?G176_Copy_004789C0@@YAPAUG176_E_00479910@@PAU1@00PB_N@Z=?F_004789C0@@YAPAUE_004789C0@@PBU1@0PAU1@@Z"
+"/alternatename:?G176_Copy_004B0440@@YAPAUG176_E_004B3950@@PAU1@00PB_N@Z=??$__uninitialized_copy@PAV?$vector@UG16_004B3D60@@V?$allocator@UG16_004B3D60@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UG16_004B3D60@@V?$allocator@UG16_004B3D60@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z"

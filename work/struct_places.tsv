@@ -8,7 +8,7 @@ rule	hard-asm		337
 rule	hard-volatile		50
 rule	header-shape-macro		8
 rule	lib-open-private		44
-rule	mem-offset-cast		2396
+rule	mem-offset-cast		2390
 rule	mem-offset-index		67
 rule	mem-offset-macro		508
 rule	name-generated		459
@@ -16,10 +16,10 @@ rule	obj-deleting-dtor		332
 rule	obj-static-guard		30
 rule	obj-this-adjust		913
 rule	obj-vtable-store		722
-rule	steer-wrapper		787
-rule	type-private-copy		28543
-rule	virt-by-offset		777
-rule	virt-filler		1647
+rule	steer-wrapper		786
+rule	type-private-copy		28518
+rule	virt-by-offset		773
+rule	virt-filler		1644
 cell	00407000	1192	3.0
 cell	00408000	3901	25.3
 cell	00409000	3263	25.0
@@ -548,7 +548,7 @@ cell	0061C000	3058	27.0
 cell	0061D000	4318	11.0
 cell	0061E000	4655	10.0
 cell	0061F000	3252	28.0
-cell	00620000	3661	34.0
+cell	00620000	3661	33.0
 cell	00621000	2683	31.0
 cell	00622000	3435	29.0
 cell	00623000	3819	9.0
@@ -688,7 +688,7 @@ cell	006A8000	3883	18.0
 cell	006A9000	2660	40.0
 cell	006AA000	2566	40.0
 cell	006AB000	4434	23.0
-cell	006AC000	3530	56.0
+cell	006AC000	3530	26.0
 cell	006AD000	3905	69.0
 cell	006AE000	4084	46.0
 cell	006AF000	3882	34.0
@@ -737,7 +737,7 @@ cell	006DA000	3812	41.0
 cell	006DB000	3566	22.0
 cell	006DC000	3915	37.0
 cell	006DD000	8126	28.0
-cell	006DF000	3689	36.0
+cell	006DF000	3689	31.0
 cell	006E0000	3809	85.0
 cell	006E1000	3926	43.0
 cell	006E2000	3675	46.0
@@ -969,7 +969,7 @@ cell	007CD000	4140	51.0
 cell	007CE000	4265	37.0
 cell	007CF000	2882	11.0
 cell	007D0000	2184	24.0
-cell	007D1000	3782	34.0
+cell	007D1000	3782	33.0
 cell	007D2000	3725	31.0
 cell	007D3000	3913	42.0
 cell	007D4000	4025	60.0
@@ -1014,7 +1014,7 @@ cell	007FC000	4119	28.0
 cell	007FD000	3620	32.0
 cell	007FE000	3597	59.0
 cell	007FF000	4179	65.0
-cell	00800000	3366	47.0
+cell	00800000	3366	46.0
 cell	00801000	3306	102.0
 cell	00802000	2797	34.0
 cell	00803000	3695	20.0
@@ -1023,7 +1023,7 @@ cell	00805000	1639	26.0
 cell	00806000	7823	33.0
 cell	00808000	2452	32.0
 cell	00809000	3349	70.0
-cell	0080A000	3933	38.0
+cell	0080A000	3933	37.0
 cell	0080B000	3684	80.0
 cell	0080C000	3831	135.0
 cell	0080D000	3669	59.0

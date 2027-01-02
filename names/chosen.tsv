@@ -6369,3 +6369,13 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	006BFC40	cSC4Lot_006BFC40::UpdateZoneType	cSC4Lot::UpdateZoneType	cSC4Lot::UpdateZoneType	both Mac pairings	certain	0.980	4.cf51.3
 2027-01-02	006C2050	cThing_006C2050::Get	cSC4Lot::AsTrafficSource	cSCResExemplarCohort::AsISCPropertyHolder	both Mac pairings, something against	open		4.cf51.3
 2027-01-02	006C22D0	cSC4Lot_006C22D0::GetSourceCells	cSC4Lot::GetSourceCells		nothing	none		4.cf51.3
+2027-01-02	006AC7C0	G1519S_006AC7C0_006AC7C0::SetFlag	cSC4FirePlaneDispatchSource::ReturnDispatchToStation	cSC4FirePlaneDispatchSource::ReturnDispatchToStation	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006AC860	FUN_006ac860	cSC4FirePlaneDispatchSource::Shutdown	cSC4PoliceHelicopterDispatchSource::Shutdown	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	006AC930	G67_006AC930::F	cSC4FirePlaneDispatchSource::Write	cSC4FirePlaneDispatchSource::Write	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006ACA00	cDispatchSource_006ACA00::DispatchNext	cSC4FirePlaneDispatchSource::DispatchFromStation	cSC4FirePlaneDispatchSource::DispatchFromStation	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	006ACAC0	FUN_006acac0_006ACAC0	cSC4FirePlaneDispatchSource::DoDispatchActivated	cSC4FirePlaneDispatchSource::DoDispatchActivated	archive pair of a later round	open	0.544	4.cf51.3
+2027-01-02	006ACAF0	G96P_006F5A40_006ACAF0_005E06D0::End_006ACAF0	cSC4FirePlaneDispatchSource::DoDispatchEnd	cSC4FirePlaneDispatchSource::DoDispatchEnd	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	006ACB30	G45H::F	cSC4FirePlaneDispatchSource::GetDispatchAutomataProperties	cSC4FirePlaneDispatchSource::GetDispatchAutomataProperties	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	006ACBB0	cSC4FirePlaneDispatchSource_006ACBB0::DoOccupantInserted	cSC4FirePlaneDispatchSource::DoOccupantInserted	cSC4FirePlaneDispatchSource::DoOccupantInserted	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006DF8C0	FUN_006df8c0_006DF8C0	cSC4FirePlaneDispatchSource::Init	cSC4PoliceHelicopterDispatchSource::Init	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	006DFAF0	G36R::Rel	cSC4FirePlaneDispatchSource::Release	cSC4FirePlaneDispatchSource::Release	64-bit Mac pair, other name proposed	open		4.cf51.3

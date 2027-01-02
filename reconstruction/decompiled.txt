@@ -13917,7 +13917,7 @@
 004B6400 42 text  # ?Dtor@G36T2@@QAEXXZ  src/game/_unsorted/GM36_0041BE50_M.cpp
 006647A0 42 text  # ?Dtor@G36T3@@QAEXXZ  src/game/_unsorted/GM36_0041BE50_M.cpp
 00447320 26 text  # ?G36_00447320@@YAXPAUG36E12@@0H@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM36_00447320_M.cpp
-006DFAF0 25 text  # ?Rel@G36R@@QAEHXZ  src/game/cSC4PoliceHelicopterDispatchSource/GM36_00447320_M.cpp
+006DFAF0 25 text  # ?Release@cSC4FirePlaneDispatchSource@@UAEIXZ  src/game/cSC4PoliceHelicopterDispatchSource/GM36_00447320_M.cpp
 004698B0 3E text  # ?Find@G36L@@QAEPAUG36Obj@@H@Z  src/game/_unsorted/GM36_004698B0_M.cpp
 004DE720 33 text  # ?Clear@G36T@@QAEXXZ  src/game/_unsorted/GM36_004698B0_M.cpp
 00518B20 5C text  # ?G36_00518B20@@YAXPAUG36El@@0@Z  src/game/cSC4AutomataControllerManager/GM36_00518B20_M.cpp
@@ -14082,7 +14082,7 @@
 00619680 1E text  # ?F@G42R@@QAEXXZ  src/game/_unsorted/GM42_00619680_M.cpp
 00667A60 28 text  # ?F@G42It@@QAEXXZ  src/game/_unsorted/GM42_00667A60_M.cpp
 006DFAC0 27 text  # ?GetDispatchAutomataProperties@cSC4PoliceHelicopterDispatchSource_006DFAC0@@QAE_NIPAI00I@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM42_006DFAC0_M.cpp
-006DFB20 3F text  # ?GetMaxPossibleDispatchCount@G42G@@QAEHXZ  src/game/cSC4PoliceHelicopterDispatchSource/GM42_006DFB20_M.cpp
+006DFB20 3F text  # ?GetMaxPossibleDispatchCount@cSC4FirePlaneDispatchSource@@UAEIXZ  src/game/cSC4PoliceHelicopterDispatchSource/GM42_006DFB20_M.cpp
 006E3190 7 text  # ?GetGarbageScalingFactor@cSC4PollutionSimulator@@UAEMXZ  src/game/cSC4PollutionSimulator/GM42_006E3190_M.cpp
 00703FB0 54 text  # ?RemoveAllAgents@G42W@@QAE_NH@Z  src/game/cSC4Simulator/GM42_00703FB0_M.cpp
 00748920 29 text  # ?F@G42Q@@QAEXXZ  src/game/cSTETerrain/GM42_00748920_M.cpp
@@ -14124,7 +14124,7 @@
 0061AEE0 2B text  # ?F@G45Z2@@QAEII@Z  src/game/cSC4NetworkOccupant/GM45_0061AEE0_M.cpp
 00648BF0 44 text  # ?Init@G45P1@@QAE_NH@Z  src/game/_unsorted/GM45_00648BF0_M.cpp
 006759B0 31 text  # ?QueryInterface@G45J@@QAE_NIPAPAX@Z  src/game/_unsorted/GM45_006759B0_M.cpp
-006ACB30 27 text  # ?F@G45H@@QAE_NHPAH00H@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM45_006ACB30_M.cpp
+006ACB30 27 text  # ?GetDispatchAutomataProperties@cSC4FirePlaneDispatchSource@@UAE_NPBVcISC4Occupant@@AAIAAUcGZPersistResourceKey@@1ABUcS3DVector3@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM45_006ACB30_M.cpp
 006E8FB0 13 text  # ?FinalRelease@G45E@@QAEXXZ  src/game/cSC4PortDeveloper/GM45_006E8FB0_M.cpp
 0074C6A0 7 text  # ?MaxAllowedHeight_0074C6A0@@YAMXZ  src/game/_unsorted/GM45_0074C6A0_M.cpp
 0079C7C0 3F text  # ?F@G45K@@QAEXI@Z  src/game/_unsorted/GM45_0079C7C0_M.cpp
@@ -14824,8 +14824,8 @@
 005EFBA0 50 text  # ?F@G67_005EFBA0@@QAE_NPAUG67S_005EFBA0@@@Z  src/game/cSC4PropOccupantBurntBuilding/GM67_005EFBA0_M.cpp
 005F7650 2A text  # ?QueryInterface@G67_005F7650@@QAE_NIPAPAX@Z  src/game/cSC4TextDecalOccupant/GM67_005F7650_M.cpp
 0066A9E0 1B text  # ?GZOnCommand@cSCExemplarResourceView_0066A9E0@@QAE_NIH@Z  src/game/cSCExemplarResourceView/GM67_0066A9E0_M.cpp
-006AC930 3A text  # ?F@G67_006AC930@@QAE_NPAUG67S_006AC930@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM67_006AC930_M.cpp
-006AC970 4C text  # ?Read@G67_006AC970@@QAE_NPAUG67S_006AC970@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM67_006AC970_M.cpp
+006AC930 3A text  # ?Write@cSC4FirePlaneDispatchSource@@UAE_NAAVcIGZOStream@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM67_006AC930_M.cpp
+006AC970 4C text  # ?Read@cSC4FirePlaneDispatchSource@@UAE_NAAVcIGZIStream@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM67_006AC970_M.cpp
 007255C0 2B text  # ?PositionToCell@cSC4WeatherSimulator_007255C0@@QAEXMMPAH0@Z  src/game/cSC4WeatherSimulator/GM67_007255C0_M.cpp
 00472910 2E text  # ?QueryInterface@G69C_00472910@@UAE_NIPAPAX@Z  src/game/cSC4FloraOccupant/GM69_00472910_M.cpp
 0047AB70 2B text  # ?WriteLotData@G69_0047AB70@@QAE_NXZ  src/game/cSC4WinLotConfigurationEditor/GM69_0047AB70_M.cpp
@@ -15312,7 +15312,7 @@
 005C8730 64 text  # ?resize@G94V_005C8730@@QAEXIABUG94E_005C8730@@@Z  src/game/std/GM94_005C8730_M.cpp
 005DC1A0 7A text  # ?SC4WriteRegionalCity@@YA_NHPAUG94S_005DC1A0@@@Z  src/game/_unsorted/GM94_005DC1A0_M.cpp
 006421D0 4B text  # ?Clear@G94C_006421D0@@QAEXXZ  src/game/cSC4NetworkTypeInfo/GM94_006421D0_M.cpp
-006AC710 AC text  # ?GetDispatchesAtStation_006AC710@@YG_NPAUG94H_006AC710@@PAI11@Z  src/game/cSC4FirePlaneDispatchSource/GM94_006AC710_M.cpp
+006AC710 AC text  # ?GetDispatchesAtStation@cSC4FirePlaneDispatchSource@@UAE_NPAVcISC4Occupant@@PAI11@Z  src/game/cSC4FirePlaneDispatchSource/GM94_006AC710_M.cpp
 006E0220 AC text  # ?F006E0220@@YG_NPAUG94H_006E0220@@PAI11@Z  src/game/cSC4PoliceSimulator/GM94_006E0220_M.cpp
 00736100 42 text  # ?DoMessage@G94X_00736100@@QAE_NPAUG94M_00736100@@@Z  src/game/cSTEOverlayManager/GM94_00736100_M.cpp
 007680D0 57 text  # ?RemoveTaxesWindow@G94W_007680D0@@QAEXXZ  src/game/cSC4BudgetUIWinProc/GM94_007680D0_M.cpp
@@ -16138,7 +16138,7 @@
 0061E820 3E text  # ?G76F_006477F0_0061E820@@YAPADXZ  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
 0062EC70 53 text  # ?G63_00705550_0062EC70@@YAXPAPAH0PAX@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
 00647170 24 text  # ?QueryInterface@C70_00652AA0_00647170_005E06D0@@QAE_NIPAPAX@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
-006ACAF0 3B text  # ?End_006ACAF0@G96P_006F5A40_006ACAF0_005E06D0@@QAEXH@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
+006ACAF0 3B text  # ?DoDispatchEnd@cSC4FirePlaneDispatchSource@@UAEXI@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
 006DF9C0 3B text  # ?DoDispatchEnd@G96P_006F5A40_006DF9C0_005E06D0@@QAEXH@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
 006ACFB0 AC text  # ?F006AC710_006ACFB0@@YG_NPAUG94H_006AC710_006ACFB0_005E06D0@@PAI11@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
 006AD190 1F text  # ?ProtectionSetStationAvailabilityFlags@G69_006AD170_006AD190_005E06D0@@QAEXPAUG69_006AD170O_006AD170_006AD190_005E06D0@@I@Z  src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
@@ -16313,7 +16313,7 @@
 006208D0 5D text  # ?Clear@G127_NP_006208D0@@QAEXXZ  src/game/cSC4NetworkPreview/GM127_006208D0_M.cpp
 0064FA10 44 text  # ?G127_Copy_0064FA10@@YAPAUG127_E_0064FA10@@PAU1@00@Z  src/game/cSC4PowerLineTool/GM127_0064FA10_M.cpp
 00695FD0 65 text  # ?PostBuildingTypesUpdatedMessage@cSC4BuildingDevelopmentSimulator@@SAXXZ  src/game/cSC4BuildingDevelopmentSimulator/GM127_00695FD0_M.cpp
-006ACB60 4C text  # ?DoOccupantRemoved@G127_F_006ACB60@@QAEXPAUG127_Occ_006ACB60@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM127_006ACB60_M.cpp
+006ACB60 4C text  # ?DoOccupantRemoved@cSC4FirePlaneDispatchSource@@UAEXPAVcISC4Occupant@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM127_006ACB60_M.cpp
 006B38E0 7C text  # ?GetConstructionInfo@G127_GD_006B38E0@@QAEXPAUG127_Info_006B38E0@@@Z  src/game/cSC4GrowthDeveloper/GM127_006B38E0_M.cpp
 006E30B0 37 text  # ?SetWaterValue@G127_PS_006E30B0@@QAEXIIH@Z  src/game/cSC4PollutionSimulator/GM127_006E30B0_M.cpp
 0076E8E0 C4 text  # ?Hide@G127_W_0076E8E0@@QAEXXZ  src/game/cSC4MySimWinProc/GM127_0076E8E0_M.cpp
@@ -16682,7 +16682,7 @@
 00525430 91 text  # ?Call@G151_B_00525430@@QAEXHH@Z  src/game/cSC4CitySituationManager/GM151_00525430_M.cpp
 005A3EC0 77 text  # ?SerialRead@G151_B_005A3EC0@@QAE_NPAUG151_S_005A3EC0@@PAUG151_Q_005A3EC0@@@Z  src/game/_unsorted/GM151_005A3EC0_M.cpp
 005FFEE0 6B text  # ?F@G151_005FFEE0@@QAE_NII@Z  src/game/_unsorted/GM151_005FFEE0_M.cpp
-006AC550 6E text  # ?QueryInterface@G151_B_006AC550@@UAE_NIPAPAX@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM151_006AC550_M.cpp
+006AC550 6E text  # ?QueryInterface@cSC4FirePlaneDispatchSource@@UAE_NIPAPAX@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM151_006AC550_M.cpp
 006DC8F0 7A text  # ?Removed@G151_B_006DC8F0@@QAEXPAUG151_O_006DC8F0@@@Z  src/game/cSC4PlumbingSimulator/GM151_006DC8F0_M.cpp
 006E30F0 57 text  # ?SetGarbageValue@G151_B_006E30F0@@QAEXIIH@Z  src/game/cSC4PollutionSimulator/GM151_006E30F0_M.cpp
 006F7D00 66 text  # ?RecordHistoryData@cSC4ResidentialSimulator@@QAEXII@Z  src/game/cSC4ResidentialSimulator/GM151_006F7D00_M.cpp
@@ -17574,7 +17574,7 @@
 006C2150 C text  # ?IsInLivableState@cSC4Lot@@UBE_NXZ  src/game/cSC4Lot/GXM_006C2150.CPP
 006D6160 47 text  # ?Get@G65C_006D6160@@QAEMHH@Z  src/game/cSC4PathFinder/GXM_006D6160.CPP
 006DC6C0 D text  # ?GetNumUnwateredBuildings@cThing_006DC6C0@@QAEIXZ  src/game/_unsorted/GXM_006DC6C0.CPP
-006DF760 D text  # ?CanHandleDispatchType@cThing_006DF760@@QAEDI@Z  src/game/cSC4PoliceHelicopterDispatchSource/GXM_006DF760.CPP
+006DF760 D text  # ?CanHandleDispatchType@cSC4FirePlaneDispatchSource@@UAE_NI@Z  src/game/cSC4PoliceHelicopterDispatchSource/GXM_006DF760.CPP
 006E2FF0 C text  # ?IsGarbageUncollected@cThing_006E2FF0@@QAE_NXZ  src/game/cSC4PollutionSimulator/GXM_006E2FF0.CPP
 006E4F30 D text  # ?GetGarbageProducedPrevMonth@cThing_006E4F30@@QBE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F30.CPP
 006E4F40 D text  # ?GetGarbageImportedPrevMonth@cOwner_006E4F40@@QAE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F40.CPP
@@ -21281,7 +21281,7 @@
 00A9674C 10 rdata  # ??_C@_0BA@HHLAOIN@SpeedMultiplier?$AA@  src/game/cSC4AutomataScriptSystem/GM882_0051E4A0_M.cpp
 00A9675C 6 rdata  # ??_C@_05PMCMDMKN@Power?$AA@  src/game/cSC4AutomataScriptSystem/GM882_0051E4A0_M.cpp
 005F8030 13C text  # ?DoMessage@cSC4TextDecalOccupant@@UAE_NPAUcIGZMessage2@@@Z  src/game/cSC4TextDecalOccupant/GM883_005F8030_M.cpp
-006AC5C0 147 text  # ?DoMessage@D881@@UAE_NPAUMsg881@@@Z  src/game/_unsorted/GM881_006AC5C0_M.cpp
+006AC5C0 147 text  # ?DoMessage@cSC4FirePlaneDispatchSource@@UAE_NPAVcIGZMessage2@@@Z  src/game/_unsorted/GM881_006AC5C0_M.cpp
 006D6A00 1D0 text  # ?Insert@VecU8@@QAEXPAEPBE1Ufwd_tag@@@Z  src/game/cSC4PathFinder/GM885_006D6A00_M.cpp
 006110B0 121 text  # ?RemoveOrReplaceOccupant@Mgr6@@QAEDPAUTool6@@PAUOcc@@PA_N@Z  src/game/cSC4NetworkManager/GM889_006110B0_M.cpp
 004F53E0 132 text  # ?Init@cSC4AudioScapeManager@@QAE_NXZ  src/game/cSC4AudioScapeManager/GM886_004F53E0_M.cpp
@@ -22031,7 +22031,7 @@
 00607DA0 129 text  # ?DoOccupantRemoved@Crew845n@@QAEXH@Z  src/game/cSC4NetworkConstructionCrew/GM1167_00607DA0_M.cpp
 00649910 95 text  # ?F@S_9910@@QAEXPAUObj_9910@@_N@Z  src/game/_unsorted/GM1167_00649910_M.cpp
 00655750 F7 text  # ?F361_00655750@@YA_NHHPAPAUO361m@@@Z  src/game/cSC4UndergroundConnectionOccupant/GM1167_00655750_M.cpp
-006AC860 C7 text  # ?FUN_006ac860@@YIDH@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1167_006AC860_M.cpp
+006AC860 C7 text  # ?Shutdown@cSC4FirePlaneDispatchSource@@QAE_NXZ  src/game/cSC4PoliceHelicopterDispatchSource/GM1167_006AC860_M.cpp
 004B8880 F3 text  # ?Fn@F4b8880@@QAE_NPAUO@@@Z  src/game/cSC4ViewInputControlDemolish/GM1168_004B8880_M.cpp
 004BAC30 F2 text  # ?Shutdown@cSC4ViewInputControlEffect_004BAC30@@QAE_NXZ  src/game/cSC4ViewInputControlEffect/GM1168_004BAC30_M.cpp
 00668E20 125 text  # ?Remove@Self@@QAE_NPAUIObj@@_N@Z  src/game/_unsorted/GM1168_00668E20_M.cpp
@@ -22946,7 +22946,7 @@
 00AA4CC8 4 rdata  # ??_7gm1276_C5EFDB0@@6Bgm1276_P0_5EFDB0@@@  src/game/cSC4PropOccupantAutomataController/GM1276_005EFDB0_M.cpp
 00AA4D28 4 rdata  # ??_7gm1276_C5EFDB0@@6B@  src/game/cSC4PropOccupantAutomataController/GM1276_005EFDB0_M.cpp
 005F2F50 E1 text  # ?_M_insert_overflow@?$vector@IU?$gm1276_A_5F2F50@I@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z  src/game/std/GM1276_005F2F50_M.cpp
-006DFB60 C8 text  # ?DispatchFromNearestStation@gm1276_Sim_6DFB60@@QAEPAUgm1276_St_6DFB60@@MMPAH@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1276_006DFB60_M.cpp
+006DFB60 C8 text  # ?DispatchFromNearestStation@cSC4FirePlaneDispatchSource@@UAEPAVcISC4Occupant@@MMPAI@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1276_006DFB60_M.cpp
 007CF670 40 text  # ?FUN_007cf670@@YAXPAUgm1276_Pr_7CF670@@ABU1@@Z  src/game/cSC4ConfigRuleManager/GM1276_007CF670_M.cpp
 004E2A40 51 text  # ?A@C_004E2A40@@QAE_NPAUI_004E2A40@@@Z  src/game/cAmbienceOccupantFilterIsOnFire/GM1278_004E2A40_M.cpp
 005D88A0 58 text  # ?CreateNode@Tree_5D88A0@@QAEPAUNode_5D88A0@@ABUObj_5D88A0@@@Z  src/game/cSC4GlyphTextureManager/GM1278_005D88A0_M.cpp
@@ -24370,7 +24370,7 @@
 004E0830 83 text  # ?Update@G1519O_004E0830_004E0830@@QAE_NXZ  src/game/_unsorted/GM1519_004E0830_MU.cpp
 005D9BA0 82 text  # ??0G1519Rec_005D9BA0_005D9BA0@@QAE@PAUG1519U_005D9BA0_005D9BA0@@IIIG@Z  src/game/_unsorted/GM1519_005D9BA0_MU.cpp
 006189E0 8B text  # ?Update@G1519T_006189E0_006189E0@@QAEHPAUG1519R_006189E0_006189E0@@HH@Z  src/game/_unsorted/GM1519_006189E0_MU.cpp
-006AC7C0 84 text  # ?SetFlag@G1519S_006AC7C0_006AC7C0@@QAE_NPAUG1519O_006AC7C0_006AC7C0@@I@Z  src/game/_unsorted/GM1519_006AC7C0_MU.cpp
+006AC7C0 84 text  # ?ReturnDispatchToStation@cSC4FirePlaneDispatchSource@@QAE_NPAVcISC4Occupant@@I@Z  src/game/_unsorted/GM1519_006AC7C0_MU.cpp
 006C77D0 87 text  # ?SetForceEmptyLotBaseTextures@cSC4LotDeveloper@@UAEX_N@Z  src/game/cSC4LotDeveloper/GM1519_006C77D0_MU.cpp
 006D7820 89 text  # ??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z  src/game/gnu_cxx/GM1519_006D7820_M.cpp
 006DF820 84 text  # ?SetFlag@G1519S_006DF820_006DF820@@QAE_NPAUG1519O_006DF820_006DF820@@I@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1519_006DF820_MU.cpp
@@ -24725,7 +24725,7 @@
 00668010 44 text  # ?create@Tree668_00668010@@QAEPAUNode668_00668010@@ABUVal668_00668010@@@Z  src/game/_unsorted/GM1531_00668010_MU.cpp
 00683770 46 text  # ?Remove@Own683_00683770@@QAEXABUE683_00683770@@@Z  src/game/_unsorted/GM1531_00683770_MU.cpp
 006834D0 11B text  # ??$__find@PAUE683_00683770@@U1@@_STL@@YAPAUE683_00683770@@PAU1@0ABU1@ABUrandom_access_iterator_tag@0@@Z  src/game/_unsorted/GM1531_00683770_MU.cpp
-006AC9C0 3C text  # ?CanDispatch@C6AC_006AC9C0@@QAE_NHHPA_N@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1531_006AC9C0_MU.cpp
+006AC9C0 3C text  # ?CanDispatch@cSC4FirePlaneDispatchSource@@UAE_NMMPA_N@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1531_006AC9C0_MU.cpp
 0073D490 3D text  # ?BrushFnRain@cSTETerrain@@QAE_NHABUtBrushContext@1@@Z  src/game/cSTESurfaceWater/GM1531_0073D490_MU.cpp
 007AD2C0 43 text  # ?erase@List7AD_007AD2C0@@QAE?AULIt7AD_007AD2C0@@U2@0@Z  src/game/_unsorted/GM1531_007AD2C0_MU.cpp
 007B6330 45 text  # ?Set@View7BC_007B6330@@QAEXABUV4_7B6_007B6330@@0@Z  src/game/_unsorted/GM1531_007B6330_MU.cpp
@@ -27250,7 +27250,7 @@
 005E8AA0 31 text  # ?UnsetRemovalFlags@S5E8_005E8A60@@QAEXE@Z  src/game/cSC4Occupant/GM1729_005E8A60_MU.cpp
 005FF120 26 text  # ?Init@H5FF_005FF120@@QAEPAU1@ABU1@@Z  src/game/cSCPropertyHolder/GM1729_005FF120_MU.cpp
 00613920 24 text  # ?F@S1729_00613920_00613920@@QAEXH@Z  src/game/cSC4NetworkManager/GM1729_00613920_MU.cpp
-006ACAC0 21 text  # ?FUN_006acac0_006ACAC0@@YGXIH@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1729_006ACAC0_MU.cpp
+006ACAC0 21 text  # ?DoDispatchActivated@cSC4FirePlaneDispatchSource@@UAEXI_N@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1729_006ACAC0_MU.cpp
 006D6000 24 text  # ?F_006D6000@@YAEHHHH@Z  src/game/cSC4PathFinder/GM1729_006D6000_MU.cpp
 006E2E70 25 text  # ?GetIncineratorUsedCapacity_006E2E70@@YG_NPAUG1729O_6E2E70_006E2E70@@PAPAX@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
 006E2EA0 25 text  # ?GetWasteToEnergyUsedCapacity_006E2EA0@@YG_NPAUG1729O_6E2E70_006E2E70@@PAPAX@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
@@ -27639,7 +27639,7 @@
 0060C930 2D text  # ??0G1725A_60C930_0060C930@@QAE@XZ  src/game/BoundaryIterator/GM1725_0060C930_MU.cpp
 0062BEF0 2D text  # ?G1725Destroy_62BEF0_0062BEF0@@YAXPAUG1725E_62BEF0_0062BEF0@@0@Z  src/game/_unsorted/GM1725_0062BEF0_MU.cpp
 00680910 8 text  # ?ErrorString@G36A1_00680910@@QAEXXZ  src/o1/_unsorted/GM1725_00680910_MU.cpp
-006E0010 19 text  # ?GetStations@G1725T_6E0010_006E0010@@QAE_NH@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1725_006E0010_MU.cpp
+006E0010 19 text  # ?GetStations@cSC4FirePlaneDispatchSource@@UAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1725_006E0010_MU.cpp
 006E3160 29 text  # ?GetBuildingGarbageCapacity_006E3160@@YGIPAUG1725O_6E3160_006E3160@@@Z  src/game/cSC4PollutionSimulator/GM1725_006E3160_MU.cpp
 006F7D70 29 text  # ?GetAutoBudget_006F7D70@@YG_NPAUG1725O_6F7D70_006F7D70@@@Z  src/game/cSC4ResidentialSimulator/GM1725_006F7D70_MU.cpp
 007BFFA0 1C text  # ??$__gcd@H@_STL@@YAHHH@Z  src/game/std/GM1725_007BFFA0_M.cpp
@@ -29230,7 +29230,7 @@
 008571D0 FA text  # ?FUN_008571d0_008571D0@@YAXPAIHUSurf_857_008571D0@@UR4_857_008571D0@@US6_857_008571D0@@UP6_857_008571D0@@@Z  src/game/_unsorted/SUB12071742_008571D0_MU.cpp
 008593F0 E7 text  # ?FUN_008593f0_008593F0@@YAXPAIHUSF_008593F0_008593F0@@HHIIHHIIIIHUAK_008593F0_008593F0@@@Z  src/game/_unsorted/SUB12071742_008593F0_MU.cpp
 0048CA40 9B text  # ?Expand@G145_0048CA40_0048CA40@@QAEXPAHH@Z  src/game/cSC4ModelBackgroundLoader/SUB12072141_0048CA40_MU.cpp
-006DF8C0 A7 text  # ?FUN_006df8c0_006DF8C0@@YIDPAUThing_006DF8C0@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/SUB12072141_006DF8C0_MU.cpp
+006DF8C0 A7 text  # ?Init@cSC4FirePlaneDispatchSource@@QAE_NXZ  src/game/cSC4PoliceHelicopterDispatchSource/SUB12072141_006DF8C0_MU.cpp
 00818140 9B text  # ?F@G168_00818140_00818140@@QAE_NPAH0@Z  src/game/HTTPMessage/SUB12072141_00818140_MU.cpp
 00431320 43 text  # ??0C431_00431320@@QAE@XZ  src/game/cSC4MySimDispatch/SUB12081157_00431320_MU.cpp
 0046A4E0 2B text  # ?EndDispatchTool@G21D_0046A4E0@@QAE_NH@Z  src/game/cSC4DispatchManager/SUB12081157_0046A4E0_MU.cpp
@@ -32970,7 +32970,7 @@
 00994B5B 19D text  # ?GZPaint@cGZWinIMEComposition_00994B5B@@UAE_NXZ  src/o1/cGZWinIMEComposition/SUB12220616_00994B5B_MU.cpp
 0099A96E 310 text  # ?create_title_bar@cGZWinGen_0099A96E@@QAE_NXZ  src/o1/cGZWinGen/SUB12220616_0099A96E_MU.cpp
 009C4ED7 19C text  # ?paint_btns_image@cGZWinSpinner@@QAEXH@Z  src/o1/cGZWinSpinner/SUB12220616_009C4ED7_MU.cpp
-006ACBB0 245 text  # ?DoOccupantInserted@cSC4FirePlaneDispatchSource_006ACBB0@@QAEXPAUObj_006ACBB0@@@Z  src/game/_unsorted/SUB12221223_006ACBB0_MU.cpp
+006ACBB0 245 text  # ?DoOccupantInserted@cSC4FirePlaneDispatchSource@@UAEXPAVcISC4Occupant@@@Z  src/game/_unsorted/SUB12221223_006ACBB0_MU.cpp
 006DFD20 245 text  # ?F@S@@QAEXPAUObj_006DFD20@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/SUB12221223_006DFD20_MU.cpp
 008D319B 198 text  # ?DoEvent@cRZRadio@@UAE_NPAVcISnd5B523BA4@@@Z  src/o1/cRZRadio/SUB12221223_008D319B_MU.cpp
 004D89D0 EA text  # ?OnKeyDown@cSC4ViewInputControlSignTool_004D89D0@@QAE_NIUMK_004D89D0@@@Z  src/game/cSC4ViewInputControlSignTool/SUB12221900_004D89D0_MU.cpp
@@ -40650,7 +40650,7 @@
 00678FF0 88 text  # ?Clear@cOwner_00678FF0@@QAEXXZ  src/game/nSCRes/PRM_00678FF0_M.cpp
 00679E00 43 text  # ?PrintDouble_00679E00@@YAXNAAVcTextTarget_00679E00@@@Z  src/game/nSCRes/GM95_00679E00_M.cpp
 00693D30 B6 text  # ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUtValue_00693D30@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@Z  src/game/_unsorted/GM941_00693D30_M.cpp
-006ACA00 B6 text  # ?DispatchNext@cDispatchSource_006ACA00@@QAE_NPAVcIOccupant_006ACA00@@AAI@Z  src/game/cBits/GM1147_006ACA00_M.cpp
+006ACA00 B6 text  # ?DispatchFromStation@cSC4FirePlaneDispatchSource@@UAE_NPAVcISC4Occupant@@PAI@Z  src/game/cBits/GM1147_006ACA00_M.cpp
 006DBFC0 89 text  # ?GetWaterProducerConditionPercent@cSC4PlumbingSimulator_006DBFC0@@QAE_NPAVcIOccupant_006DBFC0@@AAM@Z  src/game/cSC4PlumbingSimulator/PRM_006DBFC0_M.cpp
 006DFA00 B6 text  # ?DispatchFromStation@cSC4PoliceHelicopterDispatchSource_006DFA00@@QAE_NPAVcIOccupant_006DFA00@@AAI@Z  src/game/cSC4PoliceHelicopterDispatchSource/MB_006DFA00_MUU.cpp
 006F28F0 77 text  # ?erase@?$hashtable@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@U?$_Const_traits@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$list@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@@2@@Z  src/game/cSC4PropDeveloper/PRM_006F28F0_M.cpp
@@ -42305,3 +42305,6 @@
 0079E600 378 text  # ?DrawRotatedBuffer@@YAXPAVcIGZBuffer@@0HHI@Z  src/game/cSC4WinMapView/SUB01012321_0079E600_M.cpp
 008E0100 4D0 text  # ?Flush@cTriangleQueue@@QAEXXZ  src/game/cTriangleQueue/SUB01012354_008E0100_MU.cpp
 005BEC20 E94 text  # ?SetTransforms@cTransformedEffect_005BEC20@@UAEXABUcS3DTransform@@0@Z  src/game/_unsorted/SUB01020104_005BEC20_MU.cpp
+00A5D570 1530 text  # _QuantizeEndPoints  src/icl/_unsorted/SUB01020657_00A5D570_M.CPP
+00BB0640 19A0 bss  # value_9  src/icl/_unsorted/SUB01020657_00A5D570_M.CPP
+00BBEA40 C0 data1  # _2il0floatpacket.11  src/icl/_unsorted/SUB01020657_00A5D570_M.CPP

@@ -1,5 +1,3 @@
-"/alternatename:?Fin_008EBA60@H_CDE0_0050CDE0@@QAEXXZ=?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ"
-"/alternatename:?Fin_0090E8A6@G218Out_0067E0B0@@QAEJXZ=?Trim@cRZString@@QAEXXZ"
 "/alternatename:?FinalInsertionSort_6a7f90_006A8F40@@YAXPAI0UCmp_6A8_006A8F40@@@Z=??$__final_insertion_sort@PAKUcRankLess@@@_STL@@YAXPAK0UcRankLess@@@Z"
 "/alternatename:?FinalRelease@cGZCanvasW32@@UAEIXZ=?Stop98B850@CanvasA@@QAEIXZ"
 "/alternatename:?FinalRelease@cGZWinFileBrowser@@UAEXXZ=?SelfDestroy@cGZWinF2@@QAEXXZ"
@@ -522,3 +520,4 @@
 "/alternatename:?Fn937CB7@cHldacD5@@QAEXXZ=?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessC@@V?$allocator@I@2@@_STL@@QAEXXZ"
 "/alternatename:?Fn937CE0@cHldb8D5@@QAEXXZ=?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessD@@V?$allocator@I@2@@_STL@@QAEXXZ"
 "/alternatename:?Fn938263@cHld84D5@@QAEXXZ=?clear@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessB@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ"
+"/alternatename:?Fn93828C@cHldc4D5@@QAEXXZ=?clear@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessC@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ"

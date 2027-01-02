@@ -1243,3 +1243,5 @@ date	functions	old	new	original	grade	version
 2027-01-02	006C2150	cThing_006C2150	cSC4Lot	cSC4Lot	certain	4.cf51.3
 2027-01-02	006C2160	H5	cSC4Lot	cSC4Lot	certain	4.cf51.3
 2027-01-02	006C21B0	G14Lot	cSC4Lot	cSC4Lot	certain	4.cf51.3
+2027-01-02	006AC970	G67_006AC970	cSC4FirePlaneDispatchSource	cSC4FirePlaneDispatchSource	certain	4.cf51.3
+2027-01-02	006ACBB0	cSC4FirePlaneDispatchSource_006ACBB0	cSC4FirePlaneDispatchSource	cSC4FirePlaneDispatchSource	certain	4.cf51.3

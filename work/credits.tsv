@@ -5855,6 +5855,9 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A5BDF0	1	alfrothull	claude-opus-5-6	match	00A5BDF0	file	SUB12280105_00A5BDF0_M.cpp		
 00A5BFC0	1	noratheexplora	Claude Opus 5.6	match	00A5BFC0	file	SUB12311146_00A5BFC0_MU.cpp		f21099570b71
 00A5C670	1	noratheexplora	Claude Opus 5.6	match	00A5C670	file	SUB12311146_00A5C670_MU.cpp		2b3e66d719dd
+00A5D570	1	alfrothull	claude-opus-5-6	match	00A5D570	file	SUB01020657_00A5D570_M.CPP		
+00A5D570	2	68656c6c	claude-opus-5-6	match	00A5D570	file	SUB01020657_00A5D570_M.CPP		
+00A5D570	3	noratheexplora	Claude Opus 5.6	match	00A5D570	file	SUB01020657_00A5D570_M.CPP		19c9de30d0a1
 00A5EAA0	1	alfrothull	claude-opus-5-6	match	00A5EAA0	file	SUB12280105_00A5EAA0_MU.cpp		
 00A5F2E0	1	alfrothull	claude-opus-5-6	match	00A5F2E0	file	SUB12280105_00A5F2E0_M.cpp		
 00A61390	1	alfrothull	claude-opus-5-6	match	00A61390	file	SUB12280105_00A61390_M.cpp		

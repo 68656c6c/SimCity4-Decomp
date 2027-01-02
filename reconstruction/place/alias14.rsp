@@ -1,3 +1,6 @@
+"/alternatename:?Ctor_005D9F00@G136R_007456D0@@QAEPAU1@HIIHH@Z=?Ctor_005D9F00@G334L_005D9F00@@QAEPAU1@PAUG334S_005D9F00@@IIHH@Z"
+"/alternatename:?Ctor_005E05B0@G103N_N_005E0820@@QAEXXZ=??0G1271_L5E0@@QAE@XZ"
+"/alternatename:?Ctor_005EC370@G128P_005E91C0@@QAEPAU1@XZ=?m@V_005EC370@@QAEHXZ"
 "/alternatename:?Ctor_005EFDB0@G103N_N_005F0490@@QAEPAU1@XZ=??0gm1276_C5EFDB0@@QAE@XZ"
 "/alternatename:?Ctor_005F41F0@G110T_007C2390@@QAEPAU1@MM@Z=??0G115Q_005F41F0_005F41F0@@QAE@MM@Z"
 "/alternatename:?Ctor_005F9320@G78O_007E6E00@@QAEXHHHH@Z=?FUN_005f9320@@YIPAEPAEHIIII@Z"
@@ -852,6 +855,3 @@
 "/alternatename:?DoGetRecordSize@cPersistMgr@@UAEHABUcGZPersistResourceKey@@@Z=?DoGetRecordSize@tMgr@@QAEIABUcGZPersistResourceKey@@@Z"
 "/alternatename:?DoHilighted_00494B30@cSC4ModelMaker_00494B30@@QAEXPAUOcc_00494B30@@HH@Z=?FUN_00493a00@MM_00493A00@@QAEXPAUOcc_00493A00@@II@Z"
 "/alternatename:?DoHitTest@cSC4WinLotConfigurationEditor@@QAEHHHIAAPAUcSC4LotConfigurationObject@@@Z=?DoHitTest@cIGZWin@@QAEHHHIPAPAUcLotObject@@@Z"
-"/alternatename:?DoIdle@Dev_006B7030@@QAEXH@Z=?DoIdle@cSC4GrowthDeveloper_006B5F20@@QAEXH@Z"
-"/alternatename:?DoIdle@Sim_006DF570@@QAEDH@Z=?DoIdle@cSC4PlumbingSimulator@@QAE_NH@Z"
-"/alternatename:?DoIdle@cSC4AuraSimulator_0068FA60@@AAEXI@Z=?DoIdle@cSC4AuraSimulator_0068F190@@QAEXI@Z"
