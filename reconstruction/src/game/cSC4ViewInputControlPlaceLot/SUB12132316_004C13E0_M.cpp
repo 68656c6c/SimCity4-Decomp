@@ -34,6 +34,7 @@ struct G9PL { void Init_005FB1D0(); int FUN_004beef0(int); int DoUserBuildingTyp
 __forceinline void AssignAR(int **d, int *p) { *d = p; if (*d) VC0(*d,1); }
 __forceinline void AssignAR2(int **d, int *p) { *d = p; VC0(*d,1); }
 #include <vector>
+#include "SC4MessageIDs.h"
 typedef std::vector<int> VecP;
 __forceinline int *ReleasePP(int **pp) { if (*pp) { int *t = *pp; *pp = 0; VC0(t,2); } return (int *)pp; }
 #pragma code_seg(".text$004C13E0")
@@ -49,11 +50,11 @@ char __fastcall Init(int *self)
         if (ms != 0)
         {
             int *t = self + 10;
-            VC2(ms,5,t,0x277a9364);
-            VC2(ms,5,t,0x99ef1142);
-            VC2(ms,5,t,0x99ef1143);
+            VC2(ms,5,t,kSC4MessageToggleTerrainGridDisplay);
+            VC2(ms,5,t,kSC4MessageInsertOccupant);
+            VC2(ms,5,t,kSC4MessageRemoveOccupant);
             VC2(ms,5,t,0x49d5b83f);
-            VC2(ms,5,t,0xa6b79602);
+            VC2(ms,5,t,kSC4MessageViewZRChange3);
             VC2(ms,5,t,0xc9f775bb);
         }
         if (self[0x13] == 0)

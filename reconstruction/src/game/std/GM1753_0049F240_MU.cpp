@@ -1,5 +1,6 @@
 #include <list>
 #include <algorithm>
+#include "SC4MessageIDs.h"
 struct Ob_0049F240 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void f4(); virtual void vfn_0x14(); virtual int f6();
     virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
@@ -59,7 +60,7 @@ char C49_0049F240::RemoveOccupant(Ob_0049F240* o, char flag, unsigned a)
             lk->Unlock();
             if (ok)
             {
-                o->f15(0x99ef1143, a);
+                o->f15(kSC4MessageRemoveOccupant, a);
                 o->f31(1);
                 o->Release();
             }

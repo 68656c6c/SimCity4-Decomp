@@ -5,6 +5,7 @@
 #include "cISC4LightingManager.h"
 #include "cISTETerrain.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D6540(n) SLOT_(n)
 #define SLOT4_007D6540(n) SLOT_007D6540(n##0) SLOT_007D6540(n##4) SLOT_007D6540(n##8) SLOT_007D6540(n##c)
@@ -158,7 +159,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x6a3b0afd:
+	case kSC4MessageLongTerrainOperationEnd:
 		deferUpdates = false;
 		if (enabled && dirtyArea.left <= dirtyArea.right && terrainView->IsReady())
 		{
@@ -172,7 +173,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 			}
 		}
 		break;
-	case 0x2b96b3ea:
+	case kSC4MessagePostAppServicesInit:
 		terrainView = gTerrainView_007D6540;
 		if (terrainView)
 			deferUpdates = false;
@@ -189,7 +190,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		shades.resize(heights.size());
 		Update_007D6540(gViewState_007D6540->zoom, gViewState_007D6540->rotation);
 		break;
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 		if (terrainView && enabled)
 		{
 			SC4Rect<int32_t> area;
@@ -210,13 +211,13 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 			}
 		}
 		break;
-	case 0xa6b79601:
+	case kSC4MessageViewZRChange2:
 	{
 		sZoomRotation_007D6540 *view = message->GetData();
 		Update_007D6540(view->zoom, view->rotation);
 		break;
 	}
-	case 0xea3b0af1:
+	case kSC4MessageLongTerrainOperationBegin:
 		deferUpdates = true;
 		dirtyArea.Set((int)vertexCountX, (int)vertexCountZ, 0, 0);
 		break;

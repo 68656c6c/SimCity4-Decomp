@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned bool undefined;
 typedef int code(...); typedef int bool32;
@@ -183,9 +184,9 @@ void cSC4MySim_00428C20::Shutdown()
         {
             i2 = 0;
         }
-        VC2(pi1,6,i2,0xb6f3e27);
+        VC2(pi1,6,i2,kSC4MessageMySim_DebugPrintMySimsInfo);
         i2 = self != 0 ? &unknown_0x008 : 0;
-        VC2(pi1,6,i2,0xab6f3e2d);
+        VC2(pi1,6,i2,kSC4MessageMySim_DebugPrintMySimChangeJob);
         if (self != 0)
         {
             i2 = &unknown_0x008;
@@ -194,7 +195,7 @@ void cSC4MySim_00428C20::Shutdown()
         {
             i2 = 0;
         }
-        VC2(pi1,6,i2,0x4b6f3ebf);
+        VC2(pi1,6,i2,kSC4MessageMySim_DebugPrintMySimChangeHouse);
         if (!(self == 0))
         {
             i2 = &unknown_0x008;
@@ -203,7 +204,7 @@ void cSC4MySim_00428C20::Shutdown()
         {
             i2 = 0;
         }
-        VC2(pi1,6,i2,0xbb04126);
+        VC2(pi1,6,i2,kSC4MessageMySim_DebugPrintMySimDispatch);
         if (self != 0)
         {
             i2 = &unknown_0x008;
@@ -214,7 +215,7 @@ void cSC4MySim_00428C20::Shutdown()
         }
         VC2(pi1,6,i2,0x4bc42c48);
         i2 = self != 0 ? &unknown_0x008 : 0;
-        VC2(pi1,6,i2,0x26d31ec1);
+        VC2(pi1,6,i2,kSC4MessagePostCityInit);
         initialized = false;
     }
     pi1 = unknown_0x1ec;

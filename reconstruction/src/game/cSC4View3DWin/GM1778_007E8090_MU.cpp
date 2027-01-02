@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct G1778Msg_007E8090_007E8090 : cIGZUnknown {
 	virtual void s3_007E8090(); virtual void s4_007E8090();
 	virtual void SetType(uint32_t t); // 0x14
@@ -40,7 +41,7 @@ void __stdcall SendViewInputControlChangeMessage(uint32_t a, cIGZUnknown *b)
 	if (ms) {
 		G1778MsgImpl_007E8090_007E8090 *m = new G1778MsgImpl_007E8090_007E8090;
 		if (m) m->AddRef();
-		m->SetType(0x9c8b8ea);
+		m->SetType(kSC4MessageChangeInputControl);
 		m->SetA(a);
 		m->SetB(a);
 		m->SetObj(b);

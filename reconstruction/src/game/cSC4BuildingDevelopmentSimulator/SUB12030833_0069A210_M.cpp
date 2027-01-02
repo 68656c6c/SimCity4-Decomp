@@ -15,6 +15,7 @@
 #include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
 #include "cSC4BuildingDevelopmentSimulator.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZCheatCodeManager *gCheatCodeManager;                // 0x00B43CAC
 extern cIGZCommandServer *DAT_00b43cb0_007F4690;   // the command server
@@ -48,9 +49,9 @@ bool cSC4BuildingDevelopmentSimulator::Shutdown()
 		if (messageServer)
 		{
 			messageServer->RemoveNotification(this, 0xe8bda2e7);
-			messageServer->RemoveNotification(this, 0x278e6003);
-			messageServer->RemoveNotification(this, 0x99ef1142);
-			messageServer->RemoveNotification(this, 0x99ef1143);
+			messageServer->RemoveNotification(this, kSC4MessageTerrainHeightsChanged);
+			messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+			messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
 			messageServer->RemoveNotification(this, 0x0b99ae81);
 			DAT_00b43cb0_007F4690->UnregisterCommand(0x0b99ae81);
 			messageServer->Release();

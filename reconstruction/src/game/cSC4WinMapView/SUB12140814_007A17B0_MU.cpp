@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct A1Atm_007A17B0 { virtual void s0_007A17B0(); virtual void s1(); virtual void s2(); virtual void s3_007A17B0(); virtual void s4_007A17B0(); virtual void s5_007A17B0(); virtual void s6_007A17B0(); virtual void s7_007A17B0(); virtual void f(void *, int); };
 struct A1Lis_007A17B0 { virtual void s0_007A17B0(); virtual void s1(); virtual void s2(); virtual void s3_007A17B0(); virtual void s4_007A17B0(); virtual void f(void *, unsigned long); };
 A1Atm_007A17B0 *FUN_00602600_007A17B0();
@@ -6,7 +7,7 @@ extern const unsigned long DAT_00ab7df0_007A17B0;
 extern const unsigned long DAT_00ab7df4_007A17B0;
 extern const unsigned long DAT_00ab7df8_007A17B0;
 extern const unsigned long DAT_00ab7dfc_007A17B0;
-static const unsigned long DAT_00ab7dec = 0x86ad10ee;
+static const unsigned long DAT_00ab7dec = kSC4MessageAnimationTick;
 struct A1Vec_007A17B0 {
     unsigned long *b, *e, *c;
     void FUN_007ebd30(const unsigned long &);

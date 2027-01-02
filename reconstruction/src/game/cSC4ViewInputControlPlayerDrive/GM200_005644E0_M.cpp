@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G200_O_005644E0 {
     virtual void a0();
     virtual void AddRef();
@@ -27,7 +28,7 @@ void G200_B_005644E0::SendCallbackMessage(int a, int b)
         void *m = G200_New_009133DA(0x2c);
         G200_O_005644E0 *o = m ? ((G200_M_005644E0 *)m)->Ctor_009134D6() : 0;
         o->AddRef();
-        o->M14(0xbb324bd);
+        o->M14(kSC4MessagePlayerDriveControlCallback);
         o->M30(this);
         o->M40(a);
         o->M54(b);

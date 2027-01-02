@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned unsigned uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -264,7 +265,7 @@ void Scr::InitApplicationServices()
                 {
                     m1->AddRef();
                 }
-                m1->s5(0x2b96b3ea);
+                m1->s5(kSC4MessagePostAppServicesInit);
                 sk->s4(m1, 0);
                 Msg* m2;
                 m = FUN_009133da(0x2c);
@@ -280,7 +281,7 @@ void Scr::InitApplicationServices()
                 {
                     m2->AddRef();
                 }
-                m2->s5(0xab96b05f);
+                m2->s5(kSC4MessagePostAppServicesInitComplete);
                 sk->s4(m2, 0);
                 m2->Release();
                 m1->Release();

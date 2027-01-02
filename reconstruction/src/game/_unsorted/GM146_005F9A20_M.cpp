@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G146B_005F9A20 { virtual void a0(); virtual void AddRef(); virtual void Release(); };
 struct G146M_005F9A20 { G146B_005F9A20 *C(); };
 struct G146O_005F9A20 {
@@ -46,7 +47,7 @@ void SC4SendProgressMessage(int p1, int p2)
     G146B_005F9A20 *b = h ? ((G146X_005F9A20 *)h)->Ctor_0040AE00(p2) : 0;
     b->AddRef();
     o->AddRef();
-    o->M14(0x4a44667f);
+    o->M14(kSC4MessageProgressMessage);
     o->M78(b);
     o->M2c(p1);
     DAT_00b43ccc->Reg(o);

@@ -3,6 +3,7 @@
 #include <vector>
 #include "cRZCriticalSection.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 // An entry is the occupant_0049EF60's address; bit 0 is set when the occupant_0049EF60 covers a single cell.
 typedef std::list<unsigned int> CellOccupantList_0049EF60;
@@ -106,7 +107,7 @@ bool cOccupantGrid_0049EF60::InsertOccupant(cISC4Occupant *occupant_0049EF60, un
 		if (added)
 		{
 			occupant_0049EF60->SetFlag(1);
-			occupant_0049EF60->PostOccupantMessage(0x99ef1142, messageData);
+			occupant_0049EF60->PostOccupantMessage(kSC4MessageInsertOccupant, messageData);
 		}
 		else
 			occupant_0049EF60->Release();

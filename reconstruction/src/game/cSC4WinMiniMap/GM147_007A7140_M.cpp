@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G147S_007A7140 {
 	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
 	virtual void Reg(void *obj, unsigned id);
@@ -19,8 +20,8 @@ void G147T_007A7140::HookOccupantMessages()
 	if (!hooked && on) {
 		G147S_007A7140 *p = DAT_00b43ccc;
 		if (flags & 2) {
-			p->Reg(&o, 0x99ef1142);
-			p->Reg(&o, 0x99ef1143);
+			p->Reg(&o, kSC4MessageInsertOccupant);
+			p->Reg(&o, kSC4MessageRemoveOccupant);
 		}
 		hooked = 1;
 	}

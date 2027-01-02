@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct G96S_00702430 {
     char pad_u1[0x3c]; int speed; char pad_u2[8]; cRZTimer t; char pad_0x4c[0x80 - 0x4c - 0x17];
     int f80; int f84; char pad_0x88[0xfc - 0x88]; int tab[3];
@@ -17,6 +18,6 @@ void G96S_00702430::DoSetSimSpeed(int s)
     speed = s;
     f80 = tab[s];
     t.Restart();
-    Send(0x4a7fb7e9, speed, 0, 0);
+    Send(kSC4MessageSimSpeedChange, speed, 0, 0);
 }
 #pragma code_seg()

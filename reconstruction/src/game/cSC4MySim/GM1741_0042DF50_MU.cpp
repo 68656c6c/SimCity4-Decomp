@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4MySim.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -30,7 +31,7 @@ bool cSC4MySim::DeleteFromGame()
 	cRZMessage2Standard *msg = new cRZMessage2Standard;
 	if (msg)
 		msg->AddRef();
-	msg->SetType(0xAA25827C);
+	msg->SetType(kSC4MessageMySims_MySimsChanged);
 	gMessageServer->MessageSend(msg);
 	msg->Release();
 	return true;

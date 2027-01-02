@@ -4,6 +4,7 @@
 #include "cISC4PropManager.h"
 
 #include <vector>
+#include "SC4MessageIDs.h"
 
 void *__cdecl AllocateObject_004BE180(uint32_t size);              // 0x005E55E0
 void __cdecl FreeObject_004BE180(void *object);                    // 0x005E5620
@@ -136,7 +137,7 @@ void cSC4ViewInputControlPlaceObject_004BE180::SetPropOccupantDrawAttributes(con
 			if (objectOrientation != mObject->GetOrientation())
 			{
 				mObject->SetOrientation(objectOrientation);
-				objectOccupant->PostOccupantMessage(0x99ef1145, 0);
+				objectOccupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 			}
 			render->MoveOccupant(objectOccupant, 1);
 		}
@@ -205,7 +206,7 @@ void cSC4ViewInputControlPlaceObject_004BE180::SetPropOccupantDrawAttributes(con
 				if (orientation != object->GetOrientation())
 				{
 					object->SetOrientation(orientation);
-					occupant->PostOccupantMessage(0x99ef1145, 0);
+					occupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 				}
 				render->MoveOccupant(occupant, 1);
 			}

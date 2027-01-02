@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -99,7 +100,7 @@ void Dev_006C8E10::LightBuildingAndProps(IOcc_006C8E10 *occ, int p2)
                     IQ_006C8E10 *q = o->s6()->s9(0x4a9f188b);
                     if ((q) && (*q->s5()->s63()))
                     {
-                        o->s15(0x9d8e0b6, 0);
+                        o->s15(kSC4MessageBuildingVisualStateChange, 0);
                     }
                     o->Release();
                 }

@@ -1,5 +1,6 @@
 #include "cRZTimer.h"
 #include "cRZAutoRefCount.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2_0042D150 : public cIGZUnknown {
 public:
@@ -227,7 +228,7 @@ public:
 bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
 {
     switch (message->GetType()) {
-    case 0x0bb04126:
+    case kSC4MessageMySim_DebugPrintMySimDispatch:
         if (vfn_0x50_0042D150()) {
             cSC4MySimInputControlDispatch_0042D150 *control = new cSC4MySimInputControlDispatch_0042D150(this);
             if (control->Init()) {
@@ -235,10 +236,10 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
             }
         }
         break;
-    case 0x0b6f3e27:
+    case kSC4MessageMySim_DebugPrintMySimsInfo:
         message->GetData1();
         break;
-    case 0x26d31ec1:
+    case kSC4MessagePostCityInit:
         vfn_0x84_0042D150();
         vfn_0x8c();
         vfn_0x90_0042D150(0);
@@ -345,19 +346,19 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
             break;
         }
         break;
-    case 0x4b6f3ebf: {
+    case kSC4MessageMySim_DebugPrintMySimChangeHouse: {
         unsigned id = message->GetData1();
         if (advisorID == id || id == 0)
             CancelMySimBalloon_0042D150();
         break;
     }
-    case 0xab6f3e2d: {
+    case kSC4MessageMySim_DebugPrintMySimChangeJob: {
         unsigned id = message->GetData1();
         if (advisorID == id || id == 0)
             CancelMySimBalloon_0042D150();
         break;
     }
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         if (simState) {
             cSimulator42_0042D150 *simulator = DAT_00b43d5c_0042D150;
             if (simulator && (simulator->vfn_0x3c() || simulator->vfn_0x40() || simulator->vfn_0x44())) {

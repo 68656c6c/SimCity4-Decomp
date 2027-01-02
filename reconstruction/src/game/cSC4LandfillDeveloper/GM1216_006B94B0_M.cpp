@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
@@ -28,11 +29,11 @@ bool __fastcall Shutdown(int arg1)
         if (*(int **)(arg1 + 0x18) != (int *)0x0)
         {
             i1 = arg1 + 4;
-            VC2(*(int **)(arg1 + 0x18),6,i1,0x7699455);
-            VC2(*(int **)(arg1 + 0x18),6,i1,0x26d31ec1);
-            VC2(*(int **)(arg1 + 0x18),6,i1,0x772fad4);
-            VC2(*(int **)(arg1 + 0x18),6,i1,0x278e6003);
-            VC2(*(int **)(arg1 + 0x18),6,i1,0xc6cdbf1a);
+            VC2(*(int **)(arg1 + 0x18),6,i1,kSC4MessageZoningChange);
+            VC2(*(int **)(arg1 + 0x18),6,i1,kSC4MessagePostCityInit);
+            VC2(*(int **)(arg1 + 0x18),6,i1,kSC4MessageFundsChanged);
+            VC2(*(int **)(arg1 + 0x18),6,i1,kSC4MessageTerrainHeightsChanged);
+            VC2(*(int **)(arg1 + 0x18),6,i1,kSC4MessagePreViewLevelChange);
             VC0(*(int **)(arg1 + 0x18),2);
             *(unsigned int *)(arg1 + 0x18) = 0;
         }

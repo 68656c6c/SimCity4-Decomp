@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -53,7 +54,7 @@ char BWin11::DoWinProcMessage(Win11* w, unsigned int* m)
                     else
                         msg = 0;
                     msg->AddRef();
-                    msg->SetType(0x29222f02);
+                    msg->SetType(kSC4MessageToggleBudgetDialog);
                     msg->SetData(0x892230f2);
                     ms->Post(msg);
                     msg->Release();

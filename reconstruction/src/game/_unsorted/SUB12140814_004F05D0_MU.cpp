@@ -1,5 +1,6 @@
 // 004F05D0 C4f_004F05D0::DoMessage: pos is a float vector built by a 3-float ctor straight from the global float (gives the mov ecx,eax; mov edx,eax copies)
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -48,11 +49,11 @@ bool C4f_004F05D0::DoMessage(Msg_004F05D0 *m)
             }
             switch (m->Type())
             {
-                case 0x26d31ec1:
+                case kSC4MessagePostCityInit:
                 DAT_00b43d0c_004F05D0->fb0((void *)FUN_004f04d0_004F05D0, this, 0, 0, this ? &b8 : 0);
                 break;
-                case 0x99ef1142:
-                case 0x99ef1143:
+                case kSC4MessageInsertOccupant:
+                case kSC4MessageRemoveOccupant:
                 if (!(!x))
                 {
                     ARC_004F05D0 win;
@@ -65,10 +66,10 @@ bool C4f_004F05D0::DoMessage(Msg_004F05D0 *m)
                             win.p->SetPos(&pos);
                             switch (m->Type())
                             {
-                                case 0x99ef1143:
+                                case kSC4MessageRemoveOccupant:
                                 m20->f38(0x49e4ce85, win.p);
                                 break;
-                                case 0x99ef1142:
+                                case kSC4MessageInsertOccupant:
                                 m20->f34(0x49e4ce85, win.p, &pos, 0);
                                 break;
                             }

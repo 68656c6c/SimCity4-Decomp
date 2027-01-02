@@ -5,6 +5,7 @@
 #include "cISC4ZoneManager.h"
 #include "cRZString.h"
 #include "cSC4ProtectionSimulator.h"
+#include "SC4MessageIDs.h"
 
 // The second base of the grids is cIGZSerializable. With only its first slot here, the class tables that this source emits keep the size they have in the build.
 class cIGZSerializablePart_006F6BC0
@@ -113,9 +114,9 @@ bool cSC4ProtectionSimulator::ProtectionInit()
 	{
 		messageServer = gMessageServer_00B43CCC;
 		messageServer->AddRef();
-		messageServer->AddNotification(this, 0x99ef1142);
-		messageServer->AddNotification(this, 0x99ef1143);
-		messageServer->AddNotification(this, 0xc8dac052);
+		messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+		messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+		messageServer->AddNotification(this, kSC4MessageBuildingOccupantStateChange);
 		messageServer->AddNotification(this, 0x8dac3e7);
 		messageServer->AddNotification(this, 0xe94671eb);
 		messageServer->AddNotification(this, 0x894671f6);

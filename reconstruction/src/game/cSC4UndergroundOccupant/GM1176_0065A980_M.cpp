@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G230J_O {
   virtual void G230J_O_0();
   virtual void AddRef();
@@ -86,14 +87,14 @@ struct G230J_D : G230J_P, G230J_X {};
 void G230J_X::PostOccupantMessage(unsigned id, unsigned x)
 {
     Base_005E9010(id, x);
-    if (id == 0x99ef1142 || id == 0x99ef1143) {
+    if (id == kSC4MessageInsertOccupant || id == kSC4MessageRemoveOccupant) {
         if (DAT_00b23194 == 0)
             DAT_00b23194 = DAT_00b43ccc;
         void *m = G230J_New_009133DA(0x2c);
         {
             G230J_O *o = m ? ((G230J_M *)m)->Ctor_009134D6() : 0;
             if (o) o->AddRef();
-            o->M14(id == 0x99ef1142 ? 0x8b87a974u : 0x8b87a975u);
+            o->M14(id == kSC4MessageInsertOccupant ? kSC4MessageInsertUndergroundOccupant : kSC4MessageRemoveUndergroundOccupant);
             o->M30((G230J_X*)(G230J_D*)((char*)this - 4));
             o->M84((G230J_X*)(G230J_D*)((char*)this - 4));
             o->M40(Q80(4));

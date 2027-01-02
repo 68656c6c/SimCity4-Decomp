@@ -3,6 +3,7 @@
 #include "cISC4Occupant.h"
 #include "cISCPropertyHolder.h"
 #include "cSC4ProtectionSimulator.h"
+#include "SC4MessageIDs.h"
 
 #pragma code_seg(".text$006F62C0")
 bool cSC4ProtectionSimulator::DoMessage(cIGZMessage2 *pMessage)
@@ -22,34 +23,34 @@ bool cSC4ProtectionSimulator::DoMessage(cIGZMessage2 *pMessage)
 	}
 	case 0x66956810:
 		return true;
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 	{
 		uint32_t date = message->GetData1();
 		DoDailySimulation(date);
 		return true;
 	}
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		DoMonthlySimulation();
 		return true;
 	case 0x894671f6:
 		if (message->GetData1() == ProtectionGetDispatchType())
 			DoDispatchEnd(message->GetData2());
 		return true;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))
 			DoOccupantInserted(occupant);
 		return true;
 	}
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))
 			DoOccupantRemoved(occupant);
 		return true;
 	}
-	case 0xc8dac052:
+	case kSC4MessageBuildingOccupantStateChange:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db))

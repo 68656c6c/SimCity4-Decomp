@@ -1,4 +1,5 @@
 #include "cSC4Vehicle.h"
+#include "SC4MessageIDs.h"
 #pragma intrinsic(sqrt)
 extern const float DAT_00b0a0e8_0055C8C0;
 inline void Normalize(cS3DVector3 &v) { float inv = DAT_00b0a0e8_0055C8C0 / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; }
@@ -11,7 +12,7 @@ bool cSC4Vehicle::HandleCollision(cISC4Automaton *other, const cS3DVector3 &)
 {
 	if (!other)
 		return true;
-	G234_F_005F98C0_0055C8C0(0x49e64802, 0, 0, 0, 0, 0);
+	G234_F_005F98C0_0055C8C0(kSC4MessageAutomataCollision, 0, 0, 0, 0, 0);
 	// GetBehavior() gives the number of the state (0x00509920), its declared result type is wrong
 	if (reinterpret_cast<uint32_t>(GetBehavior()) != 0x14)
 	{

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G183_P_007F6410 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -37,7 +38,7 @@ void __cdecl SC4PostMessage2(unsigned a, int b, int c, int d, int e, int f);
 #pragma code_seg(".text$007F6410")
 void G183_W_007F6410::DoScrollBegin()
 {
-    SC4PostMessage2(0xcad61e00, 0, 0, 0, 0, 0);
+    SC4PostMessage2(kSC4MessageMouseScrollBegin, 0, 0, 0, 0, 0);
     if (DAT_00b43cc4->p->on) {
         G183_R_007F6410 *r = (G183_R_007F6410 *)DAT_00b43c94->Get();
         f388 = ((G183_Sec_007F6410 *)r)->f4;

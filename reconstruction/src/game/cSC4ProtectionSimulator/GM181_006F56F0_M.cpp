@@ -5,6 +5,7 @@
 #include "cISC4Simulator.h"
 #include "cISC4ZoneManager.h"
 #include "cSC4ProtectionSimulator.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4City *gCity_00B43CEC;
 
@@ -16,9 +17,9 @@ bool cSC4ProtectionSimulator::ProtectionShutdown()
 	gCity_00B43CEC->GetOccupantManager()->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(stations));
 	if (messageServer)
 	{
-		messageServer->RemoveNotification(this, 0x99ef1142);
-		messageServer->RemoveNotification(this, 0x99ef1143);
-		messageServer->RemoveNotification(this, 0xc8dac052);
+		messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+		messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
+		messageServer->RemoveNotification(this, kSC4MessageBuildingOccupantStateChange);
 		messageServer->RemoveNotification(this, 0x8dac3e7);
 		messageServer->RemoveNotification(this, 0xe94671eb);
 		messageServer->RemoveNotification(this, 0xe94671ec);

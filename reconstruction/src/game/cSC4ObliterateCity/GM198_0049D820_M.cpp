@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G198Msg_0049D820 { virtual void d0(); virtual void d1(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned GetType(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual int M38(); };
 struct G198Obj_0049D820 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G198Pri_0049D820 {
@@ -25,7 +26,7 @@ bool G198Sec_0049D820::F(G198Msg_0049D820 *m)
 			PRI(this)->GoToEndState();
 		}
 		break;
-	case 0x86ad10ee: {
+	case kSC4MessageAnimationTick: {
 		int d = m->M38();
 		int s = st; G198Pri_0049D820 *p = PRI(this);
 		if (s != 4) {
