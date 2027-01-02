@@ -175,11 +175,11 @@ struct cWindow_0047EBB0
 	cILotSource_0047EBB0 *source;
 	char q[0x18];
 	int sortColumn, sortOrder;
-	void UpdateList();
+	void SetupLotConfigurationList();
 };
 
 #pragma code_seg(".text$0047EBB0")
-void cWindow_0047EBB0::UpdateList()
+void cWindow_0047EBB0::SetupLotConfigurationList()
 {
 	list->Clear();
 	if (source)

@@ -27,9 +27,9 @@ virtual void V3(G132AD_O_00475AA0 *o);
 };
 void *__cdecl G132AD_New009133DA(unsigned);
 extern G132AD_G_00475AA0 *DAT_00b43ccc;
-struct G132AD_00475AA0 { void Rec(int a, int b); };
+struct G132AD_00475AA0 { void RecordHistoryData(int a, int b); };
 #pragma code_seg(".text$00475AA0")
-void G132AD_00475AA0::Rec(int a, int b)
+void G132AD_00475AA0::RecordHistoryData(int a, int b)
 {
  G132AD_O_00475AA0 *o = (G132AD_O_00475AA0*)G132AD_New009133DA(0x2c);
  G132AD_O_00475AA0 *s = o ? o->Ctor009134D6() : 0;

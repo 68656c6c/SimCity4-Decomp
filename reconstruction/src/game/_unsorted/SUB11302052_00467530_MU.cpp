@@ -28,7 +28,7 @@ extern float g_b215e8_00467530;
 extern int g_b07f4c_00467530;
 extern unsigned g_b07f48_00467530;
 #pragma code_seg(".text$00467530")
-void __stdcall FUN_00467530_00467530(unsigned char a1, unsigned a2, int a3, int* r)
+void __stdcall DoDemolishGroupEffect(unsigned char a1, unsigned a2, int a3, int* r)
 {
     cS3DVector3 v(g_b215e8_00467530, g_b215e8_00467530, g_b215e8_00467530);
     int cx = (r[0] + r[2]) / 2;

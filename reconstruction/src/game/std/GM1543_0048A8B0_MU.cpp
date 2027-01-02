@@ -7,10 +7,10 @@ struct Auto_48A_0048A8B0_0048A8B0 {
 extern std::hash_map<unsigned long, Auto_48A_0048A8B0_0048A8B0 *> g_autos_B216C8_0048A8B0x_0048A8B0;
 struct PH_0048A8B0_0048A8B0 { size_t operator()(Auto_48A_0048A8B0_0048A8B0 *p) const { return (size_t)p; } };
 struct Mgr_48A_0048A8B0_0048A8B0 {
-    int Collect(std::hash_set<Auto_48A_0048A8B0_0048A8B0 *, PH_0048A8B0_0048A8B0> *out, int x, int z);
+    int GetLotConfigurationsBySize(std::hash_set<Auto_48A_0048A8B0_0048A8B0 *, PH_0048A8B0_0048A8B0> *out, int x, int z);
 };
 #pragma code_seg(".text$0048A8B0")
-int Mgr_48A_0048A8B0_0048A8B0::Collect(std::hash_set<Auto_48A_0048A8B0_0048A8B0 *, PH_0048A8B0_0048A8B0> *out, int x, int z)
+int Mgr_48A_0048A8B0_0048A8B0::GetLotConfigurationsBySize(std::hash_set<Auto_48A_0048A8B0_0048A8B0 *, PH_0048A8B0_0048A8B0> *out, int x, int z)
 {
     int n = 0;
     for (std::hash_map<unsigned long, Auto_48A_0048A8B0_0048A8B0 *>::iterator it = g_autos_B216C8_0048A8B0x_0048A8B0.begin(); it != g_autos_B216C8_0048A8B0x_0048A8B0.end(); ++it) {

@@ -20,7 +20,7 @@ struct G161_Srv_0049CA70 {
 extern G161_Srv_0049CA70 *DAT_00b43ccc;
 void *__cdecl GlobalHeapAlloc_009133da(int n);
 #pragma code_seg(".text$0049CA70")
-void G161_Post_0049CA70(unsigned a, unsigned b, unsigned c, unsigned d)
+void PostMessageA(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     G161_Srv_0049CA70 *srv = DAT_00b43ccc;
     if (srv) {

@@ -1,10 +1,10 @@
 struct G133Q_0048EA70 {
     virtual void v0(); virtual void AddRef();
     char unknown_0x04[4];
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$0048EA70")
-bool G133Q_0048EA70::QI(unsigned id, void **out)
+bool G133Q_0048EA70::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 1:

@@ -2,7 +2,7 @@ struct G198Msg_0049D820 { virtual void d0(); virtual void d1(); virtual void vfn
 struct G198Obj_0049D820 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G198Pri_0049D820 {
 	char unknown_0x00[0x78]; int m78;
-	void FUN_0049cc30();
+	void GoToEndState();
 	void FUN_0049ce20(int a);
 	void FUN_0049d070(int a);
 	void FUN_0049d5a0();
@@ -22,7 +22,7 @@ bool G198Sec_0049D820::F(G198Msg_0049D820 *m)
 		if (o) {
 			o->Release();
 			o = 0;
-			PRI(this)->FUN_0049cc30();
+			PRI(this)->GoToEndState();
 		}
 		break;
 	case 0x86ad10ee: {

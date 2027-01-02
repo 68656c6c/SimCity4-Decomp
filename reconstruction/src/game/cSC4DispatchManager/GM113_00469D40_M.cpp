@@ -3,10 +3,10 @@ struct G113N_00469D40 { G113N_00469D40 *next; G113N_00469D40 *prev; G113V_00469D
 struct G113L_00469D40 { G113N_00469D40 *head; };
 struct G113S_00469D40 {
     char unknown_0x00[0x20]; G113L_00469D40 *l;
-    bool Get(int key, G113V_00469D40 *out);
+    bool GetDispatchInfo(int key, G113V_00469D40 *out);
 };
 #pragma code_seg(".text$00469D40")
-bool G113S_00469D40::Get(int key, G113V_00469D40 *out)
+bool G113S_00469D40::GetDispatchInfo(int key, G113V_00469D40 *out)
 {
     G113N_00469D40 *h = (G113N_00469D40 *)l;
     for (G113N_00469D40 *n = h->next; n != h; n = n->next) {

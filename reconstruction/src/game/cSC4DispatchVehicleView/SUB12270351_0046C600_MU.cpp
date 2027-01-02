@@ -18,14 +18,14 @@ class cSC4DispatchVehicleView_0046C600
 {
 public:
     typedef std::multimap<unsigned char, sDispatchVehicle_0046C600> VehicleMap_0046C600;
-    void Sort(cIGZUnknown *target);
+    void SortIndicatorPriority(cIGZUnknown *target);
 
     char pad_0x00[0x48];
     VehicleMap_0046C600 vehicles;                    // +0x48
     std::set<int> hidden;                   // +0x54
 };
 #pragma code_seg(".text$0046C600")
-void cSC4DispatchVehicleView_0046C600::Sort(cIGZUnknown *target)
+void cSC4DispatchVehicleView_0046C600::SortIndicatorPriority(cIGZUnknown *target)
 {
     if (target == 0)
     {
@@ -36,7 +36,7 @@ void cSC4DispatchVehicleView_0046C600::Sort(cIGZUnknown *target)
                 targets.insert(it->second.target);
         }
         for (std::set<cIGZUnknown *>::iterator n = targets.begin(), last = targets.end(); n != last; ++n)
-            Sort(*n);
+            SortIndicatorPriority(*n);
     }
     else
     {

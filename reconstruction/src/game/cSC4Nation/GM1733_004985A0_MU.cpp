@@ -40,10 +40,10 @@ struct LM724_004985A0 {
 extern "C" LM724_004985A0* FUN_00913d7a_004985A0();
 struct cSC4Nation724_004985A0 {
     char FUN_00497cf0_004985A0();
-    char FUN_004985a0();
+    char CopyNewUserRegions();
 };
 #pragma code_seg(".text$004985A0")
-char cSC4Nation724_004985A0::FUN_004985a0()
+char cSC4Nation724_004985A0::CopyNewUserRegions()
 {
     if (DAT_00b21708_004985A0.s.b != DAT_00b21708_004985A0.s.e && FUN_0091b6ca_004985A0(&DAT_00b21708_004985A0))
     {

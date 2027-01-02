@@ -4,10 +4,10 @@ struct C45_0045DD10 {
     int a, b; unsigned cur;
     void Shrink_0045DD10(); // 0x45D690
     void Grow_0045DD10(); // 0x45D9D0
-    bool Set();
+    bool Init();
 };
 #pragma code_seg(".text$0045DD10")
-bool C45_0045DD10::Set()
+bool C45_0045DD10::Init()
 {
     unsigned n = g_b43cd8_0045DD10->lvl;
     if (cur != (unsigned)-1) {

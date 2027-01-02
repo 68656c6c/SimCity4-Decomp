@@ -8,7 +8,7 @@ void __fastcall FUN_0049c820(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0049c860(int arg1, int _edx, int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5);
 void  ReadTuningParameters_0049C9B0();
 unsigned int  FUN_0049caf0(int arg1);
-void __fastcall FUN_0049cc30(int *arg1);
+void __fastcall GoToEndState(int *arg1);
 void __fastcall StartSmokeScreenFormingState_0049CD90(int arg1);
 void __fastcall FUN_0049ce20(int *arg1, int _edx, int arg2);
 void __fastcall FUN_0049cf50(unsigned char *arg1);
@@ -92,7 +92,7 @@ void  FUN_0049c800(unsigned short *arg1, unsigned short *arg2, unsigned short *a
 }
 
 #pragma code_seg(".text$0049CC30")
-void __fastcall FUN_0049cc30(int *arg1)
+void __fastcall GoToEndState(int *arg1)
 {
   if (arg1[0x11] != 4) {
     arg1[0x11] = 4;

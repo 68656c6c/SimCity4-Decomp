@@ -4,9 +4,9 @@ struct O466530 {
     virtual unsigned Type();
 };
 int __cdecl FUN_005fd390(int a, unsigned id, bool *out);
-struct F466530 { bool IsInc(O466530 *o); };
+struct F466530 { bool IsOccupantIncluded(O466530 *o); };
 #pragma code_seg(".text$00466530")
-bool F466530::IsInc(O466530 *o)
+bool F466530::IsOccupantIncluded(O466530 *o)
 {
     switch (o->Type()) {
     case 0xa823821e: case 0x278128a0: case 0x2890d4de: case 0xc772bf98:

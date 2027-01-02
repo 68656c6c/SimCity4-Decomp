@@ -22,7 +22,7 @@ extern K11RM_0047FF30* g_b43ca8_0047FF30;
 bool K11_GetProp_0047FF30(K11Props_0047FF30* p, unsigned id, K11Rz_0047FF30* out);
 __forceinline void K11_App_0047FF30(K11S_0047FF30* s, const char* p) { char d; s->Append(p, p + strlen(p), &d); }
 #pragma code_seg(".text$0047FF30")
-unsigned __stdcall K11_GetName_0047FF30(int id, K11Rz_0047FF30* out, K11Src_0047FF30* src)
+unsigned __stdcall GetFoundationNameAndImplementationType(int id, K11Rz_0047FF30* out, K11Src_0047FF30* src)
 {
     int type = 0;
     bool paren = false;

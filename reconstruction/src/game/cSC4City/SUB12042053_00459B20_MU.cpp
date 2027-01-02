@@ -30,10 +30,10 @@ void *NewArr_00459B20(unsigned);
 void DelArr_00459B20(void *);
 struct CityX_00459B20 {
     char pad_u1[0x204]; bool loaded;
-    void LoadProps(IProps_00459B20 *dst, const cIGZString &path, bool reset);
+    void WriteRegionViewThumbnail(IProps_00459B20 *dst, const cIGZString &path, bool reset);
 };
 #pragma code_seg(".text$00459B20")
-void CityX_00459B20::LoadProps(IProps_00459B20 *dst, const cIGZString &path, bool reset)
+void CityX_00459B20::WriteRegionViewThumbnail(IProps_00459B20 *dst, const cIGZString &path, bool reset)
 {
     bool ok = false;
     if (reset)

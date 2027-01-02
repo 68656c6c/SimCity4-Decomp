@@ -6,7 +6,7 @@ typedef std::map<unsigned int, std::list<int> > tHistoryMap_00476650;
 class cSC4HistoryWarehouse_00476650
 {
 public:
-	bool ClearHistory(unsigned int key);
+	bool Dispose(unsigned int key);
 
 private:
 	char pad_0x00[0xc];
@@ -14,7 +14,7 @@ private:
 };
 
 #pragma code_seg(".text$00476650")
-bool cSC4HistoryWarehouse_00476650::ClearHistory(unsigned int key)
+bool cSC4HistoryWarehouse_00476650::Dispose(unsigned int key)
 {
 	tHistoryMap_00476650::iterator it = histories.find(key);
 	if (it == histories.end())

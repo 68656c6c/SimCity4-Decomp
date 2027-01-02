@@ -4,9 +4,9 @@ void *RZSTLAlloc(unsigned size);
 void RZSTLFree(void *block);
 int __cdecl FUN_0090fcef(const char *s);
 extern char DAT_00a80810[];
-struct G196C_0049A7F0 { char unknown_0x00[0x12c]; G196W_0049A7F0 *w; int Get(); };
+struct G196C_0049A7F0 { char unknown_0x00[0x12c]; G196W_0049A7F0 *w; int GetSelectedLotConfigurationType(); };
 #pragma code_seg(".text$0049A7F0")
-int G196C_0049A7F0::Get()
+int G196C_0049A7F0::GetSelectedLotConfigurationType()
 {
     struct F { int o2; char *o1; G196S_0049A7F0 s; } L;
     int r = 0;

@@ -3,7 +3,7 @@ struct U49 {
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual int F1c(); virtual void vfn_0x20(); virtual int F24(); virtual int F28(); virtual int F2c(); virtual int F30(); virtual void vfn_0x34(); virtual int F38();
 };
 #pragma code_seg(".text$00496670")
-void __cdecl FUN_00496670(U49 *o, int *state, int *orient)
+void __cdecl GetOccupantOrientationAndState(U49 *o, int *state, int *orient)
 {
     *state = 0;
     *orient = 0;

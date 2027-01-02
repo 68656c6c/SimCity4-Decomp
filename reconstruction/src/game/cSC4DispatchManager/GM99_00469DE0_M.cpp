@@ -1,7 +1,7 @@
 struct G99G_Node_00469DE0 { G99G_Node_00469DE0 *next; int pad[10]; int val; int key; };
-struct G99H_00469DE0 { char pad[0x20]; G99G_Node_00469DE0 *head; int Get(int k); };
+struct G99H_00469DE0 { char pad[0x20]; G99G_Node_00469DE0 *head; int GetAutomatonFromPylon(int k); };
 #pragma code_seg(".text$00469DE0")
-int G99H_00469DE0::Get(int k) {
+int G99H_00469DE0::GetAutomatonFromPylon(int k) {
   G99G_Node_00469DE0 *h = head;
   int r = 0;
   for (G99G_Node_00469DE0 *n = h->next; n != h; n = n->next) {

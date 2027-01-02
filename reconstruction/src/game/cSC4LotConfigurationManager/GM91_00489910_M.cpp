@@ -4,9 +4,9 @@ struct G91L_00489910 { virtual void v0(); virtual void AddRef(); virtual void Re
   G91L_00489910 *Ctor_004797A0(); bool Init_00648F00(); };
 struct G91Pr_00489910 { char unknown_0x00[0xf16]; unsigned char flag; };
 extern G91Pr_00489910 *DAT_00b43cd8;
-struct G91_00489910 { bool Read(G91K_00489910 *k, G91L_00489910 **out); };
+struct G91_00489910 { bool ReadLotConfiguration(G91K_00489910 *k, G91L_00489910 **out); };
 #pragma code_seg(".text$00489910")
-bool G91_00489910::Read(G91K_00489910 *k, G91L_00489910 **out)
+bool G91_00489910::ReadLotConfiguration(G91K_00489910 *k, G91L_00489910 **out)
 {
     *out = 0;
     void *m = operator new(0xc0);

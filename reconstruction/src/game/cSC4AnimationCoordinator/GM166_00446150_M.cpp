@@ -8,10 +8,10 @@ struct G166R_M1_00446150 : G166R_Fill_00446150<G166R_M0_00446150, 0x74/4 - 1> { 
 struct G166R_Obj_00446150 {
     int p0, p1, p2;
     G166R_C_00446150 *c;
-    void Reg(G166R_M1_00446150 *m, bool add);
+    void AddToTickManager(G166R_M1_00446150 *m, bool add);
 };
 #pragma code_seg(".text$00446150")
-void G166R_Obj_00446150::Reg(G166R_M1_00446150 *m, bool add)
+void G166R_Obj_00446150::AddToTickManager(G166R_M1_00446150 *m, bool add)
 {
     G166R_Rel_00446150 *p = 0;
     if (m->QI(0x452294aa, (void **)&p)) {

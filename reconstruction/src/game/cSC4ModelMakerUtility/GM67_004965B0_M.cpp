@@ -7,7 +7,7 @@ struct G67O_004965B0 {
 	virtual G67Q_004965B0 *vfn_0x18();
 };
 #pragma code_seg(".text$004965B0")
-bool __cdecl G67F_004965B0(G67O_004965B0 *o)
+bool __cdecl FoundationOccupantUsesBuildingStyleModels(G67O_004965B0 *o)
 {
 	G67Q_004965B0 *q = o->vfn_0x18();
 	if (q->V3(0xe9822d62)) return false;

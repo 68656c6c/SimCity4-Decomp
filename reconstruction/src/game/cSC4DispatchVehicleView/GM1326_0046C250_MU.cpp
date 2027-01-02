@@ -57,14 +57,14 @@ void cCoverRectList::Add(const cCoverRect &cover)
 class cSC4DispatchVehicleView
 {
 public:
-	static bool __cdecl CollectCoveringWindow(cIGZWin *parent, uint32_t id, cIGZWin *window, cSC4DispatchVehicleView *view);
+	static bool __cdecl sEnumChildWindows(cIGZWin *parent, uint32_t id, cIGZWin *window, cSC4DispatchVehicleView *view);
 private:
 	char pad_0x00[0x9c];
 	cCoverRectList coverRects;   // +0x9c
 };
 
 #pragma code_seg(".text$0046C3C0")
-bool __cdecl cSC4DispatchVehicleView::CollectCoveringWindow(cIGZWin *parent, uint32_t id, cIGZWin *window, cSC4DispatchVehicleView *view)
+bool __cdecl cSC4DispatchVehicleView::sEnumChildWindows(cIGZWin *parent, uint32_t id, cIGZWin *window, cSC4DispatchVehicleView *view)
 {
 	cRZAutoRefCount<cIGZUnknown> child;
 	if (window && window->IsVisible())

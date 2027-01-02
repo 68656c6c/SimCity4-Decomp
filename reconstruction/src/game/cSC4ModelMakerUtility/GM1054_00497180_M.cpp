@@ -14,7 +14,7 @@ struct MObj {
 struct UVec { unsigned *b; unsigned *e; unsigned *c; };
 void FUN_00496c90(UVec *v, int, int, int, int, int, int, int, int, int, int);
 #pragma code_seg(".text$00497180")
-unsigned FUN_00497180(MObj *o, int p2, int p3, int p4, int p5, int p6, int p7)
+unsigned GetModelInstanceID(MObj *o, int p2, int p3, int p4, int p5, int p6, int p7)
 {
     UVec v;
     v.b = 0; v.e = 0; v.c = 0;

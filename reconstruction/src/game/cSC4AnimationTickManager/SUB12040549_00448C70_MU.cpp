@@ -23,10 +23,10 @@ struct ATM_448C70_00448C70 {
     std::list<Item_448C70_00448C70, Al_448C70_00448C70<Item_448C70_00448C70> > mPending;
     Set_448C70_00448C70 mAll;
     Set_448C70_00448C70 mSets[4];
-    bool SetNewPriority(Tgt_448C70_00448C70 *t, unsigned rate);
+    bool RemoveTickableObject(Tgt_448C70_00448C70 *t, unsigned rate);
 };
 #pragma code_seg(".text$00448C70")
-bool ATM_448C70_00448C70::SetNewPriority(Tgt_448C70_00448C70 *t, unsigned rate)
+bool ATM_448C70_00448C70::RemoveTickableObject(Tgt_448C70_00448C70 *t, unsigned rate)
 {
     if (mInTick)
     {

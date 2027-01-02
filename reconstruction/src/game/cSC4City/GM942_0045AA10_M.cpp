@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_0045aa10(int arg1);
+void __fastcall CreateCityComponents(int arg1);
 uint FUN_0090ddf1(...);
 
 /* mac: cGZWinLuaScriptView::GetScriptNameList (mac 00455524, fp) */
@@ -13,7 +13,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 
 #pragma code_seg(".text$0045AA10")
-void __fastcall FUN_0045aa10(int arg1)
+void __fastcall CreateCityComponents(int arg1)
 {
 
   int *pi1;

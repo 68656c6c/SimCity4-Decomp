@@ -14,10 +14,10 @@ struct SetIns_0048B1A0_0048B1A0 { void InsRange(Ob_0048B1A0_0048B1A0 **f, Ob_004
 struct Mgr_0048B1A0_0048B1A0 {
     char p[0x20];
     std::map<Filter_0048B1A0_0048B1A0 *, ObVec_0048B1A0_0048B1A0 *> cache;
-    int Collect(ObSet_0048B1A0_0048B1A0 *out, Filter_0048B1A0_0048B1A0 *f);
+    int GetLotConfigurationsByFilter(ObSet_0048B1A0_0048B1A0 *out, Filter_0048B1A0_0048B1A0 *f);
 };
 #pragma code_seg(".text$0048B1A0")
-int Mgr_0048B1A0_0048B1A0::Collect(ObSet_0048B1A0_0048B1A0 *out, Filter_0048B1A0_0048B1A0 *f)
+int Mgr_0048B1A0_0048B1A0::GetLotConfigurationsByFilter(ObSet_0048B1A0_0048B1A0 *out, Filter_0048B1A0_0048B1A0 *f)
 {
     if (f)
     {
