@@ -49,14 +49,12 @@ $L8431
 ?$S1@?1??GetCOMDirector446B928F@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirector5AA40BD3@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirector649B0FBE@@YAPAVcRZCOMDllDirector@@XZ@4IA
-?$S1@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirector94AC43@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirector9A3559B0@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirector9B2D3D2F@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorA41740D1@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorA431A334@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorA49B0FD1@@YAPAVcRZCOMDllDirector@@XZ@4IA
-?$S1@?1??GetCOMDirectorA9791441@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorE9D3A40B@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorFA2E78C2@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??GetCOMDirectorFD53FF17@@YAPAVcRZCOMDllDirector@@XZ@4IA
@@ -71,9 +69,11 @@ $L8431
 ?$S1@?1??GetNeighborWithLowestWaterLevel@cSTETerrain@@QAEHH@Z@4IA
 ?$S1@?1??GetPath@cGZDBSerialRecordAsIGZFile@@UBEABVcIGZString@@XZ@4IA
 ?$S1@?1??GetSC4GDriversCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA
+?$S1@?1??GetSC4ResourceLibCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z@4IA
 ?$S1@?1??RZGetCOMDllDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??Run@Sim_0071DC90@@QAE_NPAUTimeArg_0071DC90@@@Z@4IA
+?$S1@?1??SC4AutomataGetCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA
 ?$S1@?1??SpreadLotValues@cSC4TrafficSimulator_0070FEF0@@QAE_NABUcDeadline_0070FEF0@@@Z@4IA
 ?$S1@?1??UpdateCongestionMaps@cSC4TrafficSimulator_0070F460@@QAE_NAB_J@Z@4IA
 ?$S1@?1??UpdateSubnetworkInfo@cSC4TrafficSimulator@@QAE_NABUcDeadline@@PAUcScanningIterator@@@Z@4IA
@@ -19926,7 +19926,6 @@ $L8431
 ?Argb32To4444Dither@cBmpConv_00978A69@@QAE_NIIPBEH@Z
 ?Argb3444_A2B010_00A10BC0@@YAII@Z
 ?ArgsToRange_005A2CF0@@YA?AUFloatRange_005A2CF0@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAV?$vector@KV?$allocator@K@_STL@@@3@@Z
-?ArgumentToColor@@YA?AUcRZColorF@@ABVcRZString@@@Z
 ?ArgumentToFloat@@YAMABVcRZString@@@Z
 ?ArgumentToInt@@YAHABVcRZString@@@Z
 ?ArgumentToVector@@YA?AUcS3DVector3@@ABVcRZString@@@Z
@@ -33217,7 +33216,6 @@ $L8431
 ?FUN_00521bb0@@YAXPAUE_00522350@@HHU1@P6AD00@Z@Z
 ?FUN_00523f60@BlimpC_004FA6D0@@QAEPAUAu4F_004FA6D0@@XZ
 ?FUN_00524970@@YAHHPBDPAX1H1PAUBuf@@@Z
-?FUN_00524c40@CSM@@QAEXH@Z
 ?FUN_00524cf0@CSM@@QAEHXZ
 ?FUN_00525430_00526720@CSM526_00526720@@QAEXHH@Z
 ?FUN_00525430_0052C190@cSC4CitySituationManager_0052C190@@QAEXHH@Z
@@ -34251,9 +34249,6 @@ $L8431
 ?FUN_00646260_00646D00@G696Net_00646D00@@QAEXPAUG696S_00646D00@@_JIM@Z
 ?FUN_006468b0@I8Base_00647000@@QAEXH@Z
 ?FUN_006468b0_00646D00@G696Net_00646D00@@QAEXH@Z
-?FUN_00647830@CI878@@QAEXXZ
-?FUN_00647830@G1778T_006384E0_006384E0@@QAEXXZ
-?FUN_00647830@Info@@QAEDXZ
 ?FUN_00647850@Info@@QAEXXZ
 ?FUN_00647850@UN7Cell_00657DA0_00657DA0@@QAEXXZ
 ?FUN_006479b0@@YAXXZ
@@ -41865,6 +41860,7 @@ $L8431
 ?HandleRemoveAutomaton@cSC4CitySituationManager@@QAEXPAVcISC4Automaton@@@Z
 ?HandleSituationCancelled_0052CAB0@g868k_Mgr_0052CAB0@@QAEXXZ
 ?HandleSituationUntriggered_0052EB80@cSC4CitySituationManager_0052EB80@@QAEXPAVcISC4CitySituationAdvice_0052EB80@@@Z
+?HandleStatusChanged@CSM@@QAEXH@Z
 ?HandleStatusChanged@G84F_00524660_00524660@@QAEXH@Z
 ?HandleStatusChanged@cSC4CitySituationManager@@QAEXH@Z
 ?HandleStatusChanged_00528C70@cSC4CitySituationManager_00528C70@@QAEXJ@Z
@@ -46643,7 +46639,6 @@ $L8431
 ?QI@B9cd1d2@@QAE_NIPAPAX@Z
 ?QI@B_00447E60@@QAE_NIPAPAX@Z
 ?QI@G11Q@@QAE_NIPAPAX@Z
-?QI@G125Sub_00683D70@@QAE_NIPAPAX@Z
 ?QI@G150B_006192C0@@QAE_NIPAPAX@Z
 ?QI@G150C_006192C0@@QAE_NIPAPAX@Z
 ?QI@G174_B1_005F0820@@QAE_NIPAPAX@Z
@@ -46727,6 +46722,7 @@ $L8431
 ?QueryInterface@G108Base_005D1520@@QAE_NIPAPAX@Z
 ?QueryInterface@G117F_B_0057EB10@@QAE_NIPAPAX@Z
 ?QueryInterface@G117L_B_005D16D0@@QAE_NIPAPAX@Z
+?QueryInterface@G125Sub_00683D70@@QAE_NIPAPAX@Z
 ?QueryInterface@G127_In_005A3B40@@QAE_NIPAPAX@Z
 ?QueryInterface@G127_In_0080C920@@QAE_NIPAPAX@Z
 ?QueryInterface@G1291_00584A80_00584A80@@UAE_NIPAPAX@Z
@@ -48639,6 +48635,9 @@ $L8431
 ?Recompute@G74_Ter@@QAEXHM@Z
 ?Recompute@NCI63_006383A0@@QAEXXZ
 ?Recompute@cISC4PreBuiltModel_00624210@@QAEXXZ
+?RecomputeEdgesFromAllTypes@CI878@@QAEXXZ
+?RecomputeEdgesFromAllTypes@G1778T_006384E0_006384E0@@QAEXXZ
+?RecomputeEdgesFromAllTypes@Info@@QAEDXZ
 ?RecomputeEdgesFromAllTypes@cSC4NetworkCellInfo@@QAEXXZ
 ?RecordBuildAttempt_0070D130@cSC4TractDeveloper_0070D130@@AAEXXZ
 ?RecordExportOffsets_006A8FF0@cSC4DemandSimulator_006A8FF0@@QAEXPAVcISC4RegionalCity@@KM@Z
@@ -72451,14 +72450,12 @@ $L8431
 ?sDirector@?1??GetCOMDirector446B928F@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector446B928F@@A
 ?sDirector@?1??GetCOMDirector5AA40BD3@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector5AA40BD3@@A
 ?sDirector@?1??GetCOMDirector649B0FBE@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector649B0FBE@@A
-?sDirector@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector84FE3294@@A
 ?sDirector@?1??GetCOMDirector94AC43@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector1CEC20BE@@A
 ?sDirector@?1??GetCOMDirector9A3559B0@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector9A3559B0@@A
 ?sDirector@?1??GetCOMDirector9B2D3D2F@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector9B2D3D2F@@A
 ?sDirector@?1??GetCOMDirectorA41740D1@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA41740D1@@A
 ?sDirector@?1??GetCOMDirectorA431A334@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA431A334@@A
 ?sDirector@?1??GetCOMDirectorA49B0FD1@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA49B0FD1@@A
-?sDirector@?1??GetCOMDirectorA9791441@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA9791441@@A
 ?sDirector@?1??GetCOMDirectorE9D3A40B@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorE9D3A40B@@A
 ?sDirector@?1??GetCOMDirectorFA2E78C2@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorFA2E78C2@@A
 ?sDirector@?1??GetCOMDirectorFD53FF17@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorFD53FF17@@A
@@ -72467,6 +72464,8 @@ $L8431
 ?sDirector@?1??GetGZServicesCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcGZServicesCOMDirector@@A
 ?sDirector@?1??GetLuaCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcSCLuaCOMDirector@@A
 ?sDirector@?1??GetSC4GDriversCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector64B2A903@@A
+?sDirector@?1??GetSC4ResourceLibCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector84FE3294@@A
+?sDirector@?1??SC4AutomataGetCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA9791441@@A
 ?sDirector@?1??SC4GetSC4ScriptedWindowCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorE8C5B006@@A
 ?sEmpty@?1??GetPath@cGZDBSerialRecordAsIGZFile@@UBEABVcIGZString@@XZ@4VcRZString@@A
 ?sEnumChildWindows_0046D1D0@@YA_NPAVcIGZWin@@I0PAX@Z

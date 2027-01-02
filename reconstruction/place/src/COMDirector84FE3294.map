@@ -20,8 +20,8 @@ S ??_7cWin871E9744@@6BcWin687C20Secondary@@@ .rdata$00AACBB4
 S ??_7cWin871E9744@@6BcWin687C20Primary@@@ .rdata$00AACBD8
 S ??_7cCOMDirector84FE3294@@6BcIGZFrameworkHooks@@@ .rdata$00AAD39C
 S ??_7cCOMDirector84FE3294@@6BcIGZCOMDllDirector@@@ .rdata$00AAD3C8
-S ?sDirector@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector84FE3294@@A .bss$00B468A0
-S ?$S1@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B468EC
+S ?sDirector@?1??GetSC4ResourceLibCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector84FE3294@@A .bss$00B468A0
+S ?$S1@?1??GetSC4ResourceLibCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B468EC
 R ??_GcWin671E972A@@UAEPAXI@Z
 R ??_GcWin490E01A7@@UAEPAXI@Z
 R ??_GcWinC71E972F@@UAEPAXI@Z
