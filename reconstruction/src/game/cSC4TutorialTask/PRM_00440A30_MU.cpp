@@ -3,7 +3,7 @@ typedef signed char sbyte_00440A30;
 typedef int code(...);
  typedef unsigned short wchar_t;
 #define out(x,y) do{}while(0)
-unsigned int  FUN_00440a30_00440A30(unsigned int arg1);
+unsigned int  TriggerFire(unsigned int arg1);
 extern unsigned char DAT_00b43cec_00440A30;
 
 /* mac: cSC4TutorialTask::ExecuteTask (mac 000d3a36, fp) */
@@ -29,7 +29,7 @@ struct City44_00440A30 { virtual void s0_00440A30(); virtual void AddRef(); virt
 Bld44_00440A30 *__stdcall FUN_00440920_00440A30(int id);
 #define g44_app (*(V0_00440A30 **)&DAT_00b43cec_00440A30)
 #pragma code_seg(".text$00440A30")
-bool __stdcall FUN_00440a30_00440A30(Fire44_00440A30 *f)
+bool __stdcall TriggerFire(Fire44_00440A30 *f)
 {
     City44_00440A30 *c;
     Bld44_00440A30 *b = FUN_00440920_00440A30((int)f);

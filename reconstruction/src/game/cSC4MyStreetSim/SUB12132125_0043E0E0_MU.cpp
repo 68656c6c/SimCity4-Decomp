@@ -954,7 +954,7 @@ public:
 class cSC4MySimDispatch
 {
 public:
-	void PushTripTable();
+	void update_trip_variables();
 private:
 	char pad_0x000[0xF8];
 	cISC4MySimAgent *mAgent;        // +0xF8
@@ -970,7 +970,7 @@ private:
 };
 
 #pragma code_seg(".text$0043D6C0")
-void cSC4MySimDispatch::PushTripTable()
+void cSC4MySimDispatch::update_trip_variables()
 {
 	if (mLua == 0)
 		return;

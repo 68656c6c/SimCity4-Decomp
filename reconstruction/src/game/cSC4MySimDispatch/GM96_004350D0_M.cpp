@@ -5,10 +5,10 @@ struct G96D_004350D0 {
     bool Chk(G96L_004350D0 *l);
     void Assign(G96L_004350D0 *l);
     void Send(unsigned id, int a, int b, int c);
-    bool Set(G96L_004350D0 *src, bool flag);
+    bool SetCurrentCommuteDestination(G96L_004350D0 *src, bool flag);
 };
 #pragma code_seg(".text$004350D0")
-bool G96D_004350D0::Set(G96L_004350D0 *src, bool flag)
+bool G96D_004350D0::SetCurrentCommuteDestination(G96L_004350D0 *src, bool flag)
 {
     G96L_004350D0 loc(src);
     if (!loc.Valid()) {

@@ -98,7 +98,7 @@ struct G142Ref_00418A80 {
     ~G142Ref_00418A80() { if (p) p->Release(); }
 };
 #pragma code_seg(".text$00418A80")
-static __declspec(noinline) void SendAdvisorMessage(bool post, cIGZUnknown *self, uint32_t t)
+static __declspec(noinline) void sNotify(bool post, cIGZUnknown *self, uint32_t t)
 {
     G142Ref_00418A80 out;
     if (self && !self->QueryInterface(1, (void **)&out.p))
@@ -149,7 +149,7 @@ bool cSC4AdvisorSystem::load_advisor(int index)
             if (advisor) {
                 mAdvisors[id] = advisor;
                 if (advisor->Init(index))
-                    SendAdvisorMessage(true, advisor, 0x8a09fa6a);
+                    sNotify(true, advisor, 0x8a09fa6a);
                 else
                     RemoveAdvisor(id);
             }
@@ -182,7 +182,7 @@ bool G87_Mgr_004197E0_00418A80::AddAdvisor(G87_A_004197E0_00418A80 *a)
 			*slot = a;
 			if (o) o->Release_004197E0();
 		}
-		SendAdvisorMessage(true, reinterpret_cast<cIGZUnknown *>(a), 0x8a09fa6a);
+		sNotify(true, reinterpret_cast<cIGZUnknown *>(a), 0x8a09fa6a);
 	}
 	return true;
 }
@@ -237,7 +237,7 @@ bool cSC4AdvisorSystem_00419BC0::RemoveAdvisor(long id)
     AdvisorMap_00419BC0::iterator it = advisors.find(id);
     if (it != advisors.end()) {
         cISC4Advisor *advisor = (*it).second;
-        SendAdvisorMessage(false, reinterpret_cast<cIGZUnknown *>(advisor), 0x8a09fa69);
+        sNotify(false, reinterpret_cast<cIGZUnknown *>(advisor), 0x8a09fa69);
         std::vector<EventSub_00419BC0> found;
         Collect(advisor, found);
         Purge(found);

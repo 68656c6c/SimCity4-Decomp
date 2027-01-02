@@ -84,10 +84,10 @@ struct Si42E_0042E020 {
     char pad_0x120[0x34];
     Ds42E_0042E020 *m154;
     W_prmw_0042E020<char> m158;
-    void SetOcc(Oc42E_0042E020 *o);
+    void SetResidence(Oc42E_0042E020 *o);
 };
 #pragma code_seg(".text$0042E020")
-void Si42E_0042E020::SetOcc(Oc42E_0042E020 *o)
+void Si42E_0042E020::SetResidence(Oc42E_0042E020 *o)
 {
     int a_204;
     Tt42E_0042E020 *t;

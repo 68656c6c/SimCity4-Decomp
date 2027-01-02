@@ -1,7 +1,7 @@
 typedef unsigned bool undefined;
 typedef int code(...);
  typedef unsigned short wchar_t;
-char __fastcall FUN_00418940(int arg1, int _edx, char arg2);
+char __fastcall register_api(int arg1, int _edx, char arg2);
 extern undefined DAT_00a8299c;
 extern undefined DAT_00a829a4;
 extern undefined DAT_00b207cc;
@@ -17,7 +17,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 #define VC2(o,n,a0,a1) ((V2*)(o))->s##n((int)(a0),(int)(a1))
 
 #pragma code_seg(".text$00418940")
-char __fastcall FUN_00418940(int arg1, int _edx, char arg2)
+char __fastcall register_api(int arg1, int _edx, char arg2)
 {
     int i1;
     int i2;

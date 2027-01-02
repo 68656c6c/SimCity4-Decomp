@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_0041de20(int arg1);
+void __fastcall SetupAllAdvisorWinProcs(int arg1);
 extern unsigned char DAT_00a83508;
 extern unsigned char DAT_00b43cec;
 
@@ -18,7 +18,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 struct Mem894 { int *Ctor(unsigned int); };
 struct Self894 { unsigned int Mood(unsigned int); };
 #pragma code_seg(".text$0041DE20")
-void __fastcall FUN_0041de20(int arg1)
+void __fastcall SetupAllAdvisorWinProcs(int arg1)
 {
 
   int *pi1;

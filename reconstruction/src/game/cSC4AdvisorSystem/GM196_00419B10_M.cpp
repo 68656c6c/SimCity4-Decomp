@@ -8,10 +8,10 @@ extern const char *DAT_00b07d08;
 struct G196A_00419B10 {
     char unknown_0x00[0x58]; G196L_00419B10 *lua;
     void Each_004199b0(int i);
-    bool Load();
+    bool load_advisors();
 };
 #pragma code_seg(".text$00419B10")
-bool G196A_00419B10::Load()
+bool G196A_00419B10::load_advisors()
 {
     G196R_00419B10 r;
     r.Init_004084e0(lua, DAT_00b07d08, 0);

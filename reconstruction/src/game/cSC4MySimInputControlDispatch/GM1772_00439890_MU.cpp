@@ -68,7 +68,7 @@ public:
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void PlayResultSound(int sound);
     bool OnMouseDownL(int x, int y, uint32_t modifiers);
-    bool PickOccupant(int x, int y, cISC4PylonOccupant **occupant);   // 0x00439890
+    bool PickPylonOccupant(int x, int y, cISC4PylonOccupant **occupant);   // 0x00439890
     bool SetNewMySim(cSC4MySim *mySim);                          // 0x00439840
     void SetGrabOffset(cISC4PylonOccupant *occupant, int x, int y);   // 0x004BA070
 private:
@@ -89,7 +89,7 @@ private:
 
 // visible callee body: copy of the integrated 00439890 in GM1772_00439890_MU.cpp
 #pragma code_seg(".text$00439890")
-bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4PylonOccupant **occupant)
+bool cSC4MySimInputControlDispatch::PickPylonOccupant(int x, int y, cISC4PylonOccupant **occupant)
 {
     bool found = false;
     cISC43DRender *renderer = g3DRender;
@@ -141,7 +141,7 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
         cS3DVector3 position;
         if (!heldPylon)
         {
-            if (!PickOccupant(x, y, &occupant.p))
+            if (!PickPylonOccupant(x, y, &occupant.p))
             {
                 heldPylon = mMySim->CreateHeldSim();
                 if (mView->PickTerrain(x, y, reinterpret_cast<float *>(&position), 0))
@@ -177,7 +177,7 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
         if (!handled)
         {
             if (!occupant)
-                PickOccupant(x, y, &occupant.p);
+                PickPylonOccupant(x, y, &occupant.p);
             if (occupant)
             {
                 cRZAutoRefCount<cISC4MySimLink> mySim;
@@ -258,7 +258,7 @@ public:
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void SetCursor(uint32_t cursorID);
     bool OnMouseMove(int x, int y, uint32_t modifiers);
-    bool PickOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
+    bool PickPylonOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
     void SetHoverOccupant(cISC4Occupant *occupant);              // 0x00439660
 private:
     char pad_0x04[0x18];
@@ -310,7 +310,7 @@ bool cSC4MySimInputControlDispatch_00439C90::OnMouseMove(int x, int y, uint32_t 
                         heldSim->SetHighlight(1);
                 }
             }
-            else if (reinterpret_cast<cSC4MySimInputControlDispatch *>(this)->PickOccupant(x, y, reinterpret_cast<cISC4PylonOccupant **>(&occupant.p)))
+            else if (reinterpret_cast<cSC4MySimInputControlDispatch *>(this)->PickPylonOccupant(x, y, reinterpret_cast<cISC4PylonOccupant **>(&occupant.p)))
             {
                 if (occupant->GetType())
                 {

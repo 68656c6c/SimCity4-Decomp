@@ -161,7 +161,7 @@ public:
 class cSC4MySimBalloonWinProc_00430800
 {
 public:
-	void DrawBalloon();
+	void on_paint();
 
 	char pad_0x00[0x1c];
 	cIGZWinOwner_00430800 *window;                               // 0x1c
@@ -170,7 +170,7 @@ public:
 };
 #pragma code_seg(".text$00430800")
 // draws the balloon at the bottom of the window, centred, and the icons in the middle of the balloon
-void cSC4MySimBalloonWinProc_00430800::DrawBalloon()
+void cSC4MySimBalloonWinProc_00430800::on_paint()
 {
 	if (needsRedraw)
 	{

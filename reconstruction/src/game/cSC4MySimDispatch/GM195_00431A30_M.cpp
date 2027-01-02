@@ -21,10 +21,10 @@ void *__cdecl G195New_009133DA(unsigned n);
 struct G195D_00431A30 {
     char unknown_0x00[0x11c];
     G195T_00431A30 *t;
-    void Notify(unsigned a, unsigned b, unsigned c, unsigned d);
+    void notifyMySim(unsigned a, unsigned b, unsigned c, unsigned d);
 };
 #pragma code_seg(".text$00431A30")
-void G195D_00431A30::Notify(unsigned a, unsigned b, unsigned c, unsigned d)
+void G195D_00431A30::notifyMySim(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     if (t) {
         void *m = G195New_009133DA(0x2c);

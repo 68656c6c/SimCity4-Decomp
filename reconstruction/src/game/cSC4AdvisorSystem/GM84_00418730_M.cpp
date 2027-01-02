@@ -4,7 +4,7 @@
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
 #pragma code_seg(".text$00418730")
-void __cdecl G84N_00418730()
+void __cdecl tick_self()
 {
 	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)

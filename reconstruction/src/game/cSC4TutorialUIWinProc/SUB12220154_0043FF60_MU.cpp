@@ -12,10 +12,10 @@ class cSC4TutorialPage_0043FF60
 public:
 	char pad_0x00[0xe0];                                      // TODO(layout)
 	std::vector<uint32_t> windowIDs;                          // +0xe0
-	cIGZWin *FindVisibleWindow();
+	cIGZWin *GetTargetWindow();
 };
 #pragma code_seg(".text$0043FF60")
-cIGZWin *cSC4TutorialPage_0043FF60::FindVisibleWindow()
+cIGZWin *cSC4TutorialPage_0043FF60::GetTargetWindow()
 {
 	cWinPtr_0043FF60 result;
 	bool topLevel = !gCity_0043FF60->GetEstablished();

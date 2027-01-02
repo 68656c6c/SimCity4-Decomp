@@ -7,10 +7,10 @@ void RZSTLFree(void *block);
 struct G42_Sim {
     char pad_u1[8]; G42_Adv m8; int m14; char pad_0x18[0x38 - 0x18]; G42_SL m38;
     void init_balloons();
-    void Reset();
+    void ResetAdvisorState();
 };
 #pragma code_seg(".text$0042DBF0")
-void G42_Sim::Reset()
+void G42_Sim::ResetAdvisorState()
 {
     G42_SL* src = &m38;
     char al;

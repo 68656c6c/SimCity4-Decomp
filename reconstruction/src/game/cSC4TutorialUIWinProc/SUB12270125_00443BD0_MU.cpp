@@ -50,7 +50,7 @@ class cSC4TutorialUIWinProc_00443BD0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_00443BD0(); virtual void vfn_0x10_00443BD0(); virtual void vfn_0x14_00443BD0(); virtual void vfn_0x18_00443BD0(); virtual void vfn_0x1c_00443BD0(); virtual void vfn_0x20();
 	virtual cSC4TutorialTask_00443BD0 *GetCurrentTask_00443BD0();   // +0x24
-	void MoveToNextTask();                        // 0x00443BD0
+	void moveToNext();                            // 0x00443BD0
 	void RestartTutorial_00443BD0(bool pause);             // 0x00441E50
 private:
 	void SetTutorialText_00443BD0(const cRZString &text);  // 0x00443930
@@ -69,7 +69,7 @@ private:
 	std::vector<void *> mTasks;             // +0x48
 };
 #pragma code_seg(".text$00443BD0")
-void cSC4TutorialUIWinProc_00443BD0::MoveToNextTask()
+void cSC4TutorialUIWinProc_00443BD0::moveToNext()
 {
 	cRZAutoRefCount<cSC4TutorialTask_00443BD0> task_00443BD0(GetCurrentTask_00443BD0());
 	if (task_00443BD0)

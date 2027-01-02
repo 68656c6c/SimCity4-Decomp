@@ -11,10 +11,10 @@ struct G76T_00425A30 {
 struct G76W_00425A30 {
 	char unknown_0x00[0x20c];
 	G76T_00425A30 *t;
-	bool Run();
+	bool FindNewJob();
 };
 #pragma code_seg(".text$00425A30")
-bool G76W_00425A30::Run()
+bool G76W_00425A30::FindNewJob()
 {
 	G76O_00425A30 o;
 	o.Ctor_00431320();

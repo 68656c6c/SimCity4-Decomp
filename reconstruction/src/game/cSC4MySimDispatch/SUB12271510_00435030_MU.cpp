@@ -30,7 +30,7 @@ struct cMySimOccupantRef_00435030
 class cSC4MySim_00435030
 {
 public:
-	bool SetLocation(cMySimLocation_00435030 *location);
+	bool SetDefaultDestination(cMySimLocation_00435030 *location);
 	void NotifyFlagsChanged_00435030(unsigned int message, unsigned int oldFlags, unsigned int newFlags, int data);   // 0x00431A30
 
 private:
@@ -45,7 +45,7 @@ private:
 };
 
 #pragma code_seg(".text$00435030")
-bool cSC4MySim_00435030::SetLocation(cMySimLocation_00435030 *location)
+bool cSC4MySim_00435030::SetDefaultDestination(cMySimLocation_00435030 *location)
 {
 	bool usable = location->IsValid() && location->field_0x1c && !location->field_0x1d;
 	if (usable)

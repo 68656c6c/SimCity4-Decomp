@@ -16,10 +16,10 @@ struct ARefG42_0042F4A0 {
 struct GlyphSet42_0042F4A0 {
     char unknown_0x00[0x14];
     cIGlyphTexG_0042F4A0 **textures;
-    bool GetTextures(std::vector<ARefG42_0042F4A0> &out);
+    bool GetActiveMySims(std::vector<ARefG42_0042F4A0> &out);
 };
 #pragma code_seg(".text$0042F4A0")
-bool GlyphSet42_0042F4A0::GetTextures(std::vector<ARefG42_0042F4A0> &out)
+bool GlyphSet42_0042F4A0::GetActiveMySims(std::vector<ARefG42_0042F4A0> &out)
 {
     bool none = true;
     out.clear();

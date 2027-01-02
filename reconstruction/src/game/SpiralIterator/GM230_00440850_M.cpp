@@ -39,7 +39,7 @@ private:
 class cSC4PlumbingSimulator
 {
 public:
-	int GetDistanceToWater(int x, int z, int type, int radius);
+	int NearestWater(int x, int z, int type, int radius);
 
 	char pad_0x00[0x18];
 	cISC4City *city;
@@ -103,7 +103,7 @@ bool SpiralIterator::GetNext(int &cellX, int &cellZ)
 #pragma code_seg()
 
 #pragma code_seg(".text$006DB2B0")
-int cSC4PlumbingSimulator::GetDistanceToWater(int x, int z, int type, int radius)
+int cSC4PlumbingSimulator::NearestWater(int x, int z, int type, int radius)
 {
 	if (type == 2)
 		return 0;

@@ -14,7 +14,7 @@ struct G171_L_0042EBA0_0042EBA0
 struct G171_W_0042EBA0_0042EBA0 { virtual void e0_0042EBA0(); virtual void e1_0042EBA0(); virtual void e2_0042EBA0(); virtual void e3_0042EBA0(); virtual void e4_0042EBA0(); virtual void e5_0042EBA0(); virtual void e6_0042EBA0(); virtual void Put(int f, G171_V_0042EBA0_0042EBA0 *v); virtual int Look1(void *x); 
   virtual void i9_0042EBA0(); virtual void i10_0042EBA0(); virtual void i11_0042EBA0(); virtual void i12_0042EBA0(); virtual void i13_0042EBA0(); virtual void i14_0042EBA0(); virtual void i15_0042EBA0(); virtual void i16_0042EBA0(); virtual void i17_0042EBA0(); virtual G171_L_0042EBA0_0042EBA0 *Look2(int x); };
 #pragma code_seg(".text$0042EBA0")
-bool G171_Get_0042EBA0_0042EBA0(void *key, G171_X_0042EBA0_0042EBA0 *x, G171_W_0042EBA0_0042EBA0 *w, G171_W_0042EBA0_0042EBA0 *lk)
+bool s_get_sim(void *key, G171_X_0042EBA0_0042EBA0 *x, G171_W_0042EBA0_0042EBA0 *w, G171_W_0042EBA0_0042EBA0 *lk)
 {
     G171_L_0042EBA0_0042EBA0 *l = lk->Look2(lk->Look1(key));
     void *r = 0;

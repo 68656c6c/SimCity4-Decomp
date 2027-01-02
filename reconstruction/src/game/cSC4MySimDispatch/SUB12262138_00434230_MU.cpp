@@ -10,7 +10,7 @@ class cSC4MySimDispatch_00434230
 {
 public:
 	bool StartPathLeg_00434230();      // 0x00433200
-	void SetNextPathLeg();
+	void setNextPathLeg();
 
 	char pad_0x00[0x2c];
 	int legEnd;               // 0x2c, first segment behind the current leg
@@ -20,7 +20,7 @@ public:
 };
 #pragma code_seg(".text$00434230")
 // moves on to the next run of path segments that use the same way of travel
-void cSC4MySimDispatch_00434230::SetNextPathLeg()
+void cSC4MySimDispatch_00434230::setNextPathLeg()
 {
 	int count;
 	int type;

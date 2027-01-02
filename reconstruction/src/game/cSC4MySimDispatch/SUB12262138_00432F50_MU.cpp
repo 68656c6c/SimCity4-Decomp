@@ -188,7 +188,7 @@ extern cISC4OccupantManager *DAT_00b43d08_00432F50;
 class cSC4MySimDispatch_00432F50
 {
 public:
-	bool ValidateCommuteLocation(cLocation_00432F50 &location);
+	bool validateCommuteLocation(cLocation_00432F50 &location);
 	void Reset();                                  // 0x00432EE0
 	// the binary shifts the flag down and tests bit 0: the bit is read as a bool value
 	bool IsPickingAllowed_00432F50() const { return (flags >> 7) & 1; }
@@ -205,7 +205,7 @@ public:
 };
 #pragma code_seg(".text$00432F50")
 // lets the player pick the other end of the commute; false when nothing usable was picked
-bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &location)
+bool cSC4MySimDispatch_00432F50::validateCommuteLocation(cLocation_00432F50 &location)
 {
 	Reset();
 	location = cLocation_00432F50();

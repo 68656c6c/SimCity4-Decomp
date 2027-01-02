@@ -28,7 +28,7 @@ extern cNetMgr *DAT_00b43da8;
 extern cISC4App *DAT_00b43cec;
 extern cISC4Sim *DAT_00b207c0;
 #pragma code_seg(".text$0041B8D0")
-void UpdateOccupantVariables_0041B8D0()
+void update_occupant_variables()
 {
     cISC4App *app = DAT_00b43cec;
     cISC4Sim *sim = DAT_00b207c0;

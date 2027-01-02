@@ -6,10 +6,10 @@ extern const char *DAT_00b07e90_00440370;
 struct K440_00440370 { unsigned t, g, i; };
 struct C440_00440370 {
     void SetKey_00440370(K440_00440370 *k);
-    void Init(const char *s, int);
+    void init(const char *s, int);
 };
 #pragma code_seg(".text$00440370")
-void C440_00440370::Init(const char *s, int)
+void C440_00440370::init(const char *s, int)
 {
     K440_00440370 k;
     unsigned v;

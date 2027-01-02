@@ -53,7 +53,7 @@ struct MySim_00425BD0 {
   void FUN_00427770_00425BD0(int a, int b, int c, int d, int e);
 };
 #pragma code_seg(".text$00425BD0")
-static void PushLocation_00425BD0(Lua_00425BD0 *L, const char *name, void *o)
+static void SetTableBuilding(Lua_00425BD0 *L, const char *name, void *o)
 {
     L->PushString(name);
     if (o)
@@ -104,8 +104,8 @@ void MySim_00425BD0::UpdateQuickVariables()
         SetNum_00425BD0("zodiac", zodiac, L);
         SetNum_00425BD0("is_male", isMale, L);
         SetNumU_00425BD0("last_local_disaster", lastDisaster, L);
-        PushLocation_00425BD0(L, "home_location", home);
-        PushLocation_00425BD0(L, "job_location", job);
+        SetTableBuilding(L, "home_location", home);
+        SetTableBuilding(L, "job_location", job);
         void *m = operator new(0x14);
         IStr_00425BD0 *s = m ? new (m) RZStr_00425BD0(*names.Name()) : 0;
         if (s)
