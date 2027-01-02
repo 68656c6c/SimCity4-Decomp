@@ -6,7 +6,7 @@ struct G119_O_007C3BE0 { void F_007FF070(float f); };
 extern cIGZGBufferRegionExtension *DAT_00b4e1f0;
 extern cIGZGDriver *DAT_00b4e1ec;
 extern G119_Y_007C3BE0 *DAT_00b43cc4;
-void G199S_007C3810(cIGZGDriver *driver);
+void StaticSetGDriver(cIGZGDriver *driver);
 struct G119_D_007C3BE0 {
     char p[0x63]; bool f63; bool f64; char pad_0x65[0x88 - 0x65]; G119_O_007C3BE0 *f88;
     void SetGDriver(cIGZGDriver *driver);
@@ -15,7 +15,7 @@ struct G119_D_007C3BE0 {
 void G119_D_007C3BE0::SetGDriver(cIGZGDriver *driver)
 {
     sGDMode mode;
-    G199S_007C3810(driver);
+    StaticSetGDriver(driver);
     if (DAT_00b4e1f0) {
         f63 = DAT_00b4e1f0->CanDoPartialRegionWrites();
         f64 = f63 && !DAT_00b43cc4->x->f3dc;

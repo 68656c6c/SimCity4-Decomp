@@ -12,10 +12,10 @@ struct G166F_Cam_007CCF80 {
     void D_007CCC60();
     void E_007CC0B0(int m);
     void F_007CD000();
-    bool Update(int m);
+    bool UpdateCameraPosition(int m);
 };
 #pragma code_seg(".text$007CCF80")
-bool G166F_Cam_007CCF80::Update(int m)
+bool G166F_Cam_007CCF80::UpdateCameraPosition(int m)
 {
     if (f0c != 0) {
     A_007CC000(m);

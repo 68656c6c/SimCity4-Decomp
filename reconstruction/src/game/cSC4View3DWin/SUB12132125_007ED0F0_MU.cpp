@@ -105,11 +105,11 @@ struct View3D_007ED0F0 {
     void MayorBar_007ED0F0();
     void Established_007ED0F0();
     void Obliterated_007ED0F0();
-    void Init();
+    void DoPostCityInit();
 };
 template <class T> inline void Rel_prm_007ED0F0(T *&p) { if (p) { T *t = p; p = 0; t->Release(); } }
 #pragma code_seg(".text$007ED0F0")
-void View3D_007ED0F0::Init()
+void View3D_007ED0F0::DoPostCityInit()
 {
     UpdateProgress_007ED0F0();
     ((Win*)((char*)this + 0xc))->f60();

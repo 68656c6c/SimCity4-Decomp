@@ -47,10 +47,10 @@ struct cSC4LightingManager_007DB840 {
     bool mFill;
     cColor_007DB840 GetColor(const cS3DVector3 *p);
     void Refill_007DB840();
-    void Update(int level, int rot);
+    void DoZoomAndRotationChange(int level, int rot);
 };
 #pragma code_seg(".text$007DB840")
-void cSC4LightingManager_007DB840::Update(int level, int rot)
+void cSC4LightingManager_007DB840::DoZoomAndRotationChange(int level, int rot)
 {
     mDir2 = gSunDir_b0dcec_007DB840;
     mDir1 = gMoonDir_b0dcf8_007DB840;

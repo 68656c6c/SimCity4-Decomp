@@ -1,8 +1,8 @@
 struct G88P_007F7710 { float x; float z; };
 struct G88X_007F7710 { void Clip_007F6620(G88P_007F7710 *p);
-  void Run(float *p); };
+  void ClipWorldPositionToCityPosition(float *p); };
 #pragma code_seg(".text$007F7710")
-void G88X_007F7710::Run(float *p)
+void G88X_007F7710::ClipWorldPositionToCityPosition(float *p)
 {
     G88P_007F7710 t;
     t.x = p[0];

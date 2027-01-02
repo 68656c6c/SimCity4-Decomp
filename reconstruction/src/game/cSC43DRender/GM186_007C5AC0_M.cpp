@@ -4,14 +4,14 @@ void FUN_0090cf63(void*);
 struct G186R_007C5AC0 {
     char unknown_0x00[0x65]; char f65; char pad_0x66[0x188 - 0x66];
     G186Nd_007C5AC0 *l188, *l18c, *l190, *l194; G186O_007C5AC0 *o198;
-    bool Remove(G186O_007C5AC0 *o);
+    bool RemoveViewObject(G186O_007C5AC0 *o);
 };
 #define G186_RM(L, EXTRA) { G186Nd_007C5AC0 *h = L; \
     for (G186Nd_007C5AC0 *n = h->next; n != h; n = n->next) { \
         if (n->obj == o) { G186Nd_007C5AC0 *nx = n->next; G186Nd_007C5AC0 *pv = n->prev; pv->next = nx; nx->prev = pv; \
             FUN_0090cf63(n); o->Rel(); EXTRA r = true; break; } } }
 #pragma code_seg(".text$007C5AC0")
-bool G186R_007C5AC0::Remove(G186O_007C5AC0 *o)
+bool G186R_007C5AC0::RemoveViewObject(G186O_007C5AC0 *o)
 {
     bool r = false;
     if (o == o198) {

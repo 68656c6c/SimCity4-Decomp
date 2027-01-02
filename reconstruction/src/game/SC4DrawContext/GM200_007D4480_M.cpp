@@ -11,10 +11,10 @@ struct G200D_007D4480 { virtual void v0(); virtual void v1(); virtual void v2();
 struct G200P_007D4480 { char unknown_0x00[0x18]; char *vec; };
 struct G200_007D4480 {
     char unknown_0x00[0x30]; G200D_007D4480 *dev; int pad1; G200P_007D4480 *props; G200Cam_007D4480 *cam; char pad_0x40[0xbc - 0x40]; int depth;
-    void SetDepth(int d);
+    void SetDepthOffset(int d);
 };
 #pragma code_seg(".text$007D4480")
-void G200_007D4480::SetDepth(int d)
+void G200_007D4480::SetDepthOffset(int d)
 {
     if (depth != d) {
         depth = d;

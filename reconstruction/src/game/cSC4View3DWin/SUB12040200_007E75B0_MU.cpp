@@ -42,10 +42,10 @@ struct View_007E75B0_007E75B0 {
     virtual void v40_007E75B0(); virtual void v44_007E75B0(); virtual void v48_007E75B0(); virtual void v4c_007E75B0(); virtual void v50_007E75B0(); virtual void v54_007E75B0(); virtual void v58_007E75B0(); virtual void v5c_007E75B0();
     virtual void v60_007E75B0(); virtual void Run(Cmd_007E75B0_007E75B0* c, int a);
     void Reset();
-    void OnCommand(unsigned id);
+    void RunGlobalTerrainTool(unsigned id);
 };
 #pragma code_seg(".text$007E75B0")
-void View_007E75B0_007E75B0::OnCommand(unsigned id)
+void View_007E75B0_007E75B0::RunGlobalTerrainTool(unsigned id)
 {
     Sound_007E75B0_007E75B0* s = DAT_00b43cb8_007E75B0;
     if (s) {

@@ -45,7 +45,7 @@ uint32_t cSC4View3DWin::GetLastSelectedLot()
 }
 
 #pragma code_seg(".text$007F66A0")
-void __fastcall FUN_007f66a0(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3)
+void __fastcall GetZoomAndRotation(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3)
 {
   *arg2 = *(unsigned int *)(arg1 + 0xc);
   *arg3 = *(unsigned int *)(arg1 + 0x10);

@@ -4,10 +4,10 @@ extern G146S_00762300 *DAT_00b43ccc;
 G146S_00762300 *__cdecl G146g_00602600();
 struct G146W_00762300 {
     char unknown_0x00[0xc]; char buf[4]; unsigned char on; G146R_00762300 *o;
-    bool Shut();
+    bool Shutdown();
 };
 #pragma code_seg(".text$00762300")
-bool G146W_00762300::Shut()
+bool G146W_00762300::Shutdown()
 {
     if (on) {
         on = 0;

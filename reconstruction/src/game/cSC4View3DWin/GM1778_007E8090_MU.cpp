@@ -34,7 +34,7 @@ struct G1778MsgImpl_007E8090_007E8090 : G1778MsgBase_007E8090_007E8090 {
 struct G1778MS_007E8090_007E8090 : cIGZUnknown { virtual void s3_007E8090(); virtual bool Post(G1778Msg_007E8090_007E8090 *m, int f) = 0; };
 extern G1778MS_007E8090_007E8090 *gG1778MS_007E8090_007E8090; // 0x00B43CCC
 #pragma code_seg(".text$007E8090")
-void __stdcall G1778_Send_007E8090_007E8090(uint32_t a, cIGZUnknown *b)
+void __stdcall SendViewInputControlChangeMessage(uint32_t a, cIGZUnknown *b)
 {
 	G1778MS_007E8090_007E8090 *ms = gG1778MS_007E8090_007E8090;
 	if (ms) {

@@ -16,10 +16,10 @@ struct cCameraOwner_007F9080 {
 };
 struct cRayUtil_007F9080 {
     int unknown_0x0; cCameraOwner_007F9080 *cameraOwner;
-    bool GetRay(int screenX, int screenY, cS3DVector3 *origin, cS3DVector3 *direction);
+    bool ViewportPositionToRay(int screenX, int screenY, cS3DVector3 *origin, cS3DVector3 *direction);
 };
 #pragma code_seg(".text$007F9080")
-bool cRayUtil_007F9080::GetRay(int screenX, int screenY, cS3DVector3 *origin, cS3DVector3 *direction)
+bool cRayUtil_007F9080::ViewportPositionToRay(int screenX, int screenY, cS3DVector3 *origin, cS3DVector3 *direction)
 {
     if (cameraOwner) {
         cCamera_007F9080 *camera = cameraOwner->GetCamera();

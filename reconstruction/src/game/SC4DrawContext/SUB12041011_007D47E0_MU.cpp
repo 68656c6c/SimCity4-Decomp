@@ -12,10 +12,10 @@ struct DC972f_007D47E0 {
     void FUN_007d4180_007D47E0(int, int);
     void FUN_007d4420_007D47E0(int);
     void FUN_007d4010_007D47E0(char);
-    void FUN_007d47e0();
+    void SetEmulatedSecondStageRenderState();
 };
 #pragma code_seg(".text$007D47E0")
-void DC972f_007D47E0::FUN_007d47e0()
+void DC972f_007D47E0::SetEmulatedSecondStageRenderState()
 {
     if (m80 & 0x10000000)
     {

@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_007ef200(int arg1);
+void __fastcall RemoveGUI(int arg1);
 uint FUN_00527180(...);
 uint FUN_00764b70(...);
 uint FUN_007695f0(...);
@@ -22,7 +22,7 @@ struct Vec7EF { void FUN_00527180(unsigned int, unsigned int); };
 struct Sub7EF { void FUN_00772a70(); void FUN_0076ed10(); void FUN_0076b750(); void FUN_007695f0(); void FUN_00764b70(); void FUN_007ede50(); };
 #define S7EF(off) (*(Sub7EF **)(arg1 + (off)))
 #pragma code_seg(".text$007EF200")
-void __fastcall FUN_007ef200(int arg1)
+void __fastcall RemoveGUI(int arg1)
 {
     unsigned int *pu1;
     unsigned int u2;

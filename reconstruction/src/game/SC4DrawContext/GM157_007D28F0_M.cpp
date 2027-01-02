@@ -4,10 +4,10 @@ struct G157C_007D28F0 {
   G157T_007D28F0 *tgt;
   char unknown_0x34[0x4c];
   unsigned lo : 13; unsigned src : 4; unsigned dst : 4; unsigned hi : 11;
-  void SetBlend(int s, int d);
+  void SetBlendFunc(int s, int d);
 };
 #pragma code_seg(".text$007D28F0")
-void G157C_007D28F0::SetBlend(int s, int d)
+void G157C_007D28F0::SetBlendFunc(int s, int d)
 {
   unsigned cs = src, cd = dst;
   if ((s == -1 || cs == s) && (d == -1 || cd == d)) return;

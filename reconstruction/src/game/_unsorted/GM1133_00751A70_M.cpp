@@ -4,7 +4,7 @@ struct Ob1_751 { int p[3]; Ob2_751 *o2; };
 struct Tex751 { int a, b, c; unsigned char d, e, f; float r, g, bl, w; int mode; };
 extern Ob1_751 *DAT_00b43cc4;
 extern char DAT_00b4bd8d;
-extern void FUN_00750600(char);
+extern void InitRenderState(char);
 struct Sel751 {
     char p[0x8c]; Dt751 a; char p2[0x13]; Dt751 b;
     void Add(int, int, Tex751 *);
@@ -16,7 +16,7 @@ char Sel751::F(int *p1, int *p2, unsigned char p3, unsigned char p4, unsigned p5
         a.d();
         b.d();
         char c = DAT_00b43cc4->o2->f43c;
-        if (c != DAT_00b4bd8d) FUN_00750600(c);
+        if (c != DAT_00b4bd8d) InitRenderState(c);
     }
     Tex751 t;
     t.a = p2[0]; t.b = p2[1]; t.c = p2[2];

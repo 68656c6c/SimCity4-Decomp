@@ -1,10 +1,10 @@
 #include "cS3DVector3.h"
 
 typedef unsigned int uint;
-void  FUN_007f6d10_007F6D10(unsigned int *arg1, uint arg2);
+void  GetVectorForEdge(unsigned int *arg1, uint arg2);
 
 #pragma code_seg(".text$007F6D10")
-void FUN_007f6d10_007F6D10(cS3DVector3 *v, int edge)
+void GetVectorForEdge(cS3DVector3 *v, int edge)
 {
     v->y = 0.0f;
     switch (edge % 4)

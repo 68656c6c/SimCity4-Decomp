@@ -29,10 +29,10 @@ struct cSC4View3DWinTimer_007F6200 {
     float mf0; Timer62_007F6200 mf4; char pad_0x104[0x3c]; LN62_007F6200* m140; char pad_0x144[0xc]; bool m150; char pad_0x151[3];
     Timer62_007F6200 m154; char pad_0x164[8]; bool m16c; char pad_0x16d[3]; unsigned m170; char pad_0x174[0x1a8];
     int m31c; float m320; bool m324; char pad_0x325[8]; char m32d; char pad_0x32e[2]; float m330;
-    bool DoTimer();
+    bool GZPaint();
 };
 #pragma code_seg(".text$007F6200")
-bool cSC4View3DWinTimer_007F6200::DoTimer()
+bool cSC4View3DWinTimer_007F6200::GZPaint()
 {
     if (m150)
     {

@@ -34,9 +34,9 @@ struct Win876_007F0840_007F0840 {
     virtual Rec876_007F0840_007F0840* GetChild(unsigned);
 };
 __forceinline const unsigned& Max876_007F0840_007F0840(const unsigned& a, const unsigned& b) { return a < b ? b : a; }
-struct View876_007F0840_007F0840 { char p[0xc]; Win876_007F0840_007F0840 w; char AddRec(bool on); };
+struct View876_007F0840_007F0840 { char p[0xc]; Win876_007F0840_007F0840 w; char AddWinAnimationRecorder(bool on); };
 #pragma code_seg(".text$007F0840")
-char View876_007F0840_007F0840::AddRec(bool on)
+char View876_007F0840_007F0840::AddWinAnimationRecorder(bool on)
 {
     Win876_007F0840_007F0840* pw = &w;
     Rec876_007F0840_007F0840* r = pw->GetChild(0xa802b4eb);

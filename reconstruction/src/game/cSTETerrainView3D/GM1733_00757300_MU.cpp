@@ -16,7 +16,7 @@ extern R94_00757300 *DAT_00b4c738_00757300;
 extern float DAT_00b4be10_00757300[];
 extern float *DAT_00b4c808_00757300;
 #pragma code_seg(".text$00757300")
-void FUN_00757300_00757300()
+void InitializeCityEdgeLayerHeights()
 {
     unsigned ids[5];
     ids[0] = 0xca5cc9c0;

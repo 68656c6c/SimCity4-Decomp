@@ -12,7 +12,7 @@ extern F7Vtx_00751C80_00751C80 *DAT_00b4c75c_00751C80_00751C80;
 extern float DAT_00b4c734_00751C80_00751C80;
 extern float DAT_00b4c730_00751C80_00751C80;
 #pragma code_seg(".text$00751C80")
-void __stdcall F7_AssignTexCoords_00751C80_00751C80(F7P_00751C80_00751C80 *p)
+void __stdcall AssignTerrainAndWaterTextureCoordinates(F7P_00751C80_00751C80 *p)
 {
     unsigned i;
     int a = p->a;

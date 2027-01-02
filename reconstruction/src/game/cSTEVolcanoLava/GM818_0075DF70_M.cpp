@@ -41,7 +41,7 @@ extern int DAT_00b4c8c8;
 extern int DAT_00b4d4d4[5];
 extern int DAT_00b4d4d0;
 #pragma code_seg(".text$0075DF70")
-char cSTEVolcanoStaticInit818()
+char StaticInit()
 {
     if (DAT_00b4d4e8 == 0)
     {

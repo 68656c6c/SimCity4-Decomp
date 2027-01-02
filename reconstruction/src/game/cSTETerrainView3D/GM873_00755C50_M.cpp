@@ -34,7 +34,7 @@ __forceinline void Rd873(PH873* ph, unsigned int id, unsigned int* out)
     }
 }
 #pragma code_seg(".text$00755C50")
-void __cdecl Read873(unsigned int* out, void* p2)
+void __cdecl ReadPlumbingTuningData(unsigned int* out, void* p2)
 {
     Key873 k;
     Res873* r;

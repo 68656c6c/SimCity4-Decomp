@@ -5,7 +5,7 @@ extern G125Tex_00756CA0_00756CA0 **DAT_00b4c670_00756CA0[5];
 extern G125N_00756CA0_00756CA0 *DAT_00b4bcd8_00756CA0[];
 extern int DAT_00b0d6fc_00756CA0;
 #pragma code_seg(".text$00756CA0")
-void G125F_00756CA0_00756CA0()
+void ReleaseLoadedTerrainTextures()
 {
     for (int i = 0; i < 5; i++)
     {

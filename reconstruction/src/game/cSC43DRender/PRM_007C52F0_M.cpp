@@ -6,11 +6,11 @@ struct G210_007C52F0 {
 	char m190[4];
 	char m194[4];
 	int m198;
-	bool Has(int x);
+	bool FindViewObject(int x);
 };
 char FUN_007c3b30(void* o, int x);
 #pragma code_seg(".text$007C52F0")
-bool G210_007C52F0::Has(int x)
+bool G210_007C52F0::FindViewObject(int x)
 {
     if (x == m198)
     {

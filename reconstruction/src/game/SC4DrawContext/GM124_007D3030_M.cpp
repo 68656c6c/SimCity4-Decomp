@@ -9,10 +9,10 @@ struct G124_007D3030 {
     char unknown_0x00[0x30]; G124I_007D3030 *i;
     char pad_0x34[0x80 - 0x34]; unsigned flags;
     char pad_0x84[0xe0 - 0x84]; G124E_007D3030 *ent;
-    void Set(const G124V_007D3030 *p, int k);
+    void SetTexCombiner(const G124V_007D3030 *p, int k);
 };
 #pragma code_seg(".text$007D3030")
-void G124_007D3030::Set(const G124V_007D3030 *p, int k)
+void G124_007D3030::SetTexCombiner(const G124V_007D3030 *p, int k)
 {
     i->M(p, k);
     if (k == 0) flags = (flags & 0xf9ffffff) | 0x8000000;
