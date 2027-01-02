@@ -32,14 +32,14 @@ struct Layer_004E5920 {
     char pad_u2[0xd]; char b_d; char pad_0xe[0x34-0xe]; int m34; char pad_u3[4]; cS3DVector3 pts[9]; int a8;
     char pad_0xac[0xdc-0xac]; unsigned dc; unsigned e0; char pad_0xe4[0x180-0xe4]; Node_004E5920* head; char pad_0x184[0x1f0-0x184]; unsigned m1f0;
     void FUN_004e4aa0_004E5920();
-    void Update(int);
+    void _UpdateAmbienceScores(int);
 };
 extern Mgr_004E5920* DAT_00b21954_004E5920;
 extern float DAT_00b21a30_004E5920;
 #define CLR_004E5920(o) if (o) { Obj_004E5920* t = o; o = 0; t->Release(); }
 
 #pragma code_seg(".text$004E5920")
-void Layer_004E5920::Update(int)
+void Layer_004E5920::_UpdateAmbienceScores(int)
 {
     FUN_004e4aa0_004E5920();
     Node_004E5920* h = head;

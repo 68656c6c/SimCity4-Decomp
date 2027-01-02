@@ -29,7 +29,7 @@ struct MsgE_004F3410 { virtual void vfn_0x00(); virtual void AddRef(); virtual v
 struct SinkE_004F3410 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Send(MsgE_004F3410*, int); };
 extern SinkE_004F3410* DAT_00b43ccc_004F3410;
 #pragma code_seg(".text$004F3410")
-void FUN_004f3410_004F3410(int a)
+void UpdateExclusionList(int a)
 {
     int i = 0;
     if (!DAT_00b21a39_004F3410)

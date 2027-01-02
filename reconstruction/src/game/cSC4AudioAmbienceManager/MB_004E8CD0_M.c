@@ -1,7 +1,7 @@
 typedef unsigned int uint;
 typedef int code();
 typedef int bool; typedef unsigned short wchar_t;
-int __fastcall FUN_004e8cd0(unsigned int *param_1);
+int __fastcall Release(unsigned int *param_1);
 uint FUN_005e5620();
 extern unsigned char PTR_FUN_00a93640;
 
@@ -36,7 +36,7 @@ extern unsigned char PTR_FUN_00a93640;
 
 /* mac: cSC4AudioAmbienceManager::Release (mac 002f6bfa, fp) */
 #pragma code_seg(".text$004E8CD0")
-int __fastcall FUN_004e8cd0(unsigned int *param_1)
+int __fastcall Release(unsigned int *param_1)
 {
   int iVar1;
   

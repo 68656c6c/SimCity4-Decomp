@@ -34,9 +34,9 @@ struct STmp_004E7A90 { void* a; char* b; char* e; char* c; STmp_004E7A90(const v
 struct StdS_004E7A90 { char* b; char* e; char* c; void assign(char* f, char* l, char* a); };
 extern const char k_empty_004E7A90[];
 typedef std::vector<unsigned> IVec_004E7A90;
-struct Layer_004E7A90 { char ReadTuning(unsigned id); };
+struct Layer_004E7A90 { char _ReadTuningValues(unsigned id); };
 #pragma code_seg(".text$004E7A90")
-char Layer_004E7A90::ReadTuning(unsigned id)
+char Layer_004E7A90::_ReadTuningValues(unsigned id)
 {
     EaseS_004E7A90* ease = &M(EaseS_004E7A90, 0xe8);
     StrV_004E7A90* name;

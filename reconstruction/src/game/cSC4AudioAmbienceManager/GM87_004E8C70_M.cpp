@@ -2,10 +2,10 @@ struct G87_Snd_004E8C70 { virtual void s0(); virtual void s1(); virtual void s2(
 struct G87_Occ_004E8C70 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void GetPos_004E8C70(float *p); };
 struct G87_M_004E8C70 {
 	char unknown_0x00[0x20]; G87_Snd_004E8C70 *snd;
-	bool Move_004E8C70(G87_Occ_004E8C70 *o);
+	bool _MoveOccupantSndInstance(G87_Occ_004E8C70 *o);
 };
 #pragma code_seg(".text$004E8C70")
-bool G87_M_004E8C70::Move_004E8C70(G87_Occ_004E8C70 *o)
+bool G87_M_004E8C70::_MoveOccupantSndInstance(G87_Occ_004E8C70 *o)
 {
 	if (snd) {
 		float p[3];

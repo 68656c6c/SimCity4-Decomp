@@ -10,10 +10,10 @@ extern G197B_004F25F0 *DAT_00b43ce0;
 struct G197W_004F25F0 {
     char unknown_0x00[4]; G197O_004F25F0 *o;
     void End_004F2480();
-    bool Run();
+    bool DoModalWin();
 };
 #pragma code_seg(".text$004F25F0")
-bool G197W_004F25F0::Run()
+bool G197W_004F25F0::DoModalWin()
 {
     G197G_004F25F0 g;
     g.Ctor_005f9320(0, 0, 1, 1);

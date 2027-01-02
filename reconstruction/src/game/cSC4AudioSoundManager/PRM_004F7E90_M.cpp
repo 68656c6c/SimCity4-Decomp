@@ -9,10 +9,10 @@ struct G165_Svc_004F7E90 {
 struct G165_Mgr_004F7E90 {
     char unknown_0x00[0x5c];
     G165_Svc_004F7E90 *svc;
-    bool StopAll(unsigned char flag);
+    bool StopAllSounds(unsigned char flag);
 };
 #pragma code_seg(".text$004F7E90")
-bool G165_Mgr_004F7E90::StopAll(unsigned char flag)
+bool G165_Mgr_004F7E90::StopAllSounds(unsigned char flag)
 {
     G165_Svc_004F7E90 *s = svc;
     if (!s)

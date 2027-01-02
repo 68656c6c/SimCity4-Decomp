@@ -23,7 +23,7 @@ struct Ent_4f2_004F2A70 { char unknown_0x00[0x1c]; T_4f2_004F2A70 dir; };
 extern Ent_4f2_004F2A70 DAT_00b21a88_004F2A70[];
 bool FUN_00919e96_004F2A70(const T_4f2_004F2A70&);
 #pragma code_seg(".text$004F2A70")
-bool __stdcall FUN_004f2a70_004F2A70(int idx, unsigned name)
+bool __stdcall AudioFileExists(int idx, unsigned name)
 {
     bool r = false; // KEEP-WORSE: draft returned an uninitialised result
     if (idx >= 0 && idx < 2)

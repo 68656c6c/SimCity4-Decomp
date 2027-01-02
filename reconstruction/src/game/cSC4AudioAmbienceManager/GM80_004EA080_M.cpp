@@ -4,10 +4,10 @@ void RZSTLFree(void *block);
 struct G80X_004EA080 {
   char unknown_0x00[0x4c]; G80N_004EA080 *head;
   void RemSnd_004E8BF0(G80U_004EA080 *o, unsigned a);
-  bool Remove(G80U_004EA080 *o, unsigned a);
+  bool _RemoveAlarmOccupant(G80U_004EA080 *o, unsigned a);
 };
 #pragma code_seg(".text$004EA080")
-bool G80X_004EA080::Remove(G80U_004EA080 *o, unsigned a)
+bool G80X_004EA080::_RemoveAlarmOccupant(G80U_004EA080 *o, unsigned a)
 {
     if (o == 0) return false;
     G80N_004EA080 *h = head;

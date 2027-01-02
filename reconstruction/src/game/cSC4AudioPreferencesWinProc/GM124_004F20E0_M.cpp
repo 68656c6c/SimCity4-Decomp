@@ -15,7 +15,7 @@ struct G124M_004F20E0 { G124O_004F20E0 *Ctor_009134D6(); };
 void *__cdecl G124New_009133DA(unsigned n);
 extern G124S_004F20E0 *DAT_00b43ccc;
 #pragma code_seg(".text$004F20E0")
-void __cdecl G124Post_004F20E0(unsigned a, unsigned b, unsigned c)
+void __cdecl PostEventMessage(unsigned a, unsigned b, unsigned c)
 {
     void *m = G124New_009133DA(0x2c);
     G124O_004F20E0 *o = m ? ((G124M_004F20E0 *)m)->Ctor_009134D6() : 0;

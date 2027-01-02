@@ -10,10 +10,10 @@ void RZSTLFree(void *block);
 struct G155_004E6910 {
     char unknown_0x00[0x180];
     G155L_004E6910 *list;
-    bool Run();
+    bool _RemoveAllFreshnessScores();
 };
 #pragma code_seg(".text$004E6910")
-bool G155_004E6910::Run()
+bool G155_004E6910::_RemoveAllFreshnessScores()
 {
     G155N_004E6910 *head = (G155N_004E6910 *)list;
     G155N_004E6910 *n = head->next;

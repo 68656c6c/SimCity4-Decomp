@@ -46,10 +46,10 @@ struct AudioEv {
     char unknown_0x1c[8];
     int m24;
     int m28;
-    char Handle(Msg* m);
+    char HandleCityInitShutdownMessages(Msg* m);
 };
 #pragma code_seg(".text$004EE970")
-char AudioEv::Handle(Msg* m)
+char AudioEv::HandleCityInitShutdownMessages(Msg* m)
 {
     if (!m)
         return 0;

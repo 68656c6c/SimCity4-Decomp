@@ -17,9 +17,9 @@ struct E_Grid_004E2CC0 {
     virtual E_Obj_004E2CC0* Get(int x, int z, int f); };
 extern E_World_004E2CC0* DAT_00b43cec_004E2CC0;
 extern E_Grid_004E2CC0* DAT_00b43d08_004E2CC0;
-struct E_This_004E2CC0 { int pad; E_Occ_004E2CC0* last; bool cached; bool Check(E_Occ_004E2CC0* o); };
+struct E_This_004E2CC0 { int pad; E_Occ_004E2CC0* last; bool cached; bool IsTrueOccupant(E_Occ_004E2CC0* o); };
 #pragma code_seg(".text$004E2CC0")
-bool E_This_004E2CC0::Check(E_Occ_004E2CC0* o)
+bool E_This_004E2CC0::IsTrueOccupant(E_Occ_004E2CC0* o)
 {
     if (o == last)
         return cached;

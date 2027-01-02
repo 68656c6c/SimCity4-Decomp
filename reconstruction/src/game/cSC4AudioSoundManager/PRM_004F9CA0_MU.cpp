@@ -21,10 +21,10 @@ public:
     LN4F9_004F9CA0 *head;
     int m48, m4c, m50, m54;
     Sched4F9_004F9CA0 *sched;
-    void Tick(unsigned dt);
+    void Update(unsigned dt);
 };
 #pragma code_seg(".text$004F9CA0")
-void C4F9_004F9CA0::Tick(unsigned dt)
+void C4F9_004F9CA0::Update(unsigned dt)
 {
     elapsed += dt;
     if (pending != 0)

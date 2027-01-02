@@ -42,10 +42,10 @@ struct List_004E6A70 {
 struct Layer_004E6A70 {
     char pad_u1[0x214];
     List_004E6A70 a, b, c;
-    void RemoveAll();
+    void _RemoveAllFilters();
 };
 #pragma code_seg(".text$004E6A70")
-void Layer_004E6A70::RemoveAll()
+void Layer_004E6A70::_RemoveAllFilters()
 {
     List_004E6A70 c_1 = a;
     a.removeAll();

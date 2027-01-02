@@ -29,7 +29,7 @@ struct Amb4E_004E8AD0 { int p0; int iface; char pad_u1[0x18]; Snd4E_004E8AD0 *sn
 extern float DAT_00b21974_004E8AD0;
 char __cdecl FUN_005fd390_004E8AD0(void *, unsigned, char *);
 #pragma code_seg(".text$004E8AD0")
-char __fastcall FUN_004e8ad0_004E8AD0(Amb4E_004E8AD0 *s, int, Occ4E_004E8AD0 *occ, int a2, char a3)
+char __fastcall _AddOccupantSndInstance(Amb4E_004E8AD0 *s, int, Occ4E_004E8AD0 *occ, int a2, char a3)
 {
     if (!occ)
     {

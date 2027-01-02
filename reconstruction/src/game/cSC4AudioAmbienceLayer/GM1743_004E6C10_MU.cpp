@@ -12,7 +12,7 @@ struct Str990_004E6C10 { void *vt; SS990_004E6C10 s; int x;
     ~Str990_004E6C10() { vt = (void *)0xa80810; } };
 unsigned char __cdecl Sprintf990_004E6C10(Str990_004E6C10*, const char*, ...);
 #pragma code_seg(".text$004E6C10")
-void StaticRemoveAllFilters990_004E6C10()
+void _StaticRemoveAllFilters()
 {
     for (HM990_004E6C10::iterator it = g_filters990_004E6C10.begin(); it != g_filters990_004E6C10.end(); ++it)
     {

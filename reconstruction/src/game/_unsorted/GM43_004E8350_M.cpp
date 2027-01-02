@@ -1,7 +1,7 @@
 typedef unsigned int u32;
-struct G43A { virtual void v0(); virtual void v1(); bool QI(u32 id, void **out); };
+struct G43A { virtual void v0(); virtual void v1(); bool QueryInterface(u32 id, void **out); };
 #pragma code_seg(".text$004E8350")
-bool G43A::QI(u32 id, void **out)
+bool G43A::QueryInterface(u32 id, void **out)
 {
     switch (id) {
     case 1:

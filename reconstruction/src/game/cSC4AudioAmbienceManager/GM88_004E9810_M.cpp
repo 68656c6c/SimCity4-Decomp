@@ -5,9 +5,9 @@ G88S_004E9810 *__cdecl G88Get_008793EC();
 extern G88S_004E9810 *DAT_00b628ac;
 struct G88X_004E9810 { char unknown_0x00[0x24]; G88R_004E9810 *p24; G88R_004E9810 *p28; char unknown_0x2c[0x24]; char f50;
   void Clear_004E9660();
-  bool Shutdown(); };
+  bool _HandleShutdownMessage(); };
 #pragma code_seg(".text$004E9810")
-bool G88X_004E9810::Shutdown()
+bool G88X_004E9810::_HandleShutdownMessage()
 {
     f50 = 0;
     G88S_004E9810 *s = DAT_00b628ac;
