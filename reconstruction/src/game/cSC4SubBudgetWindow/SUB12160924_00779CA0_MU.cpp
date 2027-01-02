@@ -1,90 +1,46 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Rect724_00779CA0 { int x0, y0, x1, y1; };
-struct Sub724_00779CA0 {
-    V16 V16 V16 V4 V1 V1 virtual void f54(Rect724_00779CA0*);
-    V4 V4 V1 virtual void f64(int);
-    V1 V1 V1 virtual void f68(int, int);
-    V16 virtual void f85(int, int);
-};
-struct Font724_00779CA0 { V16 V16 V1 V1 V1 virtual int f35(); };
-struct Win724_00779CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void release(); virtual Sub724_00779CA0* sub(); virtual void vfn_0x10(); virtual void f5(int, int);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void f12(int, int, int);
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual void f19(Font724_00779CA0*);
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void f23(int, int);
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void f27(int);
-};
-struct WCM724_00779CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Font724_00779CA0* f5(int);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual Win724_00779CA0* f9(int, int, int, int, int); };
-struct GS724_00779CA0 { V16 V16 V1 V1 virtual int f34(int, int, int); };
-struct Pal724_00779CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual int f9(int); };
-struct Pm724_00779CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-    virtual Pal724_00779CA0* f32(); };
-struct Par724_00779CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void f14(Sub724_00779CA0*); };
-extern "C" WCM724_00779CA0* FUN_00913c72_00779CA0();
-extern "C" GS724_00779CA0* FUN_00913c1a_00779CA0();
-extern "C" Pm724_00779CA0* FUN_00913c46_00779CA0();
+#include "cIGZCursor.h"
+#include "cIGZFont.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinCtrlMgr.h"
+#include "cIGZWinMgr.h"
+#include "cSC4SubBudgetWindow.h"
+
+cIGZWinCtrlMgr *RZGetWinCtrlMgr();   // 0x00913C72
+
 #pragma code_seg(".text$00779CA0")
-int __stdcall FUN_00779ca0_00779CA0(Par724_00779CA0* parent, int id, int x, int y, int width, int a6, int a7, int fontId, int a9, int a10, int a11)
+int32_t cSC4SubBudgetWindow::add_text_button(cIGZWin *parent, uint32_t id, int32_t x, int32_t y, int32_t width, const cRZString &text, int32_t captionStyle, uint32_t font, uint8_t red, uint8_t green, uint8_t blue)
 {
-    Font724_00779CA0* font = FUN_00913c72_00779CA0()->f5(fontId);
-    Win724_00779CA0* w = FUN_00913c72_00779CA0()->f9(id, a6, 0, 0, 0);
-    w->sub()->f64(id);
-    w->f5(0x80, 1);
-    w->f5(0x10, 1);
-    w->f5(0x20, 0);
-    w->f12(2, 0, 0);
-    w->f23(0, (FUN_00913c1a_00779CA0()->f34(a9, a10, a11)));
-    w->f23(2, FUN_00913c1a_00779CA0()->f34(0, 0, 0));
-    if (font)
-    {
-        w->f19(font);
-        Sub724_00779CA0* s = w->sub();
-        int h = font->f35();
-        Rect724_00779CA0 r;
-        r.y0 = y;
-        r.x0 = x;
-        r.x1 = x + width;
-        r.y1 = h + y;
-        s->f54(&r);
-    }
-    w->f27(a7);
-    Pal724_00779CA0* pal = FUN_00913c46_00779CA0()->f32();
-    Sub724_00779CA0* s2 = w->sub();
-    s2->f85(pal->f9(0x11), 1);
-    w->sub()->f68(0x800, 0);
-    w->sub()->f68(0x8000, 0);
-    parent->f14(w->sub());
-    w->release();
-    return width;
+	cIGZFont *captionFont = RZGetWinCtrlMgr()->SystemFont(font);
+	cIGZWinBtn *button = RZGetWinCtrlMgr()->CreateButton(id, text, 0, 0, 0);
+	button->AsIGZWin()->SetID(id);
+	button->SetBtnFlag(0x80, true);
+	button->SetBtnFlag(0x10, true);
+	button->SetBtnFlag(0x20, false);
+	button->SetStyle(2, 0, 0);
+	button->SetFontColor(0, RZGetGraphicSystem()->ConvertRGBValueToNative(red, green, blue));
+	button->SetFontColor(2, RZGetGraphicSystem()->ConvertRGBValueToNative(0, 0, 0));
+	if (captionFont)
+	{
+		button->SetFont(captionFont);
+		cIGZWin *window = button->AsIGZWin();
+		int32_t height = captionFont->GetLineHeight();
+		cRZRect area;
+		area.top = y;
+		area.left = x;
+		area.right = x + width;
+		area.bottom = height + y;
+		window->SetArea(area);
+	}
+	button->SetCaptionStyle(captionStyle);
+	cIGZCursorManager *cursors = RZGetWinMgr()->GetCursorManager();
+	cIGZWin *window = button->AsIGZWin();
+	window->SetCursor(cursors->GetCursor(0x11), true);
+	button->AsIGZWin()->SetFlag(0x800, false);
+	button->AsIGZWin()->SetFlag(0x8000, false);
+	parent->ChildAdd(button->AsIGZWin());
+	button->Release();
+	return width;
 }
 #pragma code_seg()

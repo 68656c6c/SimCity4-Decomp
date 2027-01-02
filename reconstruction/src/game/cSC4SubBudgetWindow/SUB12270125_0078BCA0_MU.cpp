@@ -1,198 +1,118 @@
-#include <string>
-#include "cRZString.h"
-#include "cIGZWinSlider.h"
-#include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
-#include "cISC4DepartmentBudget.h"
 #include "cIGZWinCombo.h"
+#include "cIGZWinSlider.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISC4NeighborDeal.h"
+#include "cISCPropertyHolder.h"
+#include "cSC4SubBudgetWindow.h"
 #include "cSLString.h"
-#include "SC4Percentage.h"
 
-class cISC4BudgetItem_0078BCA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0078BCA0();
-	virtual void vfn_0x10_0078BCA0();
-	virtual void vfn_0x14_0078BCA0();
-	virtual void vfn_0x18_0078BCA0();
-	virtual void vfn_0x1c_0078BCA0();
-	virtual void vfn_0x20_0078BCA0();
-	virtual void vfn_0x24_0078BCA0();
-	virtual int GetMax();   // 0x28
-	virtual void SetPos(int v);   // 0x2c
-	virtual void vfn_0x30_0078BCA0();
-	virtual void vfn_0x34_0078BCA0();
-	virtual void vfn_0x38_0078BCA0();
-	virtual void vfn_0x3c_0078BCA0();
-	virtual int GetStep();   // 0x40
-	virtual void SetPage(int v);   // 0x44
-	virtual int GetPage();   // 0x48
-	virtual void vfn_0x4c_0078BCA0();
-	virtual void vfn_0x50_0078BCA0();
-	virtual void vfn_0x54_0078BCA0();
-	virtual void vfn_0x58_0078BCA0();
-	virtual void vfn_0x5c_0078BCA0();
-	virtual void vfn_0x60_0078BCA0();
-	virtual void vfn_0x64_0078BCA0();
-	virtual void vfn_0x68_0078BCA0();
-	virtual void vfn_0x6c_0078BCA0();
-	virtual void vfn_0x70_0078BCA0();
-	virtual void vfn_0x74_0078BCA0();
-	virtual void vfn_0x78_0078BCA0();
-	virtual void vfn_0x7c_0078BCA0();
-	virtual void vfn_0x80_0078BCA0();
-	virtual void vfn_0x84_0078BCA0();
-	virtual void Begin();   // 0x88
-	virtual void Show();   // 0x8c
-	virtual int32_t GetFlags();   // 0x90
-	virtual void End(int a, int b);   // 0x94
-	virtual void vfn_0x98_0078BCA0();
-	virtual bool TestFlag(uint32_t f);   // 0x9c
-};
-#include <vector>
-struct cSC4BudgetSliderItem_0078BCA0
-{
-	uint32_t id;
-	cRZAutoRefCount<cISC4DepartmentBudget> department;
-};
-struct BudgetRow_0078BCA0      // control id of a table row and what it stands for
-{
-	uint32_t id;
-	__int64 value;
-	cRZAutoRefCount<cISC4BudgetItem_0078BCA0> item;
-};
 static bool sHandlingSlider;   // 0x00B4DFC8, set while a slider change is handled; only this function uses it
-class cSC4SubBudgetWindow_0078BCA0
-{
-public:
-	void* vtable;                          // 0x00
-	char pad_0x04[0x10];
-	cRZAutoRefCount<cIGZWin> panel;        // 0x14
-	char pad_0x18[0x0c];
-	uint32_t budgetID;                     // 0x24
-	int pad_0x28;
-	std::vector<cSC4BudgetSliderItem_0078BCA0> sliderItems;   // 0x2c
-	char pad_0x38[0x18];
-	std::vector<BudgetRow_0078BCA0> rows;           // 0x50
 
-	bool end_dialog_0078BCA0(cIGZWin* w, uint32_t result);                                   // 0x00779850
-	cIGZUnknown* get_window_indiv_item_0078BCA0(cIGZWin* w, uint32_t id);                  // 0x00779600
-	bool SetOccupantFundingLevel_0078BCA0(cIGZUnknown* occupant, bool target, float level); // 0x0077BC90
-	void updateNeighborBudget_0078BCA0(cIGZWin* w);                                          // 0x00781C90
-	void updateIndividualBudget_0078BCA0(cIGZWin* w, char a);                                // 0x00785740
-	bool UpdateValues_0078BCA0(cIGZWin* w);                                                  // 0x007898A0
-	bool on_button_activated_0078BCA0(cIGZWin* w, uint32_t id);                              // 0x0078B120
-	bool on_init_0078BCA0(cIGZWin* w);                                                       // 0x007876B0
-	bool on_shutdown_0078BCA0(cIGZWin* w);                                                   // 0x0077E440
-	bool DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data);
-};
 #pragma code_seg(".text$0078BCA0")
-bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data)
+bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin *pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3)
 {
-	switch (msg)
+	switch (dwMessageID)
 	{
 	case 5:
-		switch (notifyCode)
+		switch (data1)
 		{
 		case 0xd:
 		case 0x73:
-			if (!(id & 4))
+			if (!(data2 & 4))
 				break;
 		case 0x1b:
-			if (panel)
+			if (mInfoWindow)
 			{
-				win->ChildRemove(panel);
-				panel = 0;
+				pWin->ChildRemove(mInfoWindow);
+				mInfoWindow = 0;
 			}
-			end_dialog_0078BCA0(win, 0x42b7c353);
+			end_dialog(pWin, 0x42b7c353);
 			return true;
 		}
 		break;
 	case 3:
-		switch (notifyCode)
+		switch (data1)
 		{
 		case 0xe8711255:
-			for (uint32_t i = 0; i < rows.size(); ++i)
+			for (uint32_t i = 0; i < mCombos.size(); ++i)
 			{
-				if (rows[i].id == id)
+				if (mCombos[i].controlID == data2)
 				{
 					cRZAutoRefCount<cIGZWinCombo> combo;
-					if (win->GetChildWindowFromIDRecursive(id)->QueryInterface(0x412ce496, combo.AsPPVoid()))
+					if (pWin->GetChildWindowFromIDRecursive(data2)->QueryInterface(0x412ce496, combo.AsPPVoid()))
 					{
 						int pos = combo->GetSelection();
-						cISC4BudgetItem_0078BCA0* item = rows[i].item;
+						cISC4NeighborDeal *deal = mCombos[i].deal;
 						if (pos == 0)
 						{
-							if (item->GetFlags() & 2)
+							if (deal->GetFlags() & 2)
 							{
-								item->Begin();
+								deal->Cancel();
 								combo->RemoveString(pos);
 								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), 0);
-								combo->SetSelection(0, 1);
-								item->End(1, 1);
+								combo->SetSelection(0, true);
+								deal->SetFlags(1, true);
 							}
 						}
-						else if (!item->TestFlag(0x100))
+						else if (!deal->CheckFlagsOr(0x100))
 						{
-							if (!(item->GetFlags() & 2))
-								item->Show();
-							if (item->GetPage() == 0 || (uint32_t)(item->GetStep() * pos) <= (uint32_t)item->GetMax())
+							if (!(deal->GetFlags() & 2))
+								deal->Activate();
+							if (deal->GetIncAmount2() == 0 || (uint32_t)(deal->GetIncAmount() * pos) <= (uint32_t)deal->GetAmount())
 							{
-								item->SetPos(item->GetStep() * pos);
+								deal->SetAmount(deal->GetIncAmount() * pos);
 								combo->RemoveString(0);
 								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
 							}
 							else
 							{
-								int n = item->GetMax() / item->GetPage() - item->GetMax() / item->GetStep() + pos;
-								item->SetPos(item->GetPage() * n);
+								int n = deal->GetAmount() / deal->GetIncAmount2() - deal->GetAmount() / deal->GetIncAmount() + pos;
+								deal->SetAmount(deal->GetIncAmount2() * n);
 								combo->RemoveString(0);
 								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
-								item->SetPage(item->GetPage());
+								deal->SetIncAmount(deal->GetIncAmount2());
 							}
 						}
 						combo = 0;
 					}
 				}
 			}
-			updateNeighborBudget_0078BCA0(win);
+			updateNeighborBudget(pWin);
 			break;
 		case 0x287259f6:
-			return on_button_activated_0078BCA0(win, id);
+			return on_button_activated(pWin, data2);
 		case 0x887113a4:
 		{
 			cRZAutoRefCount<cIGZWinSlider> slider;
-			if (win->GetChildAsRecursive(id, 0x21325207, slider.AsPPVoid()))
+			if (pWin->GetChildAsRecursive(data2, 0x21325207, slider.AsPPVoid()))
 			{
 				if (sHandlingSlider)
 					break;
 				sHandlingSlider = true;
-				if (budgetID)
+				if (mDepartmentID)
 				{
-					cIGZUnknown* item = get_window_indiv_item_0078BCA0(win, id);
+					cISCPropertyHolder *item = get_window_indiv_item(pWin, data2);
 					if (item)
 					{
 						float level = (float)slider->GetValue();
-						SetOccupantFundingLevel_0078BCA0(item, id >= 0xabce500, level);
-						updateIndividualBudget_0078BCA0(win, 0);
+						SetOccupantFundingLevel(item, data2 >= 0xabce500, level);
+						updateIndividualBudget(pWin, false);
 					}
 				}
 				else
 				{
-					for (uint32_t i = 0; i < sliderItems.size(); ++i)
+					for (uint32_t i = 0; i < mSliders.size(); ++i)
 					{
-						cSC4BudgetSliderItem_0078BCA0& item = sliderItems[i];
-						if (item.id == id)
+						SliderInfo &item = mSliders[i];
+						if (item.controlID == data2)
 						{
 							// read before the slider is asked for its value
-							cISC4DepartmentBudget* department = item.department;
+							cISC4DepartmentBudget *department = item.department;
 							department->SetFundingPercentage((float)slider->GetValue() * 0.01f, 0);
 						}
 					}
-					UpdateValues_0078BCA0(win);
+					UpdateValues(pWin);
 				}
 				sHandlingSlider = false;
 			}
@@ -201,9 +121,9 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 		}
 		break;
 	case 0xa2bf8ad0:
-		return on_init_0078BCA0(win);
+		return on_init(pWin);
 	case 0xa2bf8ad1:
-		return on_shutdown_0078BCA0(win);
+		return on_shutdown(pWin);
 	}
 	return false;
 }

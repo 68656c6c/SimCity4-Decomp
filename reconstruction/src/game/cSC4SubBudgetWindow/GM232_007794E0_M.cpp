@@ -1,131 +1,19 @@
-struct G232X_007794E0;
-struct G232W_007794E0 {
-  virtual void v0();
-  virtual void v1();
-  virtual void Rel();
-  virtual G232X_007794E0 *Child();
-};
-struct G232X_007794E0 {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
-  virtual void v23();
-  virtual void v24();
-  virtual void v25();
-  virtual void v26();
-  virtual void v27();
-  virtual void v28();
-  virtual void v29();
-  virtual void v30();
-  virtual void v31();
-  virtual void v32();
-  virtual void v33();
-  virtual void v34();
-  virtual void v35();
-  virtual void v36();
-  virtual void v37();
-  virtual void v38();
-  virtual void v39();
-  virtual void v40();
-  virtual void v41();
-  virtual void v42();
-  virtual void v43();
-  virtual void v44();
-  virtual void v45();
-  virtual void v46();
-  virtual void v47();
-  virtual void v48();
-  virtual void v49();
-  virtual void v50();
-  virtual void v51();
-  virtual void v52();
-  virtual void v53();
-  virtual void v54();
-  virtual void Rect(int a,int b,int c,int d);
-  virtual void v56();
-  virtual void v57();
-  virtual void v58();
-  virtual void v59();
-  virtual void v60();
-  virtual void v61();
-  virtual void v62();
-  virtual void v63();
-  virtual void v64();
-  virtual void v65();
-  virtual void v66();
-  virtual void v67();
-  virtual void Set(int a, int b);
-};
-struct G232F_007794E0 {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual G232W_007794E0 *Make(int a,int b,int c,int d,int e);
-};
-struct G232X_007794E0;
-struct G232P_007794E0 {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void Attach(G232X_007794E0 *x);
-};
-G232F_007794E0 *__cdecl G232G_00913C72();
-struct G232A_007794E0 {
-    static void __stdcall add_slider(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-};
+#include "cIGZWin.h"
+#include "cIGZWinCtrlMgr.h"
+#include "cIGZWinSlider.h"
+#include "cSC4SubBudgetWindow.h"
+
+cIGZWinCtrlMgr *RZGetWinCtrlMgr();   // 0x00913C72
+
 #pragma code_seg(".text$007794E0")
-void __stdcall G232A_007794E0::add_slider(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+void cSC4SubBudgetWindow::add_slider(cIGZWin *parent, uint32_t id, uint32_t x, uint32_t y, uint32_t width, int32_t direction, int32_t minValue, int32_t maxValue, int32_t value)
 {
-    G232W_007794E0 *w = G232G_00913C72()->Make(a2, a6, a7, a8, a9);
-    w->Child()->Set(0x10000, 0);
-    w->Child()->Set(4, 1);
-    w->Child()->Rect(a3, a4, a5 + a3, a4 + 14);
-    w->Child()->Set(0x800, 0);
-    p->Attach(w->Child());
-    w->Rel();
+	cIGZWinSlider *slider = RZGetWinCtrlMgr()->CreateSlider(id, direction, minValue, maxValue, value);
+	slider->AsIGZWin()->SetFlag(0x10000, false);
+	slider->AsIGZWin()->SetFlag(4, true);
+	slider->AsIGZWin()->SetArea(x, y, width + x, y + 14);
+	slider->AsIGZWin()->SetFlag(0x800, false);
+	parent->ChildAdd(slider->AsIGZWin());
+	slider->Release();
 }
 #pragma code_seg()
