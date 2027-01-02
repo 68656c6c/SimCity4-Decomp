@@ -19,7 +19,7 @@ class cGSQ
 public:
 	virtual void s0();
 	virtual u32 AddRef();
-	bool QI98AD80(u32 iid, void **out);
+	bool QueryInterface(u32 iid, void **out);
 	bool Base98DEF0(u32 iid, void **out);
 };
 
@@ -35,7 +35,7 @@ public:
 };
 
 #pragma code_seg(".text$0098AD80")
-bool cGSQ::QI98AD80(u32 iid, void **out)
+bool cGSQ::QueryInterface(u32 iid, void **out)
 {
 	if (iid != 0x5AD24C36)
 		return Base98DEF0(iid, out);

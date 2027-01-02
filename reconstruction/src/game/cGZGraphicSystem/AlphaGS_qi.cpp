@@ -11,11 +11,11 @@ struct If28 { virtual void D(); };
 class GSQI : public cRZSystemService, public If1C, public If20, public If24, public If28
 {
 public:
-	bool QueryInterface98DEF0(uint32_t iid, void **out);
+	bool QueryInterface(uint32_t iid, void **out);
 };
 
 #pragma code_seg(".text$0098DEF0")
-bool GSQI::QueryInterface98DEF0(uint32_t iid, void **out)
+bool GSQI::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid == 0x73283C)
 	{

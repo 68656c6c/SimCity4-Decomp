@@ -4,7 +4,7 @@
 #include "cIGZBuffer.h"
 #include "cIGZDrawContext.h"
 
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawRaisedRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 #pragma code_seg(".text$009CF241")
 bool cGZWinCombo::GZPaint()
@@ -23,7 +23,7 @@ bool cGZWinCombo::GZPaint()
 		member6C->Blt(image, source, target);
 	}
 	else
-		RZDrawBevelRect(member6C, &target, comboDownColor, !droppedDown, 1);
+		RZDrawRaisedRect(member6C, &target, comboDownColor, !droppedDown, 1);
 	return true;
 }
 

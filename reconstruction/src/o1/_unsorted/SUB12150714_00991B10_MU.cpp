@@ -39,7 +39,7 @@ struct SecondW_00991B10   // at +0x4C of the whole object: vtable 0x00ADB388
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual bool f991B10(const RectL_00991B10 *r) = 0;   // slot 10
+	virtual bool ModifyAppWindow(const RectL_00991B10 *r) = 0;   // slot 10
 	cIGZUnknown *GetRef_00991B10();
 	bool f9918B0_00991B10();
 };
@@ -52,11 +52,11 @@ struct FullW_00991B10 : FirstW_00991B10, SecondW_00991B10
 	Painter_00991B10 *p78;
 	char pad5[8];
 	Ref_00991B10 p84;
-	virtual bool f991B10(const RectL_00991B10 *r);
+	virtual bool ModifyAppWindow(const RectL_00991B10 *r);
 };
 
 #pragma code_seg(".text$00991B10")
-bool FullW_00991B10::f991B10(const RectL_00991B10 *r)
+bool FullW_00991B10::ModifyAppWindow(const RectL_00991B10 *r)
 {
 	r54 = *r;
 	r14.r = r->r - r->l;

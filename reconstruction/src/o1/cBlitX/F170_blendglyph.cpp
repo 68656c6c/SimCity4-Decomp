@@ -68,7 +68,7 @@ class cBlitX
 public:
 	bool Blit(int a1, cSurfX *surf, const sRect4 *dstp, int a4, const unsigned char *src,
 		const sRect4 *srcp, int stride, int mode, const unsigned *pal, const sRect4 *clip);   // 0x00896E63
-	bool DrawEntries(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6, int p7);          // 0x00897246
+	bool DrawChars(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6, int p7);            // 0x00897246
 };
 
 #pragma code_seg(".text$00896E63")
@@ -228,7 +228,7 @@ bool cBlitX::Blit(int a1, cSurfX *surf, const sRect4 *dstp, int a4, const unsign
 }
 
 #pragma code_seg(".text$00897246")
-bool cBlitX::DrawEntries(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6, int p7)
+bool cBlitX::DrawChars(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6, int p7)
 {
 	int cnt = n;
 	if (cnt)

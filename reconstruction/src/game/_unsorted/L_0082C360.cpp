@@ -11,11 +11,11 @@ struct cOwner_0082C360
     uint8_t pad0[0x28];
     cIView_0082C360 *obj; // +0x28
 
-    void Forward();
+    void SetGradientTransform();
 };
 
 #pragma code_seg(".text$0082C360")
-void cOwner_0082C360::Forward()
+void cOwner_0082C360::SetGradientTransform()
 {
     return obj->Call();
 }

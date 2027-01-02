@@ -744,7 +744,7 @@ void cGDriver::LightModelAmbient(float r, float g, float b, float a)
 }
 
 #pragma code_seg(".text$0087D3C0")
-void cGDriver::Light(uint32_t light, uint32_t gdLightParam, const float *params)
+void cGDriver::LightColor(uint32_t light, uint32_t gdLightParam, const float *params)
 {
 	switch (gdLightParam)
 	{
@@ -761,7 +761,7 @@ void cGDriver::Light(uint32_t light, uint32_t gdLightParam, const float *params)
 }
 
 #pragma code_seg(".text$0087D430")
-void cGDriver::Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular)
+void cGDriver::LightColor(uint32_t light, const float *ambient, const float *diffuse, const float *specular)
 {
 	if (ambient)
 		glLightfv(GL_LIGHT0 + light, GL_AMBIENT, ambient);

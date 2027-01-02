@@ -5,10 +5,10 @@ struct I_826950_00826950 { virtual void vfn_0x0(); virtual void AddRef(); virtua
 struct C_826950_00826950 {
     char unknown_0x00[0x48];
     cRZAutoRefCount<I_826950_00826950> m48;
-    bool Set(I_826950_00826950 *s);
+    bool SetHardwareCache(I_826950_00826950 *s);
 };
 #pragma code_seg(".text$00826950")
-bool C_826950_00826950::Set(I_826950_00826950 *s)
+bool C_826950_00826950::SetHardwareCache(I_826950_00826950 *s)
 {
     m48.AsPPVoid();
     if (s->Init(this))

@@ -12,10 +12,10 @@ struct Vw_82C_0082C530 {
     virtual void Begin_0082C530();
     virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
     virtual void SetClip_0082C530(Rc_82C_0082C530* r);
-    void Map(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d);
+    void Blt(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d);
 };
 #pragma code_seg(".text$0082C530")
-void Vw_82C_0082C530::Map(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d)
+void Vw_82C_0082C530::Blt(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d)
 {
     if (s->r > s->l && s->b > s->t && d->r > d->l && d->b > d->t) {
         SetXform_0082C530(a, (float)(d->l - s->l), (float)(d->t - s->t),

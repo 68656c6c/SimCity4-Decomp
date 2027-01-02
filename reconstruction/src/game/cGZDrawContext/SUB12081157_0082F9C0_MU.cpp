@@ -9,10 +9,10 @@ struct C : Dev_0082F9C0 {
     char unknown_0x04[0x9c];
     std::vector<int> idx;
     void Add(Item_0082F9C0 *it);
-    void Build(Item_0082F9C0 *items, int cnt);
+    void TesselateLine(Item_0082F9C0 *items, int cnt);
 };
 #pragma code_seg(".text$0082F9C0")
-void C::Build(Item_0082F9C0 *items, int cnt)
+void C::TesselateLine(Item_0082F9C0 *items, int cnt)
 {
     int n = cnt >> 1;
     idx.reserve(n * 12);

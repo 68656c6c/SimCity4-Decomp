@@ -83,7 +83,7 @@ public:
 	void Release2();   // 0x00889B60
 	long QueueVersionA(uint32_t format, uint32_t d3dPrimType, uint32_t stride, uint32_t firstVertex, uint32_t vertexCount,
 		const void *vertices, uint32_t indexCount, const uint16_t *indices);   // 0x0088A230 (jumps to 0x00889E00)
-	uint16_t *IndexSpace(uint32_t count);   // 0x0088A240
+	uint16_t *GetIndices(uint32_t count);   // 0x0088A240
 	bool HasDirect3D() const { return d3d != 0; }
 private:
 	char unknown_0x04[0xC];
@@ -286,8 +286,8 @@ public:
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
 	virtual void LightModelAmbient(float r, float g, float b, float a);
-	virtual void Light(uint32_t light, uint32_t gdLightParam, const float *params);
-	virtual void Light(uint32_t light, const float *ambient, const float *diffuse, const float *specular);
+	virtual void LightColor(uint32_t light, uint32_t gdLightParam, const float *params);
+	virtual void LightColor(uint32_t light, const float *ambient, const float *diffuse, const float *specular);
 	virtual void MaterialColor(uint32_t gdMaterialParam, const float *params);
 	virtual void MaterialColor(const float *ambient, const float *diffuse, const float *specular, const float *emission, float shininess);
 	virtual void Unused08(uint32_t, uint32_t);

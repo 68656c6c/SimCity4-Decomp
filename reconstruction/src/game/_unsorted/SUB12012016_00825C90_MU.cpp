@@ -67,7 +67,7 @@ public:
     virtual void* GetColorSurfaceBits();
     virtual int GetColorSurfaceStride();
 
-    bool IsColorKey(unsigned int x, unsigned int y);
+    bool IsPixelTransparent(unsigned int x, unsigned int y);
     bool Blit(cGZBuffer_00825C90* src, const cRect_00825C90& srcRect, const cRect_00825C90& dstRect);
 
     unsigned int m04;
@@ -153,7 +153,7 @@ static __declspec(noinline) unsigned int ColorTypeMask_00825C90(int colorType)
 }
 
 #pragma code_seg(".text$008265D0")
-bool cGZBuffer_00825C90::IsColorKey(unsigned int x, unsigned int y)
+bool cGZBuffer_00825C90::IsPixelTransparent(unsigned int x, unsigned int y)
 {
     if ((mFlags & 2) && x < mWidth && y < mHeight)
     {

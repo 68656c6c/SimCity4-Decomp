@@ -2,7 +2,7 @@
 
 #define BODY unsigned char *d = (unsigned char *)(dst->bits + y * dst->stride) + x; unsigned aa = g->alphaPerY * y + g->alphaPerX * x + g->alpha;
 #pragma code_seg(".text$0085E6A0")
-void __stdcall FillSpans_0085E6A0(const unsigned *spans, int n, cGZBufferSurfaceDesc *dst, nGZDrawSoftRender::cGradientInfo *g)
+void __stdcall RenderGradient(const unsigned *spans, int n, cGZBufferSurfaceDesc *dst, nGZDrawSoftRender::cGradientInfo *g)
 {
     int ia = g->alphaPerX;
     do {

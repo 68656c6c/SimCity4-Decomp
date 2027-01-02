@@ -5,7 +5,7 @@
 #include "cGlyphCache.h"
 
 #pragma code_seg(".text$008982BA")
-void cGlyphCache::Reset()
+void cGlyphCache::Clear()
 {
 	delete[] buffer;
 	buffer = 0;
@@ -20,7 +20,7 @@ void cGlyphCache::Reset()
 #pragma code_seg(".text$0089892E")
 cGlyphCache::~cGlyphCache()
 {
-	Reset();
+	Clear();
 }
 
 struct cScaledFont
@@ -43,8 +43,8 @@ void cScaledFont::SetAdvanceScaling(float v, int unused)
 	if (scale != v)
 	{
 		scale = v;
-		cacheA.Reset();
-		cacheB.Reset();
+		cacheA.Clear();
+		cacheB.Clear();
 	}
 }
 #pragma code_seg()

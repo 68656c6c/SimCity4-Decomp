@@ -8,10 +8,10 @@ struct G145_0082C780_0082C780 {
     State cur;
     char pad_0x44[0x7c - 0x44];
     std::vector<State> stack;
-    void Pop();
+    void PopTransform();
 };
 #pragma code_seg(".text$0082C780")
-void G145_0082C780_0082C780::Pop()
+void G145_0082C780_0082C780::PopTransform()
 {
     if (!stack.empty()) {
         cur = stack.back();

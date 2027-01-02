@@ -14,7 +14,7 @@ extern bool gBlendTablesReady_00985D40;                  // 0x00BABEE8
 inline unsigned int Double_00985D40(unsigned int component, const unsigned int &maximum) { return std::min(component * 2, maximum); }
 
 #pragma code_seg(".text$00985D40")
-bool BuildBlendTables_00985D40(const sPixFmt_00985D40 *pf)
+bool InitAlphaSystem(const sPixFmt_00985D40 *pf)
 {
 	if (!gBlendTablesReady_00985D40)
 	{

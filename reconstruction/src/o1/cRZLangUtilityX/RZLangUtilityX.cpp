@@ -81,7 +81,7 @@ public:
 	virtual void a5() = 0;
 	virtual void a6() = 0;
 	virtual void a7() = 0;
-	virtual void a8(int lo, int hi, const cIGZString *name) = 0;
+	virtual void SetDefaultUnantialiasedSizeRange(int lo, int hi, const cIGZString *name) = 0;
 	virtual sObj *a9(uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5) = 0;
 	virtual void a10() = 0;
 	virtual sObj *a11(const cRZString &name, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p5) = 0;
@@ -111,7 +111,7 @@ public:
 	virtual void a5();
 	virtual void a6();
 	virtual void a7();
-	virtual void a8(int lo, int hi, const cIGZString *name);   // 0x008954CB
+	virtual void SetDefaultUnantialiasedSizeRange(int lo, int hi, const cIGZString *name);   // 0x008954CB
 	virtual sObj *a9(uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5);   // 0x008942E3
 	virtual void a10();
 	virtual sObj *a11(const cRZString &name, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p5);
@@ -154,7 +154,7 @@ sObj *cRZLangUtilityX::a9(uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, ui
 }
 
 #pragma code_seg(".text$008954CB")
-void cRZLangUtilityX::a8(int lo, int hi, const cIGZString *name)
+void cRZLangUtilityX::SetDefaultUnantialiasedSizeRange(int lo, int hi, const cIGZString *name)
 {
 	if (name)
 	{

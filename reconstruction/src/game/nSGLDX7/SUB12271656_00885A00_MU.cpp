@@ -65,7 +65,7 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 	default:
 		return;
 	case 0: case 3: case 4: case 5:
-		indices16 = devState->IndexSpace(count);
+		indices16 = devState->GetIndices(count);
 		switch (gdType)
 		{
 		case 1: Copy8To16_00885A00(count, static_cast<const uint8_t *>(indices), indices16, &minIndex, &maxIndex); break;
@@ -77,7 +77,7 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 		break;
 	case 6:   // quads
 		indexCount = (uint16_t)(count / 2 * 3);
-		indices16 = devState->IndexSpace(indexCount);
+		indices16 = devState->GetIndices(indexCount);
 		switch (gdType)
 		{
 		case 1: Quads8_00885A00(count, static_cast<const uint8_t *>(indices), indices16, &minIndex, &maxIndex); break;
@@ -88,7 +88,7 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 		break;
 	case 7:   // quad strip
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices16 = devState->IndexSpace(indexCount);
+		indices16 = devState->GetIndices(indexCount);
 		switch (gdType)
 		{
 		case 1: QuadStrip8_00885A00(count, static_cast<const uint8_t *>(indices), indices16, &minIndex, &maxIndex); break;
@@ -99,7 +99,7 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 		break;
 	case 1:   // triangle strip
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices16 = devState->IndexSpace(indexCount);
+		indices16 = devState->GetIndices(indexCount);
 		switch (gdType)
 		{
 		case 1: StripToList8_00885A00(count, static_cast<const uint8_t *>(indices), indices16, &minIndex, &maxIndex); break;
@@ -110,7 +110,7 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 		break;
 	case 2:   // triangle fan
 		indexCount = (uint16_t)(count * 3 - 6);
-		indices16 = devState->IndexSpace(indexCount);
+		indices16 = devState->GetIndices(indexCount);
 		switch (gdType)
 		{
 		case 1: FanToList8_00885A00(count, static_cast<const uint8_t *>(indices), indices16, &minIndex, &maxIndex); break;

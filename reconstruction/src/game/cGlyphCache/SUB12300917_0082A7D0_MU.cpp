@@ -48,7 +48,7 @@ struct cGlyphCache {
     int mOffsetY;                             // +0x44c
 
     cGlyphPos_0082A7D0 *AddGlyph(unsigned long font, const cGlyphImage_0082A7D0 *glyph, bool flushWhenFull);
-    bool DrawGlyphs(unsigned long font, int a1, cGlyphImage_0082A7D0 *glyphs, unsigned count, int a4, unsigned long *color, const cRZRect *clip);
+    bool DrawChars(unsigned long font, int a1, cGlyphImage_0082A7D0 *glyphs, unsigned count, int a4, unsigned long *color, const cRZRect *clip);
 };
 
 typedef std::list<const cGlyphImage_0082A7D0 *> GlyphList_0082A7D0;
@@ -56,7 +56,7 @@ typedef std::list<const cGlyphImage_0082A7D0 *> GlyphList_0082A7D0;
 #pragma code_seg(".text$0082A7D0")
 // Draws glyph images from the cache surface in batches of up to 64, the cached glyphs first. Missing ones are added
 // once a pass has found nothing to draw.
-bool cGlyphCache::DrawGlyphs(unsigned long font, int a1, cGlyphImage_0082A7D0 *glyphs, unsigned count, int a4, unsigned long *color, const cRZRect *clip)
+bool cGlyphCache::DrawChars(unsigned long font, int a1, cGlyphImage_0082A7D0 *glyphs, unsigned count, int a4, unsigned long *color, const cRZRect *clip)
 {
     if (mUseFallback)
     {

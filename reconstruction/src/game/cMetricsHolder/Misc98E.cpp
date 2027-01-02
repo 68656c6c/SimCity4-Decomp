@@ -47,7 +47,7 @@ public:
 void __cdecl RZSTLFree(void *);
 
 #pragma code_seg(".text$0098ED10")
-bool __stdcall Handle98ED10(cIMsg *msg)
+bool __stdcall DoMessage(cIMsg *msg)
 {
 	if (msg->Type() == 0x8acaa95f)
 	{

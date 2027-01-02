@@ -86,7 +86,7 @@ struct sTexEntry
 		stride = nRZSimGL::StandardVFStride(fmt_);
 	}
 	long Create(int count);                      // 0x008896B0
-	void *Lock(int count, bool disc);          // 0x008899B0
+	void *GetVertices(int count, bool disc);          // 0x008899B0
 	void Unlock();                               // 0x00889A90
 	__forceinline void UnlockInl();
 	IDDraw7 *dd;           // +0x00
@@ -156,7 +156,7 @@ private:
 };
 
 #pragma code_seg(".text$008899B0")
-void *sTexEntry::Lock(int count, bool disc)
+void *sTexEntry::GetVertices(int count, bool disc)
 {
 	if (!locked && vb.p)
 	{

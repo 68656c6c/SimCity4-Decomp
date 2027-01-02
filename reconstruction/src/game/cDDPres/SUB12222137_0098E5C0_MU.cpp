@@ -174,7 +174,7 @@ public:
 class cGDriverDD_0098E5C0 : public cIGDriver_0098E5C0, public cIGDriverScreen_0098E5C0
 {
 public:
-	bool Present();
+	bool Draw();
 private:
 	uint8_t pad_0x08[0x25 - 0x08];
 	bool windowed;                   // +0x25 (the back buffer is copied, not flipped)
@@ -196,7 +196,7 @@ private:
 };
 
 #pragma code_seg(".text$0098E5C0")
-bool cGDriverDD_0098E5C0::Present()
+bool cGDriverDD_0098E5C0::Draw()
 {
 	if (!suspended)
 	{

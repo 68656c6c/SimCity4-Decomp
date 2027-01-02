@@ -3,10 +3,10 @@ struct D131_0082FAF0 {
   char unknown_0x00[0x28]; Q131_0082FAF0 *q;
   void M_0082E130(int a, int b);
   void M_0082F440(int a, int b);
-  void Ell(int a, int b);
+  void DirectFillEllipse(int a, int b);
 };
 #pragma code_seg(".text$0082FAF0")
-void D131_0082FAF0::Ell(int a, int b) {
+void D131_0082FAF0::DirectFillEllipse(int a, int b) {
   switch (q->Query(5, a, b)) { case 2: M_0082E130(a, b); break; case 1: M_0082F440(a, b); break; case 0: return; }
 }
 #pragma code_seg()

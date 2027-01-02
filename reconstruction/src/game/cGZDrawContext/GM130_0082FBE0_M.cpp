@@ -4,10 +4,10 @@ struct G130D_0082FBE0 {
     G130O_0082FBE0 *o;
     void L1_0082F9C0(int a, int b);
     void L2_0082E8A0(int a, int b);
-    void Draw_0082FBE0(int a, int b);
+    void DirectDrawLine(int a, int b);
 };
 #pragma code_seg(".text$0082FBE0")
-void G130D_0082FBE0::Draw_0082FBE0(int a, int b)
+void G130D_0082FBE0::DirectDrawLine(int a, int b)
 {
     switch (o->Q(1, a, b)) {
     case 0: return;

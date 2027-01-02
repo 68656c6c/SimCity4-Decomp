@@ -1,9 +1,9 @@
 struct G176_F_008260A0 {
     int pad0[3]; int mode;
-    bool Unpack(unsigned px, unsigned char *r, unsigned char *g, unsigned char *b, unsigned char *a);
+    bool ConvertNativeValueToRGBA(unsigned px, unsigned char *r, unsigned char *g, unsigned char *b, unsigned char *a);
 };
 #pragma code_seg(".text$008260A0")
-bool G176_F_008260A0::Unpack(unsigned px, unsigned char *r, unsigned char *g, unsigned char *b, unsigned char *a)
+bool G176_F_008260A0::ConvertNativeValueToRGBA(unsigned px, unsigned char *r, unsigned char *g, unsigned char *b, unsigned char *a)
 {
     char c;
     switch (mode) {

@@ -79,7 +79,7 @@ public:
 	virtual void DrawPrims(uint32_t index, uint32_t prim);   // 0x00889820
 	virtual void DrawPrimsIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll();                          // 0x008898D0
-	long Update();                                       // 0x00889BF0
+	long FlushInternal();                                // 0x00889BF0
 private:
 	cDrvView_00889BF0 *owner;                  // +0x0C
 	ID3D7_00889BF0 *d3d;                       // +0x10
@@ -91,7 +91,7 @@ private:
 };
 
 #pragma code_seg(".text$00889BF0")
-long cPrimitiveManager_00889BF0::Update()
+long cPrimitiveManager_00889BF0::FlushInternal()
 {
 	long hr = 0;
 	if (!draws.empty())
