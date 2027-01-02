@@ -1,22 +1,13 @@
-struct G139N_006C1DA0 { int c; G139N_006C1DA0 *parent, *left, *right; void *val; };
-struct cSC4Lot_006C1DA0 { char unknown_0x00[0x40]; G139N_006C1DA0 *head; void F6c1a30(); void F6c17e0(void *p); void UpdateRoadAccess(); };
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006C1DA0")
-void cSC4Lot_006C1DA0::UpdateRoadAccess()
+void cSC4Lot::UpdateRoadAccess()
 {
-    F6c1a30();
-    G139N_006C1DA0 *n = head->left;
-    while (n != head) {
-        if (n->val) F6c17e0(n->val);
-        G139N_006C1DA0 *t = n;
-        if (t->right) {
-            t = t->right;
-            while (t->left) t = t->left;
-        } else {
-            G139N_006C1DA0 *y = t->parent;
-            while (t == y->right) { t = y; y = t->parent; }
-            if (t->right != y) t = y;
-        }
-        n = t;
-    }
+	CalculateRoadAccess();
+	for (std::map<int32_t, bool>::iterator it = mRoadAccess.begin(); it != mRoadAccess.end(); ++it)
+	{
+		if (it->first)
+			CalculateOrganicRoadAccess(it->first);
+	}
 }
 #pragma code_seg()

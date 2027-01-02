@@ -1,19 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006C21A0
-{
-    uint8_t pad0[0x79];
-    uint8_t flags;
-
-    bool GetNeedsPower() const;
-};
+#include "cSC4Lot.h"
 
 #pragma code_seg(".text$006C21A0")
-bool cThing_006C21A0::GetNeedsPower() const
+bool cSC4Lot::GetNeedsPower() const
 {
-    uint8_t t = flags;
-    t >>= 3;
-    t &= 1;
-    return t;
+	return (mFlags & kFlagNeedsPower) ? true : false;
 }
 #pragma code_seg()

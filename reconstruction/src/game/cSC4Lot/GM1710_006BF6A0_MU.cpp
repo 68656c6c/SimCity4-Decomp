@@ -1,51 +1,53 @@
+#include "cSC4Lot.h"
+#include "cISC4TrafficSimulator.h"
+
 extern "C" int abs(int);
 #pragma intrinsic(abs)
-struct cJobMgr_006BF6A0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual void SetJobs(int id, int idx, int n); virtual int GetJobs(int id, int a); };
-extern cJobMgr_006BF6A0 *DAT_00b43da8_006BF6A0;
+
+extern cISC4TrafficSimulator *DAT_00b43da8;
+
 template <class T> __forceinline const T &maxref_006BF6A0(const T &a, const T &b) { return a < b ? b : a; }
-__forceinline int FastRound_006BF6A0(float f) { f += 12582912.0f; return *(int *)&f - 0x4b400000; }
-struct cSC4Lot_006BF6A0 {
-    virtual void f0_006BF6A0(); virtual void f1(); virtual void f2(); virtual int GetID();
-    char pad_0x4[0x6c - 4]; float jobs[3];
-    void UpdateJobs();
-};
-__forceinline float Ratio_006BF6A0(float a, float b) { return a / b; }
-#pragma code_seg(".text$006BF6A0")
-void cSC4Lot_006BF6A0::UpdateJobs()
+__forceinline int FastRound_006BF6A0(float f)
 {
-    cJobMgr_006BF6A0 *m = DAT_00b43da8_006BF6A0;
-    if (!m) return;
-    int id = GetID();
-    {
-        int want = FastRound_006BF6A0(jobs[0]);
-        int have = m->GetJobs(id, 0);
-        if (want != have) {
-            if (Ratio_006BF6A0(abs(want - have), maxref_006BF6A0(want, have)) > 0.1f) m->SetJobs(id, 0, want);
-        }
-    }
-    {
-        int want = FastRound_006BF6A0(jobs[1]);
-        int have = m->GetJobs(id, 0);
-        if (want != have) {
-            if (Ratio_006BF6A0(abs(want - have), maxref_006BF6A0(want, have)) > 0.1f) m->SetJobs(id, 1, want);
-        }
-    }
-    {
-        int want = FastRound_006BF6A0(jobs[2]);
-        int have = m->GetJobs(id, 0);
-        if (want != have) {
-            if (Ratio_006BF6A0(abs(want - have), maxref_006BF6A0(want, have)) > 0.1f) m->SetJobs(id, 2, want);
-        }
-    }
+	f += 12582912.0f;
+	return *(int *)&f - 0x4b400000;
+}
+__forceinline float Ratio_006BF6A0(float a, float b) { return a / b; }
+
+#pragma code_seg(".text$006BF6A0")
+// tells the traffic simulator about the jobs that differ by more than a tenth from the stored capacity
+void cSC4Lot::UpdateJobs()
+{
+	cISC4TrafficSimulator *simulator = DAT_00b43da8;
+	if (!simulator)
+		return;
+	cISCPropertyHolder *holder = AsPropertyHolder();
+	{
+		int wanted = FastRound_006BF6A0(mTravelJobs[0]);
+		int current = simulator->GetMaxTripCapacity(holder, 0);
+		if (wanted != current)
+		{
+			if (Ratio_006BF6A0(abs(wanted - current), maxref_006BF6A0(wanted, current)) > 0.1f)
+				simulator->SetMaxTripCapacity(holder, 0, wanted);
+		}
+	}
+	{
+		int wanted = FastRound_006BF6A0(mTravelJobs[1]);
+		int current = simulator->GetMaxTripCapacity(holder, 0);   // compares with the value of index 0 (the first wealth type) here and below, in the original too
+		if (wanted != current)
+		{
+			if (Ratio_006BF6A0(abs(wanted - current), maxref_006BF6A0(wanted, current)) > 0.1f)
+				simulator->SetMaxTripCapacity(holder, 1, wanted);
+		}
+	}
+	{
+		int wanted = FastRound_006BF6A0(mTravelJobs[2]);
+		int current = simulator->GetMaxTripCapacity(holder, 0);
+		if (wanted != current)
+		{
+			if (Ratio_006BF6A0(abs(wanted - current), maxref_006BF6A0(wanted, current)) > 0.1f)
+				simulator->SetMaxTripCapacity(holder, 2, wanted);
+		}
+	}
 }
 #pragma code_seg()
-
-
-
-
