@@ -1,10 +1,10 @@
 #include "cISC43DRender.h"
 #include "cISC4Automaton.h"
 #include "cISTETerrain.h"
-#include "cS3DVector3.h"
+#include "cSC4AutomataManager.h"
 // Moves the camera with the followed automaton. Called with the elapsed milliseconds: finds the point the camera
-// has to look at from the position, the speed and the direction_00507470 on the screen, and gives the camera a new target
-// position and velocity. Class, member and method names are inferred.
+// has to look at from the position, the speed and the direction on the screen, and gives the camera a new target
+// position and velocity. The names of the camera and view classes are inferred.
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
@@ -76,14 +76,8 @@ __forceinline float Clamp_00507470(float value, float low, float high)
 	return value;
 }
 
-class cSC4AutomataManager_00507470
-{
-public:
-	virtual void UpdateCameraFollow(float milliseconds);
-};
-
 #pragma code_seg(".text$00507470")
-void cSC4AutomataManager_00507470::UpdateCameraFollow(float milliseconds)
+void cSC4AutomataManager::UpdateCameraFollow(float milliseconds)
 {
 	float seconds = milliseconds * 0.001f;
 	float screenPart[6] = { 0.083333336f, 0.083333336f, 0.083333336f, 0.1f, 0.125f, 0.16666667f };
@@ -98,9 +92,9 @@ void cSC4AutomataManager_00507470::UpdateCameraFollow(float milliseconds)
 	gFollowedAutomaton_00507470->GetPosition(position);
 	cS3DVector3 target(position);
 	cS3DVector3 velocity = (position - gFollowPosition_00507470) / seconds;
-	cS3DVector3 direction_00507470(gDefaultCoordinate_00507470, gDefaultCoordinate_00507470, gDefaultCoordinate_00507470);
-	gFollowedAutomaton_00507470->GetOrientation(direction_00507470);
-	cS3DVector3 ahead = direction_00507470 + position;
+	cS3DVector3 direction(gDefaultCoordinate_00507470, gDefaultCoordinate_00507470, gDefaultCoordinate_00507470);
+	gFollowedAutomaton_00507470->GetOrientation(direction);
+	cS3DVector3 ahead = direction + position;
 
 	cISTETerrain *terrain = gTerrain_00507470;
 	bool inBounds = terrain->LocationIsInBounds(position.x, position.z);

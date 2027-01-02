@@ -1,3 +1,4 @@
+#include "cSC4AutomataManager.h"
 // d26 draft batch: generated getters/constants/holders
 typedef unsigned int uint32_t;
 struct d26Sa { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -742,46 +743,29 @@ uint32_t __fastcall d26G_004FAF50(char *p)
 }
 
 
-class cSC4AutomataManager_004FBBE0
-{
-public:
-  bool IsActive();
-  bool IsPaused();
-  void *GetExemplarData();
-  void *GetExemplarDataMap();
-
-  char unknown_0x000[0x4c];
-  bool active;
-  bool paused;
-  char unknown_0x04e[0x9ca];
-  int exemplarData;
-  char unknown_0xa1c[0x8];
-  int exemplarDataMap;
-};
-
 #pragma code_seg(".text$004FBBE0")
-bool cSC4AutomataManager_004FBBE0::IsActive()
+bool cSC4AutomataManager::IsActive() const
 {
-  return active;
+  return isActive;
 }
 
 
 #pragma code_seg(".text$004FBC10")
-bool cSC4AutomataManager_004FBBE0::IsPaused()
+bool cSC4AutomataManager::IsPaused() const
 {
-  return paused;
+  return isPaused;
 }
 
 
 #pragma code_seg(".text$004FBC30")
-void *cSC4AutomataManager_004FBBE0::GetExemplarData()
+std::vector<cISC4AutomataManager::tExemplarData> &cSC4AutomataManager::GetExemplarData()
 {
-  return &exemplarData;
+  return exemplarData;
 }
 
 
 #pragma code_seg(".text$004FBC40")
-void *cSC4AutomataManager_004FBBE0::GetExemplarDataMap()
+void *cSC4AutomataManager::GetExemplarDataMap()
 {
   return &exemplarDataMap;
 }
@@ -893,7 +877,7 @@ uint32_t __fastcall d26G_00505100(char *p)
 
 
 #pragma code_seg(".text$00512740")
-uint32_t GetGZCLSID_00512740()
+uint32_t cSC4AutomataManager::GetGZCLSID()
 {
     return 0x498f9cb5;
 }

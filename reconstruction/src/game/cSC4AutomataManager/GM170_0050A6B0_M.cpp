@@ -1,32 +1,50 @@
-struct G170K_Item_0050A6B0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-  virtual int Id(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void Set(unsigned char on); };
-struct G170K_Filt_0050A6B0 { virtual void v0(); virtual void v1(); virtual void Release(); virtual bool Test(int id); };
-struct G170K_Svc_0050A6B0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-  virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-  virtual void Get(G170K_Filt_0050A6B0 **out); };
-struct G170K_Node_0050A6B0 { G170K_Node_0050A6B0 *next; int pad; G170K_Item_0050A6B0 *item; };
-extern G170K_Svc_0050A6B0 *DAT_00b43dc4;
-struct cSC4AutomataManager_0050A6B0 {
-  char pad[0x44]; G170K_Node_0050A6B0 *head; int p2; unsigned char on;
-  unsigned char Activate(unsigned char v);
-};
-#pragma code_seg(".text$0050A6B0")
-unsigned char cSC4AutomataManager_0050A6B0::Activate(unsigned char v)
+#include "cISC4Automaton.h"
+#include "cISC4OccupantFilter.h"
+#include "cSC4AutomataManager.h"
+
+// The view control, as far as it is needed here.
+class cView3D_0050A6B0
 {
-  on = v;
-  G170K_Filt_0050A6B0 *flt = 0;
-  DAT_00b43dc4->Get(&flt);
-  for (G170K_Node_0050A6B0 *n = head->next; n != head; n = n->next) {
-    G170K_Item_0050A6B0 *it = n->item;
-    if (it) {
-      if (flt && !flt->Test(it->Id())) {
-        it->Set(0);
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void GetFilter(cISC4OccupantFilter **filter);   // +0x48, name is ours
+};
+extern cView3D_0050A6B0 *DAT_00b43dc4;
+
+#pragma code_seg(".text$0050A6B0")
+bool cSC4AutomataManager::Activate(bool activate)
+{
+  isActive = activate;
+  cISC4OccupantFilter *filter = 0;
+  DAT_00b43dc4->GetFilter(&filter);
+  for (std::list<cISC4Automaton *>::iterator it = automata.begin(); it != automata.end(); ++it) {
+    cISC4Automaton *automaton = *it;
+    if (automaton) {
+      if (filter && !filter->IsOccupantIncluded(automaton->AsOccupant())) {
+        automaton->SetVisible(false);
         continue;
       }
-      it->Set(on);
+      automaton->SetVisible(isActive);
     }
   }
-  if (flt) flt->Release();
-  return on;
+  if (filter) filter->Release();
+  return isActive;
 }
 #pragma code_seg()
