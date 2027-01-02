@@ -78,7 +78,24 @@ def content(path, old, new, shard):
     return out
 
 
-MAX_SOURCES, MAX_NEW_HEADERS = 25, 1
+MAX_SOURCES, MAX_RENAMED, MAX_NEW_HEADERS = 25, 100, 1
+TOKEN = re.compile(r"""//[^\n]*|/\*(?s:.*?)\*/|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\w+|\S)""")
+KEYWORDS = frozenset('alignof and asm case catch const_cast decltype delete do dynamic_cast else for if new not operator or reinterpret_cast return '
+                     'sizeof static_cast switch throw typeid typeof while xor'.split())
+
+
+def names_only(old, new):
+    """Whether {path: bytes} `new` differs from `old` only in comments, layout and names of functions: identifiers that a '(' follows
+    in both. Anything else (a type, a member, a reordered declaration) is not taken for a name; that the bytes stay is for the check."""
+    name = re.compile(r'[A-Za-z_]\w*\Z')
+    for p in new:
+        a, b = [[t for t in TOKEN.findall(x[p].decode('latin-1').replace('\r\n', '\n').replace('\\\n', '')) if t] for x in (old, new)]
+        if len(a) != len(b):
+            return False
+        for i, (x, y) in enumerate(zip(a, b)):
+            if x != y and not (name.match(x) and name.match(y) and not {x, y} & KEYWORDS and a[i + 1:i + 2] == b[i + 1:i + 2] == ['(']):
+                return False
+    return True
 HEADER = re.compile(re.escape(INC) + r'(?:models/)?[A-Za-z]\w*\.h\Z')
 OWN_HEADERS = {INC + 'sc4_asm.h', INC + 'sc4_mmx.h'}               # how assembly is written: for the maintainers
 STANDARD = ('algorithm bitset cctype cfloat climits cmath cstddef cstdio cstdlib cstring ctime deque exception fstream functional hash_map hash_set iomanip iosfwd '
@@ -141,9 +158,14 @@ def contribution(ref, head, by, more=()):
     heads = [p for p in s['new'] if p.startswith(INC)]
     if len(heads) > MAX_NEW_HEADERS:
         bad += [(p, 'one new header per pull request') for p in heads[1:]]
-    if len(s['files']) > MAX_SOURCES and not heads + s['headers']:
-        bad.append(('%d sources' % len(s['files']), 'more than %d without a shared header that they are converted to: split it' % MAX_SOURCES))
     old, new = trees.old_texts(ref, s['files']), trees.old_texts(head, s['files']) if head else {p: trees.new_text(p) for p in s['files']}
+    if len(s['files']) > MAX_SOURCES and not heads + s['headers']:
+        limit = MAX_RENAMED if names_only(old, new) else MAX_SOURCES
+        if len(s['files']) > limit:
+            why = 'more than %d without a shared header that they are converted to: split it' % limit
+            if limit == MAX_SOURCES:
+                why += ' (up to %d if only names of functions change)' % MAX_RENAMED
+            bad.append(('%d sources' % len(s['files']), why))
     bad += [(p, 'a new codegen-only form') for p in s['files'] if len(CODEGEN.findall(new[p].decode('latin-1'))) > len(CODEGEN.findall(old[p].decode('latin-1')))]
     have = trees.git('ls-tree', '-r', '--name-only', head or ref, '--', INC).decode().splitlines() + heads
     s['includes'] = STANDARD + sorted(p[len(INC):] for p in have if HEADER.match(p) and p not in OWN_HEADERS)
