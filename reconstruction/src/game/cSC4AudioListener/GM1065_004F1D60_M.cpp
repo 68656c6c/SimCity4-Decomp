@@ -10,10 +10,10 @@ char FUN_004f14b0();
 struct L_4f1 {
     char unknown_0x00[0x74]; ARC_4f1 m74; INotif_4f1* m78;
     void ReadTuning(); void CalcZoom();
-    bool Handle(IMsg_4f1* msg);
+    bool HandleCityInitShutdownMessages(IMsg_4f1* msg);
 };
 #pragma code_seg(".text$004F1D60")
-bool L_4f1::Handle(IMsg_4f1* msg)
+bool L_4f1::HandleCityInitShutdownMessages(IMsg_4f1* msg)
 {
     if (msg) {
         cIGZUnknown* p = 0;

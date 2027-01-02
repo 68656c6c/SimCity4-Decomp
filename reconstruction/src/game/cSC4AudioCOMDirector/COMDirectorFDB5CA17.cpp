@@ -2220,7 +2220,7 @@ cCOMDirectorFDB5CA17::~cCOMDirectorFDB5CA17()
 }
 
 #pragma code_seg(".text$004ECD60")
-cRZCOMDllDirector *GetCOMDirectorFDB5CA17()
+cRZCOMDllDirector *GetSC4AudioCOMDirector()
 {
 	static cCOMDirectorFDB5CA17 sDirector;
 	return &sDirector;

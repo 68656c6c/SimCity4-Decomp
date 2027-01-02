@@ -37,11 +37,11 @@ class cOwner_004FA1F0_004FA1F0
 {
 public:
 	void Start_004F9D70_004FA1F0(uint32_t id);
-	bool Handle(cISC4ItemB_004FA1F0_004FA1F0 *source);
+	bool _HandleStartSound(cISC4ItemB_004FA1F0_004FA1F0 *source);
 };
 typedef cRZAutoRefCount<cISC4ItemA_004FA1F0_004FA1F0> tItemPtr_004FA1F0;
 #pragma code_seg(".text$004FA1F0")
-bool cOwner_004FA1F0_004FA1F0::Handle(cISC4ItemB_004FA1F0_004FA1F0 *source)
+bool cOwner_004FA1F0_004FA1F0::_HandleStartSound(cISC4ItemB_004FA1F0_004FA1F0 *source)
 {
 	if (!source)
 		return false;

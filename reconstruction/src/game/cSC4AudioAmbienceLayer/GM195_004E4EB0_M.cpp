@@ -18,9 +18,9 @@ G195Sa_004E4EB0 *__cdecl GetSrv_8793EC();
 extern G195I_004E4EB0 *DAT_00b43ca8;
 extern G195Ref_004E4EB0 DAT_00b21950;
 extern G195Ref_004E4EB0 DAT_00b21954;
-struct G195C_004E4EB0 { bool Init(); };
+struct G195C_004E4EB0 { bool _StaticInit(); };
 #pragma code_seg(".text$004E4EB0")
-bool G195C_004E4EB0::Init()
+bool G195C_004E4EB0::_StaticInit()
 {
     DAT_00b21950.Set(DAT_00b43ca8);
     if (DAT_00b21950.p) {

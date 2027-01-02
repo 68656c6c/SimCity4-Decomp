@@ -7,10 +7,10 @@ struct G151_T2_004F2480 { virtual void d0(); virtual void d1(); virtual void d2(
 struct G151_B_004F2480 {
     virtual void d0(); virtual void AddRef(); virtual void Release();
     G151_T_004F2480 *t; char unknown_0x08[4]; char flag;
-    void End();
+    void EndDialog();
 };
 #pragma code_seg(".text$004F2480")
-void G151_B_004F2480::End()
+void G151_B_004F2480::EndDialog()
 {
     AddRef();
     if (flag) G151_Fn_004F20E0(0xaa650861, 0, 0);

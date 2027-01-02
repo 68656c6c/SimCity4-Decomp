@@ -13,10 +13,10 @@ extern G995g_View_004ED3F0* g995g_view_004ED3F0;
 struct G995g_Input_004ED3F0 { unsigned long GetCursor(); };
 template<class T> __forceinline const T& G995g_min_004ED3F0(const T& a, const T& b) { return b < a ? b : a; }
 template<class T> __forceinline const T& G995g_max_004ED3F0(const T& a, const T& b) { return a < b ? b : a; }
-struct G995g_X_004ED3F0 { char pad_0x0[0x24]; G995g_Input_004ED3F0* f_0x24;  bool Apply(G995g_Props_004ED3F0* src, G995g_Props_004ED3F0* dst); };
+struct G995g_X_004ED3F0 { char pad_0x0[0x24]; G995g_Input_004ED3F0* f_0x24;  bool UpdateVolPan(G995g_Props_004ED3F0* src, G995g_Props_004ED3F0* dst); };
 template <class T> inline T *W_addr_004ED3F0(T &r) { return &r; }
 #pragma code_seg(".text$004ED3F0")
-bool G995g_X_004ED3F0::Apply(G995g_Props_004ED3F0* src, G995g_Props_004ED3F0* dst)
+bool G995g_X_004ED3F0::UpdateVolPan(G995g_Props_004ED3F0* src, G995g_Props_004ED3F0* dst)
 {
     dst->Set(0x20, src->Get(0x20), 1);
     dst->Set(0x21, src->Get(0x21), 1);

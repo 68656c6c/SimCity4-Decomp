@@ -9,10 +9,10 @@ extern int DAT_00b0984c;
 extern int DAT_00b09850;
 struct G205_H_004EF010 {
     void SetStation_004EE270(int s, unsigned t, bool b);
-    bool Handle(G205_M_004EF010 *m);
+    bool HandleRadioMessages(G205_M_004EF010 *m);
 };
 #pragma code_seg(".text$004EF010")
-bool G205_H_004EF010::Handle(G205_M_004EF010 *m)
+bool G205_H_004EF010::HandleRadioMessages(G205_M_004EF010 *m)
 {
     G205_M_004EF010 *o;
     if (!m)

@@ -121,7 +121,7 @@ struct Mgr_004F9D70 {
         }
         return false;
     }
-    bool Start(unsigned key, unsigned id, unsigned flags);
+    bool _StartSound(unsigned key, unsigned id, unsigned flags);
 };
 inline MgrRef_004F9D70& MgrRef_004F9D70::operator=(Mgr_004F9D70* o)
 {
@@ -134,7 +134,7 @@ inline MgrRef_004F9D70& MgrRef_004F9D70::operator=(Mgr_004F9D70* o)
     return *this;
 }
 #pragma code_seg(".text$004F9D70")
-bool Mgr_004F9D70::Start(unsigned key, unsigned id, unsigned flags)
+bool Mgr_004F9D70::_StartSound(unsigned key, unsigned id, unsigned flags)
 {
     if (sounds.find(id) != sounds.end())
         Stop_004F9D70(id, true);

@@ -5,14 +5,14 @@ struct A1Snd_004F98F0 { int ref; int pad; unsigned long id; void Release(); };
 struct A1MsgRef_004F98F0 { A1Msg_004F98F0* p; A1MsgRef_004F98F0() : p(0) {} ~A1MsgRef_004F98F0() { if (p) p->Release(); } A1Msg_004F98F0* operator->() const { return p; } };
 typedef std::hash_map<unsigned long, A1Snd_004F98F0*> A1Map_004F98F0;
 struct A1B1_004F98F0 { virtual void b0_004F98F0(); int x; };
-struct A1Target_004F98F0 { virtual void t0_004F98F0(); virtual void DoMessage(A1Unk_004F98F0* msg); };
+struct A1Target_004F98F0 { virtual void t0_004F98F0(); virtual void DoCompletionFunction(A1Unk_004F98F0* msg); };
 struct A1Obj_004F98F0 : A1B1_004F98F0, A1Target_004F98F0 {
   char pad[0x28]; A1Map_004F98F0 m;
   bool StopSound_004F98F0(unsigned long, int);
-  void DoMessage(A1Unk_004F98F0* msg);
+  void DoCompletionFunction(A1Unk_004F98F0* msg);
 };
 #pragma code_seg(".text$004F98F0")
-void A1Obj_004F98F0::DoMessage(A1Unk_004F98F0* msg)
+void A1Obj_004F98F0::DoCompletionFunction(A1Unk_004F98F0* msg)
 {
   A1MsgRef_004F98F0 mm;
   if (msg->QI(0xfd584467, (void**)&mm.p)) {

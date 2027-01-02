@@ -19,9 +19,9 @@ struct ISnd_004EE300 : cIGZUnknown {
     virtual void s12(cIGZUnknown *); virtual void s13(uint, uint, void **, uint, cIGZUnknown *, int, int); };
 struct WPtr_004EE300 { cIGZUnknown *p; void FUN_004f20c0(cIGZUnknown *); void **FUN_004f20a0(); };
 #define rel(p) do { cIGZUnknown *rp_ = (p); if (rp_) rp_->Release(); } while (0)
-struct H { char pad_u1[0x14]; ISnd_004EE300 *m14; unsigned char HandleMsg(IMsg_004EE300 *); };
+struct H { char pad_u1[0x14]; ISnd_004EE300 *m14; unsigned char HandleDispatchManagerMessages(IMsg_004EE300 *); };
 #pragma code_seg(".text$004EE300")
-unsigned char H::HandleMsg(IMsg_004EE300 *msg)
+unsigned char H::HandleDispatchManagerMessages(IMsg_004EE300 *msg)
 {
     if (!msg)
     {

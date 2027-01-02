@@ -17,9 +17,9 @@ extern tSoundEntry_004F2B70 DAT_00b21ab8_004F2B70;
 extern cRZString DAT_00b21a48_004F2B70;
 extern cRZString DAT_00b21a5c_004F2B70;
 extern cRZString DAT_00b21a70_004F2B70;
-void StaticInit887_004F2B70();
+void StaticInit();
 #pragma code_seg(".text$004F2B70")
-void StaticInit887_004F2B70()
+void StaticInit()
 {
     cRZString dir;
     DAT_00b43c94_004F2B70->GetDataDirectory(dir, -1);

@@ -33,10 +33,10 @@ int NewSoundId_4E5D50_004E5D50();
 struct Layer_004E5D50 {
   char unknown_0x00[0xc8]; cS3DVector3 pos; char pad_0xd4[0xe4 - 0xd4]; int vol; Snd_4E5D50_004E5D50 snd; char pad_0xe9[0x184 - 0xe9]; Loop_4E5D50_004E5D50* head;
   void Prepare_004E5D50();
-  void FUN_004e5d50(unsigned dt);
+  void _UpdateAmbienceLoops(unsigned dt);
 };
 #pragma code_seg(".text$004E5D50")
-void Layer_004E5D50::FUN_004e5d50(unsigned dt)
+void Layer_004E5D50::_UpdateAmbienceLoops(unsigned dt)
 {
     Prepare_004E5D50();
     Loop_4E5D50_004E5D50* h = head;

@@ -35,9 +35,9 @@ struct IM14_490 {
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual void Post(void (*)(), int, int); };
 void Cb4EF120();
-struct H490 { char unknown_0x00[0x14]; IM14_490* m14; bool HandleTorch(IMsg490*); bool DoMessage(IMsg490* msg); };
+struct H490 { char unknown_0x00[0x14]; IM14_490* m14; bool HandleTorch(IMsg490*); bool DoEvent(IMsg490* msg); };
 #pragma code_seg(".text$004EF490")
-bool H490::DoMessage(IMsg490* msg)
+bool H490::DoEvent(IMsg490* msg)
 {
     if (!m14) return true;
     SndPtr490 snd;

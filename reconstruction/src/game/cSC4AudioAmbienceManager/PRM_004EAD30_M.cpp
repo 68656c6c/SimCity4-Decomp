@@ -1,4 +1,4 @@
-unsigned int  FUN_004ead30(int *arg1);
+unsigned int  _HandleOccupantMessages(int *arg1);
 int FUN_004e8d40(...);
 int FUN_004e9da0(...);
 int FUN_004ea270(...);
@@ -28,10 +28,10 @@ struct AM972d {
     void HandleInsertOccupant_004EA7D0(Oc972d *);
     void FUN_004e8d40(Oc972d *);
     void FUN_004e9da0(IU972d *, int, int);
-    char FUN_004ead30(Ms972d *msg);
+    char _HandleOccupantMessages(Ms972d *msg);
 };
 #pragma code_seg(".text$004EAD30")
-char AM972d::FUN_004ead30(Ms972d *msg)
+char AM972d::_HandleOccupantMessages(Ms972d *msg)
 {
     if (msg == 0)
     {

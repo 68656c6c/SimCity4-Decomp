@@ -22,9 +22,9 @@ struct G133_004E6280Svc_004E6280 {
 };
 struct G133_004E6280Node_004E6280 { G133_004E6280Node_004E6280 *next, *prev; int pad; void *o; };
 extern G133_004E6280Svc_004E6280 *DAT_00b21954;
-struct G133_004E6280Self_004E6280 { char pad[0x184]; G133_004E6280Node_004E6280 *head; bool Remove(); };
+struct G133_004E6280Self_004E6280 { char pad[0x184]; G133_004E6280Node_004E6280 *head; bool _RemoveAllAmbienceLoops(); };
 #pragma code_seg(".text$004E6280")
-bool G133_004E6280Self_004E6280::Remove()
+bool G133_004E6280Self_004E6280::_RemoveAllAmbienceLoops()
 {
     G133_004E6280Node_004E6280 *h = head;
     G133_004E6280Node_004E6280 *n = h->next;

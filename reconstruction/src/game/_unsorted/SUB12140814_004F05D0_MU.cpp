@@ -1,4 +1,4 @@
-// 004F05D0 C4f_004F05D0::Handle: pos is a float vector built by a 3-float ctor straight from the global float (gives the mov ecx,eax; mov edx,eax copies)
+// 004F05D0 C4f_004F05D0::DoMessage: pos is a float vector built by a 3-float ctor straight from the global float (gives the mov ecx,eax; mov edx,eax copies)
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -32,9 +32,9 @@ struct G0c_004F05D0 { V16 V16 V4 V4 V4 virtual void fb0(void *fn, void *ctx, int
 extern G0c_004F05D0 *DAT_00b43d0c_004F05D0; extern float DAT_00b21a1c_004F05D0;
 void FUN_004f04d0_004F05D0();
 struct ARC_004F05D0 { Win *p; ARC_004F05D0() : p(0) {} Win **Addr(); };
-struct C4f_004F05D0 { char pad_u1[8]; B8_004F05D0 b8; char pad_0xc[0x20 - 0xc]; M20_004F05D0 *m20; bool Handle(Msg_004F05D0 *m); };
+struct C4f_004F05D0 { char pad_u1[8]; B8_004F05D0 b8; char pad_0xc[0x20 - 0xc]; M20_004F05D0 *m20; bool DoMessage(Msg_004F05D0 *m); };
 #pragma code_seg(".text$004F05D0")
-bool C4f_004F05D0::Handle(Msg_004F05D0 *m)
+bool C4f_004F05D0::DoMessage(Msg_004F05D0 *m)
 {
     if (m != 0)
     {
