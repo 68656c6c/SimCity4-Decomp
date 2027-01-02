@@ -1,45 +1,7 @@
 // f49: software rasterizer JIT assembler, MMX register,register emitters (names inferred)
 #include <deque>
 #include <string.h>
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-struct sCell { u8 v; sCell &operator=(const sCell &o) { v = o.v; return *this; } sCell &operator=(u8 b) { v = b; return *this; } };
-struct sInst
-{
-	u32 len;
-	u32 id;
-	sCell code[16];
-	u32 x0, x1, x2, x3;
-	void Reset() { len = 0; id++; }
-};
-
-class cAsm
-{
-public:
-	u32 pad0, pad1;
-	sInst cur;
-	std::deque<sInst> q;
-	void Put(u8 b) { sInst *c = &cur; c->code[c->len] = b; c->len++; }
-	void Mmx0FDB_8EE700(int a, int b);  // 0x008EE700
-	void Mmx0FDF_8EE850(int a, int b);  // 0x008EE850
-	void Mmx0FFD_8EE9D0(int a, int b);  // 0x008EE9D0
-	void Mmx0FED_8EEA80(int a, int b);  // 0x008EEA80
-	void Mmx0FFE_8EEBD0(int a, int b);  // 0x008EEBD0
-	void Mmx0FF9_8EED20(int a, int b);  // 0x008EED20
-	void Mmx0FFA_8EEF10(int a, int b);  // 0x008EEF10
-	void Mmx0FD5_8EF490(int a, int b);  // 0x008EF490
-	void Mmx0FE5_8EF540(int a, int b);  // 0x008EF540
-	void Mmx0FF5_8EF690(int a, int b);  // 0x008EF690
-	void Mmx0F6B_8EF740(int a, int b);  // 0x008EF740
-	void Mmx0F67_8EF7F0(int a, int b);  // 0x008EF7F0
-	void Mmx0F60_8EF8A0(int a, int b);  // 0x008EF8A0
-	void Mmx0F61_8EF950(int a, int b);  // 0x008EF950
-	void Mmx0F62_8EFA00(int a, int b);  // 0x008EFA00
-	void Mmx0F68_8EFAB0(int a, int b);  // 0x008EFAB0
-	void Mmx0F69_8EFB60(int a, int b);  // 0x008EFB60
-	void Mmx0F74_8EFC10(int a, int b);  // 0x008EFC10
-};
+#include "cAsm.h"
 
 #pragma code_seg(".text$008EE700")
 void cAsm::Mmx0FDB_8EE700(int a, int b)

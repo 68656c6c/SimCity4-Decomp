@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 48.29% |
-| Issues only in the types and declarations they use | 38.24% |
+| No issue found | 48.53% |
+| Issues only in the types and declarations they use | 38.00% |
 | Issues in their own code | 13.47% |
 
-- **Counted by scripts:** 35,997 issues in 25,949 functions, 1,387 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,447 came with new functions, 12,280 appeared in existing ones, 64,961 were resolved.
+- **Counted by scripts:** 35,845 issues in 25,949 functions, 1,381 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,447 came with new functions, 12,280 appeared in existing ones, 65,113 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -71,13 +71,13 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 3,876 | 1,557 | 18,472 | 77% |
 | Types | 22,512 | 1,714 | 14,713 | 38% |
-| Members | 18,974 | 14,147 | 31,385 | 49% |
+| Members | 18,975 | 14,147 | 31,384 | 49% |
 | Virtual methods | 10,112 | 1,733 | 21,274 | 64% |
 | Parameters | 4,039 | 16,352 | 28,351 | 58% |
 | Locals | 3,344 | 27,060 | 55,857 | 65% |
 | Globals | 3,728 | 12 | 1,502 | 29% |
 | Other | 431 | 143 | 5,389 | 90% |
-| **All** | 67,016 | 62,718 | 176,943 | 58% |
+| **All** | 67,017 | 62,718 | 176,942 | 58% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
