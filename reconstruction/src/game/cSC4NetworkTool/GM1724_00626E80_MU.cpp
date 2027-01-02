@@ -5,10 +5,10 @@ struct G1724V_00626E80_00626E80 : std::vector<unsigned long> {
 struct G1724_00626E80_00626E80 {
 	char unknown_0x00[0x1f4];
 	std::vector<unsigned long> v;
-	bool Get(G1724V_00626E80_00626E80 *out);
+	bool GetPossibleBridges(G1724V_00626E80_00626E80 *out);
 };
 #pragma code_seg(".text$00626E80")
-bool G1724_00626E80_00626E80::Get(G1724V_00626E80_00626E80 *out)
+bool G1724_00626E80_00626E80::GetPossibleBridges(G1724V_00626E80_00626E80 *out)
 {
 	if (v.empty())
 		return false;

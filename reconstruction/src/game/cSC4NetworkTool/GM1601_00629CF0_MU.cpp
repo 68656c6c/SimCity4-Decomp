@@ -33,10 +33,10 @@ struct NT_00629CF0 {
     int f364;
     Cell_00629CF0* GetCellInfo_00629CF0(unsigned);
     char GetNetworkOccupant_00629CF0(int, int, int, NOcc_00629CF0**);
-    void Mark();
+    void MarkPositionChangedExistingOccupantsAsNewlySolved();
 };
 #pragma code_seg(".text$00629CF0")
-void NT_00629CF0::Mark()
+void NT_00629CF0::MarkPositionChangedExistingOccupantsAsNewlySolved()
 {
     for (HSet_00629CF0::iterator it = a4.begin(); it != a4.end(); ++it)
     {

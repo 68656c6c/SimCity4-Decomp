@@ -7,10 +7,10 @@ void __stdcall G165_Pre_00654180(int a, int b);
 void *__cdecl G165_New_00654180(unsigned n);
 struct G165_Mem_00654180 { G165_M_00654180 *Ctor(); };
 struct G165_T_00654180 {
-    void Post(int id, int arg);
+    void PostOccupantMessage(int id, int arg);
 };
 #pragma code_seg(".text$00654180")
-void G165_T_00654180::Post(int id, int arg)
+void G165_T_00654180::PostOccupantMessage(int id, int arg)
 {
     G165_Pre_00654180(id, arg);
     if (id == -0x6610eebe || id == -0x6610eebd) {

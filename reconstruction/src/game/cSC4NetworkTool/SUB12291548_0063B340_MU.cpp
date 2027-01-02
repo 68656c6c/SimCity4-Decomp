@@ -109,7 +109,7 @@ public:
 			++cell;
 		}
 	}
-	int FindIntersections(int runCount, int network);                          // 0x0063B340
+	int IdentifyHighwayIntersections(int runCount, int network);               // 0x0063B340
 
 	char pad_0x00[8];
 	std::vector<tChangedCell_0063B340> changedCells;            // +0x08
@@ -123,7 +123,7 @@ public:
 };
 
 #pragma code_seg(".text$0063B340")
-int cSC4NetworkTool_0063B340::FindIntersections(int runCount, int network)
+int cSC4NetworkTool_0063B340::IdentifyHighwayIntersections(int runCount, int network)
 {
 	int run = 0;
 	bool pending = false;

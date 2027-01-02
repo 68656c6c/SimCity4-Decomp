@@ -1,4 +1,4 @@
-// cSC4NetworkOccupant::ComputeBounds: the box around the occupant's models (or its two cell corners
+// cSC4NetworkOccupant::ComputeBoundingBox: the box around the occupant's models (or its two cell corners
 // when no model has one), widened by the occupant's own triangles and limited to the cell in x and z.
 #include "SC4ViewUtilities.h"
 #include "cS3DVector3.h"
@@ -107,7 +107,7 @@ public:
 class cSC4NetworkOccupant_0061DB50 : public cSC4NetworkModelOwner_0061DB50, public virtual cIDrawable_0061DB50
 {
 public:
-	void ComputeBounds(cS3DVector3 *lowest, cS3DVector3 *highest);
+	void ComputeBoundingBox(cS3DVector3 *lowest, cS3DVector3 *highest);
 
 	char pad_0x40[0x9c - 0x40];
 	cLitVertex_0061DB50 corners[4];                                          // +0x9c, 0 has the lowest x and z, 2 the highest
@@ -128,7 +128,7 @@ __forceinline void Extend_0061DB50(cS3DVector3 *lowest, cS3DVector3 *highest, co
 }
 
 #pragma code_seg(".text$0061DB50")
-void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3 *lowest, cS3DVector3 *highest)
+void cSC4NetworkOccupant_0061DB50::ComputeBoundingBox(cS3DVector3 *lowest, cS3DVector3 *highest)
 {
 	if (source.GetModelCount() == 0)
 	{

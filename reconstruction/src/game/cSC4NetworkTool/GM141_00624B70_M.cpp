@@ -41,10 +41,10 @@ struct G141M_00624B70 {
 struct G141T_00624B70 {
     char unknown_0x00[0x48]; G141M_00624B70* mgr;
     char pad_0x4c[0x240 - 0x4c]; unsigned w; unsigned h;
-    bool Get(unsigned x, unsigned y, int f, void** out);
+    bool GetNetworkOccupant(unsigned x, unsigned y, int f, void** out);
 };
 #pragma code_seg(".text$00624B70")
-bool G141T_00624B70::Get(unsigned x, unsigned y, int f, void** out) {
+bool G141T_00624B70::GetNetworkOccupant(unsigned x, unsigned y, int f, void** out) {
     if (x < w && y < h) {
         G141O_00624B70* o = 0;
         if (mgr->Find(&o, x, y, f)) {

@@ -1,4 +1,4 @@
-void __fastcall FUN_00648050_00648050(int arg1);
+void __fastcall Init_00648050(int arg1);
 int FUN_00654710(...);
 extern unsigned char DAT_00b0b6d0_00648050;
 
@@ -7,7 +7,7 @@ extern unsigned char DAT_00b0b6d0_00648050;
 
 struct TC_FUN_00654710_fx_00648050 { int FUN_00654710(int, int); };
 #pragma code_seg(".text$00648050")
-void __fastcall FUN_00648050_00648050(int arg1)
+void __fastcall Init_00648050(int arg1)
 {
   *(unsigned int *)(arg1 + 0x24) = 0x2a183167;
   ((TC_FUN_00654710_fx_00648050 *)(arg1))->FUN_00654710((int)(0xea0a5acf), (int)(&DAT_00b0b6d0_00648050));

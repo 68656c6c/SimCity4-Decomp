@@ -15,7 +15,7 @@ struct S2_361 {
 };
 extern S2_361 *DAT_00b43d0c;
 #pragma code_seg(".text$00648F70")
-bool __cdecl F361_00648F70(int a, int b, O361m **out)
+bool __cdecl FindPipeOccupant(int a, int b, O361m **out)
 {
     bool found = false;
     int p[2];

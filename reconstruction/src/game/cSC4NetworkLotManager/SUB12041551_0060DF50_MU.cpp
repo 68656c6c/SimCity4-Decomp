@@ -62,7 +62,7 @@ struct NM_0060DF50 {
 extern NM_0060DF50* DAT_00b43d0c_0060DF50;
 extern signed char DAT_00aa7910[][2];
 extern float DAT_00aa790c_0060DF50;
-struct LM_0060DF50 { void DoRoad(int x, int z, char on); };
+struct LM_0060DF50 { void DoRoadDamageChange(int x, int z, char on); };
 template <class T> struct Ref_0060DF50 {
   T* p;
   __forceinline Ref_0060DF50() : p(0) {}
@@ -72,7 +72,7 @@ template <class T> struct Ref_0060DF50 {
   __forceinline T* operator->() { return p; }
 };
 #pragma code_seg(".text$0060DF50")
-void LM_0060DF50::DoRoad(int x, int z, char on)
+void LM_0060DF50::DoRoadDamageChange(int x, int z, char on)
 {
     if (on)
     {

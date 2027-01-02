@@ -33,10 +33,10 @@ struct Tool_006276D0 {
   char pad_u3[0x44]; M48_006276D0* m48; char pad_u4[0x1bc]; int m208; char pad_u5[0x158]; int m364;
   void FUN_00624860_006276D0(Occ_006276D0*,int,float*,int,uint);
   void FUN_006272f0_006276D0(int,int,int);
-  void FUN_006276d0(Cell_006276D0* c, List_006276D0* l, char f, int a4, int a5, int a6, int a7, int a8);
+  void InsertHighwayIntersectionPiece(Cell_006276D0* c, List_006276D0* l, char f, int a4, int a5, int a6, int a7, int a8);
 };
 #pragma code_seg(".text$006276D0")
-void Tool_006276D0::FUN_006276d0(Cell_006276D0* c, List_006276D0* l, char f, int a4, int a5, int a6, int a7, int a8)
+void Tool_006276D0::InsertHighwayIntersectionPiece(Cell_006276D0* c, List_006276D0* l, char f, int a4, int a5, int a6, int a7, int a8)
 {
     Occ_006276D0* occ;
     {

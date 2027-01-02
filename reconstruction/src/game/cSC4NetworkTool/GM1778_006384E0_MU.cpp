@@ -12,7 +12,7 @@ struct G1778T_006384E0_006384E0 {
     char pad_0xc[0x18 - 0xc];
     G1778C_006384E0_006384E0 cells[14]; // 0x18
     unsigned char b50;    // 0x50
-    void FUN_00647830();
+    void RecomputeEdgesFromAllTypes();
 };
 struct G1778_006384E0_006384E0 {
     char pad_u2[0xf0];
@@ -21,10 +21,10 @@ struct G1778_006384E0_006384E0 {
     unsigned w, h;        // 0x240
     G1778T_006384E0_006384E0 *FUN_00633220_006384E0(unsigned key);
     G1778T_006384E0_006384E0 *FUN_00632ef0_006384E0(unsigned x, unsigned y, unsigned k);
-    void Apply();
+    void DoAdditionalDraws();
 };
 #pragma code_seg(".text$006384E0")
-void G1778_006384E0_006384E0::Apply()
+void G1778_006384E0_006384E0::DoAdditionalDraws()
 {
     G1778E_006384E0_006384E0 *e = pend.end();
     for (G1778E_006384E0_006384E0 *p = pend.begin(); p != e; ++p) {
@@ -39,7 +39,7 @@ void G1778_006384E0_006384E0::Apply()
                 unsigned m = p->v & 0x4040404;
                 if (m)
                     c->val = (~((m >> 2) * 0xff) & c->val) + m;
-                t->FUN_00647830();
+                t->RecomputeEdgesFromAllTypes();
                 if (p->b11)
                     t->b50 = (~p->b11 & t->b50) + p->b10;
             }

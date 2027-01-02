@@ -20,7 +20,7 @@ inline unsigned long AdjustInstance_0061C950_0061C950(unsigned long id)
 	return id + ((id & 0xf) ? 0 : gInstanceOffset_0061C950_0061C950);
 }
 #pragma code_seg(".text$0061C950")
-void *__stdcall GetCachedResource_0061C950_0061C950(unsigned long id, unsigned long fallbackID)
+void *__stdcall GetTexture(unsigned long id, unsigned long fallbackID)
 {
 	cResourceCache_0061C950_0061C950::iterator it;
 	unsigned long instance = AdjustInstance_0061C950_0061C950(id);

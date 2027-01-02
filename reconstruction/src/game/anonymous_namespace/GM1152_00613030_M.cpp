@@ -4,7 +4,7 @@ extern char *DAT_00aa845c[];
 struct Line613 { int a; const char *line; };
 struct Mgr613 { void AddShadowMappingByEdges(int kind, unsigned a, unsigned b, unsigned c, unsigned char flags); };
 #pragma code_seg(".text$00613030")
-void __cdecl AddShadowRemap613(void *, Line613 *e, Mgr613 *mgr)
+void __cdecl AddShadowRemapByEdgesEntryCallback(void *, Line613 *e, Mgr613 *mgr)
 {
     char name[64];
     unsigned h1, h2, h3;

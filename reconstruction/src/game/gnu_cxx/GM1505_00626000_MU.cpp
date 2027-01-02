@@ -26,11 +26,11 @@ struct Tool81_00626000 {
     char pad1[0x1f0 - 0xa4 - sizeof(std::hash_set<int>)];
     Preview81_00626000* mPreview;
     Cell81_00626000* GetCellInfo_00626000(int);
-    void Update();
+    void UpdatePositionChangedPreviewsForPreviousSegments();
 };
 
 #pragma code_seg(".text$00626000")
-void Tool81_00626000::Update()
+void Tool81_00626000::UpdatePositionChangedPreviewsForPreviousSegments()
 {
     for (std::hash_set<int>::iterator it = mSet.begin(); it != mSet.end(); ++it)
     {

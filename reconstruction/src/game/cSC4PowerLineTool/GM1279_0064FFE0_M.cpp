@@ -26,7 +26,7 @@ struct G17 {
     virtual void V40(LList *l, Pt17 *a, Pt17 *b, int c, int d); };
 extern G17 *DAT_00b43d0c;
 #pragma code_seg(".text$0064FFE0")
-bool __cdecl FUN_0064ffe0(int a1, int a2, Ob17b **out)
+bool __cdecl FindPoleOccupant(int a1, int a2, Ob17b **out)
 {
     bool res = false;
     Pt17 k; k.a = a1; k.b = a2;

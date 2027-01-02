@@ -18,9 +18,9 @@ struct G994_Occ2_00605940 {
     virtual void GetPos(cS3DVector3*); virtual void vfn_0x24(); virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
 struct G994_Obj_00605940 { V16 V16 V16 virtual G994_Occ2_00605940* Occ(); };
 extern G994_EffMgr_00605940* g994_b43d1c_00605940;
-struct G994_NCC_00605940 { G994_Eff_00605940* CreateParticles(G994_Obj_00605940* o); };
+struct G994_NCC_00605940 { G994_Eff_00605940* CreateConstructionParticles(G994_Obj_00605940* o); };
 #pragma code_seg(".text$00605940")
-G994_Eff_00605940* G994_NCC_00605940::CreateParticles(G994_Obj_00605940* o)
+G994_Eff_00605940* G994_NCC_00605940::CreateConstructionParticles(G994_Obj_00605940* o)
 {
     G994_Eff_00605940* e = 0;
     g994_b43d1c_00605940->Create("road_construction_dust", &e);

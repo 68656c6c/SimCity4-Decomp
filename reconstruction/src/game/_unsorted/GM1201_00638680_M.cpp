@@ -1,4 +1,4 @@
-unsigned char __fastcall FUN_00638680(int arg1, int _edx, unsigned int arg2, int *arg3);
+unsigned char __fastcall TestForAutoConnectOccupant(int arg1, int _edx, unsigned int arg2, int *arg3);
 int FUN_005ea080(...);
 extern unsigned char PTR_FUN_00aa8ba4;
 extern unsigned char PTR_FUN_00aa8bbc;
@@ -26,7 +26,7 @@ struct F638 {
     }
 };
 #pragma code_seg(".text$00638680")
-unsigned char __fastcall FUN_00638680(int arg1, int _edx, unsigned int arg2, int *arg3)
+unsigned char __fastcall TestForAutoConnectOccupant(int arg1, int _edx, unsigned int arg2, int *arg3)
 {
     unsigned char u2;
     int *pi3;

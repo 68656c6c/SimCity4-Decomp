@@ -7,7 +7,7 @@ struct G80O_00605660 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual v
 bool __cdecl G80GetP_005FD480(G80T_00605660 *t, unsigned id, int *out);
 void __cdecl G80SetP_005FE3C0(G80T_00605660 *t, unsigned id, int v);
 #pragma code_seg(".text$00605660")
-int __cdecl G80Count_00605660(G80O_00605660 *o)
+int __cdecl AddCrewToNetworkOccupant(G80O_00605660 *o)
 {
     int cnt = 0;
     G80T_00605660 *t = o->Mgr()->Get();

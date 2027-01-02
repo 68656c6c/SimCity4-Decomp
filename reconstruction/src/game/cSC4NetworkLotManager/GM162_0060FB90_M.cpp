@@ -11,7 +11,7 @@ struct G162Mgr_0060FB90 {
 extern G162Rm_0060FB90 *DAT_00b43ca8;
 bool __cdecl G162Prop_005fd480(void *ph, unsigned id, unsigned *out);
 #pragma code_seg(".text$0060FB90")
-void __cdecl G162F_0060FB90(void *key, G162Mgr_0060FB90 *mgr)
+void __cdecl AddLotConfigurationStatic(void *key, G162Mgr_0060FB90 *mgr)
 {
     G162Rel_0060FB90 *res;
     if (DAT_00b43ca8->Get(key, 0xa52160f5, &res, 0, 0)) {

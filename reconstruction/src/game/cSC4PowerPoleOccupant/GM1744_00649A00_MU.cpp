@@ -5,10 +5,10 @@ struct G221E_00649A00_00649A00 { char unknown_0x00[0xc]; unsigned x, z; int a, b
 struct G221_00649A00_00649A00 {
     char unknown_0x00[0x98]; cS3DVector3 c; G221E_00649A00_00649A00 *begin, *end; char pad_0xac[0xc8 - 0xac];
     char dirty; char unknown_0xc9[3]; unsigned minx, minz, maxx, maxz; char pad_0xdc[0x104 - 0xdc]; float h;
-    void GetBBox(cS3DVector3 *mn, cS3DVector3 *mx);
+    void GetBoundingBox(cS3DVector3 *mn, cS3DVector3 *mx);
 };
 #pragma code_seg(".text$00649A00")
-void G221_00649A00_00649A00::GetBBox(cS3DVector3 *mn, cS3DVector3 *mx)
+void G221_00649A00_00649A00::GetBoundingBox(cS3DVector3 *mn, cS3DVector3 *mx)
 {
     if (dirty) {
         const cS3DVector3 &p = c;

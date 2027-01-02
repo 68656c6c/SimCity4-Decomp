@@ -1,5 +1,5 @@
 void __fastcall FUN_0062c8c0(int arg1);
-bool __fastcall FUN_0062c8f0(int arg1);
+bool __fastcall GetFailureState(int arg1);
 void __fastcall FUN_0062c950(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 void __fastcall FUN_0062c9e0(int arg1, int _edx, unsigned int *arg2);
 
@@ -11,7 +11,7 @@ void __fastcall FUN_0062c8c0(int arg1)
 }
 
 #pragma code_seg(".text$0062C8F0")
-bool __fastcall FUN_0062c8f0(int arg1)
+bool __fastcall GetFailureState(int arg1)
 {
   return *(int *)(arg1 + 0x20c) != 0;
 }

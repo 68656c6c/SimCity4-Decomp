@@ -52,10 +52,10 @@ struct G178_C_006196A0_006196A0 {
 	virtual void MC4_006196A0();
 	char pad_0x4[0x144 - 4];
 	unsigned char grid[1][4];
-	char Exists(int idx, unsigned char a, unsigned char b);
+	char PathConnectionExists(int idx, unsigned char a, unsigned char b);
 };
 #pragma code_seg(".text$006196A0")
-char G178_C_006196A0_006196A0::Exists(int idx, unsigned char a, unsigned char b)
+char G178_C_006196A0_006196A0::PathConnectionExists(int idx, unsigned char a, unsigned char b)
 {
     char r = 0;
     if (!(M30_006196A0() & 0x2000))

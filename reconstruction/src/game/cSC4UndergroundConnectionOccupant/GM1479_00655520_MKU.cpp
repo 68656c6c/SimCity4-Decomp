@@ -28,7 +28,7 @@ __forceinline HN7_00655520* next7_00655520(HN7_00655520* n, HT7_00655520* h)
     return r;
 }
 #pragma code_seg(".text$00655520")
-void __stdcall F7_00655520(A7_00655520* a)
+void __stdcall ChangeZoomLevel(A7_00655520* a)
 {
     unsigned aoff = a->off;
     K7_00655520 k;

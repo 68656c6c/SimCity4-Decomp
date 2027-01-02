@@ -8,7 +8,7 @@ struct Tool63_006383A0 {
 };
 extern char DAT_00b452e4_006383A0[];
 #pragma code_seg(".text$006383A0")
-void __fastcall FUN_006383a0_006383A0(Tool63_006383A0 *s, int, int type)
+void __fastcall AddGroupingInfo(Tool63_006383A0 *s, int, int type)
 {
     if (*(unsigned *)(DAT_00b452e4_006383A0 + type * 0x114) >= 2)
     {

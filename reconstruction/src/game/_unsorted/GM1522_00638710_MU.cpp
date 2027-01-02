@@ -15,10 +15,10 @@ struct Tool638710_00638710 {
     virtual bool IsActive_00638710();
     char pad_0x4[0x44 - 4]; Map638710_00638710 *map; char pad_0x48[0x60 - 0x48]; Pt638710_00638710 *pt;
     Cell638710_00638710 *GetCellInfo_00633220_00638710(int key);
-    bool F_00638710(int *out);
+    bool IdentifyStartingConditions(int *out);
 };
 #pragma code_seg(".text$00638710")
-bool Tool638710_00638710::F_00638710(int *out)
+bool Tool638710_00638710::IdentifyStartingConditions(int *out)
 {
     if (IsActive_00638710()) {
         int y = pt->y;

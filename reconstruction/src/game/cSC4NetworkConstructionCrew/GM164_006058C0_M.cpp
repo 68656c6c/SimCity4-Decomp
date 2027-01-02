@@ -40,10 +40,10 @@ struct G164M_006058C0 { G164O_006058C0 *Ctor_009134D6(); };
 void *__cdecl G164_New_009133DA(unsigned n);
 extern char DAT_00b43ccc[];
 struct G164B_006058C0 {
-    void Send(unsigned a, void *b, unsigned c, unsigned d);
+    void SendConstructionMessage(unsigned a, void *b, unsigned c, unsigned d);
 };
 #pragma code_seg(".text$006058C0")
-void G164B_006058C0::Send(unsigned a, void *b, unsigned c, unsigned d)
+void G164B_006058C0::SendConstructionMessage(unsigned a, void *b, unsigned c, unsigned d)
 {
     void *m = G164_New_009133DA(0x2c);
     G164O_006058C0 *o = m ? ((G164M_006058C0 *)m)->Ctor_009134D6() : 0;

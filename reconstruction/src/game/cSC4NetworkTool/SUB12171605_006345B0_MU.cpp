@@ -22,14 +22,14 @@ struct Tool_006345B0 {
     unsigned long w;
     unsigned long h;
     Cell_006345B0* GetCell_006345B0(unsigned long key);
-    void Grow(std::vector<unsigned long>* s, int n);
+    void ExpandToSolveSetBasedOnConnectivity(std::vector<unsigned long>* s, int n);
     void RemoveCells(std::hash_set<unsigned long> &cells);        // 0x63B1A0
     void FilterCells(std::hash_set<unsigned long> &cells);          // 0x638BB0
     void MarkCells(std::hash_set<unsigned long> &cells);               // 0x638B40
     void BuildSetOfCellsToBeSolved();
 };
 #pragma code_seg(".text$006345B0")
-void Tool_006345B0::Grow(std::vector<unsigned long>* s, int n)
+void Tool_006345B0::ExpandToSolveSetBasedOnConnectivity(std::vector<unsigned long>* s, int n)
 {
     std::vector<unsigned long> tmp;
     for (int i = 0; i < n; i++)
@@ -100,7 +100,7 @@ void Tool_006345B0::BuildSetOfCellsToBeSolved()
         }
         ++tile;
     }
-    Grow(&newCells, 4);
+    ExpandToSolveSetBasedOnConnectivity(&newCells, 4);
     RemoveCells(set);
     FilterCells(set);
     MarkCells(set);

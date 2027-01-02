@@ -159,13 +159,13 @@ struct tConstructionSite_006072E0
 class cSC4NetworkConstructionCrew_006072E0
 {
 public:
-	static void __stdcall AddWorkers(tConstructionSite_006072E0 *site);
+	static void __stdcall CreateConstructionAutomata(tConstructionSite_006072E0 *site);
 };
 
 static const float kPathFractions[3] = { 0.25f, 0.5f, 0.75f };
 
 #pragma code_seg(".text$006072E0")
-void __stdcall cSC4NetworkConstructionCrew_006072E0::AddWorkers(tConstructionSite_006072E0 *site)
+void __stdcall cSC4NetworkConstructionCrew_006072E0::CreateConstructionAutomata(tConstructionSite_006072E0 *site)
 {
 	if (!site->occupant)
 		return;

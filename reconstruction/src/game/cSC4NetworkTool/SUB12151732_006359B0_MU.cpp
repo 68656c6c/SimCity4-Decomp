@@ -10,10 +10,10 @@ struct NTool797_006359B0 {
     Cell797_006359B0 *GetCell_006359B0(unsigned long k);
     bool Complex(Cell797_006359B0 *c, int idx, CellSet797_006359B0 *a, bool found);
     bool Simple_006359B0(Cell797_006359B0 *c, int idx, CellSet797_006359B0 *a, bool found);
-    void Assign(CellSet797_006359B0 *a, CellSet797_006359B0 *b, bool c);
+    void AssignEdgeSubtypes(CellSet797_006359B0 *a, CellSet797_006359B0 *b, bool c);
 };
 #pragma code_seg(".text$006359B0")
-void NTool797_006359B0::Assign(CellSet797_006359B0 *a, CellSet797_006359B0 *b, bool c)
+void NTool797_006359B0::AssignEdgeSubtypes(CellSet797_006359B0 *a, CellSet797_006359B0 *b, bool c)
 {
     CellSet797_006359B0 t(100);
     BuildSet_006359B0(a, &t, 1);
