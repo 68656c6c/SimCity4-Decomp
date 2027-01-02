@@ -109,8 +109,8 @@ public:
 	virtual void SetResExemplar(cISCResExemplar *exemplar);   // 0x00458E60
 	virtual cISCResExemplar *GetResExemplar();                // 0x0060CE80
 
-private:
-	cRZAutoRefCount<cISCResExemplar> exemplar;   // +0x18
+protected:
+	cRZAutoRefCount<cISCResExemplar> exemplar;   // +0x18, 0x0064D910 (cSC4PowerPoleOccupant) sets it itself
 };
 
 #endif

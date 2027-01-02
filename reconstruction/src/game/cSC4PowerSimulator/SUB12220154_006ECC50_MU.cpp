@@ -9,6 +9,8 @@
 #include "cISC4LotManager.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4PowerLineOccupant.h"
+#include "cISC4PowerPoleOccupant.h"
 #include "SC4Rect.h"
 #include "cISC4City.h"
 
@@ -17,24 +19,6 @@ struct cS3DBoundingBox_006ECC50
 {
 	cS3DVector3 minimum, maximum;
 	cS3DBoundingBox_006ECC50() : minimum(1.0f, 1.0f, 1.0f), maximum(0.0f, 0.0f, 0.0f) {}
-};
-
-struct cIPowerLineOccupant_006ECC50                            // interface 0xA8C86142
-{
-	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50();
-	virtual void Release();
-	virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50(); virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50();
-	virtual void GetCell(int *x, int *z);             // +0x20
-	virtual void vfn_0x24_006ECC50(); virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50();
-	virtual bool vfn_0x34();
-};
-struct cIPowerPoleOccupant_006ECC50                            // interface 0xC98F3B24
-{
-	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50();
-	virtual void Release();
-	virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50();
-	virtual void GetCell(int *x, int *z);             // +0x14
-	virtual bool vfn_0x18();
 };
 
 bool ReadInt64_006ECC50(cISCPropertyHolder *properties, uint32_t id, __int64 *out);     // 0x5FD4B0
@@ -69,14 +53,14 @@ struct cSC4PowerSimulator_006ECC50
 	int consumerCount;                                // +0x68
 	char pad_0x6c[8];
 	int totalConsumed;                                // +0x74
-	__int64 totalLineCost;                            // +0x78
+	__int64 totalPoleCost;                            // +0x78
 	char pad_0x80[4];
 	std::vector<std::vector<short> > consumption;     // +0x84
 	char pad_0x90[0x298 - 0x90];
 	std::list<tPowerSource_006ECC50> powerSources;             // +0x298, push_back 0x6EC530
-	std::vector<cIPowerLineOccupant_006ECC50 *> powerLines;    // +0x29c, push_back 0x7EBD30
+	std::vector<cISC4PowerPoleOccupant *> poles;    // +0x29c, push_back 0x7EBD30
 	char pad_0x2a8[0x2b8 - 0x2a8];
-	int powerLineCount;                               // +0x2b8
+	int poleCount;                               // +0x2b8
 	char pad_0x2bc[0x2dc - 0x2bc];
 	int powerSourceCount;                             // +0x2dc
 	int powerSourceCountByType[22];                   // +0x2e0
@@ -97,45 +81,45 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 	SC4Rect<int32_t> cells;
 	if (type == 0x2890d4de)
 	{
-		cIPowerLineOccupant_006ECC50 *line;
-		if (occupant->QueryInterface(0xa8c86142, (void **)&line))
+		cISC4PowerPoleOccupant *pole;
+		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
-			if (!line->vfn_0x34())
+			if (!pole->IsPreview())
 			{
 				int x, z;
-				line->GetCell(&x, &z);
+				pole->GetCell(x, z);
 				cells.right = cells.left = x;
 				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
-				powerLines.push_back(line);
-				++powerLineCount;
+				poles.push_back(pole);
+				++poleCount;
 				cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 				__int64 cost = 0;
 				ReadInt64_006ECC50(properties, 0x09132de8, &cost);
-				totalLineCost += cost;
+				totalPoleCost += cost;
 				dirty = true;
 			}
 			else
-				line->Release();
+				pole->Release();
 		}
 	}
 	else if (type == 0x0990b2ea)
 	{
-		cIPowerPoleOccupant_006ECC50 *pole;
-		if (occupant->QueryInterface(0xc98f3b24, (void **)&pole))
+		cISC4PowerLineOccupant *line;
+		if (occupant->QueryInterface(0xc98f3b24, (void **)&line))
 		{
-			if (!pole->vfn_0x18())
+			if (!line->IsPreview())
 			{
 				int x, z;
-				pole->GetCell(&x, &z);
+				line->GetCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
 				cells.right = cells.left = x;
 				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
 				dirty = true;
 			}
-			pole->Release();
+			line->Release();
 		}
 	}
 	else if (type == 0xc772bf98)

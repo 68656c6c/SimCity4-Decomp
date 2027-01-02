@@ -1,51 +1,45 @@
-struct Stream_006574A0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void GetU8(unsigned char *v); virtual void vfn_0x18(); virtual void GetU16(unsigned short *v); virtual void GetI32(int *v); virtual void GetU32(void *v);
-    virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void GetF32(float *v);
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual void vfn_0x44();
-    virtual char Failed(); };
-void __cdecl ReadStr_5D9FA0_006574A0(Stream_006574A0 *s, void *p);
-char __cdecl ReadGZ_5D9730_006574A0(Stream_006574A0 *s, unsigned id, void *out, int a);
-struct Pt_006574A0 { float x, y, z; unsigned char b, g, r, a; float u, v; };
-struct PtVec_006574A0 {
-    Pt_006574A0 *_M_start, *_M_finish, *_M_end;
-    void resize(unsigned n, const Pt_006574A0 &x);
-    Pt_006574A0 &operator[](unsigned i) { return _M_start[i]; }
+#include "SC4LoadSave.h"
+#include "GameVector.h"
+#include "cIGZIStream.h"
+#include "cSC4PowerPoleOccupant.h"
+
+typedef std::vector<sVF_V3F_C4UB_T2F> tVertices;
+// resize() of the list takes the value by reference in the program, by value in the library here (see GameVector.h)
+struct tLineOccupants : std::list<cSC4PowerLineOccupant *>
+{
+	void resize(uint32_t count, cSC4PowerLineOccupant *const &occupant = 0);   // 0x0064BBA0
 };
 #pragma code_seg(".text$006574A0")
-static void ReadPts_006574A0(Stream_006574A0 *s, PtVec_006574A0 *v)
+static void ReadPts_006574A0(cIGZIStream *s, tVertices *v)
 {
-    unsigned n;
-    s->GetU32(&n);
-    v->resize(n, Pt_006574A0());
+    uint32_t n;
+    s->GetUint32(n);
+    ResizeVector(*v, n, sVF_V3F_C4UB_T2F());
     for (unsigned i = 0; i < n; i++) {
-        s->GetF32(&(*v)[i].x);
-        s->GetF32(&(*v)[i].y);
-        s->GetF32(&(*v)[i].z);
-        s->GetF32(&(*v)[i].u);
-        s->GetF32(&(*v)[i].v);
-        s->GetU8(&(*v)[i].r);
-        s->GetU8(&(*v)[i].g);
-        s->GetU8(&(*v)[i].b);
-        s->GetU8(&(*v)[i].a);
+        s->GetFloat32((*v)[i].x);
+        s->GetFloat32((*v)[i].y);
+        s->GetFloat32((*v)[i].z);
+        s->GetFloat32((*v)[i].u);
+        s->GetFloat32((*v)[i].v);
+        s->GetUint8((*v)[i].red);
+        s->GetUint8((*v)[i].green);
+        s->GetUint8((*v)[i].blue);
+        s->GetUint8((*v)[i].alpha);
     }
 }
 #pragma code_seg()
 struct S_00657590_006574A0 {
 	char unknown_0x00[0x64];
-	int m64;
-	PtVec_006574A0 m68;
-	PtVec_006574A0 m74;
-	PtVec_006574A0 m80;
-	PtVec_006574A0 m8c;
+	uint32_t m64;
+	tVertices m68;
+	tVertices m74;
+	tVertices m80;
+	tVertices m8c;
 	int m98;
-	PtVec_006574A0 m9c;
-	PtVec_006574A0 ma8;
+	tVertices m9c;
+	tVertices ma8;
 	int mb4;
-	PtVec_006574A0 mb8;
+	tVertices mb8;
 	void *mc4;
 	char mc8[0x14c - 0xc8];
 	int m14c;
@@ -55,28 +49,28 @@ struct S_00657590_006574A0 {
 	float m16c;
 	char pad_0x170[4];
 	int m174;
-	char m178;
+	bool m178;
 	char pad_0x179[0x22c - 0x179];
 	float m22c[3];
 	char pad_0x238[4];
-	int m23c;
+	uint32_t m23c;
 	char m240;
-	char ReadBase_006574A0(Stream_006574A0 *s);
-	bool F(Stream_006574A0 *s);
+	char ReadBase_006574A0(cIGZIStream *s);
+	bool F(cIGZIStream *s);
 };
 #pragma code_seg(".text$00657590")
-bool S_00657590_006574A0::F(Stream_006574A0 *s)
+bool S_00657590_006574A0::F(cIGZIStream *s)
 {
     unsigned short ver;
     int t;
-    s->GetU16(&ver);
+    s->GetUint16(ver);
     if (ver != 2)
     {
         return 0;
     }
     if (ReadBase_006574A0(s))
     {
-        s->GetU32(&m64);
+        s->GetUint32(m64);
         ReadPts_006574A0(s, &m68);
         ReadPts_006574A0(s, &m74);
         ReadPts_006574A0(s, &m80);
@@ -84,45 +78,44 @@ bool S_00657590_006574A0::F(Stream_006574A0 *s)
         ReadPts_006574A0(s, &m9c);
         ReadPts_006574A0(s, &ma8);
         ReadPts_006574A0(s, &mb8);
-        s->GetI32(&t);
+        s->GetSint32(t);
         m14c = t;
-        s->GetI32(&t);
+        s->GetSint32(t);
         m150 = t;
         float *p = m15c;
         int n = 4;
         do
         {
-            s->GetF32(p);
+            s->GetFloat32(*p);
             p++;
         }
         while (--n);
-        s->GetF32(&m16c);
-        s->GetI32(&t);
+        s->GetFloat32(m16c);
+        s->GetSint32(t);
         m174 = t;
-        ReadStr_5D9FA0_006574A0(s, &m178);
+        *s >> m178;
         char *q = 0;
-        ReadGZ_5D9730_006574A0(s, 0x26bb767e, &q, 0);
+        SC4ReadGZSerializable(*s, 0x26bb767e, (void **)&q, false);
         mc4 = q ? q - 4 : 0;
-        ReadGZ_5D9730_006574A0(s, 0x26bb767e, mc8, 0);
-        s->GetU32(&m23c);
+        SC4ReadGZSerializable(*s, 0x26bb767e, (void **)mc8, false);
+        s->GetUint32(m23c);
         p = m22c;
         n = 3;
         do
         {
-            s->GetF32(p);
+            s->GetFloat32(*p);
             p++;
         }
         while (--n);
         m178 = 1;
         m240 = 1;
     }
-    return s->Failed() == 0;
+    return s->GetError() == 0;
 }
 #pragma code_seg()
 #pragma code_seg()
 struct Pos_0065E510 { float v[4]; };
-void __cdecl ReadPos_0065E510(Stream_006574A0 *s, Pos_0065E510 *p);
-void __cdecl ReadBool_0065E510(Stream_006574A0 *s, bool *p);
+void __cdecl ReadPos_0065E510(cIGZIStream *s, Pos_0065E510 *p);
 struct UOcc_0065E510 {
     char pad_u1[0x48];
     unsigned char m48, m49;
@@ -130,9 +123,9 @@ struct UOcc_0065E510 {
     float m58;
     char pad_0x5c[0x174 - 0x5c];
     unsigned m174;
-    PtVec_006574A0 m178, m184, m190, m19c;
+    tVertices m178, m184, m190, m19c;
     char pad_0x1a8[4];
-    PtVec_006574A0 m1ac, m1b8;
+    tVertices m1ac, m1b8;
     char pad_0x1c4[0x1f4 - 0x1c4];
     Pos_0065E510 m1f4;
     char pad_0x204[0x234 - 0x204];
@@ -144,23 +137,23 @@ struct UOcc_0065E510 {
     float m254;
     char m258, m259, m25a, m25b;
     unsigned m25c, m260;
-    char ReadBase(Stream_006574A0 *s);
-    bool Read(Stream_006574A0 *s);
+    char ReadBase(cIGZIStream *s);
+    bool Read(cIGZIStream *s);
 };
 #pragma code_seg(".text$0065E510")
-bool UOcc_0065E510::Read(Stream_006574A0 *s)
+bool UOcc_0065E510::Read(cIGZIStream *s)
 {
     unsigned short ver;
     int t;
-    s->GetU16(&ver);
+    s->GetUint16(ver);
     if (ver != 3)
         return false;
     if (ReadBase(s))
     {
-        s->GetU8(&m48);
-        s->GetU8(&m49);
-        s->GetF32(&m58);
-        s->GetU32(&m174);
+        s->GetUint8(m48);
+        s->GetUint8(m49);
+        s->GetFloat32(m58);
+        s->GetUint32(m174);
         ReadPts_006574A0(s, &m178);
         ReadPts_006574A0(s, &m184);
         ReadPts_006574A0(s, &m190);
@@ -168,192 +161,123 @@ bool UOcc_0065E510::Read(Stream_006574A0 *s)
         ReadPts_006574A0(s, &m1ac);
         ReadPts_006574A0(s, &m1b8);
         ReadPos_0065E510(s, &m1f4);
-        s->GetI32(&t);
+        s->GetSint32(t);
         m234 = t;
-        s->GetI32(&t);
+        s->GetSint32(t);
         m238 = t;
-        ReadBool_0065E510(s, &m240);
-        ReadBool_0065E510(s, &m241);
-        ReadBool_0065E510(s, &m242);
+        *s >> m240;
+        *s >> m241;
+        *s >> m242;
         float *p = m244;
         int n = 4;
         do
         {
-            s->GetF32(p);
+            s->GetFloat32(*p);
             p++;
         }
         while (--n);
-        s->GetF32(&m254);
-        s->GetU32(&m25c);
-        s->GetU32(&m260);
+        s->GetFloat32(m254);
+        s->GetUint32(m25c);
+        s->GetUint32(m260);
         m259 = 1;
         m25a = 0;
     }
-    return s->Failed() == 0;
+    return s->GetError() == 0;
 }
 #pragma code_seg()
 
-#include <list>
-#include <vector>
-#include "cRZAutoRefCount.h"
-#include "cIPowerPole.h"
 
-extern float DAT_00b46778_0064A270;                  // the unset coordinate
-struct cWirePoint                                    // a cS3DVector3
-{
-    float x, y, z;
-    cWirePoint() : x(DAT_00b46778_0064A270), y(DAT_00b46778_0064A270), z(DAT_00b46778_0064A270) {}
-    cWirePoint(const cWirePoint &other) : x(other.x), y(other.y), z(other.z) {}
-    cWirePoint &operator=(const cWirePoint &other) { x = other.x; y = other.y; z = other.z; return *this; }
-};
-bool __cdecl ReadPoint(Stream_006574A0 *stream, cWirePoint *point);          // 0x5DA550
-struct tOccupantName { unsigned char length; };
-void __cdecl ReadOldName(Stream_006574A0 *stream, tOccupantName *name);      // 0x5DA930
-void __cdecl ReadName(Stream_006574A0 *stream, tOccupantName *name);         // 0x5DA710
+extern float DAT_00b46778_0064A270;   // 0.0f, start value of a vector
 extern bool DAT_00b46764_0064CC20;
-void InitPowerPoleTables();                                                  // 0x64CC20
+void __cdecl ReadTransformOld_005DA930_0061CC00(cIGZIStream &stream, cS3DTransform &transform);   // 0x005DA930
 
-// the game's list::resize takes the value by reference (0x64BBA0)
-struct tWireOccupantList : std::list<cIPowerPole *>
+// A new point is a default vector, and that one is made after the vector to resize is known. Our name.
+inline void ResizePoints(std::vector<cS3DVector3> &points, uint32_t count)
 {
-    void resize(unsigned count, cIPowerPole *const &value = 0);
-};
-// the wires from this pole to one other pole
-struct tWireConnection
-{
-    cIPowerPole *pole;
-    tWireOccupantList occupants;
-    bool isConnected;
-    bool isVisible;
-    int cellX, cellZ;
-    std::vector<std::vector<cWirePoint> > wires;
-    std::vector<std::vector<cWirePoint> > shadows;
-};
-class cSC4PowerPoleBase                              // the interfaces before the occupant
-{
-public:
-    virtual void vfn_0x00();
-    char pad_0x04[8];
-};
-class cPowerPolePersist
-{
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual bool Read(Stream_006574A0 *stream);      // 0x10
-};
-class cSC4OccupantPart : public cPowerPolePersist    // 0x5E8D60 is its Read
-{
-public:
-    virtual bool Read(Stream_006574A0 *stream);
-    char pad_0x04[0x44];
-    unsigned char field_0x48, field_0x49;
-    char pad_0x4a[0xe];
-    float field_0x58;
-};
-class cSC4PowerPoleOccupant : public cSC4PowerPoleBase, public cSC4OccupantPart
-{
-public:
-    virtual bool Read(Stream_006574A0 *stream);
-    void InitConnectionPoints();                     // 0x649B30
+	points.resize(count, cS3DVector3(DAT_00b46778_0064A270));
+}
 
-    // offsets from the occupant part at +0x0c, where Read is entered
-    tOccupantName name;                              // 0x5c
-    char pad_0x5d[0x37];
-    float position[3];                               // 0x94
-    std::vector<tWireConnection> connections;        // 0xa0
-    unsigned field_0xac;
-    cRZAutoRefCount<cIPowerPole> model;              // 0xb0
-    int bounds[4];                                   // 0xb4
-    char pad_0xc4[0x14];
-    cWirePoint *connectionPoints;                    // 0xd8
-    PtVec_006574A0 poleVertices;                     // 0xdc
-    PtVec_006574A0 wireVertices;                     // 0xe8
-    PtVec_006574A0 shadowVertices;                   // 0xf4
-    float field_0x100;
-    bool field_0x104, field_0x105;
-    unsigned char field_0x106;
-};
 #pragma code_seg(".text$0064EA00")
-bool cSC4PowerPoleOccupant::Read(Stream_006574A0 *stream)
+bool cSC4PowerPoleOccupant::Read(cIGZIStream &stream)
 {
-    if (!DAT_00b46764_0064CC20)
-        InitPowerPoleTables();
-    unsigned short version;
-    stream->GetU16(&version);
-    if (version < 4)
-        return false;
-    if (cSC4OccupantPart::Read(stream))
-    {
-        if (version < 5)
-            ReadOldName(stream, &name);
-        else
-            ReadName(stream, &name);
-        stream->GetF32(&position[0]);
-        stream->GetF32(&position[1]);
-        stream->GetF32(&position[2]);
-        // count, j and k are shared by the loops below: the binary keeps each in one slot throughout
-        unsigned connectionCount, count, j, k;
-        stream->GetU32(&connectionCount);
-        connections.resize(connectionCount);
-        for (unsigned i = 0; i < connectionCount; i++)
-        {
-            ReadGZ_5D9730_006574A0(stream, 0x9c05c6a, &connections[i].pole, 0);
-            stream->GetU32(&count);
-            connections[i].occupants.resize(count);
-            for (std::list<cIPowerPole *>::iterator it = connections[i].occupants.begin(); it != connections[i].occupants.end(); ++it)
-                ReadGZ_5D9730_006574A0(stream, 0xc9c05c5d, &*it, 0);
-            ReadStr_5D9FA0_006574A0(stream, &connections[i].isConnected);
-            ReadStr_5D9FA0_006574A0(stream, &connections[i].isVisible);
-            int cell;
-            stream->GetI32(&cell);
-            connections[i].cellX = cell;
-            stream->GetI32(&cell);
-            connections[i].cellZ = cell;
-            stream->GetU32(&count);
-            connections[i].wires.resize(count);
-            for (j = 0; j < count; j++)
-            {
-                unsigned pointCount;
-                stream->GetU32(&pointCount);
-                connections[i].wires[j].resize(pointCount);
-                for (k = 0; k < pointCount; k++)
-                    ReadPoint(stream, &connections[i].wires[j][k]);
-            }
-            stream->GetU32(&count);
-            connections[i].shadows.resize(count);
-            for (j = 0; j < count; j++)
-            {
-                unsigned pointCount;
-                stream->GetU32(&pointCount);
-                connections[i].shadows[j].resize(pointCount);
-                for (k = 0; k < pointCount; k++)
-                    ReadPoint(stream, &connections[i].shadows[j][k]);
-            }
-        }
-        stream->GetU32(&field_0xac);
-        int bound;
-        stream->GetI32(&bound);
-        bounds[0] = bound;
-        stream->GetI32(&bound);
-        bounds[1] = bound;
-        stream->GetI32(&bound);
-        bounds[2] = bound;
-        stream->GetI32(&bound);
-        bounds[3] = bound;
-        InitConnectionPoints();
-        for (unsigned i = 0; i < 4; i++)
-            ReadPoint(stream, &connectionPoints[i]);
-        ReadPts_006574A0(stream, &poleVertices);
-        ReadPts_006574A0(stream, &wireVertices);
-        ReadPts_006574A0(stream, &shadowVertices);
-        stream->GetF32(&field_0x100);
-        ReadStr_5D9FA0_006574A0(stream, &field_0x104);
-        stream->GetU8(&field_0x48);
-        stream->GetU8(&field_0x49);
-        stream->GetF32(&field_0x58);
-        stream->GetU8(&field_0x106);
-        model = 0;
-    }
-    return !stream->Failed();
+	if (!DAT_00b46764_0064CC20)
+		StaticInit();
+	uint16_t version;
+	stream.GetUint16(version);
+	if (version < 4)
+		return false;
+	if (cSC4Occupant::Read(stream))
+	{
+		if (version < 5)
+			ReadTransformOld_005DA930_0061CC00(stream, transform);
+		else
+			stream >> transform;
+		stream.GetFloat32(position.x);
+		stream.GetFloat32(position.y);
+		stream.GetFloat32(position.z);
+		// count, j and k are shared by the loops below: the binary keeps each in one slot throughout
+		uint32_t connectionCount, count, j, k;
+		stream.GetUint32(connectionCount);
+		connections.resize(connectionCount);
+		for (uint32_t i = 0; i < connectionCount; i++)
+		{
+			SC4ReadGZSerializable(stream, 0x9c05c6a, reinterpret_cast<void **>(&connections[i].pole), false);
+			stream.GetUint32(count);
+			static_cast<tLineOccupants &>(connections[i].lineOccupants).resize(count);
+			for (std::list<cSC4PowerLineOccupant *>::iterator it = connections[i].lineOccupants.begin(); it != connections[i].lineOccupants.end(); ++it)
+				SC4ReadGZSerializable(stream, 0xc9c05c5d, reinterpret_cast<void **>(&*it), false);
+			stream >> connections[i].lineOccupantsInserted;
+			stream >> connections[i].ownsWires;
+			int32_t cell;
+			stream.GetSint32(cell);
+			connections[i].cellX = cell;
+			stream.GetSint32(cell);
+			connections[i].cellZ = cell;
+			stream.GetUint32(count);
+			connections[i].wires.resize(count);
+			for (j = 0; j < count; j++)
+			{
+				uint32_t pointCount;
+				stream.GetUint32(pointCount);
+				ResizePoints(connections[i].wires[j], pointCount);
+				for (k = 0; k < pointCount; k++)
+					stream >> connections[i].wires[j][k];
+			}
+			stream.GetUint32(count);
+			connections[i].waterWires.resize(count);
+			for (j = 0; j < count; j++)
+			{
+				uint32_t pointCount;
+				stream.GetUint32(pointCount);
+				ResizePoints(connections[i].waterWires[j], pointCount);
+				for (k = 0; k < pointCount; k++)
+					stream >> connections[i].waterWires[j][k];
+			}
+		}
+		stream.GetUint32(directions);
+		int32_t bound;
+		stream.GetSint32(bound);
+		rotation = bound;
+		stream.GetSint32(bound);
+		zoom = bound;
+		stream.GetSint32(bound);
+		cellX = bound;
+		stream.GetSint32(bound);
+		cellZ = bound;
+		InitConnectionPoints();
+		for (uint32_t i = 0; i < 4; i++)
+			stream >> const_cast<cS3DVector3 &>(connectionPoints[i]);
+		ReadPts_006574A0(&stream, &floorVertices);
+		ReadPts_006574A0(&stream, &walls[0]);
+		ReadPts_006574A0(&stream, &walls[1]);
+		stream.GetFloat32(baseHeight);
+		stream >> field_0x110;
+		stream.GetUint8(drawAttributes.flags);
+		stream.GetUint8(drawAttributes.highlight);
+		stream.GetFloat32(drawAttributes.opacity);
+		stream.GetUint8(distressed);
+		model = 0;
+	}
+	return !stream.GetError();
 }
 #pragma code_seg()

@@ -6,13 +6,13 @@
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
 #include "SC4Percentage.h"
+#include "cISC4PowerPoleOccupant.h"
 #include "cISC4PowerSimulator.h"
 
 class cIGZOStream;
 class cISC4DepartmentBudget_006F0880;
 class cISC4SimGrid_006F0880;
 class cISC4PowerPlant_006F0880;
-class cISC4PowerLineOccupant_006F0880;
 
 class cIGZMessage2;
 
@@ -66,9 +66,9 @@ private:
 	int32_t monthlyByType[12][10];       // +0x90
 	int32_t monthlyTotal[10];            // +0x270
 	std::list<PowerPlantEntry_006F0880> plants;   // +0x298
-	std::vector<cISC4PowerLineOccupant_006F0880 *> powerLines;   // +0x29c
+	std::vector<cISC4PowerPoleOccupant *> powerPoles;   // +0x29c
 	char pad_0x2a8[0x2b8 - 0x2a8];
-	uint32_t powerLineCount;             // +0x2b8
+	uint32_t powerPoleCount;             // +0x2b8
 	uint32_t field_0x2bc;
 	char pad_0x2c0[4];
 	uint32_t *table_0x2c4, *table_0x2c8;
@@ -151,11 +151,11 @@ bool cSC4PowerSimulator_006F0880::Read(cIGZIStream &stream)
 		ReadGZSerializable_006F0880(stream, 0x26bb767e, reinterpret_cast<void **>(&entry.plant), 0);
 		plants.push_back(entry);
 	}
-	stream.GetUint32(powerLineCount);
+	stream.GetUint32(powerPoleCount);
 	stream.GetUint32(field_0x2bc);
-	powerLines.resize(powerLineCount, 0);
-	for (uint32_t line = 0; line < powerLineCount; line++)
-		ReadGZSerializable_006F0880(stream, 0xa8c86142, reinterpret_cast<void **>(&powerLines[line]), 0);
+	powerPoles.resize(powerPoleCount, 0);
+	for (uint32_t pole = 0; pole < powerPoleCount; pole++)
+		ReadGZSerializable_006F0880(stream, 0xa8c86142, reinterpret_cast<void **>(&powerPoles[pole]), 0);
 	stream.GetUint32(tableSize);
 	uint32_t i;
 	table_0x2c4 = new uint32_t[tableSize];

@@ -1,24 +1,18 @@
-struct G123_I_006492D0 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-struct G123_PL_006492D0 {
-    char unknown_0x00[0x4c];
-    G123_I_006492D0 *p4c;
-    G123_I_006492D0 *p50;
-    bool b54;
-    void SetConnectedPoles(G123_I_006492D0 *a, G123_I_006492D0 *b, bool c);
-};
+#include "cSC4PowerPoleOccupant.h"
+
 #pragma code_seg(".text$006492D0")
-void G123_PL_006492D0::SetConnectedPoles(G123_I_006492D0 *a, G123_I_006492D0 *b, bool c)
+void cSC4PowerLineOccupant::SetConnectedPoles(cISC4PowerPoleOccupant *first, cISC4PowerPoleOccupant *second, bool primary)
 {
-    if (a)
-        a->AddRef();
-    if (p4c)
-        p4c->Release();
-    p4c = a;
-    if (b)
-        b->AddRef();
-    if (p50)
-        p50->Release();
-    p50 = b;
-    b54 = c;
+	if (first)
+		first->AddRef();
+	if (poles[0])
+		poles[0]->Release();
+	poles[0] = first;
+	if (second)
+		second->AddRef();
+	if (poles[1])
+		poles[1]->Release();
+	poles[1] = second;
+	isPrimary = primary;
 }
 #pragma code_seg()

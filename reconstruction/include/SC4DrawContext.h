@@ -9,6 +9,8 @@
 // Method names: the Mac builds have a method of each name (`sc4 names evidence show <address>`), except GetLighting. That name
 // is our own: it returns the flag that SetLighting compares with.
 
+#include <vector>
+
 class cIGZGDriver;
 class cISTETerrain;
 class cISTETerrainView;
@@ -106,7 +108,8 @@ public:
 	cISTETerrain *terrain;                                                       // +0x48, set by 0x007CB0B0 like the next
 	cISTETerrainView *terrainView;                                               // +0x4c
 	int field_0x50;
-	char pad_0x54[0xbc - 0x54];
+	std::vector<cS3DVector4> highlightColors;                                    // +0x54, set by 0x007D4F80, 0x0064C800 takes the color of a highlighted occupant from it
+	char pad_0x60[0xbc - 0x60];
 	int depthOffset;                                                             // +0xbc
 	char pad_0xc0[0x200 - 0xc0];
 };

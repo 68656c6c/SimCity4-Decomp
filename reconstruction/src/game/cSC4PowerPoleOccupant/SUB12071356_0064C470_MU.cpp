@@ -1,30 +1,15 @@
-int __cdecl Fn_006240d0_0064C470(int, int, int, char*, int);
-
-struct Seg_0064C470 { int x; int y; int z; };
-
-class C64C_0064C470 {
-public:
-    char unknown_0x00[0xc0];
-    int dir;            // +0xc0
-    char pad_0xc4[0xf4 - 0xc4];
-    Seg_0064C470 segs[2];        // +0xf4
-    void Fn_0064c2c0_0064C470(int a, int b, Seg_0064C470* s);
-    void CreateWalls();
-};
+#include "cSC4PowerPoleOccupant.h"
 
 #pragma code_seg(".text$0064C470")
-void C64C_0064C470::CreateWalls()
+void cSC4PowerPoleOccupant::CreateWalls()
 {
-    for (int k = 0; k < 2; k++) {
-        char flag;
-        int x = segs[k].x;
-        segs[k].y = Fn_006240d0_0064C470(segs[k].y, segs[k].y, x, &flag, 0);
-    }
-    int b[4][2] = { {2, 3}, {3, 0}, {0, 1}, {1, 2} };
-    int a[4][2] = { {0, 1}, {3, 0}, {2, 3}, {1, 2} };
-    int i = b[dir][0];
-    int j = b[dir][1];
-    Fn_0064c2c0_0064C470(a[i][0], a[i][1], &segs[0]);
-    Fn_0064c2c0_0064C470(a[j][0], a[j][1], &segs[1]);
+	for (int k = 0; k < 2; k++)
+		walls[k].clear();
+	int sides[4][2] = { {2, 3}, {3, 0}, {0, 1}, {1, 2} };     // the two sides that face the camera in each rotation
+	int corners[4][2] = { {0, 1}, {3, 0}, {2, 3}, {1, 2} };   // the corners of each side
+	int first = sides[rotation][0];
+	int second = sides[rotation][1];
+	AddWallQuad(corners[first][0], corners[first][1], walls[0]);
+	AddWallQuad(corners[second][0], corners[second][1], walls[1]);
 }
 #pragma code_seg()

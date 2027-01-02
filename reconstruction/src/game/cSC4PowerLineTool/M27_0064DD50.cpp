@@ -1,5 +1,6 @@
+#include "cSC4PowerPoleOccupant.h"
+
 typedef unsigned int uint; typedef unsigned char byte;
-typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
 void  FUN_0064ab70();
 void  FUN_0064abb0(unsigned int *arg1);
@@ -17,7 +18,6 @@ void  FUN_0064d450(int arg1, int arg2);
 void __fastcall SetDefaultExemplar_0064D910(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0064d990(int *arg1, int _edx, uint arg2, unsigned int arg3);
 void __fastcall FUN_0064dae0(int arg1, int _edx, unsigned int arg2);
-unsigned int  FUN_0064dd50();
 void  FUN_0064e340();
 int __fastcall FUN_0064f0f0(int arg1);
 void  FUN_0064f140(int arg1, int arg2);
@@ -121,7 +121,7 @@ void __fastcall FUN_00652a80(int arg1);
 double __fastcall FUN_00652d70(int arg1, int _edx, float arg2, float arg3);
 
 #pragma code_seg(".text$0064DD50")
-unsigned int  FUN_0064dd50()
+uint32_t cSC4PowerPoleOccupant::GetGZCLSID()
 {
   return 0x9c05c6a;
 }

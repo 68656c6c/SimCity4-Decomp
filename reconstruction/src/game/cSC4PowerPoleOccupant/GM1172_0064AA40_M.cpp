@@ -1,54 +1,29 @@
-#include "cS3DVector3.h"
-struct Xf2 { bool f0; bool f1; char unknown_0x02[2]; float m[3][3]; float t[3]; float w; };
-struct IEff { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
-    virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void SetXform(const Xf2* x); };
-struct IEffMgr {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual bool Create(const char* name, IEff** out); };
-extern IEffMgr* g_eff_b43d1c;
-struct EffRef {
-    IEff* p;
-    __forceinline IEff** AsPP() { if (p) { IEff* o = p; p = 0; o->Release(); } return &p; }
-};
-struct cSC4PowerPoleOccupant {
-    char unknown_0x00[0xa0]; cS3DVector3 pos; char pad_0xac[0x112 - 0xac]; bool m112; char pad113; EffRef m114;
-    void SetDistressed(bool d);
-};
+#include "cISC4EffectsManager.h"
+#include "cSC4PowerPoleOccupant.h"
+
+extern cISC4EffectsManager *DAT_00b43d1c;
+
+// A pole in distress has the effect "powerpolezap" at its position.
 #pragma code_seg(".text$0064AA40")
-void cSC4PowerPoleOccupant::SetDistressed(bool d)
+void cSC4PowerPoleOccupant::SetDistressed(bool newDistressed)
 {
-    m112 = d;
-    if (d) {
-        IEffMgr* mgr;
-        if (!m114.p && (mgr = g_eff_b43d1c, mgr->Create("powerpolezap", m114.AsPP()))) {
-            Xf2 t;
-            t.t[0] = pos.x; t.t[1] = pos.y; t.t[2] = pos.z;
-            t.m[0][0] = 1.0f; t.m[1][0] = 0; t.m[2][0] = 0;
-            t.m[0][1] = 0; t.m[1][1] = 1.0f; t.m[2][1] = 0;
-            t.m[0][2] = 0; t.m[1][2] = 0; t.m[2][2] = 1.0f;
-            t.w = 1.0f;
-            t.f1 = true; t.f0 = true;
-            m114.p->SetXform(&t);
-            m114.p->Start(0);
-        }
-    } else {
-        if (m114.p && m114.p->IsRunning()) m114.p->Stop(0);
-        if (m114.p) {
-            IEff* o = m114.p;
-            m114.p = 0;
-            o->Release();
-        }
-    }
+	distressed = newDistressed;
+	if (newDistressed)
+	{
+		cISC4EffectsManager *effectsManager;
+		if (!distressEffect && (effectsManager = DAT_00b43d1c, effectsManager->CreateVisualEffect("powerpolezap", (cISC4VisualEffect **)distressEffect.AsPPVoid())))
+		{
+			cS3DTransform effectTransform;
+			effectTransform.SetPosition(position);
+			distressEffect->SetSourceTransform(effectTransform);
+			distressEffect->Start(0);
+		}
+	}
+	else
+	{
+		if (distressEffect && distressEffect->IsStarted())
+			distressEffect->Stop(0);
+		distressEffect = 0;
+	}
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-

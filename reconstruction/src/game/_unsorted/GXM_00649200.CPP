@@ -1,8 +1,8 @@
-#include "gzcom.h"
+#include "cSC4PowerPoleOccupant.h"
 
 #pragma code_seg(".text$00649200")
-void __stdcall FUN_00649200(uint32_t *p)
+void cSC4PowerPoleOccupant::GetSortValue(uint32_t &value) const
 {
-    *p = 0xaa9da78e;
+	value = 0xaa9da78e;
 }
 #pragma code_seg()

@@ -1,40 +1,30 @@
-#include <vector>
-typedef unsigned char uint8_t;
-struct WallVertex_0064C2C0 { float x, y, z; uint8_t r, g, b, a; float u, v; };
-typedef std::vector<WallVertex_0064C2C0> tVertexList_0064C2C0;
-class cSC4PowerPoleOccupant_0064C2C0
-{
-public:
-    void AddWallQuad(int first, int second, tVertexList_0064C2C0 *wall);
-    uint8_t pad_0x00[0xe8];
-    tVertexList_0064C2C0 mVertices;  // +0xe8
-    uint8_t pad_0xf4[0x18];
-    float mBaseHeight;      // +0x10c
-};
+#include "cSC4PowerPoleOccupant.h"
+
+// A wall from the edge between two corners of the floor down to the lowest corner of the cell.
 #pragma code_seg(".text$0064C2C0")
-void cSC4PowerPoleOccupant_0064C2C0::AddWallQuad(int first, int second, tVertexList_0064C2C0 *wall)
+void cSC4PowerPoleOccupant::AddWallQuad(uint32_t first, uint32_t second, std::vector<sVF_V3F_C4UB_T2F> &wall)
 {
-    wall->clear();
-    WallVertex_0064C2C0 t = mVertices[first];
-    t.u = 0.0f;
-    t.v = 0.0f;
-    t.r = t.g = t.b = 0xff;
-    wall->push_back(t);
-    t.y = mBaseHeight;
-    t.u = 0.0f;
-    t.v = (mVertices[first].y - mBaseHeight) * 0.0625f;
-    t.r = t.g = t.b = 0xff;
-    wall->push_back(t);
-    t = mVertices[second];
-    t.y = mBaseHeight;
-    t.u = 1.0f;
-    t.v = (mVertices[second].y - mBaseHeight) * 0.0625f;
-    t.r = t.g = t.b = 0xff;
-    wall->push_back(t);
-    t = mVertices[second];
-    t.u = 1.0f;
-    t.v = 0.0f;
-    t.r = t.g = t.b = 0xff;
-    wall->push_back(t);
+	wall.clear();
+	sVF_V3F_C4UB_T2F vertex = floorVertices[first];
+	vertex.u = 0.0f;
+	vertex.v = 0.0f;
+	vertex.blue = vertex.green = vertex.red = 0xff;
+	wall.push_back(vertex);
+	vertex.y = baseHeight;
+	vertex.u = 0.0f;
+	vertex.v = (floorVertices[first].y - baseHeight) * 0.0625f;
+	vertex.blue = vertex.green = vertex.red = 0xff;
+	wall.push_back(vertex);
+	vertex = floorVertices[second];
+	vertex.y = baseHeight;
+	vertex.u = 1.0f;
+	vertex.v = (floorVertices[second].y - baseHeight) * 0.0625f;
+	vertex.blue = vertex.green = vertex.red = 0xff;
+	wall.push_back(vertex);
+	vertex = floorVertices[second];
+	vertex.u = 1.0f;
+	vertex.v = 0.0f;
+	vertex.blue = vertex.green = vertex.red = 0xff;
+	wall.push_back(vertex);
 }
 #pragma code_seg()

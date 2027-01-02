@@ -1,13 +1,10 @@
-struct G112_0064A4A0 {
-    char unknown_0x00[0x34];
-    float x, y, z;
-    void GetBoundingBox(float *a, float *b);
-};
+#include "cSC4PowerPoleOccupant.h"
+
 #pragma code_seg(".text$0064A4A0")
-void G112_0064A4A0::GetBoundingBox(float *a, float *b)
+void cSC4PowerLineOccupant::GetBoundingBox(cS3DVector3 *minCorner, cS3DVector3 *maxCorner)
 {
-    a[0] = b[0] = x;
-    a[1] = b[1] = y;
-    a[2] = b[2] = z;
+	minCorner->x = maxCorner->x = position.x;
+	minCorner->y = maxCorner->y = position.y;
+	minCorner->z = maxCorner->z = position.z;
 }
 #pragma code_seg()

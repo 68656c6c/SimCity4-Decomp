@@ -1,39 +1,37 @@
-#include "cS3DVector3.h"
+#include "cSC4PowerPoleOccupant.h"
 
-extern const float DAT_00b46760, DAT_00b4675c_00649A00;
-struct G221E_00649A00_00649A00 { char unknown_0x00[0xc]; unsigned x, z; int a, b; char pad_0x1c[0x2c - 0x1c]; };
-struct G221_00649A00_00649A00 {
-    char unknown_0x00[0x98]; cS3DVector3 c; G221E_00649A00_00649A00 *begin, *end; char pad_0xac[0xc8 - 0xac];
-    char dirty; char unknown_0xc9[3]; unsigned minx, minz, maxx, maxz; char pad_0xdc[0x104 - 0xdc]; float h;
-    void GetBoundingBox(cS3DVector3 *mn, cS3DVector3 *mx);
-};
+extern const float DAT_00b46760, DAT_00b4675c_00649A00;   // sCellWidthX and sCellWidthZ in the Mac builds
+
+// The box of the cells this pole and the poles it has wires to stand in.
 #pragma code_seg(".text$00649A00")
-void G221_00649A00_00649A00::GetBoundingBox(cS3DVector3 *mn, cS3DVector3 *mx)
+void cSC4PowerPoleOccupant::GetBoundingBox(cS3DVector3 *minCorner, cS3DVector3 *maxCorner)
 {
-    if (dirty) {
-        const cS3DVector3 &p = c;
-        minx = maxx = (int)(p.x / DAT_00b46760);
-        minz = maxz = (int)(p.z / DAT_00b4675c_00649A00);
-        G221E_00649A00_00649A00 *en = end;
-        for (G221E_00649A00_00649A00 *e = begin; e != en; ++e) {
-            if (e->a != e->b) {
-                if (minx > e->x) minx = e->x;
-                else if (maxx < e->x) maxx = e->x;
-                if (minz > e->z) minz = e->z;
-                else if (maxz < e->z) maxz = e->z;
-            }
-        }
-        dirty = 0;
-    }
-    mn->x = (int)minx * DAT_00b46760;
-    mn->z = (int)minz * DAT_00b4675c_00649A00;
-    mn->y = h;
-    mx->x = (int)(maxx + 1) * DAT_00b46760;
-    mx->z = (int)(maxz + 1) * DAT_00b4675c_00649A00;
-    mx->y = c.y + 60.0f;
+	if (cellBoundsChanged)
+	{
+		const cS3DVector3 &ownPosition = position;
+		minCellX = maxCellX = (int)(ownPosition.x / DAT_00b46760);
+		minCellZ = maxCellZ = (int)(ownPosition.z / DAT_00b4675c_00649A00);
+		for (std::vector<tConnection>::iterator connection = connections.begin(), last = connections.end(); connection != last; ++connection)
+		{
+			if (!connection->wires.empty())
+			{
+				if (minCellX > connection->cellX)
+					minCellX = connection->cellX;
+				else if (maxCellX < connection->cellX)
+					maxCellX = connection->cellX;
+				if (minCellZ > connection->cellZ)
+					minCellZ = connection->cellZ;
+				else if (maxCellZ < connection->cellZ)
+					maxCellZ = connection->cellZ;
+			}
+		}
+		cellBoundsChanged = false;
+	}
+	minCorner->x = (int)minCellX * DAT_00b46760;
+	minCorner->z = (int)minCellZ * DAT_00b4675c_00649A00;
+	minCorner->y = baseHeight;
+	maxCorner->x = (int)(maxCellX + 1) * DAT_00b46760;
+	maxCorner->z = (int)(maxCellZ + 1) * DAT_00b4675c_00649A00;
+	maxCorner->y = position.y + 60.0f;
 }
 #pragma code_seg()
-
-
-
-
