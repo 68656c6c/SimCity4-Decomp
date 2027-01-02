@@ -88,14 +88,14 @@ class cSaveGameObjectStore_005D3DE0
 public:
 	virtual void vfn_0x00_005D3DE0(); virtual void vfn_0x04_005D3DE0(); virtual void vfn_0x08_005D3DE0(); virtual void vfn_0x0c_005D3DE0();
 	virtual void vfn_0x10_005D3DE0(); virtual void vfn_0x14_005D3DE0(); virtual void vfn_0x18_005D3DE0();
-	virtual bool SaveObjects();                          // +0x1c
+	virtual bool SaveClassObjects();                     // +0x1c
 	virtual void vfn_0x20_005D3DE0(); virtual void vfn_0x24_005D3DE0();
 };
 
 class cGZDBSegmentPackedFile_005D3DE0_005D3DE0 : public cRZBaseUnknown_005D3DE0_005D3DE0, public cSaveGameObjectStore_005D3DE0
 {
 public:
-	virtual bool SaveObjects();
+	virtual bool SaveClassObjects();
 	bool CalculateChecksum_005D3DE0(cIGZPersistDBSerialRecord *record, uint32_t length, uint32_t *checksum);
 
 	bool mWriting;
@@ -111,7 +111,7 @@ public:
 static const uint32_t kMaxChecksumBytes = 250000;
 
 #pragma code_seg(".text$005D3DE0")
-bool cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveObjects()
+bool cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveClassObjects()
 {
 	if (mMode == 2 && !mFlushed && (mModified || mClasses.size() != 0))
 	{

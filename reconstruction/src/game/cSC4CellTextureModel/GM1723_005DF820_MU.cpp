@@ -12,10 +12,10 @@ struct G112_005DF820_005DF820 {
     int a0; int f4; char unknown_0x08[0x2b]; unsigned char flags;
     void Calc_005df370_005DF820(bool *out);
     void Apply_005df640_005DF820(int z);
-    void Update(bool a, bool b, bool *out);
+    void UpdateVertexAltitudes(bool a, bool b, bool *out);
 };
 #pragma code_seg(".text$005DF820")
-void G112_005DF820_005DF820::Update(bool a, bool b, bool *out)
+void G112_005DF820_005DF820::UpdateVertexAltitudes(bool a, bool b, bool *out)
 {
     bool r; { bool ch = false; Calc_005df370_005DF820(&ch); r = ch; }
     if (b || (r && a))

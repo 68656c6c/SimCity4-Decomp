@@ -24,7 +24,7 @@ struct Str_005DC790 {
 void FUN_00919738_005DC790(Str_005DC790 *a, Str_005DC790 *b, Str_005DC790 *c);
 void FUN_005dc400_005DC790(Str_005DC790 *s, int a, int b, int c);
 #pragma code_seg(".text$005DC790")
-void F005DC790_005DC790(int a1, int a2, int a3)
+void SC4CreateSavePathForCity(int a1, int a2, int a3)
 {
     O *p = DAT_00b43c94_005DC790->v34();
     O *q = p->v8();

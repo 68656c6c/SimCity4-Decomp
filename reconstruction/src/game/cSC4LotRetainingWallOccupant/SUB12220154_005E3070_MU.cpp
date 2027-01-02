@@ -53,7 +53,7 @@ bool __cdecl GetLotWallEdgeFlags833f_005E3070(ILot833f_005E3070 *l, float h, Rec
 void *__cdecl OccAlloc833f_005E3070(u32_005E3070 n);   // 0x005E2A50
 u32_005E3070 __cdecl GetRetainingWallType833f_005E3070(ILot833f_005E3070 *l);   // 0x005E2ED0
 #pragma code_seg(".text$005E3070")
-bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool add)
+bool __cdecl AddRetainingWallOccupant(ILot833f_005E3070 *lot, bool add)
 {
     bool removed = false;
     if (add)

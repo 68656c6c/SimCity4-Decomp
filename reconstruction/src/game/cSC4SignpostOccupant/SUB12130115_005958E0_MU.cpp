@@ -51,9 +51,9 @@ void X_005F5AA0_005958E0::Clear(int *out) { *out = 0; }
 
 // ---- 0047B850: key equality (two dwords at +8/+C)
 struct K_0047B850_005958E0 { unsigned int a, b; };
-struct X_0047B850_005958E0 { int vt; int x; unsigned int a, b; int Equals(const K_0047B850_005958E0 *k); };
+struct X_0047B850_005958E0 { int vt; int x; unsigned int a, b; int IsKeyIncluded(const K_0047B850_005958E0 *k); };
 #pragma code_seg(".text$0047B850")
-int X_0047B850_005958E0::Equals(const K_0047B850_005958E0 *k)
+int X_0047B850_005958E0::IsKeyIncluded(const K_0047B850_005958E0 *k)
 {
     if (k->a == a && k->b == b)
         return 1;

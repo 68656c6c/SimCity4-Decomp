@@ -3,9 +3,9 @@ struct Ob79_005E1710 { void Init(int a,int b,int c,int d,int e,int f,int g,int h
 extern Gs79_005E1710 *DAT_00b43dd0;
 extern char DAT_00b230ac;
 extern Ob79_005E1710 DAT_00b230b4;
-struct Zm79_005E1710 { char pad_u1[0x64]; char f64; void Other(int a, int b); void Set(int a, int b, int c); };
+struct Zm79_005E1710 { char pad_u1[0x64]; char f64; void Other(int a, int b); void DoZoomChange(int a, int b, int c); };
 #pragma code_seg(".text$005E1710")
-void Zm79_005E1710::Set(int a, int b, int c)
+void Zm79_005E1710::DoZoomChange(int a, int b, int c)
 {
     f64 = b;
     if (!DAT_00b230ac) {

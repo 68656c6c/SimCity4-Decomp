@@ -5,10 +5,10 @@ void __cdecl G91Get_005FD3C0(void *h, unsigned id, unsigned char *out);
 struct G91_005CE360 {
     char unknown_0x00[0x6c]; G91P2_005CE360 *owner;
     int Outer_005CD710(void *box); void Inner_005CDDA0();
-    int AddCrane(void *box);
+    int AttemptAddCrane(void *box);
 };
 #pragma code_seg(".text$005CE360")
-int G91_005CE360::AddCrane(void *box)
+int G91_005CE360::AttemptAddCrane(void *box)
 {
     unsigned char kind = 0;
     G91Get_005FD3C0(owner->Get()->Prop(), 0xaa83558f, &kind);

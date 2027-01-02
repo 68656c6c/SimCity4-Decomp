@@ -1,7 +1,7 @@
 struct G126S_005D9940 { virtual bool QI_005D9940(unsigned id, void **out); virtual int v1(); virtual int Rel_005D9940(); };
 bool G126F_005D9890(G126S_005D9940 *s, int a);
 #pragma code_seg(".text$005D9940")
-bool G126Fn_005D9940(G126S_005D9940 *p, int a)
+bool SC4WriteGZPersistRef(G126S_005D9940 *p, int a)
 {
     G126S_005D9940 *s = 0;
     bool r;

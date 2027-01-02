@@ -1,7 +1,7 @@
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 #pragma code_seg(".text$005D74D0")
-bool FUN_005d74d0_005D74D0(float *a, float *b, float *c, float *d, float *out)
+bool LinesIntersect2D(float *a, float *b, float *c, float *d, float *out)
 {
     float den = (c[1] - d[1]) * (b[0] - a[0]) - (b[1] - a[1]) * (c[0] - d[0]);
     if (0.01f > (float)fabs(den))

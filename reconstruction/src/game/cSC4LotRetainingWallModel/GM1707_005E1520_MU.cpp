@@ -1,6 +1,6 @@
 // 005E1520: bbox -> grid edge; named float temps, ints declared in reverse order (slot/reg assignment).
 #pragma code_seg(".text$005E1520")
-void __stdcall FUN_005e1520_005E1520(float *p, int mode, int *o3, int *o4)
+void __stdcall SetupVerticesFromBBoxAndWallEdge(float *p, int mode, int *o3, int *o4)
 {
     float t0, t2, t3, t5;
     t5 = p[5] * 0.0625f - 0.9f + 12582912.0f;

@@ -39,7 +39,7 @@ struct ConstructionOccupant_005D0890 {
   void FUN_005cfa60_005D0890(Cell24_005D0890 *c, Rect6_005D0890 *r);
   unsigned char FUN_005cfc40_005D0890(Rect6_005D0890 *r);
   void FUN_005cbc10_005D0890();
-  void FUN_005cec20_005D0890();
+  void CreateSparks();
   void FUN_005cf380_005D0890();
   void FUN_005ca8d0_005D0890(const float *c);
   void FUN_005cc020_005D0890(float h);
@@ -113,7 +113,7 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
         FUN_005cfa60_005D0890(cells, &r);
         FUN_005cfc40_005D0890(&r);
         FUN_005cbc10_005D0890();
-        FUN_005cec20_005D0890();
+        CreateSparks();
         FUN_005cf380_005D0890();
         startT = DAT_00b43d5c_005D0890->Now();
         int n = bld->Info()->stages;

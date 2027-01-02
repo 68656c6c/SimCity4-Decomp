@@ -5,7 +5,7 @@ extern "C" double sqrt(double);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 #pragma code_seg(".text$005D7420")
-char FUN_005d7420_005D7420(float *a, float *d1, float *c, float *d2, float *out)
+char RaysIntersect2D(float *a, float *d1, float *c, float *d2, float *out)
 {
     if (out) {
         cS3DVector2 diff = *(cS3DVector2*)c - *(cS3DVector2*)a;
@@ -70,7 +70,7 @@ void ClipPolygonToEdge2D_005D7800(const cS3DVector2 *edgeStart, const cS3DVector
 				{
 					side[0] = points[i].x - points[previous].x;
 					side[1] = points[i].y - points[previous].y;
-					FUN_005d7420_005D7420((float *)&points[previous], side, (float *)edgeStart, edge, hit);
+					RaysIntersect2D((float *)&points[previous], side, (float *)edgeStart, edge, hit);
 					AddPoint_005D7800(output, maxOutput, outputCount, hit);
 					AddPoint_005D7800(output, maxOutput, outputCount, &points[i].x);
 				}
@@ -79,7 +79,7 @@ void ClipPolygonToEdge2D_005D7800(const cS3DVector2 *edgeStart, const cS3DVector
 			{
 				side[0] = points[i].x - points[previous].x;
 				side[1] = points[i].y - points[previous].y;
-				FUN_005d7420_005D7420((float *)&points[previous], side, (float *)edgeStart, edge, hit);
+				RaysIntersect2D((float *)&points[previous], side, (float *)edgeStart, edge, hit);
 				AddPoint_005D7800(output, maxOutput, outputCount, hit);
 			}
 			previousInside = inside;

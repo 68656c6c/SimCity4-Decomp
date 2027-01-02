@@ -18,10 +18,10 @@ struct T_5D2C70_005D2C70_005D2C70 {
     int x0;
     char ok;
     Src_5D2C70_005D2C70_005D2C70 *src;
-    char GetText(char *out, unsigned n);
+    char GetRZCharStr(char *out, unsigned n);
 };
 #pragma code_seg(".text$005D2C70")
-char T_5D2C70_005D2C70_005D2C70::GetText(char *out, unsigned n)
+char T_5D2C70_005D2C70_005D2C70::GetRZCharStr(char *out, unsigned n)
 {
     Str_005D2C70_005D2C70 s;
     SINIT_005D2C70_005D2C70(s);

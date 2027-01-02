@@ -3,7 +3,7 @@ typedef int code();
 typedef int bool; typedef unsigned short wchar_t;
 #define NAN(x) ((x)!=(x))
 char  FUN_005dd480(int *param_1, unsigned int *param_2, unsigned int *param_3, unsigned int *param_4);
-unsigned char  FUN_005dda40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+unsigned char  SC4ReadCityRegionViewThumbnails(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 uint FUN_005dbc10();
 uint FUN_005dbfe0();
 uint NAN;
@@ -41,7 +41,7 @@ uint NAN;
 
 /* mac: SC4ReadCityRegionViewThumbnails (mac 00158190, fp) */
 #pragma code_seg(".text$005DDA40")
-unsigned char  FUN_005dda40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
+unsigned char  SC4ReadCityRegionViewThumbnails(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
 {
   unsigned char uVar1;
   int iVar2;

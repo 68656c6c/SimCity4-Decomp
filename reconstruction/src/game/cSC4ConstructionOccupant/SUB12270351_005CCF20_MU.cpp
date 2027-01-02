@@ -44,7 +44,7 @@ extern cISTETerrain *DAT_00b43cf4_005CCF20;
 class cSC4ConstructionOccupant_005CCF20
 {
 public:
-	bool PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible);
+	bool CreateAndPlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible);
 
 private:
 	void SubtractBox_005CCF20(cS3DBox3 *box, const cS3DBox3 *hole);       // 0x5CCD70
@@ -54,7 +54,7 @@ private:
 };
 
 #pragma code_seg(".text$005CCF20")
-bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible)
+bool cSC4ConstructionOccupant_005CCF20::CreateAndPlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible)
 {
 	if (DAT_00b43d10_005CCF20->CreateProp(DAT_00b22fa0_005CCF20[type].id, reinterpret_cast<cISC4PropOccupant *&>(*prop)))
 	{

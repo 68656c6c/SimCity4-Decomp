@@ -10,7 +10,7 @@ struct G32 {
   void F49DA10(int,int,int*,int*);
   void F55B7C0(int);
   void F5E56B0(int);
-  void F5E8A40(int*,int*);
+  void GetBoundingBox(int*,int*);
   bool F5E5E50();
 };
 #pragma code_seg(".text$0049DA10")

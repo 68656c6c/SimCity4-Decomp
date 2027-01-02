@@ -13,10 +13,10 @@ struct G128S_005E91C0 {
 };
 struct G128O_005E91C0 {
   char unknown_0x00[0x30]; G128S_005E91C0 obj;
-  G128P_005E91C0 *Get();
+  G128P_005E91C0 *GetOrCreatePlaceableObject();
 };
 #pragma code_seg(".text$005E91C0")
-G128P_005E91C0 *G128O_005E91C0::Get()
+G128P_005E91C0 *G128O_005E91C0::GetOrCreatePlaceableObject()
 {
     if (!obj.p) {
         G128P_005E91C0 *t = (G128P_005E91C0 *)Alloc_005EBDF0(0x30);

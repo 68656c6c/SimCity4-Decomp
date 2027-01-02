@@ -10,7 +10,7 @@ struct S5db_005DBF30 {
     virtual int Read(K5db_005DBF30 *k, unsigned *v, unsigned *sz);
 };
 #pragma code_seg(".text$005DBF30")
-unsigned __cdecl FUN_005dbf30_005DBF30(S5db_005DBF30 *s)
+unsigned __cdecl SC4ReadAppLoadSaveVersion(S5db_005DBF30 *s)
 {
     K5db_005DBF30 k;
     k.t = 0xea3ff4f5;

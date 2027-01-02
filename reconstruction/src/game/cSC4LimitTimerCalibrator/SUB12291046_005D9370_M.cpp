@@ -10,10 +10,10 @@ struct cTickRateFilter_005D9370
 	__int64 lastCounter;                              // +0x10
 	unsigned __int64 interval;                        // +0x18, least counter distance between two updates
 	float unitsPerCount;                              // +0x20
-	void Update();
+	void Tick();
 };
 #pragma code_seg(".text$005D9370")
-void cTickRateFilter_005D9370::Update()
+void cTickRateFilter_005D9370::Tick()
 {
 	__int64 counter, ticks;
 	QueryCounter_005D9370(&counter);

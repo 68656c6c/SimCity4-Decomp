@@ -3,9 +3,9 @@ struct G96Rnd_005DBD40 { char unknown_0x00[24]; G96Rnd_005DBD40(int seed); unsig
 long G96time_005DBD40(long *t);
 long G96mktime_005DBD40(G96Tm_005DBD40 *t);
 extern long DAT_00b18ba8;
-unsigned G96Serial_005DBD40();
+unsigned SC4CreateCitySerialNumber();
 #pragma code_seg(".text$005DBD40")
-unsigned G96Serial_005DBD40()
+unsigned SC4CreateCitySerialNumber()
 {
     long t0 = G96time_005DBD40(0);
     G96Rnd_005DBD40 r(-1);

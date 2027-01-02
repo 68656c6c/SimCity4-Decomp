@@ -1,6 +1,6 @@
 #include <math.h>
 #pragma code_seg(".text$005D7660")
-float __cdecl G22Len(const float *a, const float *b)
+float __cdecl LengthOfLine(const float *a, const float *b)
 {
     float dx = b[0] - a[0];
     float dy = b[1] - a[1];

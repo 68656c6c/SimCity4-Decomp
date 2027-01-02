@@ -9,7 +9,7 @@ struct G156S_005D97A0 {
 struct G156R_005D97A0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual bool Get(unsigned *key, unsigned iid, void **out, int a, int b); };
 extern G156R_005D97A0 *DAT_00b43ca8;
 #pragma code_seg(".text$005D97A0")
-bool __cdecl G156_005D97A0(G156S_005D97A0 *s, unsigned iid, void **out)
+bool __cdecl SC4ReadGZPersistRef(G156S_005D97A0 *s, unsigned iid, void **out)
 {
     unsigned a, b, c;
     s->Read(&a);

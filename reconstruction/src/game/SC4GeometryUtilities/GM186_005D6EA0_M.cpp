@@ -1,8 +1,8 @@
 #include "cS3DVector3.h"
 
-void __cdecl FUN_005d6ea0(float* p1, float* p2, float* p3, float* out);
+void __cdecl GetNormalToTriangle(float* p1, float* p2, float* p3, float* out);
 #pragma code_seg(".text$005D6EA0")
-void __cdecl FUN_005d6ea0(float* p1, float* p2, float* p3, float* out)
+void __cdecl GetNormalToTriangle(float* p1, float* p2, float* p3, float* out)
 {
     cS3DVector3 a, b;
     a.x = p3[0] - p2[0];

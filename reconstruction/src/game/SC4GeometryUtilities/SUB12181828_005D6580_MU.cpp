@@ -1,5 +1,5 @@
 #pragma code_seg(".text$005D6580")
-char FUN_005d6580_005D6580(float *origin, float *dir, float *minB, float *maxB, float *coord)
+char RayIntersectsBoundingBox(float *origin, float *dir, float *minB, float *maxB, float *coord)
 {
     char inside = 1;
     int quadrant[3];

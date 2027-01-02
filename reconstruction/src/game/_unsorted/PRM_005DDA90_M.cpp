@@ -17,7 +17,7 @@ extern const char* PTR_DAT_00b0a858;
 extern int PTR_FUN_00a80810;
 #define TEMP692(idx) { RS692 cs; cs.Init("Temp"); cs.s.Append(bs.s.b, bs.s.e, &dummy); r = FUN_005dbea0(a1, 0x4a2482bb, idx, &cs); cs.vt = vt; if (cs.s.b != 0) RZSTLFree(cs.s.b); }
 #pragma code_seg(".text$005DDA90")
-char FUN_005dda90(int a1, int a2, int a3, int a4, int a5)
+char SC4WriteCityRegionViewThumbnails(int a1, int a2, int a3, int a4, int a5)
 {
     char r = 0;
     char dummy;

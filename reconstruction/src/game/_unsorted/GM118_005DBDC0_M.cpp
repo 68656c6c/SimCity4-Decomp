@@ -3,7 +3,7 @@ struct G118S_005DBDC0 { virtual void d0(); virtual void d1(); virtual void d2();
 extern G118S_005DBDC0 *DAT_00b43ca8;
 int __cdecl F5dbc40_118(G118R_005DBDC0 *o, unsigned id, int a);
 #pragma code_seg(".text$005DBDC0")
-int __cdecl F005DBDC0_118(unsigned id, int a)
+int __cdecl SC4ReadBinaryRecord(unsigned id, int a)
 {
     G118R_005DBDC0 *o = 0;
     if (DAT_00b43ca8->Get(id, &o)) {

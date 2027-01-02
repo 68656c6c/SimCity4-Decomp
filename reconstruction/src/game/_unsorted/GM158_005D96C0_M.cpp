@@ -33,7 +33,7 @@ struct G158S_005D96C0 {
   virtual bool Get(G158O_005D96C0 **o, int k);
 };
 #pragma code_seg(".text$005D96C0")
-bool __cdecl G158F_005D96C0(G158S_005D96C0 *s, int a, int *out, int k)
+bool __cdecl SC4ReadGZSerializable(G158S_005D96C0 *s, int a, int *out, int k)
 {
     if (!out) return false;
     *out = 0;

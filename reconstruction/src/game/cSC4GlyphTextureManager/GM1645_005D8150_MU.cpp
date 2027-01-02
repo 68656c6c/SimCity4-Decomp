@@ -33,11 +33,11 @@ struct cSC4StringTextureInfo_005D8150 : cIGZUnknown {
     cSC4StringTextureInfo_005D8150();
 };
 struct cSC4GlyphTextureManager_005D8150 : cIGZUnknown {
-    bool CreateStringTexture(unsigned int fontId, const cIGZString &text, cSC4StringTextureInfo_005D8150 **out);
+    bool GetCachedStringTexture(unsigned int fontId, const cIGZString &text, cSC4StringTextureInfo_005D8150 **out);
     void CalcStringTextureSize_005D8150(const cIGZString &text, cIGZFont *font, unsigned short *w, unsigned short *h);
 };
 #pragma code_seg(".text$005D8150")
-bool cSC4GlyphTextureManager_005D8150::CreateStringTexture(unsigned int fontId, const cIGZString &text, cSC4StringTextureInfo_005D8150 **out)
+bool cSC4GlyphTextureManager_005D8150::GetCachedStringTexture(unsigned int fontId, const cIGZString &text, cSC4StringTextureInfo_005D8150 **out)
 {
     {
         cRZAutoRefCount<cIGZFont> font(d16GetDraw_005D8150()->GetFont(fontId));

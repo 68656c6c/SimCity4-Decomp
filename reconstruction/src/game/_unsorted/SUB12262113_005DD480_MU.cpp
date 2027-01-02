@@ -51,7 +51,7 @@ bool LoadPicture_005DD480(const cIGZString &path, void **buffer);   // 0x005DC91
 
 #pragma code_seg(".text$005DD480")
 // reads the pictures of a region view record (instances 0, 2, 4 and 6)
-bool ReadRegionPictures_005DD480(cIGZPersistDBSegment *segment, cIGZBuffer **first, cIGZBuffer **second, cIGZBuffer **third, cIGZBuffer **fourth)
+bool SC4ReadCityRegionViewThumbnails(cIGZPersistDBSegment *segment, cIGZBuffer **first, cIGZBuffer **second, cIGZBuffer **third, cIGZBuffer **fourth)
 {
 	*first = 0;
 	*second = 0;

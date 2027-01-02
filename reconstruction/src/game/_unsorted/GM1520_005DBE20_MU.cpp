@@ -3,7 +3,7 @@ typedef signed char sbyte_005DBE20;
 typedef int code(...);
  typedef unsigned short wchar_t;
 #define out(x,y) do{}while(0)
-unsigned char  FUN_005dbe20_005DBE20(int *arg1, int *arg2, unsigned int *arg3);
+unsigned char  SC4ReadStringRecord(int *arg1, int *arg2, unsigned int *arg3);
 
 /* mac: cSC4AutoLoadStream::cSC4AutoLoadStream (mac 0002bcc8, fp) */
 
@@ -30,7 +30,7 @@ struct DB_BE20_005DBE20 { virtual void d0_005DBE20(); virtual void d1_005DBE20()
     virtual void d11_005DBE20(); virtual void d12_005DBE20(); virtual void d13_005DBE20(); virtual void d14_005DBE20(); virtual void d15(); virtual void d16(); virtual void d17_005DBE20(); virtual void d18_005DBE20();
     virtual void d19_005DBE20(); virtual void d20_005DBE20(); virtual bool Open(const Key_BE20_005DBE20 &, Res_BE20_005DBE20 **, bool); };
 #pragma code_seg(".text$005DBE20")
-bool __cdecl FUN_005dbe20_005DBE20(DB_BE20_005DBE20 *db, unsigned group, unsigned inst, void *out)
+bool __cdecl SC4ReadStringRecord(DB_BE20_005DBE20 *db, unsigned group, unsigned inst, void *out)
 {
     bool r = false;
     Key_BE20_005DBE20 key(0x2026960b, group, inst);

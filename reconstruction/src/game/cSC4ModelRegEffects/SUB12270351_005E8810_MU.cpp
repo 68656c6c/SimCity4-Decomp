@@ -18,12 +18,12 @@ typedef std::map<cRZString, sEffectEntry_005E8810> EffectMap_005E8810;
 struct cSC4ModelRegEffects_005E8810
 {
 	virtual void vfn_0x00_005E8810(); virtual void vfn_0x04_005E8810(); virtual void vfn_0x08_005E8810(); virtual void vfn_0x0c_005E8810(); virtual void vfn_0x10_005E8810(); virtual void vfn_0x14_005E8810(); virtual void vfn_0x18_005E8810(); virtual void vfn_0x1c_005E8810();
-	virtual cISC4VisualEffect *AddEffect(const cRZString &key, const cRZString &effectName, uint32_t records); // +0x20
+	virtual cISC4VisualEffect *AddRegEffect(const cRZString &key, const cRZString &effectName, uint32_t records); // +0x20
 	uint32_t field_0x04;
 	EffectMap_005E8810 effects; // +0x08
 };
 #pragma code_seg(".text$005E8810")
-cISC4VisualEffect *cSC4ModelRegEffects_005E8810::AddEffect(const cRZString &key, const cRZString &effectName, uint32_t records)
+cISC4VisualEffect *cSC4ModelRegEffects_005E8810::AddRegEffect(const cRZString &key, const cRZString &effectName, uint32_t records)
 {
 	cISC4VisualEffect *result = 0;
 	cISC4EffectsManager *manager = gCity_005E8810->GetEffectsManager();

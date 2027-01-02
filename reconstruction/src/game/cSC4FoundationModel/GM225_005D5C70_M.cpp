@@ -14,10 +14,10 @@ struct G225_005D5C70 {
     char pad_0x74[0x1f8 - 0x74];
     unsigned a1f8[5];
     G225H_005D5C70 h20c;
-    void Setup(int a, int idx);
+    void SetupTextures(int a, int idx);
 };
 #pragma code_seg(".text$005D5C70")
-void G225_005D5C70::Setup(int a, int idx)
+void G225_005D5C70::SetupTextures(int a, int idx)
 {
     int i = idx;
     if (a != idx) {

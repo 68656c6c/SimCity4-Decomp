@@ -51,7 +51,7 @@ inline void CloseCitySegment_005DC220(cIGZPersistDBSegment *segment)
 }
 
 #pragma code_seg(".text$005DC220")
-bool SC4LoadRegionalCity_005DC220(const cIGZString &path, cISC4RegionalCity_005DC220 **city)
+bool SC4ReadRegionalCity(const cIGZString &path, cISC4RegionalCity_005DC220 **city)
 {
 	bool success = false;
 	cIGZPersistDBSegment *segment = OpenCitySegment_005DC220(path, true, false);

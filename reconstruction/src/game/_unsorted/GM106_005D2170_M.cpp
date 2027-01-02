@@ -10,10 +10,10 @@ struct G106F_005D2170 {
 	char pad_0x4[0x1c4 - 4];
 	G106O_005D2170* o;
 	bool Sub_009710F2();
-	bool Flush();
+	bool Close();
 };
 #pragma code_seg(".text$005D2170")
-bool G106F_005D2170::Flush()
+bool G106F_005D2170::Close()
 {
 	bool r = true;
 	if (IsOpen()) {
