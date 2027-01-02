@@ -1,44 +1,29 @@
-struct G207V_006B02E0 {
-    virtual void v00_006B02E0(); virtual void v01_006B02E0(); virtual void v02_006B02E0(); virtual void v03_006B02E0();
-    virtual void v04_006B02E0(); virtual void v05_006B02E0(); virtual void v06_006B02E0(); virtual void v07_006B02E0();
-    virtual void v08_006B02E0(); virtual void v09_006B02E0(); virtual void v0a_006B02E0(); virtual void v0b_006B02E0();
-    virtual void v0c_006B02E0(); virtual float Get34(float x, float y);
-    virtual void v0e_006B02E0(); virtual void v0f_006B02E0(); virtual void v10_006B02E0(); virtual void v11_006B02E0();
-    virtual void v12_006B02E0(); virtual void v13_006B02E0(); virtual void v14_006B02E0(); virtual void v15_006B02E0();
-    virtual void v16_006B02E0(); virtual void v17_006B02E0(); virtual void v18_006B02E0(); virtual void v19_006B02E0();
-    virtual void v1a_006B02E0(); virtual void v1b_006B02E0(); virtual void v1c_006B02E0(); virtual float Get74();
-};
-extern float g_magic_AB12C4_006B02E0;
-inline int FloorInt_207_006B02E0(float d)
+#include "cISTETerrain.h"
+#include "cSC4FloraSimulator.h"
+
+extern float gRoundingShift_00AB12C4;   // 12582912.0f
+inline int FloorToInt(float value)
 {
-    float t = (d - 0.5f) + g_magic_AB12C4_006B02E0;
-    int r = *(int *)&t - 0x4b400000;
-    if (d == (float)(r + 1))
-        r = r + 1;
-    return r;
+	float shifted = (value - 0.5f) + gRoundingShift_00AB12C4;
+	int result = *(int *)&shifted - 0x4b400000;
+	if (value == (float)(result + 1))
+		result = result + 1;
+	return result;
 }
-struct G207F_006B02E0 {
-    char unknown_0x00[0x20]; G207V_006B02E0 *o; char unknown_0x24[0x7c]; float scale;
-    static inline const int &Mn_006B02E0(const int &a, const int &b) { return b < a ? b : a; }
-    static inline const int &Mx_006B02E0(const int &a, const int &b) { return a < b ? b : a; }
-    int GetElevationIndex(float x, float y, bool up);
-};
+inline const int &Min(const int &a, const int &b) { return b < a ? b : a; }
+inline const int &Max(const int &a, const int &b) { return a < b ? b : a; }
+
 #pragma code_seg(".text$006B02E0")
-int G207F_006B02E0::GetElevationIndex(float x, float y, bool up)
+int cSC4FloraSimulator::GetElevationIndex(float x, float z, bool isAquatic)
 {
-    float a = o->Get74();
-    float b = o->Get34(x, y);
-    int r;
-    if (up)
-    {
-        r = FloorInt_207_006B02E0((a - b) * scale);
-        int hi;
-        hi = 15;
-        return Mx_006B02E0(0, Mn_006B02E0(r, hi));
-    }
-    int r_s1 = FloorInt_207_006B02E0((b - a) * scale);
-    int hi;
-    hi = 15;
-    return Mx_006B02E0(0, Mn_006B02E0(r_s1, hi));
+	float seaLevel = terrain->GetSeaLevel();
+	float altitude = terrain->GetAltitude(x, z);
+	if (isAquatic)
+	{
+		int depth = FloorToInt((seaLevel - altitude) * elevationScale);
+		return Max(0, Min(depth, 15));
+	}
+	int elevation = FloorToInt((altitude - seaLevel) * elevationScale);
+	return Max(0, Min(elevation, 15));
 }
 #pragma code_seg()

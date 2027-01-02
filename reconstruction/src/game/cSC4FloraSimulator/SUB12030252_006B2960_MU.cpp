@@ -1,193 +1,183 @@
-#include "RandomIterator.h"
+#include "cIGZCheatCodeManager.h"
+#include "cIGZCommandServer.h"
+#include "cIGZMessageServer2.h"
+#include "cIGZString.h"
+#include "cISC4App.h"
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4Simulator.h"
+#include "cISC4WeatherSimulator.h"
+#include "cISTETerrain.h"
+#include "cSC4FloraSimulator.h"
+#include "cSC4StaticFloraData.h"
 #include "SC4MessageIDs.h"
-typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-#define F_006B2960(T,o) (*(T*)((char*)this+(o)))
+
+extern cISC4App *gApp_00B43C94;
+extern cIGZCheatCodeManager *gCheatCodeManager_00B43CAC;
+extern cIGZCommandServer *gCommandServer_00B43CB0;
+extern cIGZMessageServer2 *gMessageServer_00B43CCC;
+extern cISC4City *gCity_00B43CEC;
+extern cISTETerrain *gTerrain_00B43CF4;
+extern cISC4LotManager *gLotManager_00B43D08;
+extern cISC4OccupantManager *gOccupantManager_00B43D0C;
+extern cISC4Simulator *gSimulator_00B43D5C;
+extern cISC4WeatherSimulator *gWeatherSimulator_00B43DAC;
+extern const char *kSC4CheatCodeMakeFloraAvailableString;   // 0x00B0D2A0
+
+// cRZString and cSC4FloraBlockingOccupantFilter with their class tables as numbers.
 void RZSTLFree(void *block);
-struct IRef_006B2960 { virtual void vfn_0x00(); virtual void AddRef(); };
-struct IApp_006B2960 { V16 V16 V4 V1 V1 V1 virtual char *f9c(); V16 V4 V4 V4 V1 virtual void f114(void *fn, int a); };
-struct ITgt_006B2960 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void f14(void *t, uint id); };
-struct IScr_006B2960 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void f18(uint id, const char *s, int a); };
-struct IMsg_006B2960 { virtual void vfn_0x00(); virtual void AddRef();
-    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void vfn_0x48();
-    virtual void f4c(void *t, int a, void *s, int b); };
-struct ICfg_006B2960 { V16 V4 V1 V1 virtual char f58(); V64 V1 V1 virtual float f164(); virtual float f168(); V1 V1 virtual int f174(); virtual int f178(); };
-struct IReg_006B2960 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void fc(uint id, void *s);
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void f1c(void *t, uint id); };
-struct RStr_006B2960 { int vt; char *p; int e; int c; int rc; RStr_006B2960 *Ctor_408480(const char *s);
-    __forceinline void Dtor() { vt = 0xa80810; if (p) RZSTLFree(p); } };
-struct Filter_006B2960 { int vt; int vt2; int r; void Ctor_5ea080(); };
-struct Flora_006B2960 { int key; char pad_u1[0x30]; int m34; char pad_0x38[0x11c]; int m154, m158, m15c; char pad_0x160[8]; int m168; int p16c; int m170; int p174; };
-struct KV_006B2960 { int k; Flora_006B2960 *v; };
-struct FloraMap_006B2960 { void *Insert_4fb6c0(void *ret, KV_006B2960 *kv); };
-extern char DAT_00b4903c_006B2960;
-extern IApp_006B2960 *DAT_00b43c94_006B2960;
-extern ITgt_006B2960 *DAT_00b43ccc_006B2960;
-extern IScr_006B2960 *DAT_00b43cb0_006B2960;
-extern IMsg_006B2960 *DAT_00b43d5c_006B2960;
-extern IRef_006B2960 *DAT_00b43d0c_006B2960;
-extern IRef_006B2960 *DAT_00b43dac_006B2960;
-extern IRef_006B2960 *DAT_00b43cf4_006B2960;
-extern IRef_006B2960 *DAT_00b43d08_006B2960;
-extern ICfg_006B2960 *DAT_00b43cec_006B2960;
-extern IReg_006B2960 *DAT_00b43cac_006B2960;
-extern const char *DAT_00b0d2a0_006B2960;
-extern FloraMap_006B2960 DAT_00b49050_006B2960;
-void __cdecl FUN_006b1070_006B2960();
-struct Sim_006B2960 { char Init(); void Load_6b0760_006B2960(); void Make_6b0220_006B2960(Flora_006B2960 *f); void Read_6b00f0_006B2960(); char LoadObl_6b0660_006B2960(int a); };
-#pragma code_seg(".text$006B2960")
-char Sim_006B2960::Init()
+struct cRZString_006B2960
 {
-    if (F_006B2960(char,0xc) == 0)
-    {
-        F_006B2960(char,0xc) = 1;
-        if (DAT_00b4903c_006B2960 == 0)
-        {
-            DAT_00b4903c_006B2960 = 1;
-            DAT_00b43c94_006B2960->f114((void *)FUN_006b1070_006B2960, 0);
-            Load_6b0760_006B2960();
-        }
-        ITgt_006B2960 *t = DAT_00b43ccc_006B2960;
-        if (t != 0)
-        {
-            void *self = &F_006B2960(int,4);
-            t->f14(self, kSC4MessageTerrainHeightsChanged);
-            t->f14(self, kSC4MessageInsertOccupant);
-            t->f14(self, kSC4MessageRemoveOccupant);
-            t->f14(self, 0xc53d10aa);
-            t->f14(self, kSC4MessageCityEstablished);
-            t->f14(self, kSC4MessageCityObliterated);
-            t->f14(self, 0xab99a64b);
-            DAT_00b43cb0_006B2960->f18(0xab99a64b, "PlaceFlora", 0);
-        }
-        if (F_006B2960(IMsg_006B2960*,0x1c) == 0)
-        {
-            IMsg_006B2960 *m = DAT_00b43d5c_006B2960;
-            F_006B2960(IMsg_006B2960*,0x1c) = m;
-            m->AddRef();
-            RStr_006B2960 s;
-            s.Ctor_408480("cSC4FloraSimulator");
-            void *self = &F_006B2960(int,4);
-            F_006B2960(IMsg_006B2960*,0x1c)->f4c(self, 4, &s, 3);
-            F_006B2960(IMsg_006B2960*,0x1c)->f4c(self, 6, &s, 3);
-            s.Dtor();
-        }
-        if (F_006B2960(IRef_006B2960*,0x14) == 0)
-        {
-            F_006B2960(IRef_006B2960*,0x14) = DAT_00b43d0c_006B2960;
-            F_006B2960(IRef_006B2960*,0x14)->AddRef();
-        }
-        if (F_006B2960(IRef_006B2960*,0x18) == 0)
-        {
-            F_006B2960(IRef_006B2960*,0x18) = DAT_00b43dac_006B2960;
-            if (F_006B2960(IRef_006B2960*,0x18) != 0)
-                F_006B2960(IRef_006B2960*,0x18)->AddRef();
-        }
-        if (F_006B2960(IRef_006B2960*,0x20) == 0)
-        {
-            F_006B2960(IRef_006B2960*,0x20) = DAT_00b43cf4_006B2960;
-            F_006B2960(IRef_006B2960*,0x20)->AddRef();
-        }
-        if (F_006B2960(IRef_006B2960*,0x24) == 0)
-        {
-            F_006B2960(IRef_006B2960*,0x24) = DAT_00b43d08_006B2960;
-            F_006B2960(IRef_006B2960*,0x24)->AddRef();
-        }
-        if (F_006B2960(IRef_006B2960*,0x28) == 0)
-        {
-            Filter_006B2960 *f = (Filter_006B2960 *)operator new(0xc);
-            IRef_006B2960 *r;
-            if (f != 0)
-            {
-                f->Ctor_5ea080();
-                f->vt = 0xab1374;
-                f->vt2 = 0xab135c;
-                r = (IRef_006B2960 *)f;
-            }
-            else
-                r = 0;
-            F_006B2960(IRef_006B2960*,0x28) = r;
-            r->AddRef();
-        }
-        ICfg_006B2960 *c = DAT_00b43cec_006B2960;
-        if (c != 0)
-        {
-            F_006B2960(float,0x30) = c->f164();
-            F_006B2960(float,0x34) = c->f168();
-            F_006B2960(int,0x38) = c->f174();
-            int h = c->f178();
-            uint q = (uint)(F_006B2960(int,0x38) * h) / F_006B2960(uint,0x44);
-            F_006B2960(int,0x3c) = h;
-            F_006B2960(uint,0x48) = q >> 2;
-        }
-        if (F_006B2960(char,0x50) == 0)
-        {
-            SC4Rect<int32_t> r;
-            r.left = 0;
-            r.top = 0;
-            r.right = F_006B2960(int,0x38) / 2 - 1;
-            r.bottom = F_006B2960(int,0x3c) / 2 - 1;
-            RandomIterator *ri = &F_006B2960(RandomIterator,0x54);
-            ri->SetArea(r);
-            ri->SetUseStep(false);
-            ri->Reset(true);
-        }
-        Flora_006B2960 *p = (Flora_006B2960 *)operator new(0x178);
-        Flora_006B2960 *d;
-        if (p != 0)
-        {
-            p->m34 = 0;
-            p->m154 = 0;
-            p->m158 = 0;
-            p->m15c = 0;
-            p->m168 = 0;
-            p->m170 = 0;
-            d = p;
-        }
-        else
-            d = 0;
-        int rc = d->m170 + 1;
-        d->m170 = rc;
-        Make_6b0220_006B2960(d);
-        {
-            KV_006B2960 kv;
-            char ret[8];
-            kv.k = d->key;
-            kv.v = d;
-            DAT_00b49050_006B2960.Insert_4fb6c0(ret, &kv);
-        }
-        Read_6b00f0_006B2960();
-        F_006B2960(char,0x2d) = c->f58() == 0;
-        if (F_006B2960(char,0x2e) != 0)
-            F_006B2960(char,0x2d) = 1;
-        IReg_006B2960 *g = DAT_00b43cac_006B2960;
-        if (g != 0)
-        {
-            RStr_006B2960 s;
-            g->fc(0x95bdc9c, s.Ctor_408480(DAT_00b0d2a0_006B2960));
-            s.Dtor();
-            g->f1c(&F_006B2960(int,4), 0x95bdc9c);
-        }
-        int ob = *(int *)(DAT_00b43c94_006B2960->f9c() + 0x204);
-        if (ob != 0)
-            LoadObl_6b0660_006B2960(ob);
-    }
-    return 1;
+	int vtable;
+	char *begin;
+	int end;
+	int capacity;
+	int refCount;
+	cRZString_006B2960 *Construct(const char *text);   // 0x00408480
+	__forceinline void Destroy() { vtable = 0xa80810; if (begin) RZSTLFree(begin); }
+};
+struct cSC4FloraBlockingOccupantFilter_006B2960
+{
+	int vtable;
+	int vtable2;
+	int refCount;
+	void ConstructBase();   // 0x005EA080
+};
+// mFloraDataMap, with the function that puts a new element in.
+struct cFloraDataEntry_006B2960
+{
+	uint32_t type;
+	cSC4StaticFloraData *data;
+};
+struct cFloraDataMap_006B2960
+{
+	void *Insert(void *result, cFloraDataEntry_006B2960 *entry);   // 0x004FB6C0
+};
+
+#pragma code_seg(".text$006B2960")
+bool cSC4FloraSimulator::Init()
+{
+	if (isInitialized == false)
+	{
+		isInitialized = true;
+		if (mbStaticInitialized == false)
+		{
+			mbStaticInitialized = true;
+			gApp_00B43C94->RegisterShutdownCallbackFunction(StaticShutdown, 0);
+			LoadAllStandardFloraTypes();
+		}
+		cIGZMessageServer2 *messageServer = gMessageServer_00B43CCC;
+		if (messageServer != 0)
+		{
+			cIGZMessageTarget2 *self = this;
+			messageServer->AddNotification(self, kSC4MessageTerrainHeightsChanged);
+			messageServer->AddNotification(self, kSC4MessageInsertOccupant);
+			messageServer->AddNotification(self, kSC4MessageRemoveOccupant);
+			messageServer->AddNotification(self, 0xc53d10aa);
+			messageServer->AddNotification(self, kSC4MessageCityEstablished);
+			messageServer->AddNotification(self, kSC4MessageCityObliterated);
+			messageServer->AddNotification(self, 0xab99a64b);
+			gCommandServer_00B43CB0->RegisterCommand(0xab99a64b, "PlaceFlora", 0);
+		}
+		if (simulator == 0)
+		{
+			cISC4Simulator *newSimulator = gSimulator_00B43D5C;
+			simulator = newSimulator;
+			newSimulator->AddRef();
+			cRZString_006B2960 name;
+			name.Construct("cSC4FloraSimulator");
+			cIGZMessageTarget2 *self = this;
+			simulator->AddAgent(self, 4, reinterpret_cast<cIGZString &>(name), 3);
+			simulator->AddAgent(self, 6, reinterpret_cast<cIGZString &>(name), 3);
+			name.Destroy();
+		}
+		if (occupantManager == 0)
+		{
+			occupantManager = gOccupantManager_00B43D0C;
+			occupantManager->AddRef();
+		}
+		if (weatherSimulator == 0)
+		{
+			weatherSimulator = gWeatherSimulator_00B43DAC;
+			if (weatherSimulator != 0)
+				weatherSimulator->AddRef();
+		}
+		if (terrain == 0)
+		{
+			terrain = gTerrain_00B43CF4;
+			terrain->AddRef();
+		}
+		if (lotManager == 0)
+		{
+			lotManager = gLotManager_00B43D08;
+			lotManager->AddRef();
+		}
+		if (blockingFilter == 0)
+		{
+			cSC4FloraBlockingOccupantFilter_006B2960 *memory = (cSC4FloraBlockingOccupantFilter_006B2960 *)operator new(0xc);
+			cISC4OccupantFilter *filter;
+			if (memory != 0)
+			{
+				memory->ConstructBase();
+				memory->vtable = 0xab1374;
+				memory->vtable2 = 0xab135c;
+				filter = reinterpret_cast<cISC4OccupantFilter *>(memory);
+			}
+			else
+				filter = 0;
+			blockingFilter = filter;
+			filter->AddRef();
+		}
+		cISC4City *city = gCity_00B43CEC;
+		if (city != 0)
+		{
+			citySizeX = city->SizeX();
+			citySizeZ = city->SizeZ();
+			cellCountX = city->CellCountX();
+			int countZ = city->CellCountZ();
+			uint32_t tracts = (uint32_t)(cellCountX * countZ) / updatePeriod;
+			cellCountZ = countZ;
+			tractsPerMonth = tracts >> 2;
+		}
+		if (isLoaded == 0)
+		{
+			SC4Rect<int32_t> area;
+			area.left = 0;
+			area.top = 0;
+			area.right = cellCountX / 2 - 1;
+			area.bottom = cellCountZ / 2 - 1;
+			RandomIterator *iterator = &tractIterator;
+			iterator->SetArea(area);
+			iterator->SetUseStep(false);
+			iterator->Reset(true);
+		}
+		cSC4StaticFloraData *data = new cSC4StaticFloraData;
+		data->AddRef();
+		MakeDefaultStaticFloraData(data);
+		{
+			cFloraDataEntry_006B2960 entry;
+			char result[8];
+			entry.type = data->type;
+			entry.data = data;
+			reinterpret_cast<cFloraDataMap_006B2960 &>(mFloraDataMap).Insert(result, &entry);
+		}
+		ReadSimulatorTunableValues();
+		isSimulationEnabled = city->GetEstablished() == 0;
+		if (isPropagationEnabled)
+			isSimulationEnabled = true;
+		cIGZCheatCodeManager *cheats = gCheatCodeManager_00B43CAC;
+		if (cheats != 0)
+		{
+			cRZString_006B2960 name;
+			cheats->RegisterCheatCode(0x95bdc9c, reinterpret_cast<cIGZString &>(*name.Construct(kSC4CheatCodeMakeFloraAvailableString)));
+			name.Destroy();
+			cheats->AddNotification2(this, 0x95bdc9c);
+		}
+		cIGZPersistDBSegment *obliterated = *(cIGZPersistDBSegment **)((char *)gApp_00B43C94->GetNewCitySpecification() + 0x204);
+		if (obliterated != 0)
+			LoadObliterated(obliterated);
+	}
+	return true;
 }
 #pragma code_seg()

@@ -1,16 +1,24 @@
-extern unsigned *DAT_00b49044;
-extern unsigned *DAT_00b49048;
+#include "cSC4FloraSimulator.h"
+
+// The first two fields of mFloraTypeArray.
+extern uint32_t *gFloraTypes_00B49044;
+extern uint32_t *gFloraTypesEnd_00B49048;
+
 #pragma code_seg(".text$006B0420")
-unsigned __stdcall GetAllFloraTypes_006B0420(unsigned *out, unsigned *cnt)
+uint32_t cSC4FloraSimulator::GetAllFloraTypes(uint32_t *buffer, uint32_t &count)
 {
-	unsigned n = DAT_00b49048 - DAT_00b49044;
-	if (out) {
-		if (*cnt > n) *cnt = n;
-		for (unsigned i = 0; i < *cnt; i++)
-			out[i] = DAT_00b49044[i];
-	} else {
-		*cnt = n;
+	uint32_t size = gFloraTypesEnd_00B49048 - gFloraTypes_00B49044;
+	if (buffer)
+	{
+		if (count > size)
+			count = size;
+		for (uint32_t i = 0; i < count; i++)
+			buffer[i] = gFloraTypes_00B49044[i];
 	}
-	return *cnt;
+	else
+	{
+		count = size;
+	}
+	return count;
 }
 #pragma code_seg()

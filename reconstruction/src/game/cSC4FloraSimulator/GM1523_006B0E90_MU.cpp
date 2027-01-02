@@ -1,16 +1,15 @@
-#include <vector>
-extern std::vector<unsigned long> g412b_006B0E90;
+#include "cSC4FloraSimulator.h"
+
 #pragma code_seg(".text$006B0E90")
-void __stdcall GetAllFloraTypes(std::vector<unsigned long> *v) {
-    v->clear();
-    std::vector<unsigned long>::const_iterator it = g412b_006B0E90.begin();
-    std::vector<unsigned long>::const_iterator end = g412b_006B0E90.end();
-    for (; it != end; ++it) {
-        unsigned long x = *it;
-        v->push_back(x);
-    }
+void cSC4FloraSimulator::GetAllFloraTypes(std::vector<uint32_t> &types)
+{
+	types.clear();
+	std::vector<uint32_t>::const_iterator it = mFloraTypeArray.begin();
+	std::vector<uint32_t>::const_iterator end = mFloraTypeArray.end();
+	for (; it != end; ++it)
+	{
+		uint32_t type = *it;
+		types.push_back(type);
+	}
 }
 #pragma code_seg()
-
-
-

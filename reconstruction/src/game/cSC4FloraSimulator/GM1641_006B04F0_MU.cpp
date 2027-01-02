@@ -1,54 +1,39 @@
+#include "cISC4Occupant.h"
 #include "cS3DVector3.h"
-struct Obj9_006B04F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void GetBBox(cS3DVector3* mn, cS3DVector3* mx); };
-struct Chk9_006B04F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Check(Obj9_006B04F0* p); };
-struct Self9_006B04F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50();
-    virtual void Query_006B04F0(cS3DVector3* mn, cS3DVector3* mx, int f);
-    char unknown_0x04[0x24]; Chk9_006B04F0* chk;
-    void F(Obj9_006B04F0* p, unsigned msg);
-};
+#include "cSC4FloraSimulator.h"
+
 #pragma code_seg(".text$006B04F0")
-void Self9_006B04F0::F(Obj9_006B04F0* p, unsigned msg)
+void cSC4FloraSimulator::DoOccupantInserted(cISC4Occupant *occupant, uint32_t occupantType)
 {
-    float d;
-    if (msg == 0x278128a0)
-    {
-        d = 2.0f;
-    }
-    else
-    {
-        if (msg != 0xc772bf98 || !chk->Check(p))
-        {
-            return;
-        }
-        d = 0.0f;
-    }
-    struct { cS3DVector3 mn; cS3DVector3 mx; } bx;
-    bx.mn.x = 1.0f;
-    bx.mn.y = 1.0f;
-    bx.mn.z = 1.0f;
-    bx.mx.x = 0.0f;
-    bx.mx.y = 0.0f;
-    bx.mx.z = 0.0f;
-    p->GetBBox(&bx.mn, &bx.mx);
-    bx.mn.x = bx.mn.x - d;
-    bx.mn.y = -d;
-    bx.mn.z = bx.mn.z - d;
-    bx.mx.x = bx.mx.x + d;
-    bx.mx.y = d + 1.7014117e+38f;
-    bx.mx.z = bx.mx.z + d;
-    Query_006B04F0(&bx.mn, &bx.mx, 0);
+	float margin;
+	if (occupantType == 0x278128a0)
+	{
+		margin = 2.0f;
+	}
+	else
+	{
+		if (occupantType != 0xc772bf98 || !blockingFilter->IsOccupantIncluded(occupant))
+			return;
+		margin = 0.0f;
+	}
+	struct
+	{
+		cS3DVector3 low;
+		cS3DVector3 high;
+	} box;
+	box.low.x = 1.0f;
+	box.low.y = 1.0f;
+	box.low.z = 1.0f;
+	box.high.x = 0.0f;
+	box.high.y = 0.0f;
+	box.high.z = 0.0f;
+	occupant->GetBoundingBox(&box.low, &box.high);
+	box.low.x = box.low.x - margin;
+	box.low.y = -margin;
+	box.low.z = box.low.z - margin;
+	box.high.x = box.high.x + margin;
+	box.high.y = margin + 1.7014117e+38f;
+	box.high.z = box.high.z + margin;
+	DemolishFloraInBoundingBox(&box.low.x, &box.high.x, 0);
 }
 #pragma code_seg()
-
-
-

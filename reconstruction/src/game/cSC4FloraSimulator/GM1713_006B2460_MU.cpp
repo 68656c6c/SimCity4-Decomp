@@ -1,17 +1,16 @@
-#include <map>
-#include <vector>
-#include <hash_set>
-extern std::map<unsigned int, std::vector<unsigned long> > g_fam_B4905C_006B2460_006B2460;
+#include "cSC4FloraSimulator.h"
+
 #pragma code_seg(".text$006B2460")
-int __stdcall GetFloraTypesByFamily_006B2460(std::hash_set<unsigned long> *hs, unsigned fam)
+uint32_t cSC4FloraSimulator::GetFloraTypesByFamily(std::hash_set<unsigned long> &types, uint32_t family)
 {
-    int n = 0;
-    std::map<unsigned int, std::vector<unsigned long> >::iterator it = g_fam_B4905C_006B2460_006B2460.find(fam);
-    if (it != g_fam_B4905C_006B2460_006B2460.end()) {
-        n = (int)it->second.size();
-        for (int i = 0; i < n; i++)
-            hs->insert(it->second[i]);
-    }
-    return n;
+	int count = 0;
+	std::map<uint32_t, std::vector<uint32_t> >::iterator it = mFloraFamilyMap.find(family);
+	if (it != mFloraFamilyMap.end())
+	{
+		count = (int)it->second.size();
+		for (int i = 0; i < count; i++)
+			types.insert(reinterpret_cast<unsigned long &>(it->second[i]));
+	}
+	return count;
 }
 #pragma code_seg()

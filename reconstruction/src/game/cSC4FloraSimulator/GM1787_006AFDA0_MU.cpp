@@ -1,81 +1,76 @@
-#include <list>
+#include "cIGZCheatCodeManager.h"
+#include "cIGZCommandServer.h"
+#include "cIGZMessageServer2.h"
+#include "cISC4LotManager.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4Simulator.h"
+#include "cISC4WeatherSimulator.h"
+#include "cISTETerrain.h"
+#include "cSC4FloraSimulator.h"
 #include "SC4MessageIDs.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V2 V1 V1
-#define V4 V2 V2
-#define V8 V4 V4
-#define V16 V8 V8
-#define V32 V16 V16
-struct RC6a_006AFDA0 { virtual void QI_006AFDA0(); virtual void AddRef(); virtual void Release(); };
-struct Lsn6a_006AFDA0 { int vt; };
-struct View6a_006AFDA0 : RC6a_006AFDA0 { V32 V8 V4 V1 virtual void Remove(std::list<int>* l); };
-struct Cb6a_006AFDA0 : RC6a_006AFDA0 {
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual void vfn_0x4c();
-    virtual void Unhook(Lsn6a_006AFDA0* l); };
-struct Snd6a_006AFDA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Play(unsigned id); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Stop(Lsn6a_006AFDA0* l, unsigned id); };
-struct Msg6a_006AFDA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Unreg(Lsn6a_006AFDA0* l, unsigned id); };
-struct Kb6a_006AFDA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void Drop(unsigned id); };
-extern Snd6a_006AFDA0* g_snd_b43cac_006AFDA0;
-extern Msg6a_006AFDA0* g_msg_b43ccc_006AFDA0;
-extern Kb6a_006AFDA0* g_kb_b43cb0_006AFDA0;
-struct C6a_006AFDA0 {
-    void* vt;
-    Lsn6a_006AFDA0 l4;
-    int f8;
-    bool fc;
-    int f10;
-    View6a_006AFDA0* f14; RC6a_006AFDA0* f18; Cb6a_006AFDA0* f1c; RC6a_006AFDA0* f20; RC6a_006AFDA0* f24; RC6a_006AFDA0* f28;
-    char pad_0x2c[0xa4 - 0x2c];
-    std::list<int> la4;
-    bool Shutdown();
-};
+
+extern cIGZCheatCodeManager *gCheatCodeManager_00B43CAC;
+extern cIGZCommandServer *gCommandServer_00B43CB0;
+extern cIGZMessageServer2 *gMessageServer_00B43CCC;
+
 #pragma code_seg(".text$006AFDA0")
-bool C6a_006AFDA0::Shutdown()
+bool cSC4FloraSimulator::Shutdown()
 {
-    if (fc)
-    {
-        fc = false;
-        if (!la4.empty())
-            f14->Remove(&la4);
-        Snd6a_006AFDA0* s = g_snd_b43cac_006AFDA0;
-        if (s)
-        {
-            s->Stop(&l4, 0x95bdc9c);
-            s->Play(0x95bdc9c);
-        }
-        if (f28) { f28->Release(); f28 = 0; }
-        if (f24) { f24->Release(); f24 = 0; }
-        if (f20) { f20->Release(); f20 = 0; }
-        if (f14) { f14->Release(); f14 = 0; }
-        if (f18) { f18->Release(); f18 = 0; }
-        if (f1c) { f1c->Unhook(&l4); f1c->Release(); f1c = 0; }
-        Msg6a_006AFDA0* m = g_msg_b43ccc_006AFDA0;
-        if (m)
-        {
-            Lsn6a_006AFDA0* l = &l4;
-            m->Unreg(l, kSC4MessageCityObliterated);
-            m->Unreg(l, kSC4MessageCityEstablished);
-            m->Unreg(l, 0xc53d10aa);
-            m->Unreg(l, kSC4MessageTerrainHeightsChanged);
-            m->Unreg(l, kSC4MessageInsertOccupant);
-            m->Unreg(l, kSC4MessageRemoveOccupant);
-            m->Unreg(l, 0xab99a64b);
-            g_kb_b43cb0_006AFDA0->Drop(0xab99a64b);
-        }
-    }
-    return true;
+	if (isInitialized)
+	{
+		isInitialized = false;
+		if (!deadOccupants.empty())
+			occupantManager->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(deadOccupants));
+		cIGZCheatCodeManager *cheats = gCheatCodeManager_00B43CAC;
+		if (cheats)
+		{
+			cheats->RemoveNotification2(this, 0x95bdc9c);
+			cheats->UnregisterCheatCode(0x95bdc9c);
+		}
+		if (blockingFilter)
+		{
+			blockingFilter->Release();
+			blockingFilter = 0;
+		}
+		if (lotManager)
+		{
+			lotManager->Release();
+			lotManager = 0;
+		}
+		if (terrain)
+		{
+			terrain->Release();
+			terrain = 0;
+		}
+		if (occupantManager)
+		{
+			occupantManager->Release();
+			occupantManager = 0;
+		}
+		if (weatherSimulator)
+		{
+			weatherSimulator->Release();
+			weatherSimulator = 0;
+		}
+		if (simulator)
+		{
+			simulator->RemoveAgent(this);
+			simulator->Release();
+			simulator = 0;
+		}
+		cIGZMessageServer2 *messageServer = gMessageServer_00B43CCC;
+		if (messageServer)
+		{
+			messageServer->RemoveNotification(this, kSC4MessageCityObliterated);
+			messageServer->RemoveNotification(this, kSC4MessageCityEstablished);
+			messageServer->RemoveNotification(this, 0xc53d10aa);
+			messageServer->RemoveNotification(this, kSC4MessageTerrainHeightsChanged);
+			messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+			messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
+			messageServer->RemoveNotification(this, 0xab99a64b);
+			gCommandServer_00B43CB0->UnregisterCommand(0xab99a64b);
+		}
+	}
+	return true;
 }
 #pragma code_seg()
