@@ -12,7 +12,7 @@ void __cdecl G76C_00869E00(int a, int b, int c);
 void __cdecl G76D_0086F140(unsigned int a, void *p);
 void __cdecl G76E_0086F2F0();
 #pragma code_seg(".text$0086B400")
-void __cdecl G76F_0086B400(unsigned char f)
+void __cdecl SNDDRV_setfx(unsigned char f)
 {
 	G76A_00864D10();
 	if (f & 0x10) {

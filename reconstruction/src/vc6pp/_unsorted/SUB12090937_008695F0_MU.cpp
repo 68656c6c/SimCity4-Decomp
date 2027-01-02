@@ -14,7 +14,7 @@ void *FUN_0086e6c0_008695F0(void *q);
 void FUN_0086e690_008695F0(void *q, void *x);
 void FUN_008688b0_008695F0(void *p, int n);
 #pragma code_seg(".text$008695F0")
-unsigned FUN_008695f0_008695F0(unsigned h)
+unsigned SNDSTRM_purge(unsigned h)
 {
 	if (!g_b50a78_008695F0)
 		return -10;

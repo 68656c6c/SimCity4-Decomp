@@ -7,7 +7,7 @@ int FUN_0086c310_0086B490(int dev, int *it);
 void FUN_0086d840_0086B490(int b, int it);
 void FUN_0086d800_0086B490(int it, int b);
 #pragma code_seg(".text$0086B490")
-int FUN_0086b490_0086B490(int a, int b, unsigned char c)
+int SNDfxlevel(int a, int b, unsigned char c)
 {
 	if (!g_b50a78_0086B490)
 		return -10;

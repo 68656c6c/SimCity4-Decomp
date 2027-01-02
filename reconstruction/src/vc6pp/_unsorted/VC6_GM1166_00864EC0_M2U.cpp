@@ -11,7 +11,7 @@ void __cdecl F00865c10_00864EC0();
 void __cdecl F00868c20_00864EC0(void (__cdecl *f)());
 void __cdecl F00868b80_00864EC0(void *p);
 #pragma code_seg(".text$00864EC0")
-int __cdecl G138_00864EC0_00864EC0()
+int __cdecl SNDAEMSI_removesystem()
 {
 	if (DAT_00b50a78_00864EC0 == 0)
 		return -10;

@@ -64,7 +64,7 @@ void __cdecl FUN_0086cd90_0086CB80(Stream_0086CB80 *s);
 }
 
 #pragma code_seg(".text$0086CB80")
-int __cdecl FUN_0086cb80_0086CB80(Stream_0086CB80 *s, StreamOpen_0086CB80 *open)
+int __cdecl SFILTER_dsrvinit(Stream_0086CB80 *s, StreamOpen_0086CB80 *open)
 {
     s->iface = 0;
     s->iface3D = 0;

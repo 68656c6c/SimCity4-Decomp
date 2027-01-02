@@ -32,7 +32,7 @@ int __cdecl SNDAEMSI_createinstance_00865A00(ModuleBank_00865A00 *bank, Graph_00
 #pragma code_seg(".text$00865A00")
 // Starts, changes or stops (kind 0, 1, 2) every graph bound to an event. Returns 0 or more on success,
 // -8 if there was nothing to do, or the error of a graph instance that could not be created.
-int __cdecl FUN_00865a00_00865A00(int event, int kind, int handle)
+int __cdecl SNDAEMSI_stufftrigger(int event, int kind, int handle)
 {
     int result = -8;
     int status = 0;

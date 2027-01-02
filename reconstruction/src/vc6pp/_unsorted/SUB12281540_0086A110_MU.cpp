@@ -30,7 +30,7 @@ extern const GUID_0086A110 DAT_00ac274c_0086A110;
 void G199Rel_0086A220_0086A110();
 void __cdecl G199Zero_008688B0_0086A110(void *p, int n);
 #pragma code_seg(".text$0086A110")
-void G199C_0086A110(int arg)
+void SNDDRV_3dcreate(int arg)
 {
     BD_0086A110 bd;
     WF_0086A110 wf;

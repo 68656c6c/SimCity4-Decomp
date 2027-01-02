@@ -23,7 +23,7 @@ struct OutputBuffer_0086CD00 {
 };
 void __cdecl FUN_0086CD90_0086CD00(OutputBuffer_0086CD00 *out);
 #pragma code_seg(".text$0086CD00")
-int __cdecl G179_F_0086CD00(OutputBuffer_0086CD00 *out)
+int __cdecl SFILTER_dsrvplay(OutputBuffer_0086CD00 *out)
 {
 	unsigned long flags;
 	if (out->streaming) {

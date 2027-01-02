@@ -8,7 +8,7 @@ extern int g_b508f4, g_b508f8_0086AA10;
 void FUN_008687d0_0086AA10(int i);
 void FUN_0086e630_0086AA10();
 #pragma code_seg(".text$0086AA10")
-void FUN_0086aa10_0086AA10()
+void SNDDRV_dynamicserve()
 {
 	for (int i = g_b5093e_0086AA10; i < g_b50a80_0086AA10; i++) {
 		Ent_0086AA10 *e = &g_b50900_0086AA10[i];

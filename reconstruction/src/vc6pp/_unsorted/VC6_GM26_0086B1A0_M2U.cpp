@@ -8,7 +8,7 @@ extern int DAT_00b50908_0086B1A0;
 extern unsigned char DAT_00b508e8_0086B1A0;
 extern int DAT_00b508ec_0086B1A0[2];
 #pragma code_seg(".text$0086B1A0")
-int __cdecl g26Restore_0086B1A0(void)
+int __cdecl SNDPLATFORM_restore(void)
 {
 	g26A_0086B1A0();
 	g26B_0086B1A0();

@@ -6,7 +6,7 @@ int Mss_86c810_1735_0086D6E0(int h); // 0x86C810
 int FUN_0086c310_0086D6E0(int a, int *p);
 void FUN_00868840_0086D6E0(int h);
 #pragma code_seg(".text$0086D6E0")
-int FUN_0086d6e0_0086D6E0(int h, char v)
+int SNDCTRL_drylevel(int h, char v)
 {
     if (!DAT_00b50a78_0086D6E0)
         return -10;

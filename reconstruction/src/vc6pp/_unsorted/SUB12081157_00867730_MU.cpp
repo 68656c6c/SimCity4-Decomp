@@ -15,7 +15,7 @@ extern void *g_ae4, *g_ae8_00867730;
 extern unsigned char g_on_a78_00867730;
 }
 #pragma code_seg(".text$00867730")
-extern "C" int FUN_00867730_00867730()
+extern "C" int SNDSYS_restore()
 {
     int r;
     if (!SNDSYS_inited_00867730()) return -14;

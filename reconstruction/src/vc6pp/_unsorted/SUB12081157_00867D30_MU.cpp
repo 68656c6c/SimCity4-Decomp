@@ -4,7 +4,7 @@ struct Dr7_00867D30 { char pad_u3[0xb8]; int h; char pad_u4[0x20]; void (*fn)(in
 extern Ch7_00867D30 *g_b50ae4_00867D30;
 extern Dr7_00867D30 *g_b50900_00867D30;
 #pragma code_seg(".text$00867D30")
-unsigned long FUN_00867d30_00867D30(int i)
+unsigned long SNDPLATFORM_setpitch(int i)
 {
     Ch7_00867D30 *c = &g_b50ae4_00867D30[i];
     Dr7_00867D30 *d = &g_b50900_00867D30[i];

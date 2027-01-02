@@ -132,7 +132,7 @@ void __cdecl FUN_0086ea30_0086A260(int azimuth, int elevation, float *position);
 }
 #pragma code_seg(".text$0086A260")
 // Creates the DirectSound device, the primary buffer and the output buffers, and starts playing them.
-extern "C" int __cdecl FUN_0086a260(void)
+extern "C" int __cdecl SNDDX_start(void)
 {
     int result = -1;
     MixerSetup_0086A260 setup;

@@ -3,7 +3,7 @@
 extern unsigned short DAT_00b11b68_00873C00[];
 #pragma code_seg(".text$00873C00")
 // Reads one entry of a table of 16-bit values.
-unsigned int mssTableLookup_00873C00(int index)
+unsigned int SNDI_pantoazimuth(int index)
 {
     return DAT_00b11b68_00873C00[index];
 }

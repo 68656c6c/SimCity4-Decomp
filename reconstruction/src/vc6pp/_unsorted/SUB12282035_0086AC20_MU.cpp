@@ -62,7 +62,7 @@ void __cdecl FUN_0086aa10_0086AC20(void);
 }
 #pragma code_seg(".text$0086AC20")
 // Fills the DirectSound output buffers up to the lead ahead of the play position.
-extern "C" void __cdecl FUN_0086ac20(void)
+extern "C" void __cdecl SNDDX_serve(void)
 {
     unsigned long status;
     unsigned long locked;

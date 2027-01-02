@@ -9,7 +9,7 @@ extern unsigned g_b50958_00867B50;
 extern short g_b107f8_00867B50[];
 void FUN_0086bf20_00867B50(int ch, int s, float v);
 #pragma code_seg(".text$00867B50")
-void FUN_00867b50_00867B50(int i)
+void SNDPLATFORM_setvol(int i)
 {
 	V_00867B50 *v = &g_b50ae4_00867B50[i];
 	if (v->flags & 4) {

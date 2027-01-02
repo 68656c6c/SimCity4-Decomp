@@ -10,7 +10,7 @@ Node86_0086D4B0 *FUN_00868a60_0086D4B0(int);
 void FUN_0086f870_0086D4B0(Node86_0086D4B0 *);
 void FUN_008703b0_0086D4B0(Node86_0086D4B0 *, int, int);
 #pragma code_seg(".text$0086D4B0")
-unsigned int FUN_0086d4b0_0086D4B0(Dst86_0086D4B0 *d, Src86_0086D4B0 *s)
+unsigned int SFILTER_dynrvinit(Dst86_0086D4B0 *d, Src86_0086D4B0 *s)
 {
     Ent86_0086D4B0 *e;
     int id;

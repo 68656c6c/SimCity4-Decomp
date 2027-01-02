@@ -6,7 +6,7 @@
 extern unsigned DAT_00b50b44_00869380[6];
 #pragma code_seg(".text$00869380")
 // Adds the words together with carry, then increments the whole state. Returns the top word.
-unsigned FUN_00869380()
+unsigned iSNDrandom()
 {
     unsigned carry, sum;
     carry = (sum = DAT_00b50b44_00869380[5] + DAT_00b50b44_00869380[4]) < DAT_00b50b44_00869380[5] || sum < DAT_00b50b44_00869380[4];

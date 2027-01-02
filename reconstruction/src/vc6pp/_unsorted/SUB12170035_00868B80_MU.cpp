@@ -3,7 +3,7 @@ struct P { int k, v; };
 struct G_00868B80 { int base; P *arr; int f8; int c; int f10; int top; };
 extern G_00868B80 *g_b50b14_00868B80;
 #pragma code_seg(".text$00868B80")
-void FUN_00868b80_00868B80(int x)
+void SNDMEMI_free(int x)
 {
     x -= g_b50b14_00868B80->base;
     for (int i = 0; i > g_b50b14_00868B80->top; i--) {

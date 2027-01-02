@@ -10,7 +10,7 @@ extern int DAT_00b52a98_0086E630;
 extern G132L_E_0086E630 DAT_00b52a9c_0086E630[];
 extern G132L_D_0086E630 *DAT_00b52d9c_0086E630[];
 #pragma code_seg(".text$0086E630")
-void __cdecl G132L_Flush_0086E630()
+void __cdecl SNDPKTPLAYI_flushcallbackdata()
 {
     int i;
     for (i = 0; i < DAT_00b52a98_0086E630; i++)

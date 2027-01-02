@@ -14,7 +14,7 @@ extern unsigned char DAT_00b508e8_0086B0C0;
 extern int DAT_00b508ec_0086B0C0[2];
 extern int DAT_00b508f4_0086B0C0[2];
 #pragma code_seg(".text$0086B0C0")
-int __cdecl SNDSYS_init_0086B0C0(void)
+int __cdecl SNDPLATFORM_init(void)
 {
     int i, n;
     int* p;

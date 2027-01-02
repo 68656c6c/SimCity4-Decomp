@@ -5,7 +5,7 @@ int FUN_0086c810(int h);           /* 0x86C810 */
 int FUN_0086c310(int s, int *out); /* 0x86C310 */
 void FUN_008687d0(int v);          /* 0x8687D0 */
 #pragma code_seg(".text$00867CD0")
-int FUN_00867cd0(int h)
+int SNDstop(int h)
 {
     int s;
     if (!DAT_00b50a78)

@@ -5,7 +5,7 @@ struct G77_P_0086D5A0_0086D5A0 { short x; short id; };
 extern G77_Ch_0086D5A0_0086D5A0 *DAT_00b50900_0086D5A0;
 void __cdecl G77_Free_00868B80_0086D5A0(void *p);
 #pragma code_seg(".text$0086D5A0")
-void G77_Stop_0086D5A0_0086D5A0(G77_P_0086D5A0_0086D5A0 *p)
+void SFILTER_dynrvstop(G77_P_0086D5A0_0086D5A0 *p)
 {
     G77_Ch_0086D5A0_0086D5A0 *c = &DAT_00b50900_0086D5A0[p->id];
     if (c->head)

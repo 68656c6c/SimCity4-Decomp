@@ -8,7 +8,7 @@ void __cdecl G92A_00867AB0_00867AB0();
 void __cdecl G92B_00867AB0_00867AB0();
 void __cdecl G92C_00867AB0_00867AB0(int, int, int);
 #pragma code_seg(".text$00867AB0")
-int __cdecl G92M_00867AB0_00867AB0(unsigned a, char v)
+int __cdecl SNDfxmasterlevel(unsigned a, char v)
 {
     if (!DAT_00b50a78_00867AB0)
     {

@@ -65,7 +65,7 @@ void __cdecl OpDemux_00866440_008665A0(OpNodeV_008665A0 *n)
 }
 
 #pragma code_seg(".text$0086BE70")
-void __cdecl Destroy_0086BE70_008665A0(void *p)
+void __cdecl MIXI_stop(void *p)
 {
     Release_86BE90_008665A0(p);
     Imp_B52888_008665A0(p);

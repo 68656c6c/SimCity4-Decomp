@@ -6,7 +6,7 @@ struct V_00867E50 {
 extern V_00867E50 *g_b50ae4_00867E50;
 int FUN_00867d90_00867E50(int x);
 #pragma code_seg(".text$00867E50")
-void FUN_00867e50_00867E50(int i)
+void iSNDcalcpitch(int i)
 {
 	V_00867E50 *t = g_b50ae4_00867E50;
 	V_00867E50 *v = &t[i];

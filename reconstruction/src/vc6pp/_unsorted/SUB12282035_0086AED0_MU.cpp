@@ -12,7 +12,7 @@ void FUN_0086c220_0086AED0(char** buffers, int count);
 void FUN_0086e630_0086AED0();
 void FUN_0086a9a0_0086AED0();
 #pragma code_seg(".text$0086AED0")
-void FUN_0086aed0_0086AED0(char** out, int count)
+void SNDDRV_mixaudio(char** out, int count)
 {
     char* buffers[4];
     int i;

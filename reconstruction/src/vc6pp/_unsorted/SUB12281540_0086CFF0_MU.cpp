@@ -6,7 +6,7 @@ extern V_0086CFF0 *g_b50ae4_0086CFF0;
 extern unsigned short g_b5093a_0086CFF0;
 void FUN_0086bc60_0086CFF0(int ch, int b5, int on, int a, int f30, int b, int b4, int f14, int fc, int f10, int z0, int z1, int j);
 #pragma code_seg(".text$0086CFF0")
-unsigned FUN_0086cff0_0086CFF0(Out_0086CFF0 *out, In *in)
+unsigned SFILTER_sarvinit(Out_0086CFF0 *out, In *in)
 {
 	out->nch = in->nch;
 	out->f1c = (float)in->rate * 16.0f / (int)g_b5093a_0086CFF0;

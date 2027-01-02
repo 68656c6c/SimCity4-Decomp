@@ -16,7 +16,7 @@ int FUN_0086dc50_008691B0(char** pp, char* buf);
 int FUN_0086dc00_008691B0(char* buf);
 void FUN_0086b2d0_008691B0(char* buf, int code);
 #pragma code_seg(".text$008691B0")
-int FUN_008691b0_008691B0(int bank)
+int SNDbankremove(int bank)
 {
     char* pp;
     char buf[0xa0];
@@ -25,7 +25,7 @@ int FUN_008691b0_008691B0(int bank)
     if (bank == -1)
     {
         for (int i = 0; i < (int)(unsigned short)DAT_00b50938_008691B0; i++)
-            FUN_008691b0_008691B0(i);
+            SNDbankremove(i);
     }
     else
     {

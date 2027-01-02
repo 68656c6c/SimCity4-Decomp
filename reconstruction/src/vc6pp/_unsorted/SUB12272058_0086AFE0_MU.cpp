@@ -9,7 +9,7 @@ extern int DAT_00b51024_0086AFE0;        // lead measurements since the last und
 extern int DAT_00b51034_0086AFE0;        // wrap length
 #pragma code_seg(".text$0086AFE0")
 
-void G235_0086AFE0()
+void SNDDRV_checklatency()
 {
     unsigned now = DAT_00b50ffc_0086AFE0;
     if (now > 0x11000000)

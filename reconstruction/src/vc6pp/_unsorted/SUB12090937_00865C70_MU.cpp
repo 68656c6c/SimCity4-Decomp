@@ -13,7 +13,7 @@ struct Obj_00865C70 { char unknown_0x00[2]; signed char ver; char pad_0x3[0x10 -
 extern Obj_00865C70 **g_b508a4_00865C70;
 void FUN_00866cf0_00865C70(Ent_00865C70 *e, int a);
 #pragma code_seg(".text$00865C70")
-void FUN_00865c70_00865C70(int i, int j, int id)
+void SNDAEMSI_updatemodule(int i, int j, int id)
 {
 	Obj_00865C70 *o = g_b508a4_00865C70[i];
 	Ent_00865C70 *e;

@@ -7,7 +7,7 @@ struct Voice_00869450 { char unknown_0x00[0x10]; int f10, f14, f18, f1c, f20, f2
 void ABI_0086e280_00869450(int, Info*);
 void ABI_008695f0_00869450(int);
 #pragma code_seg(".text$00869450")
-void FUN_00869450_00869450(Voice_00869450* v)
+void SNDAEMSI_streamupdatestatus(Voice_00869450* v)
 {
     Info b = {0};
     Info a;

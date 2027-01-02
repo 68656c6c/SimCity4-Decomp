@@ -6,7 +6,7 @@ int FUN_0086c810_0086D9A0(int h);
 int FUN_0086c310_0086D9A0(int drv, int *it);
 int FUN_0086d970_0086D9A0(int i);
 #pragma code_seg(".text$0086D9A0")
-int FUN_0086d9a0_0086D9A0(int h)
+int SNDtimeremaining(int h)
 {
 	int best = -7;
 	if (!g_b50a78_0086D9A0)

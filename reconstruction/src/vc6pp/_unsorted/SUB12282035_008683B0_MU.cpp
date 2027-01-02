@@ -45,7 +45,7 @@ int __cdecl FUN_00869cd0_008683B0(int *hardwareBuffers, int *eaxAvailable);
 int __cdecl FUN_0086d610_008683B0(void);
 }
 #pragma code_seg(".text$008683B0")
-extern "C" int __cdecl FUN_008683b0(void)
+extern "C" int __cdecl SNDPLATFORM_outputcaps(void)
 {
     int eaxAvailable, hardwareBuffers;
     int result = FUN_00869cd0_008683B0(&hardwareBuffers, &eaxAvailable);

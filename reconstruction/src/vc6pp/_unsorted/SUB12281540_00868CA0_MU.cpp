@@ -48,7 +48,7 @@ __forceinline int clamp86_00868CA0(int v, int lo, int hi)
     return v;
 }
 #pragma code_seg(".text$00868CA0")
-void FUN_00868ca0_00868CA0(SndPlayer_00868CA0* p)
+void SNDAEMSI_updateplayerbank(SndPlayer_00868CA0* p)
 {
     SndBank_00868CA0* bank = p->bank;
     SndPrm_00868CA0* prm = p->prm;

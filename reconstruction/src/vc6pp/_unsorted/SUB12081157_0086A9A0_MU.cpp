@@ -6,7 +6,7 @@ extern short g_cnt_00b50a80_0086A9A0;
 extern unsigned char g_first_00b5093e_0086A9A0;
 unsigned ResetChannel_008687D0_008687D0_0086A9A0(int ch);
 #pragma code_seg(".text$0086A9A0")
-void FUN_0086a9a0_0086A9A0()
+void SNDDRV_staticserve()
 {
     if (++g_tick_00b52878_0086A9A0 & 3) return;
     for (int i = g_first_00b5093e_0086A9A0; i < g_cnt_00b50a80_0086A9A0; i++) {

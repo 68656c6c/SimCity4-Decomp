@@ -2,7 +2,7 @@
 struct P { unsigned char *p; unsigned st; unsigned data; unsigned char *dp; unsigned len; };
 unsigned FUN_008723a0_00870F90(unsigned char *p, unsigned n);
 #pragma code_seg(".text$00870F90")
-int FUN_00870f90_00870F90(P *s)
+int SNDI_gettag(P *s)
 {
     while (*s->p == 0xfc) s->p++;
     s->st = *s->p;

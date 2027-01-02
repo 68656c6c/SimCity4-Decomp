@@ -6,7 +6,7 @@ extern G67T_0086A860 *DAT_00b50fe0;
 void __cdecl G67Sub_0086A220();
 void __cdecl G67Sub_0086BB40();
 #pragma code_seg(".text$0086A860")
-int __cdecl G67F_0086A860()
+int __cdecl SNDDX_stop()
 {
 	G67Sub_0086A220();
 	if (DAT_00b50fe0) {

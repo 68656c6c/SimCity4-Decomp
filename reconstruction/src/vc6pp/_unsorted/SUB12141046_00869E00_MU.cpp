@@ -8,7 +8,7 @@ extern int DAT_00b52864, DAT_00b52868, DAT_00b5286c_00869E00;
 extern const char GUID_00ac274c_00869E00[];
 extern const float DAT_00ac26f4, DAT_00ac26f0_00869E00;
 #pragma code_seg(".text$00869E00")
-int FUN_00869e00_00869E00(int id, int a, int b)
+int SNDDX_fxinit(int id, int a, int b)
 {
     int type = 9;
     float v = 1.0f;

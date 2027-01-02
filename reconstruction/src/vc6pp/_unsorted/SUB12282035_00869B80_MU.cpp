@@ -65,7 +65,7 @@ int __cdecl FUN_008698d0_00869B80(void *source, int type, int start, int end, in
 
 #pragma code_seg(".text$00869B80")
 // Creates the DirectSound buffer of a slot and decodes the sample into it. Returns the slot index, 0 on failure.
-int __cdecl FUN_00869b80_00869B80(int index)
+int __cdecl SNDDX_createslot(int index)
 {
     SoundSlot_00869B80 *slot = &DAT_00b51038_00869B80[index];
     void *data = slot->data;

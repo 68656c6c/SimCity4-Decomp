@@ -2,7 +2,7 @@
 extern unsigned char DAT_00b108f8_00867D90[];
 extern unsigned char DAT_00b109f8_00867D90[];
 #pragma code_seg(".text$00867D90")
-int __cdecl G170C_00867D90_00867D90(int x)
+int __cdecl iSNDdetunetolinear(int x)
 {
 	int scale = 0x1000;
 	if (x >= 1200) {
