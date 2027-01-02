@@ -1,46 +1,41 @@
-struct TripNode { unsigned key; TripNode *prev; float cost; float est; char inQ, closed; unsigned char dir; };
-struct TripMap { TripNode *GetNode(unsigned key); };
-struct TripPQ { void UpdateNode(TripNode *n); void Push(TripNode *n); };
-struct cSC4PathFinder {
-    char unknown_0x00[0x14]; float hscale; char pad_0x18[0x70 - 0x18]; unsigned char flags; char pad_0x71[0xc8 - 0x71];
-    unsigned counts[9]; unsigned char blocked; char pad_0xed[0x114 - 0xed]; TripPQ pq; char pad_0x115[0x128 - 0x115]; TripMap map;
-    float Heuristic(unsigned a, unsigned b);
-    void AddTripNode(unsigned a1, unsigned a2, unsigned char a3, unsigned char dir, float c, TripNode *prev, float limit, char flag);
-};
+#include "cSC4PathFinder.h"
+
 #pragma code_seg(".text$006D8FA0")
-void cSC4PathFinder::AddTripNode(unsigned a1, unsigned a2, unsigned char a3, unsigned char dir, float c, TripNode *prev, float limit, char flag)
+// Adds the cell x, z to the search, reached from the node before, or gives its node the new way if that is cheaper.
+// With isOutside it is the cell outside the city beyond the entry edge of x, z.
+void cSC4PathFinder::AddTripNode(int32_t x, int32_t z, uint8_t entryEdge, uint8_t travelType, float cost, TripNode *previous, float limit, bool isOutside)
 {
-    if (blocked & (1 << dir)) return;
-    unsigned key = ((((unsigned)(unsigned char)prev->dir << 2 | a3) << 8 | dir) << 8 | (unsigned char)a1) << 8 | (unsigned char)a2;
-    if (flag) key |= 0x80000000;
-    if (prev->prev && prev->prev->key == key) return;
-    float cost = c + prev->cost;
-    if (!(flags & 1) && !(cost <= limit)) {
-        if (++counts[dir] > 0x40) blocked |= (unsigned char)(1 << dir);
-        return;
-    }
-    TripNode *n = map.GetNode(key);
-    char inQ = n->inQ;
-    if (inQ && cost >= n->cost) return;
-    if (n->closed && cost >= n->cost) return;
-    n->prev = prev;
-    n->closed = 0;
-    n->cost = cost;
-    n->est = Heuristic(a1, a2) * hscale + cost;
-    n->dir = a3;
-    if (inQ) {
-        pq.UpdateNode(n);
-        return;
-    }
-    pq.Push(n);
-    n->inQ = 1;
+	if (rejectedTypes & (1 << travelType))
+		return;
+	uint32_t key = ((((uint32_t)previous->entryEdge << 2 | entryEdge) << 8 | travelType) << 8 | (uint8_t)x) << 8 | (uint8_t)z;
+	if (isOutside)
+		key |= 0x80000000;
+	if (previous->previous && previous->previous->key == key)
+		return;
+	float newCost = cost + previous->cost;
+	if (!(tripFlags & kTripUnlimited) && !(newCost <= limit))
+	{
+		if (++rejectedNodes[travelType] > 0x40)
+			rejectedTypes |= (uint8_t)(1 << travelType);
+		return;
+	}
+	TripNode *node = nodes.GetNode(key);
+	bool isQueued = node->isQueued;
+	if (isQueued && newCost >= node->cost)
+		return;
+	if (node->isClosed && newCost >= node->cost)
+		return;
+	node->previous = previous;
+	node->isClosed = false;
+	node->cost = newCost;
+	node->score = EstimateCost(x, z) * heuristicWeight + newCost;
+	node->entryEdge = entryEdge;
+	if (isQueued)
+	{
+		queue.UpdateNode(node);
+		return;
+	}
+	queue.Push(node);
+	node->isQueued = true;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-

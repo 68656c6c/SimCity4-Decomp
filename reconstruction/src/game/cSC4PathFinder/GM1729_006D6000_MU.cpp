@@ -1,3 +1,13 @@
+#include "cSC4PathFinder.h"
+
 #pragma code_seg(".text$006D6000")
-unsigned char __cdecl F_006D6000(int a, int b, int c, int d) { if (c < a) return 0; if (c > a) return 2; bool g = d >= b; return g + g + 1; }
+uint8_t cSC4PathFinder::EdgeTo(int32_t x, int32_t z, int32_t toX, int32_t toZ)
+{
+	if (toX < x)
+		return 0;
+	if (toX > x)
+		return 2;
+	bool isSouth = toZ >= z;   // the sum has the bytes of the original, a conditional does not
+	return isSouth + isSouth + 1;
+}
 #pragma code_seg()

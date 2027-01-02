@@ -1,10 +1,10 @@
-struct G16Trav { char pad_u1[0x13]; unsigned char t; };
-struct G16PF { char unknown_0x00[0x10]; G16Trav *tr; unsigned char GetLastTravelType(); };
+#include "cSC4PathFinder.h"
+
 #pragma code_seg(".text$006D6EC0")
-unsigned char G16PF::GetLastTravelType()
+uint8_t cSC4PathFinder::GetLastTravelType() const
 {
-    if (tr)
-        return tr->t;
-    return 0;
+	if (lastNode)
+		return lastNode->travelType;
+	return 0;
 }
 #pragma code_seg()

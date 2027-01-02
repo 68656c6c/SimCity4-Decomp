@@ -4,95 +4,12 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cSC4TripData.h"
-#include "SC4Rect.h"
-
-struct tPathNode
-{
-	char pad_0x00[0x13];
-	uint8_t travelType;                             // +0x13
-};
-
-class cSC4PathFinder
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void SetFlag(int flags);               // +0x14
-	virtual void vfn_0x18();
-	virtual void ClearAllFlags();                           // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int FindPath();                         // +0x5c
-	virtual uint32_t GetTrafficArrived();               // +0x60
-	virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void GetEndCell(int *x, int *z);    // +0x6c
-	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual bool vfn_0x78();                        // true when no way back is needed
-	virtual void vfn_0x7c();
-	virtual void GetCompressedRoute(cRouteSteps *route, uint32_t *travelTypes);   // +0x80
-
-	char pad_0x04[0xc];
-	tPathNode *path;                                // +0x10
-	char pad_0x14[4];
-	SC4Rect<int32_t> goal;                                  // +0x18
-	SC4Rect<int32_t> start;                                 // +0x28
-	char pad_0x38[0x58 - 0x38];
-	int startX, startZ;                             // +0x58, the cell where the path begins
-	char pad_0x60[4];
-	uint16_t field_0x64;
-	uint16_t startTravelTypes;                      // +0x66
-	uint32_t field_0x68;
-	uint32_t travellers;                            // +0x6c
-	char pad_0x70[0x80 - 0x70];
-	int destinationType;                            // +0x80
-	char pad_0x84[0x90 - 0x84];
-	int field_0x90;
-	char pad_0x94[0xee - 0x94];
-	short parkingX, parkingZ;                       // +0xee, -2 when the cars are not parked
-	uint8_t parkingDirection;                       // +0xf2
-};
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 
 extern cISC4LotManager *gLotManager;                // 0xB43D08
 
-struct tTripSearch
-{
-	enum { kFindRoute = 0, kFindRouteAgain = 1, kFindReturnRoute = 2 };
-	char pad_0x00[0x48];
-	int state;                                      // +0x48
-	char field_0x4c;
-	bool needsReturnRoute;                          // +0x4d
-};
-struct tNeighborConnection
-{
-	uint16_t networkFlags;
-	uint16_t cityIndex;
-	float commuteCost;
-};
 const int kHighwayFlags = 0x1108;
-
-class cSC4TrafficSimulator
-{
-public:
-	int PerformPathSearch(tTripSearch *search, cSC4TripData *trip);
-private:
-	void ApplyRoute(const cRouteSteps *route, uint32_t travellers, SC4Rect<int32_t> destination, short toX, short toZ, int tripDirection, uint8_t wealth);   // 0x719910
-	tNeighborConnection *GetTrafficNeighborConnection(int x, int z);   // 0x70F970
-	void FindHighwayReturnTile(int *x, int *z, bool unknown);          // 0x70DD30
-
-	char pad_0x000[0x28];
-	int lastCellX, lastCellZ;                       // +0x28
-	char pad_0x030[0x88 - 0x30];
-	tNeighborConnection *westConnections; char pad_0x8c[8];
-	tNeighborConnection *northConnections; char pad_0x98[8];
-	tNeighborConnection *eastConnections; char pad_0xa4[8];
-	tNeighborConnection *southConnections; char pad_0xb0[0x18c - 0xb0];
-	SC4Rect<int32_t> cityRect;                              // +0x18c
-	char pad_0x19c[0x830 - 0x19c];
-	cSC4PathFinder *pathFinder;                     // +0x830
-	cSC4PathFinder *returnPathFinder;               // +0x834
-};
 
 class cISC4RegionalCity
 {
@@ -124,7 +41,7 @@ public:
 cIGZFrameWork *GetFrameWork();                      // 0x913D7A
 // integrated (0x70DD30); its body has to be visible to the path search below
 #pragma code_seg(".text$0070DD30")
-void cSC4TrafficSimulator::FindHighwayReturnTile(int *cellX, int *cellZ, bool flip)
+void cSC4TrafficSimulator::FindHighwayReturnTile(int32_t &cellX, int32_t &cellZ, bool flip)
 {
 	bool rightHand = true;
 	cISC4RegionalCity *city = GetFrameWork()->vfn_0x98(0);
@@ -132,140 +49,140 @@ void cSC4TrafficSimulator::FindHighwayReturnTile(int *cellX, int *cellZ, bool fl
 		rightHand = city->vfn_0x64() == 1;
 	if (flip)
 		rightHand = !rightHand;
-	int x = *cellX;
+	int32_t x = cellX;
 	if (rightHand)
 	{
 		if (x < 0)
-			++*cellZ;
+			++cellZ;
 		else if (x > lastCellX)
-			--*cellZ;
-		else if (*cellZ < 0)
-			*cellX = x - 1;
-		else if (*cellZ > lastCellZ)
-			*cellX = x + 1;
+			--cellZ;
+		else if (cellZ < 0)
+			cellX = x - 1;
+		else if (cellZ > lastCellZ)
+			cellX = x + 1;
 	}
 	else
 	{
 		if (x < 0)
-			--*cellZ;
+			--cellZ;
 		else if (x > lastCellX)
-			++*cellZ;
-		else if (*cellZ < 0)
-			*cellX = x + 1;
-		else if (*cellZ > lastCellZ)
-			*cellX = x - 1;
+			++cellZ;
+		else if (cellZ < 0)
+			cellX = x + 1;
+		else if (cellZ > lastCellZ)
+			cellX = x - 1;
 	}
 }
 #pragma code_seg()
 #pragma code_seg(".text$0071C6C0")
-int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, cSC4TripData *trip)
+cISC4PathFinder::FindPathResult cSC4TrafficSimulator::PerformPathSearch(StandardTripParams &params, cSC4TripData &trip)
 {
-	bool notApplied = (trip->flags >> 1) & 1;
+	bool notApplied = (trip.flags >> 1) & 1;
 	cSC4PathFinder *finder = pathFinder;
 	cSC4PathFinder *returnFinder = returnPathFinder;
-	int result;
-	if (search->state != tTripSearch::kFindReturnRoute)
+	cISC4PathFinder::FindPathResult result;
+	if (params.state != StandardTripParams::kFindReturnRoute)
 	{
 		result = finder->FindPath();
-		if (result == 2)
+		if (result == cISC4PathFinder::kPathOutOfTime)
 		{
-			search->state = tTripSearch::kFindRouteAgain;
-			return 2;
+			params.state = StandardTripParams::kFindRouteAgain;
+			return cISC4PathFinder::kPathOutOfTime;
 		}
-		if (result == 0)
+		if (result == cISC4PathFinder::kPathNotFound)
 		{
-			search->state = tTripSearch::kFindRoute;
-			return 0;
+			params.state = StandardTripParams::kFindRoute;
+			return cISC4PathFinder::kPathNotFound;
 		}
-		int destinationX, destinationZ;
-		finder->GetEndCell(&destinationX, &destinationZ);
-		trip->destinationX = destinationX;
-		trip->destinationZ = destinationZ;
-		if (!search->needsReturnRoute)
+		int32_t destinationX, destinationZ;
+		finder->GetEndCell(destinationX, destinationZ);
+		trip.destinationX = destinationX;
+		trip.destinationZ = destinationZ;
+		if (!params.needsReturnRoute)
 		{
-			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+			finder->GetCompressedRoute(trip.route, trip.travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->wealth);
-			search->state = tTripSearch::kFindRoute;
+				ApplyRoute(trip.route, finder->GetTrafficArrived(), finder->startRect, trip.destinationX, trip.destinationZ, cISC4PathFinder::kTrafficOneWay, trip.wealth);
+			params.state = StandardTripParams::kFindRoute;
 			return result;
 		}
-		if (finder->vfn_0x78())
+		if (finder->WasTripReversible())
 		{
-			trip->flags |= 1;
-			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+			trip.flags |= 1;
+			finder->GetCompressedRoute(trip.route, trip.travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->wealth);
-			search->state = tTripSearch::kFindRoute;
+				ApplyRoute(trip.route, finder->GetTrafficArrived(), finder->startRect, trip.destinationX, trip.destinationZ, cISC4PathFinder::kTrafficBothWays, trip.wealth);
+			params.state = StandardTripParams::kFindRoute;
 			return result;
 		}
-		trip->flags &= ~1;
-		if (cityRect.Contains(finder->startX, finder->startZ))
+		trip.flags &= ~1;
+		if (cityRect.Contains(finder->endCellX, finder->endCellZ))
 		{
 			cISC4LotManager *lotManager = gLotManager;
-			cISC4Lot *lot = lotManager->GetLot(finder->startX, finder->startZ, false);
+			cISC4Lot *lot = lotManager->GetLot(finder->endCellX, finder->endCellZ, false);
 			if (lot)
-				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(returnFinder->goal));
+				lot->GetBoundingRect(returnFinder->startRect);
 		}
 		else
 		{
-			int x = finder->startX;
-			int z = finder->startZ;
-			int travelType = finder->path->travelType;
+			int32_t x = finder->endCellX;
+			int32_t z = finder->endCellZ;
+			int travelType = finder->lastNode->travelType;
 			if ((travelType == 1 || travelType == 2) && (GetTrafficNeighborConnection(x, z)->networkFlags & kHighwayFlags))
-				FindHighwayReturnTile(&x, &z, false);
-			returnFinder->goal.left = x;
-			returnFinder->goal.top = z;
-			returnFinder->goal.right = x;
-			returnFinder->goal.bottom = z;
+				FindHighwayReturnTile(x, z, false);
+			returnFinder->startRect.left = x;
+			returnFinder->startRect.top = z;
+			returnFinder->startRect.right = x;
+			returnFinder->startRect.bottom = z;
 		}
-		if (cityRect.Contains(finder->goal.left, finder->goal.top))
-			returnFinder->start = finder->goal;
+		if (cityRect.Contains(finder->startRect.left, finder->startRect.top))
+			returnFinder->endRect = finder->startRect;
 		else
 		{
-			int x = finder->goal.left;
-			int z = finder->goal.top;
-			tNeighborConnection *connection = GetTrafficNeighborConnection(x, z);
+			int32_t x = finder->startRect.left;
+			int32_t z = finder->startRect.top;
+			TrafficNeighborConnection *connection = GetTrafficNeighborConnection(x, z);
 			if (connection && (connection->networkFlags & kHighwayFlags))
 			{
-				FindHighwayReturnTile(&x, &z, true);
-				returnFinder->start.left = x;
-				returnFinder->start.top = z;
-				returnFinder->start.right = x;
-				returnFinder->start.bottom = z;
+				FindHighwayReturnTile(x, z, true);
+				returnFinder->endRect.left = x;
+				returnFinder->endRect.top = z;
+				returnFinder->endRect.right = x;
+				returnFinder->endRect.bottom = z;
 			}
 			else
-				returnFinder->start = finder->goal;
+				returnFinder->endRect = finder->startRect;
 		}
 		returnFinder->ClearAllFlags();
-		returnFinder->SetFlag(1);
-		returnFinder->field_0x68 = finder->travellers;
-		returnFinder->destinationType = 3;
-		returnFinder->field_0x64 = finder->field_0x64;
-		returnFinder->startTravelTypes = 1 << finder->path->travelType;
-		returnFinder->field_0x90 = finder->field_0x90;
+		returnFinder->SetFlag(cISC4PathFinder::kTripUnlimited);
+		returnFinder->trafficDensity = finder->trafficArrived;
+		returnFinder->destinationFilter = cISC4PathFinder::kDestinationRect;
+		returnFinder->travelTypes = finder->travelTypes;
+		returnFinder->startTravelTypes = 1 << finder->lastNode->travelType;
+		returnFinder->startingCosts = finder->startingCosts;
 		if (finder->parkingX != -2)
 		{
 			returnFinder->parkingX = finder->parkingX;
 			returnFinder->parkingZ = finder->parkingZ;
-			returnFinder->parkingDirection = finder->parkingDirection;
-			returnFinder->SetFlag(8);
+			returnFinder->parkingEdge = finder->parkingEdge;
+			returnFinder->SetFlag(cISC4PathFinder::kTripUsesParking);
 		}
-		search->state = tTripSearch::kFindReturnRoute;
+		params.state = StandardTripParams::kFindReturnRoute;
 	}
 	result = returnFinder->FindPath();
-	if (result == 2)
-		return 2;
-	search->state = tTripSearch::kFindRoute;
-	if (result == 0)
-		return 0;
-	finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+	if (result == cISC4PathFinder::kPathOutOfTime)
+		return cISC4PathFinder::kPathOutOfTime;
+	params.state = StandardTripParams::kFindRoute;
+	if (result == cISC4PathFinder::kPathNotFound)
+		return cISC4PathFinder::kPathNotFound;
+	finder->GetCompressedRoute(trip.route, trip.travelTypes);
 	uint32_t returnTravelTypes;
-	returnFinder->GetCompressedRoute(&trip->returnRoute, &returnTravelTypes);
-	trip->travelTypes |= returnTravelTypes;
+	returnFinder->GetCompressedRoute(trip.returnRoute, returnTravelTypes);
+	trip.travelTypes |= returnTravelTypes;
 	if (!notApplied)
 	{
-		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->wealth);
-		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->wealth);
+		ApplyRoute(trip.route, finder->GetTrafficArrived(), finder->startRect, trip.destinationX, trip.destinationZ, cISC4PathFinder::kTrafficOneWay, trip.wealth);
+		ApplyRoute(trip.returnRoute, finder->GetTrafficArrived(), finder->startRect, trip.destinationX, trip.destinationZ, cISC4PathFinder::kTrafficReturn, trip.wealth);
 	}
 	return result;
 }

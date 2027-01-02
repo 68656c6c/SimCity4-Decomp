@@ -1,39 +1,11 @@
 // cSC4PathFinder::WasTripReversible: walks the path back from its last node and tests whether every step could
 // also be made in the other direction.
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 
-struct cPathNode
-{
-	char pad_0x00[4];
-	cPathNode *previous;
-	char pad_0x08[0xa];
-	uint8_t entrySide;	// +0x12
-	uint8_t type;		// +0x13
-	short x;
-	short z;
-};
-
-struct cTrafficCell
-{
-	// Expanded accessors: the binary zero-extends the entry side to pass it on and compares the four bits as a byte.
-	__forceinline bool HasConnection(uint8_t type, uint8_t from, int to) const { return (connections[type] & (1 << (from + to * 4))) != 0; }
-	__forceinline uint8_t GetTransfers(uint8_t type, uint8_t side) const { return (transfers[type] >> (side * 4)) & 0xf; }
-
-	uint16_t connections[9];
-	uint16_t transfers[13];	// +0x12, four bits per side
-	uint8_t flags;			// +0x2c
-	char pad_0x2d;
-};
-
-class cTrafficMap
-{
-public:
-	const cTrafficCell &Cell(int x, int z) const { return cells[(x << 8) | z]; }
-	char pad_0x00[0x58];
-	cTrafficCell *cells;
-};
+// Expanded accessors: the binary zero-extends the entry edge to pass it on and compares the four bits as a byte.
+__forceinline bool HasConnection(const cSC4TrafficSimulator::CellConnections &cell, uint8_t type, uint8_t from, int to) { return (cell.connections[type] & (1 << (from + to * 4))) != 0; }
+__forceinline uint8_t GetTransfers(const cSC4TrafficSimulator::CellConnections &cell, uint8_t type, uint8_t edge) { return (cell.transfers[type] >> (edge * 4)) & 0xf; }
 
 // Side through which the step leaves; expanded in the binary, which widens its uint8_t result (xor al,al; movzx edx,al).
 __forceinline uint8_t GetDirection(int fromX, int fromZ, int toX, int toZ)
@@ -45,51 +17,38 @@ __forceinline uint8_t GetDirection(int fromX, int fromZ, int toX, int toZ)
 	return fromZ >= toZ ? 3 : 1;
 }
 
-class cSC4PathFinder
-{
-public:
-	bool WasTripReversible();
-private:
-	bool IsInCity(int x, int z) const { return (uint32_t)x < mCellCountX && (uint32_t)z < mCellCountZ; }
-	char pad_0x00[0xc];
-	cTrafficMap *mMap;
-	cPathNode *mLastNode;
-	char pad_0x14[0xa4];
-	uint32_t mCellCountX;	// +0xb8
-	uint32_t mCellCountZ;
-};
 #pragma code_seg(".text$006D61E0")
 bool cSC4PathFinder::WasTripReversible()
 {
-	cPathNode *node = mLastNode;
+	TripNode *node = lastNode;
 	if (!node)
 		return true;
-	int lastType = node->type;
+	int lastType = node->travelType;
 	int lastDirection = -1;
 	while (node->previous)
 	{
-		uint8_t type = node->type;
-		cPathNode *previous = node->previous;
+		uint8_t type = node->travelType;
+		TripNode *previous = node->previous;
 		int x = node->x;
 		int z = node->z;
 		int previousX = previous->x;
 		int previousZ = previous->z;
-		uint8_t previousType = previous->type;
+		uint8_t previousType = previous->travelType;
 		if (IsInCity(x, z) && IsInCity(previousX, previousZ) && (x != previousX || z != previousZ))
 		{
-			const cTrafficCell &cell = mMap->Cell(x, z);
-			if (!(cell.flags & 2) || !(mMap->Cell(previousX, previousZ).flags & 2))
+			const cSC4TrafficSimulator::CellConnections &cell = trafficSimulator->GetCellConnections(x, z);
+			if (!(cell.flags & cSC4TrafficSimulator::CellConnections::kHasTunnel) || !(trafficSimulator->GetCellConnections(previousX, previousZ).flags & cSC4TrafficSimulator::CellConnections::kHasTunnel))
 			{
 				if (lastDirection != -1)
 				{
 					if (lastType != type)
 					{
-						if (cell.GetTransfers(type, lastDirection) == 0xf)
+						if (GetTransfers(cell, type, lastDirection) == 0xf)
 							return false;
 					}
 					else if (previousType == type)
 					{
-						if (!cell.HasConnection(type, node->entrySide, lastDirection))
+						if (!HasConnection(cell, type, node->entryEdge, lastDirection))
 							return false;
 					}
 				}

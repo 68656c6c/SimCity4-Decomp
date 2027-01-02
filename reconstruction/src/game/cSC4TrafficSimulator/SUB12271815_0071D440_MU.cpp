@@ -5,6 +5,8 @@
 #include "cISC4Lot.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
 __int64 ReadTimeStamp_0071D440();                                // rdtsc, expanded in the binary
 extern float gMillisecondsPerTick_0071D440;   // 0xB0A840
 struct cSliceHistory_0071D440
@@ -70,54 +72,37 @@ public:
 	bool expired;
 	cSliceHistory_0071D440 *history;
 };
-typedef std::list<cSC4TripData> tTripList_0071D440;
-struct TripSourcePtr_0071D440
+class cSC4LimitTimer
 {
-    cISC4TrafficSource *object;
-    TripSourcePtr_0071D440() : object(0) {}
-    TripSourcePtr_0071D440(const TripSourcePtr_0071D440 &other) : object(other.object) { if (object) object->AddRef(); }
-    ~TripSourcePtr_0071D440() { if (object) object->Release(); }
-    TripSourcePtr_0071D440 &operator=(const TripSourcePtr_0071D440 &other)
-    {
-        if (&other != this)
-        {
-            cISC4TrafficSource *old = object;
-            cISC4TrafficSource *source = other.object;
-            if (source != old)
-            {
-                if (source)
-                    source->AddRef();
-                object = source;
-                if (old)
-                    old->Release();
-            }
-        }
-        return *this;
-    }
-    cISC4TrafficSource **AsPPObj()
-    {
-        if (object)
-        {
-            cISC4TrafficSource *old = object;
-            object = 0;
-            old->Release();
-        }
-        return &object;
-    }
-    cISC4TrafficSource *operator->() const { return object; }
+public:
+	__int64 deadline;
 };
+typedef std::list<cSC4TripData> tTripList_0071D440;
+typedef cRZAutoRefCount<cISC4TrafficSource> TripSourcePtr;
+// The assignment from another pointer as the original has it: with a test for the same smart pointer first.
+inline void Assign(TripSourcePtr &to, const TripSourcePtr &from)
+{
+    if (&from != &to)
+        to = from.p;
+}
+inline cISC4TrafficSource **ReleaseAndGetAddress(TripSourcePtr &source)
+{
+    source.AsPPVoid();
+    return &source.p;
+}
 struct LotNode_0071D440 { LotNode_0071D440 *next, *previous; cISC4Lot *lot; };
 struct ConnectionNode_0071D440 { ConnectionNode_0071D440 *next, *previous; cISC4NeighborConnection *connection; };
 struct LotList_0071D440 { LotNode_0071D440 *head; };
 struct LotCursor_0071D440 { LotNode_0071D440 *node; LotList_0071D440 *list; };
-struct TripSourceIterator_0071D440
+class cSC4TrafficSimulator::TrafficSourceIterator
 {
+public:
     LotCursor_0071D440 *lots;
     ConnectionNode_0071D440 *connectionsEnd;
     ConnectionNode_0071D440 *connection;
     int state;
     // 0x7107F0, same bytes; visible because the binary knows that the address of the caller's smart pointer does not escape
-    bool GetNext(cISC4TrafficSource **source, short *x, short *z)
+    bool GetNext(cISC4TrafficSource **source, int16_t &x, int16_t &z)
     {
         if (state == 0)
         {
@@ -129,8 +114,8 @@ struct TripSourceIterator_0071D440
                 cISC4Lot *lot = node->lot;
                 int32_t cellX, cellZ;
                 lot->GetLocation(cellX, cellZ);
-                *x = (short)cellX;
-                *z = (short)cellZ;
+                x = (int16_t)cellX;
+                z = (int16_t)cellZ;
                 *source = lot->AsTrafficSource();
                 lot->AddRef();
                 return true;
@@ -142,8 +127,8 @@ struct TripSourceIterator_0071D440
             cISC4NeighborConnection *origin = connection->connection;
             int32_t cellX, cellZ;
             origin->GetConnectionCell(cellX, cellZ);
-            *x = (short)cellX;
-            *z = (short)cellZ;
+            x = (int16_t)cellX;
+            z = (int16_t)cellZ;
             *source = origin->AsTrafficSource();
             origin->AddRef();
             connection = connection->next;
@@ -152,92 +137,36 @@ struct TripSourceIterator_0071D440
         return false;
     }
 };
-struct cSC4PathFinder_0071D440
-{
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50();
-    virtual void SetMaxWorkTime(int milliseconds);
-    virtual void Reset();
-    virtual int PerformPathSearch();
-    virtual uint32_t GetTrafficArrived();
-    virtual float GetTripLength();
-};
-// TODO(layout): the trip search state inside the simulator, +0x83C.
-struct TripSearch_0071D440
-{
-    int x, z;
-    char pad_0x08[8];
-    TripSourcePtr_0071D440 source;    // +0x10
-    char pad_0x14[0x31];
-    bool field_0x45;
-    char pad_0x46[2];
-    int state;               // +0x48
-};
-class cSC4TrafficSimulator_0071D440
-{
-public:
-    bool WorkOnFullTrips(const __int64 &deadline);
-    void CompleteTripSourceCalculations(cISC4TrafficSource *source);             // 0x70F0A0
-    void SetupTrip(TripSearch_0071D440 *search, cSC4TripData *trip);    // 0x70EC40
-    int PerformPathSearch(TripSearch_0071D440 *search, cSC4TripData *trip);      // 0x71C6C0
-
-    char pad_0x000[0x424];
-    // TODO(layout): two three-word vectors that are swapped when the sources run out
-    std::vector<int> vector_0x424;
-    std::vector<int> vector_0x430;
-    char pad_0x43c[0x830 - 0x43c];
-    cSC4PathFinder_0071D440 *finder;             // +0x830
-    cSC4PathFinder_0071D440 *otherFinder;        // +0x834
-    bool needNextSource;            // +0x838
-    TripSearch_0071D440 search;              // +0x83C
-    bool resetFinders;              // +0x888
-    int searchBudget;               // +0x88C
-    char pad_0x890[0x908 - 0x890];
-    TripSourceIterator_0071D440 *sources;    // +0x908
-    short sourceX, sourceZ;         // +0x90C
-    char pad_0x910[4];
-    int tripsSearched;              // +0x914
-    char pad_0x918[4];
-    int field_0x91c;
-    char pad_0x920[0x944 - 0x920];
-    int field_0x944;
-    char pad_0x948[0x96c - 0x948];
-    int field_0x96c;
-};
 #pragma code_seg(".text$0071D440")
-bool cSC4TrafficSimulator_0071D440::WorkOnFullTrips(const __int64 &deadline)
+bool cSC4TrafficSimulator::WorkOnFullTrips(const cSC4LimitTimer &timer)
 {
     static cSliceHistory_0071D440 history;
-    cTimeSlice_0071D440 budget(deadline, history);
-    TripSourcePtr_0071D440 next;
+    cTimeSlice_0071D440 budget(timer.deadline, history);
+    TripSourcePtr next;
     while (budget.Step() && !budget.expired)
     {
-        if (needNextSource)
+        if (needsNextSource)
         {
-            short x, z;
-            if (!sources->GetNext(next.AsPPObj(), &x, &z))
+            int16_t x, z;
+            if (!sourceIterator->GetNext(ReleaseAndGetAddress(next), x, z))
             {
-                vector_0x424.swap(vector_0x430);
+                field_0x424.swap(field_0x430);
                 return true;
             }
-            sourceX = search.x = x;
-            sourceZ = search.z = z;
-            search.source = next;
-            needNextSource = false;
-            search.field_0x45 = false;
+            sourceX = tripParams.x = x;
+            sourceZ = tripParams.z = z;
+            Assign(tripParams.source, next);
+            needsNextSource = false;
+            tripParams.keepsNodes = false;
         }
-        if (resetFinders)
+        if (tripParams.resetsPathFinders)
         {
-            finder->Reset();
-            otherFinder->Reset();
-            search.state = 0;
-            resetFinders = false;
+            pathFinder->Reset();
+            returnPathFinder->Reset();
+            tripParams.state = StandardTripParams::kFindRoute;
+            tripParams.resetsPathFinders = false;
         }
-        TripSourcePtr_0071D440 source(search.source);
+        TripSourcePtr source(tripParams.source);
         tTripList_0071D440::iterator it = source->GetTripDataList()->begin();
         tTripList_0071D440::iterator end = source->GetTripDataList()->end();
         while (it != end)
@@ -247,20 +176,20 @@ bool cSC4TrafficSimulator_0071D440::WorkOnFullTrips(const __int64 &deadline)
             cSC4TripData &trip = *it;
             if (trip.state == 0)
             {
-                if (search.state == 0)
-                    SetupTrip(&search, &trip);
-                searchBudget = budget.MillisecondsLeft();
-                finder->SetMaxWorkTime(searchBudget);
-                otherFinder->SetMaxWorkTime(searchBudget);
-                int result = PerformPathSearch(&search, &trip);
-                if (result == 2)
+                if (tripParams.state == StandardTripParams::kFindRoute)
+                    SetupTrip(tripParams, trip);
+                tripParams.maxWorkTime = budget.MillisecondsLeft();
+                pathFinder->SetMaxWorkTime(tripParams.maxWorkTime);
+                returnPathFinder->SetMaxWorkTime(tripParams.maxWorkTime);
+                cISC4PathFinder::FindPathResult result = PerformPathSearch(tripParams, trip);
+                if (result == cISC4PathFinder::kPathOutOfTime)
                     return false;
                 ++tripsSearched;
-                if (result == 1)
+                if (result == cISC4PathFinder::kPathFound)
                 {
                     trip.state = 3;
-                    trip.cost = finder->GetTripLength();
-                    uint32_t arrived = finder->GetTrafficArrived();
+                    trip.cost = pathFinder->GetTripLength();
+                    uint32_t arrived = pathFinder->GetTrafficArrived();
                     if (arrived < trip.travellers)
                     {
                         tTripList_0071D440::iterator position = it;
@@ -273,23 +202,23 @@ bool cSC4TrafficSimulator_0071D440::WorkOnFullTrips(const __int64 &deadline)
                         ++field_0x944;
                         ++field_0x91c;
                         ++field_0x96c;
-                        search.field_0x45 = true;
+                        tripParams.keepsNodes = true;
                     }
                     else
-                        search.field_0x45 = false;
+                        tripParams.keepsNodes = false;
                 }
                 else
                 {
                     trip.state = 5;
-                    search.field_0x45 = false;
+                    tripParams.keepsNodes = false;
                 }
             }
             ++it;
         }
         if (it == end)
         {
-            needNextSource = true;
-            CompleteTripSourceCalculations(search.source.object);
+            needsNextSource = true;
+            CompleteTripSourceCalculations(tripParams.source.p);
         }
     }
     return false;

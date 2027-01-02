@@ -2,7 +2,13 @@
 #include "cISC4Lot.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
-struct TimeArg_0071D020 { __int64 deadline; };
+#include "cSC4PathFinder.h"
+#include "cSC4TrafficSimulator.h"
+class cSC4LimitTimer
+{
+public:
+	__int64 deadline;
+};
 __int64 ReadTimeStamp_0071D020();
 extern float gMillisecondsPerTick_0071D020;   // 0xB0A840
 struct TimeSlice_0071D020
@@ -18,7 +24,7 @@ struct Budget_0071D020
     unsigned step;
     bool expired;
     TimeSlice_0071D020 *slice;
-    Budget_0071D020(const TimeArg_0071D020 &arg, TimeSlice_0071D020 *s) : deadline(arg.deadline), count(0), step(s->step), expired(false), slice(s) {}
+    Budget_0071D020(const cSC4LimitTimer &arg, TimeSlice_0071D020 *s) : deadline(arg.deadline), count(0), step(s->step), expired(false), slice(s) {}
     ~Budget_0071D020()   // 0x68B960
     {
         int chunks = count >> 10;
@@ -57,54 +63,32 @@ struct Budget_0071D020
     bool Tick() { count += step; return (count & 0x3ff) == 0 && OutOfTime_0071D020(); }
 };
 typedef std::list<cSC4TripData> TripList_0071D020;
-struct TripSourcePtr_0071D020
+typedef cRZAutoRefCount<cISC4TrafficSource> TripSourcePtr;
+// The assignment from another pointer as the original has it: with a test for the same smart pointer first.
+inline void Assign(TripSourcePtr &to, const TripSourcePtr &from)
 {
-    cISC4TrafficSource *object;
-    TripSourcePtr_0071D020() : object(0) {}
-    TripSourcePtr_0071D020(const TripSourcePtr_0071D020 &other) : object(other.object) { if (object) object->AddRef(); }
-    ~TripSourcePtr_0071D020() { if (object) object->Release(); }
-    TripSourcePtr_0071D020 &operator=(const TripSourcePtr_0071D020 &other)
-    {
-        if (&other != this)
-        {
-            cISC4TrafficSource *old = object;
-            cISC4TrafficSource *source = other.object;
-            if (source != old)
-            {
-                if (source)
-                    source->AddRef();
-                object = source;
-                if (old)
-                    old->Release();
-            }
-        }
-        return *this;
-    }
-    cISC4TrafficSource **AsPPObj()
-    {
-        if (object)
-        {
-            cISC4TrafficSource *old = object;
-            object = 0;
-            old->Release();
-        }
-        return &object;
-    }
-    cISC4TrafficSource *operator->() const { return object; }
-};
+    if (&from != &to)
+        to = from.p;
+}
+inline cISC4TrafficSource **ReleaseAndGetAddress(TripSourcePtr &source)
+{
+    source.AsPPVoid();
+    return &source.p;
+}
 struct LotNode_0071D020 { LotNode_0071D020 *next, *previous; cISC4Lot *lot; };
 struct ConnectionNode_0071D020 { ConnectionNode_0071D020 *next, *previous; cISC4NeighborConnection *connection; };
 struct LotList_0071D020 { LotNode_0071D020 *head; };
 struct LotCursor_0071D020 { LotNode_0071D020 *node; LotList_0071D020 *list; };
-struct TripSourceIterator_0071D020
+class cSC4TrafficSimulator::TrafficSourceIterator
 {
+public:
     LotCursor_0071D020 *lots;
     ConnectionNode_0071D020 *connectionsEnd;
     ConnectionNode_0071D020 *connection;
     int state;
     // codegen-only: noinline copy of 0x7107F0 (logic from its integrated source, not byte-verified here), visible so cl
     // knows that the address of the caller's smart pointer does not escape
-    __declspec(noinline) bool GetNext(cISC4TrafficSource **source, short *x, short *z)
+    __declspec(noinline) bool GetNext(cISC4TrafficSource **source, int16_t &x, int16_t &z)
     {
         int32_t cellX, cellZ;
         if (state == 0)
@@ -116,8 +100,8 @@ struct TripSourceIterator_0071D020
                 cursor->node = node->next;
                 cISC4Lot *lot = node->lot;
                 lot->GetLocation(cellX, cellZ);
-                *x = (short)cellX;
-                *z = (short)cellZ;
+                x = (int16_t)cellX;
+                z = (int16_t)cellZ;
                 *source = lot->AsTrafficSource();
                 lot->AddRef();
                 return true;
@@ -128,8 +112,8 @@ struct TripSourceIterator_0071D020
         {
             cISC4NeighborConnection *origin = connection->connection;
             origin->GetConnectionCell(cellX, cellZ);
-            *x = (short)cellX;
-            *z = (short)cellZ;
+            x = (int16_t)cellX;
+            z = (int16_t)cellZ;
             *source = origin->AsTrafficSource();
             origin->AddRef();
             connection = connection->next;
@@ -138,83 +122,33 @@ struct TripSourceIterator_0071D020
         return false;
     }
 };
-struct PathFinder_0071D020
-{
-    virtual void vfn_0x00_0071D020(); virtual void vfn_0x04_0071D020(); virtual void vfn_0x08_0071D020(); virtual void vfn_0x0c_0071D020();
-    virtual void vfn_0x10_0071D020(); virtual void vfn_0x14_0071D020(); virtual void vfn_0x18_0071D020(); virtual void vfn_0x1c_0071D020();
-    virtual void vfn_0x20_0071D020(); virtual void vfn_0x24_0071D020(); virtual void vfn_0x28_0071D020(); virtual void vfn_0x2c_0071D020();
-    virtual void vfn_0x30_0071D020(); virtual void vfn_0x34_0071D020(); virtual void vfn_0x38_0071D020(); virtual void vfn_0x3c_0071D020();
-    virtual void vfn_0x40_0071D020(); virtual void vfn_0x44_0071D020(); virtual void vfn_0x48_0071D020(); virtual void vfn_0x4c_0071D020();
-    virtual void vfn_0x50_0071D020(); virtual void vfn_0x54_0071D020();
-    virtual void Reset();
-    virtual int vfn_0x5c_0071D020(); virtual void vfn_0x60_0071D020();
-    virtual float GetCost();
-};
-// TODO(layout): the trip search state inside the simulator, +0x83C.
-struct TripSearch_0071D020
-{
-    int x, z;
-    char pad_0x08[8];
-    TripSourcePtr_0071D020 source;    // +0x10
-    char pad_0x14[0x31];
-    bool field_0x45;
-    char pad_0x46[2];
-    int state;               // +0x48
-};
-class cSC4TrafficSimulator_0071D020
-{
-public:
-    bool WorkOnReRouteTrips(TimeArg_0071D020 *limit);
-    bool HasCapacity_0071D020(cSC4TripData *trip);                      // 0x7136B0
-    void SetupTrip_0071D020(TripSearch_0071D020 *search, cSC4TripData *trip);    // 0x70EC40
-    int FindPath_0071D020(TripSearch_0071D020 *search, cSC4TripData *trip);      // 0x71C6C0
-
-    char pad_0x000[0x830];
-    PathFinder_0071D020 *finder;             // +0x830
-    PathFinder_0071D020 *otherFinder;        // +0x834
-    bool needNextSource;            // +0x838
-    TripSearch_0071D020 search;              // +0x83C
-    bool resetFinders;              // +0x888
-    int searchBudget;               // +0x88C
-    char pad_0x890[0x908 - 0x890];
-    TripSourceIterator_0071D020 *sources;    // +0x908
-    short sourceX, sourceZ;         // +0x90C
-    char pad_0x910[4];
-    int tripsSearched;              // +0x914
-    char pad_0x918[0x944 - 0x918];
-    int tripsWithoutCapacity;       // +0x944
-    char pad_0x948[4];
-    int tripsRouted;                // +0x94C
-    char pad_0x950[8];
-    int tripsRejected;              // +0x958
-};
 #pragma code_seg(".text$0071D020")
-bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
+bool cSC4TrafficSimulator::WorkOnReRouteTrips(const cSC4LimitTimer &timer)
 {
     static TimeSlice_0071D020 slice;
-    Budget_0071D020 budget_0071D020(*limit, &slice);
-    TripSourcePtr_0071D020 next;
+    Budget_0071D020 budget_0071D020(timer, &slice);
+    TripSourcePtr next;
     while (!budget_0071D020.Tick() && !budget_0071D020.expired)
     {
-        if (needNextSource)
+        if (needsNextSource)
         {
-            short x, z;
-            if (!sources->GetNext(next.AsPPObj(), &x, &z))
+            int16_t x, z;
+            if (!sourceIterator->GetNext(ReleaseAndGetAddress(next), x, z))
                 return true;
-            sourceX = search.x = x;
-            sourceZ = search.z = z;
-            search.source = next;
-            needNextSource = false;
-            search.field_0x45 = false;
+            sourceX = tripParams.x = x;
+            sourceZ = tripParams.z = z;
+            Assign(tripParams.source, next);
+            needsNextSource = false;
+            tripParams.keepsNodes = false;
         }
-        if (resetFinders)
+        if (tripParams.resetsPathFinders)
         {
-            finder->Reset();
-            otherFinder->Reset();
-            search.state = 0;
-            resetFinders = false;
+            pathFinder->Reset();
+            returnPathFinder->Reset();
+            tripParams.state = StandardTripParams::kFindRoute;
+            tripParams.resetsPathFinders = false;
         }
-        TripSourcePtr_0071D020 source(search.source);
+        TripSourcePtr source(tripParams.source);
         TripList_0071D020::iterator it = source->GetTripDataList()->begin();
         TripList_0071D020::iterator end = source->GetTripDataList()->end();
         while (it != end)
@@ -227,29 +161,29 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
             cSC4TripData &trip = *it;
             if (trip.state == 1)
             {
-                if (search.state == 0)
+                if (tripParams.state == StandardTripParams::kFindRoute)
                 {
-                    if (!HasCapacity_0071D020(&trip))
+                    if (!CapacityStillAvailable(trip))
                     {
                         trip.state = 0;
+                        ++field_0x944;
                         ++tripsWithoutCapacity;
-                        ++tripsRejected;
                     }
                     else
-                        SetupTrip_0071D020(&search, &trip);
+                        SetupTrip(tripParams, trip);
                 }
                 if (trip.state == 1)
                 {
-                    searchBudget = budget_0071D020.MillisecondsLeft();
-                    int result = FindPath_0071D020(&search, &trip);
-                    if (result == 2)
+                    tripParams.maxWorkTime = budget_0071D020.MillisecondsLeft();
+                    cISC4PathFinder::FindPathResult result = PerformPathSearch(tripParams, trip);
+                    if (result == cISC4PathFinder::kPathOutOfTime)
                         return false;
                     ++tripsSearched;
-                    if (result == 1)
+                    if (result == cISC4PathFinder::kPathFound)
                     {
                         trip.state = 3;
-                        trip.cost = finder->GetCost();
-                        ++tripsRouted;
+                        trip.cost = pathFinder->GetTripLength();
+                        ++tripsRerouted;
                     }
                     else
                         trip.state = 5;
@@ -277,7 +211,7 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
                     }
                 }
             }
-            needNextSource = true;
+            needsNextSource = true;
         }
     }
     return false;

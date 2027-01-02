@@ -1,19 +1,21 @@
-struct G17N { int a, b, c; float pri; int d[4]; unsigned idx; };
-struct G17PQ { G17N **arr; void Update(G17N *n); };
+#include "cSC4PathFinder.h"
+
 #pragma code_seg(".text$006D6460")
-void G17PQ::Update(G17N *n)
+void cSC4PathFinder::TripNodePriorityQueue::UpdateNode(TripNode *node)
 {
-    unsigned i = n->idx;
-    unsigned p = i >> 1;
-    while (p > 0) {
-        G17N *par = arr[p];
-        if (!(par->pri > n->pri)) break;
-        arr[i] = par;
-        arr[i]->idx = i;
-        i = p;
-        p >>= 1;
-    }
-    arr[i] = n;
-    arr[i]->idx = i;
+	uint32_t index = node->queueIndex;
+	uint32_t parentIndex = index >> 1;
+	while (parentIndex > 0)
+	{
+		TripNode *parent = nodes[parentIndex];
+		if (!(parent->score > node->score))
+			break;
+		nodes[index] = parent;
+		nodes[index]->queueIndex = index;
+		index = parentIndex;
+		parentIndex >>= 1;
+	}
+	nodes[index] = node;
+	nodes[index]->queueIndex = index;
 }
 #pragma code_seg()

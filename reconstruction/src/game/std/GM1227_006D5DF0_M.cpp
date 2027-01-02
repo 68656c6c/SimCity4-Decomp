@@ -1,162 +1,18 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-void  FUN_006d5df0(int arg1, unsigned char *arg2, ushort *arg3, ushort *arg4);
-extern unsigned char DAT_00ab20d8;
-extern unsigned char DAT_00ab20e8;
+#include "cSC4PathFinder.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+extern int DAT_00ab20d8[4];   // step in x over each edge
+extern int DAT_00ab20e8[4];   // step in z
 
 #pragma code_seg(".text$006D5DF0")
-void  FUN_006d5df0(int arg1, unsigned char *arg2, ushort *arg3, ushort *arg4)
+void cSC4PathFinder::ParseTripLocation(uint32_t key, uint8_t &travelType, int16_t &x, int16_t &z)
 {
-  byte b1;
-  
-  *arg2 = (char)((uint)arg1 >> 0x10);
-  *arg3 = (ushort)(((uint)arg1 & 0xff00) >> 8);
-  *arg4 = (ushort)arg1 & 0xff;
-  if (arg1 & 0x80000000) {
-    b1 = (byte)((uint)arg1 >> 0x18) & 3;
-    *arg3 = *arg3 + *(short *)((int *)&DAT_00ab20d8 + b1);
-    *arg4 = *arg4 + *(short *)((int *)&DAT_00ab20e8 + b1);
-  }
-  return;
+	travelType = (uint8_t)(key >> 16);
+	x = (key & 0xff00) >> 8;
+	z = (uint16_t)key & 0xff;
+	if (key & 0x80000000)
+	{
+		uint8_t edge = (uint8_t)(key >> 24) & 3;
+		x += DAT_00ab20d8[edge];
+		z += DAT_00ab20e8[edge];
+	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

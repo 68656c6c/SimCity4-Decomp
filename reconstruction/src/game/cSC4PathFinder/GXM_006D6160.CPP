@@ -1,13 +1,10 @@
-extern const float DAT_00a81054;
-struct G65C_006D6160 {
-    char unknown_0x00[0x38]; int x0, y0, x1, y1; char unknown_0x48[0xc4]; int *tx; int *ty;
-    float Get(int x, int y);
-};
+#include "cSC4PathFinder.h"
+
 #pragma code_seg(".text$006D6160")
-float G65C_006D6160::Get(int x, int y)
+float cSC4PathFinder::EstimateCost(int32_t x, int32_t z)
 {
-    if (x >= x0 && y >= y0 && x <= x1 && y <= y1)
-        return DAT_00a81054;
-    return (float)(tx[x] + ty[y]);
+	if (nearStartRect.Contains(x, z))
+		return 0.0f;
+	return (float)(distanceX[x] + distanceZ[z]);
 }
 #pragma code_seg()

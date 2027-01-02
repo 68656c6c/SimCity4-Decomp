@@ -1,35 +1,46 @@
-struct N_6D63_006D6380 { char p[0xc]; float key; char p2[0x20 - 0x10]; unsigned idx; };
-struct Q_6D63_006D6380 { N_6D63_006D6380** a; int p4, p8; unsigned n; N_6D63_006D6380* Pop();
-  __forceinline void Sift_006D6380(unsigned i) {
-    for (;;) { if (i >= n) return;
-        unsigned c = i * 2;
-        unsigned best = i;
-        if (c > n) return;
-        N_6D63_006D6380** arr = a;
-        N_6D63_006D6380* cur = arr[i];
-        if (arr[c]->key < cur->key) best = c;
-        c++;
-        if (c <= n && arr[c]->key < arr[best]->key) best = c;
-        if (best == i) return;
-        arr[i] = arr[best];
-        a[i]->idx = i;
-        a[best] = cur;
-        a[best]->idx = best;
-        i = best;
-    }
-  }
-};
-#pragma code_seg(".text$006D6380")
-N_6D63_006D6380* Q_6D63_006D6380::Pop()
+#include "cSC4PathFinder.h"
+
+// Moves a node down until none of its two children has a lower score. __forceinline: the original has it expanded.
+__forceinline void SiftDown_006D6380(cSC4PathFinder::TripNodePriorityQueue &queue, uint32_t index)
 {
-    N_6D63_006D6380* top = a[1];
-    if (n == 1) { n = 0; }
-    else {
-    a[1] = a[n];
-    a[1]->idx = 1;
-    n--;
-    Sift_006D6380(1);
-    }
-    return top;
+	for (;;)
+	{
+		if (index >= queue.count)
+			return;
+		uint32_t child = index * 2;
+		uint32_t lowest = index;
+		if (child > queue.count)
+			return;
+		cSC4PathFinder::TripNode **nodes = &queue.nodes[0];
+		cSC4PathFinder::TripNode *node = nodes[index];
+		if (nodes[child]->score < node->score)
+			lowest = child;
+		child++;
+		if (child <= queue.count && nodes[child]->score < nodes[lowest]->score)
+			lowest = child;
+		if (lowest == index)
+			return;
+		nodes[index] = nodes[lowest];
+		queue.nodes[index]->queueIndex = index;
+		queue.nodes[lowest] = node;
+		queue.nodes[lowest]->queueIndex = lowest;
+		index = lowest;
+	}
+}
+
+#pragma code_seg(".text$006D6380")
+cSC4PathFinder::TripNode *cSC4PathFinder::TripNodePriorityQueue::Pop()
+{
+	TripNode *first = nodes[1];
+	if (count == 1)
+		count = 0;
+	else
+	{
+		nodes[1] = nodes[count];
+		nodes[1]->queueIndex = 1;
+		count--;
+		SiftDown_006D6380(*this, 1);
+	}
+	return first;
 }
 #pragma code_seg()
