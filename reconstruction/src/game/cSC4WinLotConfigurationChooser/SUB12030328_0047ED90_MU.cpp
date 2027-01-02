@@ -29,7 +29,7 @@ struct IObj_0047ED90 {
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
     virtual char s27(void *); };
 struct Info { uint id; char k[0xc]; cRZString path; IObj_0047ED90 *obj; Info(); int _pad_prm[1]; };
-char __cdecl FUN_0047bad0_0047ED90(uint, Info *);
+char __cdecl GetIdentityInfoForLotConfigurationType(uint, Info *);
 char __cdecl FUN_00919e96_0047ED90(cRZString *);
 char __cdecl FUN_0091ac34_0047ED90(cRZString *);
 struct IMgr_0047ED90 {
@@ -57,7 +57,7 @@ void Chooser_0047ED90::DoRequestDeleteLotConfiguration()
     Info info;
     {
         uint type = FUN_0049a7f0_0047ED90();
-        if (FUN_0047bad0_0047ED90(type, &info))
+        if (GetIdentityInfoForLotConfigurationType(type, &info))
         {
             int answer = m4->MB(cRZString("Are you sure you want to delete the selected item?"), cRZString("Are you sure"), 1, 1, 0);
             if (answer == 0x5301814a)

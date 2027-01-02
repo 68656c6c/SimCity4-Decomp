@@ -4,7 +4,7 @@
 class SC4ViewUtilities
 {
 public:
-	void FUN_007f66a0(int *zoom, int *rotation);   // GetZoomAndRotation
+	void GetZoomAndRotation(int *zoom, int *rotation);
 };
 
 extern SC4ViewUtilities *DAT_00b43dd8_0050E8B0;
@@ -43,7 +43,7 @@ bool cSC4Automaton::LoadModels()
 			instance->SetOwner(owner);
 			instance->SetProperties(3);
 			int rotation;
-			DAT_00b43dd8_0050E8B0->FUN_007f66a0(&zoom, &rotation);
+			DAT_00b43dd8_0050E8B0->GetZoomAndRotation(&zoom, &rotation);
 			model->SetZoomAndRotation(zoom, rotation);
 			loaded = true;
 		}

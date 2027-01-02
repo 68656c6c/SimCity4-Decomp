@@ -17,7 +17,7 @@ extern Reg879* g879_reg;
 extern unsigned g879_mask;
 extern Set879 g879_set;
 extern void* g879_fnvt[];
-bool __cdecl FUN_005f9670(Key879*, File879**, int);
+bool __cdecl SC4GetResourceAsFile(Key879*, File879**, int);
 void RZSTLFree(void *block);
 void __cdecl FUN_0046fa20();
 void __cdecl FUN_0046fb10();
@@ -48,7 +48,7 @@ bool __cdecl FeatureStaticInit879()
                 k.g = 0x8a5971c5;
                 k.i = i + 0x2b563701;
                 f = 0;
-                if (FUN_005f9670(&k, &f, 0))
+                if (SC4GetResourceAsFile(&k, &f, 0))
                 {
                     g879_mask |= 1 << i;
                     Ini879 ini;

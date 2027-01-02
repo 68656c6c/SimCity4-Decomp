@@ -26,7 +26,7 @@ public:
     virtual void s45_004B48B0(); virtual void s46_004B48B0(); virtual void s47_004B48B0();
     virtual void Detach_004B48B0(Obj_004B48B0_004B48B0 *o, int n);
     virtual void Attach_004B48B0(Obj_004B48B0_004B48B0 *o);
-    virtual bool Rebuild();
+    virtual bool HandlePostCityInit();
     void Prep_004B48B0(Obj_004B48B0_004B48B0 *o);
     void Restore(int key, const int *val);
     char pad04[0x14];
@@ -41,7 +41,7 @@ public:
     GMap_004B48B0_004B48B0 groups;    // +0xa70
 };
 #pragma code_seg(".text$004B48B0")
-bool NetMap_004B48B0_004B48B0::Rebuild()
+bool NetMap_004B48B0_004B48B0::HandlePostCityInit()
 {
     if (active)
     {

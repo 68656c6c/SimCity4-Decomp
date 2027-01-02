@@ -112,7 +112,7 @@ class cSC4ConstructionOccupant
 {
 public:
 	void PlaceProps(cS3DBox3 *areas);
-	void PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea);
+	void CreateConstructionCrew(cS3DBox3 *areas, cS3DBox3 *mainArea);
 	void AddRoofProps(const cS3DBox3 &box);
 	bool PlaceRoofProp(const cS3DBox3 &box, int type, int *propId, int flags);   // 0x005CCF20 again, here with an id as its result
 	bool PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible);   // 0x005CCF20
@@ -171,7 +171,7 @@ void cSC4ConstructionOccupant::PlaceProps(cS3DBox3 *areas)
 }
 #pragma code_seg()
 #pragma code_seg(".text$005CFA60")
-void cSC4ConstructionOccupant::PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea)
+void cSC4ConstructionOccupant::CreateConstructionCrew(cS3DBox3 *areas, cS3DBox3 *mainArea)
 {
 	if (gApp->options->automataDetail < 3)
 		return;

@@ -13,7 +13,7 @@ public:
 	uint32_t GetSelectedLot();                                                // 0x49A7F0
 	bool IsLotOpen();                                                         // 0x47D940
 	bool GetSelectedKey(cGZPersistResourceKey &key);                          // 0x47E580
-	void OpenEditor(bool newLot);
+	void DoRequestEditLotConfiguration(bool newLot);
 
 	void *vtable;
 	cIGZWinMgr *windowManager;                                                // +0x004
@@ -27,7 +27,7 @@ extern const char DAT_00a8e358_00486D30[];
 extern const char DAT_00a8e334_00486D30[];
 
 #pragma code_seg(".text$00486D30")
-void cSC4WinLotConfigurationChooser::OpenEditor(bool newLot)
+void cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration(bool newLot)
 {
 	if (GetSelectedLot())
 	{

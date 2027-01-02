@@ -36,7 +36,7 @@ struct ConstructionOccupant_005D0890 {
   void FUN_005cb9f0_005D0890(Cell24_005D0890 *c);
   void FUN_005ce360_005D0890(Cell24_005D0890 *c);
   void FUN_005cf790_005D0890(Cell24_005D0890 *c);
-  void FUN_005cfa60_005D0890(Cell24_005D0890 *c, Rect6_005D0890 *r);
+  void CreateConstructionCrew(Cell24_005D0890 *c, Rect6_005D0890 *r);
   unsigned char FUN_005cfc40_005D0890(Rect6_005D0890 *r);
   void FUN_005cbc10_005D0890();
   void CreateSparks();
@@ -110,7 +110,7 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
         r.d = rect.d;
         r.e = rect.e;
         r.f = rect.f;
-        FUN_005cfa60_005D0890(cells, &r);
+        CreateConstructionCrew(cells, &r);
         FUN_005cfc40_005D0890(&r);
         FUN_005cbc10_005D0890();
         CreateSparks();

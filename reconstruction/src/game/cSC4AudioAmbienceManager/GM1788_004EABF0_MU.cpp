@@ -26,10 +26,10 @@ struct M {
     char pad_u1[0x24]; Ref_004EABF0<V24_004EABF0> m24; Ref_004EABF0<RC_004EABF0> m28; char pad_0x2c[0x50-0x2c]; bool f50; char pad_0x51[0x9c-0x51];
     int f9c, fa0, fa4, fa8; bool fac; char pad_u2[3]; int fb0; RandomIterator s4;
     void F91d0_004EABF0(); void F9c10_004EABF0(); void F92a0_004EABF0(); void Faae0_004EABF0();
-    bool Start();
+    bool _HandleInitMessage();
 };
 #pragma code_seg(".text$004EABF0")
-bool M::Start()
+bool M::_HandleInitMessage()
 {
     F91d0_004EABF0();
     F9c10_004EABF0();
