@@ -7425,3 +7425,50 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	00709BA0	cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding	cSC4TractDeveloper::PickBuilding	cSC4TractDeveloper::PickBuilding	plain function, 64-bit Mac pair	estimated		4.cf51.3
 2027-01-02	0070A9B0	cSC4TractDeveloper_0070A9B0_0070A9B0::Build	cSC4TractDeveloper::PerformSubdivision	cSC4TractDeveloper::PerformSubdivision	plain function, 64-bit Mac pair	estimated		4.cf51.3
 2027-01-02	0070B640	cSC4TractDeveloper_0070B640::BuildFarm	cSC4TractDeveloper::BuildFarm	cSC4TractDeveloper::BuildFarm	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006EAC40	cSC4PowerSimulator_006EAC40::PositionToCell	cSC4PowerSimulator::PositionToCell	cSC4PowerSimulator::PositionToCell	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EACD0	F6EACD0::S	cSC4PowerSimulator::CellToStandardCityCell	cSC4PowerSimulator::CellToStandardCityCell	archive, by position only	disputed		4.cf51.3
+2027-01-02	006EACF0	cSC4PowerSimulator_006EACF0::GetAnnualConsumption	cSC4PowerSimulator::GetAnnualConsumption	cSC4PowerSimulator::GetAnnualConsumption	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EAD30	cSC4PowerSimulator_006EACF0::GetAnnualConsumptionByPowerType	cSC4PowerSimulator::GetAnnualConsumptionByPowerType	cSC4PowerSimulator::GetAnnualConsumptionByPowerType	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EAD40	cSC4PowerSimulator_006EACF0::GetMonthlyConsumptionMapPtr	cSC4PowerSimulator::GetMonthlyConsumptionMapPtr	cSC4PowerSimulator::GetMonthlyConsumptionMapPtr	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EAD60	cSC4PowerSimulator_006EACF0::GetSupplyValueMapPtr	cSC4PowerSimulator::GetSupplyValueMapPtr	cSC4PowerSimulator::GetSupplyValueMapPtr	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EAD70	cSC4PowerSimulator_006EAD70_006EAD70::GetNeighborhoodOfPoint	cSC4PowerSimulator::GetNeighborhoodOfPoint	cSC4PowerSimulator::GetNeighborhoodOfPoint	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006EAFD0	X_G6EA_006EAFD0::S	cSC4PowerSimulator::SetWireBits	cSC4PowerSimulator::SetWireBits	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006EB020	X_G6EB_006EB020::S	cSC4PowerSimulator::ResetWireBits	cSC4PowerSimulator::ResetWireBits	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006EB0A0	cSC4PowerSimulator_006EB0A0::IsWired	cSC4PowerSimulator::IsWired	cSC4PowerSimulator::IsWired	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EB130	G19A::Get	cSC4PowerSimulator::GetChanceOfStrike	cSC4PowerSimulator::GetChanceOfStrike	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006EB140	FUN_006eb140	cSC4PowerSimulator::GetStrikeStartDate	cSC4PowerSimulator::GetStrikeStartDate	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EB1C0	cSC4PowerSimulator_006EB1C0::GetCurrentPowerProduced	cSC4PowerSimulator::GetCurrentPowerProduced	cSC4PowerSimulator::GetCurrentPowerProduced	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EB230	C86_006EB230_006EB230::M	cSC4PowerSimulator::AddChangedCells	cSC4PowerSimulator::ConvertPositionToCell	plain function, call order, class fits neighbours	none		4.cf51.3
+2027-01-02	006EB280	G183_C_006EB280::F	cSC4PowerSimulator::get_connection_cell	cSC4PowerSimulator::get_connection_cell	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006EB420	cSC4PowerSimulator_006EB420::GetOccupantPowerProduced	cSC4PowerSimulator::GetOccupantPowerProduced	cSC4PowerSimulator::GetOccupantPowerProduced	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EB490	G172S_006EB490::F	cSC4PowerSimulator::RecomputeInfrastructureCosts	cSC4PowerSimulator::RecomputeInfrastructureCosts	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EB520	cSC4PowerSimulator_006EB520::GetPowerPlantFundingPercentage	cSC4PowerSimulator::GetPowerPlantFundingPercentage	cSC4PowerSimulator::GetPowerPlantFundingPercentage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EB580	cSC4PowerSimulator_006EB580::SetPowerPlantFundingPercentage	cSC4PowerSimulator::SetPowerPlantFundingPercentage	cSC4PowerSimulator::SetPowerPlantFundingPercentage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EB5F0	cSC4PowerSimulator_006EB5F0::GetCurrentPlantEfficiencyPercent	cSC4PowerSimulator::GetCurrentPlantEfficiencyPercent	cSC4PowerSimulator::GetCurrentPlantEfficiencyPercent	pops 4 bytes more than the arguments	open		4.cf51.3
+2027-01-02	006EBA10	cSC4PowerSimulator_006EACF0::GetMonthlyConsumption	cSC4PowerSimulator::GetMonthlyConsumption	cSC4PowerSimulator::GetMonthlyConsumption	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EBA30	cSC4PowerSimulator_006EBA30::FindPowerPlants	cSC4PowerSimulator::FindPowerPlants	cSC4PowerSimulator::FindPowerPlants	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EBC10	G220_P_006EBC10::F	cSC4PowerSimulator::MarkPowerPlantsAsVisited	cSC4PowerSimulator::MarkPowerPlantsAsVisited	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EBD00	cSC4PowerSimulator_006EBD00::UpdatePoweredLots	cSC4PowerSimulator::UpdatePoweredLots	cSC4PowerSimulator::UpdatePoweredLots	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EBF60	cSC4PowerSimulator_006EBF60::DoOccupantRemoved	cSC4PowerSimulator::DoOccupantRemoved	cSC4PowerSimulator::DoOccupantRemoved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EC3F0	cSC4PowerSimulator_006EC3F0::ApplyPoleFunding	cSC4PowerSimulator::ApplyPoleFunding	cSC4PowerSimulator::ApplyPoleFunding	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EC8F0	cSC4PowerSimulator_006EC8F0::AgePowerPlant	cSC4PowerSimulator::AgePowerPlant	cSC4PowerSimulator::AgePowerPlant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006ECC50	cSC4PowerSimulator_006ECC50::DoOccupantInserted	cSC4PowerSimulator::DoOccupantInserted	cSC4PowerSimulator::DoOccupantInserted	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006ED120	cSC4PowerSimulator_006ED120::GetPowerPlants	cSC4PowerSimulator::GetPowerPlants	cSC4PowerSimulator::GetPowerPlants	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006ED6E0	cSelf_s006ED6E0_006ED6E0::Update	cSC4PowerSimulator::UpdateWireBits	cSC4PowerSimulator::UpdateWireBits	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006EDB40	cSC4PowerSimulator_006EDB40::IsNeighborConnectedToCurrentGrid	cSC4PowerSimulator::IsNeighborConnectedToCurrentGrid	cSC4PowerSimulator::IsNeighborConnectedToCurrentGrid	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	006EDDA0	RemovePowerPolesInArea_006EDDA0	cSC4PowerSimulator::DoTerrainHeightsChanged	cSC4PowerSimulator::DoTerrainHeightsChanged	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	006EE110	cSC4PowerSimulator_006EE110::UpdatePowerGrid	cSC4PowerSimulator::UpdatePowerGrid	cSC4PowerSimulator::UpdatePowerGrid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006EE960	cSC4PowerSimulator_006EE960::DoIdle	cSC4PowerSimulator::DoIdle	cSC4PowerSimulator::DoIdle	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006EF9F0	cSC4PowerSimulator_006EACF0::GetPowerPlantCount	cSC4PowerSimulator::GetPowerPlantCount	cSC4PowerSimulator::GetPowerPlantCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA00	cSC4PowerSimulator_006EACF0::GetPowerPlantCount	cSC4PowerSimulator::GetPowerPlantCount	cSC4PowerSimulator::GetPowerPlantCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA10	cSC4PowerSimulator_006EFA10::GetPowerPoleCount	cSC4PowerSimulator::GetPowerPoleCount	cSC4PowerSimulator::GetPowerPoleCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA20	FUN_006efa20	cSC4PowerSimulator::GetOverworkedPowerPlantCount	cSC4PowerSimulator::GetOverworkedPowerPlantCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA30	FUN_006efa30	cSC4PowerSimulator::GetAgedPowerPlantCount	cSC4PowerSimulator::GetAgedPowerPlantCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA40	cSC4PowerSimulator_006EFA10::GetDistressedPowerPlantCount	cSC4PowerSimulator::GetDistressedPowerPlantCount	cSC4PowerSimulator::GetDistressedPowerPlantCount	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFA50	FUN_006efa50	cSC4PowerSimulator::GetPoweredGrid	cSC4Advice::GetTimeOutInDays	archive, by position only	open		4.cf51.3
+2027-01-02	006EFA60	cSC4PowerSimulator_006EFA10::GetStrikeEfficiencyPercent	cSC4PowerSimulator::GetStrikeEfficiencyPercent	cSC4PowerSimulator::GetStrikeEfficiencyPercent	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006EFB70	cSC4PowerSimulator_006EFB70::DoMessage	cSC4PowerSimulator::DoMessage	cSC4PowerSimulator::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F00D0	g29Make006F00D0	CreatePowerSimulator	GZCOM_CreatecSC4PowerSimulator	plain function, second 64-bit table, candidate	none		4.cf51.3
+2027-01-02	006F0110	cSC4PowerSimulator_006F0110::Shutdown	cSC4PowerSimulator::Shutdown	cSC4PowerSimulator::Shutdown	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F03B0	cSC4PowerSimulator_006F03B0::Init	cSC4PowerSimulator::Init	cSC4PowerSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F0880	cSC4PowerSimulator_006F0880::Read	cSC4PowerSimulator::Read	cSC4PowerSimulator::Read	both Mac pairings	certain	0.980	4.cf51.3

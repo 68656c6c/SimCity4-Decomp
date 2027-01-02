@@ -2,9 +2,9 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ??0?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@QAE@PAVcISC4Lot_006EFB70@@@Z
+R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NeighborDeal@@@@QAEPAPAXXZ
-R ?erase@?$vector@PAVcISC4Occupant@@V?$allocator@PAVcISC4Occupant@@@_STL@@@_STL@@QAEPAPAVcISC4Occupant@@PAPAV3@@Z
-R ??0?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@1@@Z
-R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@Z
-R ??1?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAE@XZ
+R ?erase@?$vector@PAUcISC4PowerPoleOccupant@@V?$allocator@PAUcISC4PowerPoleOccupant@@@_STL@@@_STL@@QAEPAPAUcISC4PowerPoleOccupant@@PAPAU3@@Z
+R ??0?$list@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@1@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot@@@@@Z
+R ??1?$list@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAE@XZ

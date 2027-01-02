@@ -2,8 +2,8 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ??$random_shuffle@PAPAUPwPole_006EC3F0@@@_STL@@YAXPAPAUPwPole_006EC3F0@@0@Z
-R ??0?$vector@PAUPwPole_006EC3F0@@V?$allocator@PAUPwPole_006EC3F0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$random_shuffle@PAPAUcISC4PowerPoleOccupant@@@_STL@@YAXPAPAUcISC4PowerPoleOccupant@@0@Z
+R ??0?$vector@PAUcISC4PowerPoleOccupant@@V?$allocator@PAUcISC4PowerPoleOccupant@@@_STL@@@_STL@@QAE@ABV01@@Z
 R __real@4f800000
 R __real@0000000000000000
 R __real@3ff0000000000000
