@@ -14,6 +14,7 @@
 #include "cISC4LineItem.h"
 #include "cISC4PowerSimulator.h"
 #include "cISC4OccupantManager.h"
+#include "SC4MessageIDs.h"
 
 class cISC4SimGrid_006F03B0 : public cIGZUnknown
 {
@@ -211,16 +212,16 @@ bool cSC4PowerSimulator_006F03B0::Init()
 		cIGZMessageServer2 *messageServer = gMessageServer_006F03B0;
 		if (messageServer)
 		{
-			messageServer->AddNotification(this, 0x99ef1142);
-			messageServer->AddNotification(this, 0x99ef1143);
-			messageServer->AddNotification(this, 0x07699455);
-			messageServer->AddNotification(this, 0xca1b151c);
-			messageServer->AddNotification(this, 0x278e6003);
-			messageServer->AddNotification(this, 0xc2c09554);
+			messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
+			messageServer->AddNotification(this, kSC4MessageZoningChange);
+			messageServer->AddNotification(this, kSC4MessageTypeIngredChangesMade);
+			messageServer->AddNotification(this, kSC4MessageTerrainHeightsChanged);
+			messageServer->AddNotification(this, kSC4MessageOrdinanceUpdated);
 			messageServer->AddNotification(this, 0xe8bda2e7);
 			messageServer->AddNotification(this, 0xea418d8f);
-			messageServer->AddNotification(this, 0x6ac284f3);
-			messageServer->AddNotification(this, 0x26d31ec1);
+			messageServer->AddNotification(this, kSC4MessageConnectionsReady);
+			messageServer->AddNotification(this, kSC4MessagePostCityInit);
 		}
 		uint32_t width = city->CellCountX();
 		uint32_t height = city->CellCountZ();

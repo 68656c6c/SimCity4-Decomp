@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_006D5420; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_006D5420;
@@ -268,8 +269,8 @@ bool S_6D5_006D5420::Shutdown()
         o->Release();
         if (f_0x28)
         {
-            f_0x28->M18((char *)this + 4, 0x99ef1142);
-            f_0x28->M18((char *)this + 4, 0x99ef1143);
+            f_0x28->M18((char *)this + 4, kSC4MessageInsertOccupant);
+            f_0x28->M18((char *)this + 4, kSC4MessageRemoveOccupant);
             f_0x28->Release();
             f_0x28 = 0;
         }

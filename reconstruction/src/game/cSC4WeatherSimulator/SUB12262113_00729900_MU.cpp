@@ -9,6 +9,7 @@
 #include "cISC4City.h"
 #include "cISC4WeatherSimulator.h"
 #include "RandomIterator.h"
+#include "SC4MessageIDs.h"
 
 class cISC4SerializationManager_00729900 : public cIGZUnknown
 {
@@ -85,7 +86,7 @@ bool cSC4WeatherSimulator_00729900::Init()
 	{
 		ReadTuningParameters_00729900();
 		if (gMessageServer_00729900)
-			gMessageServer_00729900->AddNotification(this, 0x26d31ec1);
+			gMessageServer_00729900->AddNotification(this, kSC4MessagePostCityInit);
 		if (!city)
 		{
 			city = gCity_00729900;

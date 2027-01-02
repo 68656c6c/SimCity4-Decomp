@@ -4,6 +4,7 @@
 #include "cISC4Lot.h"
 #include "SC4CellRegion.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 // walks the cells of an area row by row; constructor, SetArea and Start as in the integrated 0x0060FC30
 class cScanningIterator_0072E6A0
@@ -83,7 +84,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(SC4CellRegion<int32_t> *region, bool
 {
 	cIGZMessage2Standard *message = new cRZMessage2Standard;
 	message->AddRef();
-	message->SetType(0x49d968c4);
+	message->SetType(kSC4MessageDeferOccupantOperations);
 	message->SetData1(1);
 	messageServer->MessagePost(message, 0);
 	message->Release();
@@ -123,7 +124,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(SC4CellRegion<int32_t> *region, bool
 
 	message = new cRZMessage2Standard;
 	message->AddRef();
-	message->SetType(0x49d968c4);
+	message->SetType(kSC4MessageDeferOccupantOperations);
 	message->SetData1(0);
 	messageServer->MessagePost(message, 0);
 	message->Release();

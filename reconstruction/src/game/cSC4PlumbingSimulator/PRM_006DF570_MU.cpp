@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct IKind_006DF570 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Is(unsigned id); };
 struct IOcc_006DF570 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -36,17 +37,17 @@ char PlumbMsg_006DF570::DoMessage(IMsg_006DF570* msg)
 {
     switch (msg->Type())
     {
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         ((Sim_006DF570*)((char*)this - 4))->DoMonthlySimulation();
         return 1;
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         return ((Sim_006DF570*)((char*)this - 4))->DoIdle(5);
-        case 0x6695681a:
+        case kSC4MessageSimIdle:
         return ((Sim_006DF570*)((char*)this - 4))->DoIdle(msg->Data());
-        case 0x6ac284f3:
+        case kSC4MessageConnectionsReady:
         m10 = 1;
         return 1;
-        case 0x99ef1142:
+        case kSC4MessageInsertOccupant:
         {
             IOcc_006DF570* o = msg->Occ();
             if (o->Kind()->Is(0x29244db))
@@ -56,10 +57,10 @@ char PlumbMsg_006DF570::DoMessage(IMsg_006DF570* msg)
             ((Sim_006DF570*)((char*)this - 4))->DoOccupantInserted(o);
             return 1;
         }
-        case 0xca1b151c:
+        case kSC4MessageTypeIngredChangesMade:
         ((Sim_006DF570*)((char*)this - 4))->ReadSimulatorTunableValues();
         break;
-        case 0x99ef1143:
+        case kSC4MessageRemoveOccupant:
         {
             IOcc_006DF570* o = msg->Occ();
             if (o->Kind()->Is(0x29244db))

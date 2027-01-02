@@ -1,6 +1,7 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cRZRect.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2Standard_007249D0
 {
@@ -62,8 +63,8 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 {
 	switch (message->GetType())
 	{
-	case 0x278e6003:
-	case 0x678e6e3a:
+	case kSC4MessageTerrainHeightsChanged:
+	case kSC4MessageWaterHeightsChanged:
 	{
 		int cellCountX = gCity_007249D0->CellCountX();
 		int cellCountZ = gCity_007249D0->CellCountZ();
@@ -81,14 +82,14 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 		AddDirtyCells_007249D0(cells_007249D0);
 		break;
 	}
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 	{
 		InvalidateCity_007249D0(gCity_007249D0);
 		RebuildDirtyCells_007249D0();
 		break;
 	}
-	case 0x99ef1142:
-	case 0x99ef1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 		if (message->GetData3() == 0xc772bf98)
 		{
 			cRZRect cells_007249D0;
@@ -97,7 +98,7 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 				AddDirtyCells_007249D0(cells_007249D0);
 		}
 		break;
-	case 0x6a3b0afd:
+	case kSC4MessageLongTerrainOperationEnd:
 		if (dirty)
 			RebuildDirtyCells_007249D0();
 		break;

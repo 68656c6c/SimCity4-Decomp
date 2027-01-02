@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 
 class __declspec(novtable) cISimGrid_00725490
 {
@@ -91,12 +92,12 @@ bool cSC4WaterPathFinder_00725490::Init()
 		grid->Init();
 		grid->SetCellSize(1);
 		grid->SetID(0xcbdf6bf8);
-		gMessageServer_00725490->AddNotification(this, 0x26d31ec1);
-		gMessageServer_00725490->AddNotification(this, 0x278e6003);
-		gMessageServer_00725490->AddNotification(this, 0x678e6e3a);
-		gMessageServer_00725490->AddNotification(this, 0x6a3b0afd);
-		gMessageServer_00725490->AddNotification(this, 0x99ef1142);
-		gMessageServer_00725490->AddNotification(this, 0x99ef1143);
+		gMessageServer_00725490->AddNotification(this, kSC4MessagePostCityInit);
+		gMessageServer_00725490->AddNotification(this, kSC4MessageTerrainHeightsChanged);
+		gMessageServer_00725490->AddNotification(this, kSC4MessageWaterHeightsChanged);
+		gMessageServer_00725490->AddNotification(this, kSC4MessageLongTerrainOperationEnd);
+		gMessageServer_00725490->AddNotification(this, kSC4MessageInsertOccupant);
+		gMessageServer_00725490->AddNotification(this, kSC4MessageRemoveOccupant);
 		initialized = true;
 		return true;
 	}

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Ord_80d {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -50,7 +51,7 @@ bool OS_80d::SetOrdinanceAvailable(unsigned id, bool avail)
             void* p = New_80d(0x2c);
             Msg_80d* m = p ? ((Msg_80d*)p)->Ctor() : 0;
             m->AddRef();
-            m->SetType(0xa2d1c5b9);
+            m->SetType(kSC4MessageOrdinanceAvailable);
             m->F12(this);
             m->F33(this);
             m->F16(o->F6());

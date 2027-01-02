@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct M_0080D690_0080D690 {
     virtual void v0_0080D690(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void V5(unsigned a);
@@ -60,7 +61,7 @@ bool cSC4OrdinanceSimulator_0080D690::SetOrdinanceOn(int id, bool on)
                 m = 0;
             }
             m->AddRef();
-            m->V5(0xc2c09554);
+            m->V5(kSC4MessageOrdinanceUpdated);
             m->V12(this);
             m->V33(this);
             m->V16(p->V6());

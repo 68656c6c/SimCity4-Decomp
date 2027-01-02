@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -80,7 +81,7 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
     unsigned type = msg->Type();
     switch (type)
     {
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
         S->DoPostCityInit();
         return true;
         case 0x08dac3e7:
@@ -93,10 +94,10 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
             m71c = curve.Get(*p * 100.0f);
         }
         return true;
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         S->DoMonthly();
         return true;
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         return S->DoDaily();
         case 0x8a0d15da:
         {
@@ -105,11 +106,11 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
             S->AddNeighbor(a, b, msg->s19());
         }
         return true;
-        case 0xc2c09554:
+        case kSC4MessageOrdinanceUpdated:
         S->UpdateStrategies();
         return true;
-        case 0x99ef1142:
-        case 0x99ef1143:
+        case kSC4MessageInsertOccupant:
+        case kSC4MessageRemoveOccupant:
         {
             if (msg->s19() != 0xc772bf98)
             {
@@ -121,44 +122,44 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
             {
                 if (n->Has(6))
                 {
-                    S->Road(o, type == 0x99ef1142, 6);
+                    S->Road(o, type == kSC4MessageInsertOccupant, 6);
                 }
                 if (n->Has(0))
                 {
-                    S->Road(o, type == 0x99ef1142, 0);
+                    S->Road(o, type == kSC4MessageInsertOccupant, 0);
                 }
                 if (n->Has(10))
                 {
-                    S->Road(o, type == 0x99ef1142, 10);
+                    S->Road(o, type == kSC4MessageInsertOccupant, 10);
                 }
                 else
                 {
                     if (n->Has(3))
                     {
-                        S->Road(o, type == 0x99ef1142, 3);
+                        S->Road(o, type == kSC4MessageInsertOccupant, 3);
                     }
                     else
                     {
                         if (n->Has(2))
                         {
-                            S->Road(o, type == 0x99ef1142, 2);
+                            S->Road(o, type == kSC4MessageInsertOccupant, 2);
                         }
                         else
                         {
                             if (n->Has(12))
                             {
-                                S->Road(o, type == 0x99ef1142, 12);
+                                S->Road(o, type == kSC4MessageInsertOccupant, 12);
                             }
                         }
                     }
                 }
                 if (n->Has(1))
                 {
-                    S->Rail(n, type == 0x99ef1142);
+                    S->Rail(n, type == kSC4MessageInsertOccupant);
                 }
                 if (n->Has(7) && n->Slot8(0x80000000) == 0)
                 {
-                    S->Subway(o, type == 0x99ef1142);
+                    S->Subway(o, type == kSC4MessageInsertOccupant);
                 }
                 bool any = false;
                 for (int i = 0; i < 13; i++)
@@ -173,14 +174,14 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
                     struct { IUnk_007241B0* t; unsigned key; } L;
                         if (n->QI(0x8a4bd52b, &L.t))
                         {
-                            S->Tunnel(L.t, type == 0x99ef1142);
+                            S->Tunnel(L.t, type == kSC4MessageInsertOccupant);
                             L.t->Release();
                         }
                     float pos[3];
                     o->GetPos(pos);
                     int cx, cz;
                     m10->ToCell(pos[0], pos[2], &cx, &cz);
-                    if (type == 0x99ef1143)
+                    if (type == kSC4MessageRemoveOccupant)
                     {
                         for (int j = 0; j < 9; j++)
                         {

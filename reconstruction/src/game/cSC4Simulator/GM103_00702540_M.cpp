@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G103T_00702540 {
 	virtual void s0();
 	virtual void s1();
@@ -24,6 +25,6 @@ void G103T_00702540::EmergencyPause()
 		flag = 0;
 	pauseCount++;
 	if (pauseCount == 1)
-		Send_007020E0(0x4a7fb807, pauseCount, 0, 0);
+		Send_007020E0(kSC4MessageSimEmergencyPauseChange, pauseCount, 0, 0);
 }
 #pragma code_seg()

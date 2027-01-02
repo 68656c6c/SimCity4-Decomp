@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(strlen)
@@ -60,7 +61,7 @@ char Sim::Init()
     if (mf8 == 0) {
       mf8 = DAT_00b43ccc;
       mf8->f1();
-      mf8->f5(m24,0x26d31ec1);
+      mf8->f5(m24,kSC4MessagePostCityInit);
       mf8->f5(m24,0x8bac4b43);
     }
     if (DAT_00b43cb0) DAT_00b43cb0->f6(0x8bac4b43,"GetSimulationDate",0);

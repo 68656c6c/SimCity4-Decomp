@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G195E_00701F70 { int Id_006E91C0(unsigned k, int v); };
 struct G195N_00701F70 { G195N_00701F70 *next; G195N_00701F70 *prev; G195E_00701F70 *val; };
 struct G195P_00701F70 {
@@ -32,7 +33,7 @@ void G195T_00701F70::DoMonthlyTick()
                 PP->D_00701A60(e->Id_006E91C0(0xc98204b8, 1));
             }
         }
-        if (flag) Z_006E9120(0x4a490d33);
+        if (flag) Z_006E9120(kSC4MessageSeaportBadLocation);
     }
 }
 #pragma code_seg()

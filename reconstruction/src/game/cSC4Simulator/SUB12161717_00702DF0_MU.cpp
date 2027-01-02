@@ -1,6 +1,7 @@
 // cSC4Simulator_00702DF0::SimulateIdleTime (TODO(layout): offsets from the asm)
 #include <map>
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct cISC4SimulatorClient_00702DF0;
 struct SimClock_00702DF0 {   // embedded at +0xf0, TODO(layout): only slot 0x68 is known
     virtual void vfn_0x00_00702DF0(); virtual void vfn_0x04_00702DF0(); virtual void vfn_0x08_00702DF0(); virtual void vfn_0x0c_00702DF0();
@@ -48,7 +49,7 @@ void cSC4Simulator_00702DF0::SimulateIdleTime()
         unsigned remaining = idleBudget - elapsed;
         const unsigned &slice = MinU_00702DF0(third, remaining);
         if (v.second)
-            SendIdleMessage_00702DF0(&v.first, 0x6695681a, time, m30 > 0, slice);
+            SendIdleMessage_00702DF0(&v.first, kSC4MessageSimIdle, time, m30 > 0, slice);
         if (nextClient == end)
             break;
     }

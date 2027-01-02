@@ -1,5 +1,6 @@
 #include <vector>
 #include <list>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -74,16 +75,16 @@ bool cSC4PowerSimulator_006F0110::Shutdown()
         IMsgServer_006F0110* ms = g_b43ccc_006F0110;
         if (ms)
         {
-            ms->RemoveNotification(&target, 0x99ef1142);
-            ms->RemoveNotification(&target, 0x99ef1143);
-            ms->RemoveNotification(&target, 0x7699455);
-            ms->RemoveNotification(&target, 0xca1b151c);
-            ms->RemoveNotification(&target, 0x278e6003);
-            ms->RemoveNotification(&target, 0xc2c09554);
+            ms->RemoveNotification(&target, kSC4MessageInsertOccupant);
+            ms->RemoveNotification(&target, kSC4MessageRemoveOccupant);
+            ms->RemoveNotification(&target, kSC4MessageZoningChange);
+            ms->RemoveNotification(&target, kSC4MessageTypeIngredChangesMade);
+            ms->RemoveNotification(&target, kSC4MessageTerrainHeightsChanged);
+            ms->RemoveNotification(&target, kSC4MessageOrdinanceUpdated);
             ms->RemoveNotification(&target, 0xe8bda2e7);
             ms->RemoveNotification(&target, 0xea418d8f);
-            ms->RemoveNotification(&target, 0x6ac284f3);
-            ms->RemoveNotification(&target, 0x26d31ec1);
+            ms->RemoveNotification(&target, kSC4MessageConnectionsReady);
+            ms->RemoveNotification(&target, kSC4MessagePostCityInit);
         }
         IView_006F0110* v = g_b43cec_006F0110->GetView();
         if (v)

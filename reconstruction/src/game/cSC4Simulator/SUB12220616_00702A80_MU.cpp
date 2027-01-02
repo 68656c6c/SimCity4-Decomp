@@ -3,6 +3,7 @@
 #include "cRZDate.h"
 #include "cRZTime.h"
 #include "cGZDate.h"
+#include "SC4MessageIDs.h"
 class cRZString;
 class cIGZString;
 // cRZDate, cIGZDate and cGZDate as in the integrated GZDate.cpp
@@ -106,24 +107,24 @@ void cSC4Simulator_00702A80::SimulateTimePassage()
 			++date;
 			dayOfYear = date.DayOfYear();
 			uint32_t dayNumber = date.DayNumber();
-			SendMessage_00702A80(0x66956814, dayNumber, 0, dayOfYear);
+			SendMessage_00702A80(kSC4MessageSimNewDay, dayNumber, 0, dayOfYear);
 			if (date.WeekDay() == 1)
 			{
 				periodStarted[kWeek] = true;
 				week = (date.DayOfYear() - 1) / 7 + 1;
-				SendMessage_00702A80(0x66956815, dayNumber, 0, week);
+				SendMessage_00702A80(kSC4MessageSimNewWeek, dayNumber, 0, week);
 			}
 			if (date.DayOfMonth() == 1)
 			{
 				periodStarted[kMonth] = true;
 				month = date.Month();
-				SendMessage_00702A80(0x66956816, dayNumber, 0, month);
+				SendMessage_00702A80(kSC4MessageSimNewMonth, dayNumber, 0, month);
 			}
 			if (date.DayOfYear() == 1)
 			{
 				periodStarted[kYear] = true;
 				year = date.Year();
-				SendMessage_00702A80(0x66956817, dayNumber, 0, year);
+				SendMessage_00702A80(kSC4MessageSimNewYear, dayNumber, 0, year);
 			}
 		}
 	}

@@ -4,6 +4,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -159,11 +160,11 @@ bool cSC4PollutionSimulator_006E5F50::Shutdown()
         }
 
         if (messageServer_) {
-            messageServer_->RemoveNotification(this, 0x99ef1142);
-            messageServer_->RemoveNotification(this, 0x99ef1143);
-            messageServer_->RemoveNotification(this, 0x26d31ec1);
-            messageServer_->RemoveNotification(this, 0xca1b151c);
-            messageServer_->RemoveNotification(this, 0xc6cdbf1a);
+            messageServer_->RemoveNotification(this, kSC4MessageInsertOccupant);
+            messageServer_->RemoveNotification(this, kSC4MessageRemoveOccupant);
+            messageServer_->RemoveNotification(this, kSC4MessagePostCityInit);
+            messageServer_->RemoveNotification(this, kSC4MessageTypeIngredChangesMade);
+            messageServer_->RemoveNotification(this, kSC4MessagePreViewLevelChange);
             messageServer_->Release();
             messageServer_ = 0;
         }

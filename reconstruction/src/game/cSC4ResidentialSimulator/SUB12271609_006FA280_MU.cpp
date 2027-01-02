@@ -5,6 +5,7 @@
 #include "cISC4Simulator.h"
 #include "cSCPropertyHelp.h"
 #include "cSC4ResidentialSimulator.h"
+#include "SC4MessageIDs.h"
 
 extern SC4Percentage gDefaultStrikeEndLevel_006FA280;    // 0xB0D440
 extern SC4Percentage gDefaultStrikeStartLevel_006FA280;  // 0xB4AF90
@@ -49,7 +50,7 @@ bool cSC4ResidentialSimulator::UpdateStrikingState(cISC4Occupant *occupant, tDep
 		{
 			// The start/stop pair is that of the matched 0x006ADBC0. One pair of calls per department was found by trying: the binary
 			// holds one joined copy of the calls, and 13 forms with one pair (text chosen first or inside the call) are not exact.
-			if (data.messageType == 0x77accd2)
+			if (data.messageType == kSC4MessageHealthStrike)
 			{
 				if (start != 0)
 					controllerManager->AddControllersFromOccupantGroup(gStrikeHealth_006FA280, occupant, 0);
