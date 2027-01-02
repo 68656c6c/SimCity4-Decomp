@@ -1,28 +1,23 @@
-struct G157B_0052F130 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual bool B5(); };
-struct G157V_0052F130 {
-  virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual bool S31(int a); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void S36(float a, float b); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4(); virtual void vfn_0x1a8(); virtual void vfn_0x1ac(); virtual void vfn_0x1b0(); virtual void vfn_0x1b4(); virtual void vfn_0x1b8(); virtual void vfn_0x1bc(); virtual void vfn_0x1c0(); virtual void vfn_0x1c4(); virtual void vfn_0x1c8(); virtual void vfn_0x1cc(); virtual void vfn_0x1d0(); virtual void vfn_0x1d4(); virtual void vfn_0x1d8(); virtual void vfn_0x1dc(); virtual void vfn_0x1e0(); virtual void vfn_0x1e4(); virtual void vfn_0x1e8(); virtual void vfn_0x1ec(); virtual void vfn_0x1f0(); virtual void vfn_0x1f4(); virtual void vfn_0x1f8(); virtual void vfn_0x1fc(); virtual void vfn_0x200(); virtual void vfn_0x204(); virtual void vfn_0x208(); virtual void vfn_0x20c(); virtual void vfn_0x210(); virtual void vfn_0x214(); virtual void vfn_0x218(); virtual void vfn_0x21c(); virtual void vfn_0x220(); virtual void vfn_0x224(); virtual void vfn_0x228(); virtual void vfn_0x22c(); virtual void vfn_0x230(); virtual void vfn_0x234(); virtual void vfn_0x238(); virtual void vfn_0x23c(); virtual void vfn_0x240(); virtual void vfn_0x244(); virtual void vfn_0x248(); virtual void vfn_0x24c(); virtual void vfn_0x250(); virtual void vfn_0x254(); virtual void vfn_0x258(); virtual void vfn_0x25c(); virtual void vfn_0x260(); virtual void vfn_0x264(); virtual void vfn_0x268(); virtual void vfn_0x26c(); virtual void vfn_0x270(); virtual void vfn_0x274(); virtual void vfn_0x278(); virtual void vfn_0x27c(); virtual void vfn_0x280(); virtual void vfn_0x284(); virtual void vfn_0x288(); virtual void vfn_0x28c(); virtual void vfn_0x290(); virtual void vfn_0x294(); virtual void vfn_0x298(); virtual void vfn_0x29c(); virtual void vfn_0x2a0(); virtual void vfn_0x2a4(); virtual void vfn_0x2a8(); virtual void vfn_0x2ac(); virtual void vfn_0x2b0(); virtual void vfn_0x2b4(); virtual void vfn_0x2b8(); virtual void vfn_0x2bc(); virtual void vfn_0x2c0(); virtual void vfn_0x2c4(); virtual void vfn_0x2c8(); virtual void vfn_0x2cc(); virtual void vfn_0x2d0(); virtual void vfn_0x2d4(); virtual void vfn_0x2d8(); virtual void vfn_0x2dc(); virtual void vfn_0x2e0(); virtual void vfn_0x2e4(); virtual void vfn_0x2e8(); virtual void vfn_0x2ec(); virtual void vfn_0x2f0(); virtual void vfn_0x2f4(); virtual void vfn_0x2f8(); virtual void vfn_0x2fc(); virtual void vfn_0x300(); virtual void vfn_0x304(); virtual void S194(int a);
-};
-struct G157A_0052F130 : G157V_0052F130 {
-  G157B_0052F130 sec;
-  char unknown_0x08[0x78];
-  float f80;
-  bool Chk_0055B9B0();
-  bool Init();
-};
-extern unsigned DAT_00b21cbc;
+#include "cSC4EmergencyVehicle.h"
+
+extern unsigned DAT_00b21cbc;   // speed of a vehicle that was sent out, per hour
+
 #pragma code_seg(".text$0052F130")
-bool G157A_0052F130::Init()
+bool cSC4EmergencyVehicle::Init()
 {
-  if (sec.B5()) return true;
-  if (Chk_0055B9B0()) {
-    if (S31(0x80)) {
-    S194(1);
-    float f = DAT_00b21cbc * 0.00027777781f;
-    f80 = f;
-    S36(f, 1.0f);
-    }
-    return true;
-  }
-  return false;
+	if (IsInitialized())
+		return true;
+	if (cSC4Vehicle::Init())
+	{
+		if (CheckAutomataFlag(0x80))
+		{
+			ShowEmergencyLights(true);
+			float speed = DAT_00b21cbc * 0.00027777781f;   // one hour has 3600 seconds
+			defaultSpeed = speed;
+			SetSpeed(speed, 1.0f);
+		}
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

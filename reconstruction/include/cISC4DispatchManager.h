@@ -16,6 +16,19 @@ struct cGZPersistResourceKey;
 class cISC4DispatchManager : public cIGZUnknown
 {
 public:
+	// What a vehicle that was sent out does. The name of the enum is from the Mac builds, those of the values are ours, after the texts
+	// that cSC4EmergencyVehicle::GetDebugExtraText() (0x00532290) has for them.
+	enum tDispatchState
+	{
+		kDispatchAtStation,
+		kDispatchRouteBlocked,
+		kDispatchDone,
+		kDispatchEnRoute,
+		kDispatchNoResources,
+		kDispatchHandlingEvent,
+		kDispatchReturningHome
+	};
+
 	// What GetDispatchInfo() tells about a dispatch (0x2c bytes). The names of the fields are ours, from 0x006F5A40, 0x006F5C30 and 0x006F61F0.
 	class DispatchInfo
 	{

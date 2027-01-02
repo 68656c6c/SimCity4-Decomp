@@ -1,4 +1,5 @@
 #include "cSC4AutomataManager.h"
+#include "cSC4EmergencyVehicle.h"
 // d26 draft batch: generated getters/constants/holders
 typedef unsigned int uint32_t;
 struct d26Sa { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -842,16 +843,16 @@ char *__fastcall d26L_00505010(char *p)
 
 
 #pragma code_seg(".text$00505020")
-uint32_t __fastcall d26G_00505020(char *p)
+uint32_t cSC4EmergencyVehicle::GetDispatchState() const
 {
-    return *(uint32_t *)(p + 0x2cc);
+    return dispatchState;
 }
 
 
 #pragma code_seg(".text$00505050")
-char *__fastcall GetDispatchDestination(char *p)
+const cS3DVector3 &cSC4EmergencyVehicle::GetDispatchDestination() const
 {
-    return p + 0x2b8;
+    return dispatchDestination;
 }
 
 
