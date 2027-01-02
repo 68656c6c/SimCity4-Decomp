@@ -55,7 +55,7 @@ struct RM {
     virtual bool Get(uint, Res**); };
 extern RM* DAT_00b43ca8;
 #pragma code_seg(".text$0066F360")
-void __cdecl FUN_0066f360(Out* out, Src* p)
+void __cdecl getFilenameFromKey(Out* out, Src* p)
 {
     RM* rm = DAT_00b43ca8;
     Key key;

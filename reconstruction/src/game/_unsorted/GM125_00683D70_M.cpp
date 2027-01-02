@@ -1,12 +1,12 @@
-struct G125Sub_00683D70 { bool QI(unsigned, void **); };
+struct G125Sub_00683D70 { bool QueryInterface(unsigned, void **); };
 struct G125Q_00683D70 {
     virtual void v0(); virtual void AddRef();
     int pad;
     G125Sub_00683D70 sub;
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$00683D70")
-bool G125Q_00683D70::QI(unsigned id, void **out)
+bool G125Q_00683D70::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 0x6c5ff7b:
@@ -18,6 +18,6 @@ bool G125Q_00683D70::QI(unsigned id, void **out)
         *out = (char *)this + 4;
         return true;
     }
-    return sub.QI(id, out);
+    return sub.QueryInterface(id, out);
 }
 #pragma code_seg()

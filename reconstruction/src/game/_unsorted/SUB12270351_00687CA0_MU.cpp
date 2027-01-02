@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x10_00687CA0() = 0;
 	virtual void vfn_0x14_00687CA0() = 0;
 	virtual void vfn_0x18_00687CA0() = 0;
-	virtual void AssignTextures(cITextureVisitor_00687CA0 *visitor) = 0;
+	virtual void GetValue(cITextureVisitor_00687CA0 *visitor) = 0;
 };
 
 class cITexturedZone_00687CA0
@@ -222,12 +222,12 @@ protected:
 class cTexturedZoneOccupant_00687CA0 : public cPropertyOwner_00687CA0, public cTexturedZoneOccupantTextures_00687CA0
 {
 public:
-	virtual void AssignTextures(cITextureVisitor_00687CA0 *visitor);
+	virtual void GetValue(cITextureVisitor_00687CA0 *visitor);
 	uint8_t GetTexture(uint32_t index) const { return mTextureMap[index]; }
 };
 
 #pragma code_seg(".text$00687CA0")
-void cTexturedZoneOccupant_00687CA0::AssignTextures(cITextureVisitor_00687CA0 *visitor)
+void cTexturedZoneOccupant_00687CA0::GetValue(cITextureVisitor_00687CA0 *visitor)
 {
 	cISCProperty_00687CA0 *property = 0;
 	if (GetTextureMode_00687CA0() == 2)

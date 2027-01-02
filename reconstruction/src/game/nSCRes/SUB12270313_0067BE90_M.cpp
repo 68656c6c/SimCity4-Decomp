@@ -81,7 +81,7 @@ float ArgumentToFloat(const cRZString &argument);           // 0x0067BBA0
 
 #pragma code_seg(".text$0067BE90")
 // three or four numbers: red, green, blue and alpha (1 when missing)
-cRZColorF ArgumentToColor(const cRZString &argument)
+cRZColorF ParseColorAlpha(const cRZString &argument)
 {
 	std::vector<cRZString> words;
 	SplitWords(words, argument);

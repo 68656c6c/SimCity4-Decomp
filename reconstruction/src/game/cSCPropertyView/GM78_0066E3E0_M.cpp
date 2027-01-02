@@ -7,7 +7,7 @@ struct G78M_0066E3E0 { G78T_0066E3E0 *head; void Find_00497520(G78T_0066E3E0 **o
 extern G78M_0066E3E0 DAT_00b4690c;
 extern char DAT_00aab36c[];
 #pragma code_seg(".text$0066E3E0")
-void __cdecl G78F_0066E3E0(int key, G78S_0066E3E0 *s)
+void __cdecl GetPropertyNameStr(int key, G78S_0066E3E0 *s)
 {
 	G78T_0066E3E0 *it;
 	DAT_00b4690c.Find_00497520(&it, &key);

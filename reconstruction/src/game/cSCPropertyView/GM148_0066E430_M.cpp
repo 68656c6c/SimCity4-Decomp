@@ -7,7 +7,7 @@ struct G148_Map_0066E430 {
 };
 extern G148_Map_0066E430 DAT_00b4690c;
 #pragma code_seg(".text$0066E430")
-bool F_0066E430(G148_O_0066E430* k, G148_O_0066E430* o)
+bool GetHelpText(G148_O_0066E430* k, G148_O_0066E430* o)
 {
     G148_It_0066E430 it;
     DAT_00b4690c.Find_00497520(&it, &k);

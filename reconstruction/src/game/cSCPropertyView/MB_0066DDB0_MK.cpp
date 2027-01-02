@@ -3,7 +3,7 @@ typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
 #define NAN(x) ((x)!=(x))
-void  FUN_0066ddb0(unsigned int *arg1);
+void  createLabel(unsigned int *arg1);
 uint FUN_0090ddf1(...);
 uint FUN_00913c72(...);
 extern uint NAN;
@@ -20,7 +20,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 
 #pragma code_seg(".text$0066DDB0")
-void  FUN_0066ddb0(unsigned int *arg1, unsigned int arg2, unsigned int arg3, int arg4)
+void  createLabel(unsigned int *arg1, unsigned int arg2, unsigned int arg3, int arg4)
 {
 
   char c2;

@@ -67,7 +67,7 @@ struct M1818_00673A70 { M2818_00673A70 &Get(const unsigned &key); };   // 0x6738
 extern M1818_00673A70 DAT_00b468f4_00673A70;
 cRZString_818_00673A70 __cdecl FUN_00670e10_00673A70(const cRZString_818_00673A70 &);
 #pragma code_seg(".text$00673A70")
-void Uint8Cb818_00673A70(A818_00673A70 *a, cRZString_818_00673A70 *b, unsigned c)
+void Uint8ValueMapSectionCallback(A818_00673A70 *a, cRZString_818_00673A70 *b, unsigned c)
 {
     unsigned key = c;
     cRZString_818_00673A70 sec_00673A70(*b);

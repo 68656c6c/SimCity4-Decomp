@@ -8,7 +8,7 @@ struct C83_00683AF0 : A83_00683AF0, RC83_00683AF0 {
     virtual void r0_00683AF0();
 };
 #pragma code_seg(".text$00683AF0")
-char __fastcall FUN_00683af0_00683AF0(int *t, int _edx, C83_00683AF0 **out)
+char __fastcall CreateEnumerator(int *t, int _edx, C83_00683AF0 **out)
 {
     char r = 0;
     C83_00683AF0 *p = new C83_00683AF0(t + 3);

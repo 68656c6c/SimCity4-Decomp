@@ -29,10 +29,10 @@ bool __cdecl GetValueEditor_00672d60_00672F70(unsigned key, int a, unsigned id, 
 struct This836h_00672F70 {
     char pad_u1[0xd8]; int fd8; char pad_0xdc[0xc];
     std::map<unsigned, Ref836h_00672F70<Ed836h_00672F70> > map;
-    void Map(int a, int b, int c, int d);
+    void mapPropertiesToViews(int a, int b, int c, int d);
 };
 #pragma code_seg(".text$00672F70")
-void This836h_00672F70::Map(int a, int b, int c, int d)
+void This836h_00672F70::mapPropertiesToViews(int a, int b, int c, int d)
 {
     map.clear();
     for (InfoMap836h_00672F70::iterator it = g_info836h_00672F70.begin(); it != g_info836h_00672F70.end(); ++it)

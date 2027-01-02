@@ -9,7 +9,7 @@ public:
 };
 int ParseUint_CD0_0067BCD0(ZRS_CD0_0067BCD0*);
 #pragma code_seg(".text$0067BCD0")
-bool ParseBool_CD0_0067BCD0(ZRS_CD0_0067BCD0* arg)
+bool ParseBool(ZRS_CD0_0067BCD0* arg)
 {
     ZRS_CD0_0067BCD0 t(arg);
     t.MakeLower();

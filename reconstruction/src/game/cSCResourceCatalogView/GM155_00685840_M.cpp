@@ -14,10 +14,10 @@ struct G155_00685840 {
     char pad_0x104[0x10c - 0x104];
     G155O_00685840 *cur;
     G155T_00685840 *t;
-    void SetKey(int a);
+    void setViewKey(int a);
 };
 #pragma code_seg(".text$00685840")
-void G155_00685840::SetKey(int a)
+void G155_00685840::setViewKey(int a)
 {
     G155O_00685840 *n = arr[idx].o;
     if (cur != n) {

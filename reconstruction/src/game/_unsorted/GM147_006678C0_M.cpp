@@ -11,7 +11,7 @@ struct G147P_006678C0 { G147O_006678C0 *p; void Dtor_004495c0(); };
 G147Sv_006678C0 *__cdecl G147F_0090ddf1();
 G147Sw_006678C0 *__cdecl G147F_008793ec();
 #pragma code_seg(".text$006678C0")
-void G147Send_006678C0(int msg)
+void sendMessage(int msg)
 {
 	G147O_006678C0 *a;
 	G147P_006678C0 b;

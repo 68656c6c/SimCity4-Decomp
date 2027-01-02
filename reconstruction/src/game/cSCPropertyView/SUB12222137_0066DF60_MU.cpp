@@ -25,7 +25,7 @@ private:
 };
 
 #pragma code_seg(".text$0066DF60")
-void CreateLineInput_0066DF60(int x, int y, cIGZWin *parent, uint32_t id, const cIGZString &text, uint32_t textColor)
+void createLineInput(int x, int y, cIGZWin *parent, uint32_t id, const cIGZString &text, uint32_t textColor)
 {
 	cIGZWinTextEdit *edit;
 	if (GZCOM()->GetClassObject(0x231a1c58, 0x231a1c57, (void **)&edit))

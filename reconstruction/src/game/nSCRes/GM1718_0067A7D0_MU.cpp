@@ -6,7 +6,7 @@
 int __cdecl C3_FindSwitchIndex_0067A7D0(std::vector<cRZString> *t, const char *name);
 extern std::string g_b479cc_0067A7D0;
 #pragma code_seg(".text$0067A7D0")
-bool C3_FindArgs_0067A7D0(std::vector<unsigned long> *out, std::vector<cRZString> *toks, const char *name, unsigned minCount)
+bool FindSwitchArgumentIndices(std::vector<unsigned long> *out, std::vector<cRZString> *toks, const char *name, unsigned minCount)
 {
     unsigned long i = C3_FindSwitchIndex_0067A7D0(toks, name);
     out->clear();

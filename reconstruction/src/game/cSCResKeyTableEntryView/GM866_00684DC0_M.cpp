@@ -13,7 +13,7 @@ struct Ctx684 { View684 *view; int list; int id; };
 struct Key684 { unsigned t, g, i; };
 void *__cdecl PropNew684(unsigned n);
 #pragma code_seg(".text$00684DC0")
-void __cdecl AddKey684(const Key684 *key, Ctx684 *ctx)
+void __cdecl addKeyToListBox(const Key684 *key, Ctx684 *ctx)
 {
     View684 *view = ctx->view;
     int list = ctx->list;

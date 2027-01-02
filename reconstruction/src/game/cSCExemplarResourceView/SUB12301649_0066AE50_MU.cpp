@@ -43,7 +43,7 @@ typedef cServicePtr_0066AE50<cIGZMessageServer2, 0x4fa845b, 0x652294c7> cMessage
 typedef cServicePtr_0066AE50<cISCExemplarCache_0066AE50, 0x2533df21, 0xa52ea0c8> cExemplarCachePtr_0066AE50;   // dtor 0x006627C0
 
 #pragma code_seg(".text$00669470")
-static __declspec(noinline) void SendResourceMessage_0066AE50(uint32_t type, uint32_t group, uint32_t instance, cIGZUnknown *resource)
+static __declspec(noinline) void sendMessage(uint32_t type, uint32_t group, uint32_t instance, cIGZUnknown *resource)
 {
 	cIGZMessage2Standard *message;
 	if (GZCOM()->GetClassObject(0x46df45e7, 0x65297976, (void **)&message))
@@ -121,7 +121,7 @@ void cSCExemplarResourceView_0066AE50::saveResource()
 		if (manager->GetResource(key, 0x452160fb, (void **)&resource, 0, 0))
 		{
 			cache->vfn_0x14(resource);
-			SendResourceMessage_0066AE50(0x853d11f1, key.group, key.instance, resource);
+			sendMessage(0x853d11f1, key.group, key.instance, resource);
 			resource->Release();
 		}
 	}
@@ -131,7 +131,7 @@ void cSCExemplarResourceView_0066AE50::saveResource()
 		if (manager->GetResource(key, 0xa52160f5, (void **)&resource, 0, 0))
 		{
 			cache->vfn_0x0c(resource, 1);
-			SendResourceMessage_0066AE50(0xc53d10aa, key.group, key.instance, resource);
+			sendMessage(0xc53d10aa, key.group, key.instance, resource);
 			resource->Release();
 		}
 	}

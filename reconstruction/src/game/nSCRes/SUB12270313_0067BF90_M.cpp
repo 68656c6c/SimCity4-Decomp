@@ -84,7 +84,7 @@ float ArgumentToFloat(const cRZString &argument);           // 0x0067BBA0
 
 #pragma code_seg(".text$0067BF90")
 // up to two numbers; a missing one keeps the default
-cS3DVector2 ArgumentToVector2(const cRZString &argument)
+cS3DVector2 ParseVector2(const cRZString &argument)
 {
 	std::vector<cRZString> words;
 	SplitWords(words, argument);

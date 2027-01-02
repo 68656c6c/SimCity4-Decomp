@@ -19,10 +19,10 @@ struct T_7A90_00667A90 {
     std::list<B_7A90_00667A90 *> lb;
     char pad_0x30[0x3c - 0x30];
     std::list<A_7A90_00667A90 *> la;
-    bool Refresh(unsigned g, unsigned i);
+    bool processCohortChange(unsigned g, unsigned i);
 };
 #pragma code_seg(".text$00667A90")
-bool T_7A90_00667A90::Refresh(unsigned g, unsigned i)
+bool T_7A90_00667A90::processCohortChange(unsigned g, unsigned i)
 {
     std::list<A_7A90_00667A90 *>::iterator ea = la.end();
     for (std::list<A_7A90_00667A90 *>::iterator it = la.begin(); it != ea; ++it)

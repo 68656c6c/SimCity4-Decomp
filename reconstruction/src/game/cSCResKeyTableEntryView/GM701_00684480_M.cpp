@@ -32,10 +32,10 @@ struct Self {
     virtual void s13(int);
     int p4; View v8; char pad_u1[0xf8]; Tab* tab;
     void save(int);
-    void edit();
+    void editKey();
 };
 #pragma code_seg(".text$00684480")
-void Self::edit()
+void Self::editKey()
 {
     View* view = &v8;
     Ctl* c = view->s34(0x3a0f0f21);

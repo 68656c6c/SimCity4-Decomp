@@ -62,7 +62,7 @@ struct WCM78 {
 WCM78* __cdecl RZWCM78();
 
 #pragma code_seg(".text$006859B0")
-void __stdcall CreateButton78(Win78** out, int a2, int a3, int a4, int a5)
+void __stdcall createButton(Win78** out, int a2, int a3, int a4, int a5)
 {
     SLBuf78 buf(0, a3, a2, 1, 0);
     RZString78 str;

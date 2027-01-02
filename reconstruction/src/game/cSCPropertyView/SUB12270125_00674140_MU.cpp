@@ -88,7 +88,7 @@ void GetDebugNameResource_00674140(cRZString &text, cISCProperty_00674140 *prope
 void GetResourceKeyString_00674140(cRZString &text, cISCProperty_00674140 *property);       // 0x0066E180
 
 #pragma code_seg(".text$00674140")
-void GetPropertyValueString_00674140(uint32_t propertyID, cISCProperty_00674140 *property, cRZString &text)
+void GetPropertyValueStr(uint32_t propertyID, cISCProperty_00674140 *property, cRZString &text)
 {
 	enum { kArray = 0x8000 };
 

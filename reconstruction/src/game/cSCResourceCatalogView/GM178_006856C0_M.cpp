@@ -113,10 +113,10 @@ struct G178_U_006856C0 {
 G178_T_006856C0 *FUN_0090ddf1();
 G178_U_006856C0 *FUN_00913c72();
 struct G178_C_006856C0 {
-	void Create(G178_A_006856C0 **out, int b, int c);
+	void createLabel(G178_A_006856C0 **out, int b, int c);
 };
 #pragma code_seg(".text$006856C0")
-void G178_C_006856C0::Create(G178_A_006856C0 **out, int b, int c)
+void G178_C_006856C0::createLabel(G178_A_006856C0 **out, int b, int c)
 {
 	*out = 0;
 	if (FUN_0090ddf1()->M0C(0x592, 0x212cdc1f, out)) {

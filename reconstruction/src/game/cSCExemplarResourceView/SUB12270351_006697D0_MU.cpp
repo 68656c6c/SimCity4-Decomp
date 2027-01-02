@@ -64,7 +64,7 @@ public:
 	virtual void vfn_0x24c_006697D0(); virtual void vfn_0x250_006697D0(); virtual void vfn_0x254_006697D0(); virtual void vfn_0x258_006697D0();
 	virtual void vfn_0x25c_006697D0(); virtual void vfn_0x260_006697D0(); virtual void vfn_0x264_006697D0(); virtual void vfn_0x268_006697D0();
 	virtual void updateView_006697D0(bool redraw);                            // +0x26c
-	void removeProperty();
+	void deleteProperty();
 private:
 	cIGZWinMgr *mWinMgr;                                          // +0x04
 	uint8_t pad_0x08[0xe8 - 0x08];
@@ -75,7 +75,7 @@ private:
 	bool mIsModified;                                             // +0xfd
 };
 #pragma code_seg(".text$006697D0")
-void cSCExemplarResourceView_006697D0::removeProperty()
+void cSCExemplarResourceView_006697D0::deleteProperty()
 {
 	cIGZUnknown *child = GetChildWindowFromID(0x3a0f0f21);
 	cIGZPersistResourceManager *resourceManager = DAT_00b43ca8_006697D0;

@@ -17,7 +17,7 @@ struct G854_00664C90 {
 };
 __forceinline const int& min854_00664C90(const int& a, const int& b) { return b < a ? b : a; }
 #pragma code_seg(".text$00664C90")
-void FillWithTransparencyGrid854_00664C90(G854_00664C90* g, Rect854_00664C90* rc, unsigned c)
+void FillWithTransparencyGrid(G854_00664C90* g, Rect854_00664C90* rc, unsigned c)
 {
     unsigned b = (unsigned char)c;
     unsigned gg = (unsigned char)(c >> 8);

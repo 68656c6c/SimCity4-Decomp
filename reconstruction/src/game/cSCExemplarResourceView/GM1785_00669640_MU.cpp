@@ -109,10 +109,10 @@ struct T66_00669640 {
     char pad_0x4[0xf0 - 4];
     char key[0xd];
     bool ffd;
-    void Open();
+    void addProperty();
 };
 #pragma code_seg(".text$00669640")
-void T66_00669640::Open()
+void T66_00669640::addProperty()
 {
     int id = 0;
     Rec66_00669640 *rec;

@@ -4,7 +4,7 @@ int __cdecl IsA79_009EF56A(int c);
 int __cdecl Up79_009F0CB6(int c);
 int __cdecl Ai79_0090FE93(const char *s);
 #pragma code_seg(".text$00687A70")
-bool __stdcall Cv79_00687A70(Ss79_00687A70 *s)
+bool __stdcall convertToBool(Ss79_00687A70 *s)
 {
     s->Fix();
     if (s->Len() > 0) {

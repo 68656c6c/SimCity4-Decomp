@@ -3,7 +3,7 @@ struct G148_O_0066DEE0 { virtual void vfn_0x0(); virtual void d1(); virtual void
 extern G148_O_0066DEE0* DAT_00b43ca8;
 struct G148_T_0066DEE0 { int a, b, c; };
 #pragma code_seg(".text$0066DEE0")
-void F_0066DEE0(G148_V_0066DEE0* v, int p2, int p3)
+void getResource(G148_V_0066DEE0* v, int p2, int p3)
 {
     G148_O_0066DEE0* o = DAT_00b43ca8;
     G148_T_0066DEE0 t;

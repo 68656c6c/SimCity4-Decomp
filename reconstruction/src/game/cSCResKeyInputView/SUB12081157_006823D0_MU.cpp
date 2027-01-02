@@ -33,10 +33,10 @@ struct Txt682_006823D0 { V16_006823D0(a) V16_006823D0(b) V16_006823D0(c) V16_006
 struct Win682_006823D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Txt682_006823D0 *Get(); };
 struct KeyView682_006823D0 {
     char unknown_0x00[0xf4]; unsigned unsigned id; RZStr682_006823D0 name; char unknown_0x108[0x6]; Src682_006823D0 *src; Win682_006823D0 *win;
-    void SetFileName();
+    void setFileName();
 };
 #pragma code_seg(".text$006823D0")
-void KeyView682_006823D0::SetFileName()
+void KeyView682_006823D0::setFileName()
 {
     if (src->Len() > 0)
     {

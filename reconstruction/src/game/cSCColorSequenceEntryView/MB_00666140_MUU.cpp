@@ -32,10 +32,10 @@ struct T666_00666140_00666140
     V16 V16 V4 virtual void Find(unsigned a, unsigned b, Grid666_00666140_00666140** out);
     char pad_u1[0xfc];
     Ent666_00666140_00666140* ents;
-    void FUN_00666140(int row);
+    void RefreshGridRow(int row);
 };
 #pragma code_seg(".text$00666140")
-void T666_00666140_00666140::FUN_00666140(int row)
+void T666_00666140_00666140::RefreshGridRow(int row)
 {
     Grid666_00666140_00666140* grid = 0;
     Find(0xaa09aaf3, 0xdaa6b9be, &grid);

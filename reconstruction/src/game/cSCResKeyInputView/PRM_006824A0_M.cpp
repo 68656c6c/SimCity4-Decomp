@@ -52,7 +52,7 @@ class cSCResKeyInputView : public cGZWin
 public:
 	virtual bool Init();
 private:
-	void CreateButton(cIGZWinBtn **button, uint32_t instance, uint32_t group, uint32_t id);   // 0x006824A0
+	void createButton(cIGZWinBtn **button, uint32_t instance, uint32_t group, uint32_t id);   // 0x006824A0
 	void CreateLabel(cIGZWinText **label, const cIGZString &text, uint32_t color);            // 0x00682140
 
 	cRZRect mSavedArea;                       // +0xd8
@@ -82,7 +82,7 @@ private:
 // 0x006824A0 (integrated as PRM_006824A0_M.cpp): its body was visible to Init, which
 // keeps the button pointer in a register across the calls that follow
 #pragma code_seg(".text$006824A0")
-void cSCResKeyInputView::CreateButton(cIGZWinBtn **button, uint32_t instance, uint32_t group, uint32_t id)
+void cSCResKeyInputView::createButton(cIGZWinBtn **button, uint32_t instance, uint32_t group, uint32_t id)
 {
 	cImageResource resource(0, group, instance, 1, 0);
 	cRZString caption;
@@ -132,14 +132,14 @@ bool cSCResKeyInputView::Init()
 	int y = GetH() - 5;
 	{
 		cIGZWinBtn *button;
-		CreateButton(&button, 0x2001, 0x22dec92d, 0x24c93018);
+		createButton(&button, 0x2001, 0x22dec92d, 0x24c93018);
 		cIGZWin *win = button->AsIGZWin();
 		x += -5 - button->GetImageW();
 		y -= button->GetImageH();
 		ChildAdd(win);
 		win->GZWinMoveTo(x, y);
 		win->Release();
-		CreateButton(&button, 0x2007, 0x22dec92d, 0x24c93019);
+		createButton(&button, 0x2007, 0x22dec92d, 0x24c93019);
 		win = button->AsIGZWin();
 		x += -5 - button->GetImageW();
 		ChildAdd(win);

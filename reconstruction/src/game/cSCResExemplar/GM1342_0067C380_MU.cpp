@@ -25,7 +25,7 @@ struct SP67_0067C380 { Q67_0067C380* p; void Dtor(); };
 C67_0067C380* FUN_0090ddf1_0067C380();
 M67_0067C380* FUN_008793ec_0067C380();
 #pragma code_seg(".text$0067C380")
-static __declspec(noinline) void FUN_0067c380_0067C380(int a, cGZPersistResourceKey* s, int e)
+static __declspec(noinline) void SendMessageA(int a, cGZPersistResourceKey* s, int e)
 {
     I67_0067C380* p;
     if (FUN_0090ddf1_0067C380()->GetClassObject(0x46df45e7, 0x65297976, &p)) {
@@ -67,7 +67,7 @@ void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
             s.group = 0;
             s.instance = 0;
             Fill(&s);
-            FUN_0067c380_0067C380(0x853d11f1, &s, (int)this);
+            SendMessageA(0x853d11f1, &s, (int)this);
         }
     }
 }
@@ -97,7 +97,7 @@ void W67_0067C510::SetCohort(O67_0067C380* o, bool notify)
             s.group = 0;
             s.instance = 0;
             Fill(&s);
-            FUN_0067c380_0067C380(0xc53d10aa, &s, (int)this);
+            SendMessageA(0xc53d10aa, &s, (int)this);
         }
     }
 }
@@ -157,7 +157,7 @@ void Outer5_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
             s.group = 0;
             s.instance = 0;
             Fill(&s);
-            FUN_0067c380_0067C380(0x853d11f1, &s, (int)this);
+            SendMessageA(0x853d11f1, &s, (int)this);
         }
         if (pr.ref.p)
             pr.ref.p->Release();
@@ -193,7 +193,7 @@ void Outer5b_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
             s.group = 0;
             s.instance = 0;
             Fill(&s);
-            FUN_0067c380_0067C380(0xc53d10aa, &s, (int)this);
+            SendMessageA(0xc53d10aa, &s, (int)this);
         }
         if (pr.ref.p)
             pr.ref.p->Release();
@@ -279,7 +279,7 @@ bool cSCResExemplarCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 			key.group = 0;
 			key.instance = 0;
 			GetKey(&key);
-			FUN_0067c380_0067C380(0x853d11f1, &key, (int)this);
+			SendMessageA(0x853d11f1, &key, (int)this);
 		}
 		return true;
 	}
@@ -307,7 +307,7 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 			key.group = 0;
 			key.instance = 0;
 			GetKey(&key);
-			FUN_0067c380_0067C380(0xc53d10aa, &key, (int)this);
+			SendMessageA(0xc53d10aa, &key, (int)this);
 		}
 		return true;
 	}
@@ -399,7 +399,7 @@ void cSCResExemplarCohort_0067C7B0::RemoveAllProperties(bool notify)
 		key.group = 0;
 		key.instance = 0;
 		GetKey(key);
-		FUN_0067c380_0067C380(0x853d11f1, &key, reinterpret_cast<int>(this));
+		SendMessageA(0x853d11f1, &key, reinterpret_cast<int>(this));
 	}
 }
 #pragma code_seg()
@@ -430,7 +430,7 @@ void cSCResExemplar_0067C7B0::RemoveAllProperties(bool notify)
 		key.group = 0;
 		key.instance = 0;
 		GetKey(key);
-		FUN_0067c380_0067C380(0xc53d10aa, &key, reinterpret_cast<int>(this));
+		SendMessageA(0xc53d10aa, &key, reinterpret_cast<int>(this));
 	}
 }
 #pragma code_seg()

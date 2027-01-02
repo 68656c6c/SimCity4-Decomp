@@ -12,10 +12,10 @@ extern G68a_Res* DAT_00b43ca8;
 struct G68a_View {
     V64 V64 V16 V4 V4 V1 V1 V1 virtual void Update(bool);
     char pad_0x4[0xe8 - 4]; int type; int pad; char key[0xc]; char pc; char fd;
-    void Assign(int c);
+    void assignCohort(int c);
 };
 #pragma code_seg(".text$00669B90")
-void G68a_View::Assign(int c)
+void G68a_View::assignCohort(int c)
 {
     G68a_Obj* o;
     bool ok = true;
