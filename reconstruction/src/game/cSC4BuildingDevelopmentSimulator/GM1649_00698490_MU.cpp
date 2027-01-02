@@ -1,92 +1,51 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-typedef unsigned int u32_00698490;
-struct IUnk_490_00698490 { virtual int QI(u32_00698490, void**); virtual int AddRef(); virtual int Release(); };
-struct ILoc_490_00698490 : IUnk_490_00698490 { virtual void Set(IUnk_490_00698490*); };
-struct IS_490_00698490 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual u32_00698490 Get(); };
-struct IR_490_00698490 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual IS_490_00698490* Get(); };
-struct IQ_490_00698490 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual IR_490_00698490* Find(u32_00698490); };
-struct IP_490_00698490 { virtual int QI(u32_00698490, void**);
-    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual IQ_490_00698490* Get6(); };
-struct Trio_490_00698490 { float a, b, c; };
-struct IA_490_00698490 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IP_490_00698490* Get3(); virtual u32_00698490 Get4();
-    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void Put(Trio_490_00698490*, u32_00698490); };
-struct IDB_490_00698490 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Load(void*, u32_00698490, IUnk_490_00698490**, int, int); };
-struct HN_490_00698490 { HN_490_00698490* next; u32_00698490 key; char val[4]; };
-struct HT_490_00698490 { HN_490_00698490** b; HN_490_00698490** e; };
-extern HT_490_00698490 g_ht490_00698490;
-struct Sim_490_00698490 { char unknown_0x00[0x24]; IDB_490_00698490* m24; char LoadBuildingProperties(IA_490_00698490* a, u32_00698490 id); };
-template <class T> inline T *W_addr_00698490(T &r) { return &r; }
-#pragma code_seg(".text$00698490")
-char Sim_490_00698490::LoadBuildingProperties(IA_490_00698490* a, u32_00698490 id)
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZVariant.h"
+#include "cISC4Occupant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
+#include "cS3DVector3.h"
+#include "cSCPropertyHolder.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+struct BuildingKeyNode_00698490 { BuildingKeyNode_00698490 *next; uint32_t buildingType; cGZPersistResourceKey key; };
+struct BuildingKeyBuckets_00698490 { BuildingKeyNode_00698490 **first; BuildingKeyNode_00698490 **last; };
+extern BuildingKeyBuckets_00698490 g_ht490_00698490;   // 0x00B4854C, the buckets of mBuildingExemplarKeyMap
+
+__forceinline BuildingKeyNode_00698490 *FindBuildingKey_00698490(uint32_t buildingType)
 {
-    IP_490_00698490* p = a->Get3();
-    IUnk_490_00698490 **a_1;
-    u32_00698490 a_61;
-    p->Get6();
-    ILoc_490_00698490* loc = 0;
-    p->QI(0xac2b5f7, (void**)&loc);
-    u32_00698490 k;
-    k = id;
-    if (k == 0)
-    {
-        k = a->Get4();
-    }
-    HN_490_00698490* n = g_ht490_00698490.b[k % (u32_00698490)(g_ht490_00698490.e - g_ht490_00698490.b)];
-    if (n)
-    {
-        do
-        {
-            if (n->key == k)
-            {
-                break;
-            }
-            n = n->next;
-        }
-        while (n);
-    }
-    HN_490_00698490* c_477 = n;
-    if (c_477)
-    {
-        IUnk_490_00698490* obj;
-        a_1 = &obj;
-        if (m24->Load(c_477->val, 0xa52160f5, a_1, 0, 0))
-        {
-            loc->Set(obj);
-            IR_490_00698490* r = p->Get6()->Find(0x27812810);
-            if (r)
-            {
-                Trio_490_00698490 t;
-                t.a = 0.0f;
-                t.b = 0.0f;
-                t.c = 0.0f;
-                a_61 = r->Get()->Get();
-                a->Put(&t, a_61);
-            }
-            obj->Release();
-        }
-    }
-    if (loc)
-    {
-        loc->Release();
-        return true;
-    }
-    return true;
+	BuildingKeyNode_00698490 *node = g_ht490_00698490.first[buildingType % static_cast<uint32_t>(g_ht490_00698490.last - g_ht490_00698490.first)];
+	while (node && node->buildingType != buildingType)
+		node = node->next;
+	return node;
+}
+
+#pragma code_seg(".text$00698490")
+bool cSC4BuildingDevelopmentSimulator::LoadBuildingProperties(cISC4BuildingOccupant *building, uint32_t buildingType)
+{
+	cISC4Occupant *occupant = building->AsOccupant();
+	occupant->AsPropertyHolder();
+	cISCExemplarPropertyHolder *holder = 0;
+	occupant->QueryInterface(0x0ac2b5f7, reinterpret_cast<void **>(&holder));
+	if (buildingType == 0)
+		buildingType = building->GetBuildingType();
+	BuildingKeyNode_00698490 *node = FindBuildingKey_00698490(buildingType);
+	if (node) {
+		cISCResExemplar *exemplar;
+		if (resourceManager->GetResource(node->key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0)) {
+			holder->SetResExemplar(exemplar);
+			const cISCProperty *size = occupant->AsPropertyHolder()->GetProperty(0x27812810);
+			if (size) {
+				cS3DVector3 origin(0.0f, 0.0f, 0.0f);
+				const float *dimensions = size->GetPropertyValue()->RefFloat32();
+				building->SetBoundingBox(&origin.x, dimensions);
+			}
+			exemplar->Release();
+		}
+	}
+	if (holder)
+		holder->Release();
+	return true;
 }
 #pragma code_seg()
-
-
