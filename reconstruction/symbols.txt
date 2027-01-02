@@ -2804,7 +2804,6 @@
 00A04487 F _stricmp
 00AD1F94 D ?gFilterLevelNames@@3PAPBDA
 008D9360 F ?RZDrawRectangleOutline@@YAXPAVcIGZWinDraw@@PBUcRZRect@@IH@Z
-008D9900 F ?RZDrawBevelRect@@YAXPAVcIGZWinDraw@@PBUcRZRect@@I_NH@Z
 00913B97 F ?RZGetTipService@@YAPAVcIGZTipService@@XZ
 00913C46 F ?RZGetBtnWinMgr@@YAPAVcIGZBtnWinMgr@@XZ
 00913C72 F ?RZGetBtnService@@YAPAVcIGZBtnService@@XZ
@@ -3074,8 +3073,6 @@
 00886380 D ?IsDeviceReady@cGDriver@nSGLDX7@@UAE_NXZ
 00886750 D ?NewBufferRegion@cGDriver@nSGLDX7@@UAEII@Z
 00886A10 D ?ClearBufferRegions@cGDriver@nSGLDX7@@UAE_NXZ
-00886B90 D ?Light@cGDriver@nSGLDX7@@UAEXIIPBM@Z
-00886CA0 D ?Light@cGDriver@nSGLDX7@@UAEXIPBM00@Z
 00886E00 D ?GetGZCLSID@cGDriver@nSGLDX7@@UBEIXZ
 008870A0 D ?GetDriverInfo@cGDriver@nSGLDX7@@UBEPBDXZ
 008885F0 D ?CountVideoModes@cGDriver@nSGLDX7@@UBEIXZ
@@ -10418,7 +10415,6 @@
 0069E500 F ?FUN_0069e500@@YAHZZ
 006F6A70 F ?FUN_006f6a70@@YAHZZ
 005E95C0 F ?FUN_005e95c0@@YAHZZ
-006CE820 F ?FUN_006ce820@@YAHZZ
 00677290 F ?FUN_00677290@@YAXXZ
 00A9F7B4 D ?PTR_FUN_00a9f7b4@@3PAIA
 00A9FED4 D ?PTR_FUN_00a9fed4@@3PAIA
@@ -54274,7 +54270,6 @@
 004F20C0 F ??0?$cRZAutoRefCount@VcIGZDrawContext@@@@QAE@PAVcIGZDrawContext@@@Z
 008D9360 F ?RZDrawRectangleOutline@@YAXPAVcIGZDrawContext@@PBUcRZRect@@IH@Z
 008D9470 F ?RZDrawBevel@@YAXPAVcIGZDrawContext@@PBUcRZRect@@II@Z
-008D9900 F ?RZDrawBevelRect@@YAXPAVcIGZDrawContext@@PBUcRZRect@@I_NH@Z
 0093878E D ?GZOnMouseExit@cGZWin@@UAE_NPAVcIGZWin@@@Z
 0099C3DF D ?FitRectToWindow@cGZWin@@UAE_NAAUcRZRect@@H@Z
 009C32AC D ?GetKeyboard@cGZWin@@UAEPAVcIGZKeyboard@@XZ
@@ -60676,7 +60671,6 @@
 006FD070 F ?GetOrdinanceEffectListForOccupant_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant@@IPAV?$list@UOrdinanceEffect_006FD260@@V?$allocator@UOrdinanceEffect_006FD260@@@_STL@@@_STL@@1@Z
 00888820 F ?FindDriverVersion@nSGLDX7@@YA_NPAUsDDDeviceIdentifier@1@@Z
 0088A230 F ?QueueVersionA@cPrimitiveManager@nSGLDX7@@QAEJIIIIIPBXIPBG@Z
-0088A240 F ?IndexSpace@cPrimitiveManager@nSGLDX7@@QAEPAGI@Z
 0088C5A0 F ?CreateDXContext@nSGLDX7@@YAJPAPAVIUnkT@1@@Z
 0089671F F ?ConvertCharToUnicode@cTextFont@@QAEHPBDIPAI@Z
 0089671F F ?ConvertCharToUnicode@cTextFontB@@QAEHPBDIPAI@Z
@@ -61806,3 +61800,6 @@
 008018E0 F ?GetProperties@cTarget_005E19F0@@QAEXXZ
 00933BA6 F ?LevelDescriptionFromLogLevel@@YAXHHPAVcRZString@@@Z
 00933BA6 F ?LevelDescriptionFromLogLevel@@YAXPAUcF99LogIfX@@HPAVcRZString@@@Z
+006CE820 F ?ConvertConnectionCellToNeighboringRegionCell@@YAHZZ
+0088A240 F ?GetIndices@cPrimitiveManager@nSGLDX7@@QAEPAGI@Z
+008D9900 F ?RZDrawRaisedRect@@YAXPAVcIGZDrawContext@@PBUcRZRect@@I_NH@Z
