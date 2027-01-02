@@ -207,14 +207,14 @@ def plan(res, jobs=2, purge=True):
         return b[0] if b else name
     # rows that belong to one source
     lines = read('decompiled.txt').split('\n')
-    where = {}                                               # name -> (address, kind) by our sources, after
+    where = {}                                               # (source, its name before) -> (address, kind) of what it places
     for i, l in enumerate(lines):
         m = re.match(r'^(([0-9A-F]{8}) \S+ (\w+)\s+#\s+)(\S+)(\s+)(src/\S+)(\r?)$', l)
         if m:
             x = ren(m.group(6), m.group(4))
             if x != m.group(4):
                 lines[i], n['decompiled.txt'] = m.group(1) + x + ''.join(m.group(5, 6, 7)), n['decompiled.txt'] + 1
-            where.setdefault(m.group(4), (int(m.group(2), 16), 'F' if m.group(3) == 'text' else 'D'))
+            where.setdefault((m.group(6), m.group(4)), (int(m.group(2), 16), 'F' if m.group(3) == 'text' else 'D'))
     out['decompiled.txt'] = '\n'.join(lines)
     lines, defs, moved = read('symbols_src.txt').split('\n'), collections.defaultdict(set), set()
     for i, l in enumerate(lines):
@@ -262,8 +262,8 @@ def plan(res, jobs=2, purge=True):
         game = layout.set_of(src) in layout.GAMECODE_SETS
         gone = set(r['was_defined'])
         for a, b in r['ren'].items():
-            at = where.get(a)
-            if a in gone and a in used and at:               # defined here so far, still wanted elsewhere under the old name
+            at = where.get((src, a))                         # (another source's row for the name says nothing about this one)
+            if a in gone and a in used and at:               # placed by this source so far, still wanted elsewhere under the old name
                 put(a, *at)
         # what the new object leaves to the linker: undefined names, copies the map drops, and copies drops.txt drops by a name that
         # is new for the address (`bind`): without a row the copy stays and is linked as well

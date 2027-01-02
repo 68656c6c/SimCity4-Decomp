@@ -529,9 +529,10 @@ class DroppedByName(unittest.TestCase):
     """a placed function calls an inline copy that drops.txt drops for the original's; the copy gets another name and other code at once"""
     OLD, NEW, AT = '??0?$Ref@UcFoo_00401000@@@@QAE@XZ', '??0?$Ref@UcFoo@@@@QAE@XZ', 0x402000
 
-    def plan(self, edit=lambda r: None, more=()):
+    def plan(self, edit=lambda r: None, more=(), rows=''):
+        """rows: more of decompiled.txt"""
         with tempfile.TemporaryDirectory() as d:
-            texts = {'decompiled.txt': '00401000 6 text  # ?f@@YAXXZ  src/game/cFoo/Foo.cpp\n', 'symbols_src.txt': '', 'symbols_placeholder.txt': '',
+            texts = {'decompiled.txt': '00401000 6 text  # ?f@@YAXXZ  src/game/cFoo/Foo.cpp\n' + rows, 'symbols_src.txt': '', 'symbols_placeholder.txt': '',
                      'symbols.txt': '00402000 F %s\n' % self.OLD, 'place/drops.txt': self.OLD + '\n'}
             for p, t in texts.items():
                 os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
@@ -562,11 +563,27 @@ class DroppedByName(unittest.TestCase):
         _, _, bad = self.plan(lambda r: r.update(asks=['?gone@@YAXXZ']))
         self.assertIn('?gone@@YAXXZ has no address: unresolved', bad[0])
 
+    OTHER = dict(path='reconstruction/src/game/cBar/Bar.cpp', verdict='EQUAL', ren={}, bind={}, kind={}, asks=[OLD], undefined=[],
+                 was_defined=[OLD], defined=[OLD], weak=[], static=[])
+
     def test_another_source_keeps_the_old_name(self):
-        other = dict(path='reconstruction/src/game/cBar/Bar.cpp', verdict='EQUAL', ren={}, bind={}, kind={}, asks=[self.OLD], undefined=[],
-                     was_defined=[self.OLD], defined=[self.OLD], weak=[], static=[])
-        _, rows, bad = self.plan(more=[other])
+        _, rows, bad = self.plan(more=[self.OTHER])
         self.assertEqual((bad, set(rows.split())), ([], {'00402000', 'F', self.OLD, self.NEW}))
+
+    def test_another_source_places_the_old_name(self):
+        """the name is placed by a source that is not edited, at another address than symbols.txt has for it: the edited source only had a dropped
+        copy, so nothing has to be bound for it"""
+        row = '00403000 1 text  # %s  src/GZFrame/Bar.cpp\n' % self.OLD
+        _, rows, bad = self.plan(more=[self.OTHER], rows=row)
+        self.assertEqual((bad, sorted(rows.splitlines())), ([], sorted('00402000 F %s' % x for x in (self.OLD, self.NEW))))
+
+    def test_own_place_of_the_old_name_is_refused(self):
+        """the edited source placed it there itself and the others still ask for it: a real conflict, also when another source has a row first"""
+        own = '00403000 1 text  # %s  src/game/cFoo/Foo.cpp\n' % self.OLD
+        for rows in (own, '00402000 1 text  # %s  src/GZFrame/Bar.cpp\n' % self.OLD + own):
+            with self.subTest(rows):
+                _, _, bad = self.plan(more=[self.OTHER], rows=rows)
+                self.assertIn('%s is bound to 00402000, needed at 00403000' % self.OLD, bad)
 
 
 class SplitCopy(unittest.TestCase):
