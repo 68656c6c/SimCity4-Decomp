@@ -19,6 +19,7 @@
 #include "cISC4Advisor.h"
 #include "cISC4Ordinance.h"
 #include "cISC4AdvisorSystem.h"
+#include "SC4MessageIDs.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
@@ -319,11 +320,11 @@ static int WindowHelper(lua_State *L, uint32_t guid)
 }
 
 #pragma code_seg(".text$0040C850")
-int __cdecl LUAExtension_window_map(lua_State *L) { return WindowHelper(L, 0x6A5BDFCD); }
+int __cdecl LUAExtension_window_map(lua_State *L) { return WindowHelper(L, kSC4MessageAdvisors_DataMapWindow); }
 #pragma code_seg(".text$0040C870")
-int __cdecl LUAExtension_window_budget(lua_State *L) { return WindowHelper(L, 0xEA5BDFBC); }
+int __cdecl LUAExtension_window_budget(lua_State *L) { return WindowHelper(L, kSC4MessageAdvisors_BudgetWindow); }
 #pragma code_seg(".text$0040C890")
-int __cdecl LUAExtension_window_graph(lua_State *L) { return WindowHelper(L, 0x6A720993); }
+int __cdecl LUAExtension_window_graph(lua_State *L) { return WindowHelper(L, kSC4MessageAdvisors_GraphWindow); }
 
 #pragma code_seg(".text$0040C8B0")
 int __cdecl LUAExtension_tool_button(lua_State *L)

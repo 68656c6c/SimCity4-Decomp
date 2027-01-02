@@ -2,6 +2,7 @@
 #include "cISC4City.h"
 #include "cISC4MySim.h"
 #include "cIGZFramework.h"
+#include "SC4MessageIDs.h"
 template <class T> struct AutoRef_0042EC30 {
     T* p;
     AutoRef_0042EC30() : p(0) {}
@@ -116,16 +117,16 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         if (!mMsgServer)
         {
             mMsgServer = gMsgServer_0042EC30;
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1142);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1145);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x99ef1143);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xa6b79602);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xa6b79612);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageInsertOccupant);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageChangeOccupant);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageRemoveOccupant);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageViewZRChange3);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageViewTChange3);
             mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x44778230);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x8a09fa6c);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageAdvisors_AdviceCommand);
             mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xca1b1e64);
             mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xea1f0dcd);
-            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0x0a36f1e9);
+            mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), kSC4MessageTornadoLocation);
             mMsgServer->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>((char*)this + 4), 0xea0d163e);
         }
         {

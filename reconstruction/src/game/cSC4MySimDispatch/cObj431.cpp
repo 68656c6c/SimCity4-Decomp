@@ -5,6 +5,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4Automaton.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 template <class T> class cRZOccupantRef
 {
@@ -386,11 +387,11 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
-	case 0x0bb324bd:
+	case kSC4MessagePlayerDriveControlCallback:
 		if (GetFlagBit16() && message->GetData1() == 1)
 			vfn_0x20();
 		break;
-	case 0x09d92fc3:
+	case kSC4MessageAutomataEvent:
 		switch (message->GetData1())
 		{
 		case 5:
@@ -464,12 +465,12 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 			break;
 		}
 		break;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 		if (isLoaded)
 		{
 			OnLoaded();
 			isLoaded = false;
-			DAT_00b43ccc->RemoveNotification(this, 0x26d31ec1);
+			DAT_00b43ccc->RemoveNotification(this, kSC4MessagePostCityInit);
 			SendChange(0x4bb2d020, 0, flags, 0);
 			SendChange(0x4bb2cfc0, -2, state, 0);
 		}
@@ -478,12 +479,12 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 		if (picker)
 			field_0x4c += 5;
 		break;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		if (picker)
 			Update();
 		break;
-	case 0xa6b79601:
-	case 0xa6b79611:
+	case kSC4MessageViewZRChange2:
+	case kSC4MessageViewTChange2:
 	{
 		cISC4VehicleManager *view = DAT_00b43d44;   // read before field_0x10 is tested
 		if (field_0x10 && !view->vfn_0x8c() && !view->vfn_0x34())
@@ -493,7 +494,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 		}
 		break;
 	}
-	case 0x8bbbd22a:
+	case kSC4MessageMySim_FollowWithCamera:
 		message->vfn_0x80();
 		field_0x10 = message->GetByte();
 		break;

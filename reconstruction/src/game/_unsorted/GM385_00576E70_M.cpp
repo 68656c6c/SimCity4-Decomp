@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Msg_00576E70 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual unsigned Type();
@@ -15,11 +16,11 @@ struct A576_00576E70 { int f0, f4, f8; bool F(Msg_00576E70 *m); };
 bool A576_00576E70::F(Msg_00576E70 *m)
 {
     switch (m->Type()) {
-    case 0x2a7b582d:
+    case kSC4MessageEffectDone:
         if (m->S9() == (void *)((char *)this - 0xc))
             ((Rl_00576E70 *)((char *)this - 4))->S3();
         break;
-    case 0x2a7b582e:
+    case kSC4MessageEffectLocation:
         if (m->S10() == (void *)((char *)this - 0xc)) {
             f4 = m->S14();
             f8 = m->S19();

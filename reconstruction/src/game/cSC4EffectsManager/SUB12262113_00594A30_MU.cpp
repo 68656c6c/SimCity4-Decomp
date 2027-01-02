@@ -11,6 +11,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4WeatherSimulator.h"
 #include "cISTETerrain.h"
+#include "SC4MessageIDs.h"
 
 cIGZCOM *RZGetGZCOM_00594A30();                              // 0x0090DDF1
 cIGZFramework *RZGetFramework();                    // 0x008793EC
@@ -246,17 +247,17 @@ bool cSC4EffectsManager_00594A30::Init()
 
 		if (cIGZMessageServer *server = gMessageServer_00594A30)
 		{
-			server->AddNotification(this, 0xa6b79620);
-			server->AddNotification(this, 0xa6b79602);
+			server->AddNotification(this, kSC4MessagePostViewInit);
+			server->AddNotification(this, kSC4MessageViewZRChange3);
 			server->AddNotification(this, 0x697d01ed);
 			server->AddNotification(this, 0x2acd2cf3);
-			server->AddNotification(this, 0x66956814);
-			server->AddNotification(this, 0x26d31ec1);
-			server->AddNotification(this, 0xab96b05f);
-			server->AddNotification(this, 0x26d31ec2);
+			server->AddNotification(this, kSC4MessageSimNewDay);
+			server->AddNotification(this, kSC4MessagePostCityInit);
+			server->AddNotification(this, kSC4MessagePostAppServicesInitComplete);
+			server->AddNotification(this, kSC4MessagePreCityShutdown);
 			server->AddNotification(this, 0xc9f775bb);
-			server->AddNotification(this, 0x99ef1142);
-			server->AddNotification(this, 0x99ef1143);
+			server->AddNotification(this, kSC4MessageInsertOccupant);
+			server->AddNotification(this, kSC4MessageRemoveOccupant);
 		}
 		if (cIGZCheatCodeManager_00594A30 *cheats = gCheatCodeManager_00594A30)
 		{

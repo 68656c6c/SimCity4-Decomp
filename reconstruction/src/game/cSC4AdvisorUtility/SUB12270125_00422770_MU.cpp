@@ -7,6 +7,7 @@
 #include "cRZString.h"
 #include "cSC4Advisor.h"
 #include "cIGZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 cIGZCOM *GZCOM();
 
@@ -57,8 +58,8 @@ bool cSC4AdvisorUtility_00422770::DoMessage(cIGZMessage2 *message)
 		advisorSystem->SetGlobalValue("g_power_strike", 1.0);
 		gAdvisorSys->PushEvent(0xEA31A30A, 0);
 		break;
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4SimpleOccupant_00422770 *occupant = static_cast<cISC4SimpleOccupant_00422770 *>(standardMessage->GetVoid1());
 		if (occupant->GetType() == 0x278128A0 || occupant->GetType() == 0xC772BF98)

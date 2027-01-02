@@ -8,6 +8,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -185,14 +186,14 @@ bool cSC4AdvisorCityPlanning::Init(int32_t id)
 		if (!mC0)
 		{
 			mC0 = true;
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA394B74);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xCB3BE815);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEB3BE415);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x2B3BE44A);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x6B3BE6D8);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x0B3BE81A);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A394DC4);
-			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A490D33);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSmallAirport1);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSmallAirport2);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowMediumAirport1);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowMediumAirport2);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowLargeAirport1);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowLargeAirport2);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSeaport);
+			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageSeaportBadLocation);
 		}
 		return true;
 	}
@@ -205,14 +206,14 @@ bool cSC4AdvisorCityPlanning::Shutdown()
 	if (mC0)
 	{
 		mC0 = false;
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA394B74);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xCB3BE815);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEB3BE415);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x2B3BE44A);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x6B3BE6D8);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x0B3BE81A);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A394DC4);
-			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A490D33);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSmallAirport1);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSmallAirport2);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowMediumAirport1);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowMediumAirport2);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowLargeAirport1);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowLargeAirport2);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageGrowSeaport);
+			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageSeaportBadLocation);
 	}
 	return cSC4AdvisorBase::Shutdown();
 }

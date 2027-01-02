@@ -6,6 +6,7 @@
 #include "cRZString.h"
 #include "cSC4Advisor.h"
 #include "cIGZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 // ---- the interfaces used here (slots not used are placeholders)
 class cISCPropertyHolder;
@@ -65,11 +66,11 @@ bool cSC4AdvisorBase::DoMessage(cIGZMessage2 *message)
 	cIGZMessage2Standard *standardMessage = static_cast<cIGZMessage2Standard *>(message);
 	switch ((int32_t)standardMessage->GetType())
 	{
-	case 0xC2C09554:
+	case kSC4MessageOrdinanceUpdated:
 		post_self_update(2, 0);
 		break;
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = (cISC4Occupant *)standardMessage->GetVoid1();
 		if (occupant->GetType() == 0x278128A0 && GetBoolProperty_00411570(occupant->AsPropertyHolder(), 0xEA3209F8))
@@ -112,10 +113,10 @@ bool cSC4AdvisorBase::DoMessage(cIGZMessage2 *message)
 			}
 		}
 		break;
-	case 0x26D31EC1:
+	case kSC4MessagePostCityInit:
 		update_variables();
 		break;
-	case 0xEA8AE29A:
+	case kSC4MessagePostCityInitComplete:
 		for (int i = 0, count = (int)mAdvices.size(); i < count; ++i)
 		{
 			cAdviceInfo &entry = mAdvices[i];

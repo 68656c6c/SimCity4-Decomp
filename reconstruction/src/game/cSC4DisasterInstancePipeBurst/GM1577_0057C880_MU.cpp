@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -131,9 +132,9 @@ char PB785_0057C880::Init(void *arg)
     Reg785_0057C880 *reg = DAT_00b43ccc_0057C880;
     if (reg)
     {
-        reg->S5(&sc, 0xc6cdbf1a);
-        reg->S5(&sc, 0x99ef1142);
-        reg->S5(&sc, 0x99ef1143);
+        reg->S5(&sc, kSC4MessagePreViewLevelChange);
+        reg->S5(&sc, kSC4MessageInsertOccupant);
+        reg->S5(&sc, kSC4MessageRemoveOccupant);
     }
     reg = FUN_00602600_0057C880();
     if (reg)

@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct Disp9450_00439450 { virtual void d0_00439450(); virtual void d1_00439450(); virtual void d2_00439450(); virtual void d3_00439450(); virtual void d4_00439450();
     virtual bool AddNotification(void* target, unsigned msg); };
 struct FI0_9450_00439450 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
@@ -38,12 +39,12 @@ bool MySimDispatch9450_00439450::Init()
         Disp9450_00439450* d = DAT_00b43ccc_00439450;
         if (d)
         {
-            d->AddNotification(target, 0x09c8b8ea);
+            d->AddNotification(target, kSC4MessageChangeInputControl);
             d->AddNotification(target, 0xe94671eb);
             d->AddNotification(target, 0xe94671ec);
             d->AddNotification(target, 0xe94671ed);
             d->AddNotification(target, 0x894671f6);
-            d->AddNotification(target, 0xaa25827c);
+            d->AddNotification(target, kSC4MessageMySims_MySimsChanged);
         }
         b74 = true;
         filter = new MySimFilter9450_00439450;

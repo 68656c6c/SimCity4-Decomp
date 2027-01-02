@@ -7,6 +7,7 @@
 #include "cRZMessage2Standard.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "SC4MessageIDs.h"
 
 // ---- stand-in service interfaces (only the used slots)
 class cISC4SimpleOccupant_004121D0 : public cIGZUnknown
@@ -61,26 +62,26 @@ bool cSC4AdvisorCityPlanning_004121D0::DoMessage(cIGZMessage2 *message2)
 		mUpdateFlags = 0;
 		cSC4AdvisorBase::DoMessage(message2);
 		break;
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 		{
 			cISC4SimpleOccupant_004121D0 *occupant = static_cast<cISC4SimpleOccupant_004121D0 *>(message->GetVoid1());
 			if (occupant->GetType() == 0x278128A0)
 			{
-				if (type == (int32_t)0x99EF1142)
+				if (type == (int32_t)kSC4MessageInsertOccupant)
 					++mC4;
 				else
 					--mC4;
 				if (occupant->IsOccupantGroup(0x1006))
 				{
-					if (type == (int32_t)0x99EF1142)
+					if (type == (int32_t)kSC4MessageInsertOccupant)
 						++mC8;
 					else
 						--mC8;
 				}
 				if (occupant->IsOccupantGroup(0x1006))
 				{
-					if (type == (int32_t)0x99EF1142)
+					if (type == (int32_t)kSC4MessageInsertOccupant)
 						++mCC;
 					else
 						--mCC;
@@ -95,7 +96,7 @@ bool cSC4AdvisorCityPlanning_004121D0::DoMessage(cIGZMessage2 *message2)
 						if (simulator && simulator->GetBuildingKeyFromType(building->GetBuildingType(), key))
 						{
 							std::map<int32_t, int32_t>::iterator it = mD0.find(key.instance);
-							if (type == (int32_t)0x99EF1143)
+							if (type == (int32_t)kSC4MessageRemoveOccupant)
 							{
 								if (it != mD0.end())
 									--it->second;

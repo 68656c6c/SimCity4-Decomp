@@ -10,6 +10,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4MySim.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 // smart pointer with the copy operations that the location records use
 
@@ -180,7 +181,7 @@ bool cSC4MySimDispatch_00434760::Read(cIGZIStream &in)
 		locations.push_back(location);
 	}
 
-	DAT_00b43ccc_00434760->AddNotification(this, 0x26d31ec1);
+	DAT_00b43ccc_00434760->AddNotification(this, kSC4MessagePostCityInit);
 	isLoaded = !in.GetError();
 	return isLoaded;
 }

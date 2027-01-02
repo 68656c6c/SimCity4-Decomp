@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 bool __fastcall FUN_0042e500(int arg1);
 int FUN_00424e70(...);
 int FUN_0058df10(...);
@@ -35,16 +36,16 @@ bool __fastcall FUN_0042e500(int arg1)
     *(unsigned char *)(arg1 + 0xc) = 0;
     if (*(int **)(arg1 + 0x34) != (int *)0x0) {
       i3 = arg1 + 4;
-      VC2(*(int **)(arg1 + 0x34),6,i3,0x99ef1142);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0x99ef1145);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0x99ef1143);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0xa6b79602);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0xa6b79612);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageInsertOccupant);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageChangeOccupant);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageRemoveOccupant);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageViewZRChange3);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageViewTChange3);
       VC2(*(int **)(arg1 + 0x34),6,i3,0x44778230);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0x8a09fa6c);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageAdvisors_AdviceCommand);
       VC2(*(int **)(arg1 + 0x34),6,i3,0xca1b1e64);
       VC2(*(int **)(arg1 + 0x34),6,i3,0xea1f0dcd);
-      VC2(*(int **)(arg1 + 0x34),6,i3,0xa36f1e9);
+      VC2(*(int **)(arg1 + 0x34),6,i3,kSC4MessageTornadoLocation);
       VC2(*(int **)(arg1 + 0x34),6,i3,0xea0d163e);
       pi2 = *(int **)(arg1 + 0x34);
       if (pi2 != (int *)0x0) {

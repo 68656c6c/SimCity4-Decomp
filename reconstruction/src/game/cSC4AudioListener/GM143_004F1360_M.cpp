@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int u32;
 struct G143Sa_004F1360 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual int Create(u32 clsid, u32 iid, void *out); };
@@ -29,8 +30,8 @@ bool G143Tgt_004F1360::M()
             reg = n;
             if (o) o->Release();
         }
-        reg->Do(this, 0x26d31ec1);
-        reg->Do(this, 0x26d31ec2);
+        reg->Do(this, kSC4MessagePostCityInit);
+        reg->Do(this, kSC4MessagePreCityShutdown);
         reg->Do(this, 0xc53d10aa);
         on = true;
         h.Rel_004495C0();

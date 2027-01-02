@@ -5,6 +5,7 @@
 #include "cISC4App.h"
 #include "cRZSystemService.h"
 #include "SC4Percentage.h"
+#include "SC4MessageIDs.h"
 
 // Written on the class layout of the integrated Shutdown() (0x004E1AB0) and constructor (0x004E1C20); member names
 // without a Mac name are inferred.
@@ -138,7 +139,7 @@ bool cSC4AudioAEMSEventSystem_004E2210::Init()
 			soundSystem->RegisterEventSystem(system);
 		system->LoadPatchBank(cGZPersistResourceKey(0, 0x8A5971C5, 0x6B955C37));
 		if (gpMessageServer_004E2210)
-			gpMessageServer_004E2210->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xA6B79602);
+			gpMessageServer_004E2210->AddNotification(static_cast<cIGZMessageTarget2 *>(this), kSC4MessageViewZRChange3);
 	}
 	return true;
 }

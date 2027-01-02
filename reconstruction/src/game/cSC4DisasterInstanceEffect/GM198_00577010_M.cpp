@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G198Sec_00577010 {  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void m20(void *p); };
 struct G198M24_00577010 {  virtual void d0(); virtual void AddRef(); char unknown_0x04[4]; G198Sec_00577010 sec; };
 struct G198M20_00577010 {  virtual void d0(); virtual void AddRef(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void *m1c(unsigned id); virtual void m20(void *p); };
@@ -24,7 +25,7 @@ bool G198_00577010::F()
     if (!m18) {
         m18 = 1;
         if (m28) {
-            m28->m28(0x2a7b582d, this);
+            m28->m28(kSC4MessageEffectDone, this);
             void *l = this;
             m28->m34(0xd, &l, 1);
             m28->m0c(0);
@@ -39,8 +40,8 @@ bool G198_00577010::F()
         m24->sec.m20(s8);
         G198Msg_00577010 *ms = DAT_00b43ccc;
         if (ms) {
-            ms->m14(sc, 0x2a7b582d);
-            ms->m14(sc, 0x2a7b582e);
+            ms->m14(sc, kSC4MessageEffectDone);
+            ms->m14(sc, kSC4MessageEffectLocation);
         }
         m20->m20(s8);
     }

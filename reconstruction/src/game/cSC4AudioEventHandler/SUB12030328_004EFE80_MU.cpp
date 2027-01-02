@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -128,12 +129,12 @@ char H::Init()
     disp->f14(static_cast<I1_H_004EFE80*>(this), 0x62ba7b42);
     disp->f14(static_cast<I1_H_004EFE80*>(this), 0x62ba7b43);
     e.init(0x4fa845b, 0x652294c7);
-    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x26d31ec1);
-    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x26d31ec2);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), kSC4MessagePostCityInit);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), kSC4MessagePreCityShutdown);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0xc53d10aa);
-    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x26d31ec4);
-    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x26d31ec5);
-    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x4a7fb7e9);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), kSC4MessageCityEstablished);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), kSC4MessageCityObliterated);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), kSC4MessageSimSpeedChange);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x2a3ad653);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x0a611b34);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x2a611b51);

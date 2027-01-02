@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -67,7 +68,7 @@ void cSC4AdvisorSystem_0041A2C0::kill_advisors()
   if (pi2 != (int *)0x0) {
     VC0(pi2,1);
   }
-  VC1(pi2,5,0x8a09fa6b);
+  VC1(pi2,5,kSC4MessageAdvisors_AdvisorRemovedAll);
   ((I938 *)pi2)->s33(loc);
   VC1(*(uint**)&DAT_00b43ccc,3,pi2);
   VC0(pi2,2);

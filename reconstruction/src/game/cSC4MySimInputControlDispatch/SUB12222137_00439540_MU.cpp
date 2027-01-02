@@ -4,6 +4,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cISC4View3DWin.h"
 #include "cIGZMessageServer2.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer_00439540;   // 0x00B43CCC
 
@@ -76,8 +77,8 @@ bool cSC4MySimInputControlDispatch_00439540::Shutdown()
 		cIGZMessageServer2 *server = gMessageServer_00439540;
 		if (server)
 		{
-			server->RemoveNotification(this, 0xaa25827c);
-			server->RemoveNotification(this, 0x09c8b8ea);
+			server->RemoveNotification(this, kSC4MessageMySims_MySimsChanged);
+			server->RemoveNotification(this, kSC4MessageChangeInputControl);
 			server->RemoveNotification(this, 0xe94671eb);
 			server->RemoveNotification(this, 0xe94671ec);
 			server->RemoveNotification(this, 0xe94671ed);

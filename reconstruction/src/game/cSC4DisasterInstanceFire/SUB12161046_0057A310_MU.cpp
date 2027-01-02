@@ -1,5 +1,6 @@
 #include <vector>
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -80,8 +81,8 @@ bool FireFull_0057A310::Init()
         IMsgF_0057A310* ms = g_b43ccc_0057A310;
         if (ms)
         {
-            ms->Sub(static_cast<IFireMsg_0057A310*>(this), 0x6cdb65b);
-            ms->Sub(static_cast<IFireMsg_0057A310*>(this), 0xa6b79602);
+            ms->Sub(static_cast<IFireMsg_0057A310*>(this), kSC4MessagePostViewFilterChange);
+            ms->Sub(static_cast<IFireMsg_0057A310*>(this), kSC4MessageViewZRChange3);
         }
         Run();
     }

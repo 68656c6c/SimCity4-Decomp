@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Msg43_0043DFD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned ty();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
@@ -32,7 +33,7 @@ bool S43_0043DFD0::F(Msg43_0043DFD0 *m)
 {
     switch (m->ty())
     {
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         if (fb0 && DAT_00b43d5c_0043DFD0 && DAT_00b43d5c_0043DFD0->s18() && t.el() > 2)
         {
             upd_0043DFD0();
@@ -47,7 +48,7 @@ bool S43_0043DFD0::F(Msg43_0043DFD0 *m)
             bal_0043DFD0(1);
         }
         break;
-    case 0x9d92fc3:
+    case kSC4MessageAutomataEvent:
     {
         unsigned k = m->s14();
         if (k >= 2 && (k <= 3 || k == 5))

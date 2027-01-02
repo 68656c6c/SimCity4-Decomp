@@ -12,6 +12,7 @@
 #include "SC4CellRegion.h"
 #include "cISC4PowerPoleOccupant.h"
 #include "cISC4NetworkOccupant.h"
+#include "SC4MessageIDs.h"
 
 // 0x00441B20, written after its asm, not byte-verified in this file. Visible here because the binary loads the next field of the task_00444480's rectangle before it stores the
 // previous one, so the local copy does not count as escaped when its address is passed to this function
@@ -166,7 +167,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 	{
 		switch (type)
 		{
-		case 0x66956816:
+		case kSC4MessageSimNewMonth:
 			if (task_00444480->GetTaskType() == 13)
 			{
 				int count = gService_00B43DA4_00444480->GetPopulation();
@@ -225,7 +226,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 			}
 			}
 			break;
-		case 0x07699455:
+		case kSC4MessageZoningChange:
 		{
 			const SC4Rect<int32_t> *changedCells = message->GetVoid2();
 			int count = message->GetData3();
@@ -303,7 +304,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 				}
 			}
 			break;
-		case 0x99EF1142:   // an occupant was added
+		case kSC4MessageInsertOccupant:   // an occupant was added
 			if (task_00444480->GetTaskType() == 2)
 			{
 				cISC4Occupant_00444480 *occupant = message->GetVoid1();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G116_Msg_00580510 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual unsigned GetType();
@@ -20,7 +21,7 @@ struct G116_00580510 {
 #pragma code_seg(".text$00580510")
 bool G116_00580510::DoMessage(G116_Msg_00580510 *m)
 {
-    if (m->GetType() == 0x86ad10ee && flag) {
+    if (m->GetType() == kSC4MessageAnimationTick && flag) {
         tgt->Fn14(a18, a1c, 1, 1, 0);
         tgt->Fn24(1);
     }

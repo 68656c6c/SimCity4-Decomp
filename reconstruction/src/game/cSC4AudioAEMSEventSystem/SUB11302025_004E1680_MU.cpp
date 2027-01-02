@@ -1,4 +1,5 @@
 #include "cIGZMessage2.h"
+#include "SC4MessageIDs.h"
 
 struct cSimClock_004E1680 {
     char unknown_0x00[0xc];
@@ -30,7 +31,7 @@ public:
 #pragma code_seg(".text$004E1680")
 bool cSC4SoundPlayer_004E1680::HandleSpeedChange(cIGZMessage2* msg)
 {
-    if (msg->GetType() != 0xa6b79602)
+    if (msg->GetType() != kSC4MessageViewZRChange3)
         return false;
     float gain = mSpeedGains[gSimClock_004E1680->mSpeed];
     mSpeedGain = gain;

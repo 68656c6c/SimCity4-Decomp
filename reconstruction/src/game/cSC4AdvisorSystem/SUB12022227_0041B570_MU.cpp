@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -100,8 +101,8 @@ char cSC4AdvisorSystem_0041B570::Init()
         FUN_00419d60_0041B570();
         FUN_0041b3a0_0041B570();
         void* lis = (char*)this + 4;
-        DAT_00b43ccc_0041B570->f5(lis, 0x26d31ec1);
-        DAT_00b43ccc_0041B570->f5(lis, 0x26d31ec4);
+        DAT_00b43ccc_0041B570->f5(lis, kSC4MessagePostCityInit);
+        DAT_00b43ccc_0041B570->f5(lis, kSC4MessageCityEstablished);
         DAT_00b43ccc_0041B570->f5(lis, 0xca5501f2);
     }
     Ref_0041B570* r = r5c;

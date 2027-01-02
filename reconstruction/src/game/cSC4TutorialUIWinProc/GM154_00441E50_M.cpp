@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G154_O_00441E50 {
     virtual void v0(); virtual void AddRef(); virtual void Release();
     virtual void v3(); virtual void v4(); virtual void SetId(unsigned id);
@@ -23,7 +24,7 @@ void G154_Cls_00441E50::F(bool b)
         o = o ? o->Ctor_009134d6() : 0;
         if (o) o->AddRef();
         e->V16();
-        o->SetId(0xaa3840e6);
+        o->SetId(kSC4MessageTutorial_EndTutorial);
         o->SetFlag(!b);
         DAT_00b43ccc->Add(o, 0);
         o->Release();

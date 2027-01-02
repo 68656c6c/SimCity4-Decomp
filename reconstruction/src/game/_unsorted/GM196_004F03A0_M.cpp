@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G196U_004F03A0 { virtual void a0(); virtual void a1(); virtual void Release(); };
 struct G196P_004F03A0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void V18(void *who, unsigned id); };
 struct G196Hp_004F03A0 { G196P_004F03A0 *p; void Dtor_004495c0(); };
@@ -15,9 +16,9 @@ bool G196B_004F03A0::Shutdown()
         if (sv) sv->V14(0x4fa845b, 0x652294c7, &h.p);
         if (h.p) {
             void *who = (char *)this - 4;
-            h.p->V18(who, 0x26d31ec1);
-            h.p->V18(who, 0x99ef1142);
-            h.p->V18(who, 0x99ef1143);
+            h.p->V18(who, kSC4MessagePostCityInit);
+            h.p->V18(who, kSC4MessageInsertOccupant);
+            h.p->V18(who, kSC4MessageRemoveOccupant);
         }
         if (u.p) u.Rel();
         on = false;

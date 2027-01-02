@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -59,7 +60,7 @@ char AdvProc_0041FD10::DoMessage(Msg_0041FD10* msg)
 {
     switch (msg->Type())
     {
-    case 0x8a09fa64:
+    case kSC4MessageAdvisors_AdviceAdded:
     {
         Ref_0041FD10 r;
         Unk_0041FD10* o = msg->Data();
@@ -98,7 +99,7 @@ char AdvProc_0041FD10::DoMessage(Msg_0041FD10* msg)
         }
         break;
     }
-    case 0xca09fa6c:
+    case kSC4MessageAdviseList_RemoveCommand:
     {
         Ref_0041FD10 r;
         Unk_0041FD10* o = msg->Data();
@@ -109,8 +110,8 @@ char AdvProc_0041FD10::DoMessage(Msg_0041FD10* msg)
         w->FUN_0041e4b0();
         return 1;
     }
-    case 0x8a09fa65:
-    case 0x8a09fa67:
+    case kSC4MessageAdvisors_AdviceRemoved:
+    case kSC4MessageAdvisors_AdviceRemovedAll:
     {
         Ref_0041FD10 r;
         Unk_0041FD10* o = msg->Data();

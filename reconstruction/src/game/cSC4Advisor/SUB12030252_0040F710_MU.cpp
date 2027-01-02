@@ -4,6 +4,7 @@
 #include "cRZString.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4Advisor.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer_0040F710;   // 0x00B43CCC
 
@@ -29,10 +30,10 @@ __forceinline void cSC4Advisor::on_advice_activation(cAdviceInfo &info)
 	info.timeOutDay = info.advice->GetTimeOutInDays() + mDay;
 	info.advice->SetFlags(2, true);
 	info.advice->SetFlags(8, false);
-	SendNote_0040F710(info.advice, 0x8A09FA64, 0);
+	SendNote_0040F710(info.advice, kSC4MessageAdvisors_AdviceAdded, 0);
 	int32_t cmd = info.advice->GetCommandID();
 	if (cmd)
-		SendNote_0040F710(static_cast<cRZUnknown *>(this), 0x8A09FA6C, cmd);
+		SendNote_0040F710(static_cast<cRZUnknown *>(this), kSC4MessageAdvisors_AdviceCommand, cmd);
 }
 
 #pragma code_seg(".text$0040F710")

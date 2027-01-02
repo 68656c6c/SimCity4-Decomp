@@ -1,4 +1,5 @@
 // frm1 NM 004EE000: frame before/after/orig 0xc/0x8/0x8; diff 12 -> 22; rules junk_all
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 template <class T> struct W_prmw_004EE000 { T v; W_prmw_004EE000() {} W_prmw_004EE000(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004EE000 &operator=(T x) { v = x; return *this; } };
 struct ISS_004EE000 {
@@ -89,12 +90,12 @@ char BC::Shutdown()
                 sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0xaa611b6e);
                 sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0xaa650860);
                 sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0xaa650861);
-                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0x4a7fb7e9);
-                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0x26d31ec1);
-                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0x26d31ec2);
+                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), kSC4MessageSimSpeedChange);
+                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), kSC4MessagePostCityInit);
+                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), kSC4MessagePreCityShutdown);
                 sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0xc53d10aa);
-                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0x26d31ec4);
-                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), 0x26d31ec5);
+                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), kSC4MessageCityEstablished);
+                sp2.p->Reg((B8_004EE000 *)((Full_004EE000 *)((char *)this - 0xc)), kSC4MessageCityObliterated);
                 {
                     IG_004EE000 *g = DAT_00b43cc8_004EE000;
                     if (g != 0)

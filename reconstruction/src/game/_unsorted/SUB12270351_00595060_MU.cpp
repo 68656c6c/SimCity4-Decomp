@@ -10,6 +10,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4WeatherSimulator.h"
 #include "cISC4App.h"
+#include "SC4MessageIDs.h"
 
 // smart pointer whose copies share the object
 
@@ -330,17 +331,17 @@ bool cSC4EffectsManager_00595060::Shutdown()
 		}
 		if (cIGZMessageServer *server = DAT_00b43ccc_00595060)
 		{
-			server->RemoveNotification(this, 0xa6b79620);
-			server->RemoveNotification(this, 0xa6b79602);
+			server->RemoveNotification(this, kSC4MessagePostViewInit);
+			server->RemoveNotification(this, kSC4MessageViewZRChange3);
 			server->RemoveNotification(this, 0x697d01ed);
 			server->RemoveNotification(this, 0x2acd2cf3);
-			server->RemoveNotification(this, 0x66956814);
-			server->RemoveNotification(this, 0x26d31ec1);
-			server->RemoveNotification(this, 0xab96b05f);
-			server->RemoveNotification(this, 0x26d31ec2);
+			server->RemoveNotification(this, kSC4MessageSimNewDay);
+			server->RemoveNotification(this, kSC4MessagePostCityInit);
+			server->RemoveNotification(this, kSC4MessagePostAppServicesInitComplete);
+			server->RemoveNotification(this, kSC4MessagePreCityShutdown);
 			server->RemoveNotification(this, 0xc9f775bb);
-			server->RemoveNotification(this, 0x99ef1142);
-			server->RemoveNotification(this, 0x99ef1143);
+			server->RemoveNotification(this, kSC4MessageInsertOccupant);
+			server->RemoveNotification(this, kSC4MessageRemoveOccupant);
 			for (uint32_t i = 0; i < triggers.size(); i++)
 				server->RemoveNotification(this, triggers[i].messageID);
 		}

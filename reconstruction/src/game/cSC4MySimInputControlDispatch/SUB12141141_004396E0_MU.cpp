@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -63,7 +64,7 @@ bool Dsp876_004396E0::DoMessage(Msg876_004396E0* m)
 {
     switch (m->Type())
     {
-    case 0x9c8b8ea:
+    case kSC4MessageChangeInputControl:
     {
         Wn876_004396E0* s = m->Src();
         Wn876_004396E0* d = m->Dst();
@@ -85,7 +86,7 @@ bool Dsp876_004396E0::DoMessage(Msg876_004396E0* m)
             hov = 1;
         break;
     }
-    case 0x99ef1143:
+    case kSC4MessageRemoveOccupant:
         {
             Wn876_004396E0* w = m->Src();
             if (w == tool->Win())
@@ -104,7 +105,7 @@ bool Dsp876_004396E0::DoMessage(Msg876_004396E0* m)
     case 0xe94671ec:
     case 0xe94671ed:
         return true;
-    case 0xaa25827c:
+    case kSC4MessageMySims_MySimsChanged:
         if (own && !own->h.Busy())
             g_b43dc4_004396E0->Play(0);
         return false;
