@@ -223,7 +223,7 @@ cIMgrD3_008B2E70 *Get913D22_008B2E70();   // 0x00913D22
 struct cDbgWinY_008B2E70 : cDbgWinD3_008B2E70
 {
 	void Fn8B2C80_008B2E70(cILb188 *lb, cRZString *text);
-	bool Fn8B2E70x(W0_008B2E70 **r, cRZString *s);
+	bool CreateAndSetupGrid(W0_008B2E70 **r, cRZString *s);
 };
 #pragma code_seg(".text$008B2E70")
 #define TMP tmp.p
@@ -270,7 +270,7 @@ struct cDbgWinY_008B2E70 : cDbgWinD3_008B2E70
         *r = w; \
     }
 
-bool cDbgWinY_008B2E70::Fn8B2E70x(W0_008B2E70 **r, cRZString *s)
+bool cDbgWinY_008B2E70::CreateAndSetupGrid(W0_008B2E70 **r, cRZString *s)
 {
     GETW
     cRZAutoRefCount<W0_008B2E70> tmp;

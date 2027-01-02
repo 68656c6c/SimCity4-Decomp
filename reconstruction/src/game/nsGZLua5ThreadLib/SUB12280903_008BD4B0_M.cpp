@@ -86,10 +86,10 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 }
 
 namespace nsGZLua5ThreadLib { int thread_id_param(lua_State *L); }   // 0x008BC430
-int LuaThreadKill(lua_State *L);     // 0x008BD4B0
+int Destroy(lua_State *L);           // 0x008BD4B0
 
 #pragma code_seg(".text$008BD4B0")
-int LuaThreadKill(lua_State *L)
+int Destroy(lua_State *L)
 {
 	cFPUGuard guard;
 	cLuaThreads *m = LuaThreadsOf(L);

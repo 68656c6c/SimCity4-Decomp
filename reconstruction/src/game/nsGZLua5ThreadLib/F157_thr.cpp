@@ -31,7 +31,7 @@ public:
 	cLuaThreads();
 	~cLuaThreads();
 	int GetThreadStatus(int id);
-	bool IsValid(int id);
+	bool IsValidThread(int id);
 	bool Init(cIGZLua5 *h, lua_State *L);
 	bool Shutdown();
 	bool Kill(lua_State *killer, int id);
@@ -73,7 +73,7 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 }
 
 #pragma code_seg(".text$008BC5D0")
-bool cLuaThreads::IsValid(int id)
+bool cLuaThreads::IsValidThread(int id)
 {
 	std::hash_map<int, sLuaThread>::iterator it = map.find(id);
 	if (it != map.end())

@@ -51,11 +51,11 @@ struct cLuaScriptLineReader_008B2C80
 class cDbgWinX_008B2C80
 {
 public:
-	void Fn8B2C80(cIGZWinGrid *grid, cRZString *script);   // ReadScriptDataIntoGrid
+	void ReadScriptDataIntoGrid(cIGZWinGrid *grid, cRZString *script);
 };
 
 #pragma code_seg(".text$008B2C80")
-void cDbgWinX_008B2C80::Fn8B2C80(cIGZWinGrid *grid, cRZString *script)
+void cDbgWinX_008B2C80::ReadScriptDataIntoGrid(cIGZWinGrid *grid, cRZString *script)
 {
 	grid->ClearAllCells();
 	if (!script->empty())

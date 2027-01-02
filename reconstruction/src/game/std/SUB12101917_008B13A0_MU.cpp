@@ -48,10 +48,10 @@ struct Obj12_008B13A0
 {
 	char unknown_0x00[0x3c];
 	tMap_008B13A0 items;
-	void GetKeys(tIntVec_008B13A0 *out);
+	void EnumerateScriptIDs(tIntVec_008B13A0 *out);
 };
 #pragma code_seg(".text$008B13A0")
-void Obj12_008B13A0::GetKeys(tIntVec_008B13A0 *out)
+void Obj12_008B13A0::EnumerateScriptIDs(tIntVec_008B13A0 *out)
 {
 	for (tMap_008B13A0::iterator it = items.begin(); it != items.end(); ++it)
 	{

@@ -88,10 +88,10 @@ struct cGZWinLuaScriptView_008B37C0
 	cRZAutoRefCount<cSourceList_008B37C0> breakpointView;   // +0x148
 	int field_0x14c;
 	std::list<sSourcePage_008B37C0> pages;         // +0x150
-	// GetSourceNames and GetAllBreakpoints have to stay visible in one file with their callers: cl then
+	// GetSourceNames and GetBreakpointEntryList have to stay visible in one file with their callers: cl then
 	// knows that the caller's list does not escape and keeps the list head in a register.
 	void GetSourceNames(std::list<cRZString> &names);          // 0x8B37C0
-	void GetAllBreakpoints(BreakpointList_008B37C0 &breakpoints);       // 0x8B3890
+	void GetBreakpointEntryList(BreakpointList_008B37C0 &breakpoints);   // 0x8B3890
 	void RefreshBreakpointView();
 };
 #pragma code_seg(".text$008B37C0")
@@ -101,7 +101,7 @@ void cGZWinLuaScriptView_008B37C0::GetSourceNames(std::list<cRZString> &names)
 		names.push_back(page->source);
 }
 #pragma code_seg(".text$008B3890")
-void cGZWinLuaScriptView_008B37C0::GetAllBreakpoints(BreakpointList_008B37C0 &breakpoints)
+void cGZWinLuaScriptView_008B37C0::GetBreakpointEntryList(BreakpointList_008B37C0 &breakpoints)
 {
 	BreakpointList_008B37C0 found;
 	std::list<cRZString> names;
@@ -130,7 +130,7 @@ void cGZWinLuaScriptViewBreakpoints::RefreshView()
 		return;
 	grid->ClearAllCells();
 	BreakpointList_008B37C0 breakpoints;
-	manager->GetAllBreakpoints(breakpoints);
+	manager->GetBreakpointEntryList(breakpoints);
 	int row = 0;
 	for (BreakpointList_008B37C0::iterator it = breakpoints.begin(); it != breakpoints.end(); ++it, ++row)
 	{
@@ -150,7 +150,7 @@ void cGZWinLuaScriptViewBreakpoints::RefreshView()
 void cGZWinLuaScriptView_008B37C0::RefreshBreakpointView()
 {
 	BreakpointList_008B37C0 breakpoints;
-	GetAllBreakpoints(breakpoints);
+	GetBreakpointEntryList(breakpoints);
 	for (std::list<sSourcePage_008B37C0>::iterator page = pages.begin(); page != pages.end(); ++page)
 		page->view->SetMark(1, 0, true, 0x7fffffff);
 	for (BreakpointList_008B37C0::iterator breakpoint = breakpoints.begin(); breakpoint != breakpoints.end(); ++breakpoint)

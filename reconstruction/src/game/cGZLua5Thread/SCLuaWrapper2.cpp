@@ -32,7 +32,7 @@ namespace nsGZLua5CompatWithLua4 { int SetTagMethod(lua_State *L); }   // 0x008B
 int TagNewTag(lua_State *L);            // 0x008BE930
 namespace nsGZLua5CompatWithLua4 { int CopyTagMethods(lua_State *L); }   // 0x008BEFE0
 namespace nsGZLua5CompatWithLua4 { void lua_SetTag(lua_State *L, int tag); }   // 0x008BEE90
-void TagNewUserTag(lua_State *L, int value, int tag);   // 0x008BF100
+void lua_PushUserTag(lua_State *L, int value, int tag);   // 0x008BF100
 
 #pragma code_seg(".text$008B8400")
 int cSCLua::Tag(int a)
@@ -114,7 +114,7 @@ int cSCLua::CopyTagMethods(int a, int b)
 void cSCLua::PushUserTag(void *p, int tag)
 {
 	cFPUGuard guard;
-	TagNewUserTag(L, reinterpret_cast<int>(p), tag);
+	lua_PushUserTag(L, reinterpret_cast<int>(p), tag);
 }
 
 #pragma code_seg(".text$008B87F0")

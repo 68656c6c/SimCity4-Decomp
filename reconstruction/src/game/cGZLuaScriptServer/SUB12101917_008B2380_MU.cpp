@@ -38,10 +38,10 @@ struct cDbgWinX_008B2380
 	int p34;
 	tInfoMap_008B2380 infos;    // 0x34
 	sInfoX_008B2380 *cur;       // 0x44
-	bool Fn8B2380(bool x);
+	bool OnTick(bool x);
 };
 #pragma code_seg(".text$008B2380")
-bool cDbgWinX_008B2380::Fn8B2380(bool x)
+bool cDbgWinX_008B2380::OnTick(bool x)
 {
 	if (++depth == 1)
 	{

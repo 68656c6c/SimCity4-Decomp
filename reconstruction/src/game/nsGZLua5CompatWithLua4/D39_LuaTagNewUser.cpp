@@ -1,4 +1,4 @@
-// d39: lua tag-method helpers 0x8BF100 TagNewUserTag (names inferred)
+// d39: lua tag-method helpers 0x8BF100 lua_PushUserTag
 #include <stddef.h>
 #include <string.h>
 #include "gzcom.h"
@@ -18,7 +18,7 @@ void *lua_newuserdata(lua_State *L, size_t sz);
 namespace nsGZLua5CompatWithLua4 { void lua_SetTag(lua_State *L, int tag); }   // 0x008BEE90
 
 #pragma code_seg(".text$008BF100")
-void TagNewUserTag(lua_State *L, int value, int tag)
+void lua_PushUserTag(lua_State *L, int value, int tag)
 {
 	cFPUGuard guard;
 	if (tag == 0)

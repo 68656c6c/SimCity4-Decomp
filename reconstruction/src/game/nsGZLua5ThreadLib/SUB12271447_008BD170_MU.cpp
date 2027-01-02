@@ -83,7 +83,7 @@ inline cLuaThreads_008BD170 *LuaThreadsOf_008BD170(lua_State_008BD170 *L)
 	return &m->mgr;
 }
 #pragma code_seg(".text$008BD170")
-int LuaThreadResume_008BD170(lua_State_008BD170 *L)
+int Resume(lua_State_008BD170 *L)
 {
 	cFPUGuard guard;
 	int top = lua_gettop_008BD170(L);

@@ -94,7 +94,7 @@ __forceinline void Body(cSvc5P &sp, bool show)
 		}
 }
 #pragma code_seg(".text$008AF010")
-void __cdecl Show8AF010(bool show)
+void __cdecl ShowLuaScriptConsole(bool show)
 {
 	cSvc5P s;
 	if (s.p)

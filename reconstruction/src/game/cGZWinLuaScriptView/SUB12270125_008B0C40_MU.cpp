@@ -16,7 +16,7 @@ public:
 class cLuaDebugWindow_008B0C40
 {
 public:
-	void SetPaused(int paused);
+	void SetPauseCount(int paused);
 	void SetStatusText_008B0C40(const cRZString &text) { mpStatusText->SetText(text); }
 
 private:
@@ -27,7 +27,7 @@ private:
 };
 
 #pragma code_seg(".text$008B0C40")
-void cLuaDebugWindow_008B0C40::SetPaused(int paused)
+void cLuaDebugWindow_008B0C40::SetPauseCount(int paused)
 {
 	mPaused = paused;
 	if (paused)

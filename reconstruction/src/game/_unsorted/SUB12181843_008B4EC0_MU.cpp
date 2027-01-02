@@ -67,7 +67,7 @@ struct Obj15_008B4EC0
 	void Fn8B1B80_008B4EC0(sInfo_008B4EC0 *info, uint32_t a, uint32_t b, char *p);
 	void Post8AEC60_008B4EC0(uint32_t key);
 	bool fn8B4E60_008B4EC0(int key, uint32_t a, uint32_t b);
-	bool fn8B4EC0(int key, uint32_t a, uint32_t b, bool v);
+	bool SetBreakpointExists(int key, uint32_t a, uint32_t b, bool v);
 	bool fn8B4F60_008B4EC0(int key, uint32_t a, uint32_t b);
 	bool fn8B5000_008B4EC0(int key, uint32_t a, uint32_t b);
 	bool fn8B5070_008B4EC0(int key, uint32_t a, uint32_t b, bool v);
@@ -76,7 +76,7 @@ struct Obj15_008B4EC0
 };
 
 #pragma code_seg(".text$008B4EC0")
-bool Obj15_008B4EC0::fn8B4EC0(int key, uint32_t a, uint32_t b, bool v)
+bool Obj15_008B4EC0::SetBreakpointExists(int key, uint32_t a, uint32_t b, bool v)
 {
 	cDbgMap_008B4EC0 *m = &infoByKey;
 	sInfo_008B4EC0 *info;

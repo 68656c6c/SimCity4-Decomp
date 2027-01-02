@@ -18,7 +18,7 @@ struct cBase4_008B6A00 { virtual void vfn_0x0(); };
 struct cBase8_008B6A00
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool RegisterCommand(int key, cIGZString *a, cIGZString *b) = 0;   // slot 5
+	virtual bool CommandRegistered(int key, cIGZString *a, cIGZString *b) = 0;   // slot 5
 };
 struct cBaseC_008B6A00 { virtual void vfn_0x0(); };
 // the offsets are those from the third base class
@@ -30,10 +30,10 @@ struct cGZLua5CommandGenerator_008B6A00 : cBase0_008B6A00, cBase4_008B6A00, cBas
 	IndexMap_008B6A00 indexByKey;             // +0x1c
 	char pad_0x30[0x3c - 0x1c - sizeof(IndexMap_008B6A00)];
 	cRZString name;                  // +0x3c
-	virtual bool RegisterCommand(int key, cIGZString *a, cIGZString *b);
+	virtual bool CommandRegistered(int key, cIGZString *a, cIGZString *b);
 };
 #pragma code_seg(".text$008B6A00")
-bool cGZLua5CommandGenerator_008B6A00::RegisterCommand(int key, cIGZString *a, cIGZString *b)
+bool cGZLua5CommandGenerator_008B6A00::CommandRegistered(int key, cIGZString *a, cIGZString *b)
 {
 	if (freeList.empty())
 	{

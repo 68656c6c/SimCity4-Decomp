@@ -5,7 +5,7 @@
 void RZGetServiceE0203660String07_008B1ED0(cRZString &out);  // 0x00913DDE
 
 #pragma code_seg(".text$008B1ED0")
-bool __stdcall BuildTestScriptsPath_008B1ED0(cRZString &out)
+bool __stdcall RetrieveScriptDirectory(cRZString &out)
 {
 	RZGetServiceE0203660String07_008B1ED0(out);
 	const char *p = "Scripts";

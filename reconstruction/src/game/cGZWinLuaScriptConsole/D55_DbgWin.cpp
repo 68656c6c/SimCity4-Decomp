@@ -8,7 +8,7 @@
 // NM 008B32B0 cObjBy::Fn8B32B0: orig 665 B, ours 563 B, 317 diff lines; breakpoint creation; tail (set insert, 6C0030/412040 helpers) not transcribed
 // NM 008B0A90 cDbgWinX::Fn8B0A90: orig 419 B, ours 387 B, 174 diff lines; modal dialog creation; string literal contents unknown
 // NM 008B0860 cDbgWinX::Init: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
-// NM 008B2960 cDbgWinX::Fn8B2960: orig 345 B, ours 397 B, 189 diff lines; middle part guessed; calls members of the debug window via inferred slots
+// NM 008B2960 cDbgWinX::DoRequestOpenLuaScript: orig 345 B, ours 397 B, 189 diff lines; middle part guessed; calls members of the debug window via inferred slots
 // NM 008B2E70 cDbgWinX::Fn8B2E70x: orig 572 B, ours 735 B, 274 diff lines; listbox creation as a straight sequence of virtual calls; string literal contents unknown
 #include <string.h>
 #include <stdio.h>
@@ -223,7 +223,7 @@ struct cDbgWinX : cDbgWinD3
 	void *Shutdown8B1BF0();
 	bool Fn8B1E00(sInfoX *info);
 	bool Fn8B2380(bool x);
-	void Fn8B2960(bool selectLine, bool showMark);
+	void DoRequestOpenLuaScript(bool selectLine, bool showMark);
 	void Fn8B1ED0x(cRZString *s);   // 0x008B1ED0 (stdcall, one argument)
 	void Fn8B2C80(cILb188 *lb, cRZString *text);
 	cDbgWinX *Ctor8B2AC0();
@@ -242,7 +242,7 @@ void Fn8AF6C0(int idx, int one);   // 0x008AF6C0
 void CombinePath91A847(cRZString &a, cRZString &b);
 
 #pragma code_seg(".text$008B2960")
-void cDbgWinX::Fn8B2960(bool selectLine, bool showMark)
+void cDbgWinX::DoRequestOpenLuaScript(bool selectLine, bool showMark)
 {
 	cRZString sA;
 	cRZString sB;

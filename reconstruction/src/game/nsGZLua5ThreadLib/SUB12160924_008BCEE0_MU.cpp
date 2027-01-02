@@ -39,7 +39,7 @@ public:
 	bool IsValid(int id);
 	bool Init(cIGZLua5 *h, lua_State_008BCEE0 *L);
 	bool Shutdown();
-	bool Kill(lua_State_008BCEE0 *killer, int id);
+	bool DestroyThread(lua_State_008BCEE0 *killer, int id);
 	int ResumeThread_008BCEE0(lua_State_008BCEE0 *L, int id, int nargs);
 	int GetParentId_008BCEE0(int id);
 	int GetClass_008BCEE0(int id);
@@ -78,7 +78,7 @@ __forceinline cLuaThreads_008BCEE0 *LuaThreadsOf_008BCEE0(lua_State_008BCEE0 *L)
 }
 
 #pragma code_seg(".text$008BCEE0")
-bool cLuaThreads_008BCEE0::Kill(lua_State_008BCEE0 *killer, int id)
+bool cLuaThreads_008BCEE0::DestroyThread(lua_State_008BCEE0 *killer, int id)
 {
 	std::hash_map<int, sLuaThread_008BCEE0>::iterator it = map.find(id);
 	if (it != map.end())
@@ -91,7 +91,7 @@ bool cLuaThreads_008BCEE0::Kill(lua_State_008BCEE0 *killer, int id)
 			{
 				cIGZLua5Thread *child = LuaHostOf_008BCEE0(t.children.back());
 				if (child)
-					Kill(t.state, child->GetID());
+					DestroyThread(t.state, child->GetID());
 			}
 			cIGZLua5Thread *host = LuaHostOf_008BCEE0(t.state);
 			if (host && host->OnDestroy())

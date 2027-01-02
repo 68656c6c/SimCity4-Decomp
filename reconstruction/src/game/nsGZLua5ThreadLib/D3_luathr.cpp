@@ -77,7 +77,7 @@ __forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
 }
 
 int LuaThreadResume(lua_State *L);   // 0x008BD170
-int LuaThreadKill(lua_State *L);     // 0x008BD4B0
+int Destroy(lua_State *L);           // 0x008BD4B0
 namespace nsGZLua5ThreadLib { int Create(lua_State *L); }   // 0x008BD2C0
 namespace nsGZLua5ThreadLib { int Wrap(lua_State *L); }   // 0x008BD460
 namespace nsGZLua5ThreadLib { int Valid(lua_State *L); }   // 0x008BC740
@@ -88,7 +88,7 @@ int LuaThreadParent(lua_State *L);   // 0x008BC8E0
 struct cLuaHolderD3 { virtual void s0(); virtual void s1(); virtual void s2(); virtual cIGZLua5Thread *GetLua(); };
 
 #pragma code_seg(".text$008BD6A0")
-bool OpenCoroutineLib(cLuaHolderD3 *h)
+bool OpenLib(cLuaHolderD3 *h)
 {
 	cFPUGuard guard;
 	cIGZLua5Thread *s = h->GetLua();
@@ -107,7 +107,7 @@ bool OpenCoroutineLib(cLuaHolderD3 *h)
 		s->PushCClosure(nsGZLua5ThreadLib::Wrap, 0);
 		s->RawSet(-3);
 		s->PushString("destroy");
-		s->PushCClosure(LuaThreadKill, 0);
+		s->PushCClosure(Destroy, 0);
 		s->RawSet(-3);
 		s->PushString("valid");
 		s->PushCClosure(nsGZLua5ThreadLib::Valid, 0);
