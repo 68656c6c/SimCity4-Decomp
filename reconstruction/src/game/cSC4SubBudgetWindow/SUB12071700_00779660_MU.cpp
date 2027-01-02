@@ -1,75 +1,51 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct RC_00779660 { int a, b, c, d; };
-struct IW_00779660 {
-    V4 V4 V4 V1 V1 virtual void AddChild(IW_00779660*);
-    V16 V4 V4 V1 V1 virtual int Width(); virtual int Height();
-    V4 V1 virtual struct RC_00779660 *Rect();
-    V4 V1 V1 virtual void SetRect(int,int,int,int); virtual void SetPos(int,int);
-    V4 V1 V1 V1 virtual void SetText(int);
-    V1 V1 V1 virtual void SetFlag(int,int);
-};
-struct Win {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IW_00779660 *W(); virtual void vfn_0x10(); virtual void Pos(int,int);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void SetFont(int);
-        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-        virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-        virtual void SetColor(int);
-    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void SetAlign(int);
-};
-struct WCM_00779660 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual int Str(int);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual Win *Make(int,int); };
-struct GS_00779660 { V16 V16 V1 V1 virtual int Color(int,int,int); };
-WCM_00779660 *RZ_WCM_00779660();
-GS_00779660 *RZ_GS_00779660();
-struct SBW_00779660 { int add_text(IW_00779660 *par, int A1, int A2, int A3, int A4, int mode, int A6, int A7, int A8, int A9); };
+#include "cIGZFont.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWin.h"
+#include "cIGZWinCtrlMgr.h"
+#include "cIGZWinText.h"
+#include "cSC4SubBudgetWindow.h"
+
+cIGZWinCtrlMgr *RZGetWinCtrlMgr();   // 0x00913C72
+
 #pragma code_seg(".text$00779660")
-int SBW_00779660::add_text(IW_00779660 *par, int A1, int A2, int A3, int A4, int mode, int A6, int A7, int A8, int A9)
+int32_t cSC4SubBudgetWindow::add_text(cIGZWin *parent, uint32_t id, int32_t x, int32_t y, const cIGZString &text, uint32_t alignment, uint32_t font, uint8_t red, uint8_t green, uint8_t blue)
 {
-    Win *w = RZ_WCM_00779660()->Make(A1, A4);
-    w->W()->SetText(A1);
-    w->SetColor(RZ_WCM_00779660()->Str(A6));
-    w->SetFont(RZ_GS_00779660()->Color(A7, A8, A9));
-    w->Pos(0, 0);
-    A1 = w->W()->Width();
-    RC_00779660 r = *w->W()->Rect();
-    w->W()->SetRect(r.c, r.b, 1000, r.d);
-    if (mode == 6)
-    {
-        IW_00779660 *a = w->W();
-        IW_00779660 *b = w->W();
-        b->SetPos(A2 - a->Width(), A3);
-    }
-    else
-    {
-        if (mode == 0)
-        {
-            w->W()->SetPos(A2, A3);
-        }
-        else
-        {
-            if (mode == 0x63)
-            {
-                IW_00779660 *b = w->W();
-                b->SetRect(A2, A3, par->Width() - A2 - A2, par->Height() - A3);
-                mode = 0;
-                w->W()->SetPos(A2, A3);
-            }
-        }
-    }
-    w->SetAlign(mode);
-    w->W()->SetFlag(0x800, 0);
-    w->W()->SetFlag(0x8000, 0);
-    par->AddChild(w->W());
-    w->Release();
-    return A1;
+	cIGZWinText *label = RZGetWinCtrlMgr()->CreateLabel(id, text);
+	label->AsIGZWin()->SetID(id);
+	label->SetFont(RZGetWinCtrlMgr()->SystemFont(font));
+	label->SetTextColor(RZGetGraphicSystem()->ConvertRGBValueToNative(red, green, blue));
+	label->FitWindowToText(false, false);
+	int32_t width = label->AsIGZWin()->GetW();
+	cRZRect area = *label->AsIGZWin()->GetArea();
+	label->AsIGZWin()->SetArea(area.right, area.top, 1000, area.bottom);
+	if (alignment == 6)
+	{
+		cIGZWin *sized = label->AsIGZWin();
+		cIGZWin *moved = label->AsIGZWin();
+		moved->GZWinMoveTo(x - sized->GetW(), y);
+	}
+	else
+	{
+		if (alignment == 0)
+		{
+			label->AsIGZWin()->GZWinMoveTo(x, y);
+		}
+		else
+		{
+			if (alignment == 0x63)   // over the whole parent, with the same margin left and right
+			{
+				cIGZWin *window = label->AsIGZWin();
+				window->SetArea(x, y, parent->GetW() - x - x, parent->GetH() - y);
+				alignment = 0;
+				label->AsIGZWin()->GZWinMoveTo(x, y);
+			}
+		}
+	}
+	label->SetAlignment(alignment);
+	label->AsIGZWin()->SetFlag(0x800, false);
+	label->AsIGZWin()->SetFlag(0x8000, false);
+	parent->ChildAdd(label->AsIGZWin());
+	label->Release();
+	return width;
 }
 #pragma code_seg()
