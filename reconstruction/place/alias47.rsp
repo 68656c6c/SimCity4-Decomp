@@ -209,7 +209,6 @@
 "/alternatename:?erase@L1346_006C0900_006C0900@@QAE?AUIt1346_006C0900_006C0900@@U2@@Z=?Erase@cOwner_007E9330@@QAE?AU?$_List_iterator@UsReference_007E9330@@U?$_Nonconst_traits@UsReference_007E9330@@@_STL@@@_STL@@U23@@Z"
 "/alternatename:?erase@L1346_006CFD30_006CFD30@@QAE?AUIt1346_006CFD30_006CFD30@@U2@@Z=?Erase@G1257_L_0041C000@@QAE?AUG1257_It_0041C000@@PAUG1257_Node_0041C000@@@Z"
 "/alternatename:?erase@LV_49C3@@QAEXPAULC_49C3@@0@Z=?erase@?$vector@US252_004796F0@@V?$allocator@US252_004796F0@@@_STL@@@_STL@@QAEPAUS252_004796F0@@PAU3@0@Z"
-"/alternatename:?erase@L_6F64_006F64F0@@QAE?AUIt_6F64_006F64F0@@U2@@Z=?Erase@G133L_00413F70@@QAE?AUG133It_00413F70@@PAUG133Node_00413F70@@@Z"
 "/alternatename:?erase@List12_00476EE0@@QAE?AULIt12_00476EE0@@U2@@Z=?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z"
 "/alternatename:?erase@List6D1_006D1AB0@@QAE?AUIt@@U2@@Z=?erase@?$list@UG626Ref_006D21A0@@V?$G626CAlloc_006D21A0@UG626Ref_006D21A0@@@@@_STL@@QAE?AU?$_List_iterator@UG626Ref_006D21A0@@U?$_Nonconst_traits@UG626Ref_006D21A0@@@_STL@@@2@U32@@Z"
 "/alternatename:?erase@List881_004A3240@@QAE?AUIt881_004A3240@@U2@@Z=?Erase@G133L_00413F70@@QAE?AUG133It_00413F70@@PAUG133Node_00413F70@@@Z"
@@ -384,3 +383,5 @@
 "/alternatename:?f491a_00491C90@B0_491_00491C90@@UAEXXZ=?QI@G133Q_0048EA70@@QAE_NIPAPAX@Z"
 "/alternatename:?f491b_00491C90@B1_491_00491C90@@UAEXXZ=?m0048EA70@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?f4@D_4E19@@UAEXXZ=?m004E1430@?$gthkD10@$0A@@@WBA@AEXXZ"
+"/alternatename:?f4@F6Traffic@@UAEXXZ=?m0054D7F0@?$gthkD20@$0A@@@WCA@AEXXZ"
+"/alternatename:?f4@P1_6638_00663850@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"

@@ -337,7 +337,6 @@
 "/alternatename:??0RZS51_0051C140@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZS60_00602D00@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZS60_00602D00@@QAE@XZ=??0gm1269_578390@@QAE@XZ"
-"/alternatename:??0RZS6_006F6BC0@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZS865@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZS@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZSS_80A_0080A5B0@@QAE@IH@Z=??0cRZSystemService@@QAE@IH@Z"
@@ -1160,3 +1159,4 @@
 "/alternatename:??0cRZINetSocket_00812390@@QAE@XZ=@FUN_00821630@4"
 "/alternatename:??0cRZIniFile@@QAE@ABVcRZString_00451260@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
+"/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"

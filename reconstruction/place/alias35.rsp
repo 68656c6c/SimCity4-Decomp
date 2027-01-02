@@ -79,7 +79,6 @@
 "/alternatename:?Reset@cRZTimer_006812F0@@QAEXXZ=?Reset@cRZTimer@@QAEXXZ"
 "/alternatename:?Reset@cRZTimer_007CA4D0@@QAEXXZ=?Reset@cRZTimer@@QAEXXZ"
 "/alternatename:?Reset@cRandomCellIterator_006EE110@@QAEX_N@Z=?Reset@RandomIterator@@QAEX_N@Z"
-"/alternatename:?Reset@cRandomCellIterator_006F6A70@@QAEX_N@Z=?Reset@RandomIterator@@QAEX_N@Z"
 "/alternatename:?Reset@cReader_00678FF0@@QAEXXZ=?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ"
 "/alternatename:?Reset@cResRef_00969BF2@@QAEXI@Z=??4?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEAAV0@PAVcIGZPersistDBSegment@@@Z"
 "/alternatename:?Reset@cReset@@QAEXXZ=?Reset@cGlyphCache@@QAEXXZ"

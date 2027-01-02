@@ -5860,3 +5860,38 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	0056F670	G162W_0056F670::F	cSC4Watercraft::Ferry_SetStationInformation	cSC4Watercraft::Ferry_SetStationInformation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	0056F700	g1344_W_56F_0056F700::F	cSC4Watercraft::Ferry_SwitchActiveStation	cSC4Watercraft::Ferry_SwitchActiveStation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	00570140	cSC4Watercraft_00570140::HandleExitState	cSC4Watercraft::HandleExitState	cSC4Watercraft::HandleExitState	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055B9B0	cSC4Vehicle_0055B9B0::Init	cSC4Vehicle::Init	cSC4Vehicle::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055BB10	cSC4Vehicle::IntersectSegmentSphere	cSC4Vehicle::LineIntersectsSphere	cSC4Vehicle::LineIntersectsSphere	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	0055BCF0	cSC4Vehicle_0055BCF0::Read	cSC4Vehicle::Read	cSC4Vehicle::Read	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055BE00	FUN_0055be00	cSC4Vehicle::ClearMotionBlur	cSC4Vehicle::ClearMotionBlur	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0055BE70	G58_0055BE70::F	cSC4Vehicle::RecalculateLeaders	cSC4Vehicle::RecalculateLeaders	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0055C350	cSC4Vehicle_0055C350::Check2DIntersection	cSC4Vehicle::Check2DIntersection	cSC4Vehicle::Check2DIntersection	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0055C480	cSC4Vehicle_0055C480::RestrictPlayerDrivePosition	cSC4Vehicle::RestrictPlayerDrivePosition	cSC4Vehicle::RestrictPlayerDrivePosition	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055C8C0	cSC4Vehicle_0055C8C0::HandleCollision	cSC4Vehicle::HandleCollision	cSC4Vehicle::HandleCollision	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055CFD0	cSC4Vehicle::FindHitFacingCenter	cSC4Vehicle::FindPathIntersection	cSC4Vehicle::FindPathIntersection	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0055D210	cSC4Vehicle_0055D210::StartTrip	cSC4Vehicle::StartTrip	cSC4Vehicle::StartTrip	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0055D5A0	cSC4Vehicle_0055D5A0::SetPath	cSC4Vehicle::SetPath	cSC4Vehicle::SetPath	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055D9D0	cSC4Vehicle_0055D9D0::GetSafeDistance	cSC4Vehicle::GetSafeDistance	cSC4Vehicle::GetSafeDistance	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0055DD10	C55D_0055DD10::Set	cSC4Vehicle::ShowMotionBlur	cSC4Vehicle::ShowMotionBlur	later round and 64-bit Mac pair	open		4.cf51.3
+2027-01-02	0055E1F0	cSC4Vehicle_0055E1F0::DoPlummetTick	cSC4Vehicle::DoPlummetTick	cSC4Vehicle::DoPlummetTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055E550	cSC4Vehicle_0055E550::DoPullOverTick	cSC4Vehicle::DoPullOverTick	cSC4Vehicle::DoPullOverTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	0055F930	cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination	cSC4Vehicle::ChooseNewPlayerDriveDestination	cSC4Vehicle::ChooseNewPlayerDriveDestination	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	00561D20	cSC4Vehicle_00561D20::GetPlayerDriveLotIntersection	cSC4Vehicle::GetPlayerDriveLotIntersection	cSC4Vehicle::GetPlayerDriveLotIntersection	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F5570	cSC4ProtectionSimulator_006F5570::DispatchFromStation	cSC4ProtectionSimulator::DispatchFromStation	cSC4ProtectionSimulator::DispatchFromStation	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006F5620	G200_006F5620::Ret	cSC4ProtectionSimulator::ReturnDispatchToStation	cSC4ProtectionSimulator::ReturnDispatchToStation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F56A0	G16Adjust	cSC4ProtectionSimulator::AdjustProtectionEffect	cSC4ProtectionSimulator::AdjustProtectionEffect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F56F0	G181_006F56F0::M	cSC4ProtectionSimulator::ProtectionShutdown	cSC4ProtectionSimulator::ProtectionShutdown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F5850	cSC4ProtectionSimulator_006F5850::Write	cSC4ProtectionSimulator::Write	cSC4ProtectionSimulator::Write	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F5A40	G96P_006F5A40::End	cSC4ProtectionSimulator::DoDispatchEnd	cSC4ProtectionSimulator::DoDispatchEnd	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F5C30	cSC4ProtectionSimulator_6F5C30_006F5C30::UpdateUnadjustedProtectionGrid	cSC4ProtectionSimulator::UpdateUnadjustedProtectionGrid	cSC4ProtectionSimulator::UpdateUnadjustedProtectionGrid	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F5E40	cSC4ProtectionSimulator_006F5E40::CalculateAndWriteAdjustedGridDataByCell	cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell	cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	006F5EB0	P705_006F5EB0::Calc	cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell	cSC4ProtectionSimulator::CalculateAndWriteAdjustedGridDataByCell	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	006F6110	G159_S_006F6110_006F6110::F	cSC4ProtectionSimulator::UpdateBothGridsByPosition	cSC4ProtectionSimulator::UpdateBothGridsByPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F6180	G170N_P_006F6180::F006F6180	cSC4ProtectionSimulator::IsProtectionGridCellZoned	cSC4ProtectionSimulator::IsProtectionGridCellZoned	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006F61F0	G143_006F61F0::F	cSC4ProtectionSimulator::DoDispatchActivated	cSC4ProtectionSimulator::DoDispatchActivated	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F6250	cSC4ProtectionSimulator_006F6250::DoOccupantChanged	cSC4ProtectionSimulator::DoOccupantChanged	cSC4ProtectionSimulator::DoOccupantChanged	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F62C0	cSC4ProtectionSimulator_006F62C0::DoMessage	cSC4ProtectionSimulator::DoMessage	cSC4ProtectionSimulator::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F6610	cSC4ProtectionSimulator_006F6610::AddStation	cSC4ProtectionSimulator::DoOccupantInserted	cSC4ProtectionSimulator::DoOccupantInserted	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006F6A50	G64_006F6A50::F	cSC4ProtectionSimulator::GetStations	cSC4ProtectionSimulator::GetStations	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	006F6A70	cSC4ProtectionSimulator_006F6A70::DoDailySimulation	cSC4ProtectionSimulator::DoDailySimulation	cSC4ProtectionSimulator::DoDailySimulation	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006F6BC0	cSC4ProtectionSimulator_006F6BC0::ProtectionInit	cSC4ProtectionSimulator::ProtectionInit	cSC4ProtectionSimulator::ProtectionInit	unique text or constant	likely	0.953	4.cf51.3
