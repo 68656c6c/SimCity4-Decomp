@@ -1,5 +1,6 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4AudioScapeManager.h"
+#include "SC4MessageIDs.h"
 struct cIGZFrameWork_004F0740 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10();
@@ -38,9 +39,9 @@ bool cSC4AudioEventHandlerDisasterFire_004F0740::Init()
         return false;
     }
     void* owner = (char*)this - 4;
-    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), 0x99ef1142);
-    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), 0x99ef1143);
-    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), 0x26d31ec1);
+    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), kSC4MessageInsertOccupant);
+    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), kSC4MessageRemoveOccupant);
+    ms.p->AddNotification(reinterpret_cast<cIGZMessageTarget2 *>(owner), kSC4MessagePostCityInit);
     SPAsm_004F0740 as;
     cISC4AudioScapeManager* o = mgr;
     cISC4AudioScapeManager* n = as.p;

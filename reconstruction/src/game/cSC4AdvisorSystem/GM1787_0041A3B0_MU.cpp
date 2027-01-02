@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -46,8 +47,8 @@ bool C41_0041A3B0::Shutdown()
         f64->Set(cb_417af0_0041A3B0, f58, 0);
         if (f64) { RC41_0041A3B0* t = f64; f64 = 0; t->Release(); }
         Lsn41_0041A3B0* l = &l4;
-        g_msg_b43ccc_0041A3B0->Unreg(l, 0x26d31ec1);
-        g_msg_b43ccc_0041A3B0->Unreg(l, 0x26d31ec4);
+        g_msg_b43ccc_0041A3B0->Unreg(l, kSC4MessagePostCityInit);
+        g_msg_b43ccc_0041A3B0->Unreg(l, kSC4MessageCityEstablished);
         g_msg_b43ccc_0041A3B0->Unreg(l, 0xca5501f2);
         if (f5c)
         {

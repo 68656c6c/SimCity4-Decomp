@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct IFw_004FA2F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual bool GetSystemService(unsigned, unsigned, void*); };
 IFw_004FA2F0* RZGetFramework();
 struct IMgr_004FA2F0 : cIGZUnknown {
@@ -76,13 +77,13 @@ bool SndMgr_004FA2F0::Init()
     if (fw)
         fw->GetSystemService(0x04fa845b, 0x652294c7, &c.p);
     if (c.p) {
-        c.p->Add(mc, 0x28e9397b);
-        c.p->Add(mc, 0x28e9397c);
-        c.p->Add(mc, 0x26d31ec2);
+        c.p->Add(mc, kSC4MessagePostAppInit);
+        c.p->Add(mc, kSC4MessagePreAppShutdown);
+        c.p->Add(mc, kSC4MessagePreCityShutdown);
         c.p->Add(mc, 0x8a4a69c7);
         c.p->Add(mc, 0x4348b111);
-        c.p->Add(mc, 0xaa7fb7e0);
-        c.p->Add(mc, 0x4a7fb7e9);
+        c.p->Add(mc, kSC4MessageSimPauseChange);
+        c.p->Add(mc, kSC4MessageSimSpeedChange);
     }
     Opt_004FA2F0* o = g_App_b43c94_004FA2F0->GetOpt();
     if (o->set)

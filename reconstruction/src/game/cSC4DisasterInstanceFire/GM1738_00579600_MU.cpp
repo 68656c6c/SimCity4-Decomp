@@ -6,6 +6,7 @@ struct G167Ch_579600_00579600 { void A(bool f); void B(); };
 #define private public
 #define protected public
 #include <list>
+#include "SC4MessageIDs.h"
 struct G167X_579600_00579600 {
     char pad[0xd0]; std::list<G167Ch_579600_00579600*> l;
     char DoMessage(G167Msg_579600_00579600 *m);
@@ -15,11 +16,11 @@ char G167X_579600_00579600::DoMessage(G167Msg_579600_00579600 *m)
 {
     switch (m->Id())
     {
-        case 0x86ad10ee:
-        case 0x66956813:
+        case kSC4MessageAnimationTick:
+        case kSC4MessageSimNewHour:
         ((G167Pri_579600_00579600 *)((char *)this - 8))->vfn_0x10();
         return true;
-        case 0x06cdb65b:
+        case kSC4MessagePostViewFilterChange:
         {
             bool f = DAT_00b43dc4_00579600->Mode() == 1;
             std::list<G167Ch_579600_00579600*>::iterator e = l.end();
@@ -27,7 +28,7 @@ char G167X_579600_00579600::DoMessage(G167Msg_579600_00579600 *m)
                 (*it++)->A(f);
             return true;
         }
-        case 0xa6b79602:
+        case kSC4MessageViewZRChange3:
             if (!l.empty())
             {
                 std::list<G167Ch_579600_00579600*>::iterator e = l.end();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char uchar;
 template <class T> struct W_prmw_00581D80 { T v; W_prmw_00581D80() {} W_prmw_00581D80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00581D80 &operator=(T x) { v = x; return *this; } };
 struct Params_00581D80 { char pad_u1[0xc]; uint b0 : 1; uint b1 : 1; uint b2 : 1; uint b3 : 1; bool B0() const { return b0; } bool B1() const { return b1; } bool B2() const { return b2; } bool B3() const { return b3; } uchar z; uchar rot; char pad_0x12[2]; float f14; };
@@ -64,7 +65,7 @@ void CamEffect_00581D80::Start(int)
     }
     if (m10->B3() || m10->f14 > 0.0f)
     {
-        DAT_00b43ccc_00581D80->Reg(m04, 0xa6b79611);
+        DAT_00b43ccc_00581D80->Reg(m04, kSC4MessageViewTChange2);
         m23 = true;
         m22 = m10->B3();
         m20 = true;

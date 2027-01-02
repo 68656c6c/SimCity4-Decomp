@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G181_005819A0_S_005819A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
   virtual void Sub(void* p, unsigned id); };
 extern G181_005819A0_S_005819A0* DAT_00b43ccc;
@@ -17,7 +18,7 @@ void G181_005819A0::M(int unused)
     bool b = f23 != 0;
     f20 = 0;
     if (b) {
-      DAT_00b43ccc->Sub(&f4, 0xa6b79611);
+      DAT_00b43ccc->Sub(&f4, kSC4MessageViewTChange2);
       f23 = 0;
     }
   }

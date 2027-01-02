@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int u32;
 struct G223P_004F82E0 {
   virtual void v0();
@@ -77,13 +78,13 @@ bool G223_004F82E0::Shutdown()
     if (s)
         s->Create(0x4fa845b, 0x652294c7, &h.p);
     if (h.p) {
-        h.p->Do(fc, 0x4a7fb7e9);
-        h.p->Do(fc, 0xaa7fb7e0);
+        h.p->Do(fc, kSC4MessageSimSpeedChange);
+        h.p->Do(fc, kSC4MessageSimPauseChange);
         h.p->Do(fc, 0x4348b111);
         h.p->Do(fc, 0x8a4a69c7);
-        h.p->Do(fc, 0x26d31ec2);
-        h.p->Do(fc, 0x28e9397c);
-        h.p->Do(fc, 0x28e9397b);
+        h.p->Do(fc, kSC4MessagePreCityShutdown);
+        h.p->Do(fc, kSC4MessagePreAppShutdown);
+        h.p->Do(fc, kSC4MessagePostAppInit);
     }
     if (p5c) {
         p5c->M7c(f4);

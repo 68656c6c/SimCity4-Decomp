@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4City.h"
 #include "cISCLua.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 extern void* PTR_FUN_00a80810_0041AAC0[];
 extern char DAT_00b20d50_0041AAC0;
@@ -98,7 +99,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
 {
     switch (msg->GetType())
     {
-        case 0x26d31ec1:
+        case kSC4MessagePostCityInit:
         if (msg->Get28()->B58())
         {
             cISC4AdvisorSystem_0041AAC0* system = (cISC4AdvisorSystem_0041AAC0*)((char*)this - 4);
@@ -167,7 +168,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     holder.Set(created);
                 }
                 cIGZMessage2* message = holder.p;
-                message->SetType(0xea917750);
+                message->SetType(kSC4MessageAdvisors_AdviceDebugCheat_DebugShowGUID);
                 message->SetData1(show != 0);
                 DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                 message->Release();
@@ -189,7 +190,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     }
                     holder.Set(created);
                     cIGZMessage2* message = holder.p;
-                    message->SetType(0x4a91dd6e);
+                    message->SetType(kSC4MessageAdvisors_AdviceDebugCheat_DebugTrigger);
                     message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
                     DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                     message->Release();
@@ -211,7 +212,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                         }
                         holder.Set(created);
                         cIGZMessage2* message = holder.p;
-                        message->SetType(0x4a92ecef);
+                        message->SetType(kSC4MessageAdvisors_AdviceDebugCheat_DebugPrint);
                         message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
                         DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                         message->Release();
@@ -233,7 +234,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                             }
                             holder.Set(created);
                             cIGZMessage2* message = holder.p;
-                            message->SetType(0x8a917759);
+                            message->SetType(kSC4MessageAdvisors_AdviceDebugCheat_DebugRefresh);
                             DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                             message->Release();
                         }
@@ -258,7 +259,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
             arguments.Destruct();
             return 1;
         }
-        case 0x26d31ec4:
+        case kSC4MessageCityEstablished:
         {
             cISC4AdvisorSystem_0041AAC0* system = (cISC4AdvisorSystem_0041AAC0*)((char*)this - 4);
             system->Post(0xaa31a210, 0);

@@ -1,4 +1,5 @@
 #include <vector>
+#include "SC4MessageIDs.h"
 struct SndSys1AB0_004E1AB0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -49,7 +50,7 @@ bool AEMS1AB0_004E1AB0::Shutdown()
         if (sp.p)
             sp.p->Unregister(f);
         if (DAT_00b43ccc_004E1AB0)
-            DAT_00b43ccc_004E1AB0->Remove(static_cast<B8_1AB0_004E1AB0*>(this), 0xa6b79602);
+            DAT_00b43ccc_004E1AB0->Remove(static_cast<B8_1AB0_004E1AB0*>(this), kSC4MessageViewZRChange3);
     }
     return true;
 }

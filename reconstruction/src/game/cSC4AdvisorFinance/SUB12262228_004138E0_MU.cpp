@@ -2,6 +2,7 @@
 #include "cRZMessage2Standard.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "SC4MessageIDs.h"
 
 // ---- stand-in service interfaces (only the used slots)
 class cISC4SimpleOccupant_004138E0 : public cIGZUnknown
@@ -41,8 +42,8 @@ bool cSC4AdvisorFinance_004138E0::DoMessage(cIGZMessage2 *pmsg)
 		mUpdateFlags = 0;
 		cSC4AdvisorBase::DoMessage(pmsg);
 		break;
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4SimpleOccupant_004138E0 *occ = (cISC4SimpleOccupant_004138E0 *)msg->GetVoid1();
 		if (occ->GetType() == 0x278128A0)

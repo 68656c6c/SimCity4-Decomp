@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G74W_Msg_0057E740 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned GetType(); };
 struct G74W_Riot_0057E740 { void Handle_0057DFE0(); };
 struct G74W_Sec_0057E740 {
@@ -6,7 +7,7 @@ struct G74W_Sec_0057E740 {
 #pragma code_seg(".text$0057E740")
 bool G74W_Sec_0057E740::DoMessage(G74W_Msg_0057E740* m)
 {
-	if (m->GetType() == 0x86ad10ee)
+	if (m->GetType() == kSC4MessageAnimationTick)
 		((G74W_Riot_0057E740*)((char*)this - 0x10))->Handle_0057DFE0();
 	return true;
 }

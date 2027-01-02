@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G137Msg_00578E10 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type(); };
 struct G137Pri_00578E10 { void A_00578BA0(G137Msg_00578E10* m); void B_005784B0(G137Msg_00578E10* m); };
 struct G137Sec_00578E10 {
@@ -9,7 +10,7 @@ bool G137Sec_00578E10::DoMessage(G137Msg_00578E10* m)
 	m->Type();
 	unsigned t = m->Type();
 	switch (t) {
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 		((G137Pri_00578E10*)((char*)this - 0xc))->A_00578BA0(m);
 		break;
 	case 0x894671f6:

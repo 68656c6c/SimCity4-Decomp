@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -89,12 +90,12 @@ void cSC4TutorialUIWinProc_00443E60::Init()
     FUN_00441b50(0xa41be3f, 0xa41c7b3, &m20);
     Msg *g = DAT_00b43ccc;
     if (g) {
-        g->s5(this ? (char *)this + 0xc : 0, 0x7699455);
-        g->s5(this ? (char *)this + 0xc : 0, 0x99ef1142);
+        g->s5(this ? (char *)this + 0xc : 0, kSC4MessageZoningChange);
+        g->s5(this ? (char *)this + 0xc : 0, kSC4MessageInsertOccupant);
         g->s5(this ? (char *)this + 0xc : 0, 0xe94671eb);
         g->s5(this ? (char *)this + 0xc : 0, 0x894671f6);
-        g->s5(this ? (char *)this + 0xc : 0, 0x66956816);
-        g->s5(this ? (char *)this + 0xc : 0, 0x99ef1143);
+        g->s5(this ? (char *)this + 0xc : 0, kSC4MessageSimNewMonth);
+        g->s5(this ? (char *)this + 0xc : 0, kSC4MessageRemoveOccupant);
         g->s5(this ? (char *)this + 0xc : 0, 0xe8bda2e7);
     }
     FUN_004439f0();

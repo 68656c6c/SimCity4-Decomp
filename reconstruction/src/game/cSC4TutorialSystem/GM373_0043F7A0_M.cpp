@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Sv373a_0043F7A0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void Reg(void *l, unsigned id); };
 struct Sv373b_0043F7A0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void Set(unsigned id, void *v); virtual void s4(); virtual void Reg(void *l, unsigned id); };
 struct Cf373_0043F7A0 {
@@ -29,9 +30,9 @@ char cSC4TutorialSystem_0043F7A0::Init()
 {
     Sv373a_0043F7A0 *s = DAT_00b43ccc;
     if (s) {
-        s->Reg(this ? &unknown_0x04 : 0, 0xaa3840e6);
-        s->Reg(this ? &unknown_0x04 : 0, 0xea8ae29a);
-        s->Reg(this ? &unknown_0x04 : 0, 0x26c63343);
+        s->Reg(this ? &unknown_0x04 : 0, kSC4MessageTutorial_EndTutorial);
+        s->Reg(this ? &unknown_0x04 : 0, kSC4MessagePostCityInitComplete);
+        s->Reg(this ? &unknown_0x04 : 0, kSC4MessagePreSave);
     }
     Sv373b_0043F7A0 *u = DAT_00b43cac;
     if (u) {

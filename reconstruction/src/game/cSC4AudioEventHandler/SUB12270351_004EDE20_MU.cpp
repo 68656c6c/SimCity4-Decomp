@@ -4,6 +4,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4Automaton.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 struct tSoundPosition_004EDE20
 {
@@ -133,7 +134,7 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 		return false;
 	switch (genericMessage->GetType())
 	{
-	case 0x8a385dd8:
+	case kSC4MessageAutomataPlaySFX:
 	{
 		if (message->GetData1() == 0xa9f14c47)
 		{
@@ -151,7 +152,7 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 		director->PostEvent(0xca45190f, message->GetData2(), (int)position.x, (int)position.y, (int)position.z);
 		break;
 	}
-	case 0xa9e3b6e3:
+	case kSC4MessageCrowdReactionResult:
 	{
 		if (!message->GetObject())
 			return false;
@@ -175,10 +176,10 @@ bool cSC4AudioEventHandler_004EDE20::DoMessage(cIGZMessage2_004EDE20 *genericMes
 		soundServer->Play(sound, message->GetObject(), position, 50.0f);
 		break;
 	}
-	case 0xaa396960:
+	case kSC4MessageAutomataStopSFX:
 		director->PostEvent(0x6a451908, message->GetData2(), 0, 0, 0);
 		break;
-	case 0xea3ada33:
+	case kSC4MessageMySims_MySimMovedIn:
 	{
 		int vehicleType = -1;
 		int state = -1;

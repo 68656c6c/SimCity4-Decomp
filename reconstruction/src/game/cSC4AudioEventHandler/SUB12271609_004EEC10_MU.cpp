@@ -4,6 +4,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2Standard_004EEC10 : public cIGZMessage2   // interface 0x65297976
 {
@@ -80,7 +81,7 @@ bool cSC4AudioEventHandler_004EEC10::HandleConstructionMessages(cIGZMessage2 *ge
 		return false;
 	switch (genericMessage->GetType())
 	{
-	case 0x89f10866:
+	case kSC4MsgConstructionRoadCrewStart:
 	{
 		void *owner = (void *)message->GetData1();
 		bool hasPosition = message->GetHasData2() ? message->GetData2() != 0 : false;

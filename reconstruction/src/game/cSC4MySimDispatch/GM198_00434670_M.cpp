@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G198U_00434670 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G198X_00434670 {  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void m18(void *o, unsigned a); };
 struct G198Msg_00434670 {  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void m18(void *o, unsigned id); };
@@ -25,9 +26,9 @@ bool G198_00434670::F()
         G198X_00434670 *x = FUN_00602600();
         if (x) x->m18(s8, 0xff);
         DAT_00b43ccc->m18(s8, 0x44778231);
-        DAT_00b43ccc->m18(s8, 0x8bbbd22a);
-        DAT_00b43ccc->m18(s8, 0xa6b79601);
-        DAT_00b43ccc->m18(s8, 0xa6b79611);
+        DAT_00b43ccc->m18(s8, kSC4MessageMySim_FollowWithCamera);
+        DAT_00b43ccc->m18(s8, kSC4MessageViewZRChange2);
+        DAT_00b43ccc->m18(s8, kSC4MessageViewTChange2);
     }
     bool bit = (m48 >> 8) & 1;
     FUN_00431f70();

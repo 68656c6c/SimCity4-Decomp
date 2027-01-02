@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct L12Unk { virtual bool QI(unsigned long, void**); virtual unsigned long AddRef(); virtual unsigned long Release(); };
 struct L12B0 { virtual void a0(); int m4; };
 struct L12B8 { virtual bool Shutdown(); };
@@ -29,8 +30,8 @@ bool L12Full::Shutdown()
     if (m28 && m28->Active()) m28->Set(1);
     L12Msg* ms = DAT_00b43ccc;
     if (ms) {
-      ms->RemoveNotification(this, 0x2a7b582d);
-      ms->RemoveNotification(this, 0x2a7b582e);
+      ms->RemoveNotification(this, kSC4MessageEffectDone);
+      ms->RemoveNotification(this, kSC4MessageEffectLocation);
     }
     if (m20) {
       m20->Stop();

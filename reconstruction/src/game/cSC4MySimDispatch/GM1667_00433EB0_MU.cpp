@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Ref_00433EB0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct ARef_00433EB0 { Ref_00433EB0* p; __forceinline ARef_00433EB0& operator=(Ref_00433EB0* o) { Ref_00433EB0* old = p; if (o != old) { if (o) o->AddRef(); p = o; if (old) old->Release(); } return *this; } };
 struct MsgS_00433EB0 {
@@ -53,9 +54,9 @@ char Disp_00433EB0::Init()
     {
         li = listener;
         DAT_00b43ccc_00433EB0->Add(li, 0x44778231);
-        DAT_00b43ccc_00433EB0->Add(li, 0x8bbbd22a);
-        DAT_00b43ccc_00433EB0->Add(li, 0xa6b79601);
-        DAT_00b43ccc_00433EB0->Add(li, 0xa6b79611);
+        DAT_00b43ccc_00433EB0->Add(li, kSC4MessageMySim_FollowWithCamera);
+        DAT_00b43ccc_00433EB0->Add(li, kSC4MessageViewZRChange2);
+        DAT_00b43ccc_00433EB0->Add(li, kSC4MessageViewTChange2);
         MsgS_00433EB0* atm = FUN_00602600_00433EB0();
         if (atm != 0)
         {

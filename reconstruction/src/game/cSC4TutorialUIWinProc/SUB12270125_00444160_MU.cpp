@@ -9,6 +9,7 @@
 #include "cISC4App.h"
 #include "cIGZWin.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 struct cGZWinMessage_00444160
 {
@@ -133,7 +134,7 @@ bool cSC4TutorialUIWinProc_00444160::DoWinProcMessage(cIGZWin *window, cGZWinMes
 							{
 								task->vfn_0x40();
 								cRZAutoRefCount<cRZMessage2Standard> notification_00444160(new cRZMessage2Standard);
-								notification_00444160->SetType(0xAA3840E6);
+								notification_00444160->SetType(kSC4MessageTutorial_EndTutorial);
 								notification_00444160->SetData1(!mFlag_0x3B);
 								gMessageServer2_00444160->MessageSend(notification_00444160);
 								gService_00B43D5C_00444160->Pause();

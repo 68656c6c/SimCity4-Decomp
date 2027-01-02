@@ -6,6 +6,7 @@
 #include "cRZString.h"
 #include "cSC4Advisor.h"
 #include "cIGZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -102,8 +103,8 @@ bool cSC4AdvisorTraffic::DoMessage(cIGZMessage2 *pmsg)
 		if (gAdvisorSys)
 			gAdvisorSys->SetGlobalValue("g_car_zot_count", (double)mC0.size());
 		return true;
-	case 0x99EF1142:
-	case 0x99EF1143:
+	case kSC4MessageInsertOccupant:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4SimpleOccupant *occ = (cISC4SimpleOccupant *)msg->GetVoid1();
 		if (occ->GetType() == 0x278128A0 || occ->GetType() == 0xC772BF98)

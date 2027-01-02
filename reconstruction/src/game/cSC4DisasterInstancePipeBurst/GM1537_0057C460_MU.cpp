@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4MessageIDs.h"
 struct PbEff_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Stop(int); };
 struct PbItem_0057C460 { char pad[0x1c]; PbEff_0057C460 *eff; };
 struct PbRef_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
@@ -53,9 +54,9 @@ bool PbBurst_0057C460::Shutdown()
         PbHost_0057C460 *g = DAT_00b43ccc_0057C460;
         if (g)
         {
-            g->Unreg(this, 0xc6cdbf1a);
-            g->Unreg(this, 0x99ef1142);
-            g->Unreg(this, 0x99ef1143);
+            g->Unreg(this, kSC4MessagePreViewLevelChange);
+            g->Unreg(this, kSC4MessageInsertOccupant);
+            g->Unreg(this, kSC4MessageRemoveOccupant);
         }
         if (r1c)
         {

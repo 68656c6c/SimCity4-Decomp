@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cISC4TutorialSystem.h"
 #include "cIGZMessageTarget2.h"
+#include "SC4MessageIDs.h"
 
 class cIGZCheatCodeManager_0043F330 : public cIGZUnknown
 {
@@ -60,9 +61,9 @@ bool cSC4TutorialSystem_0043F330::Shutdown()
 	cIGZMessageServer *server = gpMessageServer_0043F330;
 	if (server)
 	{
-		server->RemoveNotification(this, 0xaa3840e6);
-		server->RemoveNotification(this, 0xea8ae29a);
-		server->RemoveNotification(this, 0x26c63343);
+		server->RemoveNotification(this, kSC4MessageTutorial_EndTutorial);
+		server->RemoveNotification(this, kSC4MessagePostCityInitComplete);
+		server->RemoveNotification(this, kSC4MessagePreSave);
 	}
 	return true;
 }

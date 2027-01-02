@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -53,11 +54,11 @@ void This836j_0041D830::Hide()
 		f54 = 0;
 		if (s) {
 			void *q = (char *)this + 4;
-			s->M18(q, 0x8a09fa67);
-			s->M18(q, 0x8a09fa65);
-			s->M18(q, 0x8a09fa64);
+			s->M18(q, kSC4MessageAdvisors_AdviceRemovedAll);
+			s->M18(q, kSC4MessageAdvisors_AdviceRemoved);
+			s->M18(q, kSC4MessageAdvisors_AdviceAdded);
 			s->M18(q, 0x426841a1);
-			s->M18(q, 0xca09fa6c);
+			s->M18(q, kSC4MessageAdviseList_RemoveCommand);
 		}
 	}
 	Rel836j_0041D830(f0c);

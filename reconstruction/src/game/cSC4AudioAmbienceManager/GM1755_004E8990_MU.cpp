@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 extern float g_f_00b21974_004E8990;
 struct PH842_004E8990 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -33,7 +34,7 @@ char cSC4AudioAmbienceManager_004E8990::_HandleRailwayCrossingMessage(Msg842_004
 {
     if (!m20)
         return 1;
-    if (msg->Type() != 0x8a878385)
+    if (msg->Type() != kSC4MessageAutomatonApprochingIntersection)
         return 0;
     Obj842_004E8990 *q = 0;
     Data842_004E8990 *d = msg->Data();

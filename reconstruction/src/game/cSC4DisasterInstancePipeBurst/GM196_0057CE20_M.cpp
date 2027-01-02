@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G196D_0057CE20 { virtual void a0(); virtual void a1(); virtual void a2(); virtual bool QI(unsigned id); };
 struct G196W_0057CE20 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual G196D_0057CE20 *Get(); };
 struct G196M_0057CE20 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual unsigned GetType(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual G196W_0057CE20 *V28(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void *V38(); virtual void *V3c(); };
@@ -8,19 +9,19 @@ bool G196R_0057CE20::DoMessage(G196M_0057CE20 *m)
 {
 
     switch (m->GetType()) {
-    case 0x99ef1142: {
+    case kSC4MessageInsertOccupant: {
         G196W_0057CE20 *w = m->V28();
         if (!w->Get()->QI(0x29244db))
             ((G196P_0057CE20 *)((char *)this - 0xc))->F6e0(w);
         break;
     }
-    case 0x86ad10ee:
+    case kSC4MessageAnimationTick:
         ((G196P_0057CE20 *)((char *)this - 0xc))->Fd70(m->V38());
         break;
-    case 0x99ef1143:
+    case kSC4MessageRemoveOccupant:
         ((G196P_0057CE20 *)((char *)this - 0xc))->F6e0((G196W_0057CE20 *)m->V28());
         break;
-    case 0xc6cdbf1a:
+    case kSC4MessagePreViewLevelChange:
         ((G196P_0057CE20 *)((char *)this - 0xc))->F640(m->V3c());
         break;
     }

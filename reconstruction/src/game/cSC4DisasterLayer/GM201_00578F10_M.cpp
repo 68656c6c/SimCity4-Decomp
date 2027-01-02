@@ -1,4 +1,5 @@
 #include "cRZTimer.h"
+#include "SC4MessageIDs.h"
 struct G201B_00578F10 { virtual void b0(); };
 struct G201Sv_00578F10 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void Unreg(G201B_00578F10 *l, unsigned id); };
 struct G201A_00578F10 { virtual void a0(); int x, y; };
@@ -14,7 +15,7 @@ void G201T_00578F10::F()
 {
     G201Sv_00578F10 *s = DAT_00b43ccc;
     if (s) {
-        s->Unreg(this, 0x99ef1143);
+        s->Unreg(this, kSC4MessageRemoveOccupant);
         s->Unreg(this, 0xe94671ec);
         s->Unreg(this, 0xe94671eb);
         s->Unreg(this, 0x894671f6);

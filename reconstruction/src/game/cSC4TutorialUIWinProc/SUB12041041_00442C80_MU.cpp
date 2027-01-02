@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 template <class T> struct AutoRef442_00442C80 {
     T* p;
@@ -93,12 +94,12 @@ void Tutorial442_00442C80::Shutdown()
         }
         if (ms)
         {
-            ms->RemoveNotification(&f0c, 0x7699455);
-            ms->RemoveNotification(&f0c, 0x99ef1142);
+            ms->RemoveNotification(&f0c, kSC4MessageZoningChange);
+            ms->RemoveNotification(&f0c, kSC4MessageInsertOccupant);
             ms->RemoveNotification(&f0c, 0xe94671eb);
             ms->RemoveNotification(&f0c, 0x894671f6);
-            ms->RemoveNotification(&f0c, 0x66956816);
-            ms->RemoveNotification(&f0c, 0x99ef1143);
+            ms->RemoveNotification(&f0c, kSC4MessageSimNewMonth);
+            ms->RemoveNotification(&f0c, kSC4MessageRemoveOccupant);
             ms->RemoveNotification(&f0c, 0xe8bda2e7);
         }
         if (holder)

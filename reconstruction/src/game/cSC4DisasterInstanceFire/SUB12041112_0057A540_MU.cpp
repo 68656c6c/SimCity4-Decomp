@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <new>
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int u32_57A5_0057A540;
 struct Sa57A5_0057A540 { virtual void s0_0057A540(); virtual void s1(); virtual void s2(); virtual void s3_0057A540(); virtual void s4_0057A540();
     virtual int Create(u32_57A5_0057A540 clsid, u32_57A5_0057A540 iid, void *out); };
@@ -122,8 +123,8 @@ bool Fire57A5_0057A540::Shutdown()
         MsgServ57A5_0057A540 *ms = g_MsgServ57A5_0057A540;
         if (ms)
         {
-            ms->RemoveNotification(this, 0xa6b79602);
-            ms->RemoveNotification(this, 0x6cdb65b);
+            ms->RemoveNotification(this, kSC4MessageViewZRChange3);
+            ms->RemoveNotification(this, kSC4MessagePostViewFilterChange);
         }
         Sim57A5_0057A540 *sim = g_App57A5_0057A540->GetSimulator();
         sim->RemoveSim(this);

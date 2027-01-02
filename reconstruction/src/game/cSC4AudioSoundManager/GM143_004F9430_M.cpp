@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G143Msg_004F9430 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual unsigned GetType();
@@ -16,16 +17,16 @@ struct G143_004F9430 {
 bool G143_004F9430::DoMessage(G143Msg_004F9430 *m)
 {
     switch (m->GetType()) {
-    case 0x28e9397b:
+    case kSC4MessagePostAppInit:
         return true;
-    case 0x28e9397c:
-    case 0x26d31ec2:
+    case kSC4MessagePreAppShutdown:
+    case kSC4MessagePreCityShutdown:
         return ((G143P_004F9430 *)((char *)this - 0xc))->A_004F7E90(0);
     case 0x4348b111:
         return ((G143P_004F9430 *)((char *)this - 0xc))->B_004F7F00(m);
-    case 0x4a7fb7e9:
+    case kSC4MessageSimSpeedChange:
     case 0x8a4a69c7:
-    case 0xaa7fb7e0:
+    case kSC4MessageSimPauseChange:
         return ((G143P_004F9430 *)((char *)this - 0xc))->C_004F7E20();
     case 0xc53d10aa:
         return ((G143P_004F9430 *)((char *)this - 0xc))->D_004F9250();

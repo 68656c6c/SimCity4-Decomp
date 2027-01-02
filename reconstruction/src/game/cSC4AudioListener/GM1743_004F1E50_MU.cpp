@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G174_Obj_004F1E50_004F1E50 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G174_Rf_004F1E50_004F1E50 {
     G174_Obj_004F1E50_004F1E50* p;
@@ -30,8 +31,8 @@ bool cSC4AudioListener_004F1E50::DoMessage(G174_Msg_004F1E50_004F1E50* m)
     case 0x230e27ac:
         C(m);
         return true;
-    case 0x26d31ec1:
-    case 0x26d31ec2:
+    case kSC4MessagePostCityInit:
+    case kSC4MessagePreCityShutdown:
         D(m);
         return true;
     case 0xc53d10aa:
@@ -47,8 +48,8 @@ bool cSC4AudioListener_004F1E50::DoMessage(G174_Msg_004F1E50_004F1E50* m)
                 if (r.p) r.p->Release();
             }
         }
-    case 0xa6b79602:
-    case 0xa6b79612:
+    case kSC4MessageViewZRChange3:
+    case kSC4MessageViewTChange3:
         E();
         break;
     }
