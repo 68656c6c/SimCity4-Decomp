@@ -1,194 +1,56 @@
+#include "cISC4BuildingOccupant.h"
+#include "cISC4LotDeveloper.h"
+#include "cISC4Occupant.h"
 #include "cS3DVector3.h"
-#ifndef VP_
-#define VP_(a,b) a##b
-#endif
-struct L12Sub_00698DE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Commit();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void SetPos(cS3DVector3* p); virtual void GetBox(cS3DVector3* a, cS3DVector3* b); };
-struct L12Bldg_00698DE0 {
-    virtual void v0_00698DE0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Init(int id);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void SetBox(cS3DVector3* a, cS3DVector3* b);
-        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-        virtual void vfn_0x34(); virtual void vfn_0x38();
-        virtual void SetRot(int r);
-    L12Sub_00698DE0 sub;
-};
-struct L12Mem_00698DE0 { L12Bldg_00698DE0* Ctor(); };
-void* L12_New_00698DE0(unsigned n);
-struct L12Terr_00698DE0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual float Height(float* r, int a, unsigned char b); };
-struct L12Sim_00698DE0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual bool CanPlace_00698DE0(char id, float x, float z); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual bool Add(L12Bldg_00698DE0* b);
-    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual bool Valid(char id);
-    char pad_0x4[0x6c - 4]; L12Terr_00698DE0* m6c;
-    unsigned char Load(L12Bldg_00698DE0* b, int id);
-    L12Bldg_00698DE0* AddNewBuildingOccupant(int id, cS3DVector3* pos, int rot);
-};
-template <class T> inline T *W_addr_00698DE0(T &r) { return &r; }
-#pragma code_seg(".text$00698DE0")
-L12Bldg_00698DE0* L12Sim_00698DE0::AddNewBuildingOccupant(int id, cS3DVector3* pos, int rot)
+#include "SC4Rect.h"
+#include "cSC4BuildingDevelopmentSimulator.h"
+
+class cSC4BuildingOccupant_00698DE0 : public cISC4BuildingOccupant, public cISC4Occupant   // cSC4BuildingOccupant
 {
-    cS3DVector3 a;
-    cS3DVector3 *a_3060;
-    cS3DVector3 c;
-    cS3DVector3 *c_3482;
-    {
-        L12Bldg_00698DE0 *r_2218;
-        {
-            L12Bldg_00698DE0 *c_2765;
-            {
-                L12Bldg_00698DE0 *c_3451;
-                {
-                    void *mem;
-                    {
-                        L12Bldg_00698DE0 *c_2829;
-                        L12Bldg_00698DE0 *b;
-                        {
-                            L12Bldg_00698DE0 *result;
-                            L12Bldg_00698DE0 *r_2625;
-                            {
-                                {
-                                    L12Sub_00698DE0 *c_2441;
-                                    {
-                                        {
-                                            float r[4];
-                                            {
-                                                {
-                                                    {
-                                                        {
-                                                            float t;
-                                                            {
-                                                                {
-                                                                    {
-                                                                        L12Sub_00698DE0 *o;
-                                                                        {
-                                                                            {
-                                                                                result = 0;
-                                                                                {
-                                                                                    {
-                                                                                        if (Valid(id))
-                                                                                        {
-                                                                                            r_2625 = r_2218;
-                                                                                            if (!(!(CanPlace_00698DE0(id, pos->x, pos->z))))
-                                                                                            {
-                                                                                                {
-                                                                                                    {
-                                                                                                        void* c_3512 = mem;
-                                                                                                    }
-                                                                                                    void* c_3609 = mem;
-                                                                                                    mem = L12_New_00698DE0(0x5c);
-                                                                                                    {
-                                                                                                        {
-                                                                                                            if (mem != 0)
-                                                                                                            {
-                                                                                                                b = ((L12Mem_00698DE0*)mem)->Ctor();
-                                                                                                            }
-                                                                                                            else
-                                                                                                            {
-                                                                                                                b = 0;
-                                                                                                            }
-                                                                                                        }
-                                                                                                        b->AddRef();
-                                                                                                        b->Init(id);
-                                                                                                        if (Load(b, id))
-                                                                                                        {
-                                                                                                            {
-                                                                                                                o = &b->sub;
-                                                                                                                {
-                                                                                                                    {
-                                                                                                                        o->GetBox(&a, ((&c)));
-                                                                                                                    }
-                                                                                                                    if (1 == rot || rot == 3)
-                                                                                                                    {
-                                                                                                                        t = a.x;
-                                                                                                                        *W_addr_00698DE0(a.x) = a.z;
-                                                                                                                        *W_addr_00698DE0(a.z) = t;
-                                                                                                                        t = c.x;
-                                                                                                                        *W_addr_00698DE0(c.x) = c.z;
-                                                                                                                        *W_addr_00698DE0(c.z) = t;
-                                                                                                                    }
-                                                                                                                    {
-                                                                                                                        a_3060 = (&a);
-                                                                                                                        b->SetBox(a_3060, (&c));
-                                                                                                                    }
-                                                                                                                    if (pos->y < 0.0f)
-                                                                                                                    {
-                                                                                                                        r[0] = a.x;
-                                                                                                                        r[1] = a.z;
-                                                                                                                        r[2] = c.x;
-                                                                                                                        r[3] = c.z;
-                                                                                                                        *W_addr_00698DE0(pos->y) = (*(L12Terr_00698DE0* *)&m6c)->Height(r, 0, 1);
-                                                                                                                    }
-                                                                                                                }
-                                                                                                                {
-                                                                                                                    c_3482 = pos;
-                                                                                                                    o->SetPos(c_3482);
-                                                                                                                }
-                                                                                                                b->SetRot(rot);
-                                                                                                                {
-                                                                                                                    c_2441 = o;
-                                                                                                                }
-                                                                                                                c_2441->Commit();
-                                                                                                            }
-                                                                                                            if (Add(b))
-                                                                                                            {
-                                                                                                                c_2765 = result;
-                                                                                                                {
-                                                                                                                    id = (int)(result);
-                                                                                                                    L12Bldg_00698DE0* c_3039 = result;
-                                                                                                                }
-                                                                                                                result = b;
-                                                                                                            }
-                                                                                                        }
-                                                                                                        b->Release();
-                                                                                                    }
-                                                                                                }
-                                                                                                id = (int)(result);
-                                                                                                rot = (int)(id);
-                                                                                                {
-                                                                                                    r_2218 = result;
-                                                                                                }
-                                                                                            }
-                                                                                            else
-                                                                                            {
-                                                                                                {
-                                                                                                    c_3451 = result;
-                                                                                                    c_2829 = c_3451;
-                                                                                                }
-                                                                                                r_2218 = c_2829;
-                                                                                            }
-                                                                                        }
-                                                                                        r_2625 = result;
-                                                                                        return r_2625;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+public:
+	cSC4BuildingOccupant_00698DE0 *Construct();   // 0x00458E90
+	uint8_t pad_0x08[0x54];
+};
+void *AllocateBuildingOccupant_00698DE0(size_t size);   // 0x00458A60
+
+#pragma code_seg(".text$00698DE0")
+cISC4BuildingOccupant *cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(uint32_t buildingType, float *position, int32_t orientation)
+{
+	cS3DVector3 topLeft;
+	cS3DVector3 bottomRight;
+	cISC4BuildingOccupant *added = 0;
+	if (IsBuildingTypeValid(buildingType)) {
+		if (LocationIsOKForNewBuilding(buildingType, position[0], position[2])) {
+			void *memory = AllocateBuildingOccupant_00698DE0(sizeof(cSC4BuildingOccupant_00698DE0));
+			cSC4BuildingOccupant_00698DE0 *created = memory ? static_cast<cSC4BuildingOccupant_00698DE0 *>(memory)->Construct() : 0;
+			cISC4BuildingOccupant *building = created;
+			building->AddRef();
+			building->SetBuildingType(buildingType);
+			if (LoadBuildingProperties(building, buildingType)) {
+				cISC4Occupant &occupant = *created;
+				occupant.GetBoundingBox(&topLeft, &bottomRight);
+				if (orientation == 1 || orientation == 3) {
+					float swapped = topLeft.x;
+					topLeft.x = topLeft.z;
+					topLeft.z = swapped;
+					swapped = bottomRight.x;
+					bottomRight.x = bottomRight.z;
+					bottomRight.z = swapped;
+				}
+				building->SetBoundingBox(&topLeft.x, &bottomRight.x);
+				if (position[1] < 0.0f) {
+					SC4Rect<float> area(topLeft.x, topLeft.z, bottomRight.x, bottomRight.z);
+					position[1] = lotDeveloper->GetLowestOrHighestAreaAltitude(area, false, true);
+				}
+				occupant.SetPosition(reinterpret_cast<cS3DVector3 *>(position));
+				building->SetOrientation(orientation);
+				occupant.Init();
+				if (AddNewBuildingOccupant(building))
+					added = building;
+			}
+			building->Release();
+		}
+	}
+	return added;
 }
 #pragma code_seg()

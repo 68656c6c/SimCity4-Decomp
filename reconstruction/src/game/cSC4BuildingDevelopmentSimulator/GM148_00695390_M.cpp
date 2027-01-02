@@ -1,15 +1,17 @@
+#include "cSC4BuildingDevelopmentSimulator.h"
+
 #pragma code_seg(".text$00695390")
-bool F_00695390(int a, int b)
+bool cSC4BuildingDevelopmentSimulator::BuildingFitsInZone(uint32_t buildingZoneType, uint32_t zoneType)
 {
-    if (a == b) return true;
-    switch (b) {
-    case 2: return a == 1;
-    case 3: return a == 1 || a == 2;
-    case 5: return a == 4;
-    case 6: return a == 4 || a == 5;
-    case 9: return a == 8;
-    case 11: case 12: case 15: return a == 0;
-    }
-    return false;
+	if (buildingZoneType == zoneType) return true;
+	switch (zoneType) {
+	case 2: return buildingZoneType == 1;
+	case 3: return buildingZoneType == 1 || buildingZoneType == 2;
+	case 5: return buildingZoneType == 4;
+	case 6: return buildingZoneType == 4 || buildingZoneType == 5;
+	case 9: return buildingZoneType == 8;
+	case 11: case 12: case 15: return buildingZoneType == 0;
+	}
+	return false;
 }
 #pragma code_seg()
