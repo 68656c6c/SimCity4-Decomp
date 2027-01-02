@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G155G_0074A390 { char unknown_0x00[0x4ec]; bool flag; };
 extern G155G_0074A390 *DAT_00b43cd8;
 extern int DAT_00b0d698, DAT_00b0d69c, DAT_00b0d6a0, DAT_00b0d6a4;
@@ -27,7 +28,7 @@ void G155_0074A390::DoAnimationTick(int dt)
         ++d8;
         if (d8 == 2) {
             if (DAT_00b43cd8->flag) G155F_00743400(0x2a612643, (char *)this + 4);
-            else G155F_00743380(0xca63d517, 0, 0, 0, 0);
+            else G155F_00743380(kSC4MessageTerrainReconcilation, 0, 0, 0, 0);
         }
     }
     if (d4) F7467f0();

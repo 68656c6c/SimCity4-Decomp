@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 void* G20NewArray_007E75B0_007E75B0(unsigned n);
 struct Msg_007E75B0_007E75B0 {
     static void* operator new(unsigned n);
@@ -92,7 +93,7 @@ void View_007E75B0_007E75B0::RunGlobalTerrainTool(unsigned id)
             if (d) {
                 Msg_007E75B0_007E75B0* m = new Msg_007E75B0_007E75B0;
                 m->AddRef();
-                m->SetType(0x470bd214);
+                m->SetType(kSC4MessageTerrainDoErosion);
                 m->SetFlag(0);
                 d->Post(m, 0);
                 m->Release();
@@ -105,7 +106,7 @@ void View_007E75B0_007E75B0::RunGlobalTerrainTool(unsigned id)
             if (d) {
                 Msg_007E75B0_007E75B0* m = new Msg_007E75B0_007E75B0;
                 m->AddRef();
-                m->SetType(0x470bd214);
+                m->SetType(kSC4MessageTerrainDoErosion);
                 m->SetFlag(1);
                 d->Post(m, 0);
                 m->Release();

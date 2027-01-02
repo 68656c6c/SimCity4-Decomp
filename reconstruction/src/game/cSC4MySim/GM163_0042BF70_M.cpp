@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4MySim.h"
+#include "SC4MessageIDs.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -12,7 +13,7 @@ void cSC4MySim::AnnounceMoveIn()
 		cRZMessage2Standard *msg = new cRZMessage2Standard;
 		if (msg)
 			msg->AddRef();
-		msg->SetType(0xea3ada33);
+		msg->SetType(kSC4MessageMySims_MySimMovedIn);
 		msg->SetIGZUnknown(mResidence->AsOccupant());
 		msg->SetData1(mIsMale);
 		msg->SetData2(mWealth);

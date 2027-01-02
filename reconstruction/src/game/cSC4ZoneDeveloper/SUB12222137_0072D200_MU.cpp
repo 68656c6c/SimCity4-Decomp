@@ -8,6 +8,7 @@
 #include "tCellPoint.h"
 #include "cISC4ZoneDeveloper.h"
 #include "SC4CellRegion.h"
+#include "SC4MessageIDs.h"
 
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -334,7 +335,7 @@ void cSC4ZoneDeveloper::DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellReg
 
 	cIGZMessage2 *message = new cIGZMessage2;
 	message->AddRef();
-	message->SetType(0x49d968c4);
+	message->SetType(kSC4MessageDeferOccupantOperations);
 	message->SetData1(1);
 	mMessageServer->MessagePost(message, 0);
 	message->Release();
@@ -449,7 +450,7 @@ void cSC4ZoneDeveloper::DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellReg
 
 	message = new cIGZMessage2;
 	message->AddRef();
-	message->SetType(0x49d968c4);
+	message->SetType(kSC4MessageDeferOccupantOperations);
 	message->SetData1(0);
 	mMessageServer->MessagePost(message, 0);
 	message->Release();

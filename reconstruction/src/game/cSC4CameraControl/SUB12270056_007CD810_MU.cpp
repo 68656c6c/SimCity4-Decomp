@@ -1,6 +1,7 @@
 #include "cS3DVector3.h"
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
+#include "SC4MessageIDs.h"
 
 struct cMessageServerPtr_007CD810 { cIGZMessageServer2 *p; ~cMessageServerPtr_007CD810(); };   // dtor 0x004495C0
 struct Sw_007CD810 {
@@ -89,14 +90,14 @@ bool C::SetViewTargetPosition(const cS3DVector3 &position)
                     {
                         m->AddRef();
                     }
-                    m->SetType(0x4a9f2ffe);
+                    m->SetType(kSC4MessageCameraUpdated);
                     m->SetVoid1(this);
                     sp.p->MessageSend(m);
-                    m->SetType(0xa6b79611);
+                    m->SetType(kSC4MessageViewTChange2);
                     m->SetVoid1(&f100);
                     m->SetVoid2(&f110);
                     sp.p->MessageSend(m);
-                    m->SetType(0xa6b79612);
+                    m->SetType(kSC4MessageViewTChange3);
                     sp.p->MessageSend(m);
                     m->Release();
                 }

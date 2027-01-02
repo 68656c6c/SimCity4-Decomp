@@ -8,6 +8,7 @@
 #include "cISCPropertyHolder.h"
 #include "SC4Rect.h"
 #include "cSC4BuildingDevelopmentSimulator.h"
+#include "SC4MessageIDs.h"
 
 bool IsDeveloped_0069CCE0_0069CCE0(uint8_t state);   // 0x00695260, true for the lot states 2 and 3
 
@@ -42,7 +43,7 @@ bool cSC4BuildingDevelopmentSimulator::DoMessage(cIGZMessage2 *genericMessage)
 		AddNewBuildingOccupant(buildingType, position, 2);
 		break;
 	}
-	case 0x278e6003:
+	case kSC4MessageTerrainHeightsChanged:
 	{
 		uint32_t cornerX = message->GetData1();
 		uint32_t cornerZ = message->GetData2();
@@ -63,7 +64,7 @@ bool cSC4BuildingDevelopmentSimulator::DoMessage(cIGZMessage2 *genericMessage)
 		DoTerrainChanged(cells, reason);
 		break;
 	}
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 	{
 		int32_t day = message->GetData3();
 		DoIdle(5);
@@ -71,13 +72,13 @@ bool cSC4BuildingDevelopmentSimulator::DoMessage(cIGZMessage2 *genericMessage)
 		break;
 	}
 	case 0x66956810:
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		DoMonthlySimulation();
 		break;
-	case 0x6695681a:
+	case kSC4MessageSimIdle:
 		DoIdle(message->GetData3());
 		break;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db) && (occupant->IsOccupantGroup(0x150a) || occupant->IsOccupantGroup(0x150b)))
@@ -87,7 +88,7 @@ bool cSC4BuildingDevelopmentSimulator::DoMessage(cIGZMessage2 *genericMessage)
 		}
 		break;
 	}
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 	{
 		cISC4Occupant *occupant = static_cast<cISC4Occupant *>(message->GetVoid1());
 		if (!occupant->AsPropertyHolder()->HasProperty(0x29244db) && (occupant->IsOccupantGroup(0x150a) || occupant->IsOccupantGroup(0x150b)))

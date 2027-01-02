@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Qi { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Msg { virtual char QI(unsigned id, Qi** out); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type(); };
 struct MsgSrv {
@@ -62,7 +63,7 @@ char AudioEv::HandleCityInitShutdownMessages(Msg* m)
         return 0;
     }
     switch (m->Type()) {
-    case 0x26d31ec2: {
+    case kSC4MessagePreCityShutdown: {
         if (m18)
             m18->Stop(0, 0);
         MsgSrvPtr s;
@@ -71,31 +72,31 @@ char AudioEv::HandleCityInitShutdownMessages(Msg* m)
         s.p->Remove(me, 0xe94671eb);
         s.p->Remove(me, 0xe94671ed);
         s.p->Remove(me, 0x894671f6);
-        s.p->Remove(me, 0xa9e3b6e3);
-        s.p->Remove(me, 0x8a385dd8);
-        s.p->Remove(me, 0xaa396960);
-        s.p->Remove(me, 0x49f10111);
-        s.p->Remove(me, 0xc9f1011a);
-        s.p->Remove(me, 0xea3ada33);
-        s.p->Remove(me, 0x89f10866);
+        s.p->Remove(me, kSC4MessageCrowdReactionResult);
+        s.p->Remove(me, kSC4MessageAutomataPlaySFX);
+        s.p->Remove(me, kSC4MessageAutomataStopSFX);
+        s.p->Remove(me, kSC4MessageTypeDispatchFollow);
+        s.p->Remove(me, kSC4MessageTypeDispatchActivate);
+        s.p->Remove(me, kSC4MessageMySims_MySimMovedIn);
+        s.p->Remove(me, kSC4MsgConstructionRoadCrewStart);
         s.p->Remove(me, 0xa9f10e45);
         s.Drop();
         break;
     }
-    case 0x26d31ec1: {
+    case kSC4MessagePostCityInit: {
         MsgSrvPtr s;
         s.Acquire();
         void* me = &m08;
         s.p->Add(me, 0xe94671eb);
         s.p->Add(me, 0xe94671ed);
         s.p->Add(me, 0x894671f6);
-        s.p->Add(me, 0xa9e3b6e3);
-        s.p->Add(me, 0x8a385dd8);
-        s.p->Add(me, 0xaa396960);
-        s.p->Add(me, 0x49f10111);
-        s.p->Add(me, 0xc9f1011a);
-        s.p->Add(me, 0xea3ada33);
-        s.p->Add(me, 0x89f10866);
+        s.p->Add(me, kSC4MessageCrowdReactionResult);
+        s.p->Add(me, kSC4MessageAutomataPlaySFX);
+        s.p->Add(me, kSC4MessageAutomataStopSFX);
+        s.p->Add(me, kSC4MessageTypeDispatchFollow);
+        s.p->Add(me, kSC4MessageTypeDispatchActivate);
+        s.p->Add(me, kSC4MessageMySims_MySimMovedIn);
+        s.p->Add(me, kSC4MsgConstructionRoadCrewStart);
         s.p->Add(me, 0xa9f10e45);
         if (!m18) {
             s.Drop();

@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 struct IMsg_004EE300 : cIGZUnknown { virtual void vfn_0x0c(); virtual uint Id(); };
 struct IData_004EE300 : cIGZUnknown {
@@ -59,7 +60,7 @@ unsigned char H::HandleDispatchManagerMessages(IMsg_004EE300 *msg)
             goto play;
         }
         break;
-        case 0x49f10111:
+        case kSC4MessageTypeDispatchFollow:
         {
             WPtr_004EE300 x;
             x.FUN_004f20c0(d->s32());
@@ -83,7 +84,7 @@ unsigned char H::HandleDispatchManagerMessages(IMsg_004EE300 *msg)
             c_30->Release();
             break;
         }
-        case 0xc9f1011a:
+        case kSC4MessageTypeDispatchActivate:
         {
             WPtr_004EE300 x;
             x.FUN_004f20c0(d->s32());

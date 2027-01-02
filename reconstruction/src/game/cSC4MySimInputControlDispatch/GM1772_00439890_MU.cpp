@@ -6,6 +6,7 @@
 #include "cISC4View3DWin.h"
 #include "cISTETerrain.h"
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 class cISC4PickedObject : public cIGZUnknown
@@ -169,7 +170,7 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
                 }
             }
             else
-                SC4PostMessage2(0x8bbbd22a, true, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
+                SC4PostMessage2(kSC4MessageMySim_FollowWithCamera, true, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
             heldPylon->SetDragState(false);
             mMySim->SetSelected(true);
             handled = true;
@@ -186,7 +187,7 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
                 {
                     mMySim->SetSelected(doubleClick);
                     occupant->SetDragState(!doubleClick);
-                    SC4PostMessage2(0x8bbbd22a, doubleClick, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
+                    SC4PostMessage2(kSC4MessageMySim_FollowWithCamera, doubleClick, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
                     if (!doubleClick)
                     {
                         SetGrabOffset(occupant, x, y);

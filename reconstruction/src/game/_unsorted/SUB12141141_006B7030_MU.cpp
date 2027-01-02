@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -31,16 +32,16 @@ __forceinline bool IsMid_006B7030(unsigned char t) { return t >= 2 && t < 4; }
 #pragma code_seg(".text$006B7030")
 char GDL_006B7030::DoMessage(Msg_006B7030* m) {
 	switch (m->Type()) {
-	case 0x66956814: {
+	case kSC4MessageSimNewDay: {
 		DoIdle(5);
 		unsigned v = fd4;
 		if (v != 0 && v < g_b43d5c_006B7030->Now() - fd8) return 0;
 		break;
 	}
-	case 0x7699455:
+	case kSC4MessageZoningChange:
 		Ctor(m->C15());
 		return 1;
-	case 0x6695681a:
+	case kSC4MessageSimIdle:
 		DoIdle(m->D19());
 		return 1;
 	case 0xe8bda2e7: {

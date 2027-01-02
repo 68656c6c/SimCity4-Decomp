@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -97,7 +98,7 @@ void __fastcall GoToEndState(int *arg1)
   if (arg1[0x11] != 4) {
     arg1[0x11] = 4;
     (**(code **)(*arg1 + 0x6c))();
-    FUN_0049ca70(0xea65224e,0,0,0);
+    FUN_0049ca70(kSC4MessageCityObliterationSceneEnded,0,0,0);
   }
   return;
 }

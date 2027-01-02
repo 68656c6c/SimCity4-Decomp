@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G132V_B_00729630;
 void __cdecl G132V_F007283D0(G132V_B_00729630 *b, void *p, int, int, int, int, int, int, int);
 struct G132V_00729630 {
@@ -48,7 +49,7 @@ void G132V_00729630::DoMonthlySimulation(int arg, int)
  if (f60 != v) {
   f60 = v;
   Cp(f124, f118);
-  F00725A70(0x6716a4e5, this, f60, 0);
+  F00725A70(kSC4MessageSeasonChange, this, f60, 0);
  }
 }
 #pragma code_seg()

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -51,7 +52,7 @@ struct View650_007ED720 {
       void* mem = FUN_009133da_007ED720(0x2c); \
       Msg650_007ED720* m = mem ? ((Msg650_007ED720*)mem)->ctor() : 0; \
       m->AddRef(); \
-      m->v14(0x470bd214); \
+      m->v14(kSC4MessageTerrainDoErosion); \
       m->v2c(VAL); \
       post->v10(m, 0); \
       m->Release(); \

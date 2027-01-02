@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 unsigned int  _HandleOccupantMessages(int *arg1);
 int FUN_004e8d40(...);
 int FUN_004e9da0(...);
@@ -48,13 +49,13 @@ char AM972d::_HandleOccupantMessages(Ms972d *msg)
         IU972d *lot = 0;
         switch (msg->Type())
         {
-            case 0x99ef1143:
+            case kSC4MessageRemoveOccupant:
             if (data && data->QI(0x26bb767e, occ.FUN_004f20a0()) && !occ.p->Props()->Has(0x29244db))
             {
                 FUN_004ea270(occ.p);
             }
             break;
-            case 0x99ef1142:
+            case kSC4MessageInsertOccupant:
             if (data && data->QI(0x26bb767e, occ.FUN_004f20a0()))
             {
                 if (!occ.p->Props()->Has(0x29244db))
@@ -63,7 +64,7 @@ char AM972d::_HandleOccupantMessages(Ms972d *msg)
                 }
             }
             break;
-            case 0x99ef1146:
+            case kSC4MessageMoveOccupant:
             if (data)
             {
                 if (occ.p)

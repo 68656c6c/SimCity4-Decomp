@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef unsigned bool undefined;
 typedef unsigned long long ulonglong_0075E720;
@@ -67,7 +68,7 @@ bool Lava75_0075E720::Shutdown()
         FUN_0075e670_0075E720();
         Msg75_0075E720 *m = g75_msg;
         if (m) {
-            m->Unsub(sub, 0x26d31ec2);
+            m->Unsub(sub, kSC4MessagePreCityShutdown);
             m->Unsub(sub, 0x69e65264);
         }
         if (f12) {

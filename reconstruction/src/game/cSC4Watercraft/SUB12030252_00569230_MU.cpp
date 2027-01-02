@@ -3,6 +3,7 @@
 #include "cISC4VisualEffect.h"
 #include "cS3DTransform.h"
 #include "cSC4Watercraft.h"
+#include "SC4MessageIDs.h"
 
 class cSC4WatercraftManager
 {
@@ -17,7 +18,7 @@ bool cSC4Watercraft::DoMessage(cIGZMessage2 *message)
 {
 	bool handled = false;
 	uint32_t type = message->GetType();
-	if (type != 0x26d31ec1) {   // that one reloads the parameters
+	if (type != kSC4MessagePostCityInit) {   // that one reloads the parameters
 		if (type == 0xac400a31 && isThrowingRope) {   // the rope has come down: a boat there is towed
 			isThrowingRope = false;
 			cISC4VisualEffect *effect = reinterpret_cast<cISC4VisualEffect *>(static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown());

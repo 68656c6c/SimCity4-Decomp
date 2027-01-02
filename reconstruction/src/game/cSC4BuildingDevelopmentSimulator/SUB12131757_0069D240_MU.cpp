@@ -17,6 +17,7 @@
 #include "cISTETerrain.h"
 #include "cRZString.h"
 #include "cSC4BuildingDevelopmentSimulator.h"
+#include "SC4MessageIDs.h"
 
 extern char VT_00a80784[], VT_00a878c0[], VT_00a878a4_0069D240[];
 struct GridBase_0069D240 { void *classTable; };
@@ -123,9 +124,9 @@ bool cSC4BuildingDevelopmentSimulator::Init()
 			messageServer = gMessageServer;
 			messageServer->AddRef();
 			messageServer->AddNotification(this, 0xe8bda2e7);
-			messageServer->AddNotification(this, 0x278e6003);
-			messageServer->AddNotification(this, 0x99ef1142);
-			messageServer->AddNotification(this, 0x99ef1143);
+			messageServer->AddNotification(this, kSC4MessageTerrainHeightsChanged);
+			messageServer->AddNotification(this, kSC4MessageInsertOccupant);
+			messageServer->AddNotification(this, kSC4MessageRemoveOccupant);
 			messageServer->AddNotification(this, 0x0b99ae81);
 			DAT_00b43cb0_007F4690->RegisterCommand(0x0b99ae81, "PlaceBuilding", 0);
 		}

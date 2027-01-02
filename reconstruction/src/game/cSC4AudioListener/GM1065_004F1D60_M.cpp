@@ -1,4 +1,5 @@
 #include "gzcom.h"
+#include "SC4MessageIDs.h"
 struct IMsg_4f1 : cIGZUnknown { virtual void v3(); virtual unsigned GetType(); };
 struct INotif_4f1 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -20,21 +21,21 @@ bool L_4f1::HandleCityInitShutdownMessages(IMsg_4f1* msg)
         msg->QueryInterface(0x65297976, (void**)&p);
         if (p) {
             switch (msg->GetType()) {
-            case 0x26d31ec1:
+            case kSC4MessagePostCityInit:
                 m74 = DAT_00b43cb8;
                 if (!m74.p) {
                     if (p) p->Release();
                     return false;
                 }
-                m78->Add(this, 0xa6b79602);
-                m78->Add(this, 0xa6b79612);
+                m78->Add(this, kSC4MessageViewZRChange3);
+                m78->Add(this, kSC4MessageViewTChange3);
                 ReadTuning();
                 CalcZoom();
                 FUN_004f14b0();
                 break;
-            case 0x26d31ec2:
-                m78->Remove(this, 0xa6b79602);
-                m78->Remove(this, 0xa6b79612);
+            case kSC4MessagePreCityShutdown:
+                m78->Remove(this, kSC4MessageViewZRChange3);
+                m78->Remove(this, kSC4MessageViewTChange3);
                 if (cIGZUnknown* t = m74.p) {
                     m74.p = 0;
                     t->Release();

@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
@@ -32,7 +33,7 @@ bool __fastcall Shutdown(int *arg1)
         VC1((int *)arg1[7],44,0);
         if (*(int *)&DAT_00b43ccc != 0)
         {
-            VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 10,0x277a9364);
+            VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 10,kSC4MessageToggleTerrainGridDisplay);
         }
         if ((int *)arg1[0xe] != (int *)0x0)
         {

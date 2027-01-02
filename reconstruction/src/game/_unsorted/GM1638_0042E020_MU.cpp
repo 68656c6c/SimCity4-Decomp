@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -191,7 +192,7 @@ void Si42E_0042E020::SetResidence(Oc42E_0042E020 *o)
                         {
                             msg->AddRef();
                         }
-                        msg->S5(0xaa25827c);
+                        msg->S5(kSC4MessageMySims_MySimsChanged);
                         DAT_00b43ccc_0042E020->S3(msg);
                         msg->Release();
                     }

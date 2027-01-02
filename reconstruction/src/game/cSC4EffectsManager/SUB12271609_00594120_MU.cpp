@@ -5,6 +5,7 @@
 #include "cISC4OccupantManager.h"
 #include "cRZCmdLine.h"
 #include "SC4ViewUtilities.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4EffectsManager *g_b43d1c_00594120;
 inline cISC4EffectsManager *EffectsManager() { return g_b43d1c_00594120; }   // as in 0x005AEF20
@@ -39,10 +40,10 @@ bool cSC4EffectsManager::DoMessage(cIGZMessage2 *baseMessage)
 	}
 	switch (type)
 	{
-	case 0x26d31ec2:
+	case kSC4MessagePreCityShutdown:
 		cityClosing = true;
 		return true;
-	case 0x26d31ec1:
+	case kSC4MessagePostCityInit:
 	{
 		// The listing takes this into its own register (0x005942B7) before the timer address and passes that copy to both calls.
 		// A pointer of its own for this, passed to StartPeriodic, as in 0x0050E4D0, 0x0050E620 and 0x0050E8B0 (0x0050E4D0 and 0x0050E620 also differ without it).
@@ -87,33 +88,33 @@ bool cSC4EffectsManager::DoMessage(cIGZMessage2 *baseMessage)
 	case 0x697d01ed:
 		DoEffectsTick();
 		return true;
-	case 0x66956814:
+	case kSC4MessageSimNewDay:
 		UpdateSnowline();
 		return true;
-	case 0x86ad10ee:
+	case kSC4MessageAnimationTick:
 		DoAnimationTick(message->GetData2());
 		return true;
-	case 0xa6b79602:
-	case 0xa6b79620:
+	case kSC4MessageViewZRChange3:
+	case kSC4MessagePostViewInit:
 	{
 		cViewState_00594120 *previous = static_cast<cViewState_00594120 *>(message->GetVoid1());
 		cViewState_00594120 *current = static_cast<cViewState_00594120 *>(message->GetVoid2());
-		if (type == 0xa6b79620 || previous->zoom != current->zoom)
+		if (type == kSC4MessagePostViewInit || previous->zoom != current->zoom)
 			DoZoomChanged(current->zoom);
 		if (previous->rotation != current->rotation)
 			DoRotationChanged();
 		return true;
 	}
-	case 0x99ef1143:
+	case kSC4MessageRemoveOccupant:
 		DoOccupantRemoved(static_cast<cISC4Occupant *>(message->GetVoid1()));
 		return true;
-	case 0x99ef1142:
+	case kSC4MessageInsertOccupant:
 		DoOccupantInserted(static_cast<cISC4Occupant *>(message->GetVoid1()));
 		return true;
 	case 0xc9f775bb:
 		DoRenderPropertiesChanged();
 		return true;
-	case 0xab96b05f:
+	case kSC4MessagePostAppServicesInitComplete:
 		cityRunning = true;
 		UpdateActiveVisualEffects();
 		break;

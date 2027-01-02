@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G85P_00424FE0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void Post(void *m); };
 extern G85P_00424FE0 *DAT_00b43ccc;
 struct G85M_00424FE0 {
@@ -11,7 +12,7 @@ void SendMySimsChangedMessage()
 {
 	G85M_00424FE0 *m = new G85M_00424FE0;
 	if (m) m->AddRef();
-	m->SetType(0xaa25827c);
+	m->SetType(kSC4MessageMySims_MySimsChanged);
 	DAT_00b43ccc->Post(m);
 	m->Release();
 }

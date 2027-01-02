@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Obj76 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Id(); };
 struct Msg76 {
     virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
@@ -37,7 +38,7 @@ bool C76::DoWinProcMessage(int id, unsigned* m)
                     void* p = FUN_009133da(0x2c);
                     Msg76* msg = p ? ((Msg76*)p)->FUN_009134d6() : 0;
                     msg->AddRef();
-                    msg->S5(0x29222f02);
+                    msg->S5(kSC4MessageToggleBudgetDialog);
                     msg->S11(0xc92230ee);
                     s->Post(msg);
                     msg->Release();

@@ -1,5 +1,6 @@
 #include "cIGZMessage2.h"
 #include "cSC4TractDeveloper.h"
+#include "SC4MessageIDs.h"
 
 #pragma code_seg(".text$007048E0")
 bool cSC4TractDeveloper::DoMessage(cIGZMessage2 *message)
@@ -7,10 +8,10 @@ bool cSC4TractDeveloper::DoMessage(cIGZMessage2 *message)
 	bool result;
 	switch (message->GetType())
 	{
-	case 0x66956816:
+	case kSC4MessageSimNewMonth:
 		result = true;
 		break;
-	case 0x66956817:   // a new year
+	case kSC4MessageSimNewYear:   // a new year
 		if (++mYearsSinceStyleChange >= mYearsBetweenStyleChanges)
 		{
 			mYearsSinceStyleChange = 0;

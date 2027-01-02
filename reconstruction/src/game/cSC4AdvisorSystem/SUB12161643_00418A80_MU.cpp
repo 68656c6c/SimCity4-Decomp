@@ -3,6 +3,7 @@
 #include "cIGZMessageServer2.h"
 #include "cRZMessage2Standard.h"
 #include "cSC4AdvisorSystem.h"
+#include "SC4MessageIDs.h"
 
 // Reads one row of a script table.
 class cTablePropertyReader
@@ -94,7 +95,7 @@ bool cSC4AdvisorSystem::load_advisor(int32_t row)
 			if (advisor) {
 				reinterpret_cast<tAdvisorMap &>(mAdvisors)[advisorID] = advisor;
 				if (advisor->Init(row))
-					sNotify(true, advisor, 0x8A09FA6A);
+					sNotify(true, advisor, kSC4MessageAdvisors_AdvisorAdded);
 				else
 					RemoveAdvisor(advisorID);
 			}
@@ -110,7 +111,7 @@ bool cSC4AdvisorSystem::AddAdvisor(cISC4Advisor *advisor)
 {
 	if (advisor) {
 		mAdvisors[advisor->GetID()] = advisor;
-		sNotify(true, advisor, 0x8A09FA6A);
+		sNotify(true, advisor, kSC4MessageAdvisors_AdvisorAdded);
 	}
 	return true;
 }
@@ -152,7 +153,7 @@ bool cSC4AdvisorSystem::RemoveAdvisor(int32_t advisorID)
 	tAdvisors::iterator it = mAdvisors.find(advisorID);
 	if (it != mAdvisors.end()) {
 		cISC4Advisor *advisor = it->second;
-		sNotify(false, advisor, 0x8A09FA69);
+		sNotify(false, advisor, kSC4MessageAdvisors_AdvisorRemoved);
 		std::vector<sSubscription> found;
 		FindSubscriptions(mEventSubscribers, advisor, found);
 		RemoveSubscriptions(mEventSubscribers, found);
