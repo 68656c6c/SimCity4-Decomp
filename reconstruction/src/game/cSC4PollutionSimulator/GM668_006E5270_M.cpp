@@ -1,122 +1,86 @@
-#include "gzcom.h"
-struct Str { void* vt; char* b; char* e; char* c; int rc; };
-extern char gStrVt[];
-void* __cdecl rz_alloc(unsigned);
-void __cdecl rz_free(void*);
-struct Stream {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void s5(void*);
-    virtual void vfn_0x18();
-    virtual void s7(void*);
-    virtual void s8(void*);
-    virtual void s9(void*);
-    virtual void s10(void*);
-    virtual void vfn_0x2c();
-    virtual void s12(void*);
-    virtual void s13(void*);
-    virtual void vfn_0x38();
-    virtual void s15(Str*);
-};
-char __cdecl ReadGZ(Stream*, unsigned, void*, int);
-void* __cdecl readA(Stream*, void*);
-void* __cdecl readB(Stream*, void*);
-struct PollSim {
-    char pad_u1[0x34];
-    void* a34[4];
-    void* a44[4];
-    bool Read(Stream* s);
-};
-#define F(o) ((char*)this + (o))
+#include "cIGZIStream.h"
+#include "cISC4SimGrid.h"
+#include "cRZString.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E5270")
-bool PollSim::Read(Stream* s)
+bool cSC4PollutionSimulator::Read(cIGZIStream &stream)
 {
-    unsigned short ver;
-    int tmp;
-    int i;
-    s->s7(&ver);
-    if (ver > 4) return false;
-    for (i = 0; i < 4; i++) ReadGZ(s, 0xc9bd939a, &a34[i], 0);
-    for (i = 0; i < 4; i++) ReadGZ(s, 0xc9bd939a, &a44[i], 0);
-    int* q = (int*)F(0x54);
-    s->s9(q);
-    q++;
-    s->s9(q);
-    readA(s, F(0x5c));
-    readA(s, F(0x60));
-    readA(s, F(0x64));
-    readA(s, F(0x68));
-    s->s9(F(0xf0));
-    s->s9(F(0xf4));
-    s->s9(F(0xf8));
-    s->s8(F(0xfc));
-    s->s8(F(0x100));
-    s->s8(F(0x104));
-    s->s8(F(0x108));
-    s->s8(F(0x10c));
-    s->s8(F(0x110));
-    s->s9(F(0x114));
-    if (ver < 3) {
-        Str str;
-        str.b = 0; str.e = 0; str.c = 0;
-        char* p = (char*)rz_alloc(8);
-        str.b = p; str.e = p; str.c = p + 8;
-        *p = 0;
-        str.vt = gStrVt;
-        str.rc = 0;
-        s->s15(&str);
-        char* d = str.b;
-        str.vt = gStrVt;
-        if (d) rz_free(d);
-    }
-    s->s7(F(0x11c));
-    s->s9(F(0x120));
-    s->s9(F(0x124));
-    s->s12(&tmp);
-    *(int*)F(0x128) = tmp;
-    s->s5(F(0x12c));
-    s->s9(F(0x130));
-    s->s10(F(0x1b4));
-    s->s10(F(0x1bc));
-    if (ver >= 4) s->s9(F(0x1ac));
-    s->s10(F(0x16c));
-    s->s10(F(0x174));
-    s->s10(F(0x17c));
-    s->s13(F(0x184));
-    s->s10(F(0x18c));
-    s->s10(F(0x194));
-    s->s10(F(0x19c));
-    s->s10(F(0x134));
-    s->s10(F(0x13c));
-    s->s10(F(0x144));
-    s->s13(F(0x14c));
-    s->s10(F(0x154));
-    s->s10(F(0x15c));
-    s->s10(F(0x164));
-    s->s9(F(0x1a8));
-    s->s8(F(0x1a4));
-    s->s9(F(0x1b0));
-    s->s9(F(0x1c8));
-    readB(s, F(0x1cc));
-    s->s5(F(0x1fc));
-    s->s5(F(0x1fd));
-    s->s5(F(0x1fe));
-    s->s5(F(0x1ff));
-    if (ver < 3) s->s9(&tmp);
-    s->s12(&tmp);
-    *(int*)F(0x21c) = tmp;
-    s->s8(F(0x220));
-    s->s8(F(0x224));
-    cIGZUnknown** ref = (cIGZUnknown**)F(0xcc);
-    if (*ref) {
-        cIGZUnknown* o = *ref;
-        *ref = 0;
-        o->Release();
-    }
-    ReadGZ(s, 0x223e2b67, ref, 0);
-    *(bool*)F(5) = true;
-    return true;
+	uint16_t version;
+	float value;
+	int32_t i;
+	stream.GetUint16(version);
+	if (version > 4)
+		return false;
+	for (i = 0; i < 4; i++)
+		SC4ReadGZSerializable(stream, 0xc9bd939a, (void **)&sourceGrids[i], false);
+	for (i = 0; i < 4; i++)
+		SC4ReadGZSerializable(stream, 0xc9bd939a, (void **)&pollutionGrids[i], false);
+	uint32_t *cell = &currentCellX;   // and currentCellZ
+	stream.GetUint32(*cell);
+	cell++;
+	stream.GetUint32(*cell);
+	stream >> waterTreatmentPlants;
+	stream >> incinerators;
+	stream >> wasteToEnergyBuildings;
+	stream >> recyclingCenters;
+	stream.GetUint32(recyclingCenterCount);
+	stream.GetUint32(averageAir);
+	stream.GetUint32(averageWater);
+	stream.GetSint32(totalAir);
+	stream.GetSint32(totalWater);
+	stream.GetSint32(waterProduced);
+	stream.GetSint32(waterTreated);
+	stream.GetSint32(lastWaterProduced);
+	stream.GetSint32(lastWaterTreated);
+	stream.GetUint32(developedTracts);
+	if (version < 3)
+	{
+		cRZString oldName;   // not kept
+		stream.GetGZStr(oldName);
+	}
+	stream.GetUint16(averageGarbage);
+	stream.GetUint32(incineratorCapacity);
+	stream.GetUint32(wasteToEnergyCapacity);
+	stream.GetFloat32(value);
+	recyclingCenterEffect = value;
+	stream.GetUint8(isGarbageUncollected);
+	stream.GetUint32(totalGarbageUncollected);
+	stream.GetSint64(field_0x1c0);
+	stream.GetSint64(lastGarbageExpenses);
+	if (version >= 4)
+		stream.GetUint32(lastGarbageAbducted);
+	stream.GetSint64(lastGarbageProduced);
+	stream.GetSint64(lastGarbageImported);
+	stream.GetSint64(lastGarbageExported);
+	stream.GetFloat64(lastGarbageRecycled);
+	stream.GetSint64(lastGarbageIncinerated);
+	stream.GetSint64(lastGarbageConvertedToEnergy);
+	stream.GetSint64(lastGarbageLandfilled);
+	stream.GetSint64(garbageProduced);
+	stream.GetSint64(garbageImported);
+	stream.GetSint64(garbageExported);
+	stream.GetFloat64(garbageRecycled);
+	stream.GetSint64(garbageIncinerated);
+	stream.GetSint64(garbageConvertedToEnergy);
+	stream.GetSint64(garbageLandfilled);
+	stream.GetUint32(garbageAbducted);
+	stream.GetSint32(garbageExportLimit);
+	stream.GetUint32(activeLandfillCells);
+	stream.GetUint32(tractsPerDay);
+	stream >> tractIterator;
+	stream.GetUint8(reinterpret_cast<uint8_t &>(hasRadiationChanged));
+	stream.GetUint8(reinterpret_cast<uint8_t &>(hasAirChanged));
+	stream.GetUint8(reinterpret_cast<uint8_t &>(hasWaterChanged));
+	stream.GetUint8(reinterpret_cast<uint8_t &>(hasGarbageChanged));
+	if (version < 3)
+		stream.GetUint32(reinterpret_cast<uint32_t &>(value));
+	stream.GetFloat32(value);
+	efficiency = value;
+	stream.GetSint32(garbageSupply);
+	stream.GetSint32(garbageCapacity);
+	SC4ReadGZSerializable(stream, 0x223e2b67, departmentBudget.AsPPVoid(), false);
+	isLoaded = true;
+	return true;
 }
 #pragma code_seg()
-
-

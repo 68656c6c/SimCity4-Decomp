@@ -1,11 +1,7 @@
 #include "cISC4LandfillDeveloper.h"
 #include "cSC4PollutionSimulator.h"
 
-extern cSC4ResponseCurve *gLandfillCurve_006E3820;   // 0x00B49BC0
-extern int gMaxGarbageAbducted_006E3820;            // 0x00B49B70
-
 // float to int through the bits of value + 1.5 * 2^23
-
 inline int RoundToInt_006E3820(float value)
 {
 	float biased = value + 12582912.0f;
@@ -94,7 +90,7 @@ float cSC4PollutionSimulator::eatGarbage(float amount, uint32_t &incineratorLeft
 					landfillDeveloper->GetLandfillUsage(usage, capacity);
 					room = capacity - usage;
 					float scale = efficiency;
-					int limit = RoundToInt_006E3820(gLandfillCurve_006E3820->GetOutputValue((float)landfillDeveloper->GetLandfillTileCount()) * scale) - garbageSupply;
+					int limit = RoundToInt_006E3820(mpGarbageTransportCapacity->GetOutputValue((float)landfillDeveloper->GetLandfillTileCount()) * scale) - garbageSupply;
 					room = Min_006E3820(room, limit);
 					if (room > 0)
 					{
@@ -117,7 +113,7 @@ float cSC4PollutionSimulator::eatGarbage(float amount, uint32_t &incineratorLeft
 					}
 					if (amount > 0.0f)
 					{
-						room = gMaxGarbageAbducted_006E3820 - garbageAbducted;
+						room = kGarbageAbductionAmount - garbageAbducted;
 						if (room > 0)
 						{
 							float taken = (float)room;

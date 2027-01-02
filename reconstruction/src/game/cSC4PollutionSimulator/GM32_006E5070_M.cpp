@@ -1,4 +1,5 @@
-extern int DAT_00B49B9C;
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E5070")
-int GetMaxWaterPollutionLevelForUI_006E5070() { return DAT_00B49B9C; }
+int32_t cSC4PollutionSimulator::GetMaxWaterPollutionLevelForUI() { return kMaxWaterPolluteForUI; }
 #pragma code_seg()

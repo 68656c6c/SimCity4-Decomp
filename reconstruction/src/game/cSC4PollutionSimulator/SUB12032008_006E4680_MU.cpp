@@ -1,209 +1,158 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Var1_006E4680 { V64 V4 V4 V1 virtual int* S73(); V16 V4 V4 V4 V1 V1 V1 virtual int* S105(); V4 V1 virtual float* S111(); };
-struct Prop1_006E4680 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Var1_006E4680* GetValue(); };
-struct Holder1_006E4680 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual Prop1_006E4680* Get(unsigned); virtual void S10(unsigned, int, int, int);
-    virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void S13(unsigned, int, int); };
-struct Occ1_006E4680 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual Holder1_006E4680* Ph(); virtual void vfn_0x1c(); virtual void Pos(float*); virtual void vfn_0x24(); virtual void Bounds(float*, float*); };
-struct Map1_006E4680 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual short Get(int, int); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void C10(); virtual int Shift(); virtual int A(); virtual int B();
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void vfn_0x48();
-    virtual void Conv(float, float, int*, int*);
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void* Ptr();
-    virtual void vfn_0x64();
-    virtual void Set(int, int, int); };
-struct Grid1_006E4680 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void Cell(float, float, int*, int*); };
-struct City1_006E4680 { V64 V16 V4 V4 V4 V1 virtual int XSize(); virtual int ZSize(); };
-struct Info1_006E4680 { int a; int type; int c; int d; int e; int f; int g; int h; };
-struct Svc1_006E4680 { V16 V16 V16 V1 V1 V1 virtual char Query(Holder1_006E4680*, unsigned, Info1_006E4680*); V1 V1 V1 virtual void Add(Holder1_006E4680*, int); virtual void Rem(Holder1_006E4680*, int); };
-struct LN1_006E4680 { LN1_006E4680* next; LN1_006E4680* prev; };
-extern City1_006E4680* DAT_00b43cec_006E4680;
-extern Svc1_006E4680* DAT_00b43d64_006E4680;
-extern char DAT_00b4a598_006E4680;
-extern "C" unsigned char FUN_005fd390_006E4680(Holder1_006E4680*, unsigned, char*);
-extern "C" char FUN_005fd480_006E4680(Holder1_006E4680*, unsigned, int*);
-extern "C" void FUN_005e4500_006E4680(void*, int, int, int, int, float, float, float);
-extern "C" void FUN_005fe330_006E4680(Holder1_006E4680*, unsigned, int);
-extern "C" void FUN_005fe3c0_006E4680(Holder1_006E4680*, unsigned, int);
-extern "C" void FUN_005fe450_006E4680(Holder1_006E4680*, unsigned, int, int);
-struct PollSim1_006E4680 {
-  char unknown_0x00[0x18];
-  Grid1_006E4680* grid;
-  char unknown_0x1c[0x24];
-  Map1_006E4680* maps[4];
-  char unknown_0x50[0x18];
-  void* l68;
-  void* l6c;
-  void* l70;
-  LN1_006E4680* l74;
-  char unknown_0x78[0x84];
-  int mfc;
-  char unknown_0x100[0x30];
-  int m130;
-  char unknown_0x134[0xd7];
-  char m20b;
-  char AddOr_006E4680(void*, Occ1_006E4680*, char);
-  void DoOccupantChanged(Occ1_006E4680* occ, char added);
-};
+#include "cIGZVariant.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4SimGrid.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cS3DVector3.h"
+#include "cSC4PollutionSimulator.h"
+#include "cSCPropertyHelp.h"
+
+extern cISC4City *gCity_00B43CEC;
+extern cISC4BudgetSimulator *gBudgetSimulator_00B43D64;
+extern int32_t gNoEdgeAmounts_00B4A598[4];   // for buildings without the property; default_outer_values in the Mac build (a candidate)
+
+// Adds a value to the tracts around one: amount in the middle, edge at the radius.
+void AddRadiusEffect(std::vector<std::vector<short> > &tracts, int countX, int countZ, int tractX, int tractZ, float radius, float amount, float edge);   // 0x005E4500
+
+template <class T> __forceinline T Clamp(T value, T low, T high) { if (value < low) return low; if (value > high) return high; return value; }
+
 #pragma code_seg(".text$006E4680")
-template<class T> __forceinline T Clamp6E_006E4680(T v, T lo, T hi) { if (v < lo) return lo; if (v > hi) return hi; return v; }
-void PollSim1_006E4680::DoOccupantChanged(Occ1_006E4680* occ, char added)
+// Adds or removes the pollution around a building, and the building in the lists of plants.
+void cSC4PollutionSimulator::DoOccupantChanged(cISC4Occupant *occupant, bool isAdded)
 {
-    float mn[3];
-    Holder1_006E4680* ph = occ->Ph();
-    char flag = 0;
-    if (FUN_005fd390_006E4680(ph, 0x29244db, &flag) && flag)
-        return;
-    Prop1_006E4680* p = ph->Get(0x27812851);
-    if (p)
-    {
-        int* arr = p->GetValue()->S105();
-        int* arr2 = (int*)&DAT_00b4a598_006E4680;
-        Prop1_006E4680* p2 = ph->Get(0xaa5832f3);
-        if (p2)
-            arr2 = p2->GetValue()->S105();
-        float pos[3];
-        {
-        int cx0, cz0, cx1, cz1;
-        {
-            float mx[3];
-            occ->Bounds(mn, mx);
-            grid->Cell(mn[0], mn[2], &cx0, &cz0);
-            grid->Cell(mx[0], mx[2], &cx1, &cz1);
-        }
-        int xs = DAT_00b43cec_006E4680->XSize();
-        int zs = DAT_00b43cec_006E4680->ZSize();
-        cx0 = Clamp6E_006E4680(cx0, 0, xs - 1);
-        cx1 = Clamp6E_006E4680(cx1, 0, xs - 1);
-        cz0 = Clamp6E_006E4680(cz0, 0, zs - 1);
-        cz1 = Clamp6E_006E4680(cz1, 0, zs - 1);
-        int delta = added ? arr[2] : -arr[2];
-        int sh = maps[2]->Shift();
-        for (int x = cx0; x <= cx1; x++)
-        {
-            for (int z = cz0; z <= cz1; z++)
-            {
-                short cur = maps[2]->Get(x, z);
-                int val = cur + delta;
-                maps[2]->Set(x >> sh, z >> sh, val);
-            }
-        }
-        }
-        {
-            float def[4];
-            m20b = 1;
-            occ->Pos(pos);
-            float* radii = def;
-            def[0] = 2.5f;
-            def[1] = 1.5f;
-            def[2] = 0.5f;
-            def[3] = 4.0f;
-            Prop1_006E4680* p3 = ph->Get(0x68ee9764);
-            if (p3)
-                radii = p3->GetValue()->S111();
-            for (int i = 0; i < 4; i++)
-            {
-                if (radii[i] > 0.0f)
-                {
-                    int a = maps[i]->A();
-                    int b = maps[i]->B();
-                    int cx, cz;
-                    maps[i]->Conv(pos[0], pos[2], &cx, &cz);
-                    maps[i]->C10();
-                    int q = added ? arr2[i] : -arr2[i];
-                    int r = added ? arr[i] : -arr[i];
-                    FUN_005e4500_006E4680(maps[i]->Ptr(), a, b, cx, cz, radii[i], (float)r, (float)q);
-                }
-            }
-        }
-    }
-    if (ph->Get(0xc8ebd131))
-    {
-        AddOr_006E4680(&l68, occ, added);
-        if (added)
-        {
-            ph->S10(0x28ecf510, 0, 1, 0);
-            FUN_005fe330_006E4680(ph, 0x28ecf510, 0);
-            ph->S10(0x8fcdb69, 0, 1, 0);
-            FUN_005fe3c0_006E4680(ph, 0x8fcdb69, 0);
-        }
-    }
-    if (ph->Get(0xa8ebcf0c))
-    {
-        AddOr_006E4680(&l6c, occ, added);
-        if (added)
-        {
-            ph->S10(0xe8ecf641, 0, 1, 0);
-            FUN_005fe330_006E4680(ph, 0xe8ecf641, 0);
-            ph->S10(0xa8fcdba8, 0, 1, 0);
-            FUN_005fe3c0_006E4680(ph, 0xa8fcdba8, 0);
-        }
-    }
-    Prop1_006E4680* p4 = ph->Get(0x48ebd0b1);
-    if (p4)
-    {
-        int val = *p4->GetValue()->S73();
-        AddOr_006E4680(&l70, occ, added);
-        if (added)
-        {
-            ph->S10(0x88ecf76c, 0, 1, 0);
-            FUN_005fe330_006E4680(ph, 0x88ecf76c, 0);
-            ph->S10(0x28fcdbb0, 0, 1, 0);
-            FUN_005fe3c0_006E4680(ph, 0x28fcdbb0, 0);
-            int old;
-            if (FUN_005fd480_006E4680(ph, 0x27812852, &old))
-            {
-                ph->S10(0x8fd1613, 0, 1, 0);
-                FUN_005fe3c0_006E4680(ph, 0x8fd1613, old);
-                ph->S13(0x27812852, 0, 0);
-            }
-            m130 += val;
-        }
-        else
-        {
-            m130 -= val;
-        }
-        if (m130 < 0)
-            m130 = 0;
-    }
-    if (ph->Get(0x88ed1059))
-    {
-        AddOr_006E4680(&l74, occ, added);
-        LN1_006E4680* h = l74;
-        int cnt = 0;
-        for (LN1_006E4680* c = h->next; c != h; c = c->next)
-            cnt++;
-        mfc = cnt;
-    }
-    Svc1_006E4680* svc = DAT_00b43d64_006E4680;
-    Info1_006E4680 info;
-    info.h = 0;
-    if (svc->Query(ph, 0xca58edc7, &info) && info.type == 0xa)
-    {
-        if (added)
-            svc->Add(ph, info.g);
-        else
-            svc->Rem(ph, info.g);
-        FUN_005fe450_006E4680(ph, 0x2a58d350, info.e, info.f);
-    }
+	cS3DVector3 corner;
+	cISCPropertyHolder *holder = occupant->AsPropertyHolder();
+	bool isIgnored = false;
+	if (cSCPropertyHelp::GetPropertyValue(holder, 0x29244db, isIgnored) && isIgnored)
+		return;
+	const cISCProperty *pollution = holder->GetProperty(0x27812851);
+	if (pollution)
+	{
+		const int32_t *amounts = pollution->GetPropertyValue()->RefSint32();
+		const int32_t *edgeAmounts = gNoEdgeAmounts_00B4A598;
+		const cISCProperty *edge = holder->GetProperty(0xaa5832f3);
+		if (edge)
+			edgeAmounts = edge->GetPropertyValue()->RefSint32();
+		cS3DVector3 position;
+		{
+			int firstX, firstZ, lastX, lastZ;
+			{
+				cS3DVector3 farCorner;
+				occupant->GetBoundingBox(&corner, &farCorner);
+				city->PositionToCell(corner.x, corner.z, firstX, firstZ);
+				city->PositionToCell(farCorner.x, farCorner.z, lastX, lastZ);
+			}
+			int cityX = gCity_00B43CEC->CellCountX();
+			int cityZ = gCity_00B43CEC->CellCountZ();
+			firstX = Clamp(firstX, 0, cityX - 1);
+			lastX = Clamp(lastX, 0, cityX - 1);
+			firstZ = Clamp(firstZ, 0, cityZ - 1);
+			lastZ = Clamp(lastZ, 0, cityZ - 1);
+			int delta = isAdded ? amounts[2] : -amounts[2];
+			int shift = sourceGrids[2]->GetTractShift();
+			for (int x = firstX; x <= lastX; x++)
+			{
+				for (int z = firstZ; z <= lastZ; z++)
+				{
+					short before = sourceGrids[2]->GetCellValue(x, z);
+					int value = before + delta;
+					sourceGrids[2]->SetTractValue(x >> shift, z >> shift, value);
+				}
+			}
+		}
+		{
+			float defaultRadii[4];
+			hasGarbageChanged = true;
+			occupant->GetPosition(&position);
+			const float *radii = defaultRadii;
+			defaultRadii[0] = 2.5f;
+			defaultRadii[1] = 1.5f;
+			defaultRadii[2] = 0.5f;
+			defaultRadii[3] = 4.0f;
+			const cISCProperty *radiiProperty = holder->GetProperty(0x68ee9764);
+			if (radiiProperty)
+				radii = radiiProperty->GetPropertyValue()->RefFloat32();
+			for (int i = 0; i < 4; i++)
+			{
+				if (radii[i] > 0.0f)
+				{
+					int countX = sourceGrids[i]->GetTractCountX();
+					int countZ = sourceGrids[i]->GetTractCountZ();
+					int tractX, tractZ;
+					sourceGrids[i]->PositionToTract(position.x, position.z, tractX, tractZ);
+					sourceGrids[i]->GetTractSize();   // the result is not used
+					int edgeAmount = isAdded ? edgeAmounts[i] : -edgeAmounts[i];
+					int amount = isAdded ? amounts[i] : -amounts[i];
+					AddRadiusEffect(sourceGrids[i]->GetGridData(), countX, countZ, tractX, tractZ, radii[i], (float)amount, (float)edgeAmount);
+				}
+			}
+		}
+	}
+	if (holder->GetProperty(0xc8ebd131))
+	{
+		AddOrRemoveOccupant(waterTreatmentPlants, occupant, isAdded);
+		if (isAdded)
+		{
+			holder->AddProperty(0x28ecf510, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x28ecf510, (int32_t)0);
+			holder->AddProperty(0x8fcdb69, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x8fcdb69, (uint32_t)0);
+		}
+	}
+	if (holder->GetProperty(0xa8ebcf0c))
+	{
+		AddOrRemoveOccupant(incinerators, occupant, isAdded);
+		if (isAdded)
+		{
+			holder->AddProperty(0xe8ecf641, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0xe8ecf641, (int32_t)0);
+			holder->AddProperty(0xa8fcdba8, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0xa8fcdba8, (uint32_t)0);
+		}
+	}
+	const cISCProperty *power = holder->GetProperty(0x48ebd0b1);
+	if (power)
+	{
+		uint32_t capacity = const_cast<cIGZVariant *>(power->GetPropertyValue())->AsUint32();
+		AddOrRemoveOccupant(wasteToEnergyBuildings, occupant, isAdded);
+		if (isAdded)
+		{
+			holder->AddProperty(0x88ecf76c, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x88ecf76c, (int32_t)0);
+			holder->AddProperty(0x28fcdbb0, (void *)0, 1, false);
+			cSCPropertyHelp::SetPropertyValue(holder, 0x28fcdbb0, (uint32_t)0);
+			uint32_t maxOutput;
+			if (cSCPropertyHelp::GetPropertyValue(holder, 0x27812852, maxOutput))
+			{
+				holder->AddProperty(0x8fd1613, (void *)0, 1, false);
+				cSCPropertyHelp::SetPropertyValue(holder, 0x8fd1613, maxOutput);
+				holder->AddProperty(0x27812852, (uint32_t)0, false);
+			}
+			wasteToEnergyCapacity += capacity;
+		}
+		else
+		{
+			wasteToEnergyCapacity -= capacity;
+		}
+		if ((int32_t)wasteToEnergyCapacity < 0)
+			wasteToEnergyCapacity = 0;
+	}
+	if (holder->GetProperty(0x88ed1059))
+	{
+		AddOrRemoveOccupant(recyclingCenters, occupant, isAdded);
+		recyclingCenterCount = recyclingCenters.size();
+	}
+	cISC4BudgetSimulator *budget = gBudgetSimulator_00B43D64;
+	cISC4BudgetSimulator::BudgetItem item;
+	if (budget->GetBudgetItemForPurpose(holder, 0xca58edc7, item) && item.lineItem == 10)
+	{
+		if (isAdded)
+			budget->AddBudgetItemToBudget(holder, item.index);
+		else
+			budget->RemoveBudgetItemFromBudget(holder, item.index);
+		cSCPropertyHelp::SetPropertyValue(holder, 0x2a58d350, item.cost);
+	}
 }
 #pragma code_seg()

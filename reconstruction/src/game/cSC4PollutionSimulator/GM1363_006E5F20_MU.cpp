@@ -1,8 +1,11 @@
-struct G11C2v_006E5F20_006E5F20 { virtual void v0_006E5F20_006E5F20(); virtual void v1_006E5F20_006E5F20(); virtual void v2_006E5F20_006E5F20(); virtual void vfn_0xc(); virtual void Shutdown(); };
-struct G11C2_006E5F20_006E5F20 : G11C2v_006E5F20_006E5F20 { char pad_u4[0x10]; int cnt; void Fin_006E5F20_006E5F20(); int Release(); };
+#include "cSC4PollutionSimulator.h"
 
 #pragma code_seg(".text$006E5F20")
-int G11C2_006E5F20_006E5F20::Release() { if (cnt > 1) return --cnt; Shutdown(); Fin_006E5F20_006E5F20(); operator delete(this); return 0; }
-
-
-
+uint32_t cSC4PollutionSimulator::Release()
+{
+	if (refCount > 1)
+		return --refCount;
+	Shutdown();
+	delete this;
+	return 0;
+}

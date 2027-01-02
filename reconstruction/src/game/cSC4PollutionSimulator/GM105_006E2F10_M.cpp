@@ -1,12 +1,9 @@
-struct G105_G_006E2F10 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual short Get(int a, int b); };
-struct G105_P_006E2F10 {
-	char unknown_0x00[0x54];
-	G105_G_006E2F10* grid;
-	void GetWaterValue(int a, int b, int* out);
-};
+#include "cISC4SimGrid.h"
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E2F10")
-void G105_P_006E2F10::GetWaterValue(int a, int b, int* out)
+void cSC4PollutionSimulator::GetWaterValue(uint32_t cellX, uint32_t cellZ, int32_t &value)
 {
-	*out = grid->Get(a, b);
+	value = pollutionGrids[1]->GetCellValue(cellX, cellZ);
 }
 #pragma code_seg()

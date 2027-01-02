@@ -1,35 +1,25 @@
+#include "cISC4SimGrid.h"
+#include "cS3DVector3.h"
+#include "cSC4PollutionSimulator.h"
 #include "SC4MessageIDs.h"
-struct G175_Vec_006E7040;
-struct G175_G_006E7040 {
-	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
-	virtual int S28();
-	virtual void d11();
-	virtual int S30();
-	virtual int S34();
-	virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
-	virtual void S4c(float x, float z, int *a, int *b);
-	virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
-	virtual G175_Vec_006E7040 *S60();
-};
-void G175_Add_006E7040(G175_Vec_006E7040 *v, int ix, int iz, int a, int b, float f3, float f2, float z);
-void G175_Post_006E7040(unsigned m, int a, int b, int c, int d, int e);
-struct cSC4PollutionSimulator_006E7040 {
-	char unknown_0x00[0x4c]; G175_G_006E7040 *g;
-	void Upd();
-	void AddRadiationToCity(float *p, float f2, float f3);
-};
+
+// Adds a value to the tracts around one: amount in the middle, edge at the radius.
+void AddRadiusEffect(std::vector<std::vector<short> > &tracts, int countX, int countZ, int tractX, int tractZ, float radius, float amount, float edge);   // 0x005E4500
+extern "C" void SC4PostMessage2(uint32_t messageID, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *source);
+
 #pragma code_seg(".text$006E7040")
-void cSC4PollutionSimulator_006E7040::AddRadiationToCity(float *p, float f2, float f3)
+void cSC4PollutionSimulator::AddRadiationToCity(cS3DVector3 &position, float amount, float radius)
 {
-	if (f3 > 0.0f && f2 != 0.0f) {
-		int a, b;
-		g->S4c(p[0], p[2], &a, &b);
-		int ix = g->S30();
-		int iz = g->S34();
-		g->S28();
-		G175_Add_006E7040(g->S60(), ix, iz, a, b, f3, f2, 0.0f);
-		Upd();
-		G175_Post_006E7040(kSC4MessagePollutionRadiationChange, 0, 0, 0, 0, 0);
+	if (radius > 0.0f && amount != 0.0f)
+	{
+		int32_t tractX, tractZ;
+		sourceGrids[3]->PositionToTract(position.x, position.z, tractX, tractZ);
+		int32_t countX = sourceGrids[3]->GetTractCountX();
+		int32_t countZ = sourceGrids[3]->GetTractCountZ();
+		sourceGrids[3]->GetTractSize();   // the result is not used
+		AddRadiusEffect(sourceGrids[3]->GetGridData(), countX, countZ, tractX, tractZ, radius, amount, 0.0f);
+		UpdatePollutionVisualEffect();
+		SC4PostMessage2(kSC4MessagePollutionRadiationChange, 0, 0, 0, 0, 0);
 	}
 }
 #pragma code_seg()

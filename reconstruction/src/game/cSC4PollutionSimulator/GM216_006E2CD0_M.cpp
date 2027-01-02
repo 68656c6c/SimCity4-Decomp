@@ -1,23 +1,28 @@
-struct P216_006E2CD0 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
-struct B0_216_006E2CD0 { virtual void f0(); };
-struct B1_216_006E2CD0 { virtual void f1(); };
-struct B2_216_006E2CD0 { virtual void f2(); };
-struct D216_006E2CD0 : P216_006E2CD0, B0_216_006E2CD0, B1_216_006E2CD0, B2_216_006E2CD0 {
-    bool QueryInterface(unsigned id, void **out);
-};
+#include "cSC4PollutionSimulator.h"
+
 #pragma code_seg(".text$006E2CD0")
-bool D216_006E2CD0::QueryInterface(unsigned id, void **out)
+bool cSC4PollutionSimulator::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    switch (id) {
-    case 0x452294aa:
-        *out = (B0_216_006E2CD0 *)this; AddRef(); return true;
-    case 0x89c498be:
-        *out = (B1_216_006E2CD0 *)this; AddRef(); return true;
-    case 0xe4fda3d4:
-        *out = (B2_216_006E2CD0 *)this; AddRef(); return true;
-    case 1: case 0x877181ec:
-        *out = (P216_006E2CD0 *)this; AddRef(); return true;
-    }
-    return false;
+	switch (riid)
+	{
+	case 0x452294aa:
+		*ppvObj = static_cast<cIGZMessageTarget2 *>(this);
+		AddRef();
+		return true;
+	case 0x89c498be:
+		*ppvObj = static_cast<cISC4PropRequester *>(this);
+		AddRef();
+		return true;
+	case 0xe4fda3d4:
+		*ppvObj = static_cast<cIGZSerializable *>(this);
+		AddRef();
+		return true;
+	case 1:
+	case 0x877181ec:
+		*ppvObj = static_cast<cISC4PollutionSimulator *>(this);
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

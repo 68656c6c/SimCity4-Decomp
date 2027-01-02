@@ -2,12 +2,12 @@
 #include "cSCPropertyHelp.h"
 #include "cSC4PollutionSimulator.h"
 
-extern SC4Percentage DAT_00b49bc4;   // the value without the property
+extern SC4Percentage gNoPercentage_00B49BC4;   // 0%, kSC4PercentageZero in the Mac build
 
 #pragma code_seg(".text$006E2D70")
 bool cSC4PollutionSimulator::GetRecyclingCenterMaxCapacity(cISC4Occupant *occupant, SC4Percentage &share)
 {
-	share = DAT_00b49bc4;
+	share = gNoPercentage_00B49BC4;
 	return cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x88ed1059, share);
 }
 #pragma code_seg()

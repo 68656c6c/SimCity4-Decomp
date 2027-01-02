@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006E3020
-{
-    uint8_t pad0[0x128];
-    uint16_t value;
-    uint32_t GetAverageGarbageValue();
-};
+#include "cSC4PollutionSimulator.h"
 
 #pragma code_seg(".text$006E3020")
-uint32_t cThing_006E3020::GetAverageGarbageValue()
+int32_t cSC4PollutionSimulator::GetAverageGarbageValue()
 {
-    return value;
+	return averageGarbage;
 }
 #pragma code_seg()

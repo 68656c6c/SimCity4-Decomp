@@ -1,85 +1,31 @@
-#include <vector>
-#include "gzcom.h"
-#include "cRZRandom.h"
-#include "cS3DTransform.h"
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
+#include "cISC4SimGrid.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
-#include "cSC4ResponseCurve.h"
-#include "SC4Rect.h"
-#include "RandomIterator.h"
+#include "cRZRandom.h"
+#include "cS3DTransform.h"
+#include "cSC4PollutionSimulator.h"
 
-// changeFlags_006E63C0: 1 = translated, 2 = scaled
-
-// Visits the cells of a rectangle in random order.
-
-extern cRZRandomSuper gRandom_006E63C0;   // 0x00B49BD0
-
-extern cSC4ResponseCurve *gWaterEffectCurve_006E63C0;     // 0x00B49BB0
-extern cSC4ResponseCurve *gAirEffectCurve_006E63C0;       // 0x00B49BB4
-extern cSC4ResponseCurve *gRadiationEffectCurve_006E63C0; // 0x00B49BB8
-extern cSC4ResponseCurve *gGarbageEffectCurve_006E63C0; // 0x00B49BBC
-
-extern cISC4City *gCity_006E63C0;   // 0x00B43CEC
-
-extern cISTETerrain *gTerrain_006E63C0;   // 0x00B43CF4
-
-class cISC4ShortGrid_006E63C0
-{
-public:
-	virtual void vfn_0x00_006E63C0(); virtual void vfn_0x04_006E63C0(); virtual void vfn_0x08_006E63C0(); virtual void vfn_0x0C_006E63C0();
-	virtual void vfn_0x10_006E63C0(); virtual void vfn_0x14_006E63C0(); virtual void vfn_0x18_006E63C0();
-	virtual int16_t GetValue(int32_t x, int32_t z);   // +0x1C
-};
-
-struct sWorstCell_006E63C0
-{
-	int16_t x, z;
-	uint32_t level;
-};
-
-class cSC4PollutionSimulator_006E63C0
-{
-public:
-	void UpdatePollutionVisualEffect();
-private:
-	uint8_t pad_0x0[0x18];
-	cISC4City *mCity;                                    // +0x18
-	uint8_t pad_0x1C[0x38 - 0x1c];
-	cISC4EffectsManager *mEffectsManager;                // +0x38
-	uint8_t pad_0x3C[0x4c - 0x3c];
-	cISC4ShortGrid_006E63C0 *mRadiationMap;                       // +0x4C
-	cISC4ShortGrid_006E63C0 *mAirMap;                             // +0x50
-	cISC4ShortGrid_006E63C0 *mWaterMap;                           // +0x54
-	cISC4ShortGrid_006E63C0 *mGarbageMap;                         // +0x58
-	uint8_t pad_0x5C[0x78 - 0x5c];
-	RandomIterator mTractIterator;                  // +0x78
-	std::vector<cISC4VisualEffect *> mWaterEffects;      // +0xA8, one per tract of 8 x 8 cells
-	std::vector<cISC4VisualEffect *> mAirEffects;        // +0xB4
-	std::vector<cISC4VisualEffect *> mRadiationEffects;  // +0xC0
-	std::vector<cISC4VisualEffect *> mGarbageEffects;    // +0xCC
-	uint8_t pad_0xD8[0x20c - 0xd8];
-	bool field_0x20C;                                    // +0x20C
-	sWorstCell_006E63C0 mWorstAir;                                // +0x210
-	sWorstCell_006E63C0 mWorstWater;                              // +0x218
-	sWorstCell_006E63C0 mWorstGarbage;                            // +0x220
-};
+extern cISC4City *gCity_00B43CEC;
+extern cISTETerrain *gTerrain_00B43CF4;
+extern cRZRandomSuper gRandom_00B49BD0;   // sRandom in the Mac build
 
 #pragma code_seg(".text$006E63C0")
-void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
+// Visits the tracts of 8 x 8 cells in random order: the worst ones, and the effects that show the pollution of each.
+void cSC4PollutionSimulator::UpdatePollutionVisualEffect()
 {
-	int32_t tractSizeX = (int32_t)(mCity->CellWidthX() * 8.0f);
-	int32_t tractSizeZ = (int32_t)(mCity->CellWidthZ() * 8.0f);
-	int32_t tractColumns = gCity_006E63C0->CellCountX() / 8;
+	int32_t tractSizeX = (int32_t)(city->CellWidthX() * 8.0f);
+	int32_t tractSizeZ = (int32_t)(city->CellWidthZ() * 8.0f);
+	int32_t tractColumns = gCity_00B43CEC->CellCountX() / 8;
 
-	mTractIterator.Reset(true);
-	mWorstAir.level = 0;
-	mWorstWater.level = 0;
-	mWorstGarbage.level = 0;
+	effectTractIterator.Reset(true);
+	worstAir.value = 0;
+	worstWater.value = 0;
+	worstGarbage.value = 0;
 
 	int32_t tractX, tractZ;
-	while (mTractIterator.GetNext(&tractX, &tractZ))
+	while (effectTractIterator.GetNext(&tractX, &tractZ))
 	{
 		int32_t water = 0, air = 0, radiation = 0, garbage = 0;
 		SC4Rect<int32_t> cells;
@@ -91,10 +37,10 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 		{
 			for (int32_t z = cells.top; z <= cells.bottom; z++)
 			{
-				water += mWaterMap->GetValue(x, z);
-				air += mAirMap->GetValue(x, z);
-				radiation += mRadiationMap->GetValue(x, z);
-				garbage += mGarbageMap->GetValue(x, z) & 0x7fff;
+				water += pollutionGrids[1]->GetCellValue(x, z);
+				air += pollutionGrids[0]->GetCellValue(x, z);
+				radiation += sourceGrids[3]->GetCellValue(x, z);
+				garbage += pollutionGrids[2]->GetCellValue(x, z) & 0x7fff;
 			}
 		}
 		water /= 64u;
@@ -102,28 +48,27 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 		radiation /= 64u;
 		garbage /= 64u;
 
-		if (mWorstAir.level < air)
+		if (worstAir.value < air)
 		{
-			mWorstAir.level = air;
-			mWorstAir.x = cells.left + 4;
-			mWorstAir.z = cells.top + 4;
+			worstAir.value = air;
+			worstAir.cellX = cells.left + 4;
+			worstAir.cellZ = cells.top + 4;
 		}
-		if (mWorstWater.level < water)
+		if (worstWater.value < water)
 		{
-			mWorstWater.level = water;
-			mWorstWater.x = cells.left + 4;
-			mWorstWater.z = cells.top + 4;
+			worstWater.value = water;
+			worstWater.cellX = cells.left + 4;
+			worstWater.cellZ = cells.top + 4;
 		}
-		if (mWorstGarbage.level < garbage)
+		if (worstGarbage.value < garbage)
 		{
-			mWorstGarbage.level = garbage;
-			mWorstGarbage.x = cells.left + 4;
-			mWorstGarbage.z = cells.top + 4;
+			worstGarbage.value = garbage;
+			worstGarbage.cellX = cells.left + 4;
+			worstGarbage.cellZ = cells.top + 4;
 		}
 
-
-		float waterStrength = gWaterEffectCurve_006E63C0->GetOutputValue(water * (1.0f / 32767.0f));
-		cISC4VisualEffect *&waterEffect = mWaterEffects[tractZ * tractColumns + tractX];
+		float waterStrength = mpWPEffectAlphaCurve->GetOutputValue(water * (1.0f / 32767.0f));
+		cISC4VisualEffect *&waterEffect = waterEffects[tractZ * tractColumns + tractX];
 		if (waterStrength > 0.05f)
 		{
 			if (!waterEffect)
@@ -132,15 +77,15 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 				double rangeX = tractSizeX / 4;
 				double rangeZ = tractSizeZ / 4;
 				cS3DVector3 position;
-				cISC4City *city = mCity;   // read before the random number is drawn, used after it
-				double offsetX = gRandom_006E63C0.RandomDoubleRangeUniform(-rangeX, rangeX);
+				cISC4City *city = this->city;   // read before the random number is drawn, used after it
+				double offsetX = gRandom_00B49BD0.RandomDoubleRangeUniform(-rangeX, rangeX);
 				position.x = city->CellWidthX() * cells.left + offsetX;
-				city = mCity;
-				double offsetZ = gRandom_006E63C0.RandomDoubleRangeUniform(-rangeZ, rangeZ);
+				city = this->city;
+				double offsetZ = gRandom_00B49BD0.RandomDoubleRangeUniform(-rangeZ, rangeZ);
 				position.z = city->CellWidthZ() * cells.top + offsetZ;
 				position.y = 0.0f;
 				transform.SetPosition(position);
-				mEffectsManager->CreateVisualEffect(0xa78747a, 1, &waterEffect);
+				effectsManager->CreateVisualEffect(0xa78747a, 1, &waterEffect);
 				if (waterEffect)
 				{
 					waterEffect->SetSourceTransform(transform);
@@ -159,19 +104,19 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 			waterEffect = 0;
 		}
 
-		float airStrength = gAirEffectCurve_006E63C0->GetOutputValue(air * (1.0f / 32767.0f));
-		cISC4VisualEffect *&airEffect = mAirEffects[tractZ * tractColumns + tractX];
-		if (airStrength > 0.05f && field_0x20C)
+		float airStrength = mpAPEffectAlphaCurve->GetOutputValue(air * (1.0f / 32767.0f));
+		cISC4VisualEffect *&airEffect = airEffects[tractZ * tractColumns + tractX];
+		if (airStrength > 0.05f && showEffects)
 		{
 			if (!airEffect)
 			{
 				cS3DTransform transform;
 				cS3DVector3 position;
-				position.x = mCity->CellWidthX() * cells.left + tractSizeX / 2;
-				position.z = mCity->CellWidthZ() * cells.top + tractSizeZ / 2;
-				position.y = gTerrain_006E63C0->GetAltitude(position.x, position.z);
+				position.x = city->CellWidthX() * cells.left + tractSizeX / 2;
+				position.z = city->CellWidthZ() * cells.top + tractSizeZ / 2;
+				position.y = gTerrain_00B43CF4->GetAltitude(position.x, position.z);
 				transform.SetPosition(position);
-				mEffectsManager->CreateVisualEffect(0xa78747a, 2, &airEffect);
+				effectsManager->CreateVisualEffect(0xa78747a, 2, &airEffect);
 				if (airEffect)
 				{
 					airEffect->SetSourceTransform(transform);
@@ -190,19 +135,19 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 			airEffect = 0;
 		}
 
-		float radiationStrength = gRadiationEffectCurve_006E63C0->GetOutputValue(radiation * (1.0f / 32767.0f));
-		cISC4VisualEffect *&radiationEffect = mRadiationEffects[tractZ * tractColumns + tractX];
-		if (radiationStrength > 0.05f && field_0x20C)
+		float radiationStrength = mpRPEffectAlphaCurve->GetOutputValue(radiation * (1.0f / 32767.0f));
+		cISC4VisualEffect *&radiationEffect = radiationEffects[tractZ * tractColumns + tractX];
+		if (radiationStrength > 0.05f && showEffects)
 		{
 			if (!radiationEffect)
 			{
 				cS3DTransform transform;
 				cS3DVector3 position;
-				position.x = mCity->CellWidthX() * cells.left + tractSizeX / 2;
-				position.z = mCity->CellWidthZ() * cells.top + tractSizeZ / 2;
-				position.y = gTerrain_006E63C0->GetAltitude(position.x, position.z) + 3.0f;
+				position.x = city->CellWidthX() * cells.left + tractSizeX / 2;
+				position.z = city->CellWidthZ() * cells.top + tractSizeZ / 2;
+				position.y = gTerrain_00B43CF4->GetAltitude(position.x, position.z) + 3.0f;
 				transform.SetPosition(position);
-				mEffectsManager->CreateVisualEffect(0xa78747a, 3, &radiationEffect);
+				effectsManager->CreateVisualEffect(0xa78747a, 3, &radiationEffect);
 				if (radiationEffect)
 				{
 					radiationEffect->SetSourceTransform(transform);
@@ -221,19 +166,19 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 			radiationEffect = 0;
 		}
 
-		float garbageStrength = gGarbageEffectCurve_006E63C0->GetOutputValue(garbage * (1.0f / 32767.0f));
-		cISC4VisualEffect *&garbageEffect = mGarbageEffects[tractZ * tractColumns + tractX];
-		if (garbageStrength > 0.05f && field_0x20C)
+		float garbageStrength = mpGPEffectAlphaCurve->GetOutputValue(garbage * (1.0f / 32767.0f));
+		cISC4VisualEffect *&garbageEffect = garbageEffects[tractZ * tractColumns + tractX];
+		if (garbageStrength > 0.05f && showEffects)
 		{
 			if (!garbageEffect)
 			{
 				cS3DTransform transform;
 				cS3DVector3 position;
-				position.x = mCity->CellWidthX() * cells.left + tractSizeX / 2;
-				position.z = mCity->CellWidthZ() * cells.top + tractSizeZ / 2;
-				position.y = gTerrain_006E63C0->GetAltitude(position.x, position.z);
+				position.x = city->CellWidthX() * cells.left + tractSizeX / 2;
+				position.z = city->CellWidthZ() * cells.top + tractSizeZ / 2;
+				position.y = gTerrain_00B43CF4->GetAltitude(position.x, position.z);
 				transform.SetPosition(position);
-				mEffectsManager->CreateVisualEffect(0xa78747a, 4, &garbageEffect);
+				effectsManager->CreateVisualEffect(0xa78747a, 4, &garbageEffect);
 				if (garbageEffect)
 				{
 					garbageEffect->SetSourceTransform(transform);

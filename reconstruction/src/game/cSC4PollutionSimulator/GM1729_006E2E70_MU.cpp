@@ -1,8 +1,19 @@
-struct G1729O_6E2E70_006E2E70 { virtual void s0_006E2E70(); virtual void s1(); virtual void s2(); virtual void s3_006E2E70(); virtual void s4_006E2E70(); virtual void s5_006E2E70(); virtual void *s6(); };
-bool G1729GetProp_5FD480_006E2E70(void *p, unsigned id, void **out); /* 0x5FD480 */
+#include "cISC4Occupant.h"
+#include "cSC4PollutionSimulator.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$006E2E70")
-bool __stdcall GetIncineratorUsedCapacity_006E2E70(G1729O_6E2E70_006E2E70 *o, void **out) { *out = 0; return G1729GetProp_5FD480_006E2E70(o->s6(), 0xe8ecf641, out); }
+bool cSC4PollutionSimulator::GetIncineratorUsedCapacity(cISC4Occupant *occupant, uint32_t &capacity)
+{
+	capacity = 0;
+	return cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0xe8ecf641, capacity);
+}
 #pragma code_seg()
+
 #pragma code_seg(".text$006E2EA0")
-bool __stdcall GetWasteToEnergyUsedCapacity_006E2EA0(G1729O_6E2E70_006E2E70 *o, void **out) { *out = 0; return G1729GetProp_5FD480_006E2E70(o->s6(), 0x88ecf76c, out); }
+bool cSC4PollutionSimulator::GetWasteToEnergyUsedCapacity(cISC4Occupant *occupant, uint32_t &capacity)
+{
+	capacity = 0;
+	return cSCPropertyHelp::GetPropertyValue(occupant->AsPropertyHolder(), 0x88ecf76c, capacity);
+}
 #pragma code_seg()

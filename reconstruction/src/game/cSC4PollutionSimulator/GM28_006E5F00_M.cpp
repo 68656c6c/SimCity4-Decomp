@@ -1,5 +1,10 @@
-void *__cdecl operator new(unsigned int);
-struct G28T006E5F00 { G28T006E5F00(); char unknown_0x00[0x238]; };
+#include "cSC4PollutionSimulator.h"
+
+// Name is ours.
+
 #pragma code_seg(".text$006E5F00")
-G28T006E5F00 *__cdecl G28F006E5F00() { return new G28T006E5F00; }
+cSC4PollutionSimulator *CreatePollutionSimulator()
+{
+	return new cSC4PollutionSimulator;
+}
 #pragma code_seg()
