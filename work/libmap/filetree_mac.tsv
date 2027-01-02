@@ -1,7 +1,7 @@
 # Names of the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1) by source file, by alfrothull (issue #169). Names and paths only.
 # Written by `python tools/filetree.py build`; used by tools/filetree.py. Not verified against the Mac binary.
 # "@F path": functions of that file; "@V path": variables; a trailing tab and s = static.
-# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold). 18 wrong rows of the list are taken out; they are named in more_pairs.tsv.
+# "@I": Windows address and file, from the pairing made without file, neighbour or table slot (lower threshold). 22 wrong rows of the list are taken out; they are named in more_pairs.tsv.
 @F GZFrame/GZWWW/Win32/source/GZWWWCOMDirectorW32.cpp
 GetGZWWWWin32COMDllDirector()
 cGZWWWWin32COMDirector::GetDirectorID() const
@@ -44578,7 +44578,6 @@ GetSCLuaCOMDirector()::gDirector	s
 004FA7D0	SC4000/SC4Automata/source/SC4Aircraft.cpp
 004FA830	SC4000/SC4Automata/source/SC4Aircraft.cpp
 004FA850	SC4000/SC4Automata/source/SC4Aircraft.cpp
-004FA960	SC4000/SC4Automata/source/SC4Pedestrian.cpp
 004FA9E0	SC4000/SC4Automata/source/SC4Aircraft.cpp
 004FAA50	SC4000/SC4Automata/source/SC4Aircraft.cpp
 004FAAF0	SC4000/SC4Automata/source/SC4Aircraft.cpp
@@ -46009,7 +46008,6 @@ GetSCLuaCOMDirector()::gDirector	s
 00625380	SC4000/SC4Networks/source/SC4NetworkToolNetworkSolver.cpp
 006253D0	SC4000/SC4Networks/source/SC4NetworkTool.cpp
 006258C0	SC4000/SC4Networks/source/SC4NetworkTool.cpp
-00626860	SC4000/SC4Networks/source/SC4PowerLineTool.cpp
 006269C0	SC4000/SC4Networks/source/SC4NetworkTool.cpp
 00626EB0	SC4000/SC4Networks/source/SC4NetworkTool.cpp
 006272F0	SC4000/SC4Networks/source/SC4NetworkTool.cpp
@@ -47755,7 +47753,6 @@ GetSCLuaCOMDirector()::gDirector	s
 007C2DB0	SC4000/SC4000App/source/SC43DRender.cpp
 007C2F80	SC4000/SC4000App/source/SC43DRender.cpp
 007C3180	SC4000/SC4000App/source/SC43DRender.cpp
-007C3230	SC4000/SC4000App/source/SC4ViewUtilities.cpp
 007C3350	SC4000/SC4000App/source/SC43DRender.cpp
 007C3400	SC4000/SC4000App/source/SC43DRender.cpp
 007C35C0	SC4000/SC4000App/source/SC43DRender.cpp
@@ -48875,7 +48872,6 @@ GetSCLuaCOMDirector()::gDirector	s
 008CD3E0	GZFrame/Script/GZLua5/Lib/lua/lundump.c
 008CD460	GZFrame/Script/GZLua5/Lib/lua/lundump.c
 008CD6C0	GZFrame/Script/GZLua5/Lib/lua/llex.c
-008CD710	GZFrame/Script/GZLua5/Lib/lua/lparser.c
 008CD740	GZFrame/Script/GZLua5/Lib/lua/llex.c
 008CD7E0	GZFrame/Script/GZLua5/Lib/lua/llex.c
 008CD880	GZFrame/Script/GZLua5/Lib/lua/llex.c

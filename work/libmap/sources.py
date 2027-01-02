@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Which original directory each integrated source belongs in (docs/library-reconstruction.md, tasks LR08 to LR21).
+"""Which original directory and file each integrated source belongs in (docs/library-reconstruction.md, tasks LR08 to LR24).
 
 Reads tracked files only: reconstruction/decompiled.txt (the functions of each source), work/fndb.tsv,
-names/mac64_*.tsv and work/libmap/more_pairs.tsv. Writes, beside this script:
+names/mac64_*.tsv, and in work/libmap/ more_pairs.tsv and filetree_mac.tsv. Writes, beside this script:
 
-    sources.tsv        one row per source: target directory, evidence, confidence, original file where known, remark
+    sources.tsv        one row per source: target directory and file, each with evidence and confidence, remark
     sources_open.tsv   the functions behind every source that needs a look before it is moved
     segments.tsv       the stretches of one directory that the pairs show, finer than libs.tsv
 
@@ -86,9 +86,10 @@ def solid_pairs():
 # ---- stretches of one directory: the cheapest explanation of the solid pairs
 MISS, INSIDE, ACROSS = 7.5, 4.0, 11.0    # a pair from elsewhere; a change of directory in one library; a change of library
 
-def segments(solid):
+def segments(solid, library=library):
     """[directory, first, last, pairs, pairs of this directory]: a change must pay for itself, so one stray pair makes no stretch of
-    another library (of another directory in the same library it can, at the end of a stretch)"""
+    another library (of another directory in the same library it can, at the end of a stretch). FileMap calls it with files for
+    directories and directories for libraries"""
     names = sorted({d for _, d in solid})
     libs = [library(d) for d in names]
     cost, back = [0.0] * len(names), []
@@ -131,15 +132,20 @@ def windows_class(name):
 class Map:
     """Directory by position. solid: [(address, directory)]; weak: the same for evidence that only counts beside a stretch of
     that directory (weak_points)"""
+    group = staticmethod(library)                       # what the places are parts of
+
     def __init__(self, solid, weak):
         self.segs = []                                  # directory, first, last solid, pairs, same, first, last with weak ones
-        found = segments(solid)
+        found = segments(solid, self.group)
         starts = [s[1] for s in found]
         own = collections.defaultdict(list)
+        self.strays = []                                # pairs from elsewhere, each inside a stretch
         for va, d in solid:
             i = bisect.bisect_right(starts, va) - 1
             if found[i][0] == d:
                 own[i].append(va)
+            else:
+                self.strays.append((va, d))
         self.solid = [v for i in sorted(own) for v in own[i]]   # without the strays
         self.segs = [[s[0], own[i][0], own[i][-1], s[3], s[4], own[i][0], own[i][-1]] for i, s in enumerate(found)]
         weak = sorted(weak)
@@ -236,6 +242,147 @@ def assign(va, places):
         return directory, evidence, remark, p
     return directory, evidence, remark, None
 
+# ---- the original file
+INSIDE_FILE = 'between content pairs of one file'
+CLASS, CLASS_MOST = 'class of one file', 'class mostly of one file'
+CALLERS = 'callers of one file'
+TWO_FILES = 'between two files'
+NO_FILE = 'no file of its own'
+FILE_ORDER = (CONTENT, EXTRA, INSIDE_FILE, CLASS, CLASS_MOST, POSITION, WEAK, CALLERS, TWO_FILES, NO_FILE, NONE)
+# high: read from the Mac program through a content pair. medium: a guess of a kind that measure_sources.py finds right in at least
+# 95 of 100 cases. low: a guess that is right less often, or that could not be measured.
+FILE_GUESS = {CONTENT: 'high', EXTRA: 'low', INSIDE_FILE: 'medium', CLASS: 'medium', CLASS_MOST: 'low', WEAK: 'medium', POSITION: 'low', CALLERS: 'low'}
+NEAR = 30                                               # unpaired functions between two files: in a longer run they are no answer
+
+def read_mac_classes():
+    """class -> (file, all its functions there?): the Mac classes with all or at least four fifths of their functions in one file"""
+    count, path = collections.defaultdict(collections.Counter), None
+    with open(HERE + 'filetree_mac.tsv', encoding='utf-8') as lines:
+        for line in lines:
+            if line.startswith('@'):
+                path = line[3:].rstrip('\n') if line.startswith('@F') else None
+            elif path and not line.startswith('#'):
+                c = mac_class(line.split('\t')[0].rstrip('\n').replace('(anonymous namespace)::', ''))
+                if c:
+                    count[c][path] += 1
+    result = {}
+    for c, files in count.items():
+        f, n = files.most_common(1)[0]
+        if n >= .8 * sum(files.values()):
+            result[c] = f, len(files) == 1
+    return result
+
+mac_classes = read_mac_classes()
+
+def file_class(name):
+    """the Mac classes' entry for a Windows name; an address at the end of a class name is ours"""
+    return mac_classes.get(re.sub(r'_00[0-9A-F]{6}$', '', windows_class(name) or ''))
+
+def read_lua():
+    """functions of the placed Lua objects: a fact, and a fixed point for their neighbours"""
+    with open(RECON + 'place/libs/ranges.txt', encoding='utf-8') as lines:
+        found = [re.match(r'([0-9A-F]{8}) \w+ text\s+# lua (\w+):', line) for line in lines]
+    return [(int(m[1], 16), 'GZFrame/Script/GZLua5/Lib/lua/%s.c' % m[2]) for m in found if m]
+
+lua = read_lua()
+
+def solid_files():
+    """pairs that may show a file, and the placed Lua functions"""
+    return sorted(dict(lua + [(va, f) for va, (k, f, _) in pair.items() if k == CONTENT]).items())
+
+def weak_files(solid):
+    """unpaired functions whose class is in one file"""
+    known, weak = {va for va, _ in solid}, []
+    for functions in sources.values():
+        for va, name in functions.items():
+            c = file_class(name)
+            if c and c[1] and va not in known and va not in pair and not shared_code(va, name):
+                weak.append((va, c[0]))
+    return weak
+
+class FileMap(Map):
+    """The same for files: a file is a stretch, its directory what the files are parts of"""
+    group = staticmethod(folder)
+
+    def alone(self, va):
+        """the files before and after a pair that is the only one of its file here, where the names of the three do not ascend: perhaps
+        an inline function"""
+        i = bisect.bisect_right(self.firsts, va) - 1
+        if 0 < i < len(self.segs) - 1 and self.segs[i][1] == self.segs[i][2] == va:
+            a, f, b = (s[0] for s in self.segs[i - 1:i + 2])
+            if folder(a) == folder(f) == folder(b) and '/lua/' not in f and not a.lower() < f.lower() < b.lower():
+                return [a, b]
+        return []
+
+    def at(self, va):
+        """(evidence, the one or two files that the position allows, unpaired functions between the two fixed points)"""
+        i = bisect.bisect_right(self.firsts, va) - 1
+        before = self.segs[i] if i >= 0 else None
+        after = self.segs[i + 1] if i + 1 < len(self.segs) else None
+        if before and va <= before[6]:
+            if va > before[2] or va < before[1]:
+                return WEAK, [before[0]], 0
+            j = bisect.bisect_left(self.solid, va)
+            a, b = self.solid[max(0, j - 1)], self.solid[min(j, len(self.solid) - 1)]
+            stray = [f for v, f in self.strays if a < v < b]
+            return TWO_FILES if stray else INSIDE_FILE, [before[0]] + stray[:1], functions_between(a, b)
+        ends = [s for s in (before, after) if s]
+        run = functions_between(before[6], after[5]) if before and after else NEAR + 1
+        if before and after and functions_between(before[6], va) > run / 2:
+            ends.reverse()                              # the nearer one first
+        return TWO_FILES, [s[0] for s in ends], run
+
+def place_file(va, name, directory, places, known):
+    """(file or '', evidence, confidence, remark) of one function in this directory. known: the files of the solid pairs"""
+    kind, f, mac_name = pair.get(va, (None, '', ''))
+    # a template in our source whose Mac function is an ordinary one: the template is ours
+    ours = kind in (CONTENT, EXTRA) and '?$' in name.split('@@')[0] and not name.split('@@')[0].endswith('@_STL')
+    if shared_code(va, name) and not ours:
+        return '', NO_FILE, '', ''
+    short = lambda f: f.rsplit('/', 1)[1]
+    evidence, near, run = places.at(va)
+    here = [f for f in near if folder(f) == directory]
+    alone = here[0] if evidence in (INSIDE_FILE, WEAK) and here else None
+    c = file_class(name)
+    elsewhere = c if c and c[1] and folder(c[0]) != directory else None
+    c = c if c and folder(c[0]) == directory else None
+    if kind in (CONTENT, EXTRA) and folder(f) == directory:
+        remark = ''
+        note = 'no template in the Mac program' if ours else ''
+        home = mac_classes.get(mac_class(mac_name))
+        if home and home[0] != f:
+            remark = 'perhaps inline: its class is %s in %s' % ('only' if home[1] else 'mostly', short(home[0]))
+        elif [f] != near[:1] and evidence == INSIDE_FILE or any(v == va for v, _ in places.strays):
+            remark = 'the functions around it are in ' + short(near[0])
+        elif kind == EXTRA and f not in near:
+            remark = 'the functions around it are in ' + ' and '.join(map(short, near))
+        elif places.alone(va):
+            remark = 'the only pair of its file here, between ' + ' and '.join(map(short, places.alone(va)))
+        if kind == EXTRA:
+            return f, kind, FILE_GUESS[EXTRA], remark or note
+        return f, kind, 'medium' if remark else FILE_GUESS[CONTENT], remark or note
+    if evidence == INSIDE_FILE and alone:
+        other = elsewhere or c
+        if other and other[1] and other[0] != alone:
+            return alone, evidence, 'low', 'its class is in ' + short(other[0])
+        if kind and kind != SHARED and f != alone:
+            return alone, evidence, 'low', 'its pair names ' + short(f)
+        return alone, evidence, FILE_GUESS[evidence], ''
+    if c and c[0] in here:
+        return c[0], CLASS if c[1] else CLASS_MOST, FILE_GUESS[CLASS if c[1] else CLASS_MOST], ''
+    if c and c[1]:
+        return c[0], CLASS, 'low', 'the functions around it are in ' + ' and '.join(map(short, near))
+    if kind == POSITION and folder(f) == directory and va not in several:
+        return f, kind, FILE_GUESS[POSITION], '' if f in near else 'the functions around it are in ' + ' and '.join(map(short, near))
+    if alone:
+        return alone, WEAK, FILE_GUESS[WEAK], ''
+    callers = {known[int(v, 16)] for v in fndb.get(va, {}).get('callers', '').split() if int(v, 16) in known}
+    if len(callers) == 1 and next(iter(callers)) in here:
+        return next(iter(callers)), CALLERS, FILE_GUESS[CALLERS], ''
+    if not here or run > NEAR:
+        return '', NONE, '', 'file unknown'
+    return '', TWO_FILES, '', 'file unsure: ' + ' or '.join(map(short, here)) + ('' if len(here) > 1 else ' or another one')
+
 # ---- main
 GUESS = {CONTENT: 'high', SHARED: 'medium', EXTRA: 'medium', POSITION: 'medium', BETWEEN: 'medium', LONG_RUN: 'low', WEAK: 'low', INNER_EDGE: 'low', EDGE: 'low', NONE: 'none'}
 
@@ -243,9 +390,33 @@ def name_address(source):
     m = re.search(r'(?<![0-9A-Fa-f])00([0-9A-Fa-f]{6})(?![0-9A-Fa-f])', os.path.basename(source))
     return int(m[1], 16) if m else None
 
+def file_of_source(filed, directory, named, look):
+    """(file, evidence, confidence, remarks) of a source from its functions in the library; the file is one of the target directory"""
+    everywhere = collections.Counter(f for f, _, _, _ in filed.values() if f)
+    votes = collections.Counter({f: n for f, n in everywhere.items() if folder(f) == directory})
+    if not votes:
+        best = min((e for f, e, _, _ in filed.values() if not f), key=FILE_ORDER.index, default=NONE)
+        return '', best, '', sorted({r for _, e, _, r in filed.values() if e == best and r})[:1]
+    top = max(votes.values())
+    file = filed[named][0] if named in filed and votes[filed[named][0]] == top else next(f for f, n in votes.most_common() if n == top)
+    here = [r for r in filed.values() if r[0] == file]
+    best = min(here, key=lambda r: (('high', 'medium', 'low').index(r[2]), FILE_ORDER.index(r[1])))
+    confidence, remarks = best[2], [best[3]] if best[3] else []
+    nowhere = sum(not f for f, _, _, _ in filed.values())
+    if nowhere:
+        remarks.append('%d of %d own functions without a file' % (nowhere, len(filed)))
+        confidence = 'low' if confidence == 'low' else 'medium'
+    if len(everywhere) > 1:
+        remarks.append('own functions also in ' + ', '.join(f for f in everywhere if f != file))
+        look.append('several files')
+        confidence = 'low'
+    return file, best[1], confidence, remarks
+
 def main():
     solid = solid_pairs()
     places = Map(solid, weak_points(solid))
+    fixed = solid_files()
+    file_places, known_files = FileMap(fixed, weak_files(fixed)), dict(fixed)
     region = {va: r['region'] for va, r in fndb.items()}
     lib_of = {va: library(d) for va, d in solid}
     class_home = collections.defaultdict(set)
@@ -266,7 +437,7 @@ def main():
         if functions and shared_code(own[0], functions[own[0]]):
             notes.append('template or compiler-made code only')
         if own and all(region.get(va) == 'library' or va > LAST for va in own):
-            rows.append((source, '', 'third-party or Intel region, LR01 to LR07', '', '', '', len(functions), 0, '; '.join(notes)))
+            rows.append((source, '', 'third-party or Intel region, LR01 to LR07', '', '', '', '', '', len(functions), 0, '; '.join(notes)))
             continue
         votes = collections.Counter(library(found[va][0]) for va in own if found[va][0])
         nowhere = sum(not found[va][0] for va in own)
@@ -317,26 +488,31 @@ def main():
         confidence = 'low' if evidence != NONE and source not in sources else GUESS[evidence]
         if votes and max(votes.values()) < len(own):
             confidence = 'low'
-        files = collections.Counter(pair[va][1] for va in own if va in pair and pair[va][0] == CONTENT and found[va][:2] == (target, CONTENT))
         lib = library(target) if target else ''
-        rows.append((source, target, task(lib) if lib else '', evidence, confidence, ';'.join(f for f, _ in files.most_common()),
+        filed = {va: place_file(va, functions[va], found[va][0], file_places, known_files) if found[va][0] else ('', NONE, '', '') for va in functions}
+        file, file_evidence, file_confidence, more = file_of_source({va: filed[va] for va in own if found[va][0] and library(found[va][0]) == lib} if lib else {}, target, named, look)
+        if file and (len(votes) > 1 or confidence == 'low' and file_evidence != INSIDE_FILE):
+            file_confidence = 'low'                     # a guess in a doubtful directory; two fixed points of one file settle the directory too
+        notes += more
+        rows.append((source, target, task(lib) if lib else '', evidence, confidence, file, file_evidence, file_confidence,
                      len(functions), sum(library(found[va][0]) == lib for va in functions) if lib else 0, '; '.join(filter(None, notes))))
         if look and not functions:
-            open_rows.append((', '.join(look), source, '', '', '', '', NONE, 'no function and no address known'))
+            open_rows.append((', '.join(look), source, '', '', '', '', NONE, '', NONE, 'no function and no address known'))
         if look:
             for va in sorted(functions):
                 d, e, remark, p = found[va]
-                open_rows.append((', '.join(look), source, '%08X' % va, functions[va], 'yes' if va in own else 'no', d, e,
+                open_rows.append((', '.join(look), source, '%08X' % va, functions[va], 'yes' if va in own else 'no', d, e, filed[va][0], filed[va][1],
                                   '%s: %s in %s' % (p[0], p[2], p[1]) if p else remark))
     head = '# %s (work/libmap/sources.py). Directories and files are those of the 64-bit Mac edition, a candidate for the original ones.\n'
     out = {}
     out['sources.tsv'] = head % 'Where each integrated source belongs' + (
         '# evidence: of the strongest function in that directory. Only "content pair" is evidence for the source itself; every other kind is a guess.\n'
-        '# file: only where a content pair names it (for LR22 to LR24). functions: in decompiled.txt; here: how many of them lie in this library.\n'
-        'source\tdirectory\ttask\tevidence\tconfidence\tfile\tfunctions\there\tremark\n') + ''.join('\t'.join(map(str, r)) + '\n' for r in rows)
+        '# file: the original file (LR22 to LR24), with its own evidence and confidence: high = a content pair names it; medium and low = a guess; empty = not known, see the remark.\n'
+        '# "no file of its own": template code or code that the compiler makes. functions: in decompiled.txt; here: how many of them lie in this library.\n'
+        'source\tdirectory\ttask\tevidence\tconfidence\tfile\tfile_evidence\tfile_confidence\tfunctions\there\tremark\n') + ''.join('\t'.join(map(str, r)) + '\n' for r in rows)
     out['sources_open.tsv'] = head % 'The functions of each source that needs a look before it is moved' + (
         '# own: no = template code or code that the compiler makes, of which the linker keeps one copy from the first object that has it.\n'
-        'why\tsource\tva\tname\town\tdirectory\tevidence\tremark\n') + ''.join('\t'.join(r) + '\n' for r in open_rows)
+        'why\tsource\tva\tname\town\tdirectory\tevidence\tfile\tfile_evidence\tremark\n') + ''.join('\t'.join(r) + '\n' for r in open_rows)
     out['segments.tsv'] = head % 'Stretches of one directory, in link order' + (
         '# first, last: content pairs; wide_first, wide_last: with position-only pairs and class names at the ends.\n'
         'directory\tfirst\tlast\tpairs\tsame_dir\twide_first\twide_last\n') + ''.join(
