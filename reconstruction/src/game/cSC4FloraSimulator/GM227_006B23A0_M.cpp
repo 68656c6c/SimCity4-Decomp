@@ -1,43 +1,27 @@
-struct Fl227_006B23A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual bool Test(unsigned k); };
-struct Pr227_006B23A0 { int a, b; char c; };
-struct Hs227_006B23A0 {
-    char unknown_0x00[0x10]; int cnt;
-    void Resize(int n);
-    void Ins(Pr227_006B23A0* out, unsigned* k);
-};
-struct Rb227_006B23A0 {
-    int color; Rb227_006B23A0* parent; Rb227_006B23A0* left; Rb227_006B23A0* right; unsigned val;
-    Rb227_006B23A0* Next()
-    {
-        Rb227_006B23A0* x = this;
-        if (x->right) {
-            x = x->right;
-            while (x->left) x = x->left;
-        } else {
-            Rb227_006B23A0* y = x->parent;
-            while (x == y->right) { x = y; y = y->parent; }
-            if (x->right != y) x = y;
-        }
-        return x;
-    }
-};
-extern Rb227_006B23A0* DAT_00b49050;
-struct cSC4FloraSimulator_006B23A0 { int GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f); };
-#pragma code_seg(".text$006B23A0")
-int cSC4FloraSimulator_006B23A0::GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f)
+#include "cSC4FloraSimulator.h"
+
+// Only its use here shows it: one function in slot 3. The name of the class is in the Mac symbol of GetFloraTypesByFilter(), that of the function is ours.
+class cISC4FloraTypeFilter : public cIGZUnknown
 {
-    int n = 0;
-    Rb227_006B23A0* p = DAT_00b49050->left;
-    Rb227_006B23A0* h = DAT_00b49050;
-    for (; p != h; p = p->Next()) {
-        unsigned k = p->val;
-        if (!f || f->Test(k)) {
-            s->Resize(s->cnt + 1);
-            Pr227_006B23A0 r;
-            s->Ins(&r, &k);
-            n++;
-        }
-    }
-    return n;
+public:
+	virtual bool IsFloraTypeIncluded(uint32_t type) = 0;
+};
+
+#pragma code_seg(".text$006B23A0")
+uint32_t cSC4FloraSimulator::GetFloraTypesByFilter(std::hash_set<unsigned long> &types, cISC4FloraTypeFilter *filter)
+{
+	int count = 0;
+	std::map<uint32_t, cSC4StaticFloraData *>::iterator it = mFloraDataMap.begin();
+	std::map<uint32_t, cSC4StaticFloraData *>::iterator end = mFloraDataMap.end();
+	for (; it != end; ++it)
+	{
+		unsigned long type = it->first;
+		if (!filter || filter->IsFloraTypeIncluded(type))
+		{
+			types.insert(type);
+			count++;
+		}
+	}
+	return count;
 }
 #pragma code_seg()

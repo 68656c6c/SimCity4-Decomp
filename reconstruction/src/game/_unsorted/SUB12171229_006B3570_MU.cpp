@@ -1,56 +1,48 @@
-#include <map>
-#include <vector>
-struct Agent_006B3570 {
-    unsigned long id;
-    unsigned long parent;
-    unsigned long root;
-    char pad_0xc[0x154 - 0xc];
-    std::vector<unsigned> links;
-    char pad_0x160[0x170 - 0x160];
-    int registered;
-};
-typedef std::map<unsigned long, Agent_006B3570*> AgentMap_006B3570;
-struct LinkList_006B3570 : std::vector<unsigned long> {
-    LinkList_006B3570() {}
-    __declspec(noinline) LinkList_006B3570(const LinkList_006B3570& o) : std::vector<unsigned long>(o) {}
-};
-typedef std::map<unsigned long, LinkList_006B3570> LinkMap_006B3570;
-extern AgentMap_006B3570 g_agents_006B3570;
-extern std::vector<unsigned long> g_agentIds_006B3570;
-extern LinkMap_006B3570 g_links_006B3570;
-#pragma code_seg(".text$006B3570")
-bool __stdcall AddStaticFloraData(Agent_006B3570* a)
+#include "cSC4FloraSimulator.h"
+#include "cSC4StaticFloraData.h"
+
+typedef std::map<uint32_t, cSC4StaticFloraData *> tFloraDataMap;
+struct tFamilyTypes_006B3570 : std::vector<unsigned long>
 {
-    unsigned long id = a->id;
-    if (g_agents_006B3570.find(id) == g_agents_006B3570.end())
-    {
-    g_agents_006B3570.insert(AgentMap_006B3570::value_type(id, a));
-    g_agentIds_006B3570.push_back(id);
-    a->registered++;
-    int n = a->links.size();
-    for (int i = 0; i < n; i++)
-    {
-        unsigned long other = a->links[i];
-        LinkMap_006B3570::iterator it = g_links_006B3570.find(other);
-        if (it == g_links_006B3570.end())
-        {
-            LinkMap_006B3570::value_type entry(other, LinkList_006B3570());
-            g_links_006B3570.insert(entry);
-            it = g_links_006B3570.find(other);
-        }
-        it->second.push_back(id);
-    }
-    AgentMap_006B3570::iterator j = g_agents_006B3570.begin(), end = g_agents_006B3570.end();
-    a->root = id;
-    for (; j != end; ++j)
-    {
-        if (j->second->parent == id)
-            a->root = j->second->parent;
-        if (j->second->root == a->parent)
-            j->second->root = id;
-    }
-        return true;
-    }
-    return false;
+	tFamilyTypes_006B3570() {}
+	__declspec(noinline) tFamilyTypes_006B3570(const tFamilyTypes_006B3570 &other) : std::vector<unsigned long>(other) {}   // called in the code, not expanded
+};
+typedef std::map<unsigned long, tFamilyTypes_006B3570> tFloraFamilyMap;
+
+#pragma code_seg(".text$006B3570")
+bool cSC4FloraSimulator::AddStaticFloraData(cSC4StaticFloraData *data)
+{
+	tFloraFamilyMap &floraFamilyMap = reinterpret_cast<tFloraFamilyMap &>(mFloraFamilyMap);
+	uint32_t type = data->type;
+	if (mFloraDataMap.find(type) == mFloraDataMap.end())
+	{
+		mFloraDataMap.insert(tFloraDataMap::value_type(type, data));
+		mFloraTypeArray.push_back(type);
+		data->AddRef();
+		int familyCount = data->families.size();
+		for (int i = 0; i < familyCount; i++)
+		{
+			unsigned long family = data->families[i];
+			tFloraFamilyMap::iterator it = floraFamilyMap.find(family);
+			if (it == floraFamilyMap.end())
+			{
+				tFloraFamilyMap::value_type entry(family, tFamilyTypes_006B3570());
+				floraFamilyMap.insert(entry);
+				it = floraFamilyMap.find(family);
+			}
+			it->second.push_back(reinterpret_cast<unsigned long &>(type));
+		}
+		tFloraDataMap::iterator it = mFloraDataMap.begin(), end = mFloraDataMap.end();
+		data->firstClusterType = type;
+		for (; it != end; ++it)
+		{
+			if (it->second->nextClusterType == type)
+				data->firstClusterType = it->second->nextClusterType;
+			if (it->second->firstClusterType == data->nextClusterType)
+				it->second->firstClusterType = type;
+		}
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

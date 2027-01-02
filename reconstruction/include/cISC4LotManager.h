@@ -33,7 +33,7 @@ public:
 	virtual void *GetSafeLotIterator() = 0;
 	virtual int32_t GetLotCount() = 0;
 	virtual int32_t GetLotSavvyTerrainVertexAltitude(int32_t nPointX, int32_t nPointY, cISC4Lot *pLot, bool &bSucceeded) = 0;
-	virtual int32_t GetLotSavvyTerrainAltitude(float fPointX, float fPointY, bool &bSucceeded) = 0;
+	virtual float GetLotSavvyTerrainAltitude(float fPointX, float fPointZ, bool *pIsOnLot) = 0;   // slot 18, 0x0072A9F0: the flag may be 0 and is set if there is a lot
 	virtual int32_t GetLotSavvyCellAltitude(int32_t nCellX, int32_t nCellZ, bool &bSucceeded) = 0;
 	virtual int32_t CanCreateLot(int32_t nTopLeftCellX, int32_t nTopLeftCellZ, int32_t nLotWidth, int32_t nLotHeight, bool bZoneNotNeeded, bool bIgnoreConfig, cISC4LotConfiguration *pConfig) = 0;   // slot 20
 	virtual int32_t CanCreatePloppedLot(SC4Rect<int32_t> sBounds, int32_t nUnknown, cISC4LotConfiguration *pConfig) = 0;

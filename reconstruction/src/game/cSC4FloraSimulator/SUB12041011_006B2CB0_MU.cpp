@@ -1,102 +1,70 @@
-#include <list>
-#include <map>
-#include <vector>
-#include <stddef.h>
-#include <new>
-#include "cRZRandom.h"
+#include "cISC4FloraOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
-#include "gzcom.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
-#include "RandomIterator.h"
+#include "cISTETerrain.h"
+#include "cSC4FloraSimulator.h"
+#include "cSC4StaticFloraData.h"
+#include "SC4Point.h"
 
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccList_006B2CB0;
-struct CellPoint_006B2CB0 { int x, z; };
-struct cISC4Switch_006B2CB0 { virtual void s0_006B2CB0(); virtual void s1(); virtual void s2(); virtual void s3_006B2CB0(); virtual void s4_006B2CB0(); virtual bool IsOn(); };
-struct PlantRecord_006B2CB0 { char unknown_0x00[0x16c]; unsigned char flags; };
-extern std::vector<unsigned> g_plantIDs_006B2CB0;
-extern std::map<unsigned, PlantRecord_006B2CB0 *> g_plants_006B2CB0;
-struct Flora_006B2CB0 {
-    char unknown_0x00[0x14];
-    cISC4OccupantManager *occMgr;
-    char unknown_0x18[8];
-    cISC4Switch_006B2CB0 *sw;
-    char unknown_0x24[8];
-    bool active;
-    bool seeding;
-    char unknown_0x2e[2];
-    float maxX;
-    float maxZ;
-    char unknown_0x38[0x10];
-    unsigned removeCount;
-    unsigned seedCount;
-    char unknown_0x50[4];
-    RandomIterator cells;
-    int unknown_0x84;
-    cRZRandom rng;
-    void RemovePlant_006B2CB0(cIGZUnknown *p);
-    void SeedPlant_006B2CB0(unsigned id, float x, float z);
-    void Update();
-};
 #pragma code_seg(".text$006B2CB0")
-void Flora_006B2CB0::Update()
+void cSC4FloraSimulator::DoMonthlySimulation()
 {
-    if (!active)
-        return;
-    unsigned n = removeCount;
-    OccList_006B2CB0 occs;
-    while (n)
-    {
-        CellPoint_006B2CB0 lo;
-        if (cells.GetNext(&lo.x, &lo.z))
-        {
-            lo.x *= 2;
-            lo.z *= 2;
-            CellPoint_006B2CB0 hi;
-            hi.x = lo.x + 1;
-            hi.z = lo.z + 1;
-            occMgr->GetOccupantsByStandardCityCells(reinterpret_cast<std::list<cISC4Occupant *> &>(occs), reinterpret_cast<const SC4Point<int32_t> *>(&lo), reinterpret_cast<SC4Point<int32_t> *>(&hi), 0x74758926, -1);
-            if (!occs.empty())
-            {
-                for (OccList_006B2CB0::iterator it = occs.begin(); it != occs.end(); ++it)
-                {
-                    cISC4Occupant *o = *it;
-                    if (o->IsFlagSet(1))
-                    {
-                        cIGZUnknown *p;
-                        if (o->QueryInterface(0xc83dd057, (void **)&p))
-                        {
-                            RemovePlant_006B2CB0(p);
-                            p->Release();
-                        }
-                    }
-                    o->Release();
-                }
-                occs.clear();
-            }
-            n--;
-        }
-        else
-            cells.Reset(true);
-    }
-    if (seeding && sw && sw->IsOn())
-    {
-        unsigned c = seedCount;
-        while (c)
-        {
-            c--;
-            unsigned id = g_plantIDs_006B2CB0[rng.RandomUint32Uniform(g_plantIDs_006B2CB0.size())];
-            std::map<unsigned, PlantRecord_006B2CB0 *>::iterator i = g_plants_006B2CB0.find(id);
-            PlantRecord_006B2CB0 *rec = i != g_plants_006B2CB0.end() ? i->second : 0;
-            if (rec->flags & 1)
-            {
-                c++;
-                continue;
-            }
-            float x = (float)rng.RandomUint32Uniform((unsigned)maxX);
-            float z = (float)rng.RandomUint32Uniform((unsigned)maxZ);
-            SeedPlant_006B2CB0(id, x, z);
-        }
-    }
+	if (!isFloraEnabled)
+		return;
+	uint32_t tractsLeft = tractsPerMonth;
+	SC4OccupantList occupants;
+	while (tractsLeft)
+	{
+		SC4Point<int32_t> first;
+		if (tractIterator.GetNext(&first.x, &first.y))
+		{
+			first.x *= 2;
+			first.y *= 2;
+			SC4Point<int32_t> last;
+			last.x = first.x + 1;
+			last.y = first.y + 1;
+			occupantManager->GetOccupantsByStandardCityCells(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &first, &last, 0x74758926, -1);
+			if (!occupants.empty())
+			{
+				for (SC4OccupantList::iterator it = occupants.begin(); it != occupants.end(); ++it)
+				{
+					cISC4Occupant *occupant = *it;
+					if (occupant->IsFlagSet(1))
+					{
+						cISC4FloraOccupant *flora;
+						if (occupant->QueryInterface(0xc83dd057, (void **)&flora))
+						{
+							SimulateExistingFloraOccupant(flora);
+							flora->Release();
+						}
+					}
+					occupant->Release();
+				}
+				occupants.clear();
+			}
+			tractsLeft--;
+		}
+		else
+			tractIterator.Reset(true);
+	}
+	if (isSimulationEnabled && terrain && terrain->IsInitialized())
+	{
+		uint32_t seedsLeft = seedsPerMonth;
+		while (seedsLeft)
+		{
+			seedsLeft--;
+			uint32_t type = mFloraTypeArray[random.RandomUint32Uniform(mFloraTypeArray.size())];
+			std::map<uint32_t, cSC4StaticFloraData *>::iterator it = mFloraDataMap.find(type);
+			cSC4StaticFloraData *data = it != mFloraDataMap.end() ? it->second : 0;
+			if (data->flags & 1)
+			{
+				seedsLeft++;
+				continue;
+			}
+			float x = (float)random.RandomUint32Uniform((uint32_t)citySizeX);
+			float z = (float)random.RandomUint32Uniform((uint32_t)citySizeZ);
+			DropSeed(type, x, z);
+		}
+	}
 }
 #pragma code_seg()

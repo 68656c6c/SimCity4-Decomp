@@ -1,121 +1,79 @@
-#include <map>
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct FlInfo_006B1C70 { char pad_u1[0xc]; bool bc; char pad_0xd[0x2c - 0xd]; float f2c; char pad_0x30[0x40 - 0x30]; float f40, f44; };
-typedef std::map<unsigned int, int> FlMap_006B1C70;
-extern FlMap_006B1C70 g_floraInfo_b49050_006B1C70;
-extern float g_b49040_006B1C70;
-struct FlOcc_006B1C70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void GetBounds(cS3DVector3 *mn, cS3DVector3 *mx); };
-struct FlLNode_006B1C70 { FlLNode_006B1C70 *next, *prev; FlOcc_006B1C70 *occ; };
-struct FlList_006B1C70 { FlLNode_006B1C70 *head; FlList_006B1C70(); ~FlList_006B1C70(); };
-struct FlTerrain_006B1C70 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual float Height(float x, float z, bool *water); };
-struct FlWater_006B1C70 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual void Color(float x, float z, cS3DVector3 *out);
-    virtual void vfn_0x6c(); virtual void vfn_0x70();
-    virtual float Level(); };
-struct FlOccMgr_006B1C70 { V16 V16 V4 virtual void Query(FlList_006B1C70 *l, cS3DVector3 *mn, cS3DVector3 *mx, int t, int f); };
-struct FlG_006B1C70 { V64 V16 V4 V4 V1 virtual float SizeX(); virtual float SizeZ(); };
-extern FlG_006B1C70 *g_city_b43cec_006B1C70;
-bool __cdecl BoundingBoxesIntersect_006B1C70(cS3DVector3 *a, cS3DVector3 *b, cS3DVector3 *c, cS3DVector3 *d, int e, int f);
-struct cSC4FloraSimulator_006B1C70 {
-    char pad_u2[0x14];
-    FlOccMgr_006B1C70 *m14;
-    char pad_0x18[8];
-    FlWater_006B1C70 *m20;
-    FlTerrain_006B1C70 *m24;
-    int m28;
-    bool LocationIsOKForNewFlora(unsigned type, float x, float z, FlOcc_006B1C70 *ignore);
-};
-__forceinline FlInfo_006B1C70 *FlGetData_006B1C70(unsigned t)
-{
-    FlMap_006B1C70::iterator it = g_floraInfo_b49050_006B1C70.find(t);
-    if (it != g_floraInfo_b49050_006B1C70.end())
-        return (FlInfo_006B1C70 *)(*it).second;
-    return 0;
-}
-struct cSC4FloraSimulator_006B1C70;
+#include "cSC4FloraSimulator.h"
+#include "cSC4StaticFloraData.h"
 
-__forceinline bool ColorOK_006B1C70(FlWater_006B1C70* w, float x, float z, FlInfo_006B1C70* info)
+extern cISC4City *gCity_00B43CEC;
+extern float gZero_00B49040;   // 0.0f, perhaps nS3D::k_zero (a candidate in names/mac64_variables.tsv)
+bool BoundingBoxesIntersect(const cS3DVector3 &low1, const cS3DVector3 &high1, const cS3DVector3 &low2, const cS3DVector3 &high2, int unknown5, int unknown6);   // 0x005D6D80
+
+// The constructor is called here with no argument; that of the list itself would get its allocator.
+class OccupantList_006B1C70 : public SC4OccupantList
 {
-    cS3DVector3 c;
-    c.x = g_b49040_006B1C70;
-    c.y = g_b49040_006B1C70;
-    c.z = g_b49040_006B1C70;
-    w->Color(x, z, &c);
-    return 1.0f - info->f2c < c.y;
+public:
+	OccupantList_006B1C70();   // 0x00414270
+};
+
+__forceinline cSC4StaticFloraData *FindStaticFloraData(uint32_t type)
+{
+	std::map<uint32_t, cSC4StaticFloraData *>::iterator it = cSC4FloraSimulator::mFloraDataMap.find(type);
+	if (it != cSC4FloraSimulator::mFloraDataMap.end())
+		return it->second;
+	return 0;
 }
+
 #pragma code_seg(".text$006B1C70")
-bool cSC4FloraSimulator_006B1C70::LocationIsOKForNewFlora(unsigned type, float x, float z, FlOcc_006B1C70 *ignore)
+bool cSC4FloraSimulator::LocationIsOKForNewFlora(uint32_t type, float x, float z, cISC4Occupant *ignoredOccupant)
 {
-    bool ok = false;
-    FlInfo_006B1C70 *info = FlGetData_006B1C70(type);
-    if (info)
-    {
-        bool water = false;
-        float h = m24->Height(x, z, &water);
-        float lvl = m20->Level();
-        if (water)
-            ok = true;
-        else if (h >= lvl || info->bc)
-        {
-            cS3DVector3 c;
-            c.x = g_b49040_006B1C70;
-            c.y = g_b49040_006B1C70;
-            c.z = g_b49040_006B1C70;
-            m20->Color(x, z, &c);
-            if (1.0f - info->f2c < c.y)
-                ok = true;
-        }
-        if (ok)
-        {
-            cS3DVector3 mn, mx;
-            float r = info->f40;
-            mn.x = x - r;
-            mn.y = h - 16.0f;
-            mn.z = z - r;
-            mx.x = x + r;
-            mx.y = h + info->f44;
-            mx.z = r + z;
-            if (mn.x < 0.0f || mn.z < 0.0f || g_city_b43cec_006B1C70->SizeX() < mx.x || g_city_b43cec_006B1C70->SizeZ() < mx.z)
-                return false;
-            FlList_006B1C70 list;
-            m14->Query(&list, &mn, &mx, m28, -1);
-            FlLNode_006B1C70 *head = list.head;
-            for (FlLNode_006B1C70 *n = head->next; n != head; n = n->next)
-            {
-                FlOcc_006B1C70 *o = n->occ;
-                if (ok && o != ignore)
-                {
-                    cS3DVector3 a, b;
-                    o->GetBounds(&a, &b);
-                    if (BoundingBoxesIntersect_006B1C70(&mn, &mx, &a, &b, 0, 0))
-                        ok = false;
-                }
-                o->Release();
-            }
-        }
-    }
-    return ok;
+	bool isOK = false;
+	cSC4StaticFloraData *data = FindStaticFloraData(type);
+	if (data)
+	{
+		bool isOnLot = false;
+		float altitude = lotManager->GetLotSavvyTerrainAltitude(x, z, &isOnLot);
+		float seaLevel = terrain->GetSeaLevel();
+		if (isOnLot)
+			isOK = true;
+		else if (altitude >= seaLevel || data->isAquatic)
+		{
+			cS3DVector3 normal(gZero_00B49040);
+			terrain->GetFaceNormal(x, z, normal);
+			if (1.0f - data->maxSlope < normal.y)
+				isOK = true;
+		}
+		if (isOK)
+		{
+			cS3DVector3 low, high;
+			float radius = data->radius;
+			low.x = x - radius;
+			low.y = altitude - 16.0f;
+			low.z = z - radius;
+			high.x = x + radius;
+			high.y = altitude + data->height;
+			high.z = radius + z;
+			if (low.x < 0.0f || low.z < 0.0f || gCity_00B43CEC->SizeX() < high.x || gCity_00B43CEC->SizeZ() < high.z)
+				return false;
+			OccupantList_006B1C70 occupants;
+			occupantManager->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &low.x, &high.x, blockingFilter, -1);
+			SC4OccupantList::iterator end = occupants.end();
+			for (SC4OccupantList::iterator it = occupants.begin(); it != end; ++it)
+			{
+				cISC4Occupant *occupant = *it;
+				if (isOK && occupant != ignoredOccupant)
+				{
+					cS3DVector3 occupantLow, occupantHigh;
+					occupant->GetBoundingBox(&occupantLow, &occupantHigh);
+					if (BoundingBoxesIntersect(low, high, occupantLow, occupantHigh, 0, 0))
+						isOK = false;
+				}
+				occupant->Release();
+			}
+		}
+	}
+	return isOK;
 }
 #pragma code_seg()
