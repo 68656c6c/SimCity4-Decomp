@@ -13,10 +13,10 @@ struct G108C_00544480 {
     char en;
     char pad_0xa3e[0xa84 - 0xa3e];
     G108I_00544480 *obj;
-    float GetTrafficFactor(int a, int b);
+    float GetCommotionMultiplier(int a, int b);
 };
 #pragma code_seg(".text$00544480")
-float G108C_00544480::GetTrafficFactor(int a, int b)
+float G108C_00544480::GetCommotionMultiplier(int a, int b)
 {
     if (!en) return DAT_00a81228;
     return obj->Get(a) * DAT_00a9a414 + DAT_00a81228;

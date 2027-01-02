@@ -8,7 +8,7 @@ struct Mgr_509_00509F80 {
     char unknown_0x00[0x28]; int x28;
     bool Accepts_00509F80(Obj_509_00509F80 *o);
     bool CanTake(Obj_509_00509F80 *o);
-    bool CanTakeNotify(Obj_509_00509F80 *o);
+    bool Write(Obj_509_00509F80 *o);
 };
 #pragma code_seg(".text$00509F80")
 bool Mgr_509_00509F80::CanTake(Obj_509_00509F80 *o)
@@ -18,7 +18,7 @@ bool Mgr_509_00509F80::CanTake(Obj_509_00509F80 *o)
     return false;
 }
 #pragma code_seg(".text$0050A0A0")
-bool Mgr_509_00509F80::CanTakeNotify(Obj_509_00509F80 *o)
+bool Mgr_509_00509F80::Write(Obj_509_00509F80 *o)
 {
     if (Accepts_00509F80(o)) {
         Notify_5D99A0_00509F80(o, x28);

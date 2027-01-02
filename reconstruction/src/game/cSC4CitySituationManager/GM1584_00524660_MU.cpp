@@ -14,7 +14,7 @@ struct G84F_00524660_00524660 {
 	float GetDistanceToTarget(bool useOccupantPosition);   // 0x526A20
 	bool ChooseNextTarget();
 	void HandleStatusChanged(int newStatus);
-	int CheckDistanceSuccess(float elapsed);
+	int CheckReachTargetSuccess(float elapsed);
 };
 #pragma code_seg(".text$00524660")
 float G84F_00524660_00524660::M(float x)
@@ -27,7 +27,7 @@ float G84F_00524660_00524660::M(float x)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0052BC50")
-int G84F_00524660_00524660::CheckDistanceSuccess(float elapsed)
+int G84F_00524660_00524660::CheckReachTargetSuccess(float elapsed)
 {
 	int newStatus = status;
 	float distance = GetDistanceToTarget(false) - situation->GetActiveRadius();

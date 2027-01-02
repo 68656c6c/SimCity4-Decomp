@@ -46,7 +46,7 @@ struct CSM {
 	int FUN_00528c70(float);
 	int FUN_0052bc50(float);
 	int FUN_00524cf0();
-	void FUN_00524c40(int);
+	void HandleStatusChanged(int);
 	int CheckForSuccess(float dt);
 };
 #pragma code_seg(".text$0052C8F0")
@@ -93,7 +93,7 @@ int CSM::CheckForSuccess(float dt)
 				st = FUN_00524cf0();
 		}
 	}
-	FUN_00524c40(st);
+	HandleStatusChanged(st);
 	return st;
 }
 #pragma code_seg()

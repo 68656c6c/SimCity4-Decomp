@@ -1,4 +1,4 @@
-void __fastcall FUN_00524c40(int arg1, int _edx, int arg2);
+void __fastcall HandleStatusChanged(int arg1, int _edx, int arg2);
 
 
 struct I524A {
@@ -16,7 +16,7 @@ struct I524B {
     virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3();
     virtual void q0(); virtual void q1(); virtual void q2(); virtual float s11(); };
 #pragma code_seg(".text$00524C40")
-void __fastcall FUN_00524c40(int arg1, int _edx, int arg2)
+void __fastcall HandleStatusChanged(int arg1, int _edx, int arg2)
 {
 
     bool c1;

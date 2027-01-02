@@ -39,10 +39,10 @@ struct cS3DModelProcessor_00514340 {
 };
 struct Crew54_00514340 : B0_51_00514340, B4_51_00514340 {
   char pad_0x8[0xc0 - 8]; std::vector<Key54_00514340> keys; cRZAutoRefCount<Model54_00514340> model; cS3DModelProcessor_00514340 proc; Holder54_00514340 *holder;
-  void SetupModel();
+  void InitGhostModel();
 };
 #pragma code_seg(".text$00514340")
-void Crew54_00514340::SetupModel()
+void Crew54_00514340::InitGhostModel()
 {
     if (GetType_00514340() == 0x496e5783 && GetType_00514340() == 0x897f7ec2)
     {

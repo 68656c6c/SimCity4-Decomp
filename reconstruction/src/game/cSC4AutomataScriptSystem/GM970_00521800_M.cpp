@@ -40,10 +40,10 @@ struct HashT {
 struct Table { char unknown_0x00[0x70]; HashT h; };
 struct Script {
   char unknown_0x00[0x18]; Lua* lua;
-  char FUN_00521800(int idx, Table* out);
+  char ImportKeyEffectsTable(int idx, Table* out);
 };
 #pragma code_seg(".text$00521800")
-char Script::FUN_00521800(int idx, Table* out)
+char Script::ImportKeyEffectsTable(int idx, Table* out)
 {
     TableRef tbl;
     tbl.FUN_005fb9c0(lua, idx);

@@ -2,10 +2,10 @@ struct G87_O_005254D0 { virtual void a0(); virtual void a1(); virtual void a2();
 bool __cdecl G87_F_005FB6A0(G87_O_005254D0 *o, int a, int b);
 struct G87_C_005254D0 {
 	char unknown_0x00[0x24]; G87_O_005254D0 *o;
-	void Init_005254D0(int a, int b, int *out);
+	void InitScriptFuncRef(int a, int b, int *out);
 };
 #pragma code_seg(".text$005254D0")
-void G87_C_005254D0::Init_005254D0(int a, int b, int *out)
+void G87_C_005254D0::InitScriptFuncRef(int a, int b, int *out)
 {
 	G87_O_005254D0 *p = o;
 	if (G87_F_005FB6A0(p, a, b) && o->Chk_005254D0(-1))

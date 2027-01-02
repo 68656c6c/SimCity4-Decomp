@@ -25,10 +25,10 @@ struct cSC4AutomataController
 {
 	char pad_0x00[0x78];
 	G187T_00515080 mTime;                               // +0x78
-	void DoAnimationTick(int, const G187T_00515080 &elapsed);
+	void CheckTimeOfDay(int, const G187T_00515080 &elapsed);
 };
 #pragma code_seg(".text$00515200")
-void cSC4AutomataController::DoAnimationTick(int, const G187T_00515080 &elapsed)
+void cSC4AutomataController::CheckTimeOfDay(int, const G187T_00515080 &elapsed)
 {
 	mTime += elapsed;
 }

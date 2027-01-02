@@ -17,7 +17,7 @@ struct Src_2860_00512860 {
     virtual void *Get(unsigned long id);
 };
 #pragma code_seg(".text$00512860")
-void __cdecl F_00512860_00512860(Src_2860_00512860 *src, unsigned long id, unsigned long key)
+void __cdecl ReadTuningClock(Src_2860_00512860 *src, unsigned long id, unsigned long key)
 {
     M_2860_00512860::iterator it;
     void *x;

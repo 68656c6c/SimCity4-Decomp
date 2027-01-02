@@ -4,9 +4,9 @@ struct StrBase { char* b; char* e; char* c; ~StrBase() { if (b) RZStrFree882(b);
 struct LuaRef { int L; cRZString name; int ref; bool nil; LuaRef(int lua, int key); };
 bool ImportFloat(int L, const char* name, float* out, int ref);
 struct HeliParams { float f[13]; };
-struct ASS { char unknown_0x00[0x18]; int lua; bool ImportHeli(int key, HeliParams* p); };
+struct ASS { char unknown_0x00[0x18]; int lua; bool ImportHelicopterParams(int key, HeliParams* p); };
 #pragma code_seg(".text$0051E4A0")
-bool ASS::ImportHeli(int key, HeliParams* p)
+bool ASS::ImportHelicopterParams(int key, HeliParams* p)
 {
   LuaRef t(lua, key);
   if (!t.nil && t.ref != -1) {

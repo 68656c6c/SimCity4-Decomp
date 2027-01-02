@@ -35,10 +35,10 @@ struct Auto879_005094A0 {
     Vec3_879_005094A0 pos;            // +0x40
     char pad_0x4c[0x0c];
     Vec3_879_005094A0 angles;         // +0x58
-    void Position(Model879_005094A0*);
+    void PositionModelInstance(Model879_005094A0*);
 };
 #pragma code_seg(".text$005094A0")
-void Auto879_005094A0::Position(Model879_005094A0* mdl)
+void Auto879_005094A0::PositionModelInstance(Model879_005094A0* mdl)
 {
     IdXf_879_005094A0 xf;
     mdl->GetTransform(&xf);

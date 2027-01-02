@@ -13,9 +13,9 @@ struct E_79C0_005179C0 {
 };
 typedef std::list<E_79C0_005179C0*> L_79C0_005179C0;
 struct Grid_79C0_005179C0 { char unknown_0x00[0x39]; L_79C0_005179C0* F(float x, float y); };
-struct G_79C0_005179C0 { char unknown_0x00[0x1c]; Grid_79C0_005179C0 sub; char en; bool Get(float a, float b, unsigned id, L_79C0_005179C0& out); };
+struct G_79C0_005179C0 { char unknown_0x00[0x1c]; Grid_79C0_005179C0 sub; char en; bool GetRelevantControllersByWorldPos(float a, float b, unsigned id, L_79C0_005179C0& out); };
 #pragma code_seg(".text$005179C0")
-bool G_79C0_005179C0::Get(float a, float b, unsigned id, L_79C0_005179C0& out)
+bool G_79C0_005179C0::GetRelevantControllersByWorldPos(float a, float b, unsigned id, L_79C0_005179C0& out)
 {
     if (en)
     {

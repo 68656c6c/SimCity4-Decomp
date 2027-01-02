@@ -29,10 +29,10 @@ template <class T, class U> inline bool operator!=(const GAl_0051ECA0<T>&, const
 typedef std::list<Guid_0051ECA0, GAl_0051ECA0<Guid_0051ECA0> > GList_0051ECA0;
 struct Sys_0051ECA0 {
     char pad_u1[0x18]; void *L;
-    bool Read(short idx, GList_0051ECA0 *out);
+    bool ReadGUIDTable(short idx, GList_0051ECA0 *out);
 };
 #pragma code_seg(".text$0051ECA0")
-bool Sys_0051ECA0::Read(short idx, GList_0051ECA0 *out)
+bool Sys_0051ECA0::ReadGUIDTable(short idx, GList_0051ECA0 *out)
 {
     out->clear();
     T t(L, idx);

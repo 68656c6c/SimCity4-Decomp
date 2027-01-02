@@ -28,10 +28,10 @@ struct ISub_529_00529560 {
     virtual void SetPos(cS3DVector3*); };
 struct Ctrl_529_00529560 { virtual void c0_00529560(); virtual void AddRef(); virtual void Release(); char unknown_0x04[8]; ISub_529_00529560 sub; static void* New(u32_00529560); Ctrl_529_00529560* Ctor(); };
 struct Mgr_529_00529560 { char unknown_0x00[0xa50]; ISub_529_00529560* a50; char pad_0xa54[0xab8 - 0xa54]; W_prmw_00529560<int> ab8; char pad_0xabc[0xad8 - 0xabc]; unsigned short cx, cz;
-  bool FindClosest_00529560(unsigned short* cell, void* out); void SetTarget_00529560(ISub_529_00529560*); void Update(); };
+  bool FindClosest_00529560(unsigned short* cell, void* out); void SetTarget_00529560(ISub_529_00529560*); void UpdateCoverageTarget(); };
 template <class T> inline T *W_addr_00529560(T &r) { return &r; }
 #pragma code_seg(".text$00529560")
-void Mgr_529_00529560::Update()
+void Mgr_529_00529560::UpdateCoverageTarget()
 {
     Ctrl_529_00529560 *c;
     if (!ab8)

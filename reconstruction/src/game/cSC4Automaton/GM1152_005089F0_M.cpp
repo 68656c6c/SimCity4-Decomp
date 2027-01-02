@@ -24,10 +24,10 @@ struct C5089 {
     void **lst;
     char pad_0x18c[0x1c0 - 0x18c];
     float t;
-    char Tick(float dt);
+    char UpdateAnimation(float dt);
 };
 #pragma code_seg(".text$005089F0")
-char C5089::Tick(float dt)
+char C5089::UpdateAnimation(float dt)
 {
     if (DAT_00b43d5c->A17() || !DAT_00b43d5c->B15())
     {

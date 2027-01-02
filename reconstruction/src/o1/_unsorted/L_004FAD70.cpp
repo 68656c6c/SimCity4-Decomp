@@ -11,11 +11,11 @@ struct cThing_004FAD70 {
     virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
     virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
     virtual uint32_t Do(uint32_t v) = 0; // slot 31 (0x7c)
-    uint32_t Wrapper();
+    uint32_t GetDisabled();
 };
 
 #pragma code_seg(".text$004FAD70")
-uint32_t cThing_004FAD70::Wrapper()
+uint32_t cThing_004FAD70::GetDisabled()
 {
     return Do(0x8000000);
 }

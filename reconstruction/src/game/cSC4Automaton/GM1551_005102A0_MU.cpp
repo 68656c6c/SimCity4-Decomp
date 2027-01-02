@@ -33,10 +33,10 @@ struct Au_5102_005102A0 {
     virtual void e1_005102A0(); virtual void e2_005102A0(); virtual void e3_005102A0();
     virtual O_5102_005102A0 *GetO_005102A0();
     T_5102_005102A0 *AddModelInstance_005102A0(int a);
-    bool Set(int a1, int a2, char a3, int a4);
+    bool AttachAnim(int a1, int a2, char a3, int a4);
 };
 #pragma code_seg(".text$005102A0")
-bool Au_5102_005102A0::Set(int a1, int a2, char a3, int a4)
+bool Au_5102_005102A0::AttachAnim(int a1, int a2, char a3, int a4)
 {
     bool r = false;
     if (Can(0x13, 0, a4, 0, 0, 0, 0))

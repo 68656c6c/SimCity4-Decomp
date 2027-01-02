@@ -15,10 +15,10 @@ struct G200_00515770_00515770 {
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void GetPos_00515770(cS3DVector3 *v);
     char pad_0x4[0x10 - 4]; G200O_00515770_00515770 *o; char pad_0x14[0x3c - 0x14]; unsigned f3c;
-    void Play(bool on);
+    void PlaySFX(bool on);
 };
 #pragma code_seg(".text$00515770")
-void G200_00515770_00515770::Play(bool on)
+void G200_00515770_00515770::PlaySFX(bool on)
 {
     G200S_00515770_00515770 *s = DAT_00b43cb8_00515770;
     if (s)

@@ -15,10 +15,10 @@ struct Ped54_00546150 {
     char unknown_0x04[0xa0];
     cS3DVector3 vel;
     bool FUN_00545d60_00546150(cS3DVector3* d, char a);
-    bool FUN_00546150(int a);
+    bool DoBeeLineTick(int a);
 };
 #pragma code_seg(".text$00546150")
-bool Ped54_00546150::FUN_00546150(int a)
+bool Ped54_00546150::DoBeeLineTick(int a)
 {
     cS3DVector3 d(DAT_00b228dc_00546150, DAT_00b228dc_00546150, DAT_00b228dc_00546150);
     if (vel.Length() > 0.0f)

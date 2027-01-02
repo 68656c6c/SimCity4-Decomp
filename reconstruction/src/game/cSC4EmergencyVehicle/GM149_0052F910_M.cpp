@@ -241,10 +241,10 @@ struct G149Veh_0052F910 {
     virtual unsigned Get300();
     char pad_0x4[0x2c8 - 4];
     unsigned char f2c8;
-    void Send();
+    void SendPathBlockedMessage();
 };
 #pragma code_seg(".text$0052F910")
-void G149Veh_0052F910::Send()
+void G149Veh_0052F910::SendPathBlockedMessage()
 {
     G149Mgr_0052F910* mgr = DAT_00b43ccc;
     G149Msg_0052F910* m = new G149Msg_0052F910;

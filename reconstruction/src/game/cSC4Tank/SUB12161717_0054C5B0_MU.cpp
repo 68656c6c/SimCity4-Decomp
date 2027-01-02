@@ -70,10 +70,10 @@ struct Sel0054C5B0_0054C5B0 {
     V64 V64 V64 V1 V1 V1 virtual void v300_0054C5B0(); virtual void v304_0054C5B0();
     Sub_0054C5B0 sub; char p8[0x38]; int m40; int p44; int m48; char p4c[0xc4];
     ObVec_0054C5B0 obs; char p11c[0x1e0]; Ob_0054C5B0* m2fc; Proc_0054C5B0 m300;
-    void Run();
+    void UpdateBarrelGhostModel();
 };
 #pragma code_seg(".text$0054C5B0")
-void Sel0054C5B0_0054C5B0::Run()
+void Sel0054C5B0_0054C5B0::UpdateBarrelGhostModel()
 {
     if (sub.kind() == 0x496e5783 && sub.kind() == 0x897f7ec2)
         return;

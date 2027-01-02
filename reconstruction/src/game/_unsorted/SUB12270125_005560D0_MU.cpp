@@ -15,7 +15,7 @@ bool __cdecl Intersect2D_005560D0(const cS3DVector2 &a, const cS3DVector2 &b, co
 float __cdecl Distance2D_005560D0(const cS3DVector2 &a, const cS3DVector2 &b);   // 0x005D6FC0
 
 #pragma code_seg(".text$005560D0")
-bool __stdcall GetPointOnSegment_005560D0(const cS3DVector3 &position, const cS3DVector3 &start, const cS3DVector3 &end, cS3DVector3 &result)
+bool __stdcall FindPointOnPathSegment(const cS3DVector3 &position, const cS3DVector3 &start, const cS3DVector3 &end, cS3DVector3 &result)
 {
 	cS3DVector3 difference = end - start;
 	if (!IsNear(end, start))

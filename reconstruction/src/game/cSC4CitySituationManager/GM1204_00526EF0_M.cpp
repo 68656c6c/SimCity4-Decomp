@@ -23,10 +23,10 @@ struct Grp { V64 V1 V1 V1 virtual Tmpl* G67(); };
 struct CSM {
 	char pad_u1[0x24]; Scr* f24; char pad_0x28[0x9f4 - 0x28]; Sit* f9f4; char pad_0x9f8[0xa4c - 0x9f8]; Grp* fa4c;
 	char pad_0xa50[0xaf4 - 0xa50]; int faf4; Rst* faf8;
-	float GetDist(int); float GetTimeLimit();
+	float GetDist(int); float GetTimeLimitSecondsFromScript();
 };
 #pragma code_seg(".text$00526EF0")
-float CSM::GetTimeLimit()
+float CSM::GetTimeLimitSecondsFromScript()
 {
     float r;
     r = 60.0f;

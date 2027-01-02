@@ -25,10 +25,10 @@ struct G146A_00507D90 {
     char pad_0x4c[0x110 - 0x4c];
     G146L_00507D90 **lb;
     G146L_00507D90 **le;
-    void Set(G146V_00507D90 *p);
+    void SetPosition(G146V_00507D90 *p);
 };
 #pragma code_seg(".text$00507D90")
-void G146A_00507D90::Set(G146V_00507D90 *p)
+void G146A_00507D90::SetPosition(G146V_00507D90 *p)
 {
     if ((flags & 1) && (flags & 2)) { SetPos(p, 0); return; }
     G146V_00507D90 *d = &pos; d->x = p->x; d->y = p->y; d->z = p->z;

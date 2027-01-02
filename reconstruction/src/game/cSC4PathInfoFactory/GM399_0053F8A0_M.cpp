@@ -79,14 +79,14 @@ class cSC4PathInfoFactory
 {
 public:
 	bool ReadString(cIGZPersistDBSerialRecord &record, cRZString *line, int *bytesLeft);      // 0x0053DEB0
-	bool ReadUint(cIGZPersistDBSerialRecord &record, uint32_t *value, int *bytesLeft);        // 0x0053F8A0
+	bool ReadUint32(cIGZPersistDBSerialRecord &record, uint32_t *value, int *bytesLeft);      // 0x0053F8A0
 	bool ReadVector3(cIGZPersistDBSerialRecord &record, cS3DVector3 *vector, int *bytesLeft); // 0x00540610
 	bool SerialRead(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 
 // Visible, as in the original translation unit, so cl knows that "value" does not escape.
 #pragma code_seg(".text$0053F8A0")
-bool cSC4PathInfoFactory::ReadUint(cIGZPersistDBSerialRecord &record, uint32_t *value, int *bytesLeft)
+bool cSC4PathInfoFactory::ReadUint32(cIGZPersistDBSerialRecord &record, uint32_t *value, int *bytesLeft)
 {
 	cRZString line;
 	*value = 0;
@@ -170,38 +170,38 @@ bool cSC4PathInfoFactory::SerialRead(cIGZPersistResource &resource, cIGZPersistD
 		if (!ReadString(record, &line, &bytesLeft))
 			return false;
 		float version = (float)RZStringToDouble(line.ToChar());
-		if (!ReadUint(record, &pathCount, &bytesLeft) || pathCount > 1000)
+		if (!ReadUint32(record, &pathCount, &bytesLeft) || pathCount > 1000)
 			return false;
 		if (version >= 1.1f)
 		{
-			if (!ReadUint(record, &stopCount, &bytesLeft) || stopCount > 1000)
+			if (!ReadUint32(record, &stopCount, &bytesLeft) || stopCount > 1000)
 				return false;
 		}
-		if (!ReadUint(record, &hasFlag, &bytesLeft))
+		if (!ReadUint32(record, &hasFlag, &bytesLeft))
 			return false;
 		info.SetUseElevationFlag(hasFlag != 0);
 		for (uint32_t i = 0; i < pathCount; ++i)
 		{
 			uint32_t type;
-			if (!ReadUint(record, &type, &bytesLeft) || type == 0 || type >= 8)
+			if (!ReadUint32(record, &type, &bytesLeft) || type == 0 || type >= 8)
 				return false;
 			uint32_t id;
-			if (!ReadUint(record, &id, &bytesLeft))
+			if (!ReadUint32(record, &id, &bytesLeft))
 				return false;
 			uint32_t from;
-			if (!ReadUint(record, &from, &bytesLeft) || (from > 3 && from != 0xff))
+			if (!ReadUint32(record, &from, &bytesLeft) || (from > 3 && from != 0xff))
 				return false;
 			uint32_t to;
-			if (!ReadUint(record, &to, &bytesLeft) || (to > 3 && to != 0xff))
+			if (!ReadUint32(record, &to, &bytesLeft) || (to > 3 && to != 0xff))
 				return false;
 			uint32_t direction = 0;
 			if (version >= 1.2f)
 			{
-				if (!ReadUint(record, &direction, &bytesLeft))
+				if (!ReadUint32(record, &direction, &bytesLeft))
 					return false;
 			}
 			uint32_t count;
-			if (!ReadUint(record, &count, &bytesLeft) || count == 0)
+			if (!ReadUint32(record, &count, &bytesLeft) || count == 0)
 				return false;
 			cSC4Path *path = info.AddPath(type, from, to, id);
 			if (!path)
@@ -234,19 +234,19 @@ bool cSC4PathInfoFactory::SerialRead(cIGZPersistResource &resource, cIGZPersistD
 		for (uint32_t k = 0; k < stopCount; ++k)
 		{
 			uint32_t kind = 1;
-			if (!ReadUint(record, &kind, &bytesLeft) || (kind != 1 && kind != 2))
+			if (!ReadUint32(record, &kind, &bytesLeft) || (kind != 1 && kind != 2))
 				return false;
 			uint32_t type;
-			if (!ReadUint(record, &type, &bytesLeft) || type == 0 || type >= 8)
+			if (!ReadUint32(record, &type, &bytesLeft) || type == 0 || type >= 8)
 				return false;
 			uint32_t id;
-			if (!ReadUint(record, &id, &bytesLeft))
+			if (!ReadUint32(record, &id, &bytesLeft))
 				return false;
 			uint32_t from;
-			if (!ReadUint(record, &from, &bytesLeft) || (from > 3 && from != 0xff))
+			if (!ReadUint32(record, &from, &bytesLeft) || (from > 3 && from != 0xff))
 				return false;
 			uint32_t to;
-			if (!ReadUint(record, &to, &bytesLeft) || (to > 3 && to != 0xff))
+			if (!ReadUint32(record, &to, &bytesLeft) || (to > 3 && to != 0xff))
 				return false;
 			if (!ReadVector3(record, &point, &bytesLeft))
 				return false;

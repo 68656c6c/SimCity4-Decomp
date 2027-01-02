@@ -3,7 +3,7 @@ struct V32 { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 struct G32 {
   V32 *vp; V32 *p;
   void F657730(int,int,int);
-  int F5053E0(int,int,int,int,int,int,int);
+  int Dispatch(int,int,int,int,int,int,int);
   unsigned GetPropTimerBitfield();
   float F7AA3B0(int);
   bool F7BFBD0(int,int,int,int);
@@ -14,5 +14,5 @@ struct G32 {
   bool F5E5E50();
 };
 #pragma code_seg(".text$005053E0")
-int G32::F5053E0(int,int,int,int,int,int,int) { return 0; }
+int G32::Dispatch(int,int,int,int,int,int,int) { return 0; }
 #pragma code_seg()

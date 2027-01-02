@@ -18,10 +18,10 @@ struct G151_M_00507B80 { G151_O_00507B80 *Ctor_009134D6(); };
 void *__cdecl G151_New_009133DA(unsigned n);
 extern G151_L_00507B80 *DAT_00b43ccc;
 struct G151_B_00507B80 {
-    void Post(unsigned a, unsigned b, unsigned c, unsigned d);
+    void PostNotificationMessage(unsigned a, unsigned b, unsigned c, unsigned d);
 };
 #pragma code_seg(".text$00507B80")
-void G151_B_00507B80::Post(unsigned a, unsigned b, unsigned c, unsigned d)
+void G151_B_00507B80::PostNotificationMessage(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     G151_L_00507B80 *l = DAT_00b43ccc;
     void *m = G151_New_009133DA(0x2c);

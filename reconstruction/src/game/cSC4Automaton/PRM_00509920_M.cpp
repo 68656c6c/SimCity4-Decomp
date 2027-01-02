@@ -9,7 +9,7 @@ struct sItem_00509920
 class cOwner_00509920
 {
 public:
-	int GetLastValue();
+	int GetBehavior();
 
 private:
 	char pad_0x00[0xb4];
@@ -17,7 +17,7 @@ private:
 };
 
 #pragma code_seg(".text$00509920")
-int cOwner_00509920::GetLastValue()
+int cOwner_00509920::GetBehavior()
 {
 	int value = 0;
 	if (!items.empty())

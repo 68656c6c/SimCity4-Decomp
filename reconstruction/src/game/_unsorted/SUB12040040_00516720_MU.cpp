@@ -25,9 +25,9 @@ struct LN516_00516720 { LN516_00516720* next; LN516_00516720* prev; It516_005167
 struct Grid516_00516720 { char unknown_0x00[0x18]; LN516_00516720** GetTract(float x, float z); };
 extern float g_b227cc_00516720;
 extern const float g_zero_a81054_00516720;
-struct Sc516_00516720 { char unknown_0x00[0x1c]; Grid516_00516720 grid; char f34[0x21]; char f55; float Total(P516_00516720* p); };
+struct Sc516_00516720 { char unknown_0x00[0x1c]; Grid516_00516720 grid; char f34[0x21]; char f55; float GetCompositeAttractionCommotion(P516_00516720* p); };
 #pragma code_seg(".text$00516720")
-float Sc516_00516720::Total(P516_00516720* p)
+float Sc516_00516720::GetCompositeAttractionCommotion(P516_00516720* p)
 {
     if (f55 != 0 && p != 0)
     {

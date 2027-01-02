@@ -5,10 +5,10 @@ struct G76I_00533B00 {
 void __cdecl G76F_005D9FD0(G76I_00533B00 *p, int a);
 struct G76W_00533B00 {
 	bool Chk_0055F640(G76I_00533B00 *p);
-	bool Run(G76I_00533B00 *p);
+	bool Write(G76I_00533B00 *p);
 };
 #pragma code_seg(".text$00533B00")
-bool G76W_00533B00::Run(G76I_00533B00 *p)
+bool G76W_00533B00::Write(G76I_00533B00 *p)
 {
 	p->S7(3);
 	bool r = Chk_0055F640(p);

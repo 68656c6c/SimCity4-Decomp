@@ -1,7 +1,7 @@
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_00557680(int *arg1);
+void __fastcall PlayerDriveCheckForDerail(int *arg1);
 
 /* mac: cSC4TrafficEffectManager::CreateEffect (mac 000ce140, fp) */
 
@@ -27,7 +27,7 @@ struct TMsg { float a, b, c; TMsg() : a(0.0f), b(0.0f), c(0.0f) {} };
 __forceinline float TDot2(const TCar &a, const TCar &b) { return b.x * a.x + b.y * a.y + b.z * a.z; }
 __forceinline float TDot3(const float *a, const float *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 #pragma code_seg(".text$00557680")
-void __fastcall FUN_00557680(int *arg1)
+void __fastcall PlayerDriveCheckForDerail(int *arg1)
 {
     if ((char)arg1[0xbe] != '\0')
     {
