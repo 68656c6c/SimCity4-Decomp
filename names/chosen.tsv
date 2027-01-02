@@ -7484,3 +7484,19 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	008EDB70	cAsm_008EDB70::OpC1RI_8EDB70	cAsm::OpC1RI_8EDB70		nothing	none		4.cf51.3
 2027-01-02	008EDC10	cAsm_008EDC10::OpC1RI_8EDC10	cAsm::OpC1RI_8EDC10		nothing	none		4.cf51.3
 2027-01-02	008EFEC0	cAsm_008EFEC0::MmxMaskmovq	cAsm::MmxMaskmovq		nothing	none		4.cf51.3
+2027-01-02	006E2EF0	cSC4PollutionSimulator_006E2EF0::GetAirValue	cSC4PollutionSimulator::GetAirValue	cSC4PollutionSimulator::GetAirValue	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E2F30	cSC4PollutionSimulator_006E2F30::GetGarbageValue	cSC4PollutionSimulator::GetGarbageValue	cSC4PollutionSimulator::GetGarbageValue	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E3030	cSC4PollutionSimulator_006E3030::SetIsRadioactive	cSC4PollutionSimulator::SetIsRadioactive	cSC4PollutionSimulator::SetIsRadioactive	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E31A0	cSC4PollutionSimulator_006E31A0::IsActiveLandfill	cSC4PollutionSimulator::IsActiveLandfill	cSC4PollutionSimulator::IsActiveLandfill	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E31C0	cSC4PollutionSimulator_006E31C0::SetIsActiveLandfill	cSC4PollutionSimulator::SetIsActiveLandfill	cSC4PollutionSimulator::SetIsActiveLandfill	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E37E0	cSC4PollutionSimulator_006E37E0::GetPollutionValue	cSC4PollutionSimulator::GetPollutionValue	cSC4PollutionSimulator::GetPollutionValue	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E3C80	G126Fn_006E3C80	cSC4PollutionSimulator::ResetOccupantListCapacityUsedProperty	cSC4PollutionSimulator::ResetOccupantListCapacityUsedProperty	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	006E3F50	G143_006E3F50::F	cSC4PollutionSimulator::ComputeWasteToEnergyListCurrentCapacity	cSC4PollutionSimulator::ComputeWasteToEnergyListCurrentCapacity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E45F0	G212_L_006E45F0::F	cSC4PollutionSimulator::AddOrRemoveOccupant	cSC4PollutionSimulator::AddOrRemoveOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	006E5150	FUN_006e5150_006E5150	cSC4PollutionSimulator::StaticShutdown	cSC4PollutionSimulator::StaticShutdown	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006E5F00	G28F006E5F00	CreatePollutionSimulator		nothing	none		4.cf51.3
+2027-01-02	006E5F50	cSC4PollutionSimulator_006E5F50::Shutdown	cSC4PollutionSimulator::Shutdown	cSC4PollutionSimulator::Shutdown	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E63C0	cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect	cSC4PollutionSimulator::UpdatePollutionVisualEffect	cSC4PollutionSimulator::UpdatePollutionVisualEffect	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006E7040	cSC4PollutionSimulator_006E7040::AddRadiationToCity	cSC4PollutionSimulator::AddRadiationToCity	cSC4PollutionSimulator::AddRadiationToCity	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E7130	cSC4PollutionSimulator_006E7130::Init	cSC4PollutionSimulator::Init	cSC4PollutionSimulator::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006E7FD0	cSC4PollutionSimulator_006E7FD0::DoDailySimulation	cSC4PollutionSimulator::DoDailySimulation	cSC4PollutionSimulator::DoDailySimulation	unique text or constant	likely	0.953	4.cf51.3

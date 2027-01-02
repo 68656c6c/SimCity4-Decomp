@@ -10232,7 +10232,7 @@
 006D6E80 8 text  # ?Reset@cSC4PathFinder@@UAEXXZ  src/game/cSC4PathFinder/L_006D6E80.cpp
 006D6D80 8 text  # ?ClearAllDestinationFlags@cSC4PathFinder@@UAEXXZ  src/game/cSC4PathFinder/L_006D6D80.cpp
 006DA440 8 text  # ?Delegate@cOwner_006DA440@@QAEXXZ  src/game/cSC4PlumbingSimulator/L_006DA440.cpp
-006E3020 8 text  # ?GetAverageGarbageValue@cThing_006E3020@@QAEIXZ  src/game/cSC4PollutionSimulator/L_006E3020.cpp
+006E3020 8 text  # ?GetAverageGarbageValue@cSC4PollutionSimulator@@UAEHXZ  src/game/cSC4PollutionSimulator/L_006E3020.cpp
 006EAD50 8 text  # ?GetSupplyValue@cSC4PowerSimulator@@UAE_NHH@Z  src/game/cSC4PowerSimulator/L_006EAD50.cpp
 006F0E10 8 text  # ?GetRequestedShare_006F0E10@@YGII@Z  src/game/_unsorted/L_006F0E10.cpp
 006EB180 8 text  # ?GetFundingPercent@cSC4PowerSimulator@@UAEPAUSC4Percentage@@XZ  src/game/cSC4PowerSimulator/L_006EB180.cpp
@@ -10556,7 +10556,7 @@
 005FCFF0 9 text  # ?AddRef@cThing_005FCFF0@@QAEIXZ  src/game/_unsorted/L_005FCFF0.cpp
 006C2120 9 text  # ?GetVerticesAreLocked@cSC4Lot@@UBE_NXZ  src/game/cSC4Lot/L_006C2120.cpp
 006C21A0 9 text  # ?GetNeedsPower@cSC4Lot@@UBE_NXZ  src/game/cSC4Lot/L_006C21A0.cpp
-006E4F20 9 text  # ?GetGarbageAbductedPrevMonth@cThing_006E4F20@@QAE_KXZ  src/game/cSC4PollutionSimulator/L_006E4F20.cpp
+006E4F20 9 text  # ?GetGarbageAbductedPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/L_006E4F20.cpp
 007AA4C0 9 text  # ?FUN_007aa4c0_007AA4C0@@YGMM@Z  src/game/_unsorted/L_007AA4C0.cpp
 0091328C 6 text  # ?RZMessage2StandardClsid@@YAIXZ  src/GZFrame/Rizzo/source/F194_clsid.cpp
 008FDEEC 50 text  # ?DocumentRectToScreenRect@cHTMLDrawContext@@QAEXPBUcRZRect@@PAU2@@Z  src/GZFrame/GZWWW/source/F193_ctx.cpp
@@ -10783,7 +10783,7 @@
 006C2040 B text  # ?Get@cThing_006C2040@@QBEIXZ  src/game/cSC4OrdinanceSimple/L_006C2040.cpp
 006C2050 B text  # ?AsTrafficSource@cSC4Lot@@UAEPAVcISC4TrafficSource@@XZ  src/game/cSC4Lot/L_006C2050.cpp
 006D6DD0 B text  # ?ClearAllTravelTypeFlags@cSC4PathFinder@@UAEXXZ  src/game/cSC4PathFinder/L_006D6DD0.cpp
-006E4F60 B text  # ?GetGarbageRecycledPrevMonth@cThing_006E4F60@@QAEHXZ  src/game/cSC4PollutionSimulator/L_006E4F60.cpp
+006E4F60 B text  # ?GetGarbageRecycledPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/L_006E4F60.cpp
 006F6F80 B text  # _FUN_006f6f80_006F6F80  src/game/cSC4ResidentialSimulator/L_006F6F80.cpp
 00703D50 B text  # ?IsPaused@cSC424HourClock@@UBE_NXZ  src/game/cSC4Simulator/L_00703D50.cpp
 00703D60 B text  # ?IsHiddenPaused@cSC424HourClock@@UBE_NXZ  src/game/cSC4Simulator/L_00703D60.cpp
@@ -13235,7 +13235,7 @@
 00645340 21 text  # ?LeaveUI@G22L@@QAEXXZ  src/game/cSC4NetworkToolUI/GM22_00645340_M.cpp
 0066DCE0 1C text  # ?GZOnCommand@G22A@@QAE_NIPAX@Z  src/game/cSCGeneralResponseCurveEntryView/GM22_0066DCE0_M.cpp
 006AFC60 14 text  # ?DemolishFloraOccupant@G22Fs@@QAEXHH@Z  src/game/cSC4FloraSimulator/GM22_006AFC60_M.cpp
-006E2DF0 20 text  # ?GetWasteToEnergyCurrentCapacity@G22Po@@QAEHHPAH@Z  src/game/cSC4PollutionSimulator/GM22_006E2DF0_M.cpp
+006E2DF0 20 text  # ?GetWasteToEnergyCurrentCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  src/game/cSC4PollutionSimulator/GM22_006E2DF0_M.cpp
 0073EAB0 31 text  # ?Rain@G22Sw@@QAE_KHHHH@Z  src/game/cSTESurfaceWater/GM22_0073EAB0_M.cpp
 00741710 29 text  # ?Nb@G22T@@QAEEHH@Z  src/game/cSTETerrain/GM22_00741710_M.cpp
 0079B050 23 text  # ?GetContentRect@G22Fr@@QAEXPAUG22Rc@@@Z  src/game/cSC4WinTertiaryMenuFrame/GM22_0079B050_M.cpp
@@ -13254,7 +13254,7 @@
 00645310 21 text  # ?EnterUI@G21T@@QAEXXZ  src/game/cSC4NetworkToolUI/GM21_00645310_M.cpp
 006601A0 1F text  # ?Shutdown@G21A@@QAE_NXZ  src/game/cSC4VertexHtConstraintSatisfier/GM21_006601A0_M.cpp
 006D5D20 25 text  # ?QueryInterface@cSC4PathFinder@@UAE_NIPAPAX@Z  src/game/cSC4PathFinder/GM21_006D5D20_M.cpp
-006E2DD0 20 text  # ?GetIncineratorCurrentCapacity@G21Pl@@QAEHPAXPAH@Z  src/game/cSC4PollutionSimulator/GM21_006E2DD0_M.cpp
+006E2DD0 20 text  # ?GetIncineratorCurrentCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  src/game/cSC4PollutionSimulator/GM21_006E2DD0_M.cpp
 007693E0 1F text  # ?QueryInterface@G21Q@@QAE_NIPAPAX@Z  src/game/cSC4BuildingSelectWinProc/GM21_007693E0_M.cpp
 0079A7D0 44 text  # ?SetTextFontStyle@G21Cv@@QAEXI@Z  src/game/cSC4WinCatalogView/GM21_0079A7D0_M.cpp
 007CB940 2C text  # ?QueryInterface@G21Q007CB940@@QAE_NIPAPAX@Z  src/game/cSC4CameraControl/GM21_007CB940_M.cpp
@@ -13279,7 +13279,7 @@
 00620FC0 26 text  # ?Set@G20Tile@@QAEXHE@Z  src/game/cSC4TileNeighborhoodCompact/GM20_00620FC0_M.cpp
 006774E0 2F text  # ?G20Construct@@YAPAUG20V12@@PAU1@00@Z  src/game/gnu_cxx/GM20_006774E0_M.cpp
 006BF200 11 text  # ?PostCityInit@cSC4Lot@@UAEXXZ  src/game/cSC4Lot/GM20_006BF200_M.cpp
-006E2E50 20 text  # ?GetWaterTreatmentUsedCapacity@G20Pol@@QAEXPAXPAH@Z  src/game/cSC4PollutionSimulator/GM20_006E2E50_M.cpp
+006E2E50 20 text  # ?GetWaterTreatmentUsedCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  src/game/cSC4PollutionSimulator/GM20_006E2E50_M.cpp
 007256F0 1B text  # ?GetHumidity@G20Weather@@QAEMHH@Z  src/game/cSC4WeatherSimulator/GM20_007256F0_M.cpp
 007936D0 38 text  # ??1G20L@@QAE@XZ  src/game/std/GM20_007936D0_M.cpp
 007AA570 30 text  # ?Shutdown@G20Scr@@QAE_NXZ  src/game/cSC4WinRegionScroll/GM20_007AA570_M.cpp
@@ -13380,7 +13380,7 @@
 006D38D0 18 text  # ?G28F006D38D0@@YAPAUG28T006D38D0@@XZ  src/game/cSC4NeighborsSimulator/GM28_006D38D0_M.cpp
 006D5AE0 1B text  # ?G28F006D5AE0@@YAPAUG28T006D5AE0@@XZ  src/game/cSC4ParkManager/GM28_006D5AE0_M.cpp
 006E0030 18 text  # ?G28F006E0030@@YAPAUG28T006E0030@@XZ  src/game/_unsorted/GM28_006E0030_M.cpp
-006E5F00 1B text  # ?G28F006E5F00@@YAPAUG28T006E5F00@@XZ  src/game/cSC4PollutionSimulator/GM28_006E5F00_M.cpp
+006E5F00 1B text  # ?CreatePollutionSimulator@@YAPAVcSC4PollutionSimulator@@XZ  src/game/cSC4PollutionSimulator/GM28_006E5F00_M.cpp
 006F0EA0 17 text  # ?Release@G28R006F0EA0@@QAEIXZ  src/game/cSC4WealthRequester/GM28_006F0EA0_M.cpp
 00700E60 1B text  # ?G28F00700E60@@YAPAUG28T00700E60@@XZ  src/game/_unsorted/GM28_00700E60_M.cpp
 007021E0 1C text  # ?Pause@G28N@@QAEXXZ  src/game/cSC4Simulator/GM28_007021E0_M.cpp
@@ -13415,7 +13415,7 @@
 005E8A40 1D text  # ?GetBoundingBox@G32@@QAEXPAH0@Z  src/game/cSC4Occupant/GM32_005E8A40_M.cpp
 005ED580 5 text  # ?GetPropTimerBitfield@cSC4PropOccupant_005ED580@@QAEIXZ  src/game/_unsorted/GM32_005ED580_M.cpp
 00657730 3 text  # ?F657730@G32@@QAEXHHH@Z  src/game/_unsorted/GM32_00657730_M.cpp
-006E5070 6 text  # ?GetMaxWaterPollutionLevelForUI_006E5070@@YAHXZ  src/game/cSC4PollutionSimulator/GM32_006E5070_M.cpp
+006E5070 6 text  # ?GetMaxWaterPollutionLevelForUI@cSC4PollutionSimulator@@UAEHXZ  src/game/cSC4PollutionSimulator/GM32_006E5070_M.cpp
 0074DBB0 3C text  # ?F74DBB0@Z32@@QAEXXZ  src/game/cSTETerrain/GM32_0074DBB0_M.cpp
 007AA3B0 6 text  # ?GetAltitude@G32@@QAEMH@Z  src/game/_unsorted/GM32_007AA3B0_M.cpp
 007BFBD0 5 text  # ?F7BFBD0@G32@@QAE_NHHHH@Z  src/game/cWinBMPView/GM32_007BFBD0_M.cpp
@@ -13861,7 +13861,7 @@
 005ED560 5 text  # ?GetState@cSC4PropOccupant_005ED560@@QAEIXZ  src/game/_unsorted/GM31_005ED560_M.cpp
 00648470 32 text  # ?IsPlaced@G31C@@QAE_NXZ  src/game/_unsorted/GM31_00648470_M.cpp
 00648F30 7 text  # ?UpdateOccupantHighlights@G31X@@QAEHH@Z  src/game/_unsorted/GM31_00648F30_M.cpp
-006E5060 6 text  # ?GetMaxAirPollutionLevelForUI_006E5060@@YAHXZ  src/game/cSC4PollutionSimulator/GM31_006E5060_M.cpp
+006E5060 6 text  # ?GetMaxAirPollutionLevelForUI@cSC4PollutionSimulator@@UAEHXZ  src/game/cSC4PollutionSimulator/GM31_006E5060_M.cpp
 00724730 2B text  # ?F724730@@YANHHHH@Z  src/game/_unsorted/GM31_00724730_M.cpp
 0074C5C0 7 text  # ?CellWidth_0074C5C0@@YAMXZ  src/game/_unsorted/GM31_0074C5C0_M.cpp
 00793D20 25 text  # ?F00793D20@@YAPAUG31B00793D20@@XZ  src/game/cSC4WinAdviceList/GM31_00793D20_M.cpp
@@ -13906,7 +13906,7 @@
 0065A880 71 text  # ?Z@G33F@@QAEXPAH0@Z  src/game/cSC4UndergroundOccupant/GM33_0065A880_M.cpp
 0068FD50 1C text  # ?GetTaxRate@G33I@@QAEMH@Z  src/game/_unsorted/GM33_0068FD50_M.cpp
 006B3AE0 1B text  # ?G33K@@YAXPAFMPAUG33J@@@Z  src/game/_unsorted/GM33_006B3AE0_M.cpp
-006E5080 6 text  # ?GetMaxGarbagePollutionLevelForUI_006E5080@@YAHXZ  src/game/cSC4PollutionSimulator/GM33_006E5080_M.cpp
+006E5080 6 text  # ?GetMaxGarbagePollutionLevelForUI@cSC4PollutionSimulator@@UAEHXZ  src/game/cSC4PollutionSimulator/GM33_006E5080_M.cpp
 0075AE90 30 text  # ?G33Destroy@@YAXPAPAUG33B@@0@Z  src/game/cSTETerrainView3D/GM33_0075AE90_M.cpp
 007BFD40 12 text  # ?Z@G33M@@QAEHXZ  src/game/cWinBMPView/GM33_007BFD40_M.cpp
 007DDF20 11 text  # ?Get@G33N@@QAEHI@Z  src/game/_unsorted/GM33_007DDF20_M.cpp
@@ -15591,7 +15591,7 @@
 0069FD40 2A text  # ?SetVisualsCreated@cSC4CrimeSimulator@@UAE_NI_N@Z  src/game/cSC4CrimeSimulator/GM103_0069FD40_M.cpp
 006C4150 31 text  # ?RemoveBuildingFoundation@G103P_006C4150@@QAEXPAUG103P_Src_006C4150@@@Z  src/game/cSC4LotDeveloper/GM103_006C4150_M.cpp
 006E0C00 44 text  # ?GetDispatchAutomataProperties@cSC4PoliceSimulator@@UAE_NPBVcISC4Occupant@@AAIAAUcGZPersistResourceKey@@1ABUcS3DVector3@@@Z  src/game/cSC4PoliceSimulator/GM103_006E0C00_M.cpp
-006E2F60 25 text  # ?IsAirPolluted@G103R_006E2F60@@QAE_NII@Z  src/game/cSC4PollutionSimulator/GM103_006E2F60_M.cpp
+006E2F60 25 text  # ?IsAirPolluted@cSC4PollutionSimulator@@UAE_NII@Z  src/game/cSC4PollutionSimulator/GM103_006E2F60_M.cpp
 006F7340 37 text  # ?GetPopulationGrids@G103O_006F7340@@QAEXPAPAUG103O_Grid_006F7340@@00@Z  src/game/cSC4ResidentialSimulator/GM103_006F7340_M.cpp
 00702540 34 text  # ?EmergencyPause@G103T_00702540@@QAEXXZ  src/game/cSC4Simulator/GM103_00702540_M.cpp
 00734D30 55 text  # ?DoMessage@G103Y_00734D30@@QAE_NPAUG103Y_Obj_00734D30@@PAUG103Y_Msg_00734D30@@@Z  src/game/_unsorted/GM103_00734D30_M.cpp
@@ -15617,7 +15617,7 @@
 006CEDE0 5F text  # ?FindConnectionOnOtherSide@G102H_006CEDE0@@QAEHHHH@Z  src/game/_unsorted/GM102_006CEDE0_M.cpp
 006CF030 4F text  # ?FindCityOnOtherSideOfConnection@G102I_006CF030@@QAEHHH@Z  src/game/_unsorted/GM102_006CF030_M.cpp
 006D4640 2B text  # ?DeleteConnection@G102C_006D4640@@QAEXHHH@Z  src/game/_unsorted/GM102_006D4640_M.cpp
-006E2ED0 1B text  # ?IsRadioactive@G102Y_006E2ED0@@QAE_NHH@Z  src/game/cSC4PollutionSimulator/GM102_006E2ED0_M.cpp
+006E2ED0 1B text  # ?IsRadioactive@cSC4PollutionSimulator@@UAE_NII@Z  src/game/cSC4PollutionSimulator/GM102_006E2ED0_M.cpp
 006F7300 40 text  # ?GetHQGrids@G102R_006F7300@@QAEXPAPAUG102R_O_006F7300@@00@Z  src/game/cSC4ResidentialSimulator/GM102_006F7300_M.cpp
 00734B10 4F text  # ?DoMessage@G102AB_00734B10@@QAE_NPAUG102AB_Obj_00734B10@@PAUG102AB_Msg_00734B10@@@Z  src/game/_unsorted/GM102_00734B10_M.cpp
 007C2C10 1C text  # ?SetViewFogEnabled@cSC43DRender@@UAE_N_N@Z  src/game/cSC43DRender/GM102_007C2C10_M.cpp
@@ -15639,7 +15639,7 @@
 00652FE0 2B text  # ?G100F_00652FE0@@YAPAPAXXZ  src/game/_unsorted/GM100_00652FE0_M.cpp
 006808A0 27 text  # ?QueryInterface@G100A_006808A0@@QAE_NIPAPAX@Z  src/game/_unsorted/GM100_006808A0_M.cpp
 0068FF80 26 text  # ?GetLineItemFromBudgetItem@cSC4BudgetSimulator@@UAEPAVcISC4LineItem@@AAVBudgetItem@cISC4BudgetSimulator@@@Z  src/game/cSC4BudgetSimulator/GM100_0068FF80_M.cpp
-006E2F90 25 text  # ?IsWaterPolluted@G100_006E2F90@@QAEEHH@Z  src/game/cSC4PollutionSimulator/GM100_006E2F90_M.cpp
+006E2F90 25 text  # ?IsWaterPolluted@cSC4PollutionSimulator@@UAE_NII@Z  src/game/cSC4PollutionSimulator/GM100_006E2F90_M.cpp
 007107A0 45 text  # ?Reset@G100I_007107A0@@QAEXXZ  src/game/_unsorted/GM100_007107A0_M.cpp
 00741C60 45 text  # ?IsWholeCellHidden@cSTETerrain@@UBE_NII@Z  src/game/cSTETerrain/GM100_00741C60_M.cpp
 007BF9D0 24 text  # ?Shut@G100V_007BF9D0@@QAEXXZ  src/game/_unsorted/GM100_007BF9D0_M.cpp
@@ -15654,8 +15654,8 @@
 00623C20 63 text  # ?F@G104N_00623C20@@QAEXIIPAUG104R_00623C20@@I@Z  src/game/_unsorted/GM104_00623C20_M.cpp
 0068FDE0 24 text  # ?GetWeightedAssessedTaxValue@G104B_0068FDE0@@QAE_JH@Z  src/game/_unsorted/GM104_0068FDE0_M.cpp
 006C7320 20 text  # ?RemoveLotFromItsBusinessUnit@cSC4LotDeveloper@@UAEXPAVcISC4Lot@@@Z  src/game/_unsorted/GM104_006C7320_M.cpp
-006E2EF0 1E text  # ?GetAirValue@cSC4PollutionSimulator_006E2EF0@@QAEXHHPAH@Z  src/game/cSC4PollutionSimulator/GM104_006E2EF0_M.cpp
-006E2F30 23 text  # ?GetGarbageValue@cSC4PollutionSimulator_006E2F30@@QAEXHHPAH@Z  src/game/cSC4PollutionSimulator/GM104_006E2F30_M.cpp
+006E2EF0 1E text  # ?GetAirValue@cSC4PollutionSimulator@@UAEXIIAAH@Z  src/game/cSC4PollutionSimulator/GM104_006E2EF0_M.cpp
+006E2F30 23 text  # ?GetGarbageValue@cSC4PollutionSimulator@@UAEXIIAAH@Z  src/game/cSC4PollutionSimulator/GM104_006E2F30_M.cpp
 006F9470 40 text  # ?EndSchoolStrike@cSC4ResidentialSimulator@@UAE_NXZ  src/game/cSC4ResidentialSimulator/GM104_006F9470_M.cpp
 00703D80 1E text  # ?IsAnyPaused@G104A_00703D80@@QAE_NXZ  src/game/cSC4Simulator/GM104_00703D80_M.cpp
 00736580 53 text  # ?OverlayIsEnabled@cSTEOverlayManager@@UBE_NI@Z  src/game/cSTEOverlayManager/GM104_00736580_M.cpp
@@ -15694,7 +15694,7 @@
 006489B0 3E text  # ?G105_Create_006489B0@@YAPAXXZ  src/game/_unsorted/GM105_006489B0_M.cpp
 00696C80 36 text  # ?GetDeveloper@cSC4BuildingDevelopmentSimulator@@UBEPAVcISC4GrowthDeveloper@@H@Z  src/game/_unsorted/GM105_00696C80_M.cpp
 006D6C30 69 text  # ?TransitSwitch@G105_TS_006D6C30@@QAEPAU1@PBU1@@Z  src/game/cSC4PathFinder/GM105_006D6C30_M.cpp
-006E2F10 1E text  # ?GetWaterValue@G105_P_006E2F10@@QAEXHHPAH@Z  src/game/cSC4PollutionSimulator/GM105_006E2F10_M.cpp
+006E2F10 1E text  # ?GetWaterValue@cSC4PollutionSimulator@@UAEXIIAAH@Z  src/game/cSC4PollutionSimulator/GM105_006E2F10_M.cpp
 006F94B0 40 text  # ?EndHealthStrike@cSC4ResidentialSimulator@@UAE_NXZ  src/game/cSC4ResidentialSimulator/GM105_006F94B0_M.cpp
 0070EC10 2E text  # ?GetWaterRoute@G105_T_0070EC10@@QAEXHHHHH@Z  src/game/cSC4TrafficSimulator/GM105_0070EC10_M.cpp
 00710320 43 text  # ?GetCapacity@G105_Sim_00710320@@QAEMIHH@Z  src/game/cSC4TrafficSimulator/GM105_00710320_M.cpp
@@ -16060,7 +16060,7 @@
 00671DE0 B2 text  # ??4G120_00671DE0@@QAEAAU0@ABU0@@Z  src/game/std/GM120_00671DE0_M.cpp
 006B3820 69 text  # ?CompareRandomize@@YAIPBUG120P_006B3820@@0@Z  src/game/cSC4GrowthDeveloper/GM120_006B3820_M.cpp
 006D64B0 58 text  # ?SetData@cSC4CompressedRouteReader@@QAEXPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z  src/game/cSC4CompressedRouteReader/GM120_006D64B0_M.cpp
-006E37E0 37 text  # ?GetPollutionValue@cSC4PollutionSimulator_006E37E0@@QAEFHHH@Z  src/game/cSC4PollutionSimulator/GM120_006E37E0_M.cpp
+006E37E0 37 text  # ?GetPollutionValue@cSC4PollutionSimulator@@UAEGIII@Z  src/game/cSC4PollutionSimulator/GM120_006E37E0_M.cpp
 00747C90 44 text  # ?GetCostPerBrushApplication@G120_00747C90@@QAE_JI@Z  src/game/cSTETerrain/GM120_00747C90_M.cpp
 00798380 5F text  # ?M@G120_00798380@@QAEXI@Z  src/game/cSC4WinCalloutBox/GM120_00798380_M.cpp
 007CE1A0 50 text  # ??1G120_007CE1A0@@QAE@XZ  src/game/std/GM120_007CE1A0_M.cpp
@@ -16243,7 +16243,7 @@
 00695340 4D text  # ?GrowthStageFitsInZone@cSC4BuildingDevelopmentSimulator@@SA_NHI@Z  src/game/cSC4BuildingDevelopmentSimulator/GM126_00695340_M.cpp
 0069E9F0 45 text  # ?UpdateConditionalBuildingStatus@G126T_0069E9F0@@QAEXIPAUG126Src_0069E9F0@@@Z  src/game/_unsorted/GM126_0069E9F0_M.cpp
 006A2ED0 6C text  # ?Erase_006A2ED0@G126T_006A2ED0@@QAEXPAUG126N_006A2ED0@@@Z  src/game/std/GM126_006A2ED0_M.cpp
-006E3C80 7E text  # ?G126Fn_006E3C80@@YGXPAUG126L_006E3C80@@HH@Z  src/game/cSC4PollutionSimulator/GM126_006E3C80_M.cpp
+006E3C80 7E text  # ?ResetOccupantListCapacityUsedProperty@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@II@Z  src/game/cSC4PollutionSimulator/GM126_006E3C80_M.cpp
 00745760 92 text  # ?LoadVertexProperties@G126T_00745760@@QAE_NPAUG126S_00745760@@@Z  src/game/cSTETerrain/GM126_00745760_M.cpp
 007AA600 3B text  # ?GZOnMouseEnter@cSC4WinRegionScreen_007AA600@@QAE_NH@Z  src/game/cSC4WinRegionScreen/GM126_007AA600_M.cpp
 007E6380 6C text  # ?SetZoomAndRotation@cSC4View3DWin@@UAE_NHH@Z  src/game/cSC4View3DWin/GM126_007E6380_M.cpp
@@ -16259,7 +16259,7 @@
 00614890 59 text  # ?F@G129_C_00614890@@QAE_NPAUG129_O_00614890@@H@Z  src/game/cSC4NetworkOccupantModelInstance/GM129_00614890_M.cpp
 006B9400 44 text  # ?F@G129_C_006B9400@@QAEPAUG129_O_006B9400@@HH@Z  src/game/_unsorted/GM129_006B9400_M.cpp
 006BA120 61 text  # ?F@G129_C_006BA120@@QAEXHH@Z  src/game/cSC4LandfillZone/GM129_006BA120_M.cpp
-006E3030 39 text  # ?SetIsRadioactive@cSC4PollutionSimulator_006E3030@@QAEXIIE@Z  src/game/cSC4PollutionSimulator/GM129_006E3030_M.cpp
+006E3030 39 text  # ?SetIsRadioactive@cSC4PollutionSimulator@@UAEXII_N@Z  src/game/cSC4PollutionSimulator/GM129_006E3030_M.cpp
 0074FDC0 7F text  # ?ReadBrushDescriptions@@YAXXZ  src/game/cSTETerrain/GM129_0074FDC0_M.cpp
 00752E30 43 text  # ?G129_Copy_00752E30@@YAPAUG129_Q_00752E30@@PAU1@00@Z  src/game/cSTETerrainView3D/GM129_00752E30_M.cpp
 007EC620 59 text  # ?F@G129_C_007EC620@@QAEXHHHHH@Z  src/game/cSC4View3DWin/GM129_007EC620_M.cpp
@@ -16295,7 +16295,7 @@
 00AAEC8C E rdata  # ??_C@_0O@NPIIOHC@Expected?5?8?$CFc?8?$AA@  src/game/anonymous_namespace/GM130_0067ABC0_M.cpp
 006AD1E0 6B text  # ?Shutdown@cSC4FireProtectionSimulator@@UAE_NXZ  src/game/cSC4FireProtectionSimulator/GM130_006AD1E0_M.cpp
 006BF9B0 4B text  # ?GetCapacity@cSC4Lot@@UBEGH@Z  src/game/cSC4Lot/GM130_006BF9B0_M.cpp
-006E3070 37 text  # ?SetAirValue@G130P_006E3070@@QAEXIIH@Z  src/game/cSC4PollutionSimulator/GM130_006E3070_M.cpp
+006E3070 37 text  # ?SetAirValue@cSC4PollutionSimulator@@UAEXIIH@Z  src/game/cSC4PollutionSimulator/GM130_006E3070_M.cpp
 0074FC20 46 text  # ?G130S_0074FC20@@YA_NXZ  src/game/cSTETerrain/GM130_0074FC20_M.cpp
 0079DCE0 57 text  # ?QueryInterface@G130W_0079DCE0@@QAE_NIPAPAX@Z  src/game/cSC4WinMapView/GM130_0079DCE0_M.cpp
 007F9160 58 text  # ?GetViewportPointIntersectionWithGroundPlane@SC4ViewUtilities@@QAE_NHHPAM@Z  src/game/SC4ViewUtilities/GM130_007F9160_M.cpp
@@ -16315,7 +16315,7 @@
 00695FD0 65 text  # ?PostBuildingTypesUpdatedMessage@cSC4BuildingDevelopmentSimulator@@SAXXZ  src/game/cSC4BuildingDevelopmentSimulator/GM127_00695FD0_M.cpp
 006ACB60 4C text  # ?DoOccupantRemoved@cSC4FirePlaneDispatchSource@@UAEXPAVcISC4Occupant@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM127_006ACB60_M.cpp
 006B38E0 7C text  # ?GetConstructionInfo@G127_GD_006B38E0@@QAEXPAUG127_Info_006B38E0@@@Z  src/game/cSC4GrowthDeveloper/GM127_006B38E0_M.cpp
-006E30B0 37 text  # ?SetWaterValue@G127_PS_006E30B0@@QAEXIIH@Z  src/game/cSC4PollutionSimulator/GM127_006E30B0_M.cpp
+006E30B0 37 text  # ?SetWaterValue@cSC4PollutionSimulator@@UAEXIIH@Z  src/game/cSC4PollutionSimulator/GM127_006E30B0_M.cpp
 0076E8E0 C4 text  # ?Hide@G127_W_0076E8E0@@QAEXXZ  src/game/cSC4MySimWinProc/GM127_0076E8E0_M.cpp
 0076FCE0 C5 text  # ?Show@G127_W_0076FCE0@@QAEXXZ  src/game/cSC4MySimWinProc/GM127_0076FCE0_M.cpp
 007CE870 55 text  # ?ApplyOptionGroupSetting@G127_M_007CE870@@QAEXII@Z  src/game/cSC4ConfigRuleManager/GM127_007CE870_M.cpp
@@ -16551,7 +16551,7 @@
 005DA480 68 text  # ?G143Out_005DA480@@YAAAUG143W_005DA480@@AAU1@ABUG143D_005DA480@@@Z  src/game/_unsorted/GM143_005DA480_M.cpp
 005ECA50 6D text  # ?SetPropTimerState@cSC4PropOccupant_005ECA50@@QAEXED@Z  src/game/cSC4PropOccupant/GM143_005ECA50_M.cpp
 005F7DB0 99 text  # ?Write@G143_005F7DB0@@QAE_NPAUG143W_005F7DB0@@@Z  src/game/cSC4TextDecalOccupant/GM143_005F7DB0_M.cpp
-006E3F50 8B text  # ?F@G143_006E3F50@@QAEXXZ  src/game/cSC4PollutionSimulator/GM143_006E3F50_M.cpp
+006E3F50 8B text  # ?ComputeWasteToEnergyListCurrentCapacity@cSC4PollutionSimulator@@QAEXXZ  src/game/cSC4PollutionSimulator/GM143_006E3F50_M.cpp
 006F61F0 51 text  # ?DoDispatchActivated@cSC4ProtectionSimulator@@QAEXI_N@Z  src/game/cSC4ProtectionSimulator/GM143_006F61F0_M.cpp
 00727F90 65 text  # ?UpdateMoisture@cSC4WeatherSimulator_00727F90@@QAEXPBUG143R_00727F90@@@Z  src/game/cSC4WeatherSimulator/GM143_00727F90_M.cpp
 00738010 A5 text  # ?SetOverlayColor@cSTEOverlayManager@@UAEXIABUcS3DVector3@@@Z  src/game/cSTEOverlayManager/GM143_00738010_M.cpp
@@ -16684,7 +16684,7 @@
 005FFEE0 6B text  # ?F@G151_005FFEE0@@QAE_NII@Z  src/game/_unsorted/GM151_005FFEE0_M.cpp
 006AC550 6E text  # ?QueryInterface@cSC4FirePlaneDispatchSource@@UAE_NIPAPAX@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM151_006AC550_M.cpp
 006DC8F0 7A text  # ?Removed@G151_B_006DC8F0@@QAEXPAUG151_O_006DC8F0@@@Z  src/game/cSC4PlumbingSimulator/GM151_006DC8F0_M.cpp
-006E30F0 57 text  # ?SetGarbageValue@G151_B_006E30F0@@QAEXIIH@Z  src/game/cSC4PollutionSimulator/GM151_006E30F0_M.cpp
+006E30F0 57 text  # ?SetGarbageValue@cSC4PollutionSimulator@@UAEXIIH@Z  src/game/cSC4PollutionSimulator/GM151_006E30F0_M.cpp
 006F7D00 66 text  # ?RecordHistoryData@cSC4ResidentialSimulator@@QAEXII@Z  src/game/cSC4ResidentialSimulator/GM151_006F7D00_M.cpp
 00743400 52 text  # ?PostMessageToTarget@@YAXII@Z  src/game/cSTETerrain/GM151_00743400_M.cpp
 00750AA0 BC text  # ?Init@G151_B_00750AA0@@QAE_NPAUG151_U2_00750AA0@@@Z  src/game/cSTESelectedTerrainArea/GM151_00750AA0_M.cpp
@@ -16889,7 +16889,7 @@
 00AAA574 4 rdata  # __real@3f000000  src/game/_unsorted/GM166_00652D70_M.cpp
 00682060 92 text  # ?Shutdown@G166O_Obj_00682060@@QAEXXZ  src/game/cSCResKeyInputView/GM166_00682060_M.cpp
 006C6CF0 80 text  # ?GetBoundaryLotTexture@G166D_Obj_006C6CF0@@QAEXPBHPAIPAE2@Z  src/game/_unsorted/GM166_006C6CF0_M.cpp
-006E3770 61 text  # ?GetCurrentOccupantEfficiency@G166A_Sim_006E3770@@QAE_NIPAM@Z  src/game/cSC4PollutionSimulator/GM166_006E3770_M.cpp
+006E3770 61 text  # ?GetCurrentOccupantEfficiency@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAUSC4Percentage@@@Z  src/game/cSC4PollutionSimulator/GM166_006E3770_M.cpp
 0073ADE0 73 text  # ?UpdateDecalInfo@G166E_Mgr_0073ADE0@@QAEXIPBUG166E_Info_0073ADE0@@@Z  src/game/cSTEOverlayManager/GM166_0073ADE0_M.cpp
 00747B20 85 text  # ?DoErosion@G166J_Ter_00747B20@@QAEXH_N@Z  src/game/cSTETerrain/GM166_00747B20_M.cpp
 007CCF80 78 text  # ?UpdateCameraPosition@G166F_Cam_007CCF80@@QAE_NH@Z  src/game/cSC4CameraControl/GM166_007CCF80_M.cpp
@@ -16999,7 +16999,7 @@
 0069EEB0 C0 text  # ?DoMessage@G175_T_0069EEB0@@QAE_NPAUG175_M_0069EEB0@@@Z  src/game/cSC4CommercialSimulator/GM175_0069EEB0_M.cpp
 006A7CA0 DD text  # ?F@G175_T_006A7CA0@@SA_NXZ  src/game/cSC4DemandSimulator/GM175_006A7CA0_M.cpp
 006BA3C0 AB text  # ?F@G175_T_006BA3C0@@QAE_JHH@Z  src/game/cSC4LandfillZone/GM175_006BA3C0_M.cpp
-006E7040 B9 text  # ?AddRadiationToCity@cSC4PollutionSimulator_006E7040@@QAEXPAMMM@Z  src/game/cSC4PollutionSimulator/GM175_006E7040_M.cpp
+006E7040 B9 text  # ?AddRadiationToCity@cSC4PollutionSimulator@@UAEXAAUcS3DVector3@@MM@Z  src/game/cSC4PollutionSimulator/GM175_006E7040_M.cpp
 00743550 6C text  # ?SetSeaLevel@cSTETerrain@@UAE_NM@Z  src/game/cSTETerrain/GM175_00743550_M.cpp
 00B0D57C 4 data  # __real@c121999a  src/game/cSTETerrain/GM175_00743550_M.cpp
 00B0D580 4 data  # __real@4348199a  src/game/cSTETerrain/GM175_00743550_M.cpp
@@ -17183,7 +17183,7 @@
 005D8870 2A text  # ?Release@G185_005D8870@@QAEIXZ  src/game/cSC4GlyphTextureManager/GM185_005D8870_M.cpp
 0060DA50 67 text  # ?Index@G185O_0060DA50_Tab_0060DA50@@QAEPAPAXPBG@Z  src/game/gnu_cxx/GM185_0060DA50_M.cpp
 00690140 2C text  # ?SetTotalFunds@G185_00690140@@QAEX_J@Z  src/game/cSC4BudgetSimulator/GM185_00690140_M.cpp
-006E31A0 1A text  # ?IsActiveLandfill@cSC4PollutionSimulator_006E31A0@@QAE_NHH@Z  src/game/cSC4PollutionSimulator/GM185_006E31A0_M.cpp
+006E31A0 1A text  # ?IsActiveLandfill@cSC4PollutionSimulator@@UAE_NII@Z  src/game/cSC4PollutionSimulator/GM185_006E31A0_M.cpp
 0041D400 55 text  # ?QueryInterface@G188G_0041D400@@QAE_NIPAPAX@Z  src/game/_unsorted/GM188_0041D400_M.cpp
 0042F700 48 text  # ?GetTrigger@G188Top_0042F700@@QAE_NXZ  src/game/cSC4MySimBalloonAdvice/GM188_0042F700_M.cpp
 004789F0 B0 text  # ?F004789F0@@YAPADPAD00@Z  src/game/_unsorted/GM188_004789F0_M.cpp
@@ -17375,7 +17375,7 @@
 00683130 E9 text  # ?DoMessage@G200_00683130@@QAE_NPAUG200Msg_00683130@@@Z  src/game/cSCResKeyInputView/GM200_00683130_M.cpp
 006BFC60 75 text  # ?GetLandValue@cSC4Lot@@UBE_JXZ  src/game/cSC4Lot/GM200_006BFC60_M.cpp
 006E0610 CA text  # ?ProtectionEndOfCycle@cSC4PoliceSimulator@@UAEXXZ  src/game/cSC4PoliceSimulator/GM200_006E0610_M.cpp
-006E3250 81 text  # ?GarbagePutInLandfill@G200_006E3250@@QAEXH@Z  src/game/cSC4PollutionSimulator/GM200_006E3250_M.cpp
+006E3250 81 text  # ?GarbagePutInLandfill@cSC4PollutionSimulator@@UAEXH@Z  src/game/cSC4PollutionSimulator/GM200_006E3250_M.cpp
 006F5620 80 text  # ?ReturnDispatchToStation@cSC4ProtectionSimulator@@QAE_NPAVcISC4Occupant@@I@Z  src/game/cSC4ProtectionSimulator/GM200_006F5620_M.cpp
 007104A0 9C text  # ?Get@G200_007104A0@@QAEHHHH@Z  src/game/cSC4TrafficSimulator/GM200_007104A0_M.cpp
 00718AC0 ED text  # ?DoMonthlySimulation@G200_00718AC0@@QAEXXZ  src/game/cSC4TrafficSimulator/GM200_00718AC0_M.cpp
@@ -17423,7 +17423,7 @@
 00505780 A0 text  # ?SetSpeedFromBehaviorTemplate@cSC4Automaton@@UAEXPBUtBehaviorTemplate@@@Z  src/game/cSC4Automaton/GM212_00505780_M.cpp
 00A952E8 4 rdata  # __real@3991a2b5  src/game/cSC4Automaton/GM212_00505780_M.cpp
 00524E90 61 text  # ?F@G212_C_00524E90@@SG_NPAUG212_Pt_00524E90@@HHPAIIHHPAUG212_Map_00524E90@@@Z  src/game/cSC4CitySituationManager/GM212_00524E90_M.cpp
-006E45F0 86 text  # ?F@G212_L_006E45F0@@SG_NPAU1@PAUG212_Occ_006E45F0@@_N@Z  src/game/cSC4PollutionSimulator/GM212_006E45F0_M.cpp
+006E45F0 86 text  # ?AddOrRemoveOccupant@cSC4PollutionSimulator@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PAVcISC4Occupant@@_N@Z  src/game/cSC4PollutionSimulator/GM212_006E45F0_M.cpp
 007CC000 A3 text  # ?SendPreViewChangeMessage@cSC4CameraControl_007CC000@@QAEXH@Z  src/game/cSC4CameraControl/GM212_007CC000_M.cpp
 004ADD80 8F text  # ?Init@G214_S_004ADD80@@QAE_NXZ  src/game/cSC4ToxicOccupant/GM214_004ADD80_M.cpp
 005D4B90 9D text  # ?SimulationBegin@G214_C_005D4B90@@QAE_NXZ  src/game/_unsorted/GM214_005D4B90_M.cpp
@@ -17435,7 +17435,7 @@
 007FED50 84 text  # ?G214_F_007FED50@@YA_NHPAPAUG214_X_007FED50@@@Z  src/game/_unsorted/GM214_007FED50_M.cpp
 006ACED0 91 text  # ?QueryInterface@cSC4FireProtectionSimulator@@UAE_NIPAPAX@Z  src/game/_unsorted/GM216_006ACED0_M.cpp
 006E0060 91 text  # ?QueryInterface@cSC4PoliceSimulator@@UAE_NIPAPAX@Z  src/game/_unsorted/GM216_006E0060_M.cpp
-006E2CD0 91 text  # ?QueryInterface@D216_006E2CD0@@UAE_NIPAPAX@Z  src/game/cSC4PollutionSimulator/GM216_006E2CD0_M.cpp
+006E2CD0 91 text  # ?QueryInterface@cSC4PollutionSimulator@@UAE_NIPAPAX@Z  src/game/cSC4PollutionSimulator/GM216_006E2CD0_M.cpp
 00588F50 7D text  # ?GetShakeDescription@G215_Sh_00588F50@@QAE_NPBDPAUG215_Out_00588F50@@@Z  src/game/_unsorted/GM215_00588F50_M.cpp
 00454800 A9 text  # ?RequestQuitFromRegion@cSC4App@@UAE_N_N@Z  src/game/cSC4App/GM213_00454800_M.cpp
 005803D0 8D text  # ?F@G213_005803D0@@QAEX_N@Z  src/game/cSC4ViewInputControl/GM213_005803D0_M.cpp
@@ -17575,13 +17575,13 @@
 006D6160 47 text  # ?EstimateCost@cSC4PathFinder@@QAEMHH@Z  src/game/cSC4PathFinder/GXM_006D6160.CPP
 006DC6C0 D text  # ?GetNumUnwateredBuildings@cThing_006DC6C0@@QAEIXZ  src/game/_unsorted/GXM_006DC6C0.CPP
 006DF760 D text  # ?CanHandleDispatchType@cSC4FirePlaneDispatchSource@@UAE_NI@Z  src/game/cSC4PoliceHelicopterDispatchSource/GXM_006DF760.CPP
-006E2FF0 C text  # ?IsGarbageUncollected@cThing_006E2FF0@@QAE_NXZ  src/game/cSC4PollutionSimulator/GXM_006E2FF0.CPP
-006E4F30 D text  # ?GetGarbageProducedPrevMonth@cThing_006E4F30@@QBE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F30.CPP
-006E4F40 D text  # ?GetGarbageImportedPrevMonth@cOwner_006E4F40@@QAE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F40.CPP
-006E4F50 D text  # ?GetGarbageExportedPrevMonth@cThing_006E4F50@@QBE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F50.CPP
-006E4F70 D text  # ?GetGarbageIncineratedPrevMonth@cThing_006E4F70@@QAE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F70.CPP
-006E4F80 D text  # ?GetGarbageConvertedToEnergyPrevMonth@cOwner_006E4F80@@QBE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F80.CPP
-006E4F90 D text  # ?GetGarbageLandfilledPrevMonth@cThing_006E4F90@@QAE_KXZ  src/game/cSC4PollutionSimulator/GXM_006E4F90.CPP
+006E2FF0 C text  # ?IsGarbageUncollected@cSC4PollutionSimulator@@UAE_NXZ  src/game/cSC4PollutionSimulator/GXM_006E2FF0.CPP
+006E4F30 D text  # ?GetGarbageProducedPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F30.CPP
+006E4F40 D text  # ?GetGarbageImportedPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F40.CPP
+006E4F50 D text  # ?GetGarbageExportedPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F50.CPP
+006E4F70 D text  # ?GetGarbageIncineratedPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F70.CPP
+006E4F80 D text  # ?GetGarbageConvertedToEnergyPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F80.CPP
+006E4F90 D text  # ?GetGarbageLandfilledPrevMonth@cSC4PollutionSimulator@@UAE_JXZ  src/game/cSC4PollutionSimulator/GXM_006E4F90.CPP
 006F6F10 C text  # ?SchoolIsOnStrike@cThing_006F6F10@@QAE_NXZ  src/game/cSC4ResidentialSimulator/GXM_006F6F10.CPP
 006F6F20 C text  # ?HealthIsOnStrike@cThing_006F6F20@@QAE_NXZ  src/game/cSC4ResidentialSimulator/GXM_006F6F20.CPP
 006FEA60 D text  # ?SetGlobalAutoBudgetForSchools@cThing_006FEA60@@QAEXE@Z  src/game/cSC4ResidentialSimulator/GXM_006FEA60.CPP
@@ -17635,7 +17635,7 @@
 00546E20 C8 text  # ?Read@G224K_S_00546E20@@QAE_NPAUG224K_St_00546E20@@@Z  src/game/cSC4RiotPolice/GM224_00546E20_M.cpp
 005EA490 B2 text  # ?Read@G224L_S_005EA490@@QAE_NPAUG224L_St_005EA490@@@Z  src/game/_unsorted/GM224_005EA490_M.cpp
 00684030 A8 text  # ?deleteKey@G224C_S_00684030@@QAEXXZ  src/game/cSCResKeyTableEntryView/GM224_00684030_M.cpp
-006E59D0 136 text  # ?StaticInit@G224M_S_006E59D0@@SA_NXZ  src/game/cSC4PollutionSimulator/GM224_006E59D0_M.cpp
+006E59D0 136 text  # ?StaticInit@cSC4PollutionSimulator@@SA_NPAX@Z  src/game/cSC4PollutionSimulator/GM224_006E59D0_M.cpp
 00772760 A3 text  # ?F@G224B_S_00772760@@QAEX_N@Z  src/game/cSC4NewsTickerWinProc/GM224_00772760_M.cpp
 00794100 B6 text  # ?GZPaint@G224G_S_00794100@@QAE_NXZ  src/game/cSC4WinAlertBorder/GM224_00794100_M.cpp
 0079E400 13F text  # ?Init@G224Q_S_0079E400@@QAE_NXZ  src/game/cSC4WinMapView/GM224_0079E400_M.cpp
@@ -21003,7 +21003,7 @@
 00A96B04 14 rdata  # ??_C@_0BE@OGBPLNCO@DecaySpeedPerSecond?$AA@  src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
 00A96B18 16 rdata  # ??_C@_0BG@EGANMLA@RestoreTurnsPerSecond?$AA@  src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
 00A96B30 F rdata  # ??_C@_0P@MLJAPJIG@TurnsPerSecond?$AA@  src/game/cSC4AutomataScriptSystem/GM645_0051E6B0_M.cpp
-006E5270 3E4 text  # ?Read@PollSim@@QAE_NPAUStream@@@Z  src/game/cSC4PollutionSimulator/GM668_006E5270_M.cpp
+006E5270 3E4 text  # ?Read@cSC4PollutionSimulator@@UAE_NAAVcIGZIStream@@@Z  src/game/cSC4PollutionSimulator/GM668_006E5270_M.cpp
 005958F0 42A text  # ?Init@Reg@@QAEXXZ  src/game/_unsorted/GM682_005958F0_M.cpp
 00596200 399 text  # ?RegisterCommands@Reg@@QAEXXZ  src/game/_unsorted/GM687_00596200_M.cpp
 00A9F85C 4 rdata  # ??_7K1@@6B@  src/game/_unsorted/GM687_00596200_M.cpp
@@ -21319,7 +21319,7 @@
 0047D870 80 text  # ?InsSort_D870@@YAXPAI0@Z  src/game/_unsorted/PRM_0047D870_M.cpp
 004C3CA0 CF text  # ?SetPerformanceMeterValue@@YA_NPAUWin_4C3CA0@@IH@Z  src/game/cSC4ViewInputControlQuery/PRM_004C3CA0_M.cpp
 004F5AF0 89 text  # ?_Stop@tGroup@cSC4AudioScapeManager@@QAE_NPAUtSoundDef@2@@Z  src/game/cSC4AudioScapeManager/PRM_004F5AF0_M.cpp
-006E3BC0 BF text  # ?GetRequestedShare@G186S_006E3BC0@@QAEHPAUG186R_006E3BC0@@@Z  src/game/cSC4PollutionSimulator/PRM_006E3BC0_M.cpp
+006E3BC0 BF text  # ?GetRequestedShare@cSC4PollutionSimulator@@UBEHABU?$SC4Rect@H@@@Z  src/game/cSC4PollutionSimulator/PRM_006E3BC0_M.cpp
 00AB2554 4 rdata  # __real@4b400000  src/game/cSC4PollutionSimulator/PRM_006E3BC0_M.cpp
 00AB25E4 4 rdata  # __real@38000100  src/game/cSC4PollutionSimulator/PRM_006E3BC0_M.cpp
 007136B0 91 text  # ?CapacityStillAvailable@cSC4TrafficSimulator@@QAE_NAAVcSC4TripData@@@Z  src/game/cSC4TrafficSimulator/PRM_007136B0_M.cpp
@@ -21394,7 +21394,7 @@
 0066F530 E3 text  # ?F@Q66@@QAEDH@Z  src/game/cSCPropertyView/PRM_0066F530_M.cpp
 006A23A0 156 text  # ?CalculateJobsPerUnitOfDemand@@YGXPAUDOut@@HH@Z  src/game/cSC4DemandSimulator/PRM_006A23A0_M.cpp
 006A6AF0 1A0 text  # ?Func@S@@QAEXPAUP@@IM@Z  src/game/cSC4DemandSimulator/PRM_006A6AF0_M.cpp
-006E4100 EE text  # ?CalcMaintenanceCosts@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$allocator@PAVcISC4Occupant@@@_STL@@@_STL@@@Z  src/game/cSC4PollutionSimulator/PRM_006E4100_M.cpp
+006E4100 EE text  # ?CalcMaintenanceCosts@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  src/game/cSC4PollutionSimulator/PRM_006E4100_M.cpp
 007107F0 D6 text  # ?FUN_007107f0@@YIDPAHH0PAF1@Z  src/game/_unsorted/PRM_007107F0_M.cpp
 00760330 148 text  # ?Init@cSTEWaterRipple@@QAEDXZ  src/game/cSTEWaterRipple/PRM_00760330_M.cpp
 00AB45F8 4 rdata  # __real@3e4ccccd  src/game/cSTEWaterRipple/PRM_00760330_M.cpp
@@ -21460,7 +21460,7 @@
 005F9BF0 17B text  # ?SC4SanitizeFileName@@YAXPAUIStr@@0@Z  src/game/_unsorted/GM942_005F9BF0_M.cpp
 00AA6494 3 rdata  # ??_C@_02KNHHEEKP@?5?5?$AA@  src/game/_unsorted/GM942_005F9BF0_M.cpp
 006C7A70 1D2 text  # ?NeedsAnchorBuilding@cSC4LotDeveloper@@UAE_NABU?$SC4Rect@H@@H@Z  src/game/cSC4LotDeveloper/GM942_006C7A70_M.cpp
-006E7930 22E text  # ?EndOfCycle@F6Sim@@QAEXXZ  src/game/cSC4PollutionSimulator/GM942_006E7930_M.cpp
+006E7930 22E text  # ?EndOfCycle@cSC4PollutionSimulator@@QAEXXZ  src/game/cSC4PollutionSimulator/GM942_006E7930_M.cpp
 0078EC90 299 text  # ?CreateCatalogItemFromExemplar@@YAPAUItem@@PAUEx@@PAUAr@@HPAUReg@@@Z  src/game/nSC4UI/GM942_0078EC90_M.cpp
 007B3110 5D text  # ?FUN_007b3110@@YIXHHHPAH@Z  src/game/cSC4WinRegionView/GM942_007B3110_M.cpp
 0080DCE0 89 text  # ?GetOrdinanceIDArray@G160_0080DCE0@@QAEHPAI0@Z  src/game/cSC4OrdinanceSimulator/GM942_0080DCE0_M.cpp
@@ -23955,7 +23955,7 @@
 004C51C0 3C text  # ?F004C3F90_004C51C0_004C51C0@@YA_NII_NI@Z  src/game/cSC4ViewInputControlQuery/GM1363_004C51C0_MU.cpp
 00616150 56 text  # ?resize@G213V_006BDF10_00616150_00616150@@QAEXIABF@Z  src/game/std/GM1363_00616150_MU.cpp
 0062C510 71 text  # ?G325Copy_00627220_0062C510_0062C510@@YAPAUG325E_00627220_0062C510_0062C510@@PBU1@0PAU1@@Z  src/game/cSC4NetworkTool/GM1363_0062C510_MU.cpp
-006E5F20 2C text  # ?Release@G11C2_006E5F20_006E5F20@@QAEHXZ  src/game/cSC4PollutionSimulator/GM1363_006E5F20_MU.cpp
+006E5F20 2C text  # ?Release@cSC4PollutionSimulator@@UAEIXZ  src/game/cSC4PollutionSimulator/GM1363_006E5F20_MU.cpp
 00805D40 FF text  # ?FUN_00802f50_00805D40_00805D40@@YIXPAHH00IID@Z  src/game/_unsorted/GM1363_00805D40_MU.cpp
 00793080 58 text  # ?QueryInterface@G262A_00793080_00793080@@QAE_NIPAPAX@Z  src/game/cSC4WinAdviceList/PRM_00793080_MU.cpp
 00484D40 82 text  # ?RotateObject@cSC4WinLotConfigurationEditor@@QAEXPAUcSC4LotConfigurationObject@@II@Z  src/game/cSC4WinLotConfigurationEditor/GM1365_00484D40_MU.cpp
@@ -24280,7 +24280,7 @@
 005DBC40 100 text  # ?SC4ReadBinaryRecord@@YAHPAHII@Z  src/game/_unsorted/GM1493_005DBC40_M.cpp
 006BAC50 1D5 text  # ?GetFirstRoadTileNeighbor@@YI_NHHPAH@Z  src/game/cSC4LandfillZone/GM1493_006BAC50_M.cpp
 006DA900 25C text  # ?Shutdown@Plumb_DA_006DA900@@QAE_NXZ  src/game/cSC4PlumbingSimulator/GM1493_006DA900_MU.cpp
-006E5150 116 text  # ?FUN_006e5150_006E5150@@YA_NXZ  src/game/cSC4PollutionSimulator/GM1493_006E5150_MU.cpp
+006E5150 116 text  # ?StaticShutdown@cSC4PollutionSimulator@@SA_NPAX@Z  src/game/cSC4PollutionSimulator/GM1493_006E5150_MU.cpp
 007C0CB0 1B2 text  # ?FUN_007c0cb0_007C0CB0@@YAPAUE7_007C0CB0@@PAU1@00@Z  src/game/anonymous_namespace/GM1493_007C0CB0_MU.cpp
 00606980 103 text  # ??0Rec606_00606980@@QAE@ABU0@@Z  src/game/cSC4NetworkConstructionCrew/GM1494_00606980_MU.cpp
 00764990 13A text  # ?Shutdown@C764_00764990@@QAEXXZ  src/game/cSC4BudgetUIWinProc/GM1494_00764990_MU.cpp
@@ -24569,7 +24569,7 @@
 007C0B80 B5 text  # ?G205_Gen_007C0B80_007C0B80@@YAXHHMPAJP6ANN@Z@Z  src/game/anonymous_namespace/GM1527_007C0B80_MU.cpp
 004862F0 F4 text  # ??A?$hash_map@KUcRZString_004862F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcRZString_004862F0@@@_STL@@@3@@_STL@@QAEAAUcRZString_004862F0@@ABK@Z  src/game/gnu_cxx/GM1530_004862F0_M.cpp
 005DDDC0 F4 text  # ?SC4WriteDefaultCityRegionViewThumbnail_005DDDC0@@YA_NPAX@Z  src/game/_unsorted/GM1530_005DDDC0_MU.cpp
-006E8E20 EC text  # ?DoMessage@Sub10_006E8E20@@QAE_NPAUMsg10_006E8E20@@@Z  src/game/cSC4PollutionSimulator/GM1530_006E8E20_MU.cpp
+006E8E20 EC text  # ?DoMessage@cSC4PollutionSimulator@@UAE_NPAVcIGZMessage2@@@Z  src/game/cSC4PollutionSimulator/GM1530_006E8E20_MU.cpp
 0042F4A0 12C text  # ?GetActiveMySims@GlyphSet42_0042F4A0@@QAE_NAAV?$vector@UARefG42_0042F4A0@@V?$allocator@UARefG42_0042F4A0@@@_STL@@@_STL@@@Z  src/game/std/GM1533_0042F4A0_MU.cpp
 00471A70 11B text  # ?Read@cSC4FireOccupant_00471A70@@UAE_NAAVcIGZIStream@@@Z  src/game/cSC4FireOccupant/GM1533_00471A70_MU.cpp
 004859E0 11E text  # ?DoEditMouseMove@W_004859E0_004859E0@@QAE_NHHH@Z  src/game/cSC4WinLotConfigurationEditor/GM1533_004859E0_MU.cpp
@@ -24639,7 +24639,7 @@
 006EC3F0 140 text  # ?ApplyPoleFunding@cSC4PowerSimulator@@QAEXABUSC4Percentage@@@Z  src/game/cSC4PowerSimulator/GM1537_006EC3F0_MU.cpp
 006FC400 16C text  # ?GetPropertyHolderCurveData@cSC4ResidentialSimulator@@QAEXPAVcISCPropertyHolder@@AAVcSC4ResponseCurve@@11_N@Z  src/game/cSC4ResidentialSimulator/GM1537_006FC400_MU.cpp
 006C68C0 102 text  # ??$random_shuffle@U?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@0@0@Z  src/game/std/GM1540_006C68C0_M.cpp
-006E3FE0 119 text  # ?SetOccupantListUsedCapacity@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$allocator@PAVcISC4Occupant@@@_STL@@@_STL@@IIIAAII@Z  src/game/cSC4PollutionSimulator/GM1540_006E3FE0_MU.cpp
+006E3FE0 119 text  # ?SetOccupantListUsedCapacity@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@IIIAAII@Z  src/game/cSC4PollutionSimulator/GM1540_006E3FE0_MU.cpp
 00446000 65 text  # ?F_446000_00446000_00446000@@YG_NPAUOcc_445FA0_00446000_00446000@@@Z  src/game/_unsorted/GM1542_00446000_MU.cpp
 00446620 13D text  # ?copy_from@HT_647C_00446620_00446620@@QAEXABU1@@Z  src/game/_unsorted/GM1542_00446620_MU.cpp
 0044D760 8C text  # ??$__uninitialized_fill_n@PAUcRZString_gm1542d@@IU1@@_STL@@YAPAUcRZString_gm1542d@@PAU1@IABU1@ABU__false_type@0@@Z  src/game/std/GM1542_0044D760_M.cpp
@@ -25252,7 +25252,7 @@
 006CE820 FC text  # ?ConvertConnectionCellToNeighboringRegionCell@@YAXHHPAH00@Z  src/game/cSC4NeighborsSimulator/MB_006CE820_M.cpp
 006D17B0 23F text  # ?FUN_006d17b0@Cmd_006D17B0_006D17B0@@QAEXPAUOcc_006D17B0_006D17B0@@D@Z  src/game/cSC4NeighborsSimulator/MB_006D17B0_MKUU.cpp
 006E0140 33 text  # ?GetStrikeLength@cSC4FireProtectionSimulator@@UAEIXZ  src/game/_unsorted/MB_006E0140_M.cpp
-006E4C70 1A3 text  # ?GetGarbageBuildings@cSC4PollutionSimulator@@UAEXAAV?$list@PAVcISC4Occupant@@V?$allocator@PAVcISC4Occupant@@@_STL@@@_STL@@@Z  src/game/cSC4PollutionSimulator/MB_006E4C70_M.cpp
+006E4C70 1A3 text  # ?GetGarbageBuildings@cSC4PollutionSimulator@@UAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  src/game/cSC4PollutionSimulator/MB_006E4C70_M.cpp
 006FCEC0 70 text  # ?FUN_006fcec0@@YAXPAH0@Z  src/game/_unsorted/MB_006FCEC0_MK.cpp
 00706430 C9 text  # ??1GrowthState@cSC4TractDeveloper@@QAE@XZ  src/game/cSC4TractDeveloper/MB_00706430_MUU.cpp
 0070B210 223 text  # ?Shutdown@cSC4TractDeveloper@@UAE_NXZ  src/game/cSC4TractDeveloper/MB_0070B210_MK.cpp
@@ -27105,7 +27105,7 @@
 00672CD0 8A text  # ?exemplarFiltersSectionCallback_00672CD0@@YAXPAUG1519Sec_00672CD0_00672CD0@@PAUG1519Src_00672CD0_00672CD0@@@Z  src/game/cSCPropertyView/GM1714_00672CD0_MU.cpp
 006793B0 94 text  # ?Bf@G67_F_006793B0@@UAEXXZ  src/game/nSCRes/GM1714_006793B0_MU.cpp
 00697470 B1 text  # ?_M_insert@?$hashtable@U?$pair@$$CBUK_7470_00697470@@H@_STL@@UK_7470_00697470@@UH_7470_00697470@@U?$_Select1st@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@U?$equal_to@UK_7470_00697470@@@2@V?$allocator@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUK_7470_00697470@@H@2@ABU32@@Z  src/game/gnu_cxx/GM1714_00697470_M.cpp
-006E44B0 7C text  # ?SimulationBegin@P6E_006E44B0@@QAEXXZ  src/game/cSC4PollutionSimulator/GM1714_006E44B0_MU.cpp
+006E44B0 7C text  # ?SimulationBegin@cSC4PollutionSimulator@@QAEXXZ  src/game/cSC4PollutionSimulator/GM1714_006E44B0_MU.cpp
 007DE1F0 127 text  # ?Find@Own7_007DE1F0_007DE1F0@@QAEHPBD@Z  src/game/_unsorted/GM1714_007DE1F0_MU.cpp
 00A7EB50 11 text  # _$E2  src/game/_unsorted/GM1714_007DE1F0_MU.cpp
 00B4E374 C bss  # ?s@?1??Find@Own7_007DE1F0_007DE1F0@@QAEHPBD@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A  src/game/_unsorted/GM1714_007DE1F0_MU.cpp
@@ -27252,8 +27252,8 @@
 00613920 24 text  # ?F@S1729_00613920_00613920@@QAEXH@Z  src/game/cSC4NetworkManager/GM1729_00613920_MU.cpp
 006ACAC0 21 text  # ?DoDispatchActivated@cSC4FirePlaneDispatchSource@@UAEXI_N@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1729_006ACAC0_MU.cpp
 006D6000 24 text  # ?EdgeTo@cSC4PathFinder@@SAEHHHH@Z  src/game/cSC4PathFinder/GM1729_006D6000_MU.cpp
-006E2E70 25 text  # ?GetIncineratorUsedCapacity_006E2E70@@YG_NPAUG1729O_6E2E70_006E2E70@@PAPAX@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
-006E2EA0 25 text  # ?GetWasteToEnergyUsedCapacity_006E2EA0@@YG_NPAUG1729O_6E2E70_006E2E70@@PAPAX@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
+006E2E70 25 text  # ?GetIncineratorUsedCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
+006E2EA0 25 text  # ?GetWasteToEnergyUsedCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAI@Z  src/game/cSC4PollutionSimulator/GM1729_006E2E70_MU.cpp
 00734000 24 text  # ?F@S1729_00734000_00734000@@QAEXH@Z  src/game/cSC4ZoneDeveloper/GM1729_00734000_MU.cpp
 00740820 28 text  # ?F@S405m_00740820@@QAE_NHPAUA405m_00740820@@@Z  src/game/cSTETerrain/GM1729_00740820_MU.cpp
 0079A0B0 28 text  # ?F79A0B0_0079A0B0@@YAXPAUS79A_0079A0B0@@@Z  src/game/_unsorted/GM1729_0079A0B0_MU.cpp
@@ -27271,7 +27271,7 @@
 005D1810 48 text  # ?F@D_5D18_005D1810@@UAEHHH@Z  src/game/_unsorted/GM1728_005D1810_MU.cpp
 005E9950 35 text  # ?IsOccupantTypeIncluded@G98_005E9950_005E9950@@QAE_NI@Z  src/game/_unsorted/GM1728_005E9950_MU.cpp
 00680A50 42 text  # ?FUN_00680a50_00680A50@@YA?AV?$reverse_iterator@PBD@_STL@@V12@0PBD1@Z  src/game/std/GM1728_00680A50_MU.cpp
-006E3720 4B text  # ?GetRecyclingCenterCurrentCapacity@G109V_006E3720_006E3720@@QAE_NHPAM@Z  src/game/cSC4PollutionSimulator/GM1728_006E3720_MU.cpp
+006E3720 4B text  # ?GetRecyclingCenterCurrentCapacity@cSC4PollutionSimulator@@UAE_NPAVcISC4Occupant@@AAUSC4Percentage@@@Z  src/game/cSC4PollutionSimulator/GM1728_006E3720_MU.cpp
 0076E710 4D text  # ?G131_0076E710_0076E710@@YA_NHPAUB131_0076E710_0076E710@@DPAUA131_0076E710_0076E710@@@Z  src/game/_unsorted/GM1728_0076E710_MU.cpp
 0076E760 4D text  # ?G131_0076E760_0076E760@@YA_NHPAUB131_0076E760_0076E760@@DPAUA131_0076E760_0076E760@@@Z  src/game/_unsorted/GM1728_0076E760_MU.cpp
 007BFBE0 43 text  # ?SetZoomRangeMinMax@C7BF_007BFBE0@@QAE_NMM@Z  src/game/cWinBMPView/GM1728_007BFBE0_MU.cpp
@@ -27640,7 +27640,7 @@
 0062BEF0 2D text  # ?G1725Destroy_62BEF0_0062BEF0@@YAXPAUG1725E_62BEF0_0062BEF0@@0@Z  src/game/_unsorted/GM1725_0062BEF0_MU.cpp
 00680910 8 text  # ?ErrorString@G36A1_00680910@@QAEXXZ  src/o1/_unsorted/GM1725_00680910_MU.cpp
 006E0010 19 text  # ?GetStations@cSC4FirePlaneDispatchSource@@UAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/GM1725_006E0010_MU.cpp
-006E3160 29 text  # ?GetBuildingGarbageCapacity_006E3160@@YGIPAUG1725O_6E3160_006E3160@@@Z  src/game/cSC4PollutionSimulator/GM1725_006E3160_MU.cpp
+006E3160 29 text  # ?GetBuildingGarbageCapacity@cSC4PollutionSimulator@@UAEIPAVcISC4Occupant@@@Z  src/game/cSC4PollutionSimulator/GM1725_006E3160_MU.cpp
 006F7D70 29 text  # ?GetAutoBudget_006F7D70@@YG_NPAUG1725O_6F7D70_006F7D70@@@Z  src/game/cSC4ResidentialSimulator/GM1725_006F7D70_MU.cpp
 007BFFA0 1C text  # ??$__gcd@H@_STL@@YAHHH@Z  src/game/std/GM1725_007BFFA0_M.cpp
 008018B0 11 text  # ?g@G1725D_008018B0@@UAEXXZ  src/game/_unsorted/GM1725_008018B0_MU.cpp
@@ -28863,7 +28863,7 @@
 0056E340 272 text  # ?HandleEnterState@cSC4Watercraft@@UAE_NPAVtAutomataState@@@Z  src/game/cSC4Watercraft/SUB12032008_0056E340_MU.cpp
 005D1300 212 text  # ?Init@CO_005D1300@@UAE_NXZ  src/game/cSC4ConstructionOccupant/SUB12032008_005D1300_MU.cpp
 00602290 2AE text  # ?InitGlobalServices60_00602290@@YA_NXZ  src/game/SL/SUB12032008_00602290_MU.cpp
-006E4680 5EE text  # ?DoOccupantChanged@PollSim1_006E4680@@QAEXPAUOcc1_006E4680@@D@Z  src/game/cSC4PollutionSimulator/SUB12032008_006E4680_MU.cpp
+006E4680 5EE text  # ?DoOccupantChanged@cSC4PollutionSimulator@@QAEXPAVcISC4Occupant@@_N@Z  src/game/cSC4PollutionSimulator/SUB12032008_006E4680_MU.cpp
 00718F90 2BA text  # ?GetSubnetworksInRegion@SM_00718F90@@QAEXPAURg_00718F90@@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/std/SUB12032008_00718F90_MU.cpp
 00778470 1B2 text  # ?GZOnOK@Dlg859_00778470@@QAEXXZ  src/game/cSC4NewRegionDialog/SUB12032008_00778470_MU.cpp
 007947D0 250 text  # ?GZOnMouseMove@RoWin_007947D0@@QAEDHHK@Z  src/game/cSC4WinResizableOutline/SUB12032008_007947D0_MU.cpp
@@ -31094,7 +31094,7 @@
 00AB0C10 E rdata  # ??_C@_0O@OHKMDBEG@PlaceBuilding?$AA@  src/game/cSC4BuildingDevelopmentSimulator/SUB12131757_0069D240_MU.cpp
 006B12D0 312 text  # ?AddStaticFloraData@FloraSim_006B12D0@@QAEDIPAUEx_006B12D0@@@Z  src/game/cSC4FloraSimulator/SUB12131757_006B12D0_MU.cpp
 00A9D8B0 4 rdata  # __real@437f0000  src/game/cSC4FloraSimulator/SUB12131757_006B12D0_MU.cpp
-006E7130 7F9 text  # ?Init@cSC4PollutionSimulator_006E7130@@QAE_NXZ  src/game/cSC4PollutionSimulator/SUB12131757_006E7130_MU.cpp
+006E7130 7F9 text  # ?Init@cSC4PollutionSimulator@@UAE_NXZ  src/game/cSC4PollutionSimulator/SUB12131757_006E7130_MU.cpp
 00A897F4 17 rdata  # ??_C@_0BH@ILOAIBCD@cSC4PollutionSimulator?$AA@  src/game/cSC4PollutionSimulator/SUB12131757_006E7130_MU.cpp
 007009A0 4B7 text  # ?Read@cSC4ResidentialSimulator_007009A0@@QAEDPAH@Z  src/game/cSC4ResidentialSimulator/SUB12131757_007009A0_M.cpp
 0074FEA0 64B text  # ?Init@cSTETerrain_0074FEA0@@QAEEXZ  src/game/cSTETerrain/SUB12131900_0074FEA0_MU.cpp
@@ -31676,7 +31676,7 @@
 0097C71A B4 text  # ?Conv4@tConv16_0097C646@@QAE_NPBUtDib_0097C646@@PBE@Z  src/GZFrame/Persist/GZPersist/Win32/source/SUB12101757_0097C71A_MU.cpp
 0097C7CE 9C text  # ?Conv8@tConv16_0097C646_0097C7CE@@QAE_NPBUtDib_0097C646@@PBE@Z  src/GZFrame/Persist/GZPersist/Win32/source/SUB12101757_0097C71A_MU.cpp
 00491CD0 76B text  # ?DoTerrainHidingForCells@cSC4ModelMaker@@QAE_NABU?$SC4Rect@H@@_N@Z  src/game/cSC4ModelMaker/SUB12150748_00491CD0_MU.cpp
-006E5F50 46B text  # ?Shutdown@cSC4PollutionSimulator_006E5F50@@QAE_NXZ  src/game/cSC4PollutionSimulator/SUB12150748_006E5F50_MU.cpp
+006E5F50 46B text  # ?Shutdown@cSC4PollutionSimulator@@UAE_NXZ  src/game/cSC4PollutionSimulator/SUB12150748_006E5F50_MU.cpp
 007C6830 38C text  # ?Pick@cSC43DRender@@UAE_NHHPBM0PAVcISC4OccupantFilter@@AAPAVcIS3DModelInstance@@@Z  src/game/cSC43DRender/SUB12150748_007C6830_MU.cpp
 00806090 115 text  # ?_M_fill_insert@?$vector@URefPtr_00806090@@V?$allocator@URefPtr_00806090@@@_STL@@@_STL@@QAEXPAURefPtr_00806090@@IABU3@@Z  src/game/std/SUB12150748_00806090_M.cpp
 00804340 2C text  # ??$__uninitialized_copy@PAURefPtr_00806090@@PAU1@@_STL@@YAPAURefPtr_00806090@@PAU1@00ABU__false_type@0@@Z  src/game/std/SUB12150748_00806090_M.cpp
@@ -34475,7 +34475,7 @@
 006C7860 6A text  # ?AddLotProps@cSC4LotDeveloper@@QAEXPAVcISC4Lot@@PAVcISC4LotConfiguration@@_N@Z  src/game/cSC4LotDeveloper/SUB12270125_006C7860_MU.cpp
 006CA8A0 24C text  # ?SetNormalLotBaseTexture@cSC4LotDeveloper_006CA8A0@@UAEXPAVcISC4Lot@@PAVcISC4LotConfiguration_006CA8A0@@_N@Z  src/game/cSC4LotDeveloper/SUB12270125_006CA8A0_MU.cpp
 006CB260 26D text  # ?PickUnitToJoin@cSC4LotDeveloper@@QAEXPAVcISC4Lot@@@Z  src/game/cSC4LotDeveloper/SUB12270125_006CB260_MU.cpp
-006E3D00 243 text  # ?AgeOccupantList@cSC4OccupantAger_006E3D00@@QAEXPAV?$list@PAVcISC4Occupant@@V?$allocator@PAVcISC4Occupant@@@_STL@@@_STL@@HI@Z  src/game/cSC4PollutionSimulator/SUB12270125_006E3D00_MU.cpp
+006E3D00 243 text  # ?AgeOccupantList@cSC4PollutionSimulator@@QAEXAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@II@Z  src/game/cSC4PollutionSimulator/SUB12270125_006E3D00_MU.cpp
 006E56E0 2F0 text  # ??0PolSim56_006E56E0@@QAE@XZ  src/game/cSC4PollutionSimulator/SUB12270125_006E56E0_MU.cpp
 006E9BD0 86 text  # ?GrowPortsToNextStage@cSC4PortDeveloper_006E9BD0@@QAE_NXZ  src/game/cSC4PortDeveloper/SUB12270125_006E9BD0_MU.cpp
 006F0880 4E4 text  # ?Read@cSC4PowerSimulator@@UAE_NAAVcIGZIStream@@@Z  src/game/cSC4PowerSimulator/SUB12270125_006F0880_MU.cpp
@@ -35281,7 +35281,7 @@
 006DC050 26A text  # ?UpdateWaterProduction@Sim_006DC050@@QAEXXZ  src/game/cSC4PlumbingSimulator/SUB12270351_006DC050_MU.cpp
 006E0F90 DC text  # ?GetChanceOfStrike@cSC4PoliceSimulator@@UAE?AUSC4Percentage@@XZ  src/game/cSC4PoliceSimulator/SUB12270351_006E0F90_MU.cpp
 006E1830 1C8 text  # ?UpdateStrikingState@cSC4PoliceSimulator@@QAE_NPAVcISC4Occupant@@@Z  src/game/cSC4PoliceSimulator/SUB12270351_006E1830_MU.cpp
-006E31C0 8E text  # ?SetIsActiveLandfill@cSC4PollutionSimulator_006E31C0@@UAEXHH_N@Z  src/game/cSC4PollutionSimulator/SUB12270351_006E31C0_MU.cpp
+006E31C0 8E text  # ?SetIsActiveLandfill@cSC4PollutionSimulator@@UAEXII_N@Z  src/game/cSC4PollutionSimulator/SUB12270351_006E31C0_MU.cpp
 006E9D70 125 text  # ?removeLot@cSC4PortDeveloper_006E9D70@@QAEXPAVcPortLot_006E9D70@@@Z  src/game/cSC4PortDeveloper/SUB12270351_006E9D70_MU.cpp
 006EA0E0 D8 text  # ?AddPort@cSC4PortDeveloper_006EA0E0@@QAEXPAVcISC4Lot@@@Z  src/game/cSC4PortDeveloper/SUB12270351_006EA0E0_MU.cpp
 006EA740 F3 text  # ?loadLotConfiguration@cSC4PortDeveloper_006EA740@@QAE_NH@Z  src/game/cSC4PortDeveloper/SUB12270351_006EA740_MU.cpp
@@ -36516,7 +36516,7 @@
 006D2A20 824 text  # ?UpdateCommodityStats@cSC4NeighborsSimulator_006D2A20@@UAEXPAVcISC4City@@@Z  src/game/cSC4NeighborsSimulator/SUB12271510_006D2A20_MU.cpp
 00AB1F80 8 rdata  # __real@3ee4f8b580000000  src/game/cSC4NeighborsSimulator/SUB12271510_006D2A20_MU.cpp
 006E1570 165 text  # ?DoOccupantRemoved@cSC4PoliceSimulator@@UAEXPAVcISC4Occupant@@@Z  src/game/cSC4PoliceSimulator/SUB12271510_006E1570_MU.cpp
-006E63C0 9D1 text  # ?UpdatePollutionVisualEffect@cSC4PollutionSimulator_006E63C0@@QAEXXZ  src/game/cSC4PollutionSimulator/SUB12271510_006E63C0_MU.cpp
+006E63C0 9D1 text  # ?UpdatePollutionVisualEffect@cSC4PollutionSimulator@@QAEXXZ  src/game/cSC4PollutionSimulator/SUB12271510_006E63C0_MU.cpp
 00701370 398 text  # ?OnNewLotCreated@cSC4SeaportDeveloper_00701370@@UAEXAAVcPortLot_00701370@@@Z  src/game/cSC4SeaportDeveloper/SUB12271510_00701370_MU.cpp
 00707680 100 text  # ??0CandidateLot@cSC4TractDeveloper@@QAE@XZ  src/game/cSC4TractDeveloper/SUB12271510_00707680_MU.cpp
 00708700 4FC text  # ?IsAggregationLegal@cSC4TractDeveloper@@QAE_NPAVCandidateLot@1@@Z  src/game/cSC4TractDeveloper/SUB12271510_00708700_MU.cpp
@@ -39305,7 +39305,7 @@
 00627080 74 text  # ??0tCellPattern_00627080@@QAE@HHPAVcSC4NetworkTool@@H_N@Z  src/game/_unsorted/SUB12290508_00627080_MU.cpp
 00AA8700 4 rdata  # ??_7tCellPattern_00627080@@6B@  src/game/_unsorted/SUB12290508_00627080_MU.cpp
 006B0900 80 text  # ?GetPropagationScoreForFlora@cSC4FloraSimulator_006B0900@@QAEMKMM@Z  src/game/cSC4FloraSimulator/SUB12290508_006B0900_MU.cpp
-006E7FD0 E44 text  # ?DoDailySimulation@cSC4PollutionSimulator_006E7FD0@@QAEXXZ  src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
+006E7FD0 E44 text  # ?DoDailySimulation@cSC4PollutionSimulator@@QAEXXZ  src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
 00AB2550 4 rdata  # __real@3dcccccd  src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
 00AB274C 4 rdata  # __real@46fffe00  src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp
 006FA450 88B text  # ?DoPopulationChange@cSC4ResidentialSimulator@@QAEXABUtPopulationTunableValues@1@HH@Z  src/game/cSC4ResidentialSimulator/SUB12290508_006FA450_MU.cpp
