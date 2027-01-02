@@ -7407,3 +7407,21 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	007BAD30	cSC4WinSnapshotAlbum_007BAD30::on_shutdown	cSC4WinSnapshotAlbum::on_shutdown	cSC4WinSnapshotAlbum::on_shutdown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	007BAEA0	cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0	cSC4WinSnapshotAlbum::update_list_of_album_directories	cSC4WinSnapshotAlbum::update_list_of_album_directories	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-02	007BC120	cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile	cSC4WinSnapshotAlbum::SetInitialFile	cSC4WinSnapshotAlbum::SetInitialFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0069F1A0	FUN_0069f1a0	cSC4CrimeSimulator::GetGZCLSID	cSC4CrimeSimulator::GetGZCLSID	archive pair, other name proposed	open	0.825	4.cf51.3
+2027-01-02	0069F360	cSC4CrimeSimulator_0069F360::ComputeCriminalBase	cSC4CrimeSimulator::ComputeCriminalBase	cSC4CrimeSimulator::ComputeCriminalBase	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0069F780	G198_0069F780::F	cSC4CrimeSimulator::CalculateEconomicFactors	cSC4CrimeSimulator::CalculateEconomicFactors	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0069FC40	G235C_0069FC40_0069FC40::F	cSC4CrimeSimulator::DecayCrimeGrid	cSC4CrimeSimulator::DecayCrimeGrid	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0069FCF0	ParseFilterData_0069FCF0	ParseFilterData	ParseFilterData	similar body	likely	0.946	4.cf51.3
+2027-01-02	006A0050	FUN_006a0050	cSC4CrimeSimulator::GetCrimeGrid	cSC4CrimeSimulator::GetCrimeGrid	archive pair, other name proposed	disputed	0.825	4.cf51.3
+2027-01-02	006A05C0	G28F006A05C0	CreateCrimeSimulator		nothing	none		4.cf51.3
+2027-01-02	006A0BA0	cSC4CrimeSimulator_0069FCF0::LoadCrimeTypeFromExemplar	cSC4CrimeSimulator::LoadCrimeTypeFromExemplar	cSC4CrimeSimulator::LoadCrimeTypeFromExemplar	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	006A1530	C6A_006A1530::F	cSC4CrimeSimulator::ClearCrimeEvents	cSC4CrimeSimulator::ClearCrimeEvents	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	006A1860	cSC4CrimeSimulator_006A1860::Shutdown	cSC4CrimeSimulator::Shutdown	cSC4CrimeSimulator::Shutdown	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	006A1960	cSC4CrimeSimulator_006A1960::GetCrimeIncidentArray	cSC4CrimeSimulator::GetCrimeIncidentArray	cSC4CrimeSimulator::GetCrimeIncidentArray	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00707A60	cSC4TractDeveloper_00707A60::IsLotSuitable	cSC4TractDeveloper::IsLotSuitable	cSC4TractDeveloper::IsLotSuitable	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00708110	cSC4TractDeveloper_00708110::ProposeForLots	cSC4TractDeveloper::ListCandidateLots_Existing		nothing	none		4.cf51.3
+2027-01-02	00708700	cSC4TractDeveloper_00708700::IsAggregationLegal	cSC4TractDeveloper::IsAggregationLegal	cSC4TractDeveloper::IsAggregationLegal	plain function, call order, class fits neighbours	open		4.cf51.3
+2027-01-02	00708C00	cSC4TractDeveloper_00708C00::ProposeForSubdividedLots	cSC4TractDeveloper::ListCandidateLots_Subdivision		nothing	none		4.cf51.3
+2027-01-02	00709BA0	cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding	cSC4TractDeveloper::PickBuilding	cSC4TractDeveloper::PickBuilding	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0070A9B0	cSC4TractDeveloper_0070A9B0_0070A9B0::Build	cSC4TractDeveloper::PerformSubdivision	cSC4TractDeveloper::PerformSubdivision	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0070B640	cSC4TractDeveloper_0070B640::BuildFarm	cSC4TractDeveloper::BuildFarm	cSC4TractDeveloper::BuildFarm	unique text or constant	likely	0.953	4.cf51.3

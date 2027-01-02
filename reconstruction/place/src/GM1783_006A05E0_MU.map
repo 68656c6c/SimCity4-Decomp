@@ -6,7 +6,6 @@ R ?_Destroy@_STL@@YAXPAD0@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@D@_STL@@QAE@XZ
-R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ??_7cIGZString@@6B@
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
@@ -14,9 +13,8 @@ R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
-R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@PAUtCrimeEventRecord@cSC4CrimeSimulator@@V?$allocator@PAUtCrimeEventRecord@cSC4CrimeSimulator@@@_STL@@@_STL@@IAEXPAPAUtCrimeEventRecord@cSC4CrimeSimulator@@ABQAU34@ABU__true_type@2@I_N@Z
 R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
-R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

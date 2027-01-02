@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 47.83% |
-| Issues only in the types and declarations they use | 38.65% |
-| Issues in their own code | 13.51% |
+| No issue found | 47.96% |
+| Issues only in the types and declarations they use | 38.55% |
+| Issues in their own code | 13.49% |
 
-- **Counted by scripts:** 36,448 issues in 25,948 functions, 1,405 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,443 came with new functions, 12,282 appeared in existing ones, 64,508 were resolved.
+- **Counted by scripts:** 36,305 issues in 25,947 functions, 1,399 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,443 came with new functions, 12,282 appeared in existing ones, 64,651 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -58,10 +58,10 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
 | Original, 90%+ sure | the original name, at least 90% likely | 11,205 | 38.06% |
-| Probably original | some evidence for it, but weaker or not measured | 2,037 | 6.92% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,241 | 31.39% |
+| Probably original | some evidence for it, but weaker or not measured | 2,044 | 6.94% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,240 | 31.38% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 345 | 1.17% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 6,615 | 22.47% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 6,609 | 22.45% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 3,883 | 1,567 | 18,454 | 77% |
-| Types | 22,628 | 1,721 | 14,796 | 38% |
-| Members | 19,115 | 14,211 | 31,489 | 49% |
-| Virtual methods | 10,172 | 1,753 | 21,391 | 64% |
-| Parameters | 4,044 | 16,407 | 28,306 | 58% |
-| Locals | 3,353 | 27,174 | 55,751 | 65% |
-| Globals | 3,729 | 12 | 1,500 | 29% |
-| Other | 431 | 143 | 5,390 | 90% |
-| **All** | 67,355 | 62,988 | 177,077 | 58% |
+| Functions | 3,880 | 1,564 | 18,459 | 77% |
+| Types | 22,576 | 1,715 | 14,746 | 38% |
+| Members | 19,062 | 14,170 | 31,410 | 49% |
+| Virtual methods | 10,122 | 1,750 | 21,336 | 64% |
+| Parameters | 4,043 | 16,390 | 28,315 | 58% |
+| Locals | 3,344 | 27,108 | 55,780 | 65% |
+| Globals | 3,730 | 12 | 1,499 | 29% |
+| Other | 431 | 143 | 5,386 | 90% |
+| **All** | 67,188 | 62,852 | 176,931 | 58% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -94,7 +94,7 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 For another 2,949 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
-489 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
+492 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
 
 ### Matching
 

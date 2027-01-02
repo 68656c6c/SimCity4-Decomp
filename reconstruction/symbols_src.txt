@@ -10036,7 +10036,7 @@
 00000000 X ?Forward@cOwner_0068BAB0@@QAEIXZ  # src/game/cSC4AuraSimulator/L_0068BAB0.cpp
 00000000 X ?GetCurrentMaxOutstandingBondsLimit@cThing_0068FDD0@@QAE_JXZ  # src/game/_unsorted/L_0068FDD0.cpp
 00000000 X ?AddRef@cThing_00695330@@QAEIXZ  # src/game/cSC4PollutionSimulator/L_00695330.cpp
-00000000 X ?GetAverageCrime@cThing_0069F350@@QAEHXZ  # src/game/cSC4CrimeSimulator/L_0069F350.cpp
+00000000 X ?GetAverageCrime@cSC4CrimeSimulator@@UBEHXZ  # src/game/cSC4CrimeSimulator/L_0069F350.cpp
 00000000 X ?GetLandValue@cOwner_006BD740@@QAEXXZ  # src/game/_unsorted/L_006BD740.cpp
 00000000 X ?GetZoneType@cSC4Lot@@UBEHXZ  # src/game/cSC4Lot/L_006C20F0.cpp
 00000000 X ?GetCondition@cSC4Lot@@UBEIXZ  # src/game/cSC4Lot/L_006C2110.cpp
@@ -11771,11 +11771,11 @@
 00000000 X ?GetLandmarkCount@cSC4CivicBuildingSimulator_0069E5D0@@QAEHXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?FUN_0069e700@@YIIIHE@Z  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?FUN_0069ea40@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
-00000000 X ?FUN_0069f1a0@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
-00000000 X ?GetSimulatorType_0069F250@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
+00000000 X ?GetGZCLSID@cSC4CrimeSimulator@@UAEIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
+00000000 X ?GetSimulatorType@cSC4CrimeSimulator@@UAEIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?FUN_0069fa30@@YAXPAI00@Z  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
-00000000 X ?FUN_006a0050@@YIIH@Z  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
-00000000 X ?GetRequesterSatisfactionId_006A0060@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
+00000000 X ?GetCrimeGrid@cSC4CrimeSimulator@@UBEPAV?$cISC4SimGrid@E@@XZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
+00000000 X ?GetRequesterSatisfactionId@cSC4CrimeSimulator@@UBEIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?FUN_006a2300@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?GetSimulatorType_006A2390@@YAIXZ  # src/game/cSC4CrimeSimulator/M27_0069D6B0.cpp
 00000000 X ?FUN_006a96b0@@YAIXZ  # src/game/_unsorted/M27_006A96B0.cpp
@@ -13139,7 +13139,7 @@
 00000000 X ?G28F0068D6E0@@YAPAUG28T0068D6E0@@XZ  # src/game/cSC4AuraSimulator/GM28_0068D6E0_M.cpp
 00000000 X ?G28F0069A7A0@@YAPAUG28T0069A7A0@@XZ  # src/game/cSC4BuildingDevelopmentSimulator/GM28_0069A7A0_M.cpp
 00000000 X ?G28F0069E800@@YAPAUG28T0069E800@@XZ  # src/game/_unsorted/GM28_0069E800_M.cpp
-00000000 X ?G28F006A05C0@@YAPAUG28T006A05C0@@XZ  # src/game/cSC4CrimeSimulator/GM28_006A05C0_M.cpp
+00000000 X ?CreateCrimeSimulator@@YAPAVcSC4CrimeSimulator@@XZ  # src/game/cSC4CrimeSimulator/GM28_006A05C0_M.cpp
 00000000 X ?Release@G28R006A9730@@QAEIXZ  # src/game/_unsorted/GM28_006A9730_M.cpp
 00000000 X ?G28F006AB000@@YAPAUG28T006AB000@@XZ  # src/game/_unsorted/GM28_006AB000_M.cpp
 00000000 X ?G28F006ACEA0@@YAPAUG28T006ACEA0@@XZ  # src/game/_unsorted/GM28_006ACEA0_M.cpp
@@ -14094,7 +14094,7 @@
 00000000 X ?F@G53A_006385D0@@QAE_NPAX@Z  # src/game/_unsorted/GM53_006385D0_M.cpp
 00000000 X ?Release@G53R_0068BFB0@@QAEHXZ  # src/game/cSC4AuraSimulator/GM53_0068BFB0_M.cpp
 00000000 X ?Release@cSC4BuildingDevelopmentSimulator@@UAEIXZ  # src/game/cSC4BuildingDevelopmentSimulator/GM53_006959B0_M.cpp
-00000000 X ?Release@G53R_0069F5D0@@QAEHXZ  # src/game/cSC4CrimeSimulator/GM53_0069F5D0_M.cpp
+00000000 X ?Release@cSC4CrimeSimulator@@UAEIXZ  # src/game/cSC4CrimeSimulator/GM53_0069F5D0_M.cpp
 00000000 X ?Release@G53R_006AE4A0@@QAEHXZ  # src/game/cSC4FlammabilitySimulator/GM53_006AE4A0_M.cpp
 00000000 X ?Release@G53R_006C49D0@@QAEHXZ  # src/game/cSC4LotDeveloper/GM53_006C49D0_M.cpp
 00000000 X ?Release@G53R_006D5140@@QAEHXZ  # src/game/_unsorted/GM53_006D5140_M.cpp
@@ -14452,7 +14452,7 @@
 00000000 X ?G61F_005DB220@@YAPAUG61A_005DB220@@PBU1@0PAU1@@Z  # src/game/_unsorted/GM61_005DB220_M.cpp
 00000000 X ?G61G_0064D270@@YAPAUG61B_0064D270@@PBU1@0PAU1@@Z  # src/game/cSC4PowerPoleOccupant/GM61_0064D270_M.cpp
 00000000 X ?G61H_00686260@@YAPAUG61C_00686260@@PBU1@0PAU1@@Z  # src/game/cSCResourceCatalogView/GM61_00686260_M.cpp
-00000000 X ?GetVisualsCreated@G61D_0069F9A0@@QAEDI@Z  # src/game/cSC4CrimeSimulator/GM61_0069F9A0_M.cpp
+00000000 X ?GetVisualsCreated@cSC4CrimeSimulator@@UBE_NI@Z  # src/game/cSC4CrimeSimulator/GM61_0069F9A0_M.cpp
 00000000 X ?GetJailbreakBuildings@cSC4PoliceSimulator@@UAEHAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z  # src/game/cSC4PoliceSimulator/GM61_006E08A0_M.cpp
 00000000 X ?QueryInterface@G61Q_007FAF60@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM61_007FAF60_M.cpp
 00000000 X ?M_008120B0@G61H_008120B0@@QAEXPAUG61R_008120B0@@@Z  # src/game/_unsorted/GM61_008120B0_M.cpp
@@ -14967,7 +14967,7 @@
 00000000 X ?SetLit@C88_0061B910@@QAEX_N@Z  # src/game/cSC4NetworkOccupant/GM88_0061B910_M.cpp
 00000000 X ?QueryInterface@G88X_00669270@@QAE_NIPAPAX@Z  # src/game/cSCExemplarResourceView/GM88_00669270_M.cpp
 00000000 X ?GZPaint@G88X_006821F0@@QAEXXZ  # src/game/cSCResKeyInputView/GM88_006821F0_M.cpp
-00000000 X ?GetCrimeHotspot@G88X_0069F430@@QAE_NPAEPAH1@Z  # src/game/cSC4CrimeSimulator/GM88_0069F430_M.cpp
+00000000 X ?GetCrimeHotspot@cSC4CrimeSimulator@@UBE_NPAEPAH1@Z  # src/game/cSC4CrimeSimulator/GM88_0069F430_M.cpp
 00000000 X ?SetWaterSurfaceDisplayState@cSTETerrain@@UAEX_N@Z  # src/game/cSTETerrain/GM88_007434E0_M.cpp
 00000000 X ?SetSignpostType@G88A_007B5E20@@QAEXHH@Z  # src/game/cSC4WinRegionView/GM88_007B5E20_M.cpp
 00000000 X ?DrawPrims@G88X_007D2990@@QAEXHHHH@Z  # src/game/SC4DrawContext/GM88_007D2990_M.cpp
@@ -15356,7 +15356,7 @@
 00000000 X ?G103L_00602130@@YA_NXZ  # src/game/SL/GM103_00602130_M.cpp
 00000000 X ?QueryInterface@cSC4NetworkOccupantWithPreBuiltModel@@UAE_NIPAPAX@Z  # src/game/_unsorted/GM103_0061D060_M.cpp
 00000000 X ?QueryInterface@G103A_00652D00@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM103_00652D00_M.cpp
-00000000 X ?SetVisualsCreated@G103H_0069FD40@@QAE_NI_N@Z  # src/game/cSC4CrimeSimulator/GM103_0069FD40_M.cpp
+00000000 X ?SetVisualsCreated@cSC4CrimeSimulator@@UAE_NI_N@Z  # src/game/cSC4CrimeSimulator/GM103_0069FD40_M.cpp
 00000000 X ?RemoveBuildingFoundation@G103P_006C4150@@QAEXPAUG103P_Src_006C4150@@@Z  # src/game/cSC4LotDeveloper/GM103_006C4150_M.cpp
 00000000 X ?GetDispatchAutomataProperties@cSC4PoliceSimulator@@UAE_NPBVcISC4Occupant@@AAIAAUcGZPersistResourceKey@@1ABUcS3DVector3@@@Z  # src/game/cSC4PoliceSimulator/GM103_006E0C00_M.cpp
 00000000 X ?IsAirPolluted@G103R_006E2F60@@QAE_NII@Z  # src/game/cSC4PollutionSimulator/GM103_006E2F60_M.cpp
@@ -16233,7 +16233,7 @@
 00000000 X ?GetAutomataGroupForLayer@cSC4TrafficAutomataManager@@UBEIH@Z  # src/game/cSC4TrafficAutomataManager/GM142_0054D420_M.cpp
 00000000 X ?ShutdownTorchEffect@G142_005807F0@@QAEXXZ  # src/game/cSC4ViewInputControlTorch/GM142_005807F0_M.cpp
 00000000 X ?QueryInterface@G142_005ECB10@@QAE_NIPAPAX@Z  # src/game/cSC4PropOccupantTerrainDecal/GM142_005ECB10_M.cpp
-00000000 X ?GetRequestedShare@G142_0069F710@@QAEHABUG142R_0069F710@@@Z  # src/game/cSC4CrimeSimulator/GM142_0069F710_M.cpp
+00000000 X ?GetRequestedShare@cSC4CrimeSimulator@@UBEHABU?$SC4Rect@H@@@Z  # src/game/cSC4CrimeSimulator/GM142_0069F710_M.cpp
 00000000 X ?SetPowerPlantFundingPercentage@cSC4PowerSimulator_006EB580@@QAE_NPAUG142O_006EB580@@H@Z  # src/game/cSC4PowerSimulator/GM142_006EB580_M.cpp
 00000000 X ?GetHospitalBuildingCount@G142_006F9600@@QAEIXZ  # src/game/cSC4ResidentialSimulator/GM142_006F9600_M.cpp
 00000000 X ?AssignSurfaceTexturesAndColors@G142_007490B0@@QAEXPAUG142R_007490B0@@@Z  # src/game/cSTETerrain/GM142_007490B0_M.cpp
@@ -17070,7 +17070,7 @@
 00000000 X ?OnMouseUpL@cSC4ViewInputControlTorch_005809D0@@QAE_NHHH@Z  # src/game/cSC4ViewInputControlTorch/GM198_005809D0_M.cpp
 00000000 X ?SetTextColor@G198_005F7B50@@QAEXUcS3DVector3@@@Z  # src/game/cSC4TextDecalOccupant/GM198_005F7B50_M.cpp
 00000000 X ?LocationIsOKForNewBuilding@cSC4BuildingDevelopmentSimulator@@UAE_NIMM@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM198_00695590_M.cpp
-00000000 X ?F@G198_0069F780@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM198_0069F780_M.cpp
+00000000 X ?CalculateEconomicFactors@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM198_0069F780_M.cpp
 00000000 X ?F@G198_006B19E0@@QAEX_N@Z  # src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
 00000000 X ?IsLotObjectFoundationRequired@G198_006C5590@@QAE_NPAUG198P_006C5590@@0@Z  # src/game/cSC4LotDeveloper/GM198_006C5590_M.cpp
 00000000 X ?CanDispatch@cSC4ProtectionSimulator@@UAE_NMMPA_N@Z  # src/game/cSC4ProtectionSimulator/GM198_006F5A80_M.cpp
@@ -20826,7 +20826,7 @@
 00000000 X ?PostInit@cSC4GetawayVan@@QAEDXZ  # src/game/cSC4GetawayVan/GM817_005339B0_M.cpp
 00000000 X ??_C@_0L@GJJCCHCN@?$CI?$CFd?0?$CF?42f?$CJ?5?$AA@  # src/game/cSCHappinessCurveEntryView/GM817_0066BE40_M.cpp
 00000000 X ?GetPropertyValueString@cSCHappinessCurveEntryView@@QAEDHPAUCurve@@PAUOut@@@Z  # src/game/cSCHappinessCurveEntryView/GM817_0066BE40_M.cpp
-00000000 X ?GetLotBits@@YGDPAULot@@PAI111@Z  # src/game/cSC4CrimeSimulator/GM817_0069F850_M.cpp
+00000000 X ?GetLotBits@cSC4CrimeSimulator@@QAE_NPAVcISC4Lot@@AAI111@Z  # src/game/cSC4CrimeSimulator/GM817_0069F850_M.cpp
 00000000 X ?RegisterCommands@cRuleCommand@@QAEXXZ  # src/game/anonymous_namespace/GM817_007E3C60_M.cpp
 00000000 X ?StaticInit@@YADXZ  # src/game/cSTEVolcanoLava/GM818_0075DF70_M.cpp
 00000000 X ?on_button_activated@cSC4WinSnapshotAlbum@@QAE_NPAVcIGZWin@@I@Z  # src/game/cSC4WinSnapshotAlbum/GM822_007BCFC0_M.cpp
@@ -20920,7 +20920,7 @@
 00000000 X ?Adj_7ac4d0@@YAXPAUE_7AC4D0@@HHU1@H@Z  # src/game/_unsorted/PRM_007AC4D0_M.cpp
 00000000 X ?F@T80CB00@@QAEHXZ  # src/game/cSC4OrdinanceSimple/PRM_0080CB00_M.cpp
 00000000 X ?HandleInitOccupant@Amb845i@@QAEXPAUOcc845i@@@Z  # src/game/cSC4AudioAmbienceManager/GM845_004EA970_M.cpp
-00000000 X ?DoMessage@Msgt845b@@QAE_NPAUMsg845b@@@Z  # src/game/cSC4CrimeSimulator/GM845_006A21C0_M.cpp
+00000000 X ?DoMessage@cSC4CrimeSimulator@@UAE_NPAVcIGZMessage2@@@Z  # src/game/cSC4CrimeSimulator/GM845_006A21C0_M.cpp
 00000000 X ?OnTick@AM@@QAE_NH@Z  # src/game/cSC4AudioAmbienceManager/GM846_004EA150_M.cpp
 00000000 X ?SetCameraFollow@AM@@QAEXPAUFollow@@@Z  # src/game/cSC4AutomataManager/GM846_0050A930_M.cpp
 00000000 X ??_7Ent@@6B@  # src/game/cSC4NetworkLotManager/GM846_0060DAC0_M.cpp
@@ -21018,7 +21018,7 @@
 00000000 X ?FUN_005a90a0@@YIXH@Z  # src/game/_unsorted/GM904_005A90A0_M.cpp
 00000000 X ?ReadTuningParams_006B8C70@@YAXXZ  # src/game/cSC4LandfillDeveloper/GM904_006B8C70_M.cpp
 00000000 X ?GetEntryID@C47@@QAEHPAUU47@@@Z  # src/game/_unsorted/GM900_00474270_M.cpp
-00000000 X ?GetCrimeIncidentArray@cSC4CrimeSimulator_006A1960@@QAE_NPAUEA_6A19@@@Z  # src/game/cSC4CrimeSimulator/GM900_006A1960_M.cpp
+00000000 X ?GetCrimeIncidentArray@cSC4CrimeSimulator@@UBE_NAAV?$vector@UtCrimeIncident@cISC4CrimeSimulator@@V?$allocator@UtCrimeIncident@cISC4CrimeSimulator@@@_STL@@@_STL@@@Z  # src/game/cSC4CrimeSimulator/GM900_006A1960_M.cpp
 00000000 X ?HandleRemoveNetworkOccupant@G229H_Dev@@QAEXPAUG229H_Occ@@@Z  # src/game/cSC4PropDeveloper/GM900_006F1360_M.cpp
 00000000 X ?FUN_0079a480@@YI_NHHHPAH0@Z  # src/game/cSC4WinCalloutBox/GM900_0079A480_M.cpp
 00000000 X ?CreateWinSnapshotTaker@@YA_NPAHH@Z  # src/game/cSC4WinSnapshotTaker/GM900_007B7530_M.cpp
@@ -21768,7 +21768,7 @@
 00000000 X ?ComputeColor_00664BD0@G140K_Pk@@QAEHPBMMM@Z  # src/game/_unsorted/GM1183_00664BD0_M.cpp
 00000000 X ?SelectOption@D_Proc@@QAEXH@Z  # src/game/cSC4GraphsViewWinProc/GM1183_0076B8B0_M.cpp
 00000000 X ?Shutdown@cSC4CommercialSimulator_0069EB80@@QAE_NXZ  # src/game/_unsorted/GM1184_0069EB80_M.cpp
-00000000 X ?Shutdown@cSC4CrimeSimulator_006A1860@@QAE_NXZ  # src/game/cSC4CrimeSimulator/GM1184_006A1860_M.cpp
+00000000 X ?Shutdown@cSC4CrimeSimulator@@UAE_NXZ  # src/game/cSC4CrimeSimulator/GM1184_006A1860_M.cpp
 00000000 X ?Init@cSTEVolcanoLava@@QAE_NXZ  # src/game/cSTEVolcanoLava/GM1184_0075E270_M.cpp
 00000000 X ?FUN_004c7980@@YADHHDH@Z  # src/game/cSC4ViewInputControlQuery/GM1186_004C7980_M.cpp
 00000000 X ?FUN_004c7e10@@YADHHDH@Z  # src/game/cSC4ViewInputControlQuery/GM1186_004C7E10_M.cpp
@@ -22001,7 +22001,7 @@
 00000000 X ?F_00586CF0@@YAPAPAUG319O@@PAPAU1@00@Z  # src/game/_unsorted/GM1228_00586CF0_M.cpp
 00000000 X ?Ins@G99t_006704D0@@QAEPAPAUG99t_N@@PAPAU2@PAU2@1PBUG99t_V@@H@Z  # src/game/_unsorted/GM1228_006704D0_M.cpp
 00000000 X ?FUN_0067cc50@@YIPAHPAH@Z  # src/game/cSCResExemplar/GM1228_0067CC50_M.cpp
-00000000 X ?QueryInterface@G160_0069F1B0@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM1228_0069F1B0_M.cpp
+00000000 X ?QueryInterface@cSC4CrimeSimulator@@UAE_NIPAPAX@Z  # src/game/_unsorted/GM1228_0069F1B0_M.cpp
 00000000 X ??_7D_763@@6BI1_763@@@  # src/game/_unsorted/GM1228_00763980_M.cpp
 00000000 X ??_7D_763@@6BI2_763@@@  # src/game/_unsorted/GM1228_00763980_M.cpp
 00000000 X ??_7D_763@@6BVO_763@@@  # src/game/_unsorted/GM1228_00763980_M.cpp
@@ -23734,7 +23734,7 @@
 00000000 X ?F@S24@@QAEHPAUBuf_00616DA0@@PAH@Z  # src/game/_unsorted/PRM_00616DA0_MU.cpp
 00000000 X ?find@RbT_676_006765D0@@QAEPAURbN_676_006765D0@@ABUStr_676_006765D0@@@Z  # src/game/std/PRM_006765D0_MU.cpp
 00000000 X ?F6A13E0_006A13E0@@YA_NXZ  # src/game/cSC4CrimeSimulator/PRM_006A13E0_MU.cpp
-00000000 X ?F@C6A_006A1530@@QAEXXZ  # src/game/cSC4CrimeSimulator/PRM_006A1530_MU.cpp
+00000000 X ?ClearCrimeEvents@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/PRM_006A1530_MU.cpp
 00000000 X ?F@WP_00725170@@QAEDHHHHHHH@Z  # src/game/cSC4WaterPathFinder/PRM_00725170_MU.cpp
 00000000 X __real@42200000  # src/game/cSC4WaterPathFinder/PRM_00725170_MU.cpp
 00000000 X ?FUN_007267f0_007267F0@@YAXPAUE7_007267F0@@HHU1@@Z  # src/game/cSC4WeatherSimulator/PRM_007267F0_MKU.cpp
@@ -23802,7 +23802,7 @@
 00000000 X ?CreateDustClouds@cSC4ConstructionOccupant_005CBC10@@QAEXXZ  # src/game/cSC4ConstructionOccupant/GM1394_005CBC10_MU.cpp
 00000000 X __real@4034000000000000  # src/game/cSC4ConstructionOccupant/GM1394_005CBC10_MU.cpp
 00000000 X ?Read@G228_005F7E50_005F7E50@@QAE_NPAUG228_St_005F7E50_005F7E50@@@Z  # src/game/cSC4TextDecalOccupant/GM1394_005F7E50_MU.cpp
-00000000 X ?DoOccupantChanged@T69_0069F260@@QAEXPAUO69_0069F260@@_N@Z  # src/game/cSC4CrimeSimulator/GM1394_0069F260_MU.cpp
+00000000 X ?DoOccupantChanged@cSC4CrimeSimulator@@QAEXPAVcISC4Occupant@@_N@Z  # src/game/cSC4CrimeSimulator/GM1394_0069F260_MU.cpp
 00000000 X ?ProposeDeal@T_6CF7_006CF780@@QAEDHHPAPAUD_6CF7_006CF780@@@Z  # src/game/cSC4NeighborDeal/GM1394_006CF780_MU.cpp
 00000000 X ?AgeWaterProducer@PlumbSim_006DA700@@QAEXPAUPOcc_006DA700@@@Z  # src/game/cSC4PlumbingSimulator/GM1394_006DA700_MU.cpp
 00000000 X ?PackRenderState@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z  # src/game/cSC4PackedRenderState/GM1394_007D2B50_MU.cpp
@@ -24404,7 +24404,7 @@
 00000000 X ?Reset@G50_Occ_0050D3C0@@QAE_NXZ  # src/game/cSC4Automaton/GM1528_0050D3C0_MU.cpp
 00000000 X ?Get@H5_00555400@@QAEPAUVal5_00555400@@ABI@Z  # src/game/gnu_cxx/GM1528_00555400_MU.cpp
 00000000 X ?PlaceParticleEffect@K8Dis_00575B70@@QAEXPAUK8Eff_00575B70@@PAUK8Pt_00575B70@@@Z  # src/game/cSC4DisasterInstanceEarthquake/GM1528_00575B70_MU.cpp
-00000000 X ?ComputeCriminalBase@cSC4CrimeSimulator_0069F360@@QAEHXZ  # src/game/cSC4CrimeSimulator/GM1528_0069F360_MU.cpp
+00000000 X ?ComputeCriminalBase@cSC4CrimeSimulator@@QAEHXZ  # src/game/cSC4CrimeSimulator/GM1528_0069F360_MU.cpp
 00000000 X ??_7CmdA_7E3DF0_007E3DF0@@6B@  # src/game/anonymous_namespace/GM1528_007E3DF0_MU.cpp
 00000000 X ??_7CmdB_7E3DF0_007E3DF0@@6B@  # src/game/anonymous_namespace/GM1528_007E3DF0_MU.cpp
 00000000 X ??_7CmdC_7E3DF0_007E3DF0@@6B@  # src/game/anonymous_namespace/GM1528_007E3DF0_MU.cpp
@@ -24796,7 +24796,7 @@
 00000000 X ??_C@_0BE@FEMIEFNJ@cSC4GrowthDeveloper?$AA@  # src/game/cSC4GrowthDeveloper/GM1633_006B8510_MU.cpp
 00000000 X ?Init@Dev_006B8510@@QAEDPAUProp_006B8510@@@Z  # src/game/cSC4GrowthDeveloper/GM1633_006B8510_MU.cpp
 00000000 X ?ReadSimulatorTunableValues@cSC4PoliceSimulator@@QAEXXZ  # src/game/cSC4PoliceSimulator/GM1633_006E2110_MU.cpp
-00000000 X ?ReadSimulatorTunableValues@CSim_006A07A0@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1635_006A07A0_MU.cpp
+00000000 X ?ReadSimulatorTunableValues@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1635_006A07A0_MU.cpp
 00000000 X ?GetLotProps@Sys881_004A3240@@QAE_NPAUList881_004A3240@@PAUSrc881_004A3240@@@Z  # src/game/_unsorted/GM1632_004A3240_MU.cpp
 00000000 X ??_C@_05BGIJDFHP@intro?$AA@  # src/game/cWinSC4App/GM1632_004E1060_MU.cpp
 00000000 X ??_C@_09OFCKDEJO@WinSC4App?$AA@  # src/game/cWinSC4App/GM1632_004E1060_MU.cpp
@@ -25946,7 +25946,7 @@
 00000000 X ?F@T@@QAEXPAUG_004ED2A0@@0@Z  # src/game/_unsorted/LF_004ED2A0_3U.cpp
 00000000 X ?GetToxicSpillCount@E5Truck_00532AE0@@QAEXPAH0@Z  # src/game/cSC4FireTruck/MB_00532AE0_MU.cpp
 00000000 X ?DoAnimationTick@cSC4Helicopter@@UAE_NIM@Z  # src/game/cSC4Helicopter/MB_0053C5E0_MU.cpp
-00000000 X ?DoIdle@TS_006A1FD0_006A1FD0@@QAEXH@Z  # src/game/cSC4CrimeSimulator/MB_006A1FD0_MU.cpp
+00000000 X ?DoIdle@cSC4CrimeSimulator@@QAEXI@Z  # src/game/cSC4CrimeSimulator/MB_006A1FD0_MU.cpp
 00000000 X ?Update@F9Sim_007140E0@@QAEXPAUF9A_007140E0@@_N@Z  # src/game/_unsorted/MB_007140E0_MU.cpp
 00000000 X ??0Lot_6C_006C1E50@@QAE@HHHHE@Z  # src/game/cSC4Lot/PRMB_006C1E50U.cpp
 00000000 X ?is_pylon_location@MN_004259E0@@QAE_NPAH@Z  # src/game/cSC4MySim/GM1723_004259E0_MU.cpp
@@ -26672,7 +26672,7 @@
 00000000 X ?F@G168_00608D20_00608D20@@QAEXHH@Z  # src/game/nSC4Networks/GM1767_00608D20_MU.cpp
 00000000 X ?FUN_0061f5d0_0061F5D0@@YAXPAURbMap_0061F5D0@@0@Z  # src/game/_unsorted/GM1767_0061F5D0_MU.cpp
 00000000 X ?F388c_00676060_00676060@@YAXPAPAUN388c_00676060@@H@Z  # src/game/nSCRes/GM1767_00676060_MU.cpp
-00000000 X ?F@G235C_0069FC40_0069FC40@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1767_0069FC40_MU.cpp
+00000000 X ?DecayCrimeGrid@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1767_0069FC40_MU.cpp
 00000000 X ?DoMessage@If844_006A9470@@QAEDPAUG8msg_006A9470@@@Z  # src/game/cSC4DemandSimulator/GM1767_006A9470_MU.cpp
 00000000 X ?SetLocalFundingPercent@G998_DB_006AB940@@QAEXPAUG998_H_006AB940@@PAMI@Z  # src/game/cSC4DepartmentBudget/GM1767_006AB940_MU.cpp
 00000000 X ?GetTractQuotient@cSC4ResidentialSimulator@@QAEMPAPAV?$cISC4SimGrid@M@@PAPAV?$cISC4SimGrid@G@@II@Z  # src/game/cSC4ResidentialSimulator/GM1767_006F6FC0_MU.cpp
@@ -26777,7 +26777,7 @@
 00000000 X ?LinesIntersect2D@@YA_NPAM0000@Z  # src/game/SC4GeometryUtilities/GM1772_005D74D0_MU.cpp
 00000000 X ?MoveConstructionCrewToNextCell@NCC879_00607AD0@@QAE_NPAUCrew879_00607AD0@@@Z  # src/game/cSC4NetworkConstructionCrew/GM1772_00607AD0_MU.cpp
 00000000 X ?insert_equal_noresize@?$hashtable@U?$pair@$$CBKUV_611890@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUV_611890@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUV_611890@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUV_611890@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUV_611890@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUV_611890@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUV_611890@@@_STL@@@2@@2@ABU?$pair@$$CBKUV_611890@@@2@@Z  # src/game/std/GM1772_00611890_M.cpp
-00000000 X ?ComputeAverageCrime@G991_Crime_0069FD70@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1772_0069FD70_MU.cpp
+00000000 X ?ComputeAverageCrime@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/GM1772_0069FD70_MU.cpp
 00000000 X ??$sort_heap@PAHUCmp6A@@@_STL@@YAXPAH0UCmp6A@@@Z  # src/game/std/GM1772_006A80A0_M.cpp
 00000000 X ?UpdateNeedsPower@C6B_006BFD20@@QAEXXZ  # src/game/cSC4Lot/GM1772_006BFD20_MU.cpp
 00000000 X ?GetTransitSwitches@AM71_00714460@@QAEXPAV?$list@PAUI71_00714460@@U?$GAl71_00714460@PAUI71_00714460@@@@@_STL@@@Z  # src/game/std/GM1772_00714460_MU.cpp
@@ -26799,7 +26799,7 @@
 00000000 X ?TestPlacement@This836f_00645640@@QAE_NH@Z  # src/game/cSC4NetworkToolUI/GM1773_00645640_MU.cpp
 00000000 X ??$__pop_heap@PAURZ_3670@@U1@P6A_NABU1@0@ZH@_STL@@YAXPAURZ_3670@@00U1@P6A_NABU1@2@ZPAH@Z  # src/game/std/GM1773_00663670_M.cpp
 00000000 X ?F@Sim69@@QAEXPAUQ69@@@Z  # src/game/cSC4CivicBuildingSimulator/GM1773_0069DE20_M.cpp
-00000000 X ?Write@Sim_69F_0069F600@@QAE_NPAUSt_69F_0069F600@@@Z  # src/game/cSC4CrimeSimulator/GM1773_0069F600_MU.cpp
+00000000 X ?Write@cSC4CrimeSimulator@@UAE_NAAVcIGZOStream@@@Z  # src/game/cSC4CrimeSimulator/GM1773_0069F600_MU.cpp
 00000000 X ?FUN_006face0_006FACE0@@YGXPAV?$list@PAUO_6FA_006FACE0@@V?$A6FA_006FACE0@PAUO_6FA_006FACE0@@@@@_STL@@0PAV?$vector@IV?$allocator@I@_STL@@@2@@Z  # src/game/std/GM1773_006FACE0_MU.cpp
 00000000 X ?Adj_726b10_00726B10@@YAXPAUE_726B10_00726B10@@HHU1@H@Z  # src/game/cSC4WeatherSimulator/GM1773_00726B10_MU.cpp
 00000000 X ?Create@TR_00748130@@QAE_NXZ  # src/game/cSTETerrain/GM1773_00748130_MU.cpp
@@ -27554,7 +27554,7 @@
 00000000 X ?UpdateShadow@cSC4NetworkOccupantWithPreBuiltModel@@QAEX_N@Z  # src/game/cSC4NetworkOccupantWithPreBuiltModel/SUB12031938_0061E340_MU.cpp
 00000000 X __real@40b9999a  # src/game/cSC4NetworkOccupantWithPreBuiltModel/SUB12031938_0061E340_MU.cpp
 00000000 X ?GetValue@cSC4ValueDialog_00688370@@UAEXPAVcISC4ValueSink_00688370@@@Z  # src/game/cSCSint64TextEntryView/SUB12031938_00688370_MU.cpp
-00000000 X ?DoCensus@Crime69_0069FB00@@QAEXXZ  # src/game/cSC4CrimeSimulator/SUB12031938_0069FB00_MU.cpp
+00000000 X ?DoCensus@cSC4CrimeSimulator@@QAEXXZ  # src/game/cSC4CrimeSimulator/SUB12031938_0069FB00_MU.cpp
 00000000 X __real@3ca3d70a  # src/game/cSC4CrimeSimulator/SUB12031938_0069FB00_MU.cpp
 00000000 X ?InitBoundaryRules@gm609_Dev_006CA160@@QAEXXZ  # src/game/cSC4LotDeveloper/SUB12031938_006CA160_MU.cpp
 00000000 X ?InitBoundaryRules@cSC4ZoneDeveloper_0072FF80@@QAEXXZ  # src/game/cSC4ZoneDeveloper/SUB12031938_0072FF80_MU.cpp
@@ -27946,7 +27946,7 @@
 00000000 X ??_C@_07DPIHCDDD@?$CFs_?$CF08x?$AA@  # src/game/cSCResKeyInputView/SUB12081157_006823D0_MU.cpp
 00000000 X ?setFileName@KeyView682_006823D0@@QAEXXZ  # src/game/cSCResKeyInputView/SUB12081157_006823D0_MU.cpp
 00000000 X ?GetBuildingMapKey@@YGDH@Z  # src/game/cSC4BuildingDevelopmentSimulator/SUB12081157_0069CCB0_MU.cpp
-00000000 X ?AddCrimes@Crime6A_006A1DE0@@QAEHH@Z  # src/game/cSC4CrimeSimulator/SUB12081157_006A1DE0_MU.cpp
+00000000 X ?AddCrimes@cSC4CrimeSimulator@@QAEHH@Z  # src/game/cSC4CrimeSimulator/SUB12081157_006A1DE0_MU.cpp
 00000000 X ?FUN_006ab040@Own6A_006AB040@@QAEPAUX6A_006AB040@@KE@Z  # src/game/_unsorted/SUB12081157_006AB040_MU.cpp
 00000000 X ?Pick@Dev6C5_006C5360@@QAEMPAUOcc6C5_006C5360@@HHPAM@Z  # src/game/cSC4LotDeveloper/SUB12081157_006C5360_MU.cpp
 00000000 X ?FUN_006e9620@C6E_006E9620@@QAE?AUFV6E_006E9620@@MI@Z  # src/game/cPortLot/SUB12081157_006E9620_MU.cpp
@@ -29631,7 +29631,7 @@
 00000000 X ?createButton@@YGXPAPAUWin78@@HHHH@Z  # src/game/cSCResourceCatalogView/GM1302_006859B0_M.cpp
 00000000 X ?AddNewBuildingOccupant@cSC4BuildingDevelopmentSimulator@@UAEPAVcISC4BuildingOccupant@@IPAMH@Z  # src/game/cSC4BuildingDevelopmentSimulator/GM1639_00698DE0_MU.cpp
 00000000 X ?StaticInit@cSC4BuildingDevelopmentSimulator@@SA_NPAX@Z  # src/game/cSC4BuildingDevelopmentSimulator/PRM_0069D1D0_M.cpp
-00000000 X ?Read@Crime_006A05E0@@QAE_NPAUIS_006A05E0@@@Z  # src/game/cSC4CrimeSimulator/GM1783_006A05E0_MU.cpp
+00000000 X ?Read@cSC4CrimeSimulator@@UAE_NAAVcIGZIStream@@@Z  # src/game/cSC4CrimeSimulator/GM1783_006A05E0_MU.cpp
 00000000 X ?AddRef@cThing_006A9830_006A9830@@QAEIXZ  # src/game/_unsorted/L_006A9830.cpp
 00000000 X ?ProtectionEndOfCycle@cSC4FireProtectionSimulator@@UAEXXZ  # src/game/cSC4FireProtectionSimulator/PRM_006AD320_MU.cpp
 00000000 X ?LevelRect@Z16_006BA6B0@@QAEXPAHM_N@Z  # src/game/cSC4LandfillZone/GM1576_006BA6B0_MU.cpp
@@ -30674,7 +30674,7 @@
 00000000 X ?SimulateExistingFloraOccupant@cSC4FloraSimulator_006AFBE0@@QAEXPAUOcc0A80_006AFBE0@@@Z  # src/game/cSC4FloraSimulator/SUB12171053_006AFBE0_MU.cpp
 00000000 X ?DoMessage@Tgt621_006F4E90@@QAE_NPAUMsg621_006F4E90@@@Z  # src/game/cSC4PropDeveloper/SUB12171053_006F4E90_MU.cpp
 00000000 X ?BuildWaterAccessMap@F1_Sim_00701BB0@@QAEXXZ  # src/game/cSC4SeaportDeveloper/SUB12171053_00701BB0_MU.cpp
-00000000 X ?Build@Dev_0070B440@@QAEHPAUReq_0070B440@@@Z  # src/game/cSC4TractDeveloper/SUB12171053_0070B440_MU.cpp
+00000000 X ?Build@cSC4TractDeveloper@@QAEHPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12171053_0070B440_MU.cpp
 00000000 X ?RecordGrowthAttempt@cSC4TractDeveloper@@QAEXXZ  # src/game/cSC4TractDeveloper/SUB12171053_0070CFA0_MU.cpp
 00000000 X ?ReadTextureInfo_0074F180@@YAXPAUTKey_0074F180@@@Z  # src/game/cSTETerrain/SUB12171053_0074F180_MU.cpp
 00000000 X ?FUN_0079eb40_0079EB40@@YAXPAURows_0079EB40@@0@Z  # src/game/_unsorted/SUB12171053_0079EB40_MU.cpp
@@ -30772,7 +30772,7 @@
 00000000 X ??_C@_0L@NIPOALLE@?$CFLanguage?$CF?$AA@  # src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
 00000000 X ?CreateDBSegmentCallback@cSC4App@@SAXABVcIGZString@@0PAX@Z  # src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
 00000000 X ?GetTerrainSummaryInfo@cSC4ViewInputControlQuery_004D6C70_004D6C70@@QAEXAAVcRZString@@0@Z  # src/game/cSC4ViewInputControlQuery/SUB12180257_004D6C70_MU.cpp
-00000000 X ?ChooseLotAndBuilding@cSC4TractDeveloper_00709BA0@@QAEHPAUDevelopRequest_00709BA0@@@Z  # src/game/cSC4TractDeveloper/SUB12180257_00709BA0_MU.cpp
+00000000 X ?PickBuilding@cSC4TractDeveloper@@QAEHPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12180257_00709BA0_MU.cpp
 00000000 X ?ReadRegistryString_005C2D10_005C2D10@@YG?AVcRZString@@PAXABVcIGZString@@@Z  # src/game/_unsorted/SUB12180324_005C2D10_MU.cpp
 00000000 X ?GetPropertyReadableName@cSCResExemplarFactory_0067FE80_0067FE80@@QAE_NIPAVcRZString@@@Z  # src/game/cSCResExemplarFactory/SUB12180324_0067FE80_MU.cpp
 00000000 X ??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@  # src/game/_unsorted/SUB12180349_00441360_MU.cpp
@@ -31157,7 +31157,7 @@
 00000000 X ??$__find@PAVcRZString@@V1@@_STL@@YAPAVcRZString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z  # src/game/std/SUB12220154_00704450_MU.cpp
 00000000 X ?PerformAggregation@cSC4TractDeveloper@@QAE_NPAVCandidateLot@1@AAPAVcISC4Lot@@@Z  # src/game/cSC4TractDeveloper/SUB12220154_007068E0_MU.cpp
 00000000 X ?ListCandidateLots_Aggregation@cSC4TractDeveloper@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB12220154_007097E0_MU.cpp
-00000000 X ?BuildFarm@cSC4TractDeveloper_0070B640@@QAEHPAUcTract_0070B640@@@Z  # src/game/cSC4TractDeveloper/SUB12220154_0070B640_MU.cpp
+00000000 X ?BuildFarm@cSC4TractDeveloper@@QAEHPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12220154_0070B640_MU.cpp
 00000000 X ?WorkOnReRouteTrips@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z  # src/game/cSC4TrafficSimulator/SUB12220154_0071D020_MU.cpp
 00000000 X ?Run@Sim_0071DC90@@QAE_NPAUTimeArg_0071DC90@@@Z  # src/game/cSC4TrafficSimulator/SUB12220154_0071DC90_MU.cpp
 00000000 X ?WorkOnSimCycle@cSC4TrafficSimulator_00720F00@@QAE_NI@Z  # src/game/cSC4TrafficSimulator/SUB12220154_00720F00_MU.cpp
@@ -32683,8 +32683,8 @@
 00000000 X ??_C@_0O@CMDCOLFF@stage?5too?5big?$AA@  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
 00000000 X ??_C@_0O@IOONBLJJ@lot?5not?5ready?$AA@  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
 00000000 X ??_C@_0P@DLFOOMHB@monopoly?5piece?$AA@  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
-00000000 X ?WriteOutcomeStats@@YAXPAVcSC4DevelopmentAttemptLog_004CDF80@@@Z  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
-00000000 X ?WriteBuildInfo@@YAXPAVcSC4DevelopmentAttemptLog_004CDF80@@@Z  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
+00000000 X ?WriteOutcomeStats@@YAXPBVGrowthAttemptRecord@cSC4TractDeveloper@@@Z  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
+00000000 X ?WriteBuildInfo@@YAXPBVGrowthAttemptRecord@cSC4TractDeveloper@@@Z  # src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
 00000000 X ??_C@_0BK@ODJCEKPC@?$DNtext?$EA?$CF08X?$DN?5?$CFs?5?$DNadv?$EA?$CF08X?$DN?$AA@  # src/game/cSC4MySimBalloonAdvice/SUB12270125_00409300_MU.cpp
 00000000 X ?refresh_text@cSC4Advice_00409300@@UAE_NXZ  # src/game/cSC4MySimBalloonAdvice/SUB12270125_00409300_MU.cpp
 00000000 X ??_C@_0N@CDALDCFH@advisor_type?$AA@  # src/game/cSC4Advisor/SUB12270125_0040FA10_MU.cpp
@@ -32919,7 +32919,7 @@
 00000000 X ?GetChanceOfStrike@cSC4ResidentialSimulator@@QAE?AUSC4Percentage@@AAUtDepartmentData@1@ABV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@II@Z  # src/game/cSC4ResidentialSimulator/SUB12270125_006F9390_MU.cpp
 00000000 X ?GetHealthSystemRating@cSC4ResidentialSimulator@@UAE?AUSC4Percentage@@XZ  # src/game/cSC4ResidentialSimulator/SUB12270125_006F9DD0_MU.cpp
 00000000 X ?GetSchoolSystemRating@cSC4ResidentialSimulator@@UAE?AUSC4Percentage@@XZ  # src/game/cSC4ResidentialSimulator/SUB12270125_006F9F20_MU.cpp
-00000000 X ?Build@cSC4TractDeveloper_0070A9B0_0070A9B0@@QAEXPAUDevelopmentPlot_0070A9B0_0070A9B0@@@Z  # src/game/cSC4TractDeveloper/SUB12270125_0070A9B0_MU.cpp
+00000000 X ?PerformSubdivision@cSC4TractDeveloper@@QAEXPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12270125_0070A9B0_MU.cpp
 00000000 X ?CompleteTripSourceCalculations@cSC4TrafficSimulator_0070F0A0@@QAEXPAVcISC4TrafficSource@@@Z  # src/game/cSC4TrafficSimulator/SUB12270125_0070F0A0_MU.cpp
 00000000 X ?UpdateCongestionMaps@cSC4TrafficSimulator_0070F460@@QAE_NAB_J@Z  # src/game/cSC4TrafficSimulator/SUB12270125_0070F460_MU.cpp
 00000000 X ?DoDailySimulation@cSC4TrafficSimulator_007215C0@@QAE_NXZ  # src/game/cSC4TrafficSimulator/SUB12270125_007215C0_MU.cpp
@@ -33673,7 +33673,7 @@
 00000000 X ?ComputeOccupantGrade@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@PAV?$cSC4SimGrid_006FD970@E@@IPAV?$cSC4SimGrid_006FD970@M@@PBHH_NH@Z  # src/game/cSC4ResidentialSimulator/SUB12270351_006FD970_MU.cpp
 00000000 X ?IsOccupantIncluded@cOccupantFilterInRect_007010E0@@QAE_NPAVcISC4Occupant@@@Z  # src/game/cSC4SeaportDeveloper/SUB12270351_007010E0_MU.cpp
 00000000 X ?IsLotConfigurationCompatible@cSC4TractDeveloper@@QAEHPAVcISC4LotConfiguration@@PAVCandidateLot@1@_N@Z  # src/game/cSC4TractDeveloper/SUB12270351_00706500_MU.cpp
-00000000 X ?IsLotSuitable@cSC4TractDeveloper_00707A60@@QAEHPAVcISC4Lot@@_N@Z  # src/game/cSC4TractDeveloper/SUB12270351_00707A60_MU.cpp
+00000000 X ?IsLotSuitable@cSC4TractDeveloper@@QAEHPAVcISC4Lot@@_N@Z  # src/game/cSC4TractDeveloper/SUB12270351_00707A60_MU.cpp
 00000000 X ?ListExistingLots@cSC4TractDeveloper@@QAEXXZ  # src/game/cSC4TractDeveloper/SUB12270351_00707FB0_MU.cpp
 00000000 X ?GetOrCreate@cCellNodeGrid_0070FB70@@QAEPAVcCellNode_0070FB70@@IHH@Z  # src/game/cSC4TrafficSimulator/SUB12270351_0070FB70_MU.cpp
 00000000 X ?ClearVolumes@cSC4TrafficSimulator_0070FCE0@@QAEXXZ  # src/game/cSC4TrafficSimulator/SUB12270351_0070FCE0_MU.cpp
@@ -34754,7 +34754,7 @@
 00000000 X ?ReadPropertyLine_0067E780@@YA_NAAUcTextReader_0067E780@@AAIAAVcIGZVariant@@@Z  # src/game/_unsorted/SUB12271510_0067E780_MU.cpp
 00000000 X ?addResource@cSCResourceCatalogView_00685D70@@QAE_NXZ  # src/game/cSCResourceCatalogView/SUB12271510_00685D70_MU.cpp
 00000000 X ?ReadSimulatorTunableValues@cSC4AuraSimulator_0068D700@@QAEXXZ  # src/game/cSC4AuraSimulator/SUB12271510_0068D700_MU.cpp
-00000000 X ?LoadCrimeTypeFromExemplar@cSC4CrimeSimulator_0069FCF0@@SAXABUcGZPersistResourceKey@@@Z  # src/game/cSC4CrimeSimulator/SUB12271510_0069FCF0_MU.cpp
+00000000 X ?LoadCrimeTypeFromExemplar@cSC4CrimeSimulator@@SAXABUcGZPersistResourceKey@@@Z  # src/game/cSC4CrimeSimulator/SUB12271510_0069FCF0_MU.cpp
 00000000 X ?Grow@?$SC4CellRegion@H@@QAEXH@Z  # src/game/cSC4CellRegion/SUB12271510_006BAEE0_MU.cpp
 00000000 X ??0cSC4LandfillZone_006BBD60@@QAE@ABV?$SC4CellRegion@H@@@Z  # src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
 00000000 X ??_EcSC4LandfillZone_006BBD60@@UAEPAXI@Z  # src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
@@ -34767,8 +34767,8 @@
 00000000 X ?UpdatePollutionVisualEffect@cSC4PollutionSimulator_006E63C0@@QAEXXZ  # src/game/cSC4PollutionSimulator/SUB12271510_006E63C0_MU.cpp
 00000000 X ?OnNewLotCreated@cSC4SeaportDeveloper_00701370@@UAEXAAVcPortLot_00701370@@@Z  # src/game/cSC4SeaportDeveloper/SUB12271510_00701370_MU.cpp
 00000000 X ??0CandidateLot@cSC4TractDeveloper@@QAE@XZ  # src/game/cSC4TractDeveloper/SUB12271510_00707680_MU.cpp
-00000000 X ?IsAggregationLegal@cSC4TractDeveloper_00708700@@QAE_NPAUcTract_00708700@@@Z  # src/game/cSC4TractDeveloper/SUB12271510_00708700_MU.cpp
-00000000 X ?ProposeForSubdividedLots@cSC4TractDeveloper_00708C00@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB12271510_00708C00_MU.cpp
+00000000 X ?IsAggregationLegal@cSC4TractDeveloper@@QAE_NPAVCandidateLot@1@@Z  # src/game/cSC4TractDeveloper/SUB12271510_00708700_MU.cpp
+00000000 X ?ListCandidateLots_Subdivision@cSC4TractDeveloper@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB12271510_00708C00_MU.cpp
 00000000 X ?Decline@cSC4TractDeveloper@@UAEHABVGrowthProfile@cISC4BuildingDevelopmentSimulator@@@Z  # src/game/cSC4TractDeveloper/SUB12271510_00709200_MU.cpp
 00000000 X ?WalkNetwork@cSC4TrafficSimulator_00717EC0@@QAEXHHHH@Z  # src/game/cSC4TrafficSimulator/SUB12271510_00717EC0_MU.cpp
 00000000 X ??_C@_0BB@IKHMEGPG@cSTESurfaceWater?$AA@  # src/game/cSTESurfaceWater/SUB12271510_0073FE70_MU.cpp
@@ -39871,7 +39871,7 @@
 00000000 X ?DoPlayerDriveTick@cSC4Train_005591A0@@QAE_NM@Z  # src/game/cSC4Train/SUB01012120_005591A0_MU.cpp
 00000000 X ?RunOut@cSC4Watercraft_0056AF90@@QAE_NM@Z  # src/game/cSC4Watercraft/SUB01012120_0056AF90_MU.cpp
 00000000 X ?PlacePoles@cSC4PowerLineTool_00651560@@QAEX_N@Z  # src/game/cSC4PowerLineTool/SUB01012120_00651560_MU.cpp
-00000000 X ?ProposeForLots@cSC4TractDeveloper_00708110@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB01012120_00708110_MU.cpp
+00000000 X ?ListCandidateLots_Existing@cSC4TractDeveloper@@QAEHXZ  # src/game/cSC4TractDeveloper/SUB01012120_00708110_MU.cpp
 00000000 X ?SimulateMoisture@cSC4WeatherSimulator@@QAEXABU?$SC4Rect@I@@@Z  # src/game/cSC4WeatherSimulator/SUB01012120_00726BF0_MU.cpp
 00000000 X ?AddSupportLines@@YAXPAUtBridgePiece@@HHPBUcS3DVector3@@111HIM@Z  # src/game/cSC4NetworkTool/SUB12101000_00630F70_MU.cpp
 00000000 X ?LayOutBridge@cSC4NetworkTool@@QAEXPAUtBridgeRequest@@@Z  # src/game/cSC4NetworkTool/SUB12101000_00630F70_MU.cpp
