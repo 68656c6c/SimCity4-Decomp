@@ -147,7 +147,7 @@ bool FindConnection(int cellX, int cellZ, cISC4NetworkOccupant **occupant, int n
 class cSC4MeshNetworkOccupant          // constructor 0x0065C330
 {
 public:
-	void AddVertices(bool flipU, bool flipV, tMeshVertexList &output, const cMeshVertex *vertices, int vertexCount,
+	void MakeCustomUndergroundPiece(bool flipU, bool flipV, tMeshVertexList &output, const cMeshVertex *vertices, int vertexCount,
 		const int *firstEdgeVertices, int firstEdgeCount, int firstEdge,
 		const int *secondEdgeVertices, int secondEdgeCount, int secondEdge, const float *edgeWeights);
 private:
@@ -163,7 +163,7 @@ private:
 };
 
 #pragma code_seg(".text$0065D160")
-void cSC4MeshNetworkOccupant::AddVertices(bool flipU, bool flipV, tMeshVertexList &output, const cMeshVertex *vertices,
+void cSC4MeshNetworkOccupant::MakeCustomUndergroundPiece(bool flipU, bool flipV, tMeshVertexList &output, const cMeshVertex *vertices,
 	int vertexCount, const int *firstEdgeVertices, int firstEdgeCount, int firstEdge,
 	const int *secondEdgeVertices, int secondEdgeCount, int secondEdge, const float *edgeWeights)
 {

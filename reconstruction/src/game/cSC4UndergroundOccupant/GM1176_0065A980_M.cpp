@@ -79,11 +79,11 @@ struct G230J_S {
 struct G230J_D;
 struct G230J_X : G230J_S {
     void Base_005E9010(unsigned id, unsigned x);
-    void Post_0065A980(unsigned id, unsigned x);
+    void PostOccupantMessage(unsigned id, unsigned x);
 };
 struct G230J_D : G230J_P, G230J_X {};
 #pragma code_seg(".text$0065A980")
-void G230J_X::Post_0065A980(unsigned id, unsigned x)
+void G230J_X::PostOccupantMessage(unsigned id, unsigned x)
 {
     Base_005E9010(id, x);
     if (id == 0x99ef1142 || id == 0x99ef1143) {

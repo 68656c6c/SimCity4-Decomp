@@ -10,10 +10,10 @@ struct Occ65_0065CD90 {
     TexB65_0065CD90 *t1cc, *t1d0, *t1d4, *t1d8, *t1dc, *t1e0;
     Vec65_0065CD90 v1e4; Vec65_0065CD90 v1f0; char pad_0x1fc[0x244 - 0x1fc]; I65_0065CD90 *p244;
     void F00619100_0065CD90();
-    void ReleaseRes();
+    void Shutdown();
 };
 #pragma code_seg(".text$0065CD90")
-void Occ65_0065CD90::ReleaseRes() // KEEP-WORSE rewritten from raw Ghidra
+void Occ65_0065CD90::Shutdown() // KEEP-WORSE rewritten from raw Ghidra
 {
     if (t1b0) t1b0->Release();
     if (t178) t178->Release();

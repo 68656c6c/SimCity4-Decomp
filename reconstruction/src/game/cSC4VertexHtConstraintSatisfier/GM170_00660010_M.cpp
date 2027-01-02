@@ -4,10 +4,10 @@ struct G170V_List_00660010 { G170V_Node_00660010 *head; void Push65e870(const G1
 struct G170V_S_00660010 {
   char unknown_0x00[0x44]; G170V_List_00660010 list;
   bool Chk65eca0(int v, int n);
-  void F00660010(int a, int b, int c, float v);
+  void InsertSmoothnessConstraint(int a, int b, int c, float v);
 };
 #pragma code_seg(".text$00660010")
-void G170V_S_00660010::F00660010(int a, int b, int c, float v)
+void G170V_S_00660010::InsertSmoothnessConstraint(int a, int b, int c, float v)
 {
   if (a == b || b == c || c == a) return;
   if (!Chk65eca0(a, 0x20) || !Chk65eca0(b, 0x20) || !Chk65eca0(c, 0x20)) return;

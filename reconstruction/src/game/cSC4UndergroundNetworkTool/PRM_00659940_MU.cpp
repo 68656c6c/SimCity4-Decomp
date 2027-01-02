@@ -7,15 +7,15 @@ struct Msg659_00659940 { virtual void s0_00659940(); virtual void s1(); virtual 
 extern Grid659_00659940 *DAT_00b43cec_00659940;
 extern Msg659_00659940 *DAT_00b43ccc_00659940;
 struct B0_659_00659940 { virtual void a0_00659940(); int m4; };
-struct B1_659_00659940 { virtual bool Update(); };
+struct B1_659_00659940 { virtual bool InitCustomView(); };
 struct B2_659_00659940 { virtual void c0_00659940(); };
 class Full659_00659940 : public B0_659_00659940, public B1_659_00659940, public B2_659_00659940 {
 public:
     void Cell_00659940(int r, int c);
-    virtual bool Update();
+    virtual bool InitCustomView();
 };
 #pragma code_seg(".text$00659940")
-bool Full659_00659940::Update()
+bool Full659_00659940::InitCustomView()
 {
     int rows = DAT_00b43cec_00659940->Rows();
     int cols = DAT_00b43cec_00659940->Cols();
