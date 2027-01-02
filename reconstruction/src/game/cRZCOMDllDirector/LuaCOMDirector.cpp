@@ -88,7 +88,7 @@ cSCLuaCOMDirector::cSCLuaCOMDirector()
 }
 
 #pragma code_seg(".text$00880180")
-cRZCOMDllDirector *GetLuaCOMDirector()
+cRZCOMDllDirector *GetSCLuaCOMDirector()
 {
 	static cSCLuaCOMDirector sDirector;
 	return &sDirector;

@@ -75,7 +75,7 @@ bool __stdcall F8B1B80(DbgObj50 *o, const cIGZString &name, int id, bool *found)
 	return false;
 }
 #pragma code_seg(".text$008B1D60")
-bool cDbgMgr::GetPos(cIGZLua5Thread *lua, int level, cRZString *file, int *line)
+bool cDbgMgr::GetCurrentScriptNameAndLine(cIGZLua5Thread *lua, int level, cRZString *file, int *line)
 {
 	bool ok = false;
 	lua_State *L = lua->GetContext();
@@ -110,7 +110,7 @@ bool cGZLuaScriptServer_008B1E00::ShouldBreak(DbgObj50 *info)
 	{
 		cRZString file;
 		int line;
-		gDbgMgr8B1.GetPos((cIGZLua5Thread *)(cIGZUnknown *)info->lua, 0, &file, &line);
+		gDbgMgr8B1.GetCurrentScriptNameAndLine((cIGZLua5Thread *)(cIGZUnknown *)info->lua, 0, &file, &line);
 		N20 *head = info->list.head;
 		for (N20 *node = head->next; node != head; node = node->next)
 		{

@@ -20,10 +20,10 @@ struct cHost8B30B0_008B30B0 : Fill<0x128 / 4>
 	int f138;
 	char pad_0x13c[0x150 - 0x13c];
 	LS_008B30B0 l150;
-	void Fn8B30B0();
+	void SetupScriptViewCaption();
 };
 #pragma code_seg(".text$008B30B0")
-void cHost8B30B0_008B30B0::Fn8B30B0()
+void cHost8B30B0_008B30B0::SetupScriptViewCaption()
 {
 	cRZString path;
 	if (l150.empty())

@@ -75,13 +75,13 @@ struct Obj15_008B51A0
 	bool fn8B5000_008B51A0(int key, uint32_t a, uint32_t b);
 	bool fn8B5070_008B51A0(int key, uint32_t a, uint32_t b, bool v);
 	bool fn8B5110_008B51A0(int key, uint32_t a, uint32_t b, cOutIf_008B51A0 *out);
-	bool fn8B51A0(int key, uint32_t a, uint32_t b, uint32_t x);
+	bool SetBreakpointCondition(int key, uint32_t a, uint32_t b, uint32_t x);
 };
 
 
 
 #pragma code_seg(".text$008B51A0")
-bool Obj15_008B51A0::fn8B51A0(int key, uint32_t a, uint32_t b, uint32_t x)
+bool Obj15_008B51A0::SetBreakpointCondition(int key, uint32_t a, uint32_t b, uint32_t x)
 {
     unsigned kk = key;
     cDbgMap_008B51A0 *m = &infoByKey;

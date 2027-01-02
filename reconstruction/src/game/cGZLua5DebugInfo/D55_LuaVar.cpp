@@ -149,7 +149,7 @@ int lua_toboolean(lua_State *L, int idx);
 const char *lua_tostring(lua_State *L, int idx);
 unsigned lua_strlen(lua_State *L, int idx);
 #pragma code_seg(".text$008B0690")
-bool __stdcall F8B0690(cSCLua *a, cVarMemV *b)
+bool __stdcall GetVariantFromLuaStackItem(cSCLua *a, cVarMemV *b)
 {
 	lua_State *L = a->GetContext();
 	switch (lua_type(L, 1)) {

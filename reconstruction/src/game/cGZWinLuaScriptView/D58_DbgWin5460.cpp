@@ -166,7 +166,7 @@ struct cDbgWinD3 : W3
 	void Fn8B4BA0();
 	void PostInit();
 	bool Fn8B53C0(cRZString *name, int line);
-	void Fn8B5460();
+	void RefreshView();
 	bool DoMessageD3(cGZMsgD3 *m);
 	bool Fn8B5880(int idx);
 	Obj22 *Fn8AFE40(cRZString *name);
@@ -201,7 +201,7 @@ __forceinline void Transfer(N20 *pos, N20 *first, N20 *last)
 #pragma code_seg()
 
 #pragma code_seg(".text$008B5460")
-void cDbgWinD3::Fn8B5460()
+void cDbgWinD3::RefreshView()
 {
 	if (f13c)
 	{

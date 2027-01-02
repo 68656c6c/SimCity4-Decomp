@@ -23,7 +23,7 @@ public:
 	virtual uint32_t Release();
 	virtual cIGZLua5Thread *CreateLua();
 	virtual bool OpenLibs(unsigned flags);
-	virtual bool CloseLibs();
+	virtual bool Close();
 	virtual int CreateThread(cIGZLua5Thread **out, unsigned flags, int cls);
 	virtual bool KillThread(int id);
 	virtual int H8(int a, int b, int *c);
@@ -86,11 +86,11 @@ class cLuaMain : public cLuaMainBase, public cGZLua5ThreadPart, public cIGZLua5
 {
 public:
 	virtual bool OpenLibs(unsigned flags);
-	virtual bool CloseLibs();
+	virtual bool Close();
 	cLuaThreads mgr;
 };
 #pragma code_seg(".text$008B89B0")
-bool cLuaMain::CloseLibs()
+bool cLuaMain::Close()
 {
 	cFPUGuard guard;
 	lua_State *l = L;

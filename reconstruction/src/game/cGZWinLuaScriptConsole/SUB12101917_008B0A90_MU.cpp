@@ -6,7 +6,7 @@
 // NM 008B2C80 cDbgWinX_008B0A90::Fn8B2C80_008B0A90: orig 492 B, ours 207 B, 127 diff lines; logic approximate (fills a listbox from text); original is 492 B
 // NM 008B3550 cDbgWinX_008B0A90::Fn8B3550_008B0A90: orig 503 B, ours 460 B, 131 diff lines; logic approximate (breakpoint list refresh); string temps simplified
 // NM 008B32B0 cObjBy::Fn8B32B0_008B0A90: orig 665 B, ours 563 B, 317 diff lines; breakpoint creation; tail (set insert, 6C0030/412040 helpers) not transcribed
-// NM 008B0A90 cDbgWinX_008B0A90::Fn8B0A90: orig 419 B, ours 387 B, 174 diff lines; modal dialog creation; string literal contents unknown
+// NM 008B0A90 cDbgWinX_008B0A90::GetOpenFilePath: orig 419 B, ours 387 B, 174 diff lines; modal dialog creation; string literal contents unknown
 // NM 008B0860 cDbgWinX_008B0A90::Fn8B0860_008B0A90: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
 // NM 008B2960 cDbgWinX_008B0A90::Fn8B2960_008B0A90: orig 345 B, ours 397 B, 189 diff lines; middle part guessed; calls members of the debug window via inferred slots
 // NM 008B2E70 cDbgWinX_008B0A90::Fn8B2E70x_008B0A90: orig 572 B, ours 735 B, 274 diff lines; listbox creation as a straight sequence of virtual calls; string literal contents unknown
@@ -236,7 +236,7 @@ struct cDbgWinX_008B0A90 : cDbgWinD3_008B0A90
 	void Fn8B2E70x_008B0A90(cRZAutoRefCount<cIGZUnknown> *r, cRZString *s);
 	void Base99B6A5_008B0A90();      // 0x0099B6A5
 	void Fn8AEBC0_008B0A90(int a, int b);   // 0x008AEBC0
-	bool Fn8B0A90(cRZString *a, cRZString *b);
+	bool GetOpenFilePath(cRZString *a, cRZString *b);
 	void Fn8B2540_008B0A90(sInfoX_008B0A90 *s);
 	static bool Fn8B0860_008B0A90(char *self);
 	static bool Base8AED10_008B0A90(char *self);   // 0x008AED10 (thiscall in the original)
@@ -287,7 +287,7 @@ struct sDlgRes_008B0A90 { int type; int f4; int val; int fc; int f10; };
 SL_008B0A90(cDlg48b, 0x48, bool, (sDlgRes_008B0A90 *out))
 struct sDlgBase9A_008B0A90 { sDlgBase9A_008B0A90 *Ctor(); };
 #pragma code_seg(".text$008B0A90")
-bool cDbgWinX_008B0A90::Fn8B0A90(cRZString *a0, cRZString *a1)
+bool cDbgWinX_008B0A90::GetOpenFilePath(cRZString *a0, cRZString *a1)
 {
     bool ok = false;
     cIDlgSvcPtr_008B0A90 svc;

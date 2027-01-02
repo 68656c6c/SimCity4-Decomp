@@ -214,7 +214,7 @@ cRZCOMDllDirector *GetDirector664B60();  // 0x00664B60
 cRZCOMDllDirector *GetDirector825C40();  // 0x00825C40
 cRZCOMDllDirector *GetDirector975363();  // 0x00975363
 cRZCOMDllDirector *GetDirector9898E0();  // 0x009898E0
-cRZCOMDllDirector *GetLuaCOMDirector();  // 0x00880180
+cRZCOMDllDirector *GetSCLuaCOMDirector();  // 0x00880180
 uint32_t GetClassID407A90();  // 0x00407A90
 uint32_t GetClassID40CE00();  // 0x0040CE00
 uint32_t GetClassID40D380();  // 0x0040D380
@@ -446,7 +446,7 @@ cSC4COMDirector::cSC4COMDirector()
 		director = GetDirector514C30();
 		framework->AddDirector(director);
 		director->OnStart(com);
-		director = GetLuaCOMDirector();
+		director = GetSCLuaCOMDirector();
 		framework->AddDirector(director);
 		director->OnStart(com);
 	}

@@ -91,13 +91,13 @@ struct cLuaHostImpl : public cIGZLua5
 {
 	cLuaThreads mgr;
 	LuaErrFn fn;
-	bool OpenLibs(unsigned flags);
+	bool Open(unsigned flags);
 	cLuaHostImpl *Self() { char *m = (char *)this - 0x1c; return m ? this : 0; }
 };
 void RegisterThreadFns8BD6A0(cLuaHostImpl *p);
 namespace nsGZLua5CompatWithLua4 { void OpenLib(cLuaHostImpl *p); }   // 0x008BF160
 #pragma code_seg(".text$008B8890")
-bool cLuaHostImpl::OpenLibs(unsigned flags)
+bool cLuaHostImpl::Open(unsigned flags)
 {
 	cFPUGuard guard;
 	if (STATE == 0)

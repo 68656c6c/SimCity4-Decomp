@@ -154,7 +154,7 @@ struct cDbgWinD3 : W3
 	void Fn8B4980();
 	void Fn8B4BA0();
 	void PostInit();
-	bool Fn8B53C0(cRZString *name, int line);
+	bool SetViewByScriptNameAndLine(cRZString *name, int line);
 	void Fn8B5460();
 	bool DoMessageD3(cGZMsgD3 *m);
 	bool Fn8B5880(int idx);
@@ -239,7 +239,7 @@ bool cDbgSub128::DoMessage(cIMsg2 *m)
 }
 
 #pragma code_seg(".text$008B53C0")
-bool cDbgWinD3::Fn8B53C0(cRZString *name, int line)
+bool cDbgWinD3::SetViewByScriptNameAndLine(cRZString *name, int line)
 {
 	std::string *p = name;
 	if (!(p->size() == 4 && !memcmp(p->c_str(), (const char *)0xac735c, 4)))

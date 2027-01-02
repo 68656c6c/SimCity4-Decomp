@@ -31,10 +31,10 @@ struct cDbgWinX_008B1BF0 : cWinV {
 	void SetB_008B1BF0(int);
 	void SetC_008B1BF0(int);
 	void *Base99A804_008B1BF0();
-	void *Shutdown8B1BF0();
+	void *Shutdown();
 };
 #pragma code_seg(".text$008B1BF0")
-void *cDbgWinX_008B1BF0::Shutdown8B1BF0() {
+void *cDbgWinX_008B1BF0::Shutdown() {
 	if (Base99BC31_008B1BF0()) {
 		SetA_008B1BF0(0);
 		SetB_008B1BF0(0);

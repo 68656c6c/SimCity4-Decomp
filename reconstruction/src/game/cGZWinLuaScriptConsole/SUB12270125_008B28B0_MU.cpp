@@ -1,7 +1,7 @@
 #include "cRZString.h"
 int f104PathA_008B28B0(cRZString &s, cIGZString *out, bool flag);   // 0x0091A93D
 #pragma code_seg(".text$008B28B0")
-void Fn8B28B0_008B28B0(cRZString *s)
+void SanitizeScriptName(cRZString *s)
 {
 	if (s->size() != 0)
 	{

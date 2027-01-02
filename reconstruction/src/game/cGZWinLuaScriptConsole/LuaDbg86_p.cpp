@@ -154,10 +154,10 @@ struct WinQ
 {
 	char unknown_0x00[0x130];
 	cIWC4 *f130;
-	unsigned long Get8B09E0();
+	unsigned long GetSelectedLuaScriptID();
 };
 #pragma code_seg(".text$008B09E0")
-unsigned long WinQ::Get8B09E0()
+unsigned long WinQ::GetSelectedLuaScriptID()
 {
 	struct { int x; int y; } q;
 	unsigned long r = 0;

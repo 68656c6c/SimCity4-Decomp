@@ -28,7 +28,7 @@ public:
 	virtual int GetGCCount();                         // slot 9? 0x008B8C20
 	virtual int GetGCThreshold();                     // 0x008B8C60
 	virtual void SetGCThreshold(int n);               // 0x008B8CA0
-	virtual void SetCallback(LuaAuxFn fn, bool dflt); // 0x008B96D0
+	virtual void SetErrorReporter(LuaAuxFn fn, bool dflt); // 0x008B96D0
 	int pad04;
 	int pad08;
 	int pad0C;
@@ -62,7 +62,7 @@ void cLuaAux::SetGCThreshold(int n)
 }
 
 #pragma code_seg(".text$008B96D0")
-void cLuaAux::SetCallback(LuaAuxFn fn, bool dflt)
+void cLuaAux::SetErrorReporter(LuaAuxFn fn, bool dflt)
 {
 	callback = fn;
 	if (!fn && dflt)

@@ -80,8 +80,8 @@ class cLuaIface   // (name inferred) the thread-management interface of the main
 {
 public:
 	int CreateThread(cIGZLua5Thread **out, unsigned flags, int cls);
-	cIGZLua5Thread *GetThreadHost(int id);
-	bool KillThread(int id);
+	cIGZLua5Thread *GetThread(int id);
+	bool DestroyThread(int id);
 	void *vptr;
 	cLuaThreads mgr;
 };
@@ -104,7 +104,7 @@ int cLuaIface::CreateThread(cIGZLua5Thread **out, unsigned flags, int cls)
 }
 
 #pragma code_seg(".text$008B8A80")
-cIGZLua5Thread *cLuaIface::GetThreadHost(int id)
+cIGZLua5Thread *cLuaIface::GetThread(int id)
 {
 	cFPUGuard guard;
 	lua_State *s = mgr.GetThreadContext(id);
@@ -114,7 +114,7 @@ cIGZLua5Thread *cLuaIface::GetThreadHost(int id)
 }
 
 #pragma code_seg(".text$008B8AE0")
-bool cLuaIface::KillThread(int id)
+bool cLuaIface::DestroyThread(int id)
 {
 	cFPUGuard guard;
 	bool r = mgr.Kill(((lua_State **)this)[-3], id);

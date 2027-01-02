@@ -178,7 +178,7 @@ void F8B28B0_008B3550(cRZString *s);   // 0x008B28B0 (cdecl): tidies a source li
 class cDbgWinX_008B3550
 {
 public:
-	void Fn8B3550();   // RefreshView: refill the breakpoint list
+	void RefreshView();   // refill the breakpoint list
 
 	char pad_0x0[0x12c];
 	cILuaDebugManager_008B3550 *mgr;                    // +0x12C
@@ -186,7 +186,7 @@ public:
 };
 
 #pragma code_seg(".text$008B3550")
-void cDbgWinX_008B3550::Fn8B3550()
+void cDbgWinX_008B3550::RefreshView()
 {
 	if (mgr)
 	{

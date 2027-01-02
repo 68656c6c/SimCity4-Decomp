@@ -33,7 +33,7 @@ void ShortenSourceName_008B4720(cRZString *name);           // 0x008B28B0
 class cGZWinLuaScriptView_008B4720
 {
 public:
-	void SelectCurrentSource();
+	void SetupScriptView();
 	void ShowLine_008B4720(int line);                                                          // 0x008B0C40
 	void ReadSourceText_008B4720(cRZAutoRefCount<cIGZLuaSourceText_008B4720> *text, cRZString *path);   // 0x008B2E70
 	void UpdateTitle_008B4720();                                                               // 0x008B30B0
@@ -50,7 +50,7 @@ private:
 };
 
 #pragma code_seg(".text$008B4720")
-void cGZWinLuaScriptView_008B4720::SelectCurrentSource()
+void cGZWinLuaScriptView_008B4720::SetupScriptView()
 {
 	if (mLevel != -1)
 	{

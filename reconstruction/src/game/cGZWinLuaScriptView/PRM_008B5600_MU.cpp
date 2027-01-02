@@ -168,7 +168,7 @@ struct cDbgWinD3_008B5600 : W3_008B5600
 	void Fn8B5250_008B5600();
 	bool Fn8B53C0_008B5600(cRZString *name, int line);
 	void Fn8B5460_008B5600();
-	bool DoMessageD3(cGZMsgD3_008B5600 *m);
+	bool DoMessage(cGZMsgD3_008B5600 *m);
 	bool Fn8B5880_008B5600(int idx);
 	Obj22_008B5600 *Fn8AFE40_008B5600(cRZString *name);
 	void Fn8AFED0_008B5600();
@@ -201,7 +201,7 @@ __forceinline void Transfer_008B5600(N20_008B5600 *pos, N20_008B5600 *first, N20
 }
 
 #pragma code_seg(".text$008B5600")
-bool cDbgWinD3_008B5600::DoMessageD3(cGZMsgD3_008B5600 *m)
+bool cDbgWinD3_008B5600::DoMessage(cGZMsgD3_008B5600 *m)
 {
     switch (m->type)
     {
