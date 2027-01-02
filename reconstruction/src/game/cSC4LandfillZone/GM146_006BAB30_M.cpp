@@ -10,10 +10,10 @@ struct G146B_006BAB30 {
 };
 struct G146L_006BAB30 {
     char unknown_0x00[0xc]; G146B_006BAB30 *b; char pad_0x10[0x2c - 0x10]; int cnt; unsigned char dirty;
-    int Count();
+    int GetCellCount();
 };
 #pragma code_seg(".text$006BAB30")
-int G146L_006BAB30::Count()
+int G146L_006BAB30::GetCellCount()
 {
     if (dirty) {
         G146B_006BAB30 *r = b;

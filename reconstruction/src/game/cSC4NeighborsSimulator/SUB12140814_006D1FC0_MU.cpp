@@ -65,10 +65,10 @@ struct Lay_6D1F_006D1FC0 {
     virtual void vfn_0x30();
     virtual Chk_6D1F_006D1FC0 *Check(Occ_6D1F_006D1FC0 *);
     virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void Get(int kind, int where, List_6D1F_006D1FC0 *out);
-    Occ_6D1F_006D1FC0 *Find(uint type, int where);
+    Occ_6D1F_006D1FC0 *FindConnectionSuitableForDeal(uint type, int where);
 };
 #pragma code_seg(".text$006D1FC0")
-Occ_6D1F_006D1FC0 *Lay_6D1F_006D1FC0::Find(uint type, int where)
+Occ_6D1F_006D1FC0 *Lay_6D1F_006D1FC0::FindConnectionSuitableForDeal(uint type, int where)
 {
     Occ_6D1F_006D1FC0 *result = 0;
     List_6D1F_006D1FC0 l;

@@ -1,8 +1,8 @@
 struct G139P_006E0AC0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void *Get(); };
 void __cdecl F5fd480_006E0AC0(void *s, unsigned id, unsigned *out);
-struct G139V_006E0AC0 { void F6e06e0(float *o, void *s); int F006E0AC0(G139P_006E0AC0 *p); };
+struct G139V_006E0AC0 { void F6e06e0(float *o, void *s); int GetJailCapacity(G139P_006E0AC0 *p); };
 #pragma code_seg(".text$006E0AC0")
-int G139V_006E0AC0::F006E0AC0(G139P_006E0AC0 *p)
+int G139V_006E0AC0::GetJailCapacity(G139P_006E0AC0 *p)
 {
     float f;
     void *s = p->Get();

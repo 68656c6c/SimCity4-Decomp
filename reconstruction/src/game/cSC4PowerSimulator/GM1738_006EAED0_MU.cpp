@@ -101,10 +101,10 @@ inline int Cells_6EAED0_006EAED0(G192Q_006EAED0_006EAED0 *const &q) { return q->
 struct G192T_006EAED0_006EAED0 {
   char unknown_0x00[0x16]; G192Q_006EAED0_006EAED0 *f18;
   char pad_0x1c[0x2c4 - 0x1c]; void *f2c4, *f2c8; int f2cc; void *f2d0, *f2d4;
-  void Init();
+  void InitMarkAndWireBits();
 };
 #pragma code_seg(".text$006EAED0")
-void G192T_006EAED0_006EAED0::Init()
+void G192T_006EAED0_006EAED0::InitMarkAndWireBits()
 {
     int n = Cells_6EAED0_006EAED0(f18) / 32;
     f2cc = n;

@@ -41,10 +41,10 @@ struct Nd_0760_006D0100_006D0100 { Nd_0760_006D0100_006D0100 *next, *prev; U_076
 struct T_0760_006D0100_006D0100 {
     char unknown_0x00[0x1c];
     Nd_0760_006D0100_006D0100 *list;
-    void Collect(int id, L_0760_006D0100_006D0100 *out);
+    void GetConnectionsToCity(int id, L_0760_006D0100_006D0100 *out);
 };
 #pragma code_seg(".text$006D0100")
-void T_0760_006D0100_006D0100::Collect(int id, L_0760_006D0100_006D0100 *out)
+void T_0760_006D0100_006D0100::GetConnectionsToCity(int id, L_0760_006D0100_006D0100 *out)
 {
     out->clear();
     for (Nd_0760_006D0100_006D0100 *n = list->next; n != list; n = n->next)

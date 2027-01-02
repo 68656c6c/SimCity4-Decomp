@@ -1,10 +1,10 @@
 struct G112_006BF390 {
     virtual void v0();
     virtual void AddRef();
-    bool QI(unsigned id, void **pp);
+    bool QueryInterface(unsigned id, void **pp);
 };
 #pragma code_seg(".text$006BF390")
-bool G112_006BF390::QI(unsigned id, void **pp)
+bool G112_006BF390::QueryInterface(unsigned id, void **pp)
 {
     if (id != 1 && id != 0x6a233069) {
         if (id != 0xe4fda3d4)

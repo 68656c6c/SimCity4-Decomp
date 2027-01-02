@@ -41,10 +41,10 @@ struct Nd_0760_006D0760 { Nd_0760_006D0760 *next, *prev; U_0760_006D0760 *val; }
 struct T_0760_006D0760 {
     char unknown_0x00[0x20];
     Nd_0760_006D0760 *list;
-    void Collect(int id, L_0760_006D0760 *out);
+    void FindDeals(int id, L_0760_006D0760 *out);
 };
 #pragma code_seg(".text$006D0760")
-void T_0760_006D0760::Collect(int id, L_0760_006D0760 *out)
+void T_0760_006D0760::FindDeals(int id, L_0760_006D0760 *out)
 {
     out->clear();
     for (Nd_0760_006D0760 *n = list->next; n != list; n = n->next)

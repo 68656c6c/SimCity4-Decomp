@@ -38,10 +38,10 @@ struct Nd_0760_006CFF30_006CFF30 { Nd_0760_006CFF30_006CFF30 *next, *prev; U_076
 struct T_0760_006CFF30_006CFF30 {
     char unknown_0x00[0x1c];
     Nd_0760_006CFF30_006CFF30 *list;
-    void Collect(int id, L_0760_006CFF30_006CFF30 *out);
+    void GetConnectionsOfType(int id, L_0760_006CFF30_006CFF30 *out);
 };
 #pragma code_seg(".text$006CFF30")
-void T_0760_006CFF30_006CFF30::Collect(int id, L_0760_006CFF30_006CFF30 *out)
+void T_0760_006CFF30_006CFF30::GetConnectionsOfType(int id, L_0760_006CFF30_006CFF30 *out)
 {
     out->clear();
     for (Nd_0760_006CFF30_006CFF30 *n = list->next; n != list; n = n->next)

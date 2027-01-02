@@ -16,7 +16,7 @@ struct LD873_006B91D0 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual __int64 f20();
     char unknown_0x04[0x1c]; Sub873_006B91D0* sub; char unknown_0x24[0xc]; std::list<Zone873_006B91D0*> zones; char unknown_0x34[4]; __int64 target; int m40; int m44;
-    void Record_006B91D0(unsigned int id, int v); void UpdateBudget_006B91D0(); void UpdateCapacity_006B91D0(); void Monthly();
+    void Record_006B91D0(unsigned int id, int v); void UpdateBudget_006B91D0(); void UpdateCapacity_006B91D0(); void DoMonthlySimulation();
 };
 #pragma pack(pop)
 extern unsigned int g_cap873_006B91D0;
@@ -24,7 +24,7 @@ inline int Pos873_006B91D0(int v) { if (v < 0) v = 0; return v; }
 inline int Clamp2_006B91D0(int c) { if (c < 0) return 0; if ((unsigned)c > g_cap873_006B91D0) return g_cap873_006B91D0; return c; }
 __forceinline void Clamp873_006B91D0(int &c) { if (c < 0) c = 0; else if ((unsigned)c > g_cap873_006B91D0) c = g_cap873_006B91D0; }
 #pragma code_seg(".text$006B91D0")
-void LD873_006B91D0::Monthly()
+void LD873_006B91D0::DoMonthlySimulation()
 {
     if (zones.empty())
     {

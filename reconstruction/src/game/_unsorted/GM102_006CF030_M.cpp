@@ -8,9 +8,9 @@ struct G102I_S_006CF030 {
 };
 extern G102I_S_006CF030* DAT_00b43c94;
 void __cdecl G102I_6ce820(int a, int b, int* p, int* q, int z);
-struct G102I_006CF030 { int FindCity(int a, int b); };
+struct G102I_006CF030 { int FindCityOnOtherSideOfConnection(int a, int b); };
 #pragma code_seg(".text$006CF030")
-int G102I_006CF030::FindCity(int a, int b) {
+int G102I_006CF030::FindCityOnOtherSideOfConnection(int a, int b) {
     int x, y;
     G102I_6ce820(a, b, &x, &y, 0);
     G102I_R_006CF030* r = DAT_00b43c94->GetR();

@@ -1,9 +1,9 @@
 struct G155_006F0D80 {
     virtual void v0(); virtual void AddRef();
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$006F0D80")
-bool G155_006F0D80::QI(unsigned id, void **out)
+bool G155_006F0D80::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 0xe4fda3d4:

@@ -40,10 +40,10 @@ struct IP_006C4EF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual v
 struct cLotPlacer_006C4EF0 {
     V16 virtual float Calc_006C4EF0(float*, int, bool); V16 V16 V1 V1 virtual IP_006C4EF0* Find(IObj_006C4EF0*);
     char pad[0x18]; IGrid_006C4EF0* m1c; char pad2[0x1c]; IHt_006C4EF0* m3c;
-    void Place(IObj_006C4EF0*, IA1_006C4EF0*, Desc_006C4EF0*, cS3DVector3*, int*);
+    void GetPositionForLotConfigurationObject(IObj_006C4EF0*, IA1_006C4EF0*, Desc_006C4EF0*, cS3DVector3*, int*);
 };
 #pragma code_seg(".text$006C4EF0")
-void cLotPlacer_006C4EF0::Place(IObj_006C4EF0* o, IA1_006C4EF0* a1, Desc_006C4EF0* s, cS3DVector3* out, int* orOut)
+void cLotPlacer_006C4EF0::GetPositionForLotConfigurationObject(IObj_006C4EF0* o, IA1_006C4EF0* a1, Desc_006C4EF0* s, cS3DVector3* out, int* orOut)
 {
     SC4Rect<int32_t> r;
     float rc[4];

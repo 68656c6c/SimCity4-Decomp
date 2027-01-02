@@ -1,5 +1,5 @@
 unsigned int  FUN_006da3b0();
-unsigned int __fastcall FUN_006dad80(int arg1, int _edx, int arg2);
+unsigned int __fastcall GetWaterProduction(int arg1, int _edx, int arg2);
 
 #pragma code_seg(".text$006DA3B0")
 unsigned int  FUN_006da3b0()
@@ -8,7 +8,7 @@ unsigned int  FUN_006da3b0()
 }
 
 #pragma code_seg(".text$006DAD80")
-unsigned int __fastcall FUN_006dad80(int arg1, int _edx, int arg2)
+unsigned int __fastcall GetWaterProduction(int arg1, int _edx, int arg2)
 {
   unsigned int *pu1;
   

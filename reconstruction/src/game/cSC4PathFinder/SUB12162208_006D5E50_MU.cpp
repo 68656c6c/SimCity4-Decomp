@@ -5,7 +5,7 @@ extern const float kZero_006D5E50_006D5E50;
 // cSC4PathFinder::DistanceToRectangle: distance from cell (x,z) to the rectangle [x0,x1]x[z0,z1]
 struct Segment_6D5_006D5E50 { cS3DVector3 a; cS3DVector3 b; };   // one aggregate: keeps a below b in the frame
 #pragma code_seg(".text$006D5E50")
-float __stdcall FUN_006d5e50_006D5E50(int x, int z, int x0, int z0, int x1, int z1)
+float __stdcall DistanceToRectangle(int x, int z, int x0, int z0, int x1, int z1)
 {
     bool inX = !(x > x1 || x < x0);
     bool inZ = !(z > z1 || z < z0);

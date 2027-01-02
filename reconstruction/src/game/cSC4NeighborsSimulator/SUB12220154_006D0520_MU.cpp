@@ -67,10 +67,10 @@ struct cSC4NeighborsSimulator_006D0520
 	virtual cSC4NeighborEngine_006D0520 *GetTuningExemplar_006D0520();   // +0x94
 	char pad_0x04[0x1c];
 	DealList_006D0520 deals;                            // +0x20
-	bool CreateDealProposition(uint32_t dealType, uint32_t cityId, uint32_t amount, DealList_006D0520 &proposals, bool isActive);
+	bool create_deal_proposition(uint32_t dealType, uint32_t cityId, uint32_t amount, DealList_006D0520 &proposals, bool isActive);
 };
 #pragma code_seg(".text$006D0520")
-bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, uint32_t cityId, uint32_t amount, DealList_006D0520 &proposals, bool isActive)
+bool cSC4NeighborsSimulator_006D0520::create_deal_proposition(uint32_t dealType, uint32_t cityId, uint32_t amount, DealList_006D0520 &proposals, bool isActive)
 {
 	cRZAutoRefCount<cISC4NeighborDeal_006D0520> deal;
 	if (ProposeDeal_006D0520(dealType, amount, deal.AsPPObj()))

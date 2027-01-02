@@ -143,10 +143,10 @@ extern G229H_PM* DAT_00b43d10;
 struct G229H_Dev {
     char unknown_0x00[0xa6c];
     G229H_Node* head;
-    void Handle_006F1360(G229H_Occ* occ);
+    void HandleRemoveNetworkOccupant(G229H_Occ* occ);
 };
 #pragma code_seg(".text$006F1360")
-void G229H_Dev::Handle_006F1360(G229H_Occ* occ)
+void G229H_Dev::HandleRemoveNetworkOccupant(G229H_Occ* occ)
 {
     G229H_Sim* sim = DAT_00b43cec;
     int cell[4];

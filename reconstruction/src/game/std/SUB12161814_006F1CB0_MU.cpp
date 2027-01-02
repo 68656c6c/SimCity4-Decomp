@@ -55,7 +55,7 @@ struct cTypeTable6f_006F1CB0 {
 extern cOccGrid6f_006F1CB0 *DAT_00b43d08_006F1CB0; extern cZoneMgr6f_006F1CB0 *DAT_00b43d14_006F1CB0; extern cCellSim6f_006F1CB0 *DAT_00b43cec_006F1CB0; extern cTypeTable6f_006F1CB0 *DAT_00b43d10_006F1CB0;
 extern cRZRandomSuper DAT_00b4a5c0_006F1CB0;
 #pragma code_seg(".text$006F1CB0")
-unsigned __stdcall Pick6f_006F1CB0(std::vector<unsigned> &ids, int x, int z)
+unsigned __stdcall SelectProp(std::vector<unsigned> &ids, int x, int z)
 {
     char zoneClass;
     cISC4Occupant6f_006F1CB0 *occ = DAT_00b43d08_006F1CB0->GetOccupant(x, z, 0);

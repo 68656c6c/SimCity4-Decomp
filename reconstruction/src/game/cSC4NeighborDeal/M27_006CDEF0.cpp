@@ -48,7 +48,7 @@ unsigned int __fastcall FUN_006cfa50(int *arg1, int _edx, uint arg2, char arg3);
 bool __fastcall FUN_006cfb60(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006cfd30(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006cff00(int arg1, int _edx, unsigned int *arg2);
-int FUN_006ce820(...);
+int ConvertConnectionCellToNeighboringRegionCell(...);
 extern unsigned char DAT_00000004;
 extern unsigned char DAT_00b207dc;
 extern unsigned char DAT_00b20d58;
@@ -210,7 +210,7 @@ public:
 #pragma code_seg(".text$006CF250")
 void cSC4NeighborConnection_006CF250::Repair(uint cost)
 {
-  FUN_006ce820(connectionCellX,connectionCellZ,&otherSideCellX,
+  ConvertConnectionCellToNeighboringRegionCell(connectionCellX,connectionCellZ,&otherSideCellX,
                &otherSideCellZ,cost);
 }
 

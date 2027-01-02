@@ -80,10 +80,10 @@ struct G195Z_006B96E0 {
     G195Disp_006B96E0 *disp;
     void Fill_006B9360(G195E_006B96E0 *e, G195R_006B96E0 *r, G195R_006B96E0 *b, int c, int d);
     void Add_006B9600(G195E_006B96E0 *e, int f);
-    void Overlap(G195E_006B96E0 *e, G195R_006B96E0 *b, int c, int d);
+    void HandleZoneOverlap(G195E_006B96E0 *e, G195R_006B96E0 *b, int c, int d);
 };
 #pragma code_seg(".text$006B96E0")
-void G195Z_006B96E0::Overlap(G195E_006B96E0 *e, G195R_006B96E0 *b, int c, int d)
+void G195Z_006B96E0::HandleZoneOverlap(G195E_006B96E0 *e, G195R_006B96E0 *b, int c, int d)
 {
     G195R_006B96E0 loc;
     if (loc.Inter_0048ED90(e->rc, b)) {

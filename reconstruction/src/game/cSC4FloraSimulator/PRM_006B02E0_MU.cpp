@@ -21,10 +21,10 @@ struct G207F_006B02E0 {
     char unknown_0x00[0x20]; G207V_006B02E0 *o; char unknown_0x24[0x7c]; float scale;
     static inline const int &Mn_006B02E0(const int &a, const int &b) { return b < a ? b : a; }
     static inline const int &Mx_006B02E0(const int &a, const int &b) { return a < b ? b : a; }
-    int Idx(float x, float y, bool up);
+    int GetElevationIndex(float x, float y, bool up);
 };
 #pragma code_seg(".text$006B02E0")
-int G207F_006B02E0::Idx(float x, float y, bool up)
+int G207F_006B02E0::GetElevationIndex(float x, float y, bool up)
 {
     float a = o->Get74();
     float b = o->Get34(x, y);

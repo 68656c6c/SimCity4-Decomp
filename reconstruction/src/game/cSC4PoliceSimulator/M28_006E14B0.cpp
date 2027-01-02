@@ -1,7 +1,7 @@
-int __fastcall FUN_006e14b0(int arg1);
+int __fastcall GetJailCount(int arg1);
 
 #pragma code_seg(".text$006E14B0")
-int __fastcall FUN_006e14b0(int arg1)
+int __fastcall GetJailCount(int arg1)
 {
   unsigned int *pu1;
   int i2;

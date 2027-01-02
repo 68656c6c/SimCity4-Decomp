@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-bool __fastcall FUN_006b94b0(int arg1);
+bool __fastcall Shutdown(int arg1);
 void RZSTLFree(void *block);
 extern unsigned char DAT_00b43cec;
 
@@ -16,7 +16,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 
 struct Z6bb750 { char Shutdown(); };
 #pragma code_seg(".text$006B94B0")
-bool __fastcall FUN_006b94b0(int arg1)
+bool __fastcall Shutdown(int arg1)
 {
     int i1;
     int *pi2;

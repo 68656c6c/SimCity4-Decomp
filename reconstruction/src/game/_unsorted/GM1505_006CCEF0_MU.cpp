@@ -25,10 +25,10 @@ struct C6CC_006CCEF0 {
     virtual void b0(); virtual void b1();
     virtual void Do(int, O6CC_006CCEF0*, E6CC_006CCEF0*, int);
     char pad_0x4[0x18 - 4]; M6CC_006CCEF0* m18;
-    void DoSel(int a, O6CC_006CCEF0* obj, E6CC_006CCEF0* sel, int d);
+    void ConstructDefaultLot(int a, O6CC_006CCEF0* obj, E6CC_006CCEF0* sel, int d);
 };
 #pragma code_seg(".text$006CCEF0")
-void C6CC_006CCEF0::DoSel(int a, O6CC_006CCEF0* obj, E6CC_006CCEF0* sel, int d)
+void C6CC_006CCEF0::ConstructDefaultLot(int a, O6CC_006CCEF0* obj, E6CC_006CCEF0* sel, int d)
 {
     if (obj && !sel) {
         Y6CC_006CCEF0* y = obj->Get();

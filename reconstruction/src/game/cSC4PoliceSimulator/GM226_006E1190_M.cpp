@@ -11,10 +11,10 @@ struct G226_Police_006E1190 {
     char unknown_0x19[0xd4 - 0x18 - 1];
     G226_Node_006E1190* list;
     void Calc_006E10C0(float* out, unsigned k);
-    void Start_006E1190();
+    void CheckForJailbreakStart();
 };
 #pragma code_seg(".text$006E1190")
-void G226_Police_006E1190::Start_006E1190()
+void G226_Police_006E1190::CheckForJailbreakStart()
 {
     for (G226_Node_006E1190* n = list->next; n != list; n = n->next) {
         unsigned k = n->val;

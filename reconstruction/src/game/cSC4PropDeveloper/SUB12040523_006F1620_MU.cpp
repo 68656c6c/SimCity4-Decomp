@@ -67,10 +67,10 @@ struct Dev_6F1620_006F1620 {
     Store_6F1620_006F1620 *store;
     char pad_u5[4];
     Lots_6F1620_006F1620 *lots;
-    bool Develop(Loc_6F1620_006F1620 *a, int zi);
+    bool SelectAndCreateProp(Loc_6F1620_006F1620 *a, int zi);
 };
 #pragma code_seg(".text$006F1620")
-bool Dev_6F1620_006F1620::Develop(Loc_6F1620_006F1620 *a, int zi)
+bool Dev_6F1620_006F1620::SelectAndCreateProp(Loc_6F1620_006F1620 *a, int zi)
 {
     IdVec_6F1620_006F1620 &v = (*a->list)[a->idx].ids;
     if (!v.empty()) {

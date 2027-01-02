@@ -12,7 +12,7 @@ struct Img6B_006F8970_006F8970 {
     virtual Grid6B_006F8970_006F8970* s24(); virtual Grid6B_006F8970_006F8970* s25(); };
 typedef void (*CB6B_006F8970)(TD_006F8970*, TS_006F8970, int);
 #pragma code_seg(".text$006F8970")
-void Proc_006F8970_006F8970(Img6B_006F8970_006F8970* a, Img6B_006F8970_006F8970* b, CB6B_006F8970 cb_006F8970_006F8970, int ctx)
+void ProcessTwoGridsWithCallback(Img6B_006F8970_006F8970* a, Img6B_006F8970_006F8970* b, CB6B_006F8970 cb_006F8970_006F8970, int ctx)
 {
     int sa = a->s11();
     int h = a->s12();

@@ -3,7 +3,7 @@ typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
 void __fastcall FUN_006ba190(int arg1);
-char __fastcall FUN_006bb750(int arg1);
+char __fastcall Shutdown(int arg1);
 uint FUN_00441a60(...);
 extern unsigned char PTR_FUN_00a86364;
 
@@ -18,7 +18,7 @@ struct V1 { virtual int s0(int); virtual int s1(int); virtual int s2(int); virtu
 
 #pragma code_seg(".text$006BB750")
 struct CM750 { void* vt; void FUN_00441a60(); };
-char __fastcall FUN_006bb750(int arg1)
+char __fastcall Shutdown(int arg1)
 {
   FUN_006ba190(arg1);
   if (*(char *)(arg1 + 8) != 0) {

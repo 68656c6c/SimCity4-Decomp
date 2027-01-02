@@ -1,4 +1,4 @@
-// cSC4PortDeveloper_006EA740::LoadPort: loads the configuration exemplar of one port type and adds it to the port list.
+// cSC4PortDeveloper_006EA740::loadLotConfiguration: loads the configuration exemplar of one port type and adds it to the port list.
 #include <vector>
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
@@ -36,7 +36,7 @@ public:
 class cSC4PortDeveloper_006EA740
 {
 public:
-	bool LoadPort(int index);
+	bool loadLotConfiguration(int index);
 
 	char pad_0x00[0x48];
 	std::vector<cPortTypeConfig_006EA740 *> mPorts;      // +0x48
@@ -44,7 +44,7 @@ public:
 };
 
 #pragma code_seg(".text$006EA740")
-bool cSC4PortDeveloper_006EA740::LoadPort(int index)
+bool cSC4PortDeveloper_006EA740::loadLotConfiguration(int index)
 {
 	bool ok = false;
 	cISCResExemplar *exemplar = 0;
