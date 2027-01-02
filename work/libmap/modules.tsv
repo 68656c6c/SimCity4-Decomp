@@ -1,0 +1,66 @@
+# Where the sources of the Intel region, of the code linked after it and of the software renderer belong, as ranges of functions (docs/library-reconstruction.md, tasks LR01 to LR04, LR07, LR28 and LR29).
+# Written by hand; sources.py reads it. Ranges: first and last function, both included. [gimex], [codex]: the paths of the compile records (tools/gimex_modules.py),
+# [libcmt]: a placed object. Two files joined by | : one of them. No file: see the clue. Functions that are placed from a library are not meant.
+# evidence: record = the only module that the compile records leave between two placed objects; table = a table of functions of the software renderer; use = what the functions do or who calls them, a guess
+# confidence: high = the only module that the records leave between two placed objects, or a block of the software renderer; medium = what the functions do, or who calls them, names the module, and the order of the records agrees; low = the rest
+# clue: "table" is the table of format functions at 0xB16184, nine to a format: about, is, open, info, read, close; write open, write, write close. R and W: reached only from the read or only from the write functions of .fsh
+# software renderer: five tables of 168 functions (0xAC18A4, 0xAC1B88, 0xAC1E60, 0xAC2138, 0xAC2410) and five of 5 (0xAC1830, 0xAC1848, 0xAC1860, 0xAC1878, 0xAC1890), seven source formats, with and without colour key, twelve operations; each table
+#   writes one pixel format, and the Mac program has one file for each of these five formats
+first	last	file	evidence	confidence	clue
+00823F78	008247E8	[gimex]/cmn/maddec.cpp	use	low	EA MAD decoder; the first three records are maddec, madidct, maddeca, and its functions stand in that order: decoder
+00824F08	008254A8	[gimex]/cmn/madidct.cpp	use	low	as before: inverse DCT
+00825688	00825888	[gimex]/cmn/maddeca.cpp	use	low	as before: bit reader, block decoder, pixel output
+008310B0	0083C48F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender1555.cpp	table	high	software renderer, writes format 1555; table at 0xAC18A4 or the table of five of this format
+0083C490	0083C490	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender1555.cpp	use	medium	called only from twelve functions of this block; in no table
+0083C491	0083DE4F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender1555.cpp	table	high	software renderer, writes format 1555; table at 0xAC18A4 or the table of five of this format
+0083DE50	0084544F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender565.cpp	table	high	software renderer, writes format 565; table at 0xAC1B88 or the table of five of this format
+00845450	00845450	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender565.cpp	use	medium	called only from twelve functions of this block; in no table
+00845451	00847CDF	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender565.cpp	table	high	software renderer, writes format 565; table at 0xAC1B88 or the table of five of this format
+00847CE0	0084BD3F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp	table	high	software renderer, writes format 4444; table at 0xAC1E60 or the table of five of this format
+0084BD40	0084BD40	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp	use	medium	called only from twelve functions of this block; in no table
+0084BD41	00854E0F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp	table	high	software renderer, writes format 4444; table at 0xAC1E60 or the table of five of this format
+00854E10	008576AF	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8888.cpp	table	high	software renderer, writes format 8888; table at 0xAC2138 or the table of five of this format
+008576B0	008576B0	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8888.cpp	use	medium	called only from twelve functions of this block; in no table
+008576B1	0085E63F	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8888.cpp	table	high	software renderer, writes format 8888; table at 0xAC2138 or the table of five of this format
+0085E640	00864A90	GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8.cpp	table	high	software renderer, writes format 8; table at 0xAC2410 or the table of five of this format
+00A02FB1	00A02FCD	[libcmt]/validate.obj	use	medium	directly before _ValidateExecute of the placed object validate
+00A05382	00A0539A				import thunk, made by the linker
+00A053A0	00A05770	[gimex]/cmn/gopenlib.cpp	use	low	serves all formats; the only module left before jp2write if the MAD modules are at 0x823F78
+00A057A0	00A05AA0	[gimex]/cmn/jp2write.cpp	use	medium	table: .jp2 write open, write; write close is shared by five formats
+00A05AC0	00A05EC0	[gimex]/cmn/jp2read.cpp	use	medium	table: .jp2 about to close
+00A05EF0	00A06FE0	[gimex]/cmn/gifwrite.cpp	use	medium	table: .gif write open to write close, and what only they call
+00A07000	00A084D0	[gimex]/cmn/gifread.cpp	use	medium	table: .gif about to read, and what only they call
+00A08510	00A08C50	[gimex]/cmn/tgawrite.cpp	use	medium	table: .tga write, and what only it calls
+00A09960	00A0A600	[gimex]/cmn/tgaread.cpp	use	medium	table: .tga about to read, and what only they call
+00A0B1D0	00A0B740	[gimex]/cmn/bmpwrite.cpp	use	medium	table: .bmp write, and what only it calls
+00A0C100	00A0D4F0	[gimex]/cmn/bmpread.cpp	use	medium	table: .bmp about to read, and what only they call
+00A0D870	00A0E0F0	[gimex]/png/pngwrite.c	use	medium	table: .png write open to write close, and what only they use
+00A0E110	00A0EA70	[gimex]/png/pngread.c	use	medium	table: .png about to close, and what only they use
+00A0EAB0	00A0EB10	[gimex]/cmn/ijlwrite.cpp	use	medium	table: .ijl write open, write
+00A0EE50	00A0EE50	[gimex]/cmn/ijlwrite.cpp|[gimex]/cmn/ijlread.cpp		low	loads ijl15.dll; called by both
+00A0EF50	00A0F6A0	[gimex]/cmn/ijlread.cpp	use	medium	table: .ijl about to close
+00A0F6F0	00A0FAA0	[gimex]/jpeg/jpgwrite.c	use	medium	table: .jpg write, and what only it calls
+00A0FD30	00A10820	[gimex]/jpeg/jpgread.c	use	medium	table: .jpg about to read, and what only they use
+00A10840	00A10920	[gimex]/cmn/fshwrite.cpp	use	medium	table: .fsh write open to write close
+00A10970	00A12130	[gimex]/cmn/fshread.cpp	use	medium	table: .fsh about to close
+00A1C200	00A1C2C0	[gimex]/jpeg/jdatadst.c	record	high	between the placed objects jcapimin and jcparam
+00A1D130	00A1D220	[gimex]/jpeg/jdatasrc.c	record	high	between the placed objects jdapimin and jdapistd
+00A1D500	00A24C90	[gimex]/cmn/shpwrite.cpp	use	medium	W
+00A25590	00A2A790	[gimex]/cmn/shpread.cpp	use	medium	R
+00A2AC50	00A2B250	[gimex]/cmn/shpread.cpp|[gimex]/cmn/shpcmn.cpp		low	R, at the border
+00A2B300	00A2DF90	[gimex]/cmn/shpcmn.cpp	use	medium	after shpread, yet many of them W or reached from both
+00A3BA50	00A407F0	[gimex]/cmn/idec_encode.cpp	use	medium	between the placed objects jdmaster and zutil; W
+00A408E0	00A42840	[gimex]/cmn/idec_decode.cpp	use	medium	between the placed objects jdmaster and zutil; R
+00A58BB0	00A598B0	[codex]/cmn/dxtdecode.cpp	use	medium	S3TC block decoder
+00A59B20	00A59B60	[codex]/cmn/refdecode.cpp	use	medium	RefPack decoder
+00A59DA0	00A5A380	[codex]/cmn/refencode.cpp	use	medium	RefPack encoder
+00A5A400	00A5B5E0	[codex]/cmn/dxtencode.cpp	use	medium	S3TC encoder for single blocks, called by shpwrite
+00A5B770	00A63EE0	[codex]/cmn/s3tcencode.cpp	use	medium	S3TC encoder for images, called by shpwrite
+00A640C0	00A640FC				import thunk, made by the linker
+00A64110	00A646F0	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	use	medium	constructor and function table of the base class of cGZDrawContextRenderToSimGL; the Mac file has the same functions
+00A64840	00A648A0	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	use	medium	constructor and function table of the base class of cGZDrawContextRenderToSimGL; the Mac file has the same functions
+00A64A60	00A666C0	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	use	medium	constructor and function table of the base class of cGZDrawContextRenderToSimGL; the Mac file has the same functions
+00A66742	00A66742				import thunk, made by the linker
+00A66748	00A6C808				MP3 decoder, class CMpegBase by its own messages; in no Mac list
+00A6CAC0	00A6CF00				called only from GZBufferSimGLCache.cpp
+00A6D936	00A6E1A4	GZFrame/Rizzo/source/RZFastCompression3.cpp	use	medium	class cRZFastCompression3 and its RefPack functions, all in this Mac file

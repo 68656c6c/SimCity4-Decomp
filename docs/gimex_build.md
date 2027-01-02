@@ -68,6 +68,7 @@ every 16x16 block; the table at 0xB104A0 is the MPEG-1 default intra matrix; the
 Unknown: there is no compile record, so another version of the compiler, or one with the record turned off, made it; `/Od` is
 the only option set found to match. We do not know whether it was a separate library with its own build, which version of EA's
 codec it is, or its source files. Our guess is that EA's video group supplied it as a prebuilt object; nothing proves that.
+Another guess: the first three compile records below (`maddec`, `madidct`, `maddeca`) are this decoder; see LR29 in [`library-reconstruction.md`](library-reconstruction.md).
 Which of the two chroma blocks is Cb and which Cr is assumed from the MPEG block order.
 
 ## Modules, in link order

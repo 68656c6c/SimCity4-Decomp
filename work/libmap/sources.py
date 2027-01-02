@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Which original directory and file each integrated source belongs in (docs/library-reconstruction.md, tasks LR08 to LR24).
+"""Which original directory and file each integrated source belongs in (docs/library-reconstruction.md, tasks LR01 to LR24).
 
-Reads tracked files only: reconstruction/decompiled.txt (the functions of each source), work/fndb.tsv,
-names/mac64_*.tsv, and in work/libmap/ more_pairs.tsv and filetree_mac.tsv. Writes, beside this script:
+Reads tracked files only: reconstruction/decompiled.txt (the functions of each source), reconstruction/place/libs/ranges.txt (the placed
+objects), work/fndb.tsv, names/mac64_*.tsv, and in work/libmap/ more_pairs.tsv, filetree_mac.tsv, initialisers.tsv (start-up and exit
+code) and modules.tsv (the Intel region and what is linked after it). Writes, beside this script:
 
     sources.tsv        one row per source: target directory and file, each with evidence and confidence, remark
     sources_open.tsv   the functions behind every source that needs a look before it is moved
     segments.tsv       the stretches of one directory that the pairs show, finer than libs.tsv
+    placed.tsv         the objects that the build places from public libraries, each with its original file (LR05 to LR07)
 
 Run from the repository root; run it again when sources or pairs change. --check only says what would change."""
 import bisect, collections, csv, os, re, sys
@@ -24,6 +26,8 @@ def folder(path):
 
 def library(directory):
     """SC4000/SC4Sim/source -> SC4000/SC4Sim; the parts of one library (Win32, snd/dev/cmn, ...) give one name"""
+    if directory.startswith('['):                       # [gimex]/png: from a compile record or a placed object, no path of the Mac tree
+        return directory.split('/')[0]
     for whole in ('GZFrame/Package/EASnd', 'GZFrame/Package/Gimex', 'GZFrame/Script/GZLua5', 'GZFrame/Graphic/GZFont'):
         if directory.startswith(whole + '/'):
             return whole
@@ -35,6 +39,8 @@ TASKS = (('LR08', 'SC4000/SC4Advisors SC4000/SC4Disasters'), ('LR09', 'SC4000/SC
          ('LR17', 'GZFrame/GZWin'), ('LR18', 'GZFrame/Rizzo GZFrame/Rizzo/RizzoUnix GZFrame/GZWWW GZFrame/Gonzo'),
          ('LR19', 'GZFrame/Graphic/'), ('LR20', 'GZFrame/Sound/ GZFrame/Package/EASnd'),
          ('LR21', 'GZFrame/Persist/ GZFrame/Net/ GZFrame/Game/ GZFrame/Tools/ GZFrame/Gimex'), ('LR23', 'GZFrame/Script/GZLua5'))
+
+OUTSIDE = {'[gimex]/png': 'LR01', '[gimex]/jpeg': 'LR02', '[gimex]/cmn': 'LR03', '[codex]/cmn': 'LR04', '[libcmt]': 'LR07', '[stlport453]': 'LR07'}
 
 def task(lib):
     for name, libs in TASKS:
@@ -189,7 +195,9 @@ INNER_EDGE = 'between two directories of one library'
 EDGE = 'between two libraries'
 NONE = 'none'
 LONG, SHORT = 30, 12                                    # unpaired functions in a row: far from the next pair; an edge worth a guess
-ORDER = (CONTENT, SHARED, EXTRA, POSITION, BETWEEN, LONG_RUN, WEAK, INNER_EDGE, EDGE, NONE)
+MODULE = 'compile record or function table'
+USE = 'what the functions do or who calls them'
+ORDER = (CONTENT, MODULE, SHARED, USE, EXTRA, POSITION, BETWEEN, LONG_RUN, WEAK, INNER_EDGE, EDGE, NONE)
 all_functions = sorted(va for va, k in kind.items() if k == 'code')
 
 def functions_between(a, b):
@@ -248,9 +256,11 @@ CLASS, CLASS_MOST = 'class of one file', 'class mostly of one file'
 CALLERS = 'callers of one file'
 TWO_FILES = 'between two files'
 NO_FILE = 'no file of its own'
-FILE_ORDER = (CONTENT, EXTRA, INSIDE_FILE, CLASS, CLASS_MOST, POSITION, WEAK, CALLERS, TWO_FILES, NO_FILE, NONE)
+FILE_ORDER = (CONTENT, MODULE, USE, EXTRA, INSIDE_FILE, CLASS, CLASS_MOST, POSITION, WEAK, CALLERS, TWO_FILES, NO_FILE, NONE)
 # high: read from the Mac program through a content pair. medium: a guess of a kind that measure_sources.py finds right in at least
-# 95 of 100 cases. low: a guess that is right less often, or that could not be measured.
+# 95 of 100 cases; for exit code and the Intel region, which could not be measured, one with a stated reason (the function
+# that registers it; the clue in modules.tsv).
+# low: a guess that is right less often, or that could not be measured.
 FILE_GUESS = {CONTENT: 'high', EXTRA: 'low', INSIDE_FILE: 'medium', CLASS: 'medium', CLASS_MOST: 'low', WEAK: 'medium', POSITION: 'low', CALLERS: 'low'}
 NEAR = 30                                               # unpaired functions between two files: in a longer run they are no answer
 
@@ -287,8 +297,13 @@ def read_lua():
 lua = read_lua()
 
 def solid_files():
-    """pairs that may show a file, and the placed Lua functions"""
-    return sorted(dict(lua + [(va, f) for va, (k, f, _) in pair.items() if k == CONTENT]).items())
+    """pairs that may show a file, the placed Lua functions and the ends of the blocks of the software renderer"""
+    blocks = collections.defaultdict(list)
+    for va, w in sorted(module_code().items()):
+        if w[2] == MODULE and w[1].startswith('GZ'):
+            blocks[w[1]].append(va)
+    renderer = [(va, f) for f, block in blocks.items() for va in block[:3] + block[-3:]]
+    return sorted(dict(lua + renderer + [(va, f) for va, (k, f, _) in pair.items() if k == CONTENT]).items())
 
 def weak_files(solid):
     """unpaired functions whose class is in one file"""
@@ -303,6 +318,7 @@ def weak_files(solid):
 class FileMap(Map):
     """The same for files: a file is a stretch, its directory what the files are parts of"""
     group = staticmethod(folder)
+    between = staticmethod(functions_between)
 
     def alone(self, va):
         """the files before and after a pair that is the only one of its file here, where the names of the three do not ascend: perhaps
@@ -325,10 +341,10 @@ class FileMap(Map):
             j = bisect.bisect_left(self.solid, va)
             a, b = self.solid[max(0, j - 1)], self.solid[min(j, len(self.solid) - 1)]
             stray = [f for v, f in self.strays if a < v < b]
-            return TWO_FILES if stray else INSIDE_FILE, [before[0]] + stray[:1], functions_between(a, b)
+            return TWO_FILES if stray else INSIDE_FILE, [before[0]] + stray[:1], self.between(a, b)
         ends = [s for s in (before, after) if s]
-        run = functions_between(before[6], after[5]) if before and after else NEAR + 1
-        if before and after and functions_between(before[6], va) > run / 2:
+        run = self.between(before[6], after[5]) if before and after else NEAR + 1
+        if before and after and self.between(before[6], va) > run / 2:
             ends.reverse()                              # the nearer one first
         return TWO_FILES, [s[0] for s in ends], run
 
@@ -383,8 +399,220 @@ def place_file(va, name, directory, places, known):
         return '', NONE, '', 'file unknown'
     return '', TWO_FILES, '', 'file unsure: ' + ' or '.join(map(short, here)) + ('' if len(here) > 1 else ' or another one')
 
+# ---- start-up and exit code
+VARIABLE = 'pair of its variable'
+ONE_USER = 'its variable is used in one file'
+GUESSED_USER = 'its variable is used in one file, by position'
+HEADER = 'constants of one header'
+INSIDE_START = 'between start-up code of one file'
+NEAR_START = 'between start-up code of two files'
+EXIT_OF = 'exit code of a function'
+OBJECT = 'its variable belongs to a placed object'
+START_CODE = 0xA6FF10
+START_GUESS = {VARIABLE: 'medium', ONE_USER: 'medium', GUESSED_USER: 'medium', HEADER: 'medium', INSIDE_START: 'medium'}
+
+class StartMap(FileMap):
+    """The same for the table of start-up functions: a position is a number in that table"""
+    between = staticmethod(lambda a, b: max(0, b - a - 1))
+
+def start_files(known, place=None, hidden=()):
+    """start-up function -> (file, evidence) by its own variables. known: the files of the solid pairs; place: the answer for an ordinary
+    function; hidden: numbers to leave out"""
+    variables = {int(r['va'], 16): r['source_file'] for r in table('names/mac64_variables.tsv') if r['class'] in ('sure', 'likely')}
+    starts = sorted((r for r in start_rows if r['kind'] == 'start'), key=lambda r: int(r['order']))
+    after, before = collections.defaultdict(list), collections.defaultdict(list)
+    for a, b in zip(starts, starts[1:]):
+        after[a['text']].append(b['text'])
+        before[b['text']].append(a['text'])
+    found, block = {}, []
+    def close():
+        files = {found[i][0] for i in block if i in found}
+        if len(files) == 1:
+            for i in block:
+                found.setdefault(i, (next(iter(files)), HEADER))
+    for i, r in enumerate(starts):
+        if i not in hidden:
+            named = {variables[int(v, 16)] for v in r['variables'].split() if int(v, 16) in variables}
+            used = {known[int(u, 16)] for u in r['users'].split() if int(u, 16) in known}
+            if len(named) == 1:
+                found[i] = next(iter(named)), VARIABLE
+            elif len(used) == 1:
+                found[i] = next(iter(used)), ONE_USER
+            elif place and not named and not used:      # no pair touches it: ask where the other functions lie
+                guessed = {a[1] for a in (place(int(u, 16)) for u in r['users'].split()) if a[1] and a[3] in ('high', 'medium')}
+                if len(guessed) == 1:
+                    found[i] = next(iter(guessed)), GUESSED_USER
+        x, y = starts[i - 1]['text'] if i else '', r['text']
+        # the same two constants follow each other in three files or more, and never anything else: one header defines both
+        if not (x and y and len(after[x]) >= 3 and set(after[x]) == {y} and set(before[y]) == {x}):
+            close()
+            block = []
+        block.append(i)
+    close()
+    return found
+
+def read_placed():
+    """function -> (library, object, name, size), for the code that the build takes from public libraries"""
+    with open(RECON + 'place/libs/ranges.txt', encoding='utf-8') as lines:
+        found = (re.match(r'([0-9A-F]{8}) (\w+) text\s+# (\S+) ([^:\s]+):(\S*)', line) for line in lines)
+        return {int(m[1], 16): (m[3], m[4], m[5], int(m[2], 16)) for m in found if m}
+
+def object_file(lib, name):
+    return '[%s]/%s.obj' % (lib.split('_')[0] if lib.startswith('stlport') else lib, re.sub(r'^m\d+_', '', name))
+
+def start_code(known, place):
+    """start-up or exit function -> (directory, file, evidence, confidence, remark). place: the answer for an ordinary function"""
+    found, placed = start_files(known, place), read_placed()
+    begins = sorted(placed)
+    def object_of(va):
+        begin = begins[max(bisect.bisect_right(begins, va) - 1, 0)]
+        return placed[begin][:2] if begin <= va < begin + placed[begin][3] else None
+    places = StartMap(sorted((i, f) for i, (f, _) in found.items()), [])
+    result = {}
+    for r in start_rows:
+        va, of = int(r['va'], 16), [int(v, 16) for v in r['of'].split()]
+        if r['order']:
+            i = int(r['order'])
+            evidence, near, _ = places.at(i)
+            if i in found:
+                file, own = found[i]
+                fits = file in near
+                result[va] = folder(file), file, own, START_GUESS[own] if fits else 'low', '' if fits else 'the start-up code around it is in ' + ' and '.join(f.rsplit('/', 1)[1] for f in near)
+            elif evidence == INSIDE_FILE:
+                result[va] = folder(near[0]), near[0], INSIDE_START, START_GUESS[INSIDE_START], ''
+            else:
+                same = len(near) == 2 and folder(near[0]) == folder(near[1])
+                result[va] = folder(near[0]) if same else '', '', NEAR_START, '', 'file unsure: ' + ' or '.join(f.rsplit('/', 1)[1] if same else f for f in near) + ('' if len(near) > 1 else ' or another one')
+        elif r['kind'] == 'exit' and len(of) == 1 and place(of[0])[0]:
+            directory, file, _, confidence, remark = place(of[0])
+            result[va] = directory, file, EXIT_OF, 'medium' if confidence == 'high' else confidence, '; '.join(filter(None, ['registered by %08X' % of[0], remark]))
+        elif r['kind'] == 'exit' and len(of) == 1 and not START_CODE <= of[0]:
+            result[va] = '', '', NONE, '', 'exit code registered by %08X, whose library is not known' % of[0]
+        else:
+            objects = {object_of(int(u, 16)) for u in r['users'].split()}
+            if len(objects) == 1 and None not in objects:
+                file = object_file(*next(iter(objects)))
+                result[va] = folder(file), file, OBJECT, 'medium', ''
+            else:
+                result[va] = '', '', NONE, '', 'start-up or exit code, its variable is not known'
+    return result
+
+start_rows = table(HERE + 'initialisers.tsv')
+
+# ---- the Intel region, what is linked after it, and the software renderer
+THUNK = 'import thunk'
+
+def module_code():
+    """function -> (directory, file, evidence, confidence, remark), from modules.tsv"""
+    result = {}
+    for r in table(HERE + 'modules.tsv'):
+        files = r['file'].split('|') if r['file'] else []
+        for va in all_functions[bisect.bisect_left(all_functions, int(r['first'], 16)):bisect.bisect_right(all_functions, int(r['last'], 16))] + [
+                va for va in kind if kind[va] != 'code' and int(r['first'], 16) <= va <= int(r['last'], 16)]:
+            if len(files) == 1:
+                result[va] = folder(files[0]), files[0], USE if r['evidence'] == 'use' else MODULE, r['confidence'], r['clue']
+            elif files:
+                result[va] = folder(files[0]), '', TWO_FILES, '', 'file unsure: ' + ' or '.join(f.rsplit('/', 1)[1] for f in files)
+            else:
+                result[va] = '', '', THUNK if r['clue'].startswith(THUNK) else NONE, '', r['clue']
+    return result
+
+def placed_objects():
+    """rows of placed.tsv: what the build takes from public libraries, object by object"""
+    sys.path.insert(0, 'tools')
+    import gimex_modules
+    records = {gimex_modules.stem(m[0]): m for m in gimex_modules.MODULES if m[0].startswith(('png', 'jpeg')) or m[1] == 'libircmt'}
+    objects = collections.defaultdict(list)
+    for va, (lib, name, function, _) in read_placed().items():
+        objects[lib, name].append((va, function))
+    rows = []
+    for (lib, name), functions in sorted(objects.items(), key=lambda o: (o[0][0], o[1][0])):
+        file, evidence = object_file(lib, name), 'placed object'
+        confidence = 'high'
+        record = records.get(gimex_modules.ALIAS.get(name, name))
+        if lib == 'lua':
+            file, evidence = 'GZFrame/Script/GZLua5/Lib/lua/%s.c' % name, 'placed object, and a file of the Mac tree'
+        elif record and lib in gimex_modules.PLACED_LIBS and gimex_modules.REGION[0] <= functions[0][0] < gimex_modules.REGION[1]:
+            file, evidence = '[%s]/%s' % (record[1], record[0].replace('\\', '/')), 'placed object and compile record'
+        elif lib.startswith('scion'):                   # its object names are its own
+            files = collections.Counter()
+            for va, n in functions:                     # one vote each: the file of its class, else of its pair
+                c, p = file_class(n), pair.get(va)
+                if c or p and p[0] == CONTENT:
+                    files[c[0] if c else p[1]] += 1
+            file, votes = files.most_common(1)[0] if files else ('', 0)
+            evidence = '%d of %d functions, by class or content pair' % (votes, len(functions)) if votes else ''
+            confidence = '' if not votes else 'medium' if 2 * votes >= len(functions) > 1 else 'low'
+        rows.append((lib, name, len(functions), '%08X' % functions[0][0], '%08X' % functions[-1][0], file, evidence, confidence))
+    return rows
+
+def outside(source, functions, own, late, notes, rows, open_rows):
+    """the row of a source that lies wholly in start-up code, in the Intel region or after it"""
+    look = []
+    where = {va: late.get(va, ('', '', NONE, '', 'no library known')) for va in functions}
+    if all(va not in late and shared_code(va, functions[va]) for va in own):
+        where = {va: ('', '', NO_FILE, '', '') for va in functions}
+    votes = collections.Counter(library(where[va][0]) for va in own if where[va][0])
+    lost = len(own) - sum(votes.values())
+    if votes and lost > max(votes.values()):
+        notes.append('%d of %d own functions without a library, others in %s' % (lost, len(own), ', '.join(l for l, _ in votes.most_common())))
+        votes.clear()
+    target, file, evidence, confidence, file_confidence = '', '', NONE, 'none', ''
+    file_evidence = min((where[va][2] for va in own if not where[va][0]), key=(NEAR_START, NO_FILE, THUNK, NONE).index) if not votes else ''
+    if votes:
+        lib = votes.most_common(1)[0][0]
+        dirs = collections.Counter(where[va][0] for va in own if where[va][0] and library(where[va][0]) == lib)
+        target = dirs.most_common(1)[0][0]
+        here = [where[va] for va in own if where[va][0] == target]
+        rank = ('high', 'medium', 'low', '').index
+        best = min(here, key=lambda w: rank(w[3]))
+        evidence, confidence = best[2], best[3] or ('medium' if best[2] == NEAR_START else 'low')
+        inside = {va: (w[1], w[2], w[3], w[4]) for va, w in where.items() if va in own and w[0] and library(w[0]) == lib}
+        files = collections.Counter(w[0] for w in inside.values() if w[0])
+        mine = collections.Counter({f: n for f, n in files.items() if folder(f) == target})
+        if mine:
+            file = mine.most_common(1)[0][0]
+            _, file_evidence, file_confidence, remark = min((w for w in inside.values() if w[0] == file), key=lambda w: rank(w[2]))
+            notes.append(remark)
+            lost = sum(not w[0] for w in inside.values())
+            if lost:
+                notes += sorted({w[3] for w in inside.values() if not w[0] and w[1] == TWO_FILES})
+                notes.append('%d of %d own functions without a file' % (lost, len(inside)))
+                if lost >= mine[file]:
+                    file_confidence = 'low'
+            if len(files) > 1:
+                notes.append('own functions also in ' + ', '.join(f for f, _ in files.most_common() if f != file))
+                look.append('several files')
+                file_confidence = 'low'
+        else:
+            file_evidence = best[2]
+            notes.append(best[4])
+        if len(votes) > 1:
+            notes.append('own functions also in ' + ', '.join(l for l, _ in votes.most_common() if l != lib))
+            look.append('several libraries')
+        elif len(dirs) > 1:
+            notes.append('own functions also in ' + ', '.join(d for d in dirs if d != target))
+            look.append('several directories')
+        nowhere = len(own) - sum(votes.values())
+        if nowhere:
+            notes.append('%d of %d own functions without a library' % (nowhere, len(own)))
+            look.append('partly unassigned')
+        if len(votes) > 1 or nowhere:
+            confidence, file_confidence = 'low', 'low' if file else ''
+    else:
+        notes += sorted({where[va][4] for va in own if where[va][4] and not where[va][0]})[:1]
+        if file_evidence in (NEAR_START, NONE):
+            look.append('unassigned')
+    number = OUTSIDE.get(target) or (task(library(target)) if target else '')
+    rows.append((source, target, number, evidence, confidence, file, file_evidence, file_confidence, len(functions),
+                 sum(bool(w[0]) and library(w[0]) == library(target) for w in where.values()) if target else 0, '; '.join(filter(None, notes))))
+    if look:
+        for va in sorted(functions):
+            d, f, e, _, remark = where[va]
+            open_rows.append((', '.join(sorted(look, key=('several directories', 'several libraries', 'partly unassigned', 'unassigned', 'several files').index)), source, '%08X' % va, functions[va], 'yes' if va in own else 'no', d, e, f, e, remark))
+
 # ---- main
-GUESS = {CONTENT: 'high', SHARED: 'medium', EXTRA: 'medium', POSITION: 'medium', BETWEEN: 'medium', LONG_RUN: 'low', WEAK: 'low', INNER_EDGE: 'low', EDGE: 'low', NONE: 'none'}
+GUESS = {CONTENT: 'high', MODULE: 'high', USE: 'medium', SHARED: 'medium', EXTRA: 'medium', POSITION: 'medium', BETWEEN: 'medium', LONG_RUN: 'low', WEAK: 'low', INNER_EDGE: 'low', EDGE: 'low', NONE: 'none'}
 
 def name_address(source):
     m = re.search(r'(?<![0-9A-Fa-f])00([0-9A-Fa-f]{6})(?![0-9A-Fa-f])', os.path.basename(source))
@@ -423,6 +651,14 @@ def main():
     for va, d in solid:
         class_home[mac_class(pair[va][2])].add(d)
     class_home = {c: d for c, d in class_home.items() if c and len(d) == 1}
+    def ordinary(va):
+        name = names.get(va, '')
+        directory = assign(va, places)[0]
+        return (directory,) + (place_file(va, name, directory, file_places, known_files) if directory else ('', NONE, '', ''))
+    names = {va: n for functions in sources.values() for va, n in functions.items()}
+    modules = module_code()
+    late = dict(modules)
+    late.update(start_code(known_files, ordinary))
     rows, open_rows = [], []
     for source in sorted(list(sources) + no_rows, key=str.lower):
         functions = dict(sources.get(source, {}))
@@ -431,13 +667,14 @@ def main():
         if not functions:
             notes.append('no function in decompiled.txt' + (', address from the file name' if named else ''))
             functions = {named: ''} if named else {}
-        found = {va: assign(va, places) for va in functions}
+        found = {va: (modules[va][0], modules[va][2], '', None) if va in modules else assign(va, places) for va in functions}
         near = [va for va in functions if region.get(va) != 'library' and va <= LAST] or list(functions)
-        own = [va for va in near if not shared_code(va, functions[va])] or near
-        if functions and shared_code(own[0], functions[own[0]]):
+        ordinary_code = [va for va in near if va in modules or not shared_code(va, functions[va])]
+        own = ordinary_code or near
+        if functions and not ordinary_code:
             notes.append('template or compiler-made code only')
-        if own and all(region.get(va) == 'library' or va > LAST for va in own):
-            rows.append((source, '', 'third-party or Intel region, LR01 to LR07', '', '', '', '', '', len(functions), 0, '; '.join(notes)))
+        if own and all(va in late or region.get(va) == 'library' or va > LAST for va in own):
+            outside(source, functions, own, late, notes, rows, open_rows)
             continue
         votes = collections.Counter(library(found[va][0]) for va in own if found[va][0])
         nowhere = sum(not found[va][0] for va in own)
@@ -489,7 +726,7 @@ def main():
         if votes and max(votes.values()) < len(own):
             confidence = 'low'
         lib = library(target) if target else ''
-        filed = {va: place_file(va, functions[va], found[va][0], file_places, known_files) if found[va][0] else ('', NONE, '', '') for va in functions}
+        filed = {va: modules[va][1:] if va in modules else place_file(va, functions[va], found[va][0], file_places, known_files) if found[va][0] else ('', NONE, '', '') for va in functions}
         file, file_evidence, file_confidence, more = file_of_source({va: filed[va] for va in own if found[va][0] and library(found[va][0]) == lib} if lib else {}, target, named, look)
         if file and (len(votes) > 1 or confidence == 'low' and file_evidence != INSIDE_FILE):
             file_confidence = 'low'                     # a guess in a doubtful directory; two fixed points of one file settle the directory too
@@ -506,8 +743,8 @@ def main():
     head = '# %s (work/libmap/sources.py). Directories and files are those of the 64-bit Mac edition, a candidate for the original ones.\n'
     out = {}
     out['sources.tsv'] = head % 'Where each integrated source belongs' + (
-        '# evidence: of the strongest function in that directory. Only "content pair" is evidence for the source itself; every other kind is a guess.\n'
-        '# file: the original file (LR22 to LR24), with its own evidence and confidence: high = a content pair names it; medium and low = a guess; empty = not known, see the remark.\n'
+        '# evidence: of the strongest function in that directory. Only "content pair" and "compile record or function table" are evidence for the source itself; every other kind is a guess.\n'
+        '# file: the original file, with its own evidence and confidence: high = a content pair, a compile record between two placed objects or a table of the software renderer names it; medium and low = a guess; empty = not known, see the remark.\n'
         '# "no file of its own": template code or code that the compiler makes. functions: in decompiled.txt; here: how many of them lie in this library.\n'
         'source\tdirectory\ttask\tevidence\tconfidence\tfile\tfile_evidence\tfile_confidence\tfunctions\there\tremark\n') + ''.join('\t'.join(map(str, r)) + '\n' for r in rows)
     out['sources_open.tsv'] = head % 'The functions of each source that needs a look before it is moved' + (
@@ -517,6 +754,9 @@ def main():
         '# first, last: content pairs; wide_first, wide_last: with position-only pairs and class names at the ends.\n'
         'directory\tfirst\tlast\tpairs\tsame_dir\twide_first\twide_last\n') + ''.join(
         '%s\t%06X\t%06X\t%d\t%d\t%06X\t%06X\n' % tuple(s) for s in places.segs)
+    out['placed.tsv'] = head % 'The objects that the build places from public libraries' + (
+        '# file: [gimex] and [libircmt] are paths of the compile records; other names in brackets are object names, not original paths. For scion, whose object names are its own, the Mac file, a guess.\n'
+        'library\tobject\tfunctions\tfirst\tlast\tfile\tevidence\tconfidence\n') + ''.join('\t'.join(map(str, r)) + '\n' for r in placed_objects())
     changed = False
     for name, text in out.items():
         old = open(HERE + name, encoding='utf-8').read() if os.path.exists(HERE + name) else ''
