@@ -1,4 +1,4 @@
-# COMDATs of src/game/_unsorted/ColorHsvRgb.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/Win32/source/ColorHsvRgb.cpp placed at their original addresses (tools/check.py)
 S __real@3c888889 .rdata$00A94124
 S __real@43b40000 .rdata$00ADABC0
 S __real@3cc00000 .rdata$00ADABC4

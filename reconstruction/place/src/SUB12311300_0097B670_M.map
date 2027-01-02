@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SUB12311300_0097B670_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/SUB12311300_0097B670_M.cpp placed at their original addresses (tools/check.py)
 S ?insert_unique@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@2@U32@ABU?$pair@$$CBUtKey@@UtRecData@@@2@@Z .text$0097B670
 K ?insert_unique@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@2@U32@ABU?$pair@$$CBUtKey@@UtRecData@@@2@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

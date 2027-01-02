@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistSurveyorWriter/PersistSurveyor2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/PersistSurveyor2.cpp placed at their original addresses (tools/check.py)
 S ?erase@?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@PAV3@0@Z .text$0098155B
 S ??_GcGZPersistSurveyorWriter@@UAEPAXI@Z .text$00981773
 S ?push_back@?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@Z .text$0098181D

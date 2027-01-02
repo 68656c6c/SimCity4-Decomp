@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZWinLuaScriptViewBreakpoints/LuaDbg86_n.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLuaScriptServer/source/LuaDbg86_n.cpp placed at their original addresses (tools/check.py)
 S ??_C@_04FABLJDN@Name?$AA@ .rdata$00A8FA18
 S ??_C@_05LPIJGKJ@Value?$AA@ .rdata$00AAD920
 S ??_C@_0L@CHNNALJM@Courier?5LD?$AA@ .rdata$00AC8794

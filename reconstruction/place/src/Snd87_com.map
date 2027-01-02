@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/Snd87_com.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Gonzo/source/Snd87_com.cpp placed at their original addresses (tools/check.py)
 S ?_M_erase@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@VcGZCOMLibrary@@@2@@Z .text$0087B40F
 K ?_M_erase@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@VcGZCOMLibrary@@@2@@Z
 S ?clear@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ .text$0087B5BE

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinGridSort.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinGridSort.cpp placed at their original addresses (tools/check.py)
 S ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ .text$009A75CF
 K ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ
 S ??0?$_Temporary_buffer@PAHH@_STL@@QAE@PAH0@Z .text$009A8A38

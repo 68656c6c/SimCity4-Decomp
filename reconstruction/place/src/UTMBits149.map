@@ -1,4 +1,4 @@
-# COMDATs of src/o1/_unsorted/UTMBits149.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/UTMBits149.cpp placed at their original addresses (tools/check.py)
 S __real@41000000 .rdata$00A8E178
 S __real@4b400000 .rdata$00AC2778
 L __real@4b400000

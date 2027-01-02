@@ -1,4 +1,4 @@
-# COMDATs of src/game/std/DX7TexSTL.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGLDriverDX7/source/DX7TexSTL.cpp placed at their original addresses (tools/check.py)
 S ??$__uninitialized_copy@PBUsTexEntry@nSGLDX7@@PAU12@@_STL@@YAPAUsTexEntry@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z .text$00889930
 K ??$__uninitialized_copy@PBUsTexEntry@nSGLDX7@@PAU12@@_STL@@YAPAUsTexEntry@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
 S ??1?$vector@UsTexEntry@nSGLDX7@@V?$allocator@UsTexEntry@nSGLDX7@@@_STL@@@_STL@@QAE@XZ .text$00889D40

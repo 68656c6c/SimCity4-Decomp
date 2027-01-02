@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SUB12271706_0092C218_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/SUB12271706_0092C218_MU.cpp placed at their original addresses (tools/check.py)
 R ?_M_output_error@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEHXZ
 R ?_M_deallocate_buffers@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXXZ
 R ?_M_allocate_buffers@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAE_NPADH@Z

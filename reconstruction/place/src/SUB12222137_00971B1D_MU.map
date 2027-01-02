@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBSegmentPackedFile/SUB12222137_00971B1D_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/SUB12222137_00971B1D_MU.cpp placed at their original addresses (tools/check.py)
 S ?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z .text$0097989F
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

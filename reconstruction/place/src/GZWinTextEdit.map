@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinTextEdit/GZWinTextEdit.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinTextEdit.cpp placed at their original addresses (tools/check.py)
 N ?GZOnKillFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z ?GZOnKillFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z$F
 N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
 N ?GZOnSetFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z ?GZOnSetFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z$F

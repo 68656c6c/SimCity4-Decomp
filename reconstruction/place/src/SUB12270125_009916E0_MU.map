@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGfxSys/SUB12270125_009916E0_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/source/SUB12270125_009916E0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7cIGZBufferGLCache_009916E0@@6B@ .rdata$00ADB26C
 S ??_7cIGZBufferClient_009916E0@@6B@ .rdata$00ADB29C
 S ??_7cGZBufferSimGLCache_009916E0@@6BcRZRefCount@@@ .rdata$00ADB2B4

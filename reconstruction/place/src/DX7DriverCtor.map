@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGDriver/DX7DriverCtor.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGLDriverDX7/source/DX7DriverCtor.cpp placed at their original addresses (tools/check.py)
 S ?AddRef@cGDriver@nSGLDX7@@W3AEIXZ .text$00886390
 S ?Release@cGDriver@nSGLDX7@@W3AEIXZ .text$008863A0
 S ?AddRef@cGDriver@nSGLDX7@@W7AEIXZ .text$008863B0

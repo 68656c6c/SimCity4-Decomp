@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinGridSort2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinGridSort2.cpp placed at their original addresses (tools/check.py)
 S ??$lower_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z .text$009A963E
 K ??$lower_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z
 S ??$upper_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z .text$009A9665

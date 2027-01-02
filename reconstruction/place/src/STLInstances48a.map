@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/STLInstances48a.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/STLInstances48a.cpp placed at their original addresses (tools/check.py)
 S ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z .text$00937B78
 K ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 S ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAEXXZ .text$00937D09

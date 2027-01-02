@@ -5047,7 +5047,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00908B04	1	noratheexplora	Claude Opus 5.5	match	00908B04	file	SUB12211835_00908B04_MU.cpp		
 0090962B	1	noratheexplora	Claude Opus 5.5	match	0090962B	file	SUB12181843_0090962B_MU.cpp		
 00909BE1	1	e9-b	claude-fable-5-2	match	00909BE1	file	SUB12101757_00909BE1_MU.cpp		
-00909FF2	1	noratheexplora	Claude Opus 5.6	improve	00909FF2	line	HtmlItems1.cpp	needs-merge-with: src/o1/cHtmlThing/HtmlItems1.cpp	
+00909FF2	1	noratheexplora	Claude Opus 5.6	improve	00909FF2	line	HtmlItems1.cpp	needs-merge-with: src/GZFrame/GZWWW/source/HtmlItems1.cpp	
 00909FF2	2	noratheexplora	Claude Opus 5.6	merge	00909FF2	line	HtmlItems1.cpp		
 0090A24D	1	noratheexplora		match	0090A24D	file	SUB12131230_0090A24D_MU.cpp		
 0090A448	1	noratheexplora	Claude Opus 5.6	match	0090A448	file	SUB12270351_0090A448_MU.cpp		
@@ -5382,7 +5382,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0099DA5A	1	noratheexplora	Claude Opus 5.5	match	0099DA5A	file	SUB12211835_0099DA5A_MU.cpp		
 0099E344	1	noratheexplora	Claude Opus 5.6	match	0099E344	file	SUB12291548_0099E344_MU.cpp		
 0099E62D	1	alfrothull	claude-opus-5-6	match	0099E62D	file	SUB12290459_0099E62D_MU.cpp		
-0099EA70	1	noratheexplora		improve	0099EA70	line	SUB12270125_0099EA70_MU.cpp	needs-merge-with: src/o1/cGZWin/GZWin.cpp	
+0099EA70	1	noratheexplora		improve	0099EA70	line	SUB12270125_0099EA70_MU.cpp	needs-merge-with: src/GZFrame/GZWin/source/GZWin.cpp	
 0099EA70	2	noratheexplora	Claude Opus 5.6	match	0099EA70	file	SUB12270125_0099EA70_MU.cpp		
 0099EE91	1	noratheexplora	Claude Opus 5.6	match	0099EE91	file	SUB12271609_0099EE91_MU.cpp		
 0099EF11	1	ploppable-llama	claude-opus-5-5	match	0099EF11	file	SUB12230901_0099EF11_MU.cpp		
@@ -5512,7 +5512,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 009C3C7D	1	alfrothull	claude-opus-5-6	match	009C3C7D	file	SUB12300917_009C3C7D_MU.cpp		
 009C3D3B	1	noratheexplora	Claude Opus 5.5	match	009C3D3B	file	SUB12211835_009C3D3B_MU.cpp		
 009C40F4	1	ploppable-llama	claude-opus-5-5	replace	009C40F4	file	D82_ScrollX_PaintImageSB.cpp		
-009C4342	1	noratheexplora		improve	009C4342	line	SUB12152038_009C4342_MU.cpp	needs-merge-with: src/o1/cGZWinScrollbar/GZWinScrollbar.cpp	
+009C4342	1	noratheexplora		improve	009C4342	line	SUB12152038_009C4342_MU.cpp	needs-merge-with: src/GZFrame/GZWin/source/GZWinScrollbar.cpp	
 009C4342	2	noratheexplora		match	009C4342	file	SUB12152038_009C4342_MU.cpp		
 009C4840	1	68656c6c	claude-opus-5-6	match	009C4840	file	PRM_009C4840_M.cpp		
 009C4BFE	1	noratheexplora		match	009C4BFE	file	SUB12140814_009C4BFE_MU.cpp		

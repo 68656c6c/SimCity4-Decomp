@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F155_hash.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/F155_hash.cpp placed at their original addresses (tools/check.py)
 S ?_M_new_node@?$hashtable@Uf155W0@@U1@Uf155WH0@@U?$_Identity@Uf155W0@@@_STL@@Uf155WE0@@V?$allocator@Uf155W0@@@4@@_STL@@QAEPAU?$_Hashtable_node@Uf155W0@@@2@ABUf155W0@@@Z .text$0096EDD3
 K ?_M_new_node@?$hashtable@Uf155W0@@U1@Uf155WH0@@U?$_Identity@Uf155W0@@@_STL@@Uf155WE0@@V?$allocator@Uf155W0@@@4@@_STL@@QAEPAU?$_Hashtable_node@Uf155W0@@@2@ABUf155W0@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

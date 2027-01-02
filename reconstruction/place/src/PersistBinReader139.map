@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/PersistBinReader139.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/PersistBinReader139.cpp placed at their original addresses (tools/check.py)
 S ?_M_increment@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ .text$00981AB6
 S ?_M_decrement@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ .text$0098294B
 K ?_M_decrement@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ

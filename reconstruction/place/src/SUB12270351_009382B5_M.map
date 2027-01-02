@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SUB12270351_009382B5_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SUB12270351_009382B5_M.cpp placed at their original addresses (tools/check.py)
 S ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@2@U32@ABU?$pair@$$CBHPAUcItemF2@@@2@@Z .text$009382B5
 K ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@2@U32@ABU?$pair@$$CBHPAUcItemF2@@@2@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

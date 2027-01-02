@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/Sparse172.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/Sparse172.cpp placed at their original addresses (tools/check.py)
 S ??ECellIter@?$cRZSparseMatrix@PAX@@QAEAAU01@XZ .text$009A8FEC
 K ??ECellIter@?$cRZSparseMatrix@PAX@@QAEAAU01@XZ
 S ?GetMinUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A91D4

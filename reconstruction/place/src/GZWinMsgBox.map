@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinMsgBox/GZWinMsgBox.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinMsgBox.cpp placed at their original addresses (tools/check.py)
 S ?DestroyDlg@cGZWinMsgBox@@UAE_NXZ .text$009CDB21
 S ?QueryInterface@cGZWinMsgBox@@WNI@AE_NIPAPAX@Z .text$009CDC2B
 S ?AddRef@cGZWinMsgBox@@WNI@AEIXZ .text$009CDC36

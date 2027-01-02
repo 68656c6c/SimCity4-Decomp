@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinBSTL.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinBSTL.cpp placed at their original addresses (tools/check.py)
 S ??4?$list@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$009CB959
 K ??4?$list@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 S ??$fill@PAV?$list@HV?$allocator@H@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@HV?$allocator@H@_STL@@@0@0ABV10@@Z .text$009CB9C1

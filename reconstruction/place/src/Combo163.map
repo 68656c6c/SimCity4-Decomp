@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinCombo/Combo163.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/Combo163.cpp placed at their original addresses (tools/check.py)
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?erase@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@2@U32@@Z
 R ?erase@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@2@U32@0@Z

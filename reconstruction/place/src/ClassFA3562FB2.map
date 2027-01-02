@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZUIScriptService/ClassFA3562FB2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZUIScript/source/ClassFA3562FB2.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cClassFA3562FB@@W3AE_NIPAPAX@Z .text$0094B4A2
 S ?AddRef@cClassFA3562FB@@W3AEIXZ .text$0094B4AA
 S ?Release@cClassFA3562FB@@W3AEIXZ .text$0094B4B2

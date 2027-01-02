@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cClass2B2E/Class2B2EB869.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/Class2B2EB869.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cClass2B2E@@W3AE_NIPAPAX@Z .text$009359B5
 S ?Release@cClass2B2E@@W3AEIXZ .text$009359C5
 S ?QueryInterface@cClass2B2E@@W7AE_NIPAPAX@Z .text$009359CD

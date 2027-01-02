@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZFile/RZFindFileFirst.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZFindFileFirst.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BB@JLFMFIGE@SHGetFolderPathW?$AA@ .rdata$00ACF0DC
 S ??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@ .rdata$00ACF0F0
 S ??_C@_0BB@HGOEIPNP@RemoveDirectoryW?$AA@ .rdata$00ACF108

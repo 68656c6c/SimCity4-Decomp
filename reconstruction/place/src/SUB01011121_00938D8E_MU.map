@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitMan/SUB01011121_00938D8E_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SUB01011121_00938D8E_MU.cpp placed at their original addresses (tools/check.py)
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
 R ??1?$allocator@D@_STL@@QAE@XZ

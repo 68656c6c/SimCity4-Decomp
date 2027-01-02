@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZRadio/RZRadio122.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/SimRadioD/source/RZRadio122.cpp placed at their original addresses (tools/check.py)
 S ??$__find@PAPAVcIGZRadioStation@@PAV1@@_STL@@YAPAPAVcIGZRadioStation@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z .text$008D2C96
 S ?erase@?$vector@PAVcIGZRadioStation@@V?$allocator@PAVcIGZRadioStation@@@_STL@@@_STL@@QAEPAPAVcIGZRadioStation@@PAPAV3@@Z .text$008D3333
 S ??$find@PAPAVcIGZRadioStation@@PAV1@@_STL@@YAPAPAVcIGZRadioStation@@PAPAV1@0ABQAV1@@Z .text$008D335B

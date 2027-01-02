@@ -1,4 +1,4 @@
-# COMDATs of src/icl/EAMad/maddec.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/Gimex/cmn/maddec.cpp placed at their original addresses (tools/check.py)
 S ?gTablesBuilt@nEAMad@@4HA .bss$00B50120
 L ?gTablesBuilt@nEAMad@@4HA
 S _2il0floatpacket.1 .data1$00BBD000

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cSndTrack/SndTrack.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndTrack.cpp placed at their original addresses (tools/check.py)
 S ?erase@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIGZMessageTarget@@U?$_Nonconst_traits@PAVcIGZMessageTarget@@@_STL@@@2@U32@0@Z .text$0093A22B
 S ?insert@?$set@IUcIdLess@@V?$allocator@I@_STL@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z .text$0093C041
 S ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAEXXZ .text$0093C099

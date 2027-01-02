@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZWin/TK_thunks_o2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLuaScriptServer/source/TK_thunks_o2.cpp placed at their original addresses (tools/check.py)
 S ?m008781EF@?$tkD4@$0A@@@W3AEXXZ .text$00878C10
 K ?m008781EF@?$tkD4@$0A@@@W3AEXXZ
 S ?m008781EF@?$tkD8@$0A@@@W7AEXXZ .text$00878C20

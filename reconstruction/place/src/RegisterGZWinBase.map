@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZLegacyControl/RegisterGZWinBase.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZUIScript/source/RegisterGZWinBase.cpp placed at their original addresses (tools/check.py)
 S ??_C@_07BANDPJOM@caption?$AA@ .rdata$00A8138C
 S ??_C@_02EGCJHIOB@id?$AA@ .rdata$00A81394
 S ??_C@_03MCADLMAF@off?$AA@ .rdata$00A82B94

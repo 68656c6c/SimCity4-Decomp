@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBSerialRecordAsIGZFile/GZDBSerialRecordAsIGZFile.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZDBSerialRecordAsIGZFile.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F6C9
 L _$E2
 S ?sEmpty@?1??GetPath@cGZDBSerialRecordAsIGZFile@@UBEABVcIGZString@@XZ@4VcRZString@@A .bss$00B63620

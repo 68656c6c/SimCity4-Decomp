@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/NetCache3.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/NetCache3.cpp placed at their original addresses (tools/check.py)
 S ??0?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@ABU01@@Z .text$008FC98C
 K ??0?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@ABU01@@Z
 S ??0?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@ABVcRZString@@ABUsCacheEntry@@@Z .text$008FCB5D

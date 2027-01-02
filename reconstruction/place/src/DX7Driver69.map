@@ -1,4 +1,4 @@
-# COMDATs of src/game/std/DX7Driver69.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGLDriverDX7/source/DX7Driver69.cpp placed at their original addresses (tools/check.py)
 S ??$fill@PAUsStage@nSGLDX7@@U12@@_STL@@YAXPAUsStage@nSGLDX7@@0ABU12@@Z .text$00886F20
 S ??$__uninitialized_copy@PBUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z .text$00886F50
 K ??$__uninitialized_copy@PBUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z

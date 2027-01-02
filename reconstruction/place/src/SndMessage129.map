@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZSndEventStd/SndMessage129.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/SndMessage129.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cSndMessage129@@WCM@AE_NIPAPAX@Z .text$0096BA55
 S ?AddRef@cSndMessage129@@WCM@AEIXZ .text$0096BA5D
 S ?Release@cSndMessage129@@WCM@AEIXZ .text$0096BA65

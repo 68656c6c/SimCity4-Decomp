@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZCanvasW32/GZCanvasW32.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/Win32/source/GZCanvasW32.cpp placed at their original addresses (tools/check.py)
 S ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@@_STL@@@_STL@@QAEXXZ .text$00473EC0
 S ?QueryInterface@cGZCanvasW32@@W3AE_NIPAPAX@Z .text$0098CB00
 S ?AddRef@cGZCanvasW32@@W3AEIXZ .text$0098CB10

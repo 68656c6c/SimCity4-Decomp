@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZSCImageConv/GZSCImageConv.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/Win32/source/GZSCImageConv.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZSCImageConv@@WBI@AE_NIPAPAX@Z .text$0097817B
 S ??_GcGZSCImageConv@@UAEPAXI@Z .text$009781D3
 S ??_7cIGZConvHolder@@6B@ .rdata$00AD8EA4

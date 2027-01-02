@@ -1,4 +1,4 @@
-# COMDATs of src/game/cRZDirectory/LuaDbg86_b.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLuaScriptServer/source/LuaDbg86_b.cpp placed at their original addresses (tools/check.py)
 S ?SetP@cRZString@@QAEPAV1@PBV1@@Z .text$00424380
 S ??_C@_09EEKGDCPH@?$DMunknown?$DO?$AA@ .rdata$00AA2724
 S ??_C@_07CJBKMANM@Upvalue?$AA@ .rdata$00AC87B4

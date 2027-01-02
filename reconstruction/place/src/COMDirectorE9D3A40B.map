@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZSoundCOMDirector/COMDirectorE9D3A40B.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/COMDirectorE9D3A40B.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F682
 S ??_7cCOMDirectorE9D3A40B@@6BcIGZFrameworkHooks@@@ .rdata$00AD7040
 S ??_7cCOMDirectorE9D3A40B@@6BcIGZCOMDllDirector@@@ .rdata$00AD7070

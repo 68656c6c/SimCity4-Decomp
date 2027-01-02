@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinBtn/GZWinBtn.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinBtn.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinBtn@@W3AE_NIPAPAX@Z .text$009B1D78
 S ?GetID@cGZWinBtn@@W3BEIXZ .text$009B1D80
 S ?SetID@cGZWinBtn@@W3AEXI@Z .text$009B1D88

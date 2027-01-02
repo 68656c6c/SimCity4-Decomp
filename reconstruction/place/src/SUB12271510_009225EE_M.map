@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cWin89/SUB12271510_009225EE_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/SUB12271510_009225EE_M.cpp placed at their original addresses (tools/check.py)
 S __ehhandler$?GetText@cWin89@@QAE_NPAVcIGZString@@@Z .text$00A6F126
 S .xdata$x~1 .rdata$00B02F38
 R ?__stl_new@_STL@@YAPAXI@Z

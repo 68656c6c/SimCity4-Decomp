@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/Entry94.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/Entry94.cpp placed at their original addresses (tools/check.py)
 S ??0?$_Vector_base@UsPair2@@V?$allocator@UsPair2@@@_STL@@@_STL@@QAE@IABV?$allocator@UsPair2@@@1@@Z .text$008F6B89
 S ??$__uninitialized_copy@PBUsPair2@@PAU1@@_STL@@YAPAUsPair2@@PBU1@0PAU1@ABU__false_type@0@@Z .text$008F74AC
 S ??$__copy@PBUsPair2@@PAU1@H@_STL@@YAPAUsPair2@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z .text$008F74D5

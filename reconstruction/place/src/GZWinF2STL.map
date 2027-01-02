@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinF2STL.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinF2STL.cpp placed at their original addresses (tools/check.py)
 S ??$_Construct@UcRecF2@@U1@@_STL@@YAXPAUcRecF2@@ABU1@@Z .text$009CFF64
 S ??$__uninitialized_fill_n@PAUcRecF2@@IU1@@_STL@@YAPAUcRecF2@@PAU1@IABU1@ABU__false_type@0@@Z .text$009CFFC0
 S ??$fill@PAUcRecF2@@U1@@_STL@@YAXPAUcRecF2@@0ABU1@@Z .text$009CFFE5

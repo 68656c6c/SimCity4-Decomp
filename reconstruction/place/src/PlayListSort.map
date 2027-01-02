@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/PlayListSort.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/SimRadioD/source/PlayListSort.cpp placed at their original addresses (tools/check.py)
 S ??$__median@VcRZString@@VcFileTimeCompare@@@_STL@@YAABVcRZString@@ABV1@00VcFileTimeCompare@@@Z .text$008D3DEF
 S ??$__uninitialized_copy@PAVcGZPlayListEntry@@PAV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@00ABU__false_type@0@@Z .text$008D50B2
 K ??$__uninitialized_copy@PAVcGZPlayListEntry@@PAV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@00ABU__false_type@0@@Z

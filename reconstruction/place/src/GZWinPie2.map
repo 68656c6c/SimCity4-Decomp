@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZGraph/GZWinPie2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinPie2.cpp placed at their original addresses (tools/check.py)
 S ?DrawSelf@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z .text$0096E960
 S ??_GcPieShape@@UAEPAXI@Z .text$009B4023
 S ??_GcPieShapeObj@@UAEPAXI@Z .text$009B4135

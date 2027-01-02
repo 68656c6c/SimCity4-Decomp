@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/RZCrashReporter.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZCrashReporter.cpp placed at their original addresses (tools/check.py)
 S ??$__uninitialized_copy@PBUsCrashRec@@PAU1@@_STL@@YAPAUsCrashRec@@PBU1@0PAU1@ABU__false_type@0@@Z .text$0091E782
 K ??$__uninitialized_copy@PBUsCrashRec@@PAU1@@_STL@@YAPAUsCrashRec@@PBU1@0PAU1@ABU__false_type@0@@Z
 S ??$__uninitialized_fill_n@PAUsCrashRec@@IU1@@_STL@@YAPAUsCrashRec@@PAU1@IABU1@ABU__false_type@0@@Z .text$0091E7AB

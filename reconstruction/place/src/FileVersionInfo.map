@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cFileVersionInfo/FileVersionInfo.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/RizzoUnix/source/FileVersionInfo.cpp placed at their original addresses (tools/check.py)
 S ??_GcFileVersionInfo@@UAEPAXI@Z .text$0089171E
 S ??_C@_09IPAEKDAI@localhost?$AA@ .rdata$00AC12B4
 S ??_7cFileVersionInfo@@6B@ .rdata$00AC51FC

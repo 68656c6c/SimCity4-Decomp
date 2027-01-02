@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F151_misc.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/F151_misc.cpp placed at their original addresses (tools/check.py)
 S ??4?$list@Uf151L4_0@@V?$allocator@Uf151L4_0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$009434EC
 K ??4?$list@Uf151L4_0@@V?$allocator@Uf151L4_0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 S ?_M_reallocate_map@?$deque@Uf151L4_0@@U?$f151Al@Uf151L4_0@@@@@_STL@@IAEXI_N@Z .text$00973C0E

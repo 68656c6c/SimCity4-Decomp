@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F155_lb.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F155_lb.cpp placed at their original addresses (tools/check.py)
 S ??$swap@Uf155LB0@@@_STL@@YAXAAUf155LB0@@0@Z .text$009CA74F
 K ??$swap@Uf155LB0@@@_STL@@YAXAAUf155LB0@@0@Z
 S ??$__adjust_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z .text$009CAB89

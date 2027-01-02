@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZFramework/GZFramework.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Gonzo/source/GZFramework.cpp placed at their original addresses (tools/check.py)
 S ?erase@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U32@@Z .text$0087985A
 S ?push_back@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZSystemService@@@@@Z .text$0090DBCD
 S ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@QAEXXZ .text$009677E6

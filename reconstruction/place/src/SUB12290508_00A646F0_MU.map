@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZDrawContextRenderToHardware/SUB12290508_00A646F0_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/GZDraw/source/SUB12290508_00A646F0_MU.cpp placed at their original addresses (tools/check.py)
 R __real@3f800000
 R __real@bf800000
 R __real@c0000000

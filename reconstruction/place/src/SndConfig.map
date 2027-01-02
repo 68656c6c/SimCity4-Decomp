@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitIniFile/SndConfig.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndConfig.cpp placed at their original addresses (tools/check.py)
 S ?EnumEntries@cSndConfig@@WDM@AE_NABVcRZString@@P6AXPAV2@1PAX@Z2@Z .text$0093637E
 S ?ReadEntry@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z .text$00936386
 S ??_GcSndConfig@@UAEPAXI@Z .text$009364DE

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F151_rb1.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F151_rb1.cpp placed at their original addresses (tools/check.py)
 S ??0?$set@Uf151Ki0@@U?$less@Uf151Ki0@@@_STL@@V?$allocator@Uf151Ki0@@@3@@_STL@@QAE@XZ .text$0089505A
 K ??0?$set@Uf151Ki0@@U?$less@Uf151Ki0@@@_STL@@V?$allocator@Uf151Ki0@@@3@@_STL@@QAE@XZ
 S ??0?$set@Uf151Ki1@@U?$less@Uf151Ki1@@@_STL@@V?$allocator@Uf151Ki1@@@3@@_STL@@QAE@XZ .text$00895073

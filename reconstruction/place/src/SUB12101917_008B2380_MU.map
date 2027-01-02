@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZLuaScriptServer/SUB12101917_008B2380_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLuaScriptServer/source/SUB12101917_008B2380_MU.cpp placed at their original addresses (tools/check.py)
 S ??E?$_Rb_tree_iterator@U?$pair@$$CBIPAUsInfoX_008B2380@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUsInfoX_008B2380@@@_STL@@@2@@_STL@@QAE?AU01@H@Z .text$008AFCF0
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z

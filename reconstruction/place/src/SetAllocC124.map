@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SetAllocC124.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SetAllocC124.cpp placed at their original addresses (tools/check.py)
 S ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z .text$0093B6CE
 K ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
 S ??0?$_Rb_tree_base@IU?$cAllocC@I@@@_STL@@QAE@ABU?$cAllocC@I@@@Z .text$0093BB06

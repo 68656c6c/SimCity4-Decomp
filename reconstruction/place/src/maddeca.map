@@ -1,4 +1,4 @@
-# COMDATs of src/icl/EAMad/maddeca.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/Gimex/cmn/maddeca.cpp placed at their original addresses (tools/check.py)
 C ?gBitStream@nEAMad@@3PAGA .bss$00BB8AE0
 C ?gBitBuffer@nEAMad@@3IA .bss$00BB8AE4
 C ?gBitCount@nEAMad@@3HA .bss$00BB8AE8

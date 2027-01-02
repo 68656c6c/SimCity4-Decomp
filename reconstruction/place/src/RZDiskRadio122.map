@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZDiskRadioStation/RZDiskRadio122.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/SimRadioD/source/RZDiskRadio122.cpp placed at their original addresses (tools/check.py)
 S ??$random_shuffle@PAPAUcHTMLElement@@@_STL@@YAXPAPAUcHTMLElement@@0@Z .text$008D3442
 S ??_GcRZDiskRadioStation@@UAEPAXI@Z .text$008D38AD
 S ??_7cRZDiskRadioStation@@6B@ .rdata$00ACC290

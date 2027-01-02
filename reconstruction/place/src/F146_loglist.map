@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F146_loglist.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLog/source/F146_loglist.cpp placed at their original addresses (tools/check.py)
 S ??0?$_List_base@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE@ABV?$allocator@UsLogMsg@@@1@@Z .text$00933DBB
 K ??0?$_List_base@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE@ABV?$allocator@UsLogMsg@@@1@@Z
 S ?erase@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsLogMsg@@U?$_Nonconst_traits@UsLogMsg@@@_STL@@@2@U32@@Z .text$00934177

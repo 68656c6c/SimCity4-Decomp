@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBSegmentPackedFile/GZDBSegPacked115.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZDBSegPacked115.cpp placed at their original addresses (tools/check.py)
 S ?GetPath@cGZDBSegmentPackedFile@@W3BEXAAVcIGZString@@@Z .text$005D2680
 S ?SetPath@cGZDBSegmentPackedFile@@W3AE_NABVcIGZString@@@Z .text$005D2690
 S ?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z .text$00970163

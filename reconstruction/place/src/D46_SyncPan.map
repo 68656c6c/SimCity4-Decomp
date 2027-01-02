@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitTrackPlayer/D46_SyncPan.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/D46_SyncPan.cpp placed at their original addresses (tools/check.py)
 S __real@3ff0f38f92d97963 .rdata$00AD2B80
 R ??_7cSndValue@@6B@
 R ??_GcSndValue@@UAEPAXI@Z

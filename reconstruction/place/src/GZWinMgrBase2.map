@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinMgrBase2.cpp placed at their original addresses (tools/check.py)
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@PAVcIGZWin@@@Z
 R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@ABV0@@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZImageFactory2/GZImageFactory2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/Win32/source/GZImageFactory2.cpp placed at their original addresses (tools/check.py)
 S ?AddRef@cGZImageFactory2@@WBA@AEIXZ .text$009780B0
 S ?Release@cGZImageFactory2@@WBA@AEIXZ .text$009780B8
 S ?QueryInterface@cGZImageFactory2@@WBA@AE_NIPAPAX@Z .text$0097DC0B

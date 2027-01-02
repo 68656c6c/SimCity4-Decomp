@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZGraphicWin32COMDirector/COMDirector446B928F.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/source/COMDirector446B928F.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F7B0
 S ??_7cCOMDirector446B928F@@6BcIGZFrameworkHooks@@@ .rdata$00ADA8C8
 S ??_7cCOMDirector446B928F@@6BcIGZCOMDllDirector@@@ .rdata$00ADA8F8

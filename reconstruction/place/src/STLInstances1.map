@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/STLInstances1.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/STLInstances1.cpp placed at their original addresses (tools/check.py)
 S ?_M_decrement@?$_Deque_iterator_base@I@_STL@@QAEXXZ .text$0070EEA0
 S ??1?$list@IV?$allocator@I@_STL@@@_STL@@QAE@XZ .text$0072BA00
 S ??0?$_Rb_tree_base@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@1@@Z .text$0087B610

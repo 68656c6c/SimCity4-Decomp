@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/HtmlParserView4.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/HtmlParserView4.cpp placed at their original addresses (tools/check.py)
 S ??$__uninitialized_fill_n@PAUsTag16@@IU1@@_STL@@YAPAUsTag16@@PAU1@IABU1@ABU__false_type@0@@Z .text$008FDEA2
 K ??$__uninitialized_fill_n@PAUsTag16@@IU1@@_STL@@YAPAUsTag16@@PAU1@IABU1@ABU__false_type@0@@Z
 S ??$__copy@PAUsTag16@@PAU1@H@_STL@@YAPAUsTag16@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008FE833

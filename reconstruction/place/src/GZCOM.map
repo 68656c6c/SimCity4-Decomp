@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZCOM/GZCOM.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Gonzo/source/GZCOM.cpp placed at their original addresses (tools/check.py)
 S ??1cRZString@@UAE@XZ .text$00414250
 S ??_GcGZCOMLibrary@@UAEPAXI@Z .text$0087BA2E
 S ?insert@?$set@VcGZCOMLibrary@@U?$less@VcGZCOMLibrary@@@_STL@@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcGZCOMLibrary@@U?$_Const_traits@VcGZCOMLibrary@@@_STL@@@_STL@@_N@2@ABVcGZCOMLibrary@@@Z .text$0087C05E

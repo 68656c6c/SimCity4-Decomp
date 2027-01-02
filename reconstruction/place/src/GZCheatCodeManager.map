@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZCheatCodeManager/GZCheatCodeManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/GZCheatCodeManager.cpp placed at their original addresses (tools/check.py)
 S ??$__find@U?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@_STL@@UsKey2@@@_STL@@YA?AU?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@0@U10@0ABUsKey2@@ABUinput_iterator_tag@0@@Z .text$00920C78
 S ??$find@U?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@_STL@@UsKey2@@@_STL@@YA?AU?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@0@U10@0ABUsKey2@@@Z .text$00920E37
 S ?erase@?$list@UsCheat@@V?$allocator@UsCheat@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsCheat@@U?$_Nonconst_traits@UsCheat@@@_STL@@@2@U32@@Z .text$009217C8

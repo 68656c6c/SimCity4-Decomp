@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/BrowserFilterSTL.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/BrowserFilterSTL.cpp placed at their original addresses (tools/check.py)
 S ??$__uninitialized_fill_n@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z .text$009A1AFF
 K ??$__uninitialized_fill_n@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
 S ??$__uninitialized_copy@PBV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PBV10@0PAV10@ABU__false_type@0@@Z .text$009A1C69

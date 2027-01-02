@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCrashReporterC/RZCrashReporterCtor.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZCrashReporterCtor.cpp placed at their original addresses (tools/check.py)
 S ??_C@_08FCJOHNBN@Minidump?$AA@ .rdata$00ACF5E4
 S ??_C@_0BB@PJGIANLM@Exception?5Report?$AA@ .rdata$00ACF5F0
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

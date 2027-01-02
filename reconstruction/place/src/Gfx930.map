@@ -1,4 +1,4 @@
-# COMDATs of src/game/std/Gfx930.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/Gfx930.cpp placed at their original addresses (tools/check.py)
 S ??$__uninitialized_copy@PAU?$pair@HU?$pair@FF@_STL@@@_STL@@PAU12@@_STL@@YAPAU?$pair@HU?$pair@FF@_STL@@@0@PAU10@00ABU__false_type@0@@Z .text$00931FF0
 S ??$__uninitialized_fill_n@PAU?$pair@HU?$pair@FF@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@HU?$pair@FF@_STL@@@0@PAU10@IABU10@ABU__false_type@0@@Z .text$00932030
 S ?_M_insert_overflow@?$vector@U?$pair@HU?$pair@FF@_STL@@@_STL@@V?$allocator@U?$pair@HU?$pair@FF@_STL@@@_STL@@@2@@_STL@@IAEXPAU?$pair@HU?$pair@FF@_STL@@@2@ABU32@ABU__false_type@2@I_N@Z .text$00932180

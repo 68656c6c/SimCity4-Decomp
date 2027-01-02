@@ -1,4 +1,4 @@
-# COMDATs of src/game/std/GM270_0081D050_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Net/RZNetwork/source/GM270_0081D050_M.cpp placed at their original addresses (tools/check.py)
 S ?_M_lower_bound@?$_Rb_tree@UcRZString_0081D050@@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@U?$_Select1st@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@U?$less@UcRZString_0081D050@@@3@V?$allocator@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@2@ABUcRZString_0081D050@@@Z .text$0081D050
 K ?_M_lower_bound@?$_Rb_tree@UcRZString_0081D050@@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@U?$_Select1st@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@U?$less@UcRZString_0081D050@@@3@V?$allocator@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@2@ABUcRZString_0081D050@@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

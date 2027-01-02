@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCookieManager/RZCookieManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/RZCookieManager.cpp placed at their original addresses (tools/check.py)
 S ?allocate@?$allocator@UsEntry94@@@_STL@@QAEPAUsEntry94@@IPBX@Z .text$008F6A60
 K ?allocate@?$allocator@UsEntry94@@@_STL@@QAEPAUsEntry94@@IPBX@Z
 S ?erase@?$vector@UsPair2@@V?$allocator@UsPair2@@@_STL@@@_STL@@QAEPAUsPair2@@PAU3@0@Z .text$008F8A94

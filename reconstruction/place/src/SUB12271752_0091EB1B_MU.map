@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCrashReporterX/SUB12271752_0091EB1B_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/SUB12271752_0091EB1B_MU.cpp placed at their original addresses (tools/check.py)
 S .rdata~4 .rdata$00ACF568
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

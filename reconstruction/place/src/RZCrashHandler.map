@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCrashReporter/RZCrashHandler.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZCrashHandler.cpp placed at their original addresses (tools/check.py)
 S ??_C@_09LOPACEED@psapi?4dll?$AA@ .rdata$00AA2718
 S ??_C@_0BC@KNBMEBEO@IsDebuggerPresent?$AA@ .rdata$00ACF214
 S ??_C@_0BF@OCLFCNKN@GetModuleInformation?$AA@ .rdata$00ACF228

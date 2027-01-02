@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZMemRecord79/GZMemRecord79.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/Win32/source/GZMemRecord79.cpp placed at their original addresses (tools/check.py)
 S ?GetFieldVoid@cGZMemRecord79@@W3AE_NPAXI@Z .text$0097CF9D
 S ?GetSize@cGZMemRecord79@@W3AEIXZ .text$0097CFA5
 S ?GetPosition@cGZMemRecord79@@W3AEIXZ .text$0097CFAD

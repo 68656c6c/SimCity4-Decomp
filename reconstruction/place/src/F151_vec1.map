@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F151_vec1.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/F151_vec1.cpp placed at their original addresses (tools/check.py)
 S ??$fill@PAUf151W36_0@@U1@@_STL@@YAXPAUf151W36_0@@0ABU1@@Z .text$00896BF6
 S ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z .text$00897D22
 K ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z

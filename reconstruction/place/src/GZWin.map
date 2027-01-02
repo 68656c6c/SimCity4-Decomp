@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWin/GZWin.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWin.cpp placed at their original addresses (tools/check.py)
 S ??0?$_Rb_tree@IU?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAE@ABU?$less@I@1@ABV?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@1@@Z .text$00892017
 S ??0?$_Rb_tree_base@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@1@@Z .text$0092D514
 S ??0?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE@XZ .text$0092E6C9

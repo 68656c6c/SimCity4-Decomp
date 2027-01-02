@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCmdLine/RZCmdLine2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZCmdLine2.cpp placed at their original addresses (tools/check.py)
 S ??_C@_03HBFIGA@?1?9?2?$AA@ .rdata$00ACECC8
 S ??_7cRZString@@6B@ .rdata$00A80810
 S ??_7cRZCmdLine@@6B@ .rdata$00A82A20

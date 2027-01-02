@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZSndMgr/SndMessageService.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/SndMessageService.cpp placed at their original addresses (tools/check.py)
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?erase@?$list@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRefA@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRefA@VcIGZUnknown@@@@@_STL@@@2@U32@@Z

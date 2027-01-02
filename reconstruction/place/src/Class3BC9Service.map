@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitMan/Class3BC9Service.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/Class3BC9Service.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cClass3BC9@@W3AE_NIPAPAX@Z .text$0093A2F3
 S ?Release@cClass3BC9@@W3AEIXZ .text$0093A2FB
 S ?QueryInterface@cClass3BC9@@W7AE_NIPAPAX@Z .text$0093A303

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cPropMap28/F188_pm28.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/F188_pm28.cpp placed at their original addresses (tools/check.py)
 S ??_GcPropMap28@@UAEPAXI@Z .text$00940552
 S ?QueryInterface@cPropMap28@@WBI@AE_NIPAPAX@Z .text$0094057B
 S ?AddRef@cPropMap28@@WBI@AEIXZ .text$00940583

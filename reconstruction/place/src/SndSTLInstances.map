@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SndSTLInstances.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZUIScript/source/SndSTLInstances.cpp placed at their original addresses (tools/check.py)
 S ??$uninitialized_fill_n@PAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@0@PAU10@IABU10@@Z .text$00944B33
 K ??$uninitialized_fill_n@PAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@0@PAU10@IABU10@@Z
 S ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$LR@$01@@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@@Z .text$00945243

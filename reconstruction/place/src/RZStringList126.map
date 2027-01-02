@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/RZStringList126.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/RZStringList126.cpp placed at their original addresses (tools/check.py)
 S ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z .text$009DBADD
 L ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
 K ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z

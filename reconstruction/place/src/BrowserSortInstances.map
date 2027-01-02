@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/BrowserSortInstances.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/BrowserSortInstances.cpp placed at their original addresses (tools/check.py)
 S ??$__median@PAUElem@@UCmp@@@_STL@@YAABQAUElem@@ABQAU1@00UCmp@@@Z .text$009A08FA
 K ??$__median@PAUElem@@UCmp@@@_STL@@YAABQAUElem@@ABQAU1@00UCmp@@@Z
 S ??$__unguarded_linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@PAU1@UCmp@@@Z .text$009A098B

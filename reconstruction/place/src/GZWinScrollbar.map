@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinScrollbar/GZWinScrollbar.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinScrollbar.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinScrollbar@@WNI@AE_NIPAPAX@Z .text$009C4094
 S ?QueryInterface@cGZWinScrollbar@@WBCE@AE_NIPAPAX@Z .text$009C409F
 S ?AddRef@cGZWinScrollbar@@WBCE@AEIXZ .text$009C40AA

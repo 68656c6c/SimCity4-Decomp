@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F140_stl.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F140_stl.cpp placed at their original addresses (tools/check.py)
 S ??$fill@PAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@0@0ABV10@@Z .text$009B68C0
 K ??$fill@PAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@0@0ABV10@@Z
 S ??$__destroy_aux@PAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@@_STL@@YAXPAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@0@0ABU__false_type@0@@Z .text$009B6A49

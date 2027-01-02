@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZMessageQueue/GZMessageQueue.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/GZMessageQueue.cpp placed at their original addresses (tools/check.py)
 S ?pop_back@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$0092F00C
 S ??0?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGZMessage@@@1@@Z .text$0092F04B
 S ?insert@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcGZMessage@@U?$_Nonconst_traits@UcGZMessage@@@_STL@@@2@U32@ABUcGZMessage@@@Z .text$0092F511

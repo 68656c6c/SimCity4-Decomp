@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinBMP/GZWinBMP.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinBMP.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinBMP@@WNI@AE_NIPAPAX@Z .text$009BC31A
 S ??_GcGZWinBMP@@UAEPAXI@Z .text$009BC511
 S ??_7cIGZWinBMP@@6B@ .rdata$00ADF63C

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cTypeTable/TypeTable.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/TypeTable.cpp placed at their original addresses (tools/check.py)
 S ??_GcTypeTable@@UAEPAXI@Z .text$00938D61
 S ??_7cTypeTable@@6B@ .rdata$00AD2790
 R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/StrSet124.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLog/source/StrSet124.cpp placed at their original addresses (tools/check.py)
 S ?_M_throw_length_error@?$_String_base@DU?$A@D$00@@@_STL@@QBEXXZ .text$00933C6B
 S ??0?$_Rb_tree_base@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@ABU?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@Z .text$00933E4B
 K ??0?$_Rb_tree_base@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@ABU?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@Z

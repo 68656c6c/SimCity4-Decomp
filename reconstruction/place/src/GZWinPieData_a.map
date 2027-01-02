@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZGraph/GZWinPieData_a.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinPieData_a.cpp placed at their original addresses (tools/check.py)
 S __real@3f19999a .rdata$00A9809C
 S __real@3f4ccccd .rdata$00A9D190
 R __real@3dcccccd

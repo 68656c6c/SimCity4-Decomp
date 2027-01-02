@@ -1,4 +1,4 @@
-# COMDATs of src/game/cDbgWinX/SUB12270125_008B2AC0_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLuaScriptServer/source/SUB12270125_008B2AC0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7cDebugWindow_008B2AC0@@6B@ .rdata$00AC8810
 S ??_7cDebugWindow_008B2AC0@@6BcWinInterface1_008B2AC0@@@ .rdata$00AC8820
 S ??_7cDebugWindow_008B2AC0@@6BcWindowBase_008B2AC0@@@ .rdata$00AC88A0

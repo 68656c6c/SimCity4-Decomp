@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZWinKeyAccelerator/GZWinKeyAccelerator.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinKeyAccelerator.cpp placed at their original addresses (tools/check.py)
 S ??0?$map@IUcGZMessage@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@3@@_STL@@QAE@XZ .text$009AB992
 S ??_GcGZWinKeyAcceleratorF31@@UAEPAXI@Z .text$009D5FF3
 S ??_7cGZWinKeyAcceleratorF31@@6B@ .rdata$00AE3770

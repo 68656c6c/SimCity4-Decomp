@@ -1,4 +1,4 @@
-# COMDATs of src/game/cDXContext/DX7Context.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGLDriverDX7/source/DX7Context.cpp placed at their original addresses (tools/check.py)
 S ?Release@cDXContext@nSGLDX7@@W3AEIXZ .text$005BE410
 S ?AddRef@cDXContext@nSGLDX7@@W3AEIXZ .text$005BE420
 S ??_EcDXContext@nSGLDX7@@W3AEPAXI@Z .text$0088C530

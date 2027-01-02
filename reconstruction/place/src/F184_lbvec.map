@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cLBVec184/F184_lbvec.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F184_lbvec.cpp placed at their original addresses (tools/check.py)
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?allocate@?$allocator@UcLBItem@@@_STL@@QAEPAUcLBItem@@IPBX@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/HeapSTLInstances.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/HeapSTLInstances.cpp placed at their original addresses (tools/check.py)
 S ?clear@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAEXXZ .text$0090D164
 K ?clear@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAEXXZ
 S ?clear@?$_Rb_tree@IU?$pair@$$CBIPAX@_STL@@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBIPAX@_STL@@@@@_STL@@QAEXXZ .text$0090D1B9

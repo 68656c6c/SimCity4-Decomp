@@ -1,4 +1,4 @@
-# COMDATs of src/game/_unsorted/GM38_0081D170_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Net/RZNetwork/source/GM38_0081D170_M.cpp placed at their original addresses (tools/check.py)
 S ?clear@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@3@@_STL@@QAEXXZ .text$0081D170
 K ?clear@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@3@@_STL@@QAEXXZ
 R ?__stl_delete@_STL@@YAXPAX@Z

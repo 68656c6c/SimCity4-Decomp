@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/PieSTL74t2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/PieSTL74t2.cpp placed at their original addresses (tools/check.py)
 S ??$uninitialized_fill_n@PAUcElemAT2@@IU1@@_STL@@YAPAUcElemAT2@@PAU1@IABU1@@Z .text$009B9D9C
 K ??$uninitialized_fill_n@PAUcElemAT2@@IU1@@_STL@@YAPAUcElemAT2@@PAU1@IABU1@@Z
 S ??0?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAE@I@Z .text$009BA481

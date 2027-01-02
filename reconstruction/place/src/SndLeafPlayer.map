@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cFreshPlayer/SndLeafPlayer.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/Freshness/source/SndLeafPlayer.cpp placed at their original addresses (tools/check.py)
 S ?AddRef@cFreshPlayer@@W3AEIXZ .text$009359BD
 S ?QueryInterface@cFreshPlayer@@W3AE_NIPAPAX@Z .text$00948C01
 S ?Release@cFreshPlayer@@W3AEIXZ .text$00948C09

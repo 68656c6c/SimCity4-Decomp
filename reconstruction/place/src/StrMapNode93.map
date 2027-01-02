@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/StrMapNode93.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZUIScript/source/StrMapNode93.cpp placed at their original addresses (tools/check.py)
 S ?_M_create_node@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@UV93@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@UV93@@@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@UV93@@@_STL@@$02@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@UV93@@@_STL@@@2@ABU?$pair@$$CBVcRZString@@UV93@@@2@@Z .text$0095628A
 K ?_M_create_node@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@UV93@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@UV93@@@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@UV93@@@_STL@@$02@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@UV93@@@_STL@@@2@ABU?$pair@$$CBVcRZString@@UV93@@@2@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

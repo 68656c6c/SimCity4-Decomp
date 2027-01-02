@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistResourceKeyList/D50_KEYLIST_CTORU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/D50_KEYLIST_CTORU.cpp placed at their original addresses (tools/check.py)
 S ??_7cGZPersistResourceKeyList_00974E7A@@6B@ .rdata$00AADA64
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

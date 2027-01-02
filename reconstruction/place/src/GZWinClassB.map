@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinB/GZWinClassB.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinClassB.cpp placed at their original addresses (tools/check.py)
 S ??$__copy@PAV?$list@IV?$allocator@I@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@IV?$allocator@I@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009CB9DE
 S ??$__copy_ptrs@PAV?$list@IV?$allocator@I@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@IV?$allocator@I@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$009CBA64
 S ??$_Destroy@PAV?$list@IV?$allocator@I@_STL@@@_STL@@@_STL@@YAXPAV?$list@IV?$allocator@I@_STL@@@0@0@Z .text$009CBAE2

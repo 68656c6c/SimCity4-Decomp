@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZDiskRadioStation/SndObject206077D2b.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndObject206077D2b.cpp placed at their original addresses (tools/check.py)
 S ?AsPPVoid@?$cRZAutoRefCount@VcISndObject28@@@@QAEPAPAXXZ .text$00874DA3
 S ?QueryInterface@cHitChannel@@W3AE_NIPAPAX@Z .text$0093F9A1
 S ?AddRef@cHitChannel@@W3AEIXZ .text$0093F9A9

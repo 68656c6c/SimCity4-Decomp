@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F155_deq.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/F155_deq.cpp placed at their original addresses (tools/check.py)
 S ?_M_pop_back_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ .text$009747EB
 K ?_M_pop_back_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ
 S ?_M_pop_front_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ .text$00974817

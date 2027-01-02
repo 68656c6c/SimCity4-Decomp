@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistIndexTable/PersistIndexTable.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/PersistIndexTable.cpp placed at their original addresses (tools/check.py)
 S ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABU01@@Z .text$0092EE7C
 S ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABIABUcGZMessage@@@Z .text$0098427B
 K ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABIABUcGZMessage@@@Z

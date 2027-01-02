@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cDirFiles/GZDBSegmentDirFiles.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZDBSegmentDirFiles.cpp placed at their original addresses (tools/check.py)
 S ?Init@cDirFiles@@W3AE_NXZ .text$0097017B
 S ??_GcExtMap@@UAEPAXI@Z .text$0097B3E7
 S ?QueryInterface@cDirFiles@@W3AE_NIPAPAX@Z .text$0097B4A5

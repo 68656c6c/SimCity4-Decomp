@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/RecListF62.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZUIScript/source/RecListF62.cpp placed at their original addresses (tools/check.py)
 S ??1RecF62@@QAE@XZ .text$0094D163
 S ?erase@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@@Z .text$0095409E
 K ?erase@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@@Z

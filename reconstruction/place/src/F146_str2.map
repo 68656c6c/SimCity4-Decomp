@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cStrB/F146_str2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLog/source/F146_str2.cpp placed at their original addresses (tools/check.py)
 S ?append@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@PBGI@Z .text$00930818
 K ?append@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@PBGI@Z
 R ?__stl_new@_STL@@YAPAXI@Z

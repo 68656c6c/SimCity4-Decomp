@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cKeyedTrack/F188_pm114.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/F188_pm114.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cKeyedTrack@@W3AE_NIPAPAX@Z .text$009403B7
 S ?AddRef@cKeyedTrack@@W3AEIXZ .text$009403BF
 S ?Release@cKeyedTrack@@W3AEIXZ .text$009403C7

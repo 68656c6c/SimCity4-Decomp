@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cFreshCell/SndCellData.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/Freshness/source/SndCellData.cpp placed at their original addresses (tools/check.py)
 S ??1cFreshCell@@QAE@XZ .text$00945F24
 S ??0?$_List_base@UcBDDA72DDPos@@V?$allocator@UcBDDA72DDPos@@@_STL@@@_STL@@QAE@ABV?$allocator@UcBDDA72DDPos@@@1@@Z .text$009A88C4
 S ??_7cFreshCell@@6B@ .rdata$00AD4908

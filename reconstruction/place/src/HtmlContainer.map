@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHtmlContainer/HtmlContainer.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/HtmlContainer.cpp placed at their original addresses (tools/check.py)
 S ??_GcHTMLContainerElement@@UAEPAXI@Z .text$00908902
 S ?Slot2@cHTMLContainerElement@@UAE_NXZ .text$00949ADE
 S ??_7cHTMLElement@@6B@ .rdata$00ACD504

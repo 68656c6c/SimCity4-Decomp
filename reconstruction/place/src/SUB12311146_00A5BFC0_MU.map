@@ -1,4 +1,4 @@
-# COMDATs of src/icl/_unsorted/SUB12311146_00A5BFC0_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/Codex/cmn/SUB12311146_00A5BFC0_MU.cpp placed at their original addresses (tools/check.py)
 S bestDen_3 .data$00B20420
 L bestDen_3
 S p_3 .bss$00BB0140

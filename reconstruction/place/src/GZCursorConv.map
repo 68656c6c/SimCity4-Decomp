@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZCursorConv/GZCursorConv.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/Win32/source/GZCursorConv.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZCursorConv@@WBI@AE_NIPAPAX@Z .text$0097DD6D
 S ??_GcGZCursorConv@@UAEPAXI@Z .text$0097DD75
 S ??_7cGZCursorConv@@6BcIGZImgConv3@@@ .rdata$00AD97AC

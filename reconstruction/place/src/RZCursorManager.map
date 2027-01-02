@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZCursorManager/RZCursorManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/RizzoUnix/source/RZCursorManager.cpp placed at their original addresses (tools/check.py)
 S ??_GcRZCursorManager@@UAEPAXI@Z .text$008921CA
 S ??_GcSysCursor@@UAEPAXI@Z .text$0089276C
 S ??_7cRZCursorManager@@6B@ .rdata$00AC5290

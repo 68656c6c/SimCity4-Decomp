@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/RZSparseMatrix.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/RZSparseMatrix.cpp placed at their original addresses (tools/check.py)
 S ??8Iterator@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z .text$009A7577
 K ??8Iterator@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
 S ??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z .text$009A75A3

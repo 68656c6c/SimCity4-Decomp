@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinGridSTL.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinGridSTL.cpp placed at their original addresses (tools/check.py)
 S ??$uninitialized_fill_n@PAUS1@@IU1@@_STL@@YAPAUS1@@PAU1@IABU1@@Z .text$009A1CAF
 K ??$uninitialized_fill_n@PAUS1@@IU1@@_STL@@YAPAUS1@@PAU1@IABU1@@Z
 S ??$__copy_ptrs@PAUS1@@PAU1@@_STL@@YAPAUS1@@PAU1@00ABU__false_type@0@@Z .text$009A1DD4

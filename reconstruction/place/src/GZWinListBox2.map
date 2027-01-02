@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinListBox/GZWinListBox2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinListBox2.cpp placed at their original addresses (tools/check.py)
 S ?pop_back@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXXZ .text$00955144
 S ?_M_create_node@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@IAEPAU?$_List_node@UcLBItem@@@2@ABUcLBItem@@@Z .text$009560FE
 S ??$__advance@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@HABUbidirectional_iterator_tag@0@@Z .text$009C9B72

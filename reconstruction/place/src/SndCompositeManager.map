@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SndCompositeManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/Freshness/source/SndCompositeManager.cpp placed at their original addresses (tools/check.py)
 S ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@Z .text$009491A5
 S ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@Z .text$009491D2
 S ?clear@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@QAEXXZ .text$00949279

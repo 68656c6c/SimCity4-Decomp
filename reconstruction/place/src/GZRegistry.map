@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZRegistry.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/GZRegistry.cpp placed at their original addresses (tools/check.py)
 S ??0?$pair@VcRZString@@V1@@_STL@@QAE@ABU01@@Z .text$0091C9EC
 S ??0?$_Rb_tree_base@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@@1@@Z .text$00921BD2
 S ??0?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@@3@ULR78@@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@@3@@_STL@@QAE@ABULR78@@ABV?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@@1@@Z .text$00921BE8

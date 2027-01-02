@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/GZWinListBoxSort.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinListBoxSort.cpp placed at their original addresses (tools/check.py)
 S ??RcLBCmp70@@QBE_NABUcLBItem@@0@Z .text$009C8F4C
 S ??$__median@UcLBItem@@UcLBCmp70@@@_STL@@YAABUcLBItem@@ABU1@00UcLBCmp70@@@Z .text$009C9314
 S ??0?$_List_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@ABV?$allocator@UcLBItem@@@1@@Z .text$009C9DDB

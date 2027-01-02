@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZScriptCOMDirector/COMDirectorFA2E78C2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Game/GZScript/source/COMDirectorFA2E78C2.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F600
 S ??_7cCOMDirectorFA2E78C2@@6BcIGZFrameworkHooks@@@ .rdata$00AD469C
 S ??_7cCOMDirectorFA2E78C2@@6BcIGZCOMDllDirector@@@ .rdata$00AD46C8

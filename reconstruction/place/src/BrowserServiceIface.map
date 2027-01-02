@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWWWSystem/BrowserServiceIface.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/BrowserServiceIface.cpp placed at their original addresses (tools/check.py)
 S ??0?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@ABV?$allocator@UsElem@@@1@@Z .text$008F6D78
 K ??0?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@ABV?$allocator@UsElem@@@1@@Z
 S ?erase@?$list@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsElem@@U?$_Nonconst_traits@UsElem@@@_STL@@@2@U32@@Z .text$008F7451

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cPersistMgr/PersistMgr85.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/PersistMgr85.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cPersistMgr@@WBA@AE_NIPAPAX@Z .text$0097E8E5
 S ?Release@cPersistMgr@@WBA@AEIXZ .text$0097E8ED
 S ??_GcPersistMgr@@UAEPAXI@Z .text$0097EB09

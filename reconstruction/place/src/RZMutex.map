@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZMutex/RZMutex.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZMutex.cpp placed at their original addresses (tools/check.py)
 S ??_GcRZMutex@@UAEPAXI@Z .text$00920B1D
 S ??_GMutexPlatformData@@QAEPAXI@Z .text$009A2E07
 S ??_7cRZMutex@@6B@ .rdata$00ACFBE4

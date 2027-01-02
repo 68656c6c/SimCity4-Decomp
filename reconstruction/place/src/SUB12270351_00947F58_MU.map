@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cFreshPlayer/SUB12270351_00947F58_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/Freshness/source/SUB12270351_00947F58_MU.cpp placed at their original addresses (tools/check.py)
 S ?gTickA8@?1??Tick@cFreshPlayer@@UAEXI@Z@4HA .bss$00B634A8
 S ?gTickNow@?1??Tick@cFreshPlayer@@UAEXI@Z@4IA .bss$00B634B4
 S ?gTickB8@?1??Tick@cFreshPlayer@@UAEXI@Z@4HA .bss$00B634B8

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZFramework/GZFramework2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Gonzo/source/GZFramework2.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZFramework@@W3AE_NIPAPAX@Z .text$00473050
 S ?AddRef@cGZFramework@@W3AEIXZ .text$00473060
 S ?Release@cGZFramework@@W3AEIXZ .text$00473070

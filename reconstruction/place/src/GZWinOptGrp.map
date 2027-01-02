@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinOptGrp/GZWinOptGrp.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinOptGrp.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z .text$009C77B0
 S ??_GcGZWinOptGrp@@UAEPAXI@Z .text$009C7C50
 S ??_7cIGZWinOptGrp@@6B@ .rdata$00AE1210

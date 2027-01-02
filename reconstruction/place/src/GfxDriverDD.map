@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGfxDriverDD/GfxDriverDD.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/Win32/source/GfxDriverDD.cpp placed at their original addresses (tools/check.py)
 S ??$fill_n@PAMHH@_STL@@YAPAMPAMHABH@Z .text$00581F20
 S ?AddRef@cGfxDriverBase@@W3AEIXZ .text$005C2290
 S ?Release@cGfxDriverBase@@W3AEIXZ .text$005C22A0

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPropertyArrayFloat32/GZPropertyArray.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZPropertyArray.cpp placed at their original addresses (tools/check.py)
 S ??_GcGZPropertyArray@@UAEPAXI@Z .text$0097F9BA
 S ??_GcGZPropertyArrayUint8@@UAEPAXI@Z .text$00980327
 S ??_GcGZPropertyArrayUint16@@UAEPAXI@Z .text$00980364

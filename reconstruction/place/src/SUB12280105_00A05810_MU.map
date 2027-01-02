@@ -1,4 +1,4 @@
-# COMDATs of src/icl/_unsorted/SUB12280105_00A05810_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/Gimex/cmn/SUB12280105_00A05810_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0EI@NCNCDEKA@?$CFs?5?9?9input?5?$CFs?4bmp?5?9?9output?5?$CFs?4jp@ .rdata$00AED220
 S ??_C@_06A@?$CFs?4jp2?$AA@ .rdata$00AED288
 R ??_C@_06A@?$CFs?4bmp?$AA@

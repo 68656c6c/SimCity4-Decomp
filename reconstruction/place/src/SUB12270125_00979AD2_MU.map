@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBSegmentDirectoryFiles/SUB12270125_00979AD2_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/SUB12270125_00979AD2_MU.cpp placed at their original addresses (tools/check.py)
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?clear@?$_List_base@PAVcDirectoryFileRecord_00979AD2@@V?$allocator@PAVcDirectoryFileRecord_00979AD2@@@_STL@@@_STL@@QAEXXZ

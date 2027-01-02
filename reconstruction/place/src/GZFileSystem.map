@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZFileSystem/GZFileSystem.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/RizzoUnix/source/GZFileSystem.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZFileSystem@@W3AE_NIPAPAX@Z .text$008908BB
 S ??_EcGZFileSystem@@W3AEPAXI@Z .text$008908C3
 S ?QueryInterface@cGZFileSystem@@WBM@AE_NIPAPAX@Z .text$008908CB

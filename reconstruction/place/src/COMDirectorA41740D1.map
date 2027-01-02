@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinCOMDirector/COMDirectorA41740D1.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/COMDirectorA41740D1.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F7BA
 S ??_7cCOMDirectorA41740D1@@6BcIGZFrameworkHooks@@@ .rdata$00ADC220
 S ??_7cCOMDirectorA41740D1@@6BcIGZCOMDllDirector@@@ .rdata$00ADC250

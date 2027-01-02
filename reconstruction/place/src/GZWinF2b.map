@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinF2/GZWinF2b.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinF2b.cpp placed at their original addresses (tools/check.py)
 S ?clear@?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXXZ .text$009D1E2A
 S ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@@Z .text$009D1F03
 K ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@@Z

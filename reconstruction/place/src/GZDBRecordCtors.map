@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBReadRecordRAM/GZDBRecordCtors.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZDBRecordCtors.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z .text$0096E7AB
 S ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ .text$0096E7B3
 S ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ .text$0096E7BB

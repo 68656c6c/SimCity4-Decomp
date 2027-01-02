@@ -1,4 +1,4 @@
-# COMDATs of src/game/_unsorted/GM243_0081AAA0_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Net/RZNetwork/source/GM243_0081AAA0_M.cpp placed at their original addresses (tools/check.py)
 S ?_M_insert_overflow@?$vector@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@V?$allocator@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@_STL@@IAEXPAU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@2@ABU32@ABU__false_type@2@I_N@Z .text$0081AAA0
 K ?_M_insert_overflow@?$vector@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@V?$allocator@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@_STL@@IAEXPAU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@2@ABU32@ABU__false_type@2@I_N@Z
 R ?__stl_new@_STL@@YAPAXI@Z

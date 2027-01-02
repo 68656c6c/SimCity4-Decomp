@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinDnDMgr.cpp placed at their original addresses (tools/check.py)
 S ?_M_create_node@?$list@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@IAEPAU?$_List_node@V?$cRZAutoRefCount@VcIGZWin@@@@@2@ABV?$cRZAutoRefCount@VcIGZWin@@@@@Z .text$009CCB01
 S ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@QAEXXZ .text$009CCB22
 S ?insert@?$list@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZWin@@@@@Z .text$009CCF46

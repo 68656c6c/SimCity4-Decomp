@@ -1,4 +1,4 @@
-# COMDATs of src/game/cGZAlphaBlt/AlphaGS_alphaqi.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/source/AlphaGS_alphaqi.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZAlphaBlt@@W3AE_NIPAPAX@Z .text$00988C10
 S ??_EcGZAlphaBlt@@W3AEPAXI@Z .text$00988C20
 S ??_GcGZAlphaBlt@@UAEPAXI@Z .text$00988C30

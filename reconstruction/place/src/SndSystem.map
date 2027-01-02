@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cSndSystem/SndSystem.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/SndSystem.cpp placed at their original addresses (tools/check.py)
 S ?pop_front@?$list@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAEXXZ .text$00967B04
 S ?QueryInterface@cGZSndSys@@W3AE_NIPAPAX@Z .text$00968359
 S ?AddRef@cGZSndSys@@W3AEIXZ .text$00968361

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZPersistResourceManager.cpp placed at their original addresses (tools/check.py)
 S ?_M_pop_back_aux@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXXZ .text$00891FD1
 S ?pop_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXXZ .text$00892062
 S ?_M_push_back_aux_v@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXABQAVcIGZPersistDBSegment@@@Z .text$00892252

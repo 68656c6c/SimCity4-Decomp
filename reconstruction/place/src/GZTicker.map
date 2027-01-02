@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinTextTicker/GZTicker.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZTicker.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZTicker@@W3AE_NIPAPAX@Z .text$009D6600
 S ??_EcGZTicker@@W3AEPAXI@Z .text$009D6618
 S ??_7cIGZTicker@@6B@ .rdata$00AE37B4

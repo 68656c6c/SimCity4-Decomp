@@ -1,4 +1,4 @@
-# COMDATs of src/game/cRZNameLookup/SUB12102000_0081DA00_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Net/RZNetwork/source/SUB12102000_0081DA00_MU.cpp placed at their original addresses (tools/check.py)
 S ?CancelNameLookup_0081DA00@@YA_NI@Z .text$0081DA00
 K ?CancelNameLookup_0081DA00@@YA_NI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/FontSTLInstances2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/GZFont/source/FontSTLInstances2.cpp placed at their original addresses (tools/check.py)
 S ??$__find@PAGI@_STL@@YAPAGPAG0ABIABUrandom_access_iterator_tag@0@@Z .text$00896C19
 K ??$__find@PAGI@_STL@@YAPAGPAG0ABIABUrandom_access_iterator_tag@0@@Z
 S ?_M_find@?$_Rb_tree@GU?$pair@$$CBGI@_STL@@U?$_Select1st@U?$pair@$$CBGI@_STL@@@2@U?$LH@$00@@V?$allocator@U?$pair@$$CBGI@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBGI@_STL@@@2@ABG@Z .text$0089762F

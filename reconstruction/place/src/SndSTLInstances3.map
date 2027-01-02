@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SndSTLInstances3.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/SndSTLInstances3.cpp placed at their original addresses (tools/check.py)
 S ??0?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@QAE@ABIABV?$RC@VcIGZUnknown@@$00@@@Z .text$0092D250
 S ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@@2@@Z .text$00968C7F
 S ?clear@?$_Rb_tree@IU?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIV?$RC@VcIGZUnknown@@$00@@@_STL@@@2@@_STL@@QAEXXZ .text$00968D5F

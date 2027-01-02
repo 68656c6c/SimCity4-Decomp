@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZDiskRadioStation/SndObject206077D2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndObject206077D2.cpp placed at their original addresses (tools/check.py)
 S __real@00000000 .rdata$00A81054
 S ??_7?$tSndValue@I$0OLGBOEPH@@@6B@ .rdata$00AD25FC
 S ??_7?$tSndValue@M$0KLMHIHAI@@@6B@ .rdata$00AD2BA4

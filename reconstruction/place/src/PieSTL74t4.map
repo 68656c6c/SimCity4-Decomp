@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/PieSTL74t4.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/PieSTL74t4.cpp placed at their original addresses (tools/check.py)
 S ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z .text$009BBA10
 K ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

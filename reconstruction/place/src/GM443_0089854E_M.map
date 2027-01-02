@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZFont/GM443_0089854E_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/GZFont/source/GM443_0089854E_M.cpp placed at their original addresses (tools/check.py)
 S __real@47800000 .rdata$00AB3CAC
 R __real@4f800000
 R __real@447a0000

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZMessageServer2/GZMessageServer2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/GZMessageServer2.cpp placed at their original addresses (tools/check.py)
 S ?remove@?$list@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@Z .text$0091E008
 S ?_M_decrement@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@QAEXXZ .text$0092D1A2
 S ??0TargetAndType@cGZMessageServer2@@QAE@ABU01@@Z .text$0092D1E3

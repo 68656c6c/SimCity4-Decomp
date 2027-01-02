@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cAdBase/Snd93h_adbase.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Tools/GZLog/source/Snd93h_adbase.cpp placed at their original addresses (tools/check.py)
 S ??_GcAdBase@@UAEPAXI@Z .text$0093577B
 S ??_7cAdBase@@6B@ .rdata$00AD21B8
 R ?__stl_new@_STL@@YAPAXI@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cVecU32R/F146_vu32.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/F146_vu32.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ??$__uninitialized_fill_n@PAIII@_STL@@YAPAIPAIIABIABU__false_type@0@@Z

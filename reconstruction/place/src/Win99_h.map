@@ -1,4 +1,4 @@
-# COMDATs of src/o1/_unsorted/Win99_h.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/Win99_h.cpp placed at their original addresses (tools/check.py)
 S ??_7cWinManager_00996271@@6B@ .rdata$00ADBFB8
 S ??_7cWinManager_00996271@@6BcInterfaceC_00996271@@@ .rdata$00ADBFC8
 S ??_7cWinManager_00996271@@6BcInterfaceB_00996271@@@ .rdata$00ADBFE0

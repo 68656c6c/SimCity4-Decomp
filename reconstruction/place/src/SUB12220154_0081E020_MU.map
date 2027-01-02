@@ -1,4 +1,4 @@
-# COMDATs of src/game/cRZNameLookup/SUB12220154_0081E020_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Net/RZNetwork/source/SUB12220154_0081E020_MU.cpp placed at their original addresses (tools/check.py)
 S ??0?$pair@$$CBVcRZString@@UCachedAddress_0081E020@@@_STL@@QAE@ABVcRZString@@ABUCachedAddress_0081E020@@@Z .text$0081DBC0
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cFreshCellPlayer/SndCellPlayer.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/Freshness/source/SndCellPlayer.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cFreshCellPlayer@@W3AE_NIPAPAX@Z .text$009459A7
 S ?Release@cFreshCellPlayer@@W3AEIXZ .text$009459AF
 S ??_EcFreshCellPlayer@@W3AEPAXI@Z .text$009459B7

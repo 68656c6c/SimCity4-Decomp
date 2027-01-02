@@ -1,4 +1,4 @@
-# COMDATs of src/game/nsGZLua5ThreadLib/SUB12222137_008BCD50_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Script/GZLua5/Lib/source/SUB12222137_008BCD50_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

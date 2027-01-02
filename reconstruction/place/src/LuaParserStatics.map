@@ -1,4 +1,4 @@
-# COMDATs of src/game/_unsorted/LuaParserStatics.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Script/GZLua5/Lib/lua/LuaParserStatics.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0O@BHLEKGEF@?$GA?$CFs?8?5expected?$AA@ .rdata$00ACBABC
 S ??_C@_0CJ@LBNCBJHF@?$GA?$CFs?8?5expected?5?$CIto?5close?5?$GA?$CFs?8?5at?5@ .rdata$00ACBACC
 S ??_C@_0BA@JPNMEOII@?$DMname?$DO?5expected?$AA@ .rdata$00ACBAF8

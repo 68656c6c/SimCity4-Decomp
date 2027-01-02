@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZCOMDirector/GZApp.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Gonzo/source/GZApp.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F2F8
 S ??_7cGZCOMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00AC3218
 S ??_7cGZCOMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00AC3248

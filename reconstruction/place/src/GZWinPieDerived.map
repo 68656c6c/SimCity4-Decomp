@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZGraph/GZWinPieDerived.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinPieDerived.cpp placed at their original addresses (tools/check.py)
 S ?Slot54@cPieWinD4@@UAEPAVcGZWin@@XZ .text$0076B630
 S ?QueryInterface@cPieWinD4@@WNI@AE_NIPAPAX@Z .text$0076B6B0
 S ?QueryInterface@cPieWinD4@@WCCM@AE_NIPAPAX@Z .text$0076B6C0

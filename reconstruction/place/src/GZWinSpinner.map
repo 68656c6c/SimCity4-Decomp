@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinSpinner/GZWinSpinner.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinSpinner.cpp placed at their original addresses (tools/check.py)
 S ?AddRef@cGZWinSpinner@@WNI@AEIXZ .text$0095BA81
 S ?Release@cGZWinSpinner@@WNI@AEIXZ .text$0095BA8C
 S ?QueryInterface@cGZWinSpinner@@WNI@AE_NIPAPAX@Z .text$009C4BF3

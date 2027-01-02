@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinFlatRect/F152_wb.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F152_wb.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cWinB152@@WNI@AE_NIPAPAX@Z .text$009CD6F1
 S ??_7cWinB152@@6BcIGZWinB152@@@ .rdata$00AE2050
 S ??_7cWinB152@@6BcGZWin@@@ .rdata$00AE20A0

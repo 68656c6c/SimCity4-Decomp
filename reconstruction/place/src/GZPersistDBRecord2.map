@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistDBSerialRecord/GZPersistDBRecord2.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZPersistDBRecord2.cpp placed at their original addresses (tools/check.py)
 S ??_7cIGZPersistDBSerialRecord@@6B@ .rdata$00AD8D88
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z

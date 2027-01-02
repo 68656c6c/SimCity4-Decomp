@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/D29_Stl1.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/GZFont/source/D29_Stl1.cpp placed at their original addresses (tools/check.py)
 S ??$_Construct@U?$S@$08@@U1@@_STL@@YAXPAU?$S@$08@@ABU1@@Z .text$00896CC2
 S ??$__uninitialized_fill_n@PAU?$S@$08@@IU1@@_STL@@YAPAU?$S@$08@@PAU1@IABU1@ABU__false_type@0@@Z .text$00896CD8
 S ??$__uninitialized_copy@PAU?$S@$08@@PAU1@@_STL@@YAPAU?$S@$08@@PAU1@00ABU__false_type@0@@Z .text$008975D1

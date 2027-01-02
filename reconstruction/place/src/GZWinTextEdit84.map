@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinTextEdit/GZWinTextEdit84.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinTextEdit84.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinTextEdit@@WNI@AE_NIPAPAX@Z .text$009BFB86
 S ??_GcGZWinTextEdit@@UAEPAXI@Z .text$009BFF52
 S ??_7cIGZWinTextEditY@@6B@ .rdata$00ADF900

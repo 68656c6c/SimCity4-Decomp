@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZSndPropertyCache/RegFinderP.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/RegFinderP.cpp placed at their original addresses (tools/check.py)
 S ??_GcRegFinderP@@UAEPAXI@Z .text$0096A3C2
 S ??_7cRegFinderP@@6B@ .rdata$00AD73F8
 R ??_7cSndValue@@6B@

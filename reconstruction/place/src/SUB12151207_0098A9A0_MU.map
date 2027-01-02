@@ -1,4 +1,4 @@
-# COMDATs of src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGL/Win32/source/SUB12151207_0098A9A0_MU.cpp placed at their original addresses (tools/check.py)
 S __real@4076800000000000 .rdata$00AA74D0
 S __real@406e000000000000 .rdata$00ADABE0
 S __real@4066800000000000 .rdata$00ADABE8

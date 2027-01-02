@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/STLInstances4.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/GZFont/source/STLInstances4.cpp placed at their original addresses (tools/check.py)
 S ??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@$00@@@_STL@@QAE@XZ .text$00875161
 K ??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@$00@@@_STL@@QAE@XZ
 S ?erase@?$hash_map@IPAXU?$H@$00@@U?$equal_to@I@_STL@@V?$allocator@U?$pair@$$CBIPAX@_STL@@@3@@_STL@@QAEXU?$_Ht_iterator@U?$pair@$$CBIPAX@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAX@_STL@@@2@IU?$H@$00@@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIPAX@_STL@@@2@@2@@Z .text$0087A651

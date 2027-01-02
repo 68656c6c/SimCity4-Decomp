@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZGraph/GZWinPieData_m.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinPieData_m.cpp placed at their original addresses (tools/check.py)
 S ??4cElemE@@QAEAAU0@ABU0@@Z .text$009B9F6B
 S ??4cElemF@@QAEAAU0@ABU0@@Z .text$009BA152
 S ??4cElemG@@QAEAAU0@ABU0@@Z .text$009BA38F

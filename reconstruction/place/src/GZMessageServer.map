@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZMessageServer/GZMessageServer.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/GZMessageServer.cpp placed at their original addresses (tools/check.py)
 S ?insert@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIGZMessageTarget@@U?$_Nonconst_traits@PAVcIGZMessageTarget@@@_STL@@@2@U32@ABQAVcIGZMessageTarget@@@Z .text$00897C8D
 S ?push_back@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAEXABQAVcIGZMessageTarget@@@Z .text$008F6E80
 S ?_M_decrement@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAEXXZ .text$0092EE37

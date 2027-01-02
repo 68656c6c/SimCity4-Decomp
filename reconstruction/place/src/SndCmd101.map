@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cCmdF101/SndCmd101.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndCmd101.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cCmdF101@@W3AE_NIPAPAX@Z .text$00940763
 S ?Release@cCmdF101@@W3AEIXZ .text$0094076B
 S ??_GcCmdF101@@UAEPAXI@Z .text$009407AF

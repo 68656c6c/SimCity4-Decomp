@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F155_rbb.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/F155_rbb.cpp placed at their original addresses (tools/check.py)
 S ??0?$_Rb_tree_base@Uf155R0@@V?$allocator@Uf155R0@@@_STL@@@_STL@@QAE@ABV?$allocator@Uf155R0@@@1@@Z .text$00929D3D
 K ??0?$_Rb_tree_base@Uf155R0@@V?$allocator@Uf155R0@@@_STL@@@_STL@@QAE@ABV?$allocator@Uf155R0@@@1@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

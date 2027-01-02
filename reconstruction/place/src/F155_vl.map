@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F155_vl.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F155_vl.cpp placed at their original addresses (tools/check.py)
 S ?_M_insert_overflow@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@U?$f155Al@V?$list@HV?$allocator@H@_STL@@@_STL@@@@@_STL@@IAEXPAV?$list@HV?$allocator@H@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z .text$009CBB4C
 K ?_M_insert_overflow@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@U?$f155Al@V?$list@HV?$allocator@H@_STL@@@_STL@@@@@_STL@@IAEXPAV?$list@HV?$allocator@H@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

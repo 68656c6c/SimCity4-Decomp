@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitTrackPlayer/D57_Track.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/D57_Track.cpp placed at their original addresses (tools/check.py)
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcI206077D2@@@@QAEPAPAXXZ
 R ??4?$cSndRef@VcITrackPropMap@@@@QAEAAV0@ABV0@@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZGraph/F140_rowsd.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/F140_rowsd.cpp placed at their original addresses (tools/check.py)
 S ?push_back@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAEXABUcElemD@@@Z .text$009BAC34
 S ?insert@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAEPAUcElemD@@PAU3@ABU3@@Z .text$009BB062
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

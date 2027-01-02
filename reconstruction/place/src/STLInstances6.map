@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/STLInstances6.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/STLInstances6.cpp placed at their original addresses (tools/check.py)
 S ??0?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAE@ABU?$L@$00@@ABV?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@1@@Z .text$0087B7CF
 K ??0?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAE@ABU?$L@$00@@ABV?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@1@@Z
 S ??0?$set@VcRZString@@U?$LR@$00@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ .text$0087B904

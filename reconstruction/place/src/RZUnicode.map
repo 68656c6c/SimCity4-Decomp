@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/RZUnicode.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZUnicode.cpp placed at their original addresses (tools/check.py)
 S ??0?$hash_set@GU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QAE@XZ .text$0060EE30
 S ??$_Construct@U?$pair@$$CBGD@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBGD@0@ABU10@@Z .text$00910978
 S ?_M_new_node@?$hashtable@U?$pair@$$CBGD@_STL@@GU?$hash@G@2@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@AAEPAU?$_Hashtable_node@U?$pair@$$CBGD@_STL@@@2@ABU?$pair@$$CBGD@2@@Z .text$009109A5

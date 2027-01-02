@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/F153_stl.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/F153_stl.cpp placed at their original addresses (tools/check.py)
 S ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@PBGIABV?$allocator@G@1@@Z .text$00916798
 K ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@PBGIABV?$allocator@G@1@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

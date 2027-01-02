@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZVariant/RZVariant.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZVariant.cpp placed at their original addresses (tools/check.py)
 S ??_GcRZVariant@@UAEPAXI@Z .text$009166F0
 S ??_7cRZVariant@@6B@ .rdata$00ACECD0
 R ?__stl_new@_STL@@YAPAXI@Z

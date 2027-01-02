@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHTMLDocument/HtmlMisc.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/HtmlMisc.cpp placed at their original addresses (tools/check.py)
 S ?resize@?$hashtable@U?$pair@$$CBVcRZString@@V1@@_STL@@VcRZString@@UsCharSum_008FE87E@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@@_STL@@QAEXI@Z .text$008FF066
 K ?resize@?$hashtable@U?$pair@$$CBVcRZString@@V1@@_STL@@VcRZString@@UsCharSum_008FE87E@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@@_STL@@QAEXI@Z
 S ??_C@_05PMAFOJDE@RIGHT?$AA@ .rdata$00ACD5B4

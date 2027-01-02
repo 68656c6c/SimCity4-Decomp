@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZOStream/RZStream.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZStream.cpp placed at their original addresses (tools/check.py)
 S ??_GcRZOStream@@UAEPAXI@Z .text$0092BBF8
 S ??_GcRZIStream@@UAEPAXI@Z .text$0092BC2E
 S ??_C@_00CNPNBAHC@?$AA@ .rdata$00A80BF0

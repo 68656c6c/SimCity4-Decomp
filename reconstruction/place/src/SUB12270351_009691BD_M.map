@@ -1,4 +1,4 @@
-# COMDATs of src/o1/std/SUB12270351_009691BD_M.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/GZSound/source/SUB12270351_009691BD_M.cpp placed at their original addresses (tools/check.py)
 S ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIVcCountedRef_009691BD@@@2@@Z .text$009691BD
 K ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIVcCountedRef_009691BD@@@2@@Z
 R ?__stl_new@_STL@@YAPAXI@Z

@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHtmlCtx/HtmlCtx.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWWW/source/HtmlCtx.cpp placed at their original addresses (tools/check.py)
 S ?push_back@?$vector@UsYEntry@@V?$allocator@UsYEntry@@@_STL@@@_STL@@QAEXABUsYEntry@@@Z .text$008FE4DE
 S ?push_back@?$vector@UsLineEntry@@V?$allocator@UsLineEntry@@@_STL@@@_STL@@QAEXABUsLineEntry@@@Z .text$009214A4
 R ?__stl_new@_STL@@YAPAXI@Z

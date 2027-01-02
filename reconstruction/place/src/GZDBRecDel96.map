@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZDBRecordBase/GZDBRecDel96.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZDBRecDel96.cpp placed at their original addresses (tools/check.py)
 S ??_EcGZDBRecordBase@@W3AEPAXI@Z .text$0096E7CB
 S ??_EcGZDBRecordBase@@WBM@AEPAXI@Z .text$0096E7EB
 S ??_EcGZDBRecordBase@@WCM@AEPAXI@Z .text$0096E813

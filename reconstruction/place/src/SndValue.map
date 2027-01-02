@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cHitTrackPlayer/SndValue.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndValue.cpp placed at their original addresses (tools/check.py)
 S ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ .text$009378CD
 S ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z .text$009378D3
 S ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z .text$00937EC2

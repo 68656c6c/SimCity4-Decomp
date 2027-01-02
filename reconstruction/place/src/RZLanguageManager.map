@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cRZLanguageManager/RZLanguageManager.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Rizzo/source/RZLanguageManager.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cRZLanguageManager@@W3AE_NIPAPAX@Z .text$00928B74
 S ?Init@cRZLanguageManager@@W3AE_NXZ .text$00928B7C
 S ?QueryInterface@cRZLanguageManager@@W7AE_NIPAPAX@Z .text$00928B84

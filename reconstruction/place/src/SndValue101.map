@@ -1,4 +1,4 @@
-# COMDATs of src/o1/_unsorted/SndValue101.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Sound/HitMan/source/SndValue101.cpp placed at their original addresses (tools/check.py)
 S ?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z .text$00940BE2
 K ?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z
 S ?CopyFrom@?$tSndVal2@H$0MCGEHBC@@@UAE_NPBVcSndVal2@@@Z .text$00940DB5

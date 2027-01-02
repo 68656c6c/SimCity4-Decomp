@@ -1,4 +1,4 @@
-# COMDATs of src/game/std/DX7Lights.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Graphic/SimGLDriverDX7/source/DX7Lights.cpp placed at their original addresses (tools/check.py)
 S ??$fill@PAUsLight7@nSGLDX7@@U12@@_STL@@YAXPAUsLight7@nSGLDX7@@0ABU12@@Z .text$00882930
 S ??$__copy@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00882960
 S ??$__copy_backward@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008829B0

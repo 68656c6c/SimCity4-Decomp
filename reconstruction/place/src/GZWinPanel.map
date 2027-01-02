@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinPanel/GZWinPanel.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinPanel.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinPanel@@WNI@AE_NIPAPAX@Z .text$009C2B9B
 S ??_GcGZWinPanel@@UAEPAXI@Z .text$009C2D48
 S ??_7cIGZWinPanel@@6B@ .rdata$00AE0190

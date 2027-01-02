@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistResourceManager/GZPersistResourceManager3.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZPersistResourceManager3.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZPersistResourceManager@@W3AE_NIPAPAX@Z .text$00973ED3
 S ?QueryInterface@cGZPersistResourceManager@@W7AE_NIPAPAX@Z .text$00973EDB
 S ??_EcGZPersistResourceManager@@W7AEPAXI@Z .text$00973EE3

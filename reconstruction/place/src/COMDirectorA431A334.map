@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZResourceCOMDirectorW32/COMDirectorA431A334.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/Win32/source/COMDirectorA431A334.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7F6E4
 S ??_7cCOMDirectorA431A334@@6BcIGZFrameworkHooks@@@ .rdata$00AD8A98
 S ??_7cCOMDirectorA431A334@@6BcIGZCOMDllDirector@@@ .rdata$00AD8AC8

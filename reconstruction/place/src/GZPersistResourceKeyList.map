@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZPersistResourceKeyList/GZPersistResourceKeyList.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/Persist/GZPersist/source/GZPersistResourceKeyList.cpp placed at their original addresses (tools/check.py)
 S ?_M_decrement@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ .text$0097469D
 S ??H?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QBE?AU01@H@Z .text$00974713
 S ??A?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QBEAAUcGZPersistResourceKey@@H@Z .text$00974741

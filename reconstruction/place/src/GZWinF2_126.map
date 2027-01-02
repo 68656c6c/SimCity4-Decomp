@@ -1,4 +1,4 @@
-# COMDATs of src/o1/cGZWinF2/GZWinF2_126.cpp placed at their original addresses (tools/check.py)
+# COMDATs of src/GZFrame/GZWin/source/GZWinF2_126.cpp placed at their original addresses (tools/check.py)
 S ?QueryInterface@cGZWinF2@@W3AE_NIPAPAX@Z .text$009D2D71
 S ??_EcGZWinF2@@W3AEPAXI@Z .text$009D2D81
 S ?Release@cGZWinF2@@W3AEIXZ .text$009D2D89
