@@ -1,26 +1,19 @@
-struct G179_Srv_0058F690 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Send(void* a, int b); };
-struct G179_E_0058F690 { int a; int b; int c; int d; };
-struct G179_H_0058F690 { void Clr(); };
-struct G179_V_0058F690 { G179_E_0058F690 *b; G179_E_0058F690 *e; unsigned size() const { return e - b; } G179_E_0058F690& operator[](unsigned n) { return b[n]; } };
-extern G179_Srv_0058F690* DAT_00b43ccc;
-struct G179_S_0058F690 {
-    char unknown_0x00[0xfc]; G179_V_0058F690 v; char pad_0x104[0xc6c - 0x104]; G179_H_0058F690 h1; char unknown_0xc6d[0xc80 - 0xc6c - 1]; G179_H_0058F690 h2;
-    void Tail();
-    void BeginCollection();
-};
+#include "cSC4EffectsManager.h"
+#include "cIGZMessageServer2.h"
+
+extern cIGZMessageServer2 *DAT_00b43ccc;
+
 #pragma code_seg(".text$0058F690")
-void G179_S_0058F690::BeginCollection()
+void cSC4EffectsManager::BeginCollection()
 {
-    G179_Srv_0058F690* srv = DAT_00b43ccc;
-    if (srv) {
-        for (unsigned i = 0; i < v.size(); i++) {
-            char* p = (char*)this - 0x94;
-            void* q = p ? (char*)this - 0x8c : 0;
-            srv->Send(q, v[i].a);
-        }
-    }
-    h1.Clr();
-    h2.Clr();
-    Tail();
+	cIGZMessageServer2 *server = DAT_00b43ccc;
+	if (server)
+	{
+		for (unsigned i = 0; i < messageTriggers.size(); i++)
+			server->RemoveNotification(this, messageTriggers[i].messageID);
+	}
+	effectsByKey.clear();
+	triggersByMessage.clear();
+	cSC4EffectsCollection::BeginCollection();
 }
 #pragma code_seg()

@@ -1,14 +1,15 @@
-struct G21E { virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void a4();virtual void a5();virtual void a6();virtual void a7(); virtual void Rot(void *p); int p0[(0x28-4)/4]; unsigned flags; char pad_0x2c[0x6c-0x2c]; char sub; };
-struct G21Ef { char unknown_0x00[0xb94]; G21E **tab; char pad_0xb98[0xbac-0xb98]; unsigned *cur; unsigned *end; void Do(); };
+#include "cSC4EffectsManager.h"
+
 #pragma code_seg(".text$0058E4A0")
-void G21Ef::Do()
+void cSC4EffectsManager::DoRotationChanged()
 {
-    unsigned *it = cur;
-    while (it != end) {
-        G21E *e = tab[*it];
-        if (e->flags & 1)
-            e->Rot(&e->sub);
-        it++;
-    }
+	std::vector<unsigned long>::iterator index = activeVisualEffects.begin();
+	while (index != activeVisualEffects.end())
+	{
+		cSC4VisualEffect *effect = visualEffects[*index];
+		if (effect->flags & 1)
+			effect->SetSourceTransform(effect->sourceTransform);
+		index++;
+	}
 }
 #pragma code_seg()
