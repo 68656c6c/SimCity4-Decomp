@@ -6,11 +6,11 @@ struct cOwner_007FC2D0
 {
     uint8_t pad0[0x30];
     cIObject_007FC2D0 *obj;
-    uint32_t Get();
+    uint32_t DrawPrims();
 };
 
 #pragma code_seg(".text$007FC2D0")
-uint32_t cOwner_007FC2D0::Get()
+uint32_t cOwner_007FC2D0::DrawPrims()
 {
     return obj->Get();
 }

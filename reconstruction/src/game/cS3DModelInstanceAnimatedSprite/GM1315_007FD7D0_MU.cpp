@@ -1,4 +1,4 @@
-unsigned char  FUN_007fd7d0_007FD7D0(int *arg1);
+unsigned char  GetMeshAnimFromResourceKey(int *arg1);
 extern unsigned char DAT_00b43ca8_007FD7D0;
 
 
@@ -18,7 +18,7 @@ struct V5_007FD7D0 { virtual int s0_007FD7D0(int,int,int,int,int); virtual int s
 struct X1315_007FD7D0_007FD7D0 { virtual void a0_007FD7D0(); virtual void a1_007FD7D0(); virtual void Release(); virtual void a3_007FD7D0(); virtual bool Get(int a, int b); };
 struct R1315_007FD7D0_007FD7D0 { virtual void b0_007FD7D0(); virtual void b1_007FD7D0(); virtual void b2_007FD7D0(); virtual bool Find(int key, unsigned type, X1315_007FD7D0_007FD7D0 **out, int a, int b); };
 #pragma code_seg(".text$007FD7D0")
-bool  FUN_007fd7d0_007FD7D0(int arg1, int arg2)
+bool  GetMeshAnimFromResourceKey(int arg1, int arg2)
 {
     X1315_007FD7D0_007FD7D0 *x = 0;
     if ((*(R1315_007FD7D0_007FD7D0**)&DAT_00b43ca8_007FD7D0)->Find(arg1, 0x9ad0e7e3, &x, 0, 0))

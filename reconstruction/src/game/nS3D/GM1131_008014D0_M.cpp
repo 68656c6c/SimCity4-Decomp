@@ -33,7 +33,7 @@ public:
 
 #pragma code_seg(".text$008014D0")
 // Adds the six sides of a box given by its eight corners.
-void AddBox_008014D0(cMeshBuilder_008014D0 &builder, const cS3DVector3 *corners)
+void AddBoxMesh(cMeshBuilder_008014D0 &builder, const cS3DVector3 *corners)
 {
 	builder.Begin(6);
 	builder.normal.Set(0, 0, -1.0f);

@@ -1,7 +1,7 @@
 typedef unsigned int uint; typedef unsigned char byte;
 void __fastcall FUN_007ff280(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_007ff2c0(int arg1, int _edx, unsigned int *arg2);
-void __fastcall FUN_007ff340(int arg1, int _edx, float *arg2, float *arg3, float *arg4, float *arg5, unsigned int *arg6, unsigned int *arg7);
+void __fastcall GetViewVolume(int arg1, int _edx, float *arg2, float *arg3, float *arg4, float *arg5, unsigned int *arg6, unsigned int *arg7);
 unsigned int  FUN_008005e0();
 int __fastcall FUN_00800640(int arg1);
 unsigned int  FUN_00800bf0();
@@ -30,7 +30,7 @@ void __fastcall FUN_007ff2c0(int arg1, int _edx, unsigned int *arg2)
 }
 
 #pragma code_seg(".text$007FF340")
-void __fastcall FUN_007ff340(int arg1, int _edx, float *arg2, float *arg3, float *arg4, float *arg5, unsigned int *arg6, unsigned int *arg7)
+void __fastcall GetViewVolume(int arg1, int _edx, float *arg2, float *arg3, float *arg4, float *arg5, unsigned int *arg6, unsigned int *arg7)
 {
   float f1;
   float f2;
