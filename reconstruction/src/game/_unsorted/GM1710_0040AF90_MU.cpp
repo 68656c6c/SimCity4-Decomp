@@ -19,9 +19,6 @@
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
-struct lua_State_0040AF90;
-
-
 
 // the Mac build has GetAdvisor(id) at +0x1C of the advisor system
 extern cISC4AdvisorSystem *gAdvisorSystem_0040AF90;   // 0x00B207C0
@@ -70,7 +67,7 @@ void __cdecl gAdviceMessageBox_0040AF90(cIGZString *where, cIGZString *message);
 struct sLuaRef_0040AF90
 {
 	cISCLua *p;
-	sLuaRef_0040AF90(lua_State_0040AF90 *L) : p(0)
+	sLuaRef_0040AF90(lua_State *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
 		if (w)
@@ -82,7 +79,7 @@ struct sLuaRef_0040AF90
 
 template <class T> inline T *W_addr_0040AF90(T &r) { return &r; }
 #pragma code_seg(".text$0040AF90")
-int __cdecl LUAExtension_camera_jump_0040AF90(lua_State_0040AF90 *L)
+int __cdecl LUAExtension_camera_jump_0040AF90(lua_State *L)
 {
     sLuaRef_0040AF90 lua_0040AF90(L);
     cISC4AdvisorSystem *sys = gAdvisorSystem_0040AF90;

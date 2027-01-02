@@ -6,10 +6,6 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZLua5.h"
 
-struct sLuaGlobal;
-struct lua_State { char unknown_0x00[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-struct sLuaGlobal { char pad[0x50]; lua_State *mainthread; };
-
 typedef void (*LuaErrFn)(cIGZLua5Thread *self, int status, const char *msg);
 
 // host object of the Lua state (name inferred): AddRef/Release and a error callback
@@ -44,33 +40,7 @@ public:
 	int nextId;
 };
 
-class cLuaMainBase
-{
-public:
-	virtual void M0();
-	int x;
-};
-
-class cLuaMain : public cLuaMainBase, public cIGZLua5Thread   // (name inferred)
-{
-public:
-	int tag;
-	lua_State *L;
-	cRZAutoRefCount<cIGZLua5> obj;
-	int aux;
-	int pad;
-	cLuaThreads mgr;   // +0x20
-};
-
 __forceinline cIGZLua5Thread *&LuaHostOf(lua_State *L) { return ((cIGZLua5Thread **)L)[-1]; }
-
-__forceinline cLuaThreads *LuaThreadsOf(lua_State *L)
-{
-	lua_State *mt = L->l_G->mainthread;
-	cIGZLua5Thread **pp = (cIGZLua5Thread **)mt - 1;
-	cLuaMain *m = static_cast<cLuaMain *>(*pp);
-	return &m->mgr;
-}
 
 #pragma code_seg(".text$008BC5D0")
 bool cLuaThreads::IsValidThread(int id)

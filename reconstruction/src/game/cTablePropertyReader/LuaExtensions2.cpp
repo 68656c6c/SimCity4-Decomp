@@ -25,10 +25,8 @@
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
-struct lua_State;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
-
 
 struct sPct { sPct() {} float v; };   // SC4Percentage (0..1)
 

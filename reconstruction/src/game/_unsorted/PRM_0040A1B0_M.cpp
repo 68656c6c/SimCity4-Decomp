@@ -19,12 +19,8 @@
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
-struct lua_State_0040A1B0;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
-
-
-
 
 class cISC4GroupObjectI_0040A1B0 : public cIGZUnknown
 {
@@ -42,7 +38,7 @@ extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 struct sLuaRef_0040A1B0
 {
 	cISCLua *p;
-	sLuaRef_0040A1B0(lua_State_0040A1B0 *L) : p(0)
+	sLuaRef_0040A1B0(lua_State *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
 		if (w)
@@ -53,7 +49,7 @@ struct sLuaRef_0040A1B0
 };
 
 #pragma code_seg(".text$0040A1B0")
-int __cdecl LUAExtension_building_is_group(lua_State_0040A1B0 *L)
+int __cdecl LUAExtension_building_is_group(lua_State *L)
 {
     sLuaRef_0040A1B0 lua(L);
     gAdvisorSystem->GetContextAdvice();
