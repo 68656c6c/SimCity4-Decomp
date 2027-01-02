@@ -1,5 +1,10 @@
-struct Win { bool Show(); };
-struct H1 { char unknown_0x00[0x5c]; Win* w; bool ShowAdvisorWindow(); };
+#include "cSC4AdvisorSystem.h"
+
 #pragma code_seg(".text$00418810")
-bool H1::ShowAdvisorWindow() { if (w) return w->Show(); return false; }
+bool cSC4AdvisorSystem::IsAdvisorWindowVisible()
+{
+	if (mAdvisorWinProc)
+		return mAdvisorWinProc->IsVisible();
+	return false;
+}
 #pragma code_seg()

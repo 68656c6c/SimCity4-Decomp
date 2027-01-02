@@ -10,12 +10,12 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
-#include "cRZRandom.h"
 #include "cISCLua.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4Advice.h"
 #include "cISC4MySim.h"
 #include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -28,21 +28,7 @@ extern "C" double atan(double);
 struct sPct_0040A410 { sPct_0040A410() {} float v; };   // SC4Percentage (0..1)
 
 
-class cSC4AdvisorSystemI_0040A410 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A410() = 0; virtual void S06_0040A410() = 0;
-	virtual cISC4Advisor *GetAdvisor(int id) = 0;         // +0x1C
-	virtual void S08() = 0;
-	virtual cRZRandom *GetRandom_0040A410() = 0;                    // +0x24
-	virtual void S10_0040A410() = 0; virtual void S11_0040A410() = 0; virtual void S12() = 0; virtual void S13_0040A410() = 0;
-	virtual void S14_0040A410() = 0; virtual void S15_0040A410() = 0; virtual void S16() = 0; virtual void S17_0040A410() = 0;
-	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4Advice *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
-extern cSC4AdvisorSystemI_0040A410 *gAdvisorSystem_0040A410;   // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 
 struct sLuaRef_0040A410
 {
@@ -62,7 +48,7 @@ int __cdecl LUAExtension_mysim_closest_building_0040A410(lua_State_0040A410 *L)
 {
     int type;
     sLuaRef_0040A410 lua_0040A410(L);
-    cSC4AdvisorSystemI_0040A410 *sys = gAdvisorSystem_0040A410;
+    cISC4AdvisorSystem *sys = gAdvisorSystem;
     cISC4Advisor *advisor = sys->GetAdvisor(sys->GetContextAdvice()->GetAdvisorID());
     cISC4MySim *mysim;
     if (lua_0040A410->GetTop() <= 0 || !(lua_0040A410->IsNumber(-1)) || !(advisor->QueryInterface(0x0A1DA42F, (void **)&mysim)))

@@ -1,6 +1,8 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
+#include "cISC4Advice.h"
+#include "cISC4AdvisorSystem.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -21,13 +23,8 @@ struct Lua_004239D0 {
 };
 struct IVec_004239D0 : std::vector<int> { void FUN_007ebd30(int*); };
 struct Outer0_004239D0 { V16 V16 V16 V4 V1 V1 V1 virtual void s55_004239D0(); };
-struct Inner_004239D0 {
-  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-  virtual void vfn_0x30(); virtual void vfn_0x34();
-  virtual void s14(int,int);
-  virtual char Init(int);
+struct cSC4Advice_004239D0 : cISC4Advice {
+  virtual bool Init(int32_t);
   char pad_0x4[0x88-4];
   int f88;
   char pad_0x8c[0xdc-0x8c];
@@ -36,31 +33,24 @@ struct Inner_004239D0 {
   char pad_0x104[0x194-0x104];
   int f194;
 };
-struct Outer_004239D0 : Outer0_004239D0, Inner_004239D0 { char Init(int); };
-struct Lock {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void s18(Inner_004239D0*); virtual void s19(); };
+struct cSC4CitySituationAdvice_004239D0 : Outer0_004239D0, cSC4Advice_004239D0 { bool Init(int32_t); };
 extern Lua_004239D0* DAT_00b43ce8_004239D0;
-extern Lock* DAT_00b207c0_004239D0;
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 extern const char* DAT_00b07d48_004239D0;
 char FUN_005fb6a0_004239D0(Lua_004239D0*,const char*,int);
 char FUN_005fbe40_004239D0(Lua_004239D0*,IVec_004239D0*,int);
 char FUN_005fb630_004239D0(Lua_004239D0*,const char*,char*,int);
 #pragma code_seg(".text$004239D0")
-char Outer_004239D0::Init(int arg)
+bool cSC4CitySituationAdvice_004239D0::Init(int32_t arg)
 {
-    char ok = Inner_004239D0::Init(arg);
-    s14(0x2000,1);
+    bool ok = cSC4Advice_004239D0::Init(arg);
+    SetFlags(0x2000, true);
     Lua_004239D0* L = DAT_00b43ce8_004239D0;
     if (L)
     {
         cRZString str;
-        Lock* lock = DAT_00b207c0_004239D0;
-        lock->s18(this);
+        cISC4AdvisorSystem *advisors = gAdvisorSystem;
+        advisors->PushContextAdvice(this);
         int top0 = L->s6();
         L->s37(DAT_00b07d48_004239D0);
         L->s31((double)f88);
@@ -68,7 +58,7 @@ char Outer_004239D0::Init(int arg)
         if (!L->s72(-1))
         {
             L->s7(top0);
-            lock->s19();
+            advisors->PopContextAdvice();
             return 0;
         }
         int top = L->s6();

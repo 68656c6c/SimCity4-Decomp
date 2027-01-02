@@ -13,6 +13,7 @@
 #include "cIGZFramework.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4Occupant.h"
+#include "cISC4AdvisorSystem.h"
 
 // As cRZAutoRefCount.h, but operator= compares with the member and saves the old pointer only after the test.
 
@@ -113,19 +114,9 @@ public:
 	virtual void GetHospitalBuildings(tOccupantList_00414290 &buildings, const tBuildingTypes_00414290 &types);      // +0xc4
 };
 
-// Handed to the scripts together with a value: the object the text links to.
-class cISC4AdvisorScript_00414290
-{
-public:
-	virtual void vfn_0x00_00414290(); virtual void vfn_0x04_00414290(); virtual void vfn_0x08_00414290(); virtual void vfn_0x0c_00414290(); virtual void vfn_0x10_00414290(); virtual void vfn_0x14_00414290();
-	virtual void vfn_0x18_00414290(); virtual void vfn_0x1c_00414290(); virtual void vfn_0x20_00414290(); virtual void vfn_0x24_00414290(); virtual void vfn_0x28_00414290(); virtual void vfn_0x2c_00414290();
-	virtual void vfn_0x30_00414290();
-	virtual void SetVariable(const char *name, double value);                             // +0x34
-	virtual void SetLinkVariable(const char *name, double value, cISC4AdviceSubject *link); // +0x38
-};
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
-extern cISC4AdvisorScript_00414290 *DAT_00b207c0_00414290;
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 extern cISC4ResidentialSimulator_00414290 *DAT_00b43da4_00414290;
 extern cISC4OccupantManager_00414290 *DAT_00b43d0c_00414290;
 extern const tBuildingTypes_00414290 kElementarySchools_00b207e8, kHighSchools_00b207f4, kColleges_00b20800, kSchools_00b2080c_00414290;
@@ -147,7 +138,7 @@ public:
 		GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, link.AsPPVoid()); \
 		link->SetObject(target); \
 	} \
-	script->SetLinkVariable(NAME, VALUE, link);
+	script->SetLocalValue(NAME, VALUE, link);
 
 // Empties the list and reports the building with the least funding and the one with the lowest grade.
 // The original repeats this code for each of the five kinds of building.
@@ -186,7 +177,7 @@ public:
 #pragma code_seg(".text$00414290")
 void cSC4AdvisorHQ_00414290::update_occupant_variables()
 {
-	cISC4AdvisorScript_00414290 *script = DAT_00b207c0_00414290;
+	cISC4AdvisorSystem *script = gAdvisorSystem;
 	cISC4ResidentialSimulator_00414290 *simulator = DAT_00b43da4_00414290;
 	cISC4OccupantManager_00414290 *occupantManager = DAT_00b43d0c_00414290;
 	cBuildingInfo_00414290 info;
@@ -205,73 +196,73 @@ void cSC4AdvisorHQ_00414290::update_occupant_variables()
 	simulator->GetHospitalBuildings(buildings, kHospitals_00b2083c);
 	float count = (float)buildings.size();
 	float healthBuildingCount = count;
-	script->SetVariable("g_num_hospitals", count);
+	script->SetGlobalValue("g_num_hospitals", count);
 	SET_WORST_BUILDINGS_00414290(GetHospitalQueryData_00414290, false, "l_hospital_funding_l", "l_hospital_grade_l")
 
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetHospitalBuildings(buildings, kClinics_00b20848);
 	count = (float)buildings.size();
 	healthBuildingCount += count;
-	script->SetVariable("g_num_clinics", count);
+	script->SetGlobalValue("g_num_clinics", count);
 	SET_WORST_BUILDINGS_00414290(GetHospitalQueryData_00414290, false, "l_clinic_funding_l", "l_clinic_grade_l")
 
 	simulator->GetHospitalSystemTotals(info, kHealthBuildings_00b20854_00414290);
-	script->SetVariable("g_health_coverage_p", (float)info.served / (simulator->GetPopulation() + 1.0f) * 100.0f);
+	script->SetGlobalValue("g_health_coverage_p", (float)info.served / (simulator->GetPopulation() + 1.0f) * 100.0f);
 	float averageGrade = 0.0f;
 	if (healthBuildingCount > 0.0f)
 		averageGrade = info.grade / healthBuildingCount * 100.0f;
-	script->SetVariable("ga_health_grade", averageGrade);
+	script->SetGlobalValue("ga_health_grade", averageGrade);
 
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kSchools_00b2080c_00414290);
 	count = (float)buildings.size();
-	script->SetVariable("g_num_schools", count);
+	script->SetGlobalValue("g_num_schools", count);
 	SET_WORST_BUILDINGS_00414290(GetSchoolQueryData_00414290, true, "l_school_funding_l", "l_school_grade_l")
 	simulator->GetSchoolSystemTotals(info, kSchools_00b2080c_00414290);
 	averageGrade = 0.0f;
 	if (count > 0.0f)
 		averageGrade = info.grade / count * 100.0f;
-	script->SetVariable("ga_school_grade", averageGrade);
+	script->SetGlobalValue("ga_school_grade", averageGrade);
 
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kMuseums_00b20824);
 	count = (float)buildings.size();
-	script->SetVariable("g_num_museums", count);
+	script->SetGlobalValue("g_num_museums", count);
 	SET_WORST_BUILDINGS_00414290(GetSchoolQueryData_00414290, true, "l_museum_funding_l", "l_museum_grade_l")
 	simulator->GetSchoolSystemTotals(info, kMuseums_00b20824);
-	script->SetVariable("g_num_museum_served", info.served);
+	script->SetGlobalValue("g_num_museum_served", info.served);
 	averageGrade = 0.0f;
 	if (count > 0.0f)
 		averageGrade = info.grade / count * 100.0f;
-	script->SetVariable("ga_museum_grade", averageGrade);
+	script->SetGlobalValue("ga_museum_grade", averageGrade);
 
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kLibraries_00b20830_00414290);
 	count = (float)buildings.size();
-	script->SetVariable("g_num_libraries", count);
+	script->SetGlobalValue("g_num_libraries", count);
 	SET_WORST_BUILDINGS_00414290(GetSchoolQueryData_00414290, true, "l_library_funding_l", "l_library_grade_l")
 	simulator->GetSchoolSystemTotals(info, kLibraries_00b20830_00414290);
-	script->SetVariable("g_num_library_served", info.served);
+	script->SetGlobalValue("g_num_library_served", info.served);
 	averageGrade = 0.0f;
 	if (count > 0.0f)
 		averageGrade = info.grade / count * 100.0f;
-	script->SetVariable("ga_library_grade", averageGrade);
+	script->SetGlobalValue("ga_library_grade", averageGrade);
 
 	simulator->GetSchoolSystemTotals(info, kSchools_00b2080c_00414290);
-	script->SetVariable("g_education_coverage_p", (float)info.served / (simulator->GetPopulation() + 1.0f) * 100.0f);
+	script->SetGlobalValue("g_education_coverage_p", (float)info.served / (simulator->GetPopulation() + 1.0f) * 100.0f);
 
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kSchools_00b2080c_00414290);
-	script->SetVariable("g_num_educational_buildings", buildings.size());
+	script->SetGlobalValue("g_num_educational_buildings", buildings.size());
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kElementarySchools_00b207e8);
-	script->SetVariable("g_num_elem_schools", buildings.size());
+	script->SetGlobalValue("g_num_elem_schools", buildings.size());
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kHighSchools_00b207f4);
-	script->SetVariable("g_num_high_schools", buildings.size());
+	script->SetGlobalValue("g_num_high_schools", buildings.size());
 	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kColleges_00b20800);
-	script->SetVariable("g_num_colleges", buildings.size());
+	script->SetGlobalValue("g_num_colleges", buildings.size());
 	occupantManager->ReleaseOccupantList(buildings);
 }
 #pragma code_seg()

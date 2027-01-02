@@ -1,28 +1,16 @@
-// d26 draft batch: tree/vector helpers 0x418B10-0x418FB0
-
-struct d26Rc { virtual void f0(); virtual void AddRef(); virtual void Release(); };
-struct d26Hld { char unknown_0x00[0x74]; d26Rc **vb, **ve; int pad2[1]; int *arr;
-    d26Rc *Top_418C10(); int GetDataTag(int i); d26Rc *Pop_418CE0(); };
-
-#pragma code_seg()
-
-#pragma code_seg()
-
-#pragma code_seg()
+#include "cSC4AdvisorSystem.h"
 
 #pragma code_seg(".text$00418C30")
-int d26Hld::GetDataTag(int i)
+int32_t cSC4AdvisorSystem::GetDataTag(int32_t kind)
 {
-    return arr[i];
+	return mDataTags[kind];
 }
 #pragma code_seg()
-
 #pragma code_seg()
-
 #pragma code_seg()
-
 #pragma code_seg()
-
 #pragma code_seg()
-
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
 #pragma code_seg()

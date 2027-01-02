@@ -1,35 +1,19 @@
-struct G196O_00418D10 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual unsigned V14(); };
-struct G196N_00418D10 { int color; G196N_00418D10 *parent; G196N_00418D10 *left; G196N_00418D10 *right; int key; G196O_00418D10 *val; };
-struct G196St_00418D10 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void V1c(int a); virtual void V20(unsigned a); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual bool V48(); };
-void FUN_005d99a0(G196St_00418D10 *s, G196O_00418D10 *o);
-struct G196A_00418D10 {
-    char unknown_0x00[0x3c]; G196N_00418D10 *head; unsigned v40;
-    bool Write(G196St_00418D10 *s);
-};
+#include "cIGZOStream.h"
+#include "cSC4AdvisorSystem.h"
+#include "SC4LoadSave.h"
+
 #pragma code_seg(".text$00418D10")
-bool G196A_00418D10::Write(G196St_00418D10 *s)
+bool cSC4AdvisorSystem::Write(cIGZOStream &out)
 {
-    s->V1c(1);
-    s->V20(v40);
-    G196N_00418D10 *h = head;
-    G196N_00418D10 *n = h->left;
-    while (n != h) {
-        G196O_00418D10 *o = n->val;
-        FUN_005d99a0(s, o);
-        unsigned r = o->V14();
-        s->V20(r);
-        G196N_00418D10 *x = n;
-        G196N_00418D10 *y;
-        if (x->right != 0) {
-            x = x->right;
-            while (x->left != 0) x = x->left;
-        } else {
-            y = x->parent;
-            while (x == y->right) { x = y; y = x->parent; }
-            if (x->right != y) x = y;
-        }
-        n = x;
-    }
-    return !s->V48();
+	out.SetUint16(1);
+	out.SetSint32(mAdvisors.size());
+	tAdvisors::iterator end = mAdvisors.end();
+	for (tAdvisors::iterator it = mAdvisors.begin(); it != end; ++it) {
+		cISC4Advisor *advisor = it->second;
+		SC4WriteGZSerializable(out, advisor);
+		int32_t advisorID = advisor->GetID();
+		out.SetSint32(advisorID);
+	}
+	return !out.GetError();
 }
 #pragma code_seg()

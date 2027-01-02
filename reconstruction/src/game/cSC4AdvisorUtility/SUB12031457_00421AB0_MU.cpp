@@ -1,6 +1,7 @@
 #include <list>
 #include <stddef.h>
 #include <new>
+#include "cISC4AdvisorSystem.h"
 struct Srv_00421AB0_00421AB0 { virtual void s0_00421AB0(); virtual void s1(); virtual void s2(); virtual void s3_00421AB0(); virtual void s4_00421AB0();
     virtual int Create(unsigned clsid, unsigned iid, void *out); };
 struct Mem_00421AB0_00421AB0 { virtual void m0_00421AB0(); virtual void m1_00421AB0(); virtual void m2_00421AB0(); virtual void *Alloc(int n); virtual void Free(void *p); };
@@ -53,9 +54,6 @@ template <class T> struct AR_00421AB0_00421AB0 {
 typedef std::list<AR_00421AB0_00421AB0<Deal_00421AB0_00421AB0>, A_00421AB0_00421AB0<AR_00421AB0_00421AB0<Deal_00421AB0_00421AB0>, &DAT_00b20d58_00421AB0_00421AB0> > DealList_00421AB0_00421AB0;
 typedef std::list<AR_00421AB0_00421AB0<Conn_00421AB0_00421AB0>, A_00421AB0_00421AB0<AR_00421AB0_00421AB0<Conn_00421AB0_00421AB0>, &DAT_00b207dc_00421AB0_00421AB0> > ConnList_00421AB0_00421AB0;
 struct DL_00421AB0_00421AB0 : DealList_00421AB0_00421AB0 { void Clear_00421660(); };
-struct Vars_00421AB0_00421AB0 { virtual void v0_00421AB0(); virtual void v1_00421AB0(); virtual void v2_00421AB0(); virtual void v3(); virtual void v4(); virtual void v5_00421AB0();
-    virtual void v6_00421AB0(); virtual void v7_00421AB0(); virtual void v8_00421AB0(); virtual void v9_00421AB0(); virtual void v10_00421AB0(); virtual void v11_00421AB0(); virtual void v12_00421AB0();
-    virtual void Set(const char *, double); };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -72,7 +70,7 @@ struct Nb_00421AB0_00421AB0 {
     virtual void GetAllDeals(DealList_00421AB0_00421AB0 *, int);
     virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void GetDeals(unsigned, DealList_00421AB0_00421AB0 *); };
 struct Glob_00421AB0_00421AB0 { V16 V16 V1 V1 V1 virtual void Update(); };
-extern Vars_00421AB0_00421AB0 *DAT_00b207c0_00421AB0_00421AB0;
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 extern Nb_00421AB0_00421AB0 *DAT_00b43d8c_00421AB0_00421AB0;
 extern Glob_00421AB0_00421AB0 *DAT_00b43c94_00421AB0_00421AB0;
 struct Adv2_00421AB0 {
@@ -84,28 +82,28 @@ struct Adv2_00421AB0 {
 
 void Adv2_00421AB0::update_neighbor_deal_variables()
 {
-    Vars_00421AB0_00421AB0 *vars = DAT_00b207c0_00421AB0_00421AB0;
+    cISC4AdvisorSystem *vars = gAdvisorSystem;
     Nb_00421AB0_00421AB0 *nb = DAT_00b43d8c_00421AB0_00421AB0;
     DAT_00b43c94_00421AB0_00421AB0->Update();
     DL_00421AB0_00421AB0 deals;
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe2, &deals);
-    vars->Set("g_nd_count_buy_water", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_buy_water", (double)deals.size());
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe3, &deals);
-    vars->Set("g_nd_count_sell_water", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_sell_water", (double)deals.size());
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe0, &deals);
-    vars->Set("g_nd_count_buy_power", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_buy_power", (double)deals.size());
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe1, &deals);
-    vars->Set("g_nd_count_sell_power", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_sell_power", (double)deals.size());
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe4, &deals);
-    vars->Set("g_nd_count_export_garbage", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_export_garbage", (double)deals.size());
     deals.Clear_00421660();
     nb->GetDeals(0x4773ffe5, &deals);
-    vars->Set("g_nd_count_import_garbage", (double)deals.size());
+    vars->SetGlobalValue("g_nd_count_import_garbage", (double)deals.size());
 
     ConnList_00421AB0_00421AB0 conns;
     nb->GetConnections(&conns);
@@ -125,9 +123,9 @@ void Adv2_00421AB0::update_neighbor_deal_variables()
         }
         conns.pop_back();
     }
-    vars->Set("g_nd_connection_present_water", (have & 1) ? 1 : 0);
-    vars->Set("g_nd_connection_present_power", (have & 2) ? 1 : 0);
-    vars->Set("g_nd_connection_present_garbage", (have & 4) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_connection_present_water", (have & 1) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_connection_present_power", (have & 2) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_connection_present_garbage", (have & 4) ? 1 : 0);
 
     unsigned sell = 0;
     unsigned buy = 0;
@@ -145,12 +143,12 @@ void Adv2_00421AB0::update_neighbor_deal_variables()
         deals.pop_back();
     }
     deals.Clear_00421660();
-    vars->Set("g_nd_can_buy_water", (buy & 1) ? 1 : 0);
-    vars->Set("g_nd_can_buy_power", (buy & 2) ? 1 : 0);
-    vars->Set("g_nd_can_export_garbage", (buy & 4) ? 1 : 0);
-    vars->Set("g_nd_can_sell_water", (sell & 1) ? 1 : 0);
-    vars->Set("g_nd_can_sell_power", (sell & 2) ? 1 : 0);
-    vars->Set("g_nd_can_import_garbage", (sell & 4) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_buy_water", (buy & 1) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_buy_power", (buy & 2) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_export_garbage", (buy & 4) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_sell_water", (sell & 1) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_sell_power", (sell & 2) ? 1 : 0);
+    vars->SetGlobalValue("g_nd_can_import_garbage", (sell & 4) ? 1 : 0);
     flags &= ~4u;
 }
 #pragma code_seg()

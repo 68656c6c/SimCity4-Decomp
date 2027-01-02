@@ -5,14 +5,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZBuffer.h"
 #include "cISCLua.h"
+#include "cISC4AdvisorSystem.h"
 
-class cSC4AdvisorSystemI_0042FE60 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0042FE60(); virtual void vfn_0x10_0042FE60(); virtual void vfn_0x14_0042FE60(); virtual void vfn_0x18_0042FE60();
-	virtual void vfn_0x1c_0042FE60(); virtual void vfn_0x20_0042FE60(); virtual void vfn_0x24_0042FE60();
-	virtual cISCLua *GetScriptingContext();    // +0x28
-};
 
 // reads the fields of one Lua table
 class cTablePropertyReader_0042FE60
@@ -96,7 +90,7 @@ public:
 	}
 };
 
-extern cSC4AdvisorSystemI_0042FE60 *gAdvisorSystem_0042FE60;   // 0xB207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0xB207C0
 extern int gAdviceTable_0042FE60;                     // 0xB07DB4
 
 typedef std::pair<const char *, cSLString_0042FE60 *> TextToken_0042FE60;   // token name in the table, text it fills
@@ -125,7 +119,7 @@ public:
 bool cSC4MySimBalloonAdvice_0042FE60::Init(int id)
 {
 	bool ok = cSC4Advice_0042FE60::Init(id);
-	cISCLua *lua = gAdvisorSystem_0042FE60->GetScriptingContext();
+	cISCLua *lua = gAdvisorSystem->GetScriptingContext();
 	cTablePropertyReader_0042FE60 reader_0042FE60(lua, gAdviceTable_0042FE60, id);
 	if (!reader_0042FE60.mValid)
 		return false;
