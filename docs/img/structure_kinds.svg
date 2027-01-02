@@ -2,22 +2,22 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>27,894 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>27,672 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
-<rect x='330' y='40' width='47.4' height='18' rx='3' fill='#e8963a'/>
-<text x='385.4' y='54' fill='#8b949e' font-weight='600'>3,480 (9%)</text>
+<rect x='330' y='40' width='47.1' height='18' rx='3' fill='#e8963a'/>
+<text x='385.1' y='54' fill='#8b949e' font-weight='600'>3,431 (9%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
-<rect x='330' y='68' width='43.5' height='18' rx='3' fill='#e8963a'/>
-<text x='381.5' y='82' fill='#8b949e' font-weight='600'>3,195 (8%)</text>
+<rect x='330' y='68' width='43.6' height='18' rx='3' fill='#e8963a'/>
+<text x='381.6' y='82' fill='#8b949e' font-weight='600'>3,177 (8%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='96' width='22.0' height='18' rx='3' fill='#e8963a'/>
-<text x='360.0' y='110' fill='#8b949e' font-weight='600'>1,614 (4%)</text>
+<rect x='330' y='96' width='22.1' height='18' rx='3' fill='#e8963a'/>
+<text x='360.1' y='110' fill='#8b949e' font-weight='600'>1,607 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='124' width='16.6' height='18' rx='3' fill='#e8963a'/>
-<text x='354.6' y='138' fill='#8b949e' font-weight='600'>1,217 (3%)</text>
+<rect x='330' y='124' width='16.7' height='18' rx='3' fill='#e8963a'/>
+<text x='354.7' y='138' fill='#8b949e' font-weight='600'>1,213 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
-<rect x='330' y='152' width='6.2' height='18' rx='3' fill='#e8963a'/>
-<text x='344.2' y='166' fill='#8b949e' font-weight='600'>458 (1%)</text>
+<rect x='330' y='152' width='6.3' height='18' rx='3' fill='#e8963a'/>
+<text x='344.3' y='166' fill='#8b949e' font-weight='600'>458 (1%)</text>
 <text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
 <rect x='330' y='180' width='1.0' height='18' rx='3' fill='#e8963a'/>
 <text x='338.3' y='194' fill='#8b949e' font-weight='600'>20 (0%)</text>

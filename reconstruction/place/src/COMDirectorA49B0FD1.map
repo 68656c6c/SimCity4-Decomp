@@ -2,8 +2,8 @@
 S _$E2 .text$00A7F395
 S ??_7cCOMDirectorA49B0FD1@@6BcIGZFrameworkHooks@@@ .rdata$00ACD34C
 S ??_7cCOMDirectorA49B0FD1@@6BcIGZCOMDllDirector@@@ .rdata$00ACD378
-S ?sDirector@?1??GetCOMDirectorA49B0FD1@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA49B0FD1@@A .bss$00B62440
-S ?$S1@?1??GetCOMDirectorA49B0FD1@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B6248C
+S ?sDirector@?1??GetGZWWWWin32COMDllDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA49B0FD1@@A .bss$00B62440
+S ?$S1@?1??GetGZWWWWin32COMDllDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B6248C
 R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
 R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
 R ?Release@cRZCOMDllDirector@@W3AEIXZ

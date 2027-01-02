@@ -9,8 +9,8 @@ S ??_7cAdDerived@@6B@ .rdata$00AD2164
 S ??_C@_09OIDDHCLL@BackEnd?$CFd?$AA@ .rdata$00AD2190
 S ??_C@_02NDKNKOCB@?3?6?$AA@ .rdata$00AD21A8
 S ??_C@_08HNMPPGEH@Backend?5?$AA@ .rdata$00AD21AC
-S ?sepLen@?4??Slot7@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B63318
-S ?$S1@?4??Slot7@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B6331C
+S ?sepLen@?4??Output@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B63318
+S ?$S1@?4??Output@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B6331C
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z

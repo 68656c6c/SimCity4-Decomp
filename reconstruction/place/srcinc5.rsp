@@ -937,6 +937,9 @@
 /INCLUDE:?Close@cSC4LuaHost@@WCE@AE_NXZ
 /INCLUDE:?Command@cMpegBase@@QAEHHHH@Z
 /INCLUDE:?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+/INCLUDE:?CompleteRedraw@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z
+/INCLUDE:?CompleteRedraw@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z
+/INCLUDE:?CompleteRedraw@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?Concat@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?CopyBackward@@YAPAUcS3DSharedPtr@@PAU1@00@Z
 /INCLUDE:?CopyD_004650C0@@YAPANPAN00@Z
@@ -1220,6 +1223,8 @@
 /INCLUDE:?IsTable@cSC4LuaHost@@WDI@AE_NH@Z
 /INCLUDE:?IsUserData@cSC4LuaHost@@WDI@AE_NH@Z
 /INCLUDE:?LessThan@cSC4LuaHost@@WDI@AE_NHH@Z
+/INCLUDE:?LoadDefaultFonts@cPieWinB2@@WCCM@AEXXZ
+/INCLUDE:?LoadDefaultFonts@cPieWinD4@@WCCM@AEXXZ
 /INCLUDE:?LuaSetText@@YAHPAUlua_State@@@Z
 /INCLUDE:?Merge@Self6@@QAEXPAURect6@@@Z
 /INCLUDE:?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z
@@ -1437,9 +1442,6 @@
 /INCLUDE:?ReadEntry@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z
 /INCLUDE:?ReadTun@Poll684_006E5B10@@QAEXXZ
 /INCLUDE:?Realize@cDDraw@@UAE_N_N@Z
-/INCLUDE:?Refresh@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z
-/INCLUDE:?Refresh@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z
-/INCLUDE:?Refresh@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?Register@cSC4LuaHost@@WDI@AEXP6AHPAUlua_State@@@ZPBD@Z
 /INCLUDE:?Release@cABA06EF4Impl@@W3AEIXZ
 /INCLUDE:?Release@cClass2B2E@@W3AEIXZ
@@ -1681,8 +1683,6 @@
 /INCLUDE:?Unref@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?Update@LyLayer_00430CE0@@QAE_NXZ
 /INCLUDE:?Update@cSC4EffectList_006B99F0@@QAEXH@Z
-/INCLUDE:?V151@cPieWinB2@@WCCM@AEXXZ
-/INCLUDE:?V151@cPieWinD4@@WCCM@AEXXZ
 /INCLUDE:?V157@cPieWinB2@@WCCM@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?V157@cPieWinBar@@WCCM@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?V157@cPieWinC3@@WCCM@AEXPAVcIGZPieCanvas@@@Z

@@ -3,5 +3,5 @@ R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?push_back@?$list@UtPowerSource_006ECC50@@V?$allocator@UtPowerSource_006ECC50@@@_STL@@@_STL@@QAEXABUtPowerSource_006ECC50@@@Z
-R ?push_back@?$vector@PAUcIPowerLineOccupant_006ECC50@@V?$allocator@PAUcIPowerLineOccupant_006ECC50@@@_STL@@@_STL@@QAEXABQAUcIPowerLineOccupant_006ECC50@@@Z
+R ?push_back@?$vector@PAUcISC4PowerPoleOccupant@@V?$allocator@PAUcISC4PowerPoleOccupant@@@_STL@@@_STL@@QAEXABQAUcISC4PowerPoleOccupant@@@Z
 R __real@3f000000

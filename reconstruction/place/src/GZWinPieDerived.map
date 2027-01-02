@@ -6,15 +6,15 @@ S ?AddRef@cPieWinD4@@WCCM@AEIXZ .text$0076B6D0
 S ?Release@cPieWinD4@@WCCM@AEIXZ .text$0076B6E0
 S ?V164@cPieWinD4@@WCCM@AEMH@Z .text$0076B6F0
 S ?V165@cPieWinD4@@WCCM@AEMH@Z .text$0076B700
-S ?Refresh@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$0076B710
+S ?CompleteRedraw@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$0076B710
 S ?V157@cPieWinD4@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$0076B720
-S ?V151@cPieWinD4@@WCCM@AEXXZ .text$0076B730
+S ?LoadDefaultFonts@cPieWinD4@@WCCM@AEXXZ .text$0076B730
 S ?Slot54@cPieWinD4@@WBFE@AEPAVcGZWin@@XZ .text$0076B740
 S ?QueryInterface@cPieWinBar@@WNI@AE_NIPAPAX@Z .text$009B9EB2
 S ?QueryInterface@cPieWinBar@@WCCM@AE_NIPAPAX@Z .text$009B9EBD
 S ?AddRef@cPieWinB2@@WCCM@AEIXZ .text$009B9EC8
 S ?Release@cPieWinB2@@WCCM@AEIXZ .text$009B9ED3
-S ?Refresh@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009B9EDE
+S ?CompleteRedraw@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009B9EDE
 S ?V157@cPieWinBar@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$009B9EE9
 S ?Slot54@cPieWinB2@@WBFE@AEPAVcGZWin@@XZ .text$009B9EF4
 S ?Slot40@cPieWinBar@@WBFE@AEXXZ .text$009B9EFF
@@ -24,12 +24,12 @@ S ?QueryInterface@cPieWinB2@@WNI@AE_NIPAPAX@Z .text$009BA0A4
 S ?QueryInterface@cPieWinB2@@WCCM@AE_NIPAPAX@Z .text$009BA0AF
 S ?V174@cPieWinB2@@WCCM@AEXHPAM@Z .text$009BA0BA
 S ?V175@cPieWinB2@@WCCM@AEXHPAM@Z .text$009BA0C5
-S ?Refresh@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009BA0D0
+S ?CompleteRedraw@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009BA0D0
 S ?V164@cPieWinB2@@WCCM@AEMH@Z .text$009BA0DB
 S ?V165@cPieWinB2@@WCCM@AEMH@Z .text$009BA0E6
 S ?V157@cPieWinB2@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$009BA0F1
 S ?V172@cPieWinB2@@WCCM@AEXPAUcRZRect@@@Z .text$009BA0FC
-S ?V151@cPieWinB2@@WCCM@AEXXZ .text$009BA107
+S ?LoadDefaultFonts@cPieWinB2@@WCCM@AEXXZ .text$009BA107
 S ?GetWinPie@cPieWinBar@@UAEPAVcIGZWinPie@@XZ .text$009BA2F4
 S ?QueryInterface@cPieWinC3@@WNI@AE_NIPAPAX@Z .text$009BA307
 S ?QueryInterface@cPieWinC3@@WCCM@AE_NIPAPAX@Z .text$009BA312
@@ -78,7 +78,7 @@ R ?AddRef@cPieWinC3@@WNI@AEIXZ
 R ?Release@cPieWinC3@@WNI@AEIXZ
 R ?AddRef@cPieWinC3@@WCCM@AEIXZ
 R ?Release@cPieWinC3@@WCCM@AEIXZ
-R ?Refresh@cPieWinC3@@WBFE@AEXPAVcIGZPieCanvas@@@Z
+R ?CompleteRedraw@cPieWinC3@@WBFE@AEXPAVcIGZPieCanvas@@@Z
 R ?Slot54@cPieWinC3@@WBFE@AEPAVcGZWin@@XZ
 R ??1?$vector@V?$vector@MV?$allocator@M@_STL@@@_STL@@V?$allocator@V?$vector@MV?$allocator@M@_STL@@@_STL@@@2@@_STL@@QAE@XZ
 R ?AddRef@cPieWinBar@@WNI@AEIXZ
