@@ -1,71 +1,37 @@
-struct Str55_00554D20 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void ReadU8(void*); virtual void vfn_0x18(); virtual void ReadU16(short*); virtual void vfn_0x20(); virtual void ReadU32(void*); };
-struct R55_00554D20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
-struct E55_00554D20 { char a, b, c; };
-struct Dq55_00554D20 { char unknown_0x00[0x10]; E55_00554D20* cur; int pad14; E55_00554D20* last; void FUN_006db440(); void FUN_004335f0(E55_00554D20*); };
-char FUN_005d9730_00554D20(Str55_00554D20*, unsigned, R55_00554D20**, int);
-struct Self55_00554D20 {
-  char unknown_0x00[0xa8]; R55_00554D20* fa8; char unknown_0xac[0x130]; int f1dc; char f1e0; char unknown_0x1e1[3]; R55_00554D20* f1e4; int pad4; int f1ec; int pad5; int f1f4; char unknown_0x1f8[0x2c]; Dq55_00554D20 dq;
-  char FUN_0050dfd0_00554D20(Str55_00554D20*);
-  char Read(Str55_00554D20*);
-};
+#include "cIGZIStream.h"
+#include "cSC4TrafficAutomaton.h"
+
+void ReadObjectRef(cIGZIStream *stream, uint32_t riid, void *ppvObj, int param_4);   // 0x005D9730
+
 #pragma code_seg(".text$00554D20")
-char Self55_00554D20::Read(Str55_00554D20* s)
+bool cSC4TrafficAutomaton::Read(cIGZIStream &stream)
 {
-    short ver;
-    s->ReadU16(&ver);
-    if (ver != 2)
-    {
-        return 0;
-    }
-    char ok = FUN_0050dfd0_00554D20(s);
+    uint16_t version;
+    stream.GetUint16(version);
+    if (version != 2)
+        return false;
+    bool ok = cSC4Automaton::Read(stream);
     if (ok)
     {
-        if (fa8)
+        ReadObjectRef(&stream, 0xa9b40f05, leader.AsPPVoid(), 0);
+        uint32_t value;
+        stream.GetUint32(value);
+        populateLayer = value;
+        stream.GetUint8(cellLifespan);
+        ReadObjectRef(&stream, 0xa821ef94, networkOccupant.AsPPVoid(), 0);
+        stream.GetUint32(pathKey);
+        stream.GetUint32(value);
+        pathPointIndex = value;
+        uint32_t count = 0;
+        route.clear();
+        stream.GetUint32(count);
+        for (uint32_t i = 0; i < count; i++)
         {
-            R55_00554D20* t = fa8;
-            fa8 = 0;
-            t->Release();
-        }
-        FUN_005d9730_00554D20(s, 0xa9b40f05, &fa8, 0);
-        int v;
-        s->ReadU32(&v);
-        f1dc = v;
-        s->ReadU8(&f1e0);
-        if (f1e4)
-        {
-            R55_00554D20* t = f1e4;
-            f1e4 = 0;
-            t->Release();
-        }
-        FUN_005d9730_00554D20(s, 0xa821ef94, &f1e4, 0);
-        s->ReadU32(&f1ec);
-        s->ReadU32(&v);
-        f1f4 = v;
-        Dq55_00554D20 &q = dq;
-        unsigned cnt = 0;
-        q.FUN_006db440();
-        s->ReadU32(&cnt);
-        for (unsigned i = 0; i < cnt; i++)
-        {
-                E55_00554D20 e;
-                s->ReadU8(&e.a);
-                s->ReadU8(&e.b);
-                s->ReadU8(&e.c);
-                if (q.cur != q.last - 1)
-                {
-                    if (q.cur)
-                    {
-                        *q.cur = e;
-                    }
-                    q.cur++;
-                }
-                else
-                {
-                    q.FUN_004335f0(&e);
-                }
+            tRouteStep step;
+            stream.GetUint8(step.x);
+            stream.GetUint8(step.z);
+            stream.GetUint8(step.field_0x02);
+            route.push_back(step);
         }
     }
     return ok;

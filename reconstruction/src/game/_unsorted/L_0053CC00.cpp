@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_0053CC00
-{
-    uint8_t pad0[0x200];
-    uint32_t field;
-    void Clear();
-};
+#include "cSC4TrafficAutomaton.h"
 
 #pragma code_seg(".text$0053CC00")
-void cThing_0053CC00::Clear()
+void cSC4TrafficAutomaton::RecalculatePathOffset()
 {
-    field = 0;
+    pathOffset = 0.0f;
 }
 #pragma code_seg()
