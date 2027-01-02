@@ -1,91 +1,89 @@
-struct G3bQ_005346D0 { char p[0x60]; float f60; };
-struct G3bP_005346D0 { G3bQ_005346D0* q; char pad_u1[0xc3]; float fc8; float fcc; float fd0; float fd4; char pad_u2[0x34]; float f10c; char pad_u3[0x38]; float thr; char pad_u4[0x80]; int mode; };
-struct G3bE_005346D0 { char p[8]; float f8; char pad_u5[0x1c]; float f28; float f2c; };
-struct G3bH_005346D0 { char p[0x258]; G3bE_005346D0* eng; void CalculateEnginePower(G3bP_005346D0*, float); };
+#include "cSC4Helicopter.h"
+
 #pragma code_seg(".text$005346D0")
-void G3bH_005346D0::CalculateEnginePower(G3bP_005346D0* p, float dt)
+void cSC4Helicopter::CalculateEnginePower(HELI_DATA *data, float elapsed)
 {
-    G3bQ_005346D0* q = p->q;
-    float t;
-    if (p->mode == 0)
+    HELI_TYPE_DATA *type = data->type;
+    float speed;
+    if (data->engineRuns == 0)
     {
-        t = p->thr - dt * 100.0f;
+        speed = data->rotorSpeed - elapsed * 100.0f;
     }
     else
     {
-        if (!(p->thr < 400.0f))
+        if (!(data->rotorSpeed < 400.0f))
         {
             goto skip;
         }
-        t = dt * 100.0f + p->thr;
+        speed = elapsed * 100.0f + data->rotorSpeed;
     }
-    if (t < 0.0f)
+    if (speed < 0.0f)
     {
-        t = 0.0f;
+        speed = 0.0f;
     }
     else
     {
-        if (t > 400.0f)
+        if (speed > 400.0f)
         {
-            t = 400.0f;
+            speed = 400.0f;
         }
     }
-    float *ps_thr = &p->thr;
-    *ps_thr = t;
+    float *rotorSpeed = &data->rotorSpeed;
+    *rotorSpeed = speed;
     skip:
-    eng->f2c = (eng->f8 + 100.0f) * 0.005f;
-    eng->f28 = 0.0f;
-    if (p->mode == 1)
+    control->throttle = (control->lift + 100.0f) * 0.005f;
+    control->enginePower = 0.0f;
+    if (data->engineRuns == 1)
     {
-        float r = p->thr * 0.0025f;
-        if (r < 0.0f)
+        float share = data->rotorSpeed * 0.0025f;
+        if (share < 0.0f)
         {
-            r = 0.0f;
+            share = 0.0f;
         }
         else
         {
-            if (r > 1.0f)
+            if (share > 1.0f)
             {
-                r = 1.0f;
+                share = 1.0f;
             }
         }
-        eng->f28 = eng->f2c * q->f60 * r;
+        control->enginePower = control->throttle * type->power * share;
     }
 
-    G3bE_005346D0* e;
-    float d;
-    if (p->mode == 1)
+    HELI_CONTROL *pilot;
+    float force;
+    if (data->engineRuns == 1)
     {
-        d = p->fd4 * 0.018f;
-        d *= p->fd4;
-        d *= p->fc8;
-        e = eng;
-        if (!(p->fd4 < 0.0f))
+        force = data->movement.velocity.y * 0.018f;
+        force *= data->movement.velocity.y;
+        force *= data->movement.mass;
+        pilot = control;
+        if (!(data->movement.velocity.y < 0.0f))
         {
-            e->f28 = e->f28 - d * 4.0f;
+            pilot->enginePower = pilot->enginePower - force * 4.0f;
             return;
         }
     }
     else
     {
-        d = p->fd4 * 0.02352f;
-        d *= p->fd4;
-        d *= p->fc8;
-        if (p->f10c < 0.0f && p->fcc > 10.0f)
+        force = data->movement.velocity.y * 0.02352f;
+        force *= data->movement.velocity.y;
+        force *= data->movement.mass;
+        if (data->pitch < 0.0f && data->movement.speed > 10.0f)
         {
-            d = d * eng->f2c * 4.0f;
+            force = force * control->throttle * 4.0f;
         }
         else
         {
-            float c = eng->f2c;
-            if (c < 0.0f) c = 0.0f;
-            else if (c > 1.0f) c = 1.0f;
-            eng->f2c = c;
-            d = (1.0f - eng->f2c) * d;
+            float limited = control->throttle;
+            if (limited < 0.0f) limited = 0.0f;
+            else if (limited > 1.0f) limited = 1.0f;
+            control->throttle = limited;
+            force = (1.0f - control->throttle) * force;
         }
-        e = eng;
+        pilot = control;
     }
-    e->f28 = d + e->f28;
+    pilot->enginePower = force + pilot->enginePower;
 }
 
 #pragma code_seg()

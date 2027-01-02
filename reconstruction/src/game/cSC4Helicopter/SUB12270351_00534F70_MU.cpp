@@ -1,56 +1,28 @@
-struct tHeliDescription_00534F70
-{
-	char pad_0x00[0xc];
-	float maxRoll;                                   // +0x0c
-	char pad_0x10[4];
-	float maxPitch;                                  // +0x14
-	char pad_0x18[4];
-	float pitchGain;                                 // +0x1c
-	char pad_0x20[4];
-	float rollGain;                                  // +0x24
-};
-struct tHeliBody_00534F70
-{
-	tHeliDescription_00534F70 *description;
-	char pad_0x04[0x104 - 4];
-	float roll;                                      // +0x104
-	char pad_0x108[4];
-	float pitch;                                     // +0x10c
-	char pad_0x110[0x1c8 - 0x110];
-	float field_0x1c8;
-};
-class cSC4Helicopter_00534F70
-{
-public:
-	void AI_ControlReset(float dt);
+#include "cSC4Helicopter.h"
 
-	char pad_0x00[0x254];
-	tHeliBody_00534F70 *body;                                 // +0x254
-	float *controls;                                 // +0x258: roll, pitch (negated), lift, stick
-};
+inline float Clamp_00534F70(float value, float low, float high) { return (value < low) ? low : ((value > high) ? high : value); }
 
-inline float Clamp_00534F70(float v, float lo, float hi) { return (v < lo) ? lo : ((v > hi) ? hi : v); }
 // Moves "from" towards "to" by at most "limit".
 inline float Step_00534F70(float from, float to, float limit) { return Clamp_00534F70(to - from, -limit, limit) + from; }
 
 #pragma code_seg(".text$00534F70")
-void cSC4Helicopter_00534F70::AI_ControlReset(float dt)
+void cSC4Helicopter::AI_ControlReset(float elapsed)
 {
-	float *current = controls;
-	float roll = current[0];
-	roll = Step_00534F70(roll, 0.0f, dt * 100.0f);
-	float pitch = -current[1];
-	pitch = Step_00534F70(pitch, 0.0f, dt * 100.0f);
-	float stick = current[3];
-	stick = Step_00534F70(stick, 0.0f, dt * 100.0f);
-	float lift = current[2];
-	lift = Step_00534F70(lift, -100.0f, dt * 100.0f);
-	controls[0] = roll;
-	controls[1] = -pitch;
-	controls[3] = stick;
-	controls[2] = lift;
-	tHeliDescription_00534F70 *description = body->description;
-	body->pitch = Clamp_00534F70(body->field_0x1c8 * description->pitchGain * pitch * 0.025f, -description->maxPitch, description->maxPitch);
-	body->roll = Clamp_00534F70(roll * description->rollGain * 0.025f, -description->maxRoll, description->maxRoll);
+	HELI_CONTROL *current = control;
+	float roll = current->roll;
+	roll = Step_00534F70(roll, 0.0f, elapsed * 100.0f);
+	float pitch = -current->pitch;
+	pitch = Step_00534F70(pitch, 0.0f, elapsed * 100.0f);
+	float yaw = current->yaw;
+	yaw = Step_00534F70(yaw, 0.0f, elapsed * 100.0f);
+	float lift = current->lift;
+	lift = Step_00534F70(lift, -100.0f, elapsed * 100.0f);
+	control->roll = roll;
+	control->pitch = -pitch;
+	control->yaw = yaw;
+	control->lift = lift;
+	HELI_TYPE_DATA *type = heliData->type;
+	heliData->pitch = Clamp_00534F70(heliData->field_0x1c8 * type->maxPitchRate * pitch * 0.025f, -type->maxPitch, type->maxPitch);
+	heliData->roll = Clamp_00534F70(roll * type->maxRollRate * 0.025f, -type->maxRoll, type->maxRoll);
 }
 #pragma code_seg()

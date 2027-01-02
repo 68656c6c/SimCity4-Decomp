@@ -1,40 +1,35 @@
-#include "cS3DVector3.h"
+#include "cSC4Helicopter.h"
 
 extern const float g_one_b09b34_00535180;
-struct DXf_00535180 { unsigned char b0, b1; char pad[2]; float m[9]; float t[3]; float s; };
-struct DModel_00535180 { char p[0x24]; DXf_00535180 xf; };
-struct DDesc_00535180 { char p0[0xc]; float maxRoll; char p10[4]; float maxPitch; char p18[4]; float k1c; char p20[4]; float k24; };
-struct DBody_00535180 {
-    DDesc_00535180* desc; char p4[0x94 - 4]; DModel_00535180* model; char p98[0xd0 - 0x98]; float vx, vy, vz;
-    char pdc[0x104 - 0xdc]; float out104; char p108[4]; float out10c; char p110[0x1c8 - 0x110]; float k1c8;
-};
-struct DHeli_00535180 { char p0[0x254]; DBody_00535180* body; float* controls; void AI_ControlMaintainPositionXZ(float dt); };
-inline float Clamp_00535180(float v, float lo, float hi) { return (v < lo) ? lo : ((v > hi) ? hi : v); }
-// One control step: from moves toward to, by at most limit.
+inline float Clamp_00535180(float value, float low, float high) { return (value < low) ? low : ((value > high) ? high : value); }
+
+// Moves "from" towards "to" by at most "limit".
 inline float Step_00535180(float from, float to, float limit) { return Clamp_00535180(to - from, -limit, limit) + from; }
+
 #pragma code_seg(".text$00535180")
-void DHeli_00535180::AI_ControlMaintainPositionXZ(float dt)
+void cSC4Helicopter::AI_ControlMaintainPositionXZ(float elapsed)
 {
-    DBody_00535180* state = body;
-    float* current = controls;
-    cS3DVector3 velocity_00535180(state->vx * 0.3f, 0.0f, state->vz * 0.3f);
-    DXf_00535180& xf = state->model->xf;
-    cS3DVector3 local(velocity_00535180.x * xf.m[0] + velocity_00535180.y * xf.m[3] + velocity_00535180.z * xf.m[6],
-        velocity_00535180.x * xf.m[1] + velocity_00535180.y * xf.m[4] + velocity_00535180.z * xf.m[7],
-        velocity_00535180.x * xf.m[2] + velocity_00535180.y * xf.m[5] + velocity_00535180.z * xf.m[8]);
-    float inv = g_one_b09b34_00535180 / xf.s;
-    local *= inv;
-    float roll = current[0];
-    roll = Step_00535180(roll, local.x * 10.0f, dt * 100.0f);
-    float pitch = -current[1];
-    pitch = Step_00535180(pitch, local.z * -10.0f, dt * 100.0f);
-    float stick = current[3];
-    float newStick = Step_00535180(stick, 0.0f, dt * 100.0f);
-    controls[0] = roll;
-    controls[1] = -pitch;
-    controls[3] = newStick;
-    DDesc_00535180* desc = body->desc;
-    body->out10c = Clamp_00535180(body->k1c8 * desc->k1c * pitch * 0.025f, -desc->maxPitch, desc->maxPitch);
-    body->out104 = Clamp_00535180(roll * desc->k24 * 0.025f, -desc->maxRoll, desc->maxRoll);
+	HELI_DATA *data = heliData;
+	HELI_CONTROL *current = control;
+	cS3DVector3 velocity(data->movement.velocity.x * 0.3f, 0.0f, data->movement.velocity.z * 0.3f);
+	cS3DTransform &transform = data->nodes[1]->transform;
+	const cS3DVector3 *rows = transform.rotation.rows;
+	cS3DVector3 local(velocity.x * rows[0].x + velocity.y * rows[1].x + velocity.z * rows[2].x,
+		velocity.x * rows[0].y + velocity.y * rows[1].y + velocity.z * rows[2].y,
+		velocity.x * rows[0].z + velocity.y * rows[1].z + velocity.z * rows[2].z);
+	float inverse = g_one_b09b34_00535180 / transform.scale;
+	local *= inverse;
+	float roll = current->roll;
+	roll = Step_00535180(roll, local.x * 10.0f, elapsed * 100.0f);
+	float pitch = -current->pitch;
+	pitch = Step_00535180(pitch, local.z * -10.0f, elapsed * 100.0f);
+	float oldYaw = current->yaw;
+	float yaw = Step_00535180(oldYaw, 0.0f, elapsed * 100.0f);
+	control->roll = roll;
+	control->pitch = -pitch;
+	control->yaw = yaw;
+	HELI_TYPE_DATA *type = heliData->type;
+	heliData->pitch = Clamp_00535180(heliData->field_0x1c8 * type->maxPitchRate * pitch * 0.025f, -type->maxPitch, type->maxPitch);
+	heliData->roll = Clamp_00535180(roll * type->maxRollRate * 0.025f, -type->maxRoll, type->maxRoll);
 }
 #pragma code_seg()
