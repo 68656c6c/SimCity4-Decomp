@@ -1,37 +1,18 @@
-struct G_4F5B80_004F5B80 { virtual void v0_004F5B80(); virtual void v1_004F5B80(); virtual void v2_004F5B80(); virtual void v3(); virtual void v4(); virtual void v5_004F5B80(); virtual void v6_004F5B80(); virtual void v7_004F5B80(); virtual void v8_004F5B80(); virtual void v9_004F5B80(); virtual void v10_004F5B80();
-    virtual void Notify(unsigned id, char *p, int a, int b, int c); };
-extern G_4F5B80_004F5B80 *DAT_00b21aec_004F5B80;
-struct N_4F5B80_004F5B80 { N_4F5B80_004F5B80 *next; N_4F5B80_004F5B80 *prev; char *val; };
-void RZSTLFree(void *block);
-struct S_4F5B80_004F5B80 {
-    char unknown_0x00[0x28];
-    N_4F5B80_004F5B80 *head;
-    char pad_0x2c[0x34 - 0x2c];
-    int count;
-    bool Clear();
-};
+#include "cSC4AudioScapeManager.h"
+
 #pragma code_seg(".text$004F5B80")
-bool S_4F5B80_004F5B80::Clear()
+bool cSC4AudioScapeManager::tGroup::StopAllSounds()
 {
-    N_4F5B80_004F5B80 *hd = head;
-    for (N_4F5B80_004F5B80 *n = hd->next; n != hd; )
-    {
-        char *v = n->val;
-        if (DAT_00b21aec_004F5B80)
-            DAT_00b21aec_004F5B80->Notify(0x6a451908, v, 0, 0, 0);
-        N_4F5B80_004F5B80 *nx = n->next;
-        N_4F5B80_004F5B80 *pv = n->prev;
-        pv->next = nx;
-        nx->prev = pv;
-        RZSTLFree(n);
-        n = nx;
-        count--;
-        if (v)
-            delete[] v;
-    }
-    return true;
+	for (std::list<tSoundDef *>::iterator it = mSounds.begin(), last = mSounds.end(); it != last; )
+	{
+		tSoundDef *sound = *it;
+		if (gSndSys)
+			gSndSys->PostEvent(0x6A451908, reinterpret_cast<uint32_t>(sound), 0, 0, 0);
+		it = mSounds.erase(it);
+		mSoundCount--;
+		if (sound)
+			delete sound;
+	}
+	return true;
 }
 #pragma code_seg()
-
-
-

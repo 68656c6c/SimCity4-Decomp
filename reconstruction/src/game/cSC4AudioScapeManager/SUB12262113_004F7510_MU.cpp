@@ -1,183 +1,56 @@
-#include <list>
-#include <math.h>
-#include "gzcom.h"
-#include "cRZCriticalSection.h"
-#include "cS3DVector3.h"
+#include "RZNodePool.h"
+// called in this function, not expanded
+template <> void cBlockPool<0x2000, 0x40000050>::Free(void *block);   // 0x004F5670
+#include "cSC4AudioScapeManager.h"
 
-// Eight bytes in the frame; the first word is never written.
-class cAutoLock_004F7510
-{
-public:
-	cAutoLock_004F7510(cRZCriticalSection *lock) : section(lock) { section->Lock(); }
-	~cAutoLock_004F7510() { section->Unlock(); }
-
-private:
-	uint32_t field_0x00;
-	cRZCriticalSection *section;
-};
-
-extern float kOne_004F7510;   // 0x00B0989C
-
-struct cAverageVector_004F7510
-{
-	cS3DVector3 mean;
-	cS3DVector3 sum;
-	int count;
-
-	void Add(const cS3DVector3 *sample);   // 0x004F5520
-	void Remove(const cS3DVector3 &sample)
-	{
-		if (count != 0)
-		{
-			sum -= sample;
-			mean = sum;
-			mean *= kOne_004F7510 / static_cast<float>(count--);
-		}
-	}
-};
-
-struct cSoundInstance_004F7510
-{
-	uint32_t id;
-	cS3DVector3 position;
-};
-
-struct cSoundRange_004F7510
-{
-	uint32_t minInstances;
-	uint32_t maxInstances;
-};
-
-struct cPoolBlock_004F7510
-{
-	cPoolBlock_004F7510 *next;
-	cPoolBlock_004F7510 *prev;
-	void *freeList;
-	int usedCount;
-};
-
-struct cLayerSound_004F7510;
-
-class cInstancePool_004F7510
-{
-public:
-	void FreeSound(cLayerSound_004F7510 *sound);       // 0x004F5670
-	void FreeInstance(cSoundInstance_004F7510 *instance)
-	{
-		cPoolBlock_004F7510 *block = reinterpret_cast<cPoolBlock_004F7510 *>(reinterpret_cast<uint32_t>(instance) & 0xffffe000);
-		*reinterpret_cast<void **>(instance) = block->freeList;
-		block->freeList = instance;
-		if (--block->usedCount == 0)
-			UnlinkBlock_004F7510(block);
-		else if (block->usedCount == 0x40000050)
-			ReturnBlock_004F7510(block);
-	}
-
-private:
-	void UnlinkBlock_004F7510(cPoolBlock_004F7510 *block);   // 0x0090D031
-	void ReturnBlock_004F7510(cPoolBlock_004F7510 *block);   // 0x0090CFF9
-};
-extern cInstancePool_004F7510 gInstancePool_004F7510;   // 0x00B098A8
-
-struct cLayerSound_004F7510
-{
-	cAverageVector_004F7510 center;                       // +0x00
-	uint32_t field_0x1c;
-	float radius;                                // +0x20
-	std::list<cSoundInstance_004F7510 *> instances;       // +0x24
-	std::list<cSoundRange_004F7510 *> playing;            // +0x28
-	uint32_t field_0x2c;
-	uint32_t instanceCount;                      // +0x30
-
-	~cLayerSound_004F7510() { StopAll_004F7510(); }
-	void operator delete(void *sound) { gInstancePool_004F7510.FreeSound(static_cast<cLayerSound_004F7510 *>(sound)); }
-
-	bool Play(cSoundRange_004F7510 *range);   // 0x004F6050
-	bool Stop(cSoundRange_004F7510 *range);   // 0x004F5AF0
-	void UpdatePosition();           // 0x004F5900
-	bool StopAll_004F7510();                  // 0x004F5B80
-};
-
-struct cAudioLayer_004F7510
-{
-	char pad_0x00[0x1c];
-	std::list<cLayerSound_004F7510 *> sounds;   // +0x1c
-	int soundCount;                    // +0x20
-	uint32_t field_0x24;
-	std::list<cSoundRange_004F7510 *> ranges;   // +0x28
-};
-
-class cSC4AudioScapeManager_004F7510
-{
-public:
-	bool UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3 *position, float radius);
-
-private:
-	bool PlaceInstance_004F7510(cAudioLayer_004F7510 *layer, int unused, cSoundInstance_004F7510 *instance, const cS3DVector3 *position, float radius,
-	                   int create);   // 0x004F6C80
-
-	char pad_0x00[0x0c];
-	int freeEmptySounds;                 // +0x0c
-	char pad_0x10[0x34];
-	cRZCriticalSection section;          // +0x44
-	char pad_0x4c[0x08];
-	std::list<cAudioLayer_004F7510 *> layers;     // +0x54
-};
+extern float kOne_004F7510;   // 0x00B0989C, 1.0f
 
 #pragma code_seg(".text$004F7510")
-bool cSC4AudioScapeManager_004F7510::UpdateInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3 *position, float radius)
+bool cSC4AudioScapeManager::UpdateInstance(uint32_t layerID, uint32_t instanceID, const cS3DVector3 &position, float radius)
 {
-	cAutoLock_004F7510 lock(&section);
-
-	for (std::list<cAudioLayer_004F7510 *>::iterator l = layers.begin(), lastLayer = layers.end(); l != lastLayer; ++l)
+	tLock lock(&mLayerSection);
+	for (std::list<tLayer *>::iterator l = mLayers.begin(), lastLayer = mLayers.end(); l != lastLayer; ++l)
 	{
-		cAudioLayer_004F7510 *layer = *l;
-		for (std::list<cLayerSound_004F7510 *>::iterator s = layer->sounds.begin(), lastSound = layer->sounds.end(); s != lastSound; ++s)
+		tLayer *layer = *l;
+		for (std::list<tGroup *>::iterator g = layer->mGroups.begin(), lastGroup = layer->mGroups.end(); g != lastGroup; ++g)
 		{
-			cLayerSound_004F7510 *sound = *s;
-			for (std::list<cSoundInstance_004F7510 *>::iterator i = sound->instances.begin(), lastInstance = sound->instances.end(); i != lastInstance; ++i)
+			tGroup *group = *g;
+			for (std::list<tInstance *>::iterator i = group->mInstances.begin(), lastInstance = group->mInstances.end(); i != lastInstance; ++i)
 			{
-				cSoundInstance_004F7510 *instance = *i;
-				if (instance->id == instanceId)
+				tInstance *instance = *i;
+				if (instance->id == instanceID)
 				{
-					sound->center.Remove(instance->position);
-					sound->center.Add(position);
-					instance->position = *position;
-
-					for (std::list<cSoundRange_004F7510 *>::iterator r = layer->ranges.begin(), lastRange = layer->ranges.end(); r != lastRange; ++r)
+					// (CenterRemovePosition 0x004F55A0, written out)
+					if (group->mPositionCount != 0)
 					{
-						cSoundRange_004F7510 *range = *r;
-						if (range)
-						{
-							if (sound->instanceCount < range->minInstances || sound->instanceCount > range->maxInstances)
-								sound->Stop(range);
-							else
-								sound->Play(range);
-						}
+						group->mPositionSum -= instance->position;
+						group->mCenter = group->mPositionSum;
+						group->mCenter *= kOne_004F7510 / static_cast<float>(group->mPositionCount--);
 					}
-					sound->UpdatePosition();
-
-					float dx = position->x - sound->center.mean.x;
-					float dy = position->y - sound->center.mean.y;
-					float dz = position->z - sound->center.mean.z;
-					if (sqrtf(dx * dx + dy * dy + dz * dz) <= radius + sound->radius)
+					group->CenterAddPosition(position);
+					instance->position = position;
+					group->HandleSounds(layer);
+					float dx = position.x - group->mCenter.x;
+					float dy = position.y - group->mCenter.y;
+					float dz = position.z - group->mCenter.z;
+					if (sqrtf(dx * dx + dy * dy + dz * dz) <= radius + group->mRadius)
 						return true;
-
-					sound->instances.erase(i);
-					sound->instanceCount--;
-					if (sound->instances.empty())
+					group->mInstances.erase(i);
+					group->mInstanceCount--;
+					if (group->mInstances.empty())
 					{
-						cLayerSound_004F7510 *emptySound = *s;
-						if (emptySound && freeEmptySounds)
+						tGroup *emptyGroup = *g;
+						if (emptyGroup && mSndSys)
 						{
-							delete emptySound;
-							layer->sounds.erase(s);
-							layer->soundCount--;
+							emptyGroup->StopAllSounds();
+							delete emptyGroup;
+							layer->mGroups.erase(g);
+							layer->mGroupCount--;
 						}
 					}
-					if (!PlaceInstance_004F7510(layer, 0, instance, position, radius, 1))
+					if (!_AddInstanceToCorrectGroup(layer, 0, instance, position, radius, true))
 					{
-						gInstancePool_004F7510.FreeInstance(instance);
+						FreePoolBlock<0x2000, 0x40000050>(gAudioScapePool, instance);
 						return false;
 					}
 					return true;

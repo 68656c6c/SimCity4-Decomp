@@ -1,33 +1,16 @@
-#include <list>
-
-struct sSound_004F5860
-{
-	int id;
-};
-
-struct sGroup_004F5860
-{
-	char pad_0x00[0x24];
-	std::list<sSound_004F5860 *> sounds;   // +0x24
-};
-
-struct sScape_004F5860
-{
-	char pad_0x00[0x1c];
-	std::list<sGroup_004F5860 *> groups;   // +0x1c
-};
+#include "cSC4AudioScapeManager.h"
 
 #pragma code_seg(".text$004F5860")
-bool __stdcall IsUnused_004F5860(sScape_004F5860 *scape, int id)
+bool cSC4AudioScapeManager::IsNewInstance(tLayer *layer, uint32_t instanceID)
 {
-	std::list<sGroup_004F5860 *>::iterator lastGroup = scape->groups.end();
-	for (std::list<sGroup_004F5860 *>::iterator it = scape->groups.begin(); it != lastGroup; ++it)
+	std::list<tGroup *>::iterator lastGroup = layer->mGroups.end();
+	for (std::list<tGroup *>::iterator g = layer->mGroups.begin(); g != lastGroup; ++g)
 	{
-		sGroup_004F5860 *group = *it;
-		std::list<sSound_004F5860 *>::iterator last = group->sounds.end();
-		for (std::list<sSound_004F5860 *>::iterator sound = group->sounds.begin(); sound != last; ++sound)
+		tGroup *group = *g;
+		std::list<tInstance *>::iterator last = group->mInstances.end();
+		for (std::list<tInstance *>::iterator it = group->mInstances.begin(); it != last; ++it)
 		{
-			if ((*sound)->id == id)
+			if ((*it)->id == instanceID)
 				return false;
 		}
 	}

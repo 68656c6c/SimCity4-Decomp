@@ -1,108 +1,47 @@
-#include <list>
-struct AsLock_004F6B30 { virtual void vfn_0x00(); virtual void Lock(); virtual void Unlock(); };
-struct AsUNode_004F6B30 { AsUNode_004F6B30 *next; AsUNode_004F6B30 *prev; unsigned v; };
-struct AsUList_004F6B30
-{
-    AsUNode_004F6B30 *node;
-    bool empty() const { return node->next == node; }
-    ~AsUList_004F6B30();
-};
-struct AsRegion_004F6B30 { unsigned lo, hi; };
-struct AsInst_004F6B30
-{
-    char unknown_0x00[0x24];
-    AsUList_004F6B30 l24;
-    AsUList_004F6B30 l28;
-    int x2c;
-    unsigned pos;
-    bool Remove(int x);
-    bool Enter(AsRegion_004F6B30 *r);
-    bool Leave(AsRegion_004F6B30 *r);
-    void Update();
-    bool Clear();
-    ~AsInst_004F6B30() { Clear(); }
-};
-struct AsGuard_004F6B30 { int n; AsLock_004F6B30 *l; AsGuard_004F6B30(AsLock_004F6B30 *p) : l(p) { l->Lock(); } ~AsGuard_004F6B30() { l->Unlock(); } };
-struct AsPool_004F6B30 { void Free(AsInst_004F6B30 *p); };
-extern AsPool_004F6B30 g_asPool_b098a8_004F6B30;
-struct AsGroup_004F6B30
-{
-    char unknown_0x00[0x18];
-    int id;
-    std::list<AsInst_004F6B30 *> insts;
-    int nInsts;
-    int x24;
-    std::list<AsRegion_004F6B30 *> regions;
-    int x2c;
-    int count;
-};
-struct cSC4AudioScapeManager_004F6B30
-{
-    char unknown_0x00[0xc];
-    int x0c;
-    char pad_0x10[0x44 - 0x10];
-    AsLock_004F6B30 lock;
-    char pad_0x48[0x54 - 0x48];
-    std::list<AsGroup_004F6B30 *> groups;
-    bool RemoveInstance(int id, int x);
-};
+#include "RZNodePool.h"
+// called in this function, not expanded
+template <> void cBlockPool<0x2000, 0x40000050>::Free(void *block);   // 0x004F5670
+#include "cSC4AudioScapeManager.h"
+
 #pragma code_seg(".text$004F6B30")
-bool cSC4AudioScapeManager_004F6B30::RemoveInstance(int id, int x)
+bool cSC4AudioScapeManager::RemoveInstance(uint32_t layerID, uint32_t instanceID)
 {
-    AsGuard_004F6B30 guard(&lock);
-    std::list<AsGroup_004F6B30 *>::iterator gend = groups.end();
-    std::list<AsGroup_004F6B30 *>::iterator gi;
-    for (gi = groups.begin(); gi != gend; ++gi)
-    {
-        AsGroup_004F6B30 *g;
-        g = *gi;
-        if (g->id == id)
-        {
-            std::list<AsInst_004F6B30 *>::iterator iend = g->insts.end();
-            for (std::list<AsInst_004F6B30 *>::iterator ii = g->insts.begin(); ii != iend; ii++)
-            {
-                AsInst_004F6B30 *in = *ii;
-                if (!in->Remove(x))
-                {
-                    continue;
-                }
-                g->count--;
-                if (in)
-                {
-                    std::list<AsRegion_004F6B30 *>::iterator rend = g->regions.end();
-                    for (std::list<AsRegion_004F6B30 *>::iterator ri = g->regions.begin(); ri != rend; ++ri)
-                    {
-                        AsRegion_004F6B30 *r = *ri;
-                        if (r)
-                        {
-                            if (in->pos >= r->lo && in->pos <= r->hi)
-                            {
-                                in->Enter(r);
-                            }
-                            else
-                            {
-                                in->Leave(r);
-                            }
-                        }
-                    }
-                    in->Update();
-                }
-                if (in->l24.empty())
-                {
-                    AsInst_004F6B30 *p;
-                    p = *ii;
-                    if (p && x0c)
-                    {
-                        p->~AsInst_004F6B30();
-                        g_asPool_b098a8_004F6B30.Free(p);
-                        g->insts.erase(ii);
-                        g->nInsts--;
-                    }
-                }
-                return true;
-            }
-        }
-    }
-    return false;
+	tLock lock(&mLayerSection);
+	std::list<tLayer *>::iterator last = mLayers.end();
+	std::list<tLayer *>::iterator it;
+	for (it = mLayers.begin(); it != last; ++it)
+	{
+		tLayer *layer;
+		layer = *it;
+		if (layer->mID == layerID)
+		{
+			std::list<tGroup *>::iterator lastGroup = layer->mGroups.end();
+			for (std::list<tGroup *>::iterator g = layer->mGroups.begin(); g != lastGroup; g++)
+			{
+				tGroup *group = *g;
+				if (!group->RemoveInstance(instanceID))
+				{
+					continue;
+				}
+				layer->mInstanceCount--;
+				if (group)
+					group->HandleSounds(layer);
+				if (group->mInstances.empty())
+				{
+					tGroup *emptyGroup;
+					emptyGroup = *g;
+					if (emptyGroup && mSndSys)
+					{
+						emptyGroup->StopAllSounds();
+						delete emptyGroup;
+						layer->mGroups.erase(g);
+						layer->mGroupCount--;
+					}
+				}
+				return true;
+			}
+		}
+	}
+	return false;
 }
 #pragma code_seg()

@@ -1,21 +1,20 @@
-struct G96Lk_004F65C0 { virtual void d0(); virtual void Enter(); virtual void Leave(); };
-struct G96It_004F65C0 { char unknown_0x00[0x18]; int id; bool Do(); };
-struct G96Nd_004F65C0 { G96Nd_004F65C0 *next; int p; G96It_004F65C0 *it; };
-struct G96M_004F65C0 { char unknown_0x00[0x44]; G96Lk_004F65C0 lk; char pad_0x48[0x54 - 0x48]; G96Nd_004F65C0 *head; bool ClearLayer(int id); };
+#include "cSC4AudioScapeManager.h"
+
 #pragma code_seg(".text$004F65C0")
-bool G96M_004F65C0::ClearLayer(int id)
+bool cSC4AudioScapeManager::ClearLayer(uint32_t layerID)
 {
-    lk.Enter();
-    G96Nd_004F65C0 *h = head;
-    for (G96Nd_004F65C0 *n = h->next; n != h; n = n->next) {
-        G96It_004F65C0 *it = n->it;
-        if (it->id == id) {
-            bool r = it->Do();
-            lk.Leave();
-            return r;
-        }
-    }
-    lk.Leave();
-    return false;
+	mLayerSection.Lock();
+	for (std::list<tLayer *>::iterator it = mLayers.begin(), last = mLayers.end(); it != last; ++it)
+	{
+		tLayer *layer = *it;
+		if (layer->mID == layerID)
+		{
+			bool result = layer->Clear();
+			mLayerSection.Unlock();
+			return result;
+		}
+	}
+	mLayerSection.Unlock();
+	return false;
 }
 #pragma code_seg()
