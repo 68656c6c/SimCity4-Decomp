@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSTETerrainView3D/SUB12311300_00759A80_M.cpp placed at their original addresses (tools/check.py)
-S ?colors@?1??DrawPipeCells@cSTETerrainView3D@@QAE_NPAUSC4DrawContext@@@Z@4PAUcGDColor@@A .bss$00B4C870
-S ?$S1@?1??DrawPipeCells@cSTETerrainView3D@@QAE_NPAUSC4DrawContext@@@Z@4IA .bss$00B4C880
+S ?colors@?1??DrawPlumbingInfo@cSTETerrainView3D@@QAE_NPAUSC4DrawContext@@@Z@4PAUcGDColor@@A .bss$00B4C870
+S ?$S1@?1??DrawPlumbingInfo@cSTETerrainView3D@@QAE_NPAUSC4DrawContext@@@Z@4IA .bss$00B4C880
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R __real@3e4ccccd
