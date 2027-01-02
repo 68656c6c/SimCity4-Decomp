@@ -112,7 +112,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 99.84% | 99.91% | 0.0 | 3.0 | 3.8 | 0.0 | 0.0 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 99.88% | 99.93% | 2.5 | 0.8 | 0.0 | 1.0 | 0.0 | 0.0 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 98.83% | 98.83% | 0.0 | 0.0 | 0.0 | 7.3 | 0.0 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 98.83% | 99.97% | 0.0 | 7.1 | 0.0 | 0.2 | 0.0 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>
