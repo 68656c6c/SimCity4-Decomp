@@ -22,10 +22,10 @@ struct C_A2_004A2210 {
     void* vt; int m4, m8;
     int m0c;
     IH_A2_004A2210* m10;
-    bool FUN_004a2210(IMsg_A2_004A2210* msg);
+    bool IsOccupantIncluded(IMsg_A2_004A2210* msg);
 };
 #pragma code_seg(".text$004A2210")
-bool C_A2_004A2210::FUN_004a2210(IMsg_A2_004A2210* msg)
+bool C_A2_004A2210::IsOccupantIncluded(IMsg_A2_004A2210* msg)
 {
     bool result = false;
     if (msg->GetType() != 0xa823821e)

@@ -34,13 +34,13 @@ public:
 class cOccupantGroupHandler_004A3390
 {
 public:
-	bool RemoveOccupants(cISC4PropertySource_004A3390 *source);
+	bool RemoveBuildingProps(cISC4PropertySource_004A3390 *source);
 private:
 	char pad_0x00[0x14];
 	cISC4OccupantManager *mManager;   // 0x14
 };
 #pragma code_seg(".text$004A3390")
-bool cOccupantGroupHandler_004A3390::RemoveOccupants(cISC4PropertySource_004A3390 *source)
+bool cOccupantGroupHandler_004A3390::RemoveBuildingProps(cISC4PropertySource_004A3390 *source)
 {
 	bool result = false;
 	cISCPropertyHolder *holder = source->AsPropertyHolder();

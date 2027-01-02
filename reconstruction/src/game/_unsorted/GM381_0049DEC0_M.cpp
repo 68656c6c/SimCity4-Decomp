@@ -56,7 +56,7 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void PositionToWorldCell(float x, float z, int *cellX, int *cellZ);   // +0x3c
 	void ClampCell(int *x, int *z);                      // 0x0049DEC0
-	bool GetOccupantsInTiles(OccupantList &occupants, const cTilePoint *minimum, const cTilePoint *maximum,
+	bool GetOccupantsByOccupantManagerCells(OccupantList &occupants, const cTilePoint *minimum, const cTilePoint *maximum,
 		cISC4OccupantFilter *filter, uint32_t maxCount);
 private:
 	char pad_0x04[8];
@@ -83,7 +83,7 @@ void cSC4OccupantManager::ClampCell(int *x, int *z)
 #pragma code_seg()
 
 #pragma code_seg(".text$004A0A70")
-bool cSC4OccupantManager::GetOccupantsInTiles(OccupantList &occupants, const cTilePoint *minimum, const cTilePoint *maximum,
+bool cSC4OccupantManager::GetOccupantsByOccupantManagerCells(OccupantList &occupants, const cTilePoint *minimum, const cTilePoint *maximum,
 	cISC4OccupantFilter *filter, uint32_t maxCount)
 {
 	bool result = false;

@@ -46,7 +46,7 @@ public:
 	virtual void vfn_0x38_0049E690();
 	virtual void PositionToCell_0049E690(float x, float z, int *cellX, int *cellZ);   // 0x3c
 
-	bool FindOccupantInCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter);
+	bool GetFirstOccupantByStandardCityCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter);
 
 private:
 	int pad_0x04[2];
@@ -61,7 +61,7 @@ private:
 };
 
 #pragma code_seg(".text$0049E690")
-bool cOccupantGrid_0049E690::FindOccupantInCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter)
+bool cOccupantGrid_0049E690::GetFirstOccupantByStandardCityCell(cISC4Occupant **result, int x, int z, cISC4OccupantFilter *filter)
 {
 	bool found = false;
 	cLockHolder_0049E690 holder_0049E690(&lock);

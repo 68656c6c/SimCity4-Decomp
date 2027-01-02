@@ -9,10 +9,10 @@ struct gm1277_S_4A1 {
   virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
   virtual bool C(int a, void *o);
   char unknown_0x04[0x1c]; gm1277_P_4A1 *p20;
-  bool F0(int a, int b, int c);
+  bool GetLotProps(int a, int b, int c);
 };
 #pragma code_seg(".text$004A1FD0")
-bool gm1277_S_4A1::F0(int a, int b, int c)
+bool gm1277_S_4A1::GetLotProps(int a, int b, int c)
 {
     if (p20) {
         void *o = p20->B(b, c, 0);

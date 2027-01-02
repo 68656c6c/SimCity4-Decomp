@@ -28,10 +28,10 @@ extern Occs_004BFB30* DAT_00b43d54_004BFB30;
 extern int DAT_00a90650_004BFB30[];
 struct PlaceLot_004BFB30 {
     char FUN_004bf6b0_004BFB30(int* rect, int n, int orient);
-    char FUN_004bfb30(int* id, int* kind, float* pos, int* rect);
+    char PickTollBoothLotAndOrientation(int* id, int* kind, float* pos, int* rect);
 };
 #pragma code_seg(".text$004BFB30")
-char PlaceLot_004BFB30::FUN_004bfb30(int* id, int* kind, float* pos, int* rect)
+char PlaceLot_004BFB30::PickTollBoothLotAndOrientation(int* id, int* kind, float* pos, int* rect)
 {
     int cx, cz, orient;
     char hit[4];

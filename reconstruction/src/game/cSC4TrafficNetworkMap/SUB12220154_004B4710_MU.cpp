@@ -60,10 +60,10 @@ struct cSC4OccupantGrid_004B4710
 	void RemoveFromCell_004B4710(cISC4Occupant_004B4710 *occupant, SC4Rect<int32_t> *bounds);   // 0x4B34A0
 	void FUN_004b4300_004B4710(cISC4Occupant_004B4710 *occupant);
 	void FUN_004b44f0_004B4710(cISC4Occupant_004B4710 *occupant);
-	bool Add(cISC4Occupant_004B4710 *occupant, bool removeFromCell);
+	bool HandleNetworkOccupantUsable(cISC4Occupant_004B4710 *occupant, bool removeFromCell);
 };
 #pragma code_seg(".text$004B4710")
-bool cSC4OccupantGrid_004B4710::Add(cISC4Occupant_004B4710 *occupant, bool removeFromCell)
+bool cSC4OccupantGrid_004B4710::HandleNetworkOccupantUsable(cISC4Occupant_004B4710 *occupant, bool removeFromCell)
 {
 	if (occupant)
 	{

@@ -82,7 +82,7 @@ struct tPlacedPart_004BE180                                        // 0x14 bytes
 class cSC4ViewInputControlPlaceObject_004BE180
 {
 public:
-	void ShowPreview(const cS3DVector3 *position, const void *color, bool visible);
+	void SetPropOccupantDrawAttributes(const cS3DVector3 *position, const void *color, bool visible);
 private:
 	char pad_0x00[0x3c];
 	int mOrientation;                                     // +0x3c
@@ -97,7 +97,7 @@ private:
 
 #pragma code_seg(".text$004BE180")
 // Moves the object and its parts to the position and shows them, or takes them away.
-void cSC4ViewInputControlPlaceObject_004BE180::ShowPreview(const cS3DVector3 *position, const void *color, bool visible)
+void cSC4ViewInputControlPlaceObject_004BE180::SetPropOccupantDrawAttributes(const cS3DVector3 *position, const void *color, bool visible)
 {
 	cISC4OccupantManager *render = DAT_00b43d0c_004BE180;
 	cISC4PropManager *occupants = DAT_00b43d10_004BE180;

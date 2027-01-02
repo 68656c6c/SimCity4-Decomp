@@ -83,10 +83,10 @@ struct Ctl4_004BEEF0 {
   Reg4_004BEEF0* reg;
   char pad_u2[4];
   std::hash_set<unsigned> set;
-  unsigned Pick(unsigned cur);
+  unsigned DoUserLotConfigurationTypePick(unsigned cur);
 };
 #pragma code_seg(".text$004BEEF0")
-unsigned Ctl4_004BEEF0::Pick(unsigned cur)
+unsigned Ctl4_004BEEF0::DoUserLotConfigurationTypePick(unsigned cur)
 {
     Top4_004BEEF0* top = FUN_00913c46_004BEEF0();
     void* mem;

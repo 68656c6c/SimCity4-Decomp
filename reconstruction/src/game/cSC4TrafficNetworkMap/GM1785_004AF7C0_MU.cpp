@@ -14,9 +14,9 @@ struct T4a_004AF7C0 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual Nd4a_004AF7C0 *Get(unsigned x, unsigned z); Nd4a_004AF7C0 *Find(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4); };
+    virtual Nd4a_004AF7C0 *Get(unsigned x, unsigned z); Nd4a_004AF7C0 *GetTileInfoAtNeighborEdge(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4); };
 #pragma code_seg(".text$004AF7C0")
-Nd4a_004AF7C0 *T4a_004AF7C0::Find(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4)
+Nd4a_004AF7C0 *T4a_004AF7C0::GetTileInfoAtNeighborEdge(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4)
 {
     Nd4a_004AF7C0 *r = 0;
     if (obj) {

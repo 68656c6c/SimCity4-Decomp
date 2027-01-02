@@ -13,7 +13,7 @@ struct G195_PM_004A42A0 {
 extern G195_RM_004A42A0* DAT_00b43ca8;
 bool __cdecl G195_Chk_005FD480(void* a, int b, unsigned* out);
 #pragma code_seg(".text$004A42A0")
-void G195_Fn_004A42A0(G195_Key_004A42A0* key, G195_PM_004A42A0* pm)
+void AddPropExemplarDataStatic(G195_Key_004A42A0* key, G195_PM_004A42A0* pm)
 {
     G195_Ex_004A42A0* ex;
     unsigned n;

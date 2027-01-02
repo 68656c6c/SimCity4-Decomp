@@ -30,10 +30,10 @@ struct Net_4B19F0_004B19F0 {
     char pad_u2[0x24];
     Map_4B19F0_004B19F0 map;
     void FUN_004ae850_004B19F0(unsigned, Isect_4B19F0_004B19F0 *, bool);
-    void AddOccupant(Occ_4B19F0_004B19F0 *o, int x, int z);
+    void MarkTrainInCell(Occ_4B19F0_004B19F0 *o, int x, int z);
 };
 #pragma code_seg(".text$004B19F0")
-void Net_4B19F0_004B19F0::AddOccupant(Occ_4B19F0_004B19F0 *o, int x, int z)
+void Net_4B19F0_004B19F0::MarkTrainInCell(Occ_4B19F0_004B19F0 *o, int x, int z)
 {
     Map_4B19F0_004B19F0::iterator it;
     for (Cell_4B19F0_004B19F0 *c = f14(x, z); c; c = c->next)

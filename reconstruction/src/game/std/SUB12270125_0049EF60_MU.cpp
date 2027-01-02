@@ -35,7 +35,7 @@ public:
 	virtual void PositionToCell_0049EF60(float x, float z, int *cellX, int *cellZ);   // +0x3c
 
 	void PositionToCell8_0049EF60(float x, float z, unsigned char *cellX, unsigned char *cellZ);   // 0x49DAC0
-	bool AddOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData);
+	bool InsertOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData);
 
 private:
 	char pad_0x04[0x10];
@@ -45,7 +45,7 @@ private:
 };
 
 #pragma code_seg(".text$0049EF60")
-bool cOccupantGrid_0049EF60::AddOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData)
+bool cOccupantGrid_0049EF60::InsertOccupant(cISC4Occupant *occupant_0049EF60, unsigned int messageData)
 {
 	bool added = false;
 	if (occupant_0049EF60 && !occupant_0049EF60->IsFlagSet(1))

@@ -39,7 +39,7 @@ struct TileInfo_004B4120
 class cOccupantTileGrid_004B4120
 {
 public:
-	bool RemoveOccupant(cISC4NetworkOccupant *occupant);
+	bool HandleRemoveNetworkOccupant(cISC4NetworkOccupant *occupant);
 private:
 	void RemoveOccupantInfo_004B4120(cISC4NetworkOccupant *occupant);           // 0x004B3620
 	void RemoveOccupantReferences_004B4120(cISC4NetworkOccupant *occupant);     // 0x004B3C80
@@ -54,7 +54,7 @@ private:
 };
 
 #pragma code_seg(".text$004B4120")
-bool cOccupantTileGrid_004B4120::RemoveOccupant(cISC4NetworkOccupant *occupant)
+bool cOccupantTileGrid_004B4120::HandleRemoveNetworkOccupant(cISC4NetworkOccupant *occupant)
 {
 	RemoveOccupantInfo_004B4120(occupant);
 	RemoveOccupantReferences_004B4120(occupant);

@@ -62,7 +62,7 @@ public:
 	void OrderCells_0049D8B0(int *x0, int *z0, int *x1, int *z1);  // 0x0049DF00
 	bool GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3 *minimum, const cS3DVector3 *maximum,
 		cISC4OccupantFilter *filter, uint32_t maxCount);
-	bool ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter);
+	bool IterateOccupantsByBBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter);
 private:
 	char pad_0x04[8];
 	bool mInitialized;                                    // +0x0c
@@ -183,7 +183,7 @@ done:
 #pragma code_seg(".text$004A0D70")
 // Calls the callback for every occupant that the filter (if there is one) accepts and whose bounds overlap the box, until it
 // returns false. Always returns true.
-bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter)
+bool cSC4OccupantManager_0049D8B0::IterateOccupantsByBBox(OccupantCallback callback, void *context, const cS3DVector3 *lo, const cS3DVector3 *hi, cISC4OccupantFilter *filter)
 {
 	if (mInitialized)
 	{

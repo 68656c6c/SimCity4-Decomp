@@ -29,9 +29,9 @@ struct IDirH_4A6 {
 struct IApp_4A6 { V16 V16 V1 V1 virtual IDirH_4A6* Dirs(); };
 extern IApp_4A6* g_b43c94_4A6; extern const char* g_b09564_4A6;
 bool FileExists_4A6(RZ_4A6*);
-struct Region_4A6 { char unknown_0x00[0x20]; RZD_4A6 m20; void Parse(cIGZUnknown*); void Load(); };
+struct Region_4A6 { char unknown_0x00[0x20]; RZD_4A6 m20; void Parse(cIGZUnknown*); void LoadCityLocations(); };
 #pragma code_seg(".text$004A6B00")
-void Region_4A6::Load()
+void Region_4A6::LoadCityLocations()
 {
     IDir_4A6* d = g_b43c94_4A6->Dirs()->Get();
     int len = d->Len();

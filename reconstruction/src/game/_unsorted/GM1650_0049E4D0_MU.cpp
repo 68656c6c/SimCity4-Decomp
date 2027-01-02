@@ -20,10 +20,10 @@ struct Grid_0049E4D0 {
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void Locate_0049E4D0(float, float, int*, int*);
     int p04, p08; bool m0c; char pad_0xd[7]; ILock_0049E4D0 m14; char pad_0x18[0x38 - 0x18]; Row_0049E4D0* m38;
-    bool Find(IObj_0049E4D0** out, float x, float y, IFilter_0049E4D0* filter);
+    bool GetFirstOccupantByPosition(IObj_0049E4D0** out, float x, float y, IFilter_0049E4D0* filter);
 };
 #pragma code_seg(".text$0049E4D0")
-bool Grid_0049E4D0::Find(IObj_0049E4D0** out, float x, float y, IFilter_0049E4D0* filter)
+bool Grid_0049E4D0::GetFirstOccupantByPosition(IObj_0049E4D0** out, float x, float y, IFilter_0049E4D0* filter)
 {
     bool found = false;
     Guard_0049E4D0 g(&m14);

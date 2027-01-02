@@ -9,10 +9,10 @@ struct G112_004A8530 {
     virtual int Compute(int k);
     char pad_0x4[0x48 - 4];
     G112_Tree_004A8530 tree;
-    int Get(int k);
+    int GetExtrapolatedPopulation(int k);
 };
 #pragma code_seg(".text$004A8530")
-int G112_004A8530::Get(int k)
+int G112_004A8530::GetExtrapolatedPopulation(int k)
 {
     G112_Node_004A8530 *it;
     tree.Find_00497520(&it, &k);

@@ -180,7 +180,7 @@ bool DeleteFile_004A51C0(const cRZString &path);                                
 class cCityList_004A51C0
 {
 public:
-	void MoveCityFiles();
+	void MoveOverflowCitiesToDownloadDirectory();
 
 private:
 	char pad_0x00[0x40];
@@ -188,7 +188,7 @@ private:
 };
 
 #pragma code_seg(".text$004A51C0")
-void cCityList_004A51C0::MoveCityFiles()
+void cCityList_004A51C0::MoveOverflowCitiesToDownloadDirectory()
 {
 	while (!cities.empty())
 	{

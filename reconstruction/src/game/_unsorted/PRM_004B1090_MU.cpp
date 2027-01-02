@@ -5,10 +5,10 @@ struct C_4B1090_004B1090 {
     char unknown_0x00[0x28];
     HS_4B1090_004B1090 s;
     void Init(unsigned int key, It_4B1090_004B1090 it);
-    char InitAll();
+    char HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$004B1090")
-char C_4B1090_004B1090::InitAll()
+char C_4B1090_004B1090::HandleTuningParametersChanged()
 {
     HS_4B1090_004B1090::iterator it;
     unsigned int k;

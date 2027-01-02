@@ -28,7 +28,7 @@ struct K4B5_S { int vt; char* b; char* e; char* c; int x;
   int Find(K4B5_S*, int, int);
 };
 #pragma code_seg(".text$004B5E50")
-void* __stdcall K4B5_Get(int id)
+void* __stdcall GetRegionalCity(int id)
 {
     void* rm = (void*)VC0((void*)VC0(k4b5_g3c94,34),8);
     K4B5_L l;

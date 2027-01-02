@@ -3,9 +3,9 @@ struct G269X_004ADEB0 { virtual bool QI(unsigned iid, void **out); virtual void 
 struct G269O_004ADEB0 {
     virtual bool QI(unsigned iid, void **out); virtual void a1(); virtual void vfn_0x8(); virtual void a3(); virtual void a4();
     virtual void a5(); virtual void a6(); virtual unsigned Type(); };
-struct G269_004ADEB0 { bool Chk(G269O_004ADEB0 *o); };
+struct G269_004ADEB0 { bool IsOccupantIncluded(G269O_004ADEB0 *o); };
 #pragma code_seg(".text$004ADEB0")
-bool G269_004ADEB0::Chk(G269O_004ADEB0 *o)
+bool G269_004ADEB0::IsOccupantIncluded(G269O_004ADEB0 *o)
 {
     bool r = false;
     if (o->Type() == 0xc772bf98) {

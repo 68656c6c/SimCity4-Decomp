@@ -24,7 +24,7 @@ struct Lot873_004BE5D0_004BE5D0 {
 extern LM873_004BE5D0_004BE5D0* g_lm873_004BE5D0_004BE5D0;
 extern G873_004BE5D0_004BE5D0* g_g873_004BE5D0_004BE5D0;
 #pragma code_seg(".text$004BE5D0")
-int __stdcall Count873_004BE5D0_004BE5D0(int* r, Lot873_004BE5D0_004BE5D0* lot, int unused, int facing)
+int __stdcall GetLotFacingStreetCount(int* r, Lot873_004BE5D0_004BE5D0* lot, int unused, int facing)
 {
     G873_004BE5D0_004BE5D0* g = g_g873_004BE5D0_004BE5D0;
     OM873_004BE5D0_004BE5D0* om = g_lm873_004BE5D0_004BE5D0->GetOM();

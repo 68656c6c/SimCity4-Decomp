@@ -36,11 +36,11 @@ public:
 	virtual void vfn_0x38_004B28C0();
 	virtual void vfn_0x3c_004B28C0();
 	virtual cEntryHolder_004B28C0_004B28C0 *GetHolder_004B28C0(int id);   // +0x40
-	short *GetEntryCount(int id, int key);
+	short *GetAutomataCount(int id, int key);
 };
 
 #pragma code_seg(".text$004B28C0")
-short *cEntryTable_004B28C0_004B28C0::GetEntryCount(int id, int key)
+short *cEntryTable_004B28C0_004B28C0::GetAutomataCount(int id, int key)
 {
 	cEntryHolder_004B28C0_004B28C0 *holder = GetHolder_004B28C0(id);
 	if (holder)

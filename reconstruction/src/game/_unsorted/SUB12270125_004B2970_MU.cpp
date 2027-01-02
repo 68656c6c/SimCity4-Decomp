@@ -36,11 +36,11 @@ public:
 	virtual void vfn_0x38_004B2970();
 	virtual void vfn_0x3c_004B2970();
 	virtual cEntryHolder_004B2970_004B2970 *GetHolder_004B2970(int id);   // +0x40
-	float *GetEntryValue(int id, int key);
+	float *GetAutosPerSecond(int id, int key);
 };
 
 #pragma code_seg(".text$004B2970")
-float *cEntryTable_004B2970_004B2970::GetEntryValue(int id, int key)
+float *cEntryTable_004B2970_004B2970::GetAutosPerSecond(int id, int key)
 {
 	cEntryHolder_004B2970_004B2970 *holder = GetHolder_004B2970(id);
 	if (holder)

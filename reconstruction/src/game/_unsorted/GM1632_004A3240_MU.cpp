@@ -23,9 +23,9 @@ struct Src881_004A3240 {
     virtual void GetRect(int* r); };
 struct Ter881_004A3240 { V64 V16 V16 virtual void CellToWorld(int x, int z, float* fx, float* fz); };
 extern Ter881_004A3240* g_ter881_004A3240;
-struct Sys881_004A3240 { char p[0x14]; Q881_004A3240* m14; int m18; Ctx881_004A3240* m1c; bool Prune(List881_004A3240* l, Src881_004A3240* s); };
+struct Sys881_004A3240 { char p[0x14]; Q881_004A3240* m14; int m18; Ctx881_004A3240* m1c; bool GetLotProps(List881_004A3240* l, Src881_004A3240* s); };
 #pragma code_seg(".text$004A3240")
-bool Sys881_004A3240::Prune(List881_004A3240* l, Src881_004A3240* s)
+bool Sys881_004A3240::GetLotProps(List881_004A3240* l, Src881_004A3240* s)
 {
     if (s && m14)
     {

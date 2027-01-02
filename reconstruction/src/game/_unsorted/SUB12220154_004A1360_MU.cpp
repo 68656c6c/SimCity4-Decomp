@@ -54,10 +54,10 @@ struct cSC4OccupantManager_004A1360 {
     int cellCountZ;         // +0x28
     char pad_0x2c[0xc];
     std::vector<std::vector<Cell_004A1360 *> > cells;    // +0x38
-    bool ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter);
+    bool IterateOccupants(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter);
 };
 #pragma code_seg(".text$004A1360")
-bool cSC4OccupantManager_004A1360::ForEachOccupantInCells(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter)
+bool cSC4OccupantManager_004A1360::IterateOccupants(OccupantCallback callback, void *context, const CellPos_004A1360 *minCell, const CellPos_004A1360 *maxCell, cISC4OccupantFilter *filter)
 {
     LockHold_004A1360 hold(&lock);
     if (initialized) {

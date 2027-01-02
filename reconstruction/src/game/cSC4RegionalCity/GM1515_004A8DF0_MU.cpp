@@ -9,10 +9,10 @@ struct Ent_4A8_004A8DF0 { int id; int x; int z; char flag; };
 struct Sim_4A8_004A8DF0 {
     char unknown_0x00[0x94];
     std::vector<Ent_4A8_004A8DF0> ents;
-    void Add(Occ_4A8_004A8DF0 *occ, char flag);
+    void ChangeSymmetricConnection(Occ_4A8_004A8DF0 *occ, char flag);
 };
 #pragma code_seg(".text$004A8DF0")
-void Sim_4A8_004A8DF0::Add(Occ_4A8_004A8DF0 *occ, char flag)
+void Sim_4A8_004A8DF0::ChangeSymmetricConnection(Occ_4A8_004A8DF0 *occ, char flag)
 {
     int x, z;
     occ->GetCell(&x, &z);

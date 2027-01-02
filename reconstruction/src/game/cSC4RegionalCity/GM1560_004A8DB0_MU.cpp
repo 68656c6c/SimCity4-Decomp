@@ -10,10 +10,10 @@ struct L6CF_004A8DB0_004A8DB0 {
 struct O6CF_004A8DB0_004A8DB0 {
     char unknown_0x00[0x1c];
     char sibpad1C[116]; L6CF_004A8DB0_004A8DB0 lst;
-    void Get(L6CF_004A8DB0_004A8DB0 *out);
+    void GetAllConnections(L6CF_004A8DB0_004A8DB0 *out);
 };
 #pragma code_seg(".text$004A8DB0")
-void O6CF_004A8DB0_004A8DB0::Get(L6CF_004A8DB0_004A8DB0 *out)
+void O6CF_004A8DB0_004A8DB0::GetAllConnections(L6CF_004A8DB0_004A8DB0 *out)
 {
     out->clear();
     Tag6CF_004A8DB0_004A8DB0 t;

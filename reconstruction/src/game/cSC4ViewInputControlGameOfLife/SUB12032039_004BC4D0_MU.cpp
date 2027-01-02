@@ -10,9 +10,9 @@ struct Game_004BC4D0 {
     char pad_u3[0x10];
     Other* other;
     PtVec_004BC4D0 marked;
-    void Refresh();
+    void RefreshMarkedCellView();
 };
-void Game_004BC4D0::Refresh()
+void Game_004BC4D0::RefreshMarkedCellView()
 {
     char* cell = cells;
     marked.clear();

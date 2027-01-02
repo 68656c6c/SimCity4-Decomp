@@ -48,7 +48,7 @@ typedef std::vector<cRZAutoRefCount<cISC4VisualEffect> > EffectVector;
 class cSC4ViewInputControlPlaceLot
 {
 public:
-	void UpdateBuildingEffects(const cS3DVector3 &position);   // 0x4C2090
+	void SetConstraintFeedback(const cS3DVector3 &position);   // 0x4C2090
 	bool GetLotCenterAndCellCoverage(int orientation, float x, float z, float *centerX, float *centerZ, cCellRect *cells);   // 0x4BE750
 
 	char pad_0x00[0x30];
@@ -116,7 +116,7 @@ bool cSC4ViewInputControlPlaceLot::GetLotCenterAndCellCoverage(int orientation, 
 
 #pragma code_seg(".text$004C2090")
 // Marks the constraint rectangles of the lot being placed: one "selection" effect each, the rest is stopped.
-void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &position)
+void cSC4ViewInputControlPlaceLot::SetConstraintFeedback(const cS3DVector3 &position)
 {
 	cLotConfiguration *lot = lots->GetLotConfiguration(lotType);
 	if (lot)

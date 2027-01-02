@@ -5,7 +5,7 @@ struct G41Z { char unknown_0x00[4]; G41El arr[5]; void Dtor(); };
 void __cdecl RZSTLFree(void*);
 void __stdcall G41_4a2690(int);
 #pragma code_seg(".text$004A27B0")
-bool __stdcall G41_004A27B0(int a) { G41_4a2690(a); return true; }
+bool __stdcall RemovePropA(int a) { G41_4a2690(a); return true; }
 #pragma code_seg(".text$005577F0")
 void G41Y::M(unsigned char a) {
   unsigned n = a;

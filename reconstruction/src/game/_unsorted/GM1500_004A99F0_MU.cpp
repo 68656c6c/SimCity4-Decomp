@@ -8,7 +8,7 @@ struct Occ_4A99F0_004A99F0 {
 };
 struct S_004A9720_004A99F0 {
     void F_004A99F0(void);
-    void SetLocation(int x, int y, bool update);
+    void SetPosition(int x, int y, bool update);
     char unknown_0x00[0x14];
     int x;
     int y;
@@ -19,7 +19,7 @@ struct S_004A9720_004A99F0 {
     std::list<Occ_4A99F0_004A99F0 *> b;
 };
 #pragma code_seg(".text$004A99F0")
-void S_004A9720_004A99F0::SetLocation(int nx, int ny, bool update)
+void S_004A9720_004A99F0::SetPosition(int nx, int ny, bool update)
 {
     int ox = x;
     int oy = y;

@@ -1,10 +1,10 @@
 extern const float DAT_00a85fb8;
 struct G179_Tx_004A7580 {
     char unknown_0x00[0x60]; float r1010, r1020, r1030, r3110, r3120, r3130, r3320, r3330, r4100, r4200, r4300, r4400;
-    float Rate(unsigned id);
+    float GetTaxRate(unsigned id);
 };
 #pragma code_seg(".text$004A7580")
-float G179_Tx_004A7580::Rate(unsigned id)
+float G179_Tx_004A7580::GetTaxRate(unsigned id)
 {
     switch (id) {
     case 0x1010: return r1010;
