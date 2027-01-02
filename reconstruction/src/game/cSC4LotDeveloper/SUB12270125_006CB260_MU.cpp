@@ -5,18 +5,10 @@
 #include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "cSC4BusinessUnit.h"
 #include "cSC4LotDeveloper.h"
 
 typedef std::list<cRZAutoRefCount<cISC4Lot> > LotList_006CB260;
-struct cISC4BusinessUnit                                    // lots developed together
-{
-	cISC4BusinessUnit();                                    // 0x006C0800
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void AddLot(cISC4Lot *lot);               // +0x0C
-	virtual void vfn_0x10();
-	virtual LotList_006CB260 *GetLots();         // +0x14
-	char data[0x1c];
-};
 extern cRZRandom gRandom_006CB260;                             // 0x00B49AF0
 
 #pragma code_seg(".text$006CB260")
@@ -79,12 +71,12 @@ void cSC4LotDeveloper::PickUnitToJoin(cISC4Lot *lot)
 		cISC4BusinessUnit *unit = picked->GetUnit();
 		if (!unit)
 		{
-			unit = new cISC4BusinessUnit;
-			unit->AddLot(picked);
+			unit = new cSC4BusinessUnit;
+			unit->Add(picked);
 		}
-		unit->AddLot(lot);
+		unit->Add(lot);
 		if (info->purpose == 5)
-			lot->SetTravelDesignate(unit->GetLots()->front());
+			lot->SetTravelDesignate(unit->GetMembers()->front());
 		else
 			mFlag_0x5E = true;
 	}

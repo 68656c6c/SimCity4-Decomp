@@ -26,8 +26,11 @@ struct cLotCursor;
 class cISC4BuildingOccupant::BuildingProfile
 {
 public:
-	int32_t purpose;     // 0x006CB260
-	int32_t wealth;      // 0x006C4630
+	int32_t purpose;                  // 0x006CB260
+	int32_t wealth;                   // 0x006C4630
+	uint16_t capacity;                // +0x08, for the developer type of the building; as construction resources given back at the end (0x006C3100)
+	std::vector<std::map<unsigned long, uint16_t> > capacities;   // +0x0c, number of residents or workers for each developer type (0x006C05A0)
+	bool scaled;   // +0x18, several developer types of one map can share the building (0x006C0640)
 };
 
 class cSC4LotDeveloper : public cISC4LotDeveloper, public cIGZMessageTarget2, public cIGZSerializable
@@ -68,7 +71,7 @@ public:
 	virtual float GetLotSlope(cISC4Lot *pLot, bool);   // 0x006C5F20
 	virtual float GetOccupantSlope(cISC4Occupant *pOccupant, bool);   // 0x006C5F50
 	virtual int64_t GetLotDevelopmentCost(const SC4Rect<int32_t> &sBounds);   // 0x006C5F80
-	virtual bool RemoveLotFromItsBusinessUnit(cISC4Lot *pLot);   // 0x006C7320
+	virtual void RemoveLotFromItsBusinessUnit(cISC4Lot *pLot);   // 0x006C7320
 	virtual void UpdateTravelDesignates(cISC4BusinessUnit *&pUnit);   // 0x006CB4D0
 	virtual void UpdateTravelPopulations(cISC4BusinessUnit *pUnit);   // 0x006C6340
 	virtual bool NeedsAnchorBuilding(const SC4Rect<int32_t> &sBounds, int32_t nPurpose);   // 0x006C7A70

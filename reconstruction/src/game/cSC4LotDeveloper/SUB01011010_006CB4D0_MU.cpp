@@ -2,31 +2,14 @@
 #include <vector>
 #include <list>
 #include "cISC4Lot.h"
+#include "cSC4BusinessUnit.h"
 #include "cSC4LotDeveloper.h"
 
-// Smart pointer of the lot lists. The copy constructor counts too: without it cl drops the AddRef and Release pairs.
-template <class T> struct tCountedPtr
-{
-	tCountedPtr(T *object) : p(object) { if (p) p->AddRef(); }
-	tCountedPtr(const tCountedPtr &other) : p(other.p) { if (p) p->AddRef(); }
-	~tCountedPtr() { if (p) p->Release(); }
-	operator T *() const { return p; }
-	T *p;
-};
-typedef std::list<tCountedPtr<cISC4Lot> > cLotList;
-
-// Lots that are developed together.
-struct cISC4BusinessUnit
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool Add(cISC4Lot *lot);         // +0x0C
-	virtual bool Remove(cISC4Lot *lot);      // +0x10
-	virtual cLotList *GetMembers();          // +0x14
-};
+typedef std::list<cRZAutoRefCount<cISC4Lot> > cLotList;
 
 // The iterator of the entry, or the end if there is none.
 // codegen-only: the empty test in front of std::find (which tests the same again) gives the search loop its registers
-inline cLotList::iterator FindLot(cLotList &lots, const tCountedPtr<cISC4Lot> &lot)
+inline cLotList::iterator FindLot(cLotList &lots, const cRZAutoRefCount<cISC4Lot> &lot)
 {
 	cLotList::iterator first = lots.begin();
 	cLotList::iterator end = lots.end();
@@ -42,7 +25,7 @@ inline cLotList::iterator FindLot(cLotList &lots, const tCountedPtr<cISC4Lot> &l
 #pragma code_seg(".text$006CB4D0")
 void cSC4LotDeveloper::UpdateTravelDesignates(cISC4BusinessUnit *&unit)
 {
-	std::vector<tCountedPtr<cISC4Lot> > designates;
+	std::vector<cRZAutoRefCount<cISC4Lot> > designates;
 	cLotList *lots = unit->GetMembers();
 	cLotList::iterator it;
 	// codegen-only: both steps are the same (and the address of the list is always above 1); cl merges them and removes the test.
@@ -52,7 +35,7 @@ void cSC4LotDeveloper::UpdateTravelDesignates(cISC4BusinessUnit *&unit)
 		cISC4Lot *lot = *it;
 		if (lot->HasRoadAccess() && lot->GetBuilding())
 		{
-			designates.push_back(tCountedPtr<cISC4Lot>(lot));
+			designates.push_back(cRZAutoRefCount<cISC4Lot>(lot));
 			break;
 		}
 	}
@@ -64,7 +47,7 @@ void cSC4LotDeveloper::UpdateTravelDesignates(cISC4BusinessUnit *&unit)
 		{
 			cISC4Lot *lot = *it;
 			cISC4Lot *designate = lot->GetTravelDesignate();
-			bool isForeign = designate && FindLot(*lots, tCountedPtr<cISC4Lot>(designate)) == lots->end();
+			bool isForeign = designate && FindLot(*lots, cRZAutoRefCount<cISC4Lot>(designate)) == lots->end();
 			if (isForeign)
 				lot->SetTravelDesignate(0);
 			else if (designate)
