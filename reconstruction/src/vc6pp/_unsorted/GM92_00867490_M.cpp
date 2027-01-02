@@ -9,7 +9,7 @@ void __cdecl G92B_00867490();
 void __cdecl G92C_00867490(int);
 void __cdecl G92D_00867490(int);
 #pragma code_seg(".text$00867490")
-int __cdecl G92M_00867490(char v)
+int __cdecl SNDmastervol(char v)
 {
     if (!DAT_00b50a78) return -10;
     G92A_00867490();

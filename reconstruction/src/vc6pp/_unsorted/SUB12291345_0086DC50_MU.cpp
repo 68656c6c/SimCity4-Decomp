@@ -62,7 +62,7 @@ struct MssPatch_0086DC50
 };
 
 #pragma code_seg(".text$0086DC50")
-int __cdecl ParseArticulation_0086DC50(const char **data, MssPatch_0086DC50 *out)
+int __cdecl SNDI_parsetimbre(const char **data, MssPatch_0086DC50 *out)
 {
 	int result;
 	sArtRec_0086DC50 rec;

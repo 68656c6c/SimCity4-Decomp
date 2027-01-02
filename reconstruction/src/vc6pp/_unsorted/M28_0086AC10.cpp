@@ -1,6 +1,6 @@
 // flags: vc6pp
 void  SNDDRV_directserver();
-int FUN_0086ac20(...);
+int SNDDX_serve(...);
 unsigned int  SFILTER_connect(int arg1, int arg2, int arg3, int arg4);
 int FUN_00868890(...);
 int FUN_008688a0(...);
@@ -9,7 +9,7 @@ int FUN_008688a0(...);
 void  SNDDRV_directserver()
 {
   FUN_00868890();
-  FUN_0086ac20();
+  SNDDX_serve();
   FUN_008688a0();
   return;
 }

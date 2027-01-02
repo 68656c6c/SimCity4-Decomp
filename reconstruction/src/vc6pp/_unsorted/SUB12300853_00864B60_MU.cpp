@@ -42,13 +42,13 @@ extern Voice *DAT_00b50ae4;
 void __cdecl FUN_009dd6e0();
 void __cdecl FUN_00867e50(int voice);
 void __cdecl FUN_00867d30(int voice);
-void __cdecl FUN_00867cd0(int handle);
+void __cdecl SNDstop(int handle);
 void __cdecl FUN_00867c50(int voice);
 void __cdecl FUN_00867b50(int voice);
 }
 
 #pragma code_seg(".text$00864B60")
-void __cdecl FUN_00864b60()
+void __cdecl SNDSYSI_100hzserver()
 {
     int i;
     DAT_00b50a7a++;
@@ -95,7 +95,7 @@ void __cdecl FUN_00864b60()
             }
             if (v->volume < 0)
             {
-                FUN_00867cd0(v->handle);
+                SNDstop(v->handle);
                 continue;
             }
         }
@@ -109,7 +109,7 @@ void __cdecl FUN_00864b60()
         {
             if (++v->envIndex >= v->envCount)
             {
-                FUN_00867cd0(v->handle);
+                SNDstop(v->handle);
                 continue;
             }
             EnvPoint *p = &v->envelope[v->envIndex];

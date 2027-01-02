@@ -6,7 +6,7 @@ extern "C" void FUN_00867cd0_0086E3C0(int h);
 extern "C" void FUN_0086e630_0086E3C0();
 extern "C" void FUN_00868b80_0086E3C0(void *p);
 #pragma code_seg(".text$0086E3C0")
-extern "C" int FUN_0086e3c0_0086E3C0(int idx)
+extern "C" int SNDPKTPLAY_stop(int idx)
 {
     if (!g_on_00b50a78_0086E3C0) return -10;
     S86E_0086E3C0 *s = g_tbl_00b52d9c_0086E3C0[idx];

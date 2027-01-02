@@ -16,7 +16,7 @@ struct Stream_00873B80 {
 };
 int FUN_00867ee0_00873B80(int voice, int a, int b, int c, int d, int e, int f, char** planes, int g, int* h, int k);
 #pragma code_seg(".text$00873B80")
-int FUN_00873b80_00873B80(Stream_00873B80* stream, char* base, int voice, int unused1, int unused2, int e, int f)
+int SNDPLATFORM_playtimbre(Stream_00873B80* stream, char* base, int voice, int unused1, int unused2, int e, int f)
 {
     char* planes[4] = {0};
     for (int i = 0; i < stream->planeCount; i++)

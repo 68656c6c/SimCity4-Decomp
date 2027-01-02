@@ -13,7 +13,7 @@ extern MidiDriver_008687D0 *g_drivers_B50900_008687D0;
 void __cdecl StopSequence_0086D5A0_008687D0(void *seq);
 void __cdecl Release_0086C6D0_008687D0(int ch);
 #pragma code_seg(".text$008687D0")
-unsigned __cdecl ResetChannel_008687D0_008687D0(int ch)
+unsigned __cdecl SNDPLATFORM_stop(int ch)
 {
     MidiChannel_008687D0 *c = &g_channels_B50AE4_008687D0[ch];
     MidiDriver_008687D0 *d = &g_drivers_B50900_008687D0[ch];

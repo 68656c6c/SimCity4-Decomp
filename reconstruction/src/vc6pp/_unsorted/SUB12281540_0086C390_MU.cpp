@@ -27,7 +27,7 @@ void __cdecl FUN_00867cd0_0086C3C0(int handle);              // stops a sound
 }
 extern short DAT_00b52a84_0086C390[];   // VoiceList::voices
 #pragma code_seg(".text$0086C390")
-unsigned SndContains_0086C390(int value, int count)
+unsigned SNDVOICEI_isreserved(int value, int count)
 {
 	int i = 0;
 	if (0 < count) {
@@ -60,7 +60,7 @@ int __cdecl SNDVOICEI_alloc_0086C3C0(int count, int priority, int *handle, int f
         best = -1;
         bestStamp = 0xffffffff;
         for (i = first; i < end; i++) {
-            if (DAT_00b50ae4_0086C3C0[i].state == 0 && !SndContains_0086C390(i, found) && DAT_00b50ae4_0086C3C0[i].stamp < bestStamp) {
+            if (DAT_00b50ae4_0086C3C0[i].state == 0 && !SNDVOICEI_isreserved(i, found) && DAT_00b50ae4_0086C3C0[i].stamp < bestStamp) {
                 bestStamp = DAT_00b50ae4_0086C3C0[i].stamp;
                 best = i;
             }
@@ -76,7 +76,7 @@ int __cdecl SNDVOICEI_alloc_0086C3C0(int count, int priority, int *handle, int f
         best = -1;
         bestStamp = 0xffffffff;
         for (i = first; i < end; i++) {
-            if (!SndContains_0086C390(i, found) && DAT_00b50ae4_0086C3C0[i].priority < 101) {
+            if (!SNDVOICEI_isreserved(i, found) && DAT_00b50ae4_0086C3C0[i].priority < 101) {
                 if (DAT_00b50ae4_0086C3C0[i].priority < limit) {
                     bestStamp = DAT_00b50ae4_0086C3C0[i].stamp;
                     limit = DAT_00b50ae4_0086C3C0[i].priority;

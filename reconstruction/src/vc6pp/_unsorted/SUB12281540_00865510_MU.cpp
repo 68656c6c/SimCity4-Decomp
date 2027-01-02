@@ -10,7 +10,7 @@ int FUN_00865880_00865510(int x, int n, int i, int id);
 void FUN_00865740_00865510(int i, int x);
 void FUN_00865c20_00865510(int a);
 #pragma code_seg(".text$00865510")
-int FUN_00865510(int *p)
+int SNDAEMSI_beginevent(int *p)
 {
 	int res = -8;
 	int n = p[0];

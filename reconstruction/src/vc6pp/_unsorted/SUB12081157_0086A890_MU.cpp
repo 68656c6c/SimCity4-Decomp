@@ -5,7 +5,7 @@ extern Sl_0086A890 g_b51038_0086A890[];
 int allochardwareslot_0086A980_0086A890();
 int Start_869b80_0086A890(int slot);
 #pragma code_seg(".text$0086A890")
-int G149Create_0086A890_0086A890(char a, short b, int c, int d, int e, int f)
+int SNDDX_create3dbuf(char a, short b, int c, int d, int e, int f)
 {
     if (!g_b50fe0_0086A890) return 0;
     int slot = allochardwareslot_0086A980_0086A890();

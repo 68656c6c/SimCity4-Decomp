@@ -2,7 +2,7 @@
 // Miles: 32x32 -> 64-bit unsigned multiply from 16-bit halves.
 struct U64_0086D8D0 { unsigned lo, hi; };
 #pragma code_seg(".text$0086D8D0")
-U64_0086D8D0 G165_mulu64_0086D8D0_0086D8D0(unsigned a, unsigned b)
+U64_0086D8D0 iSNDmulu64(unsigned a, unsigned b)
 {
     unsigned al = a & 0xffff, ah = a >> 16;
     unsigned bl = b & 0xffff, bh = b >> 16;

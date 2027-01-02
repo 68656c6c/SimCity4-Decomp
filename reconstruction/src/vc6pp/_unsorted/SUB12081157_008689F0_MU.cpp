@@ -2,7 +2,7 @@
 struct Hp_008689F0 { char *first; char *last; int size; int avail; int total; };
 extern Hp_008689F0 *g_b50b14_008689F0;
 #pragma code_seg(".text$008689F0")
-void FUN_008689F0_008689F0(char *p, int n)
+void SNDMEMI_init(char *p, int n)
 {
     g_b50b14_008689F0 = (Hp_008689F0 *)p;
     g_b50b14_008689F0->size = n;

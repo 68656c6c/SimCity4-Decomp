@@ -17,7 +17,7 @@ extern signed char DAT_00b50a7e_0086B2D0;                              // number
 extern void (*DAT_00b50ab8[])(Event_0086B2D0* event);
 #pragma code_seg(".text$0086B2D0")
 // Passes each value pair (header tag 0x14) of a parsed timbre to all handlers, last one first, and empties the list.
-void F_0086B2D0(Timbre_0086B2D0* timbre, int source)
+void SNDBANKI_userdatacallback(Timbre_0086B2D0* timbre, int source)
 {
     Event_0086B2D0 event;
     signed char top;

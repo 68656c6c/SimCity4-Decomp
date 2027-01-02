@@ -7,7 +7,7 @@ int __cdecl F86E240_93_0086DA80(int a);
 int __cdecl F86E210_93_0086DA80(G93Bk_0086DA80_0086DA80 *b, int i);
 int __cdecl F870CA0_93_0086DA80(G93Bk_0086DA80_0086DA80 *b, int r, int a, int i, int c);
 #pragma code_seg(".text$0086DA80")
-int __cdecl G93_0086DA80_0086DA80(int a, int i, int c)
+int __cdecl SNDBANK_play(int a, int i, int c)
 {
     if (!DAT_00b50a78_0086DA80) return -10;
     if (F86E240_93_0086DA80(a) < 0) return -8;

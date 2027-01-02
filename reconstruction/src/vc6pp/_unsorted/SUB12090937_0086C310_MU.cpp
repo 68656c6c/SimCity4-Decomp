@@ -3,7 +3,7 @@ struct V_0086C310 { int f0; char pad_0x4[0x22 - 4]; unsigned char grp; char pad_
 extern V_0086C310 *g_b50ae4_0086C310;
 extern short g_b50a80_0086C310;
 #pragma code_seg(".text$0086C310")
-int FUN_0086c310_0086C310(int i, int *pidx)
+int iSNDpatchkey(int i, int *pidx)
 {
     unsigned grp = g_b50ae4_0086C310[i].grp;
     if (grp) {

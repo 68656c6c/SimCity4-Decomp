@@ -22,7 +22,7 @@ int G149Create_0086A890_0086DB40(int format, int sampleRate, int sampleCount, in
 int FUN_0086ab30_0086DB40(int key);
 #pragma code_seg(".text$0086DB40")
 // Resolves a timbre's sample addresses and starts its voice.
-int FUN_0086db40_0086DB40(Timbre_0086DB40 *timbre, int base)
+int SNDPLATFORM_resolvetimbre(Timbre_0086DB40 *timbre, int base)
 {
     long sampleAddresses[4];
     for (int i = 0; i < timbre->channelCount; i++)

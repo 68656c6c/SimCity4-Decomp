@@ -3,7 +3,7 @@ typedef struct S { unsigned char n; char unknown_0x01[3]; short v[1]; } S;
 void __cdecl FUN_0086be90_0086D100(int);
 void __cdecl FUN_0086c6d0_0086D100(int);
 #pragma code_seg(".text$0086D100")
-void __cdecl SFILTER_b_0086D100(S *p)
+void __cdecl SFILTER_sarvstop(S *p)
 {
 int i; for (i = 0; i < p->n; i++) { FUN_0086be90_0086D100(p->v[i]); FUN_0086c6d0_0086D100(p->v[i]); }
 }

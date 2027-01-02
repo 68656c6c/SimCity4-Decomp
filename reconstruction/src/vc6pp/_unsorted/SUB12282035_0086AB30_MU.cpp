@@ -12,7 +12,7 @@ struct SoundState_0086AB30 {
 extern SoundState_0086AB30 DAT_00b50900_0086AB30;
 #pragma code_seg(".text$0086AB30")
 // Frees the slot that holds the key and returns its index, or the slot count if there is none.
-int F0086AB30_0086AB30(int key)
+int SNDDRV_removetimbre(int key)
 {
     int index;
     for (index = 0; index < DAT_00b50900_0086AB30.slotCount; index++) {

@@ -8,7 +8,7 @@ void Lock_864d10_00868C20();
 void Unlock_864d30_00868C20();
 #pragma code_seg(".text$00868C20")
 // Removes a callback from the list that the sound output calls 100 times a second.
-void G144_00868C20(TickCallback callback)
+void SNDSYS_remove100hzclient(TickCallback callback)
 {
     if (g_s_b50a78_00868C20.initialised) {
         Lock_864d10_00868C20();

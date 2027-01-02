@@ -41,7 +41,7 @@ __forceinline int FailDirectSound_00869CD0(int hr)
 }
 // Reports the number of hardware 3D buffers and whether EAX is available, then releases DirectSound again.
 #pragma code_seg(".text$00869CD0")
-int ProbeDirectSound_00869CD0(int* max3DBuffers, int* eaxSupported)
+int SNDDX_caps(int* max3DBuffers, int* eaxSupported)
 {
     int result;
     *eaxSupported = 0;

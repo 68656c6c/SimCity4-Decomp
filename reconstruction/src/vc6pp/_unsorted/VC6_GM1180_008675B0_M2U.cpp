@@ -21,7 +21,7 @@ void __cdecl G155F_0086B1A0_008675B0();
 void __cdecl G155F_00868880_008675B0();
 void __cdecl G155F_00869730_008675B0();
 #pragma code_seg(".text$008675B0")
-int __cdecl G155_008675B0_008675B0(int a, int b)
+int __cdecl SNDSYSI_init(int a, int b)
 {
     DAT_00b10c1c_008675B0 = 'S';
     if (DAT_00b50a78 == 0)

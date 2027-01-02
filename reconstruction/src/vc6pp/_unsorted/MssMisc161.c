@@ -43,7 +43,7 @@ void MssRdInit3(RD *s, SRC *src)
 }
 
 #pragma code_seg(".text$00873C10")
-int MssRandScaled(int v)
+int randrange(int v)
 {
 	if (v > 0x10000)
 		v = 0x10000;

@@ -5,7 +5,7 @@ extern char g_initialized_0086B240;
 extern HandleEntry_0086B240 *g_handles_0086B240;
 int GetHandleSize_0086B240(int idx);
 #pragma code_seg(".text$0086B240")
-int CopyHandleData_0086B240(void *dst, int idx)
+int SNDbankheadercopy(void *dst, int idx)
 {
     int rc = 0;
     if (!g_initialized_0086B240)

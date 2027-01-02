@@ -14,7 +14,7 @@ void FUN_00869450_00866CF0(Node_00866CF0 *n);
 void FUN_00867cd0_00866CF0(int a);
 void FUN_00868b80_00866CF0(void *p);
 #pragma code_seg(".text$00866CF0")
-int FUN_00866cf0_00866CF0(Ent_00866CF0 *e, int key)
+int SNDAEMSI_destroyinstance(Ent_00866CF0 *e, int key)
 {
 	Item_00866CF0 *found = 0;
 	Arr_00866CF0 *a = e->f10;

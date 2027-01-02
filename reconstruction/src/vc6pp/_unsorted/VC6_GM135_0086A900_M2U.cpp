@@ -4,7 +4,7 @@ struct G135B_0086A900_0086A900 { int a; G135I_0086A900_0086A900 *p; int pad[4]; 
 extern G135B_0086A900_0086A900 DAT_00b51038_0086A900[];
 extern int DAT_00b50fe0_0086A900;
 #pragma code_seg(".text$0086A900")
-int __cdecl G135F_0086A900_0086A900(int i)
+int __cdecl SNDDX_removebuf(int i)
 {
 	G135B_0086A900_0086A900 *b = &DAT_00b51038_0086A900[i];
 	if (DAT_00b50fe0_0086A900)

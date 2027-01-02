@@ -3,7 +3,7 @@ struct E_GC81_0086C810 { unsigned h; char unknown_0x04[0x59]; char used; char un
 extern short g_00B50A80_0086C810; // 0xB50A80
 extern E_GC81_0086C810 *g_00B50AE4_0086C810; // 0xB50AE4
 #pragma code_seg(".text$0086C810")
-int FUN_0086c810_0086C810(unsigned h)
+int SNDVOICEI_get(unsigned h)
 {
     if ((int)h < 0)
         return -8;

@@ -17,7 +17,7 @@ void __cdecl MemFree_868b80_00865380(void *p);
 void __cdecl Release_8691b0_00865380(int h);
 void __cdecl StopVoice_866cf0_00865380(Chan_00865380 *c, void *v);
 #pragma code_seg(".text$00865380")
-int __cdecl SeqClose_865380_00865380(int idx)
+int __cdecl SNDAEMSI_removemodulebank(int idx)
 {
     if (!g_b50a78_00865380)
         return -10;
