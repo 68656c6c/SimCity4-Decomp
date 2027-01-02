@@ -1,5 +1,5 @@
-// cSC4Helicopter_005367C0: horizontal movement of the flight model (class shapes inferred; offsets from the asm).
-#include "cS3DMatrix3.h"
+// Horizontal movement of the flight model of a helicopter.
+#include "cSC4Helicopter.h"
 #pragma intrinsic(sqrt, fabs)
 extern float g_zero_b22898_005367C0;         // 0x00B22898
 extern const float g_one_b09b34_005367C0;    // 0x00B09B34 (1.0f)
@@ -25,82 +25,15 @@ __forceinline void ClampLength(cS3DVector3 &vector, float maximum)
 		vector *= maximum / (float)sqrt(squared);
 }
 inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
-struct FlightParameters_005367C0
-{
-	char pad_0x0[0x64];
-	float sideDamping;      // +0x64
-	float maxSpeed;         // +0x68
-	float forceScale;       // +0x6c
-};
-struct FlightPose_005367C0
-{
-	FlightPose_005367C0() : position(g_zero_b22898_005367C0) {}
-	char pad_0x0[0x18];
-	cS3DVector3 position;   // +0x18
-	char pad_0x24[4];
-	cS3DMatrix3 rotation;       // +0x28
-};
-struct Rotor_005367C0
-{
-	Rotor_005367C0() : up(g_zero_b22898_005367C0), force(g_zero_b22898_005367C0) {}
-	char pad_0x0[0x1c];
-	cS3DVector3 up;         // +0x1c
-	float lift;             // +0x28
-	int control;            // +0x2c
-	float drag;             // +0x30
-	cS3DVector3 force;      // +0x34
-};
-struct FlightBody_005367C0
-{
-	FlightBody_005367C0() : velocity(g_zero_b22898_005367C0), heading(g_zero_b22898_005367C0) {}
-	FlightParameters_005367C0 *parameters;   // +0x0
-	int state;                      // +0x4
-	char pad_0x8[0x94 - 0x8];
-	FlightPose_005367C0 *pose;               // +0x94
-	char pad_0x98[0xc8 - 0x98];
-	float mass;                     // +0xc8
-	float forwardSpeed;             // +0xcc
-	cS3DVector3 velocity;           // +0xd0
-	float field_0xdc;
-	float airSpeed;                 // +0xe0
-	char pad_0xe4[0xf0 - 0xe4];
-	cS3DVector3 heading;            // +0xf0
-	float field_0xfc;
-	int slowTimer;                  // +0x100
-	char pad_0x104[0x10c - 0x104];
-	float cruiseSpeed;              // +0x10c
-	float field_0x110;
-	float field_0x114, field_0x118, field_0x11c;
-	char pad_0x120[0x128 - 0x120];
-	float speed;                    // +0x128
-	float acceleration;             // +0x12c
-	float stepX, stepZ;             // +0x130
-	char pad_0x138[0x154 - 0x138];
-	float groundAltitude;           // +0x154
-	char pad_0x158[0x1cc - 0x158];
-	int mode;                       // +0x1cc
-};
-struct cSC4Helicopter_005367C0
-{
-	cSC4Helicopter_005367C0() : heading(g_zero_b22898_005367C0) {}
-	char pad_0x0[0x58];
-	cS3DVector3 heading;            // +0x58
-	char pad_0x64[0x258 - 0x64];
-	Rotor_005367C0 *rotor;                   // +0x258
-	void ComputeControlForce_005367C0(int control, FlightBody_005367C0 *body, cS3DVector3 *force, float speed);   // 0x00534AB0
-	float ComputeRotorDrag(FlightBody_005367C0 *body);                                                  // 0x005367C0
-	void Integrate_005367C0(cS3DVector3 *force, float *mass, float dt, cS3DVector3 *drag, float *airSpeed);   // 0x00534C90
-	void MoveXZReal(FlightBody_005367C0 *body, float dt);
-};
-// Matched body (submissions/match/005367C0.cpp). It stands above its caller: the original keeps a value in edx over the call.
+// It stands above its caller: the original keeps a value in edx over the call.
 #pragma code_seg(".text$005367C0")
-float cSC4Helicopter_005367C0::ComputeRotorDrag(FlightBody_005367C0 *body)
+float cSC4Helicopter::LiftCoeff(HELI_DATA *data)
 {
-	cS3DVector3 wind = -body->velocity;
+	cS3DVector3 wind = -data->movement.velocity;
 	float length = wind.Length();
 	if (length > 0.0f)
 		wind *= g_one_b09b34_005367C0 / length;
-	float facing = (wind[0] * rotor->up[0] + wind[1] * rotor->up[1] + wind[2] * rotor->up[2] + 1.0f) * 0.5f;
+	float facing = (wind[0] * control->up[0] + wind[1] * control->up[1] + wind[2] * control->up[2] + 1.0f) * 0.5f;
 	if (facing <= 0.45f)
 	{
 		float part = facing * 2.2222223f;
@@ -117,91 +50,91 @@ float cSC4Helicopter_005367C0::ComputeRotorDrag(FlightBody_005367C0 *body)
 }
 #pragma code_seg()
 #pragma code_seg(".text$00539000")
-void cSC4Helicopter_005367C0::MoveXZReal(FlightBody_005367C0 *body, float dt)
+void cSC4Helicopter::MoveXZReal(HELI_DATA *data, float elapsed)
 {
-	float oldSpeed = body->speed;
-	FlightParameters_005367C0 *parameters = body->parameters;
+	float oldSpeed = data->groundSpeed;
+	HELI_TYPE_DATA *type = data->type;
 	cS3DVector3 force(g_zero_b22898_005367C0);
-	if (body->state == 6)
+	if (data->state == 6)
 	{
-		body->stepX = 0.0f;
-		body->stepZ = 0.0f;
+		data->stepX = 0.0f;
+		data->stepZ = 0.0f;
 		return;
 	}
-	if (body->state == 5)
+	if (data->state == 5)
 		return;
-	cS3DVector3 forward = body->heading = heading;
-	Normalize_005367C0(body->heading[0], body->heading[1], body->heading[2]);
-	rotor->up = body->pose->rotation * cS3DVector3(0.0f, 1.0f, 0.0f);
-	Normalize_005367C0(rotor->up[0], rotor->up[1], rotor->up[2]);
-	float upY = rotor->up[1];
-	float upX = rotor->up[0];
-	float upZ = rotor->up[2];
-	if (body->mode == 1 && body->speed < 120.0f)
+	cS3DVector3 forward = data->direction = direction;
+	Normalize_005367C0(data->direction[0], data->direction[1], data->direction[2]);
+	control->up = data->nodes[1]->transform.rotation * cS3DVector3(0.0f, 1.0f, 0.0f);
+	Normalize_005367C0(control->up[0], control->up[1], control->up[2]);
+	float upY = control->up[1];
+	float upX = control->up[0];
+	float upZ = control->up[2];
+	if (data->engineRuns == 1 && data->groundSpeed < 120.0f)
 	{
-		float speedShare = body->speed * 0.008333334f;
+		float speedShare = data->groundSpeed * 0.008333334f;
 		float liftShare = speedShare * 0.65f + 0.35f;
-		rotor->force[1] = liftShare * (upY * rotor->lift);
-		rotor->force[0] = liftShare * (upX * rotor->lift);
-		rotor->force[2] = liftShare * (upZ * rotor->lift);
+		control->force[1] = liftShare * (upY * control->enginePower);
+		control->force[0] = liftShare * (upX * control->enginePower);
+		control->force[2] = liftShare * (upZ * control->enginePower);
 	}
 	else
 	{
-		rotor->force[1] = upY * rotor->lift;
-		rotor->force[0] = upX * rotor->lift;
-		rotor->force[2] = upZ * rotor->lift;
+		control->force[1] = upY * control->enginePower;
+		control->force[0] = upX * control->enginePower;
+		control->force[2] = upZ * control->enginePower;
 	}
-	rotor->force[0] += rotor->force[0] * ((float)fabs(forward[0]) * (1.0f - parameters->sideDamping));
-	rotor->force[2] += rotor->force[2] * ((float)fabs(forward[2]) * (1.0f - parameters->sideDamping));
-	rotor->force[1] -= body->mass * 32.0f;
-	float altitude = Max(0.0f, body->pose->position[1] - body->groundAltitude);
+	control->force[0] += control->force[0] * ((float)fabs(forward[0]) * (1.0f - type->sideDamping));
+	control->force[2] += control->force[2] * ((float)fabs(forward[2]) * (1.0f - type->sideDamping));
+	control->force[1] -= data->movement.mass * 32.0f;
+	float altitude = Max(0.0f, data->nodes[1]->position[1] - data->roofHeight);
 	if (altitude < 100.0f)
 	{
 		float groundEffect = (100.0f - altitude) * 0.01f;
-		rotor->force[1] += groundEffect * (body->mass * 8.0f);
+		control->force[1] += groundEffect * (data->movement.mass * 8.0f);
 	}
-	ComputeControlForce_005367C0(rotor->control, body, &force, body->speed);
-	force *= parameters->forceScale;
-	float drag = ComputeRotorDrag(body);
-	drag *= body->airSpeed * body->airSpeed * body->mass;
-	rotor->force[1] += upY * drag;
-	rotor->force[0] += upX * drag;
-	rotor->force[2] += upZ * drag;
-	Integrate_005367C0(&rotor->force, &body->mass, dt, &force, &body->airSpeed);
-	float directionX = body->velocity[0];
-	float directionZ = body->velocity[2];
-	body->speed = Length(directionX, directionZ);
-	if (body->speed > 0.0f)
+	Get3dDrag(control->throttle, data, &force, data->groundSpeed);
+	force *= type->dragFactor;
+	float drag = LiftCoeff(data);
+	drag *= data->airSpeed * data->airSpeed * data->movement.mass;
+	control->force[1] += upY * drag;
+	control->force[0] += upX * drag;
+	control->force[2] += upZ * drag;
+	Apply_Force(control->force, data->movement, elapsed, force, &data->airSpeed);
+	float directionX = data->movement.velocity[0];
+	float directionZ = data->movement.velocity[2];
+	data->groundSpeed = Length(directionX, directionZ);
+	if (data->groundSpeed > 0.0f)
 	{
 		float inverse = g_one_b09b34_005367C0 / Length(directionX, directionZ);
 		directionX *= inverse;
 		directionZ *= inverse;
 	}
-	if (body->slowTimer > 0)
+	if (data->slowTime > 0)
 	{
-		body->slowTimer = (int)((float)body->slowTimer - dt);
-		body->speed = body->cruiseSpeed * 0.125f;
+		data->slowTime = (int)((float)data->slowTime - elapsed);
+		data->groundSpeed = data->pitch * 0.125f;   // the program does read the pitch (+0x10c) here
 	}
-	body->acceleration = body->speed - oldSpeed;
-	body->forwardSpeed = (directionX * body->heading[0] + directionZ * body->heading[2]) * body->speed;
-	rotor->drag = body->forwardSpeed * 0.0002f;
-	rotor->drag = rotor->drag + (rotor->drag * body->forwardSpeed);
-	if (rotor->drag > 1.0f)
-		rotor->drag = 1.0f;
-	if (Length(body->velocity[0], body->velocity[1], body->velocity[2]) > parameters->maxSpeed)
-		ClampLength(body->velocity, parameters->maxSpeed);
-	body->stepX = dt * body->velocity[0];
-	body->stepZ = dt * body->velocity[2];
-	if (body->state == 0)
+	data->groundAcceleration = data->groundSpeed - oldSpeed;
+	data->movement.speed = (directionX * data->direction[0] + directionZ * data->direction[2]) * data->groundSpeed;
+	control->field_0x30 = data->movement.speed * 0.0002f;
+	control->field_0x30 = control->field_0x30 + (control->field_0x30 * data->movement.speed);
+	if (control->field_0x30 > 1.0f)
+		control->field_0x30 = 1.0f;
+	if (Length(data->movement.velocity[0], data->movement.velocity[1], data->movement.velocity[2]) > type->maxSpeed)
+		ClampLength(data->movement.velocity, type->maxSpeed);
+	data->stepX = elapsed * data->movement.velocity[0];
+	data->stepZ = elapsed * data->movement.velocity[2];
+	if (data->state == 0)
 	{
-		body->speed = 0.0f;
-		body->field_0x114 = 0.0f;
-		body->field_0x118 = 0.0f;
-		body->field_0x11c = 0.0f;
-		body->stepX = 0.0f;
-		body->stepZ = 0.0f;
+		data->groundSpeed = 0.0f;
+		data->field_0x114 = 0.0f;
+		data->field_0x118 = 0.0f;
+		data->field_0x11c = 0.0f;
+		data->stepX = 0.0f;
+		data->stepZ = 0.0f;
 	}
-	body->pose->position[2] += body->stepZ;
-	body->pose->position[0] += body->stepX;
+	data->nodes[1]->position[2] += data->stepZ;
+	data->nodes[1]->position[0] += data->stepX;
 }
 #pragma code_seg()

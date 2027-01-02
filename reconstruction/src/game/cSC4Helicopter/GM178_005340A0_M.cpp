@@ -1,135 +1,68 @@
-struct G178_D_005340A0 { char unknown_0x00[0xc]; void *m0C; char pad_0x10[0x60-0x10]; float *m60; };
-struct G178_V_005340A0 {
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78();
-	virtual void vfn_0x7c();
-	virtual void vfn_0x80();
-	virtual void vfn_0x84();
-	virtual void vfn_0x88();
-	virtual void vfn_0x8c();
-	virtual void vfn_0x90();
-	virtual void vfn_0x94();
-	virtual void vfn_0x98();
-	virtual void vfn_0x9c();
-	virtual void vfn_0xa0();
-	virtual void vfn_0xa4();
-	virtual void vfn_0xa8();
-	virtual void vfn_0xac();
-	virtual void vfn_0xb0();
-	virtual void vfn_0xb4();
-	virtual void vfn_0xb8();
-	virtual void vfn_0xbc();
-	virtual void vfn_0xc0();
-	virtual void vfn_0xc4();
-	virtual void vfn_0xc8();
-	virtual void vfn_0xcc();
-	virtual void vfn_0xd0();
-	virtual void vfn_0xd4();
-	virtual void vfn_0xd8();
-	virtual void vfn_0xdc();
-	virtual void vfn_0xe0();
-	virtual void vfn_0xe4();
-	virtual void vfn_0xe8();
-	virtual void vfn_0xec();
-	virtual void vfn_0xf0();
-	virtual void vfn_0xf4();
-	virtual void vfn_0xf8();
-	virtual void vfn_0xfc();
-	virtual void vfn_0x100();
-	virtual void vfn_0x104();
-	virtual void vfn_0x108();
-	virtual G178_D_005340A0 *M10C();
+#include "cSC4Helicopter.h"
+
+// the group of the automaton: its drive parameters, or the properties that they are loaded from
+struct G178_D_005340A0
+{
+	char pad_0x00[0xc];
+	void *properties;                             // +0x0c
+	char pad_0x10[0x50];
+	float *parameters;                            // +0x60
 };
 struct G178_Q_005340A0 { float *Get(); };
-struct G178_O_005340A0 {
-	char unknown_0x00[0xc]; float f0C;
-	char pad_0x10[0x14-0x10]; float f14;
-	char pad_0x18[0x1c-0x18]; float f1C; float f20; float f24;
-	char pad_0x28[0x5c-0x28]; float f5C; float f60; float f64; float f68; float f6C; float f70; float f74; float f78;
-};
-struct G178_C_005340A0 : G178_V_005340A0 {
-	void Load(G178_O_005340A0 *out);
-};
-extern const float DAT_00a81054, DAT_00a98f30, DAT_00a98f2c;
+extern const float DAT_00a81054;   // 0.0f, a value that is not set
+extern const float DAT_00a98f30;
+
+// The angles of the parameters are in radians.
 #pragma code_seg(".text$005340A0")
-void G178_C_005340A0::Load(G178_O_005340A0 *out)
+void cSC4Helicopter::LoadDriveParameters(HELI_TYPE_DATA *type)
 {
-	G178_D_005340A0 *d = M10C();
-	if (!d) return;
-	float *t = d->m60;
-	if (!t) {
-		if (!d->m0C) return;
-		t = ((G178_Q_005340A0 *)d->m0C)->Get();
-		if (!t) return;
+	G178_D_005340A0 *group = reinterpret_cast<G178_D_005340A0 *>(GetAutomataGroup());
+	if (!group) return;
+	float *values = group->parameters;
+	if (!values) {
+		if (!group->properties) return;
+		values = ((G178_Q_005340A0 *)group->properties)->Get();
+		if (!values) return;
 	}
-	float v;
-	v = t[0];
-	if (v == DAT_00a81054) v = out->f5C;
-	out->f5C = v;
-	v = t[1];
-	if (v == DAT_00a81054) v = out->f60;
-	out->f60 = v;
-	v = t[2];
-	if (v == DAT_00a81054) v = out->f64;
-	out->f64 = v;
-	v = t[3] * 1000.0f; v *= DAT_00a98f30;
-	if (v == DAT_00a81054) v = out->f68;
-	out->f68 = v;
-	v = t[4];
-	if (v == DAT_00a81054) v = out->f6C;
-	out->f6C = v;
-	v = t[5];
-	if (v == DAT_00a81054) v = out->f70;
-	out->f70 = v;
-	v = t[6] * 572.9578f;
-	if (v == DAT_00a81054) v = out->f0C;
-	out->f0C = v;
-	v = t[7] * 572.9578f;
-	if (v == DAT_00a81054) v = out->f24;
-	out->f24 = v;
-	v = t[8] * 572.9578f;
-	if (v == DAT_00a81054) v = out->f14;
-	out->f14 = v;
-	v = t[9] * 572.9578f;
-	if (v == DAT_00a81054) v = out->f1C;
-	out->f1C = v;
-	v = t[10] * 572.9578f;
-	if (v == DAT_00a81054) v = out->f20;
-	out->f20 = v;
-	v = t[11];
-	if (v == DAT_00a81054) v = out->f74;
-	out->f74 = v;
-	v = t[12];
-	if (v == DAT_00a81054) v = out->f78;
-	out->f78 = v;
+	float value;
+	value = values[0];
+	if (value == DAT_00a81054) value = type->mass;
+	type->mass = value;
+	value = values[1];
+	if (value == DAT_00a81054) value = type->power;
+	type->power = value;
+	value = values[2];
+	if (value == DAT_00a81054) value = type->sideDamping;
+	type->sideDamping = value;
+	value = values[3] * 1000.0f; value *= DAT_00a98f30;
+	if (value == DAT_00a81054) value = type->maxSpeed;
+	type->maxSpeed = value;
+	value = values[4];
+	if (value == DAT_00a81054) value = type->dragFactor;
+	type->dragFactor = value;
+	value = values[5];
+	if (value == DAT_00a81054) value = type->turnDrag;
+	type->turnDrag = value;
+	value = values[6] * 572.9578f;
+	if (value == DAT_00a81054) value = type->maxRoll;
+	type->maxRoll = value;
+	value = values[7] * 572.9578f;
+	if (value == DAT_00a81054) value = type->maxRollRate;
+	type->maxRollRate = value;
+	value = values[8] * 572.9578f;
+	if (value == DAT_00a81054) value = type->maxPitch;
+	type->maxPitch = value;
+	value = values[9] * 572.9578f;
+	if (value == DAT_00a81054) value = type->maxPitchRate;
+	type->maxPitchRate = value;
+	value = values[10] * 572.9578f;
+	if (value == DAT_00a81054) value = type->maxHeadingRate;
+	type->maxHeadingRate = value;
+	value = values[11];
+	if (value == DAT_00a81054) value = type->shownRoll;
+	type->shownRoll = value;
+	value = values[12];
+	if (value == DAT_00a81054) value = type->shownPitch;
+	type->shownPitch = value;
 }
 #pragma code_seg()

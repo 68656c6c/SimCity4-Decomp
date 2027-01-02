@@ -1,191 +1,104 @@
-// cSC4Helicopter_0053AC50: collisions of a flying helicopter with buildings and with the ground.
+// Collisions of a flying helicopter with buildings and with the ground.
 #include <algorithm>
 #include <list>
-#include <new>
 #include <math.h>
-#include <stddef.h>
-#include "cGZAllocatorServiceSTLAllocator.h"
 #pragma intrinsic(sqrt, fabs)
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cISC4AEMSEvents.h"
+#include "cISC4LotManager.h"
+#include "cISC4OccupantFilter.h"
+#include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
-#include "cS3DVector3.h"
 #include "cISC4Occupant.h"
+#include "cSC4Helicopter.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float DAT_00b22898_0053AC50;   // coordinate of a point that was not set yet
 
-// codegen-only: __forceinline on operator*=, operator- and Length; the binary has them expanded everywhere, plain inline calls them (tested).
+// codegen-only: __forceinline; the binary has it expanded everywhere.
 __forceinline float Dot(const cS3DVector3 &vector, const cS3DVector3 &other)
 { return vector.z * other.z + vector.y * other.y + vector.x * other.x; }
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0053AC50;
 
-class cISC4OccupantManager_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50(); virtual void vfn_0x14_0053AC50();
-	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50(); virtual void vfn_0x28_0053AC50(); virtual void vfn_0x2c_0053AC50();
-	virtual void vfn_0x30_0053AC50(); virtual void vfn_0x34_0053AC50(); virtual void vfn_0x38_0053AC50(); virtual void vfn_0x3c_0053AC50(); virtual void vfn_0x40_0053AC50(); virtual void vfn_0x44_0053AC50();
-	virtual void vfn_0x48_0053AC50(); virtual void vfn_0x4c_0053AC50(); virtual void vfn_0x50_0053AC50(); virtual void vfn_0x54_0053AC50(); virtual void vfn_0x58_0053AC50(); virtual void vfn_0x5c_0053AC50();
-	virtual void vfn_0x60_0053AC50(); virtual void vfn_0x64_0053AC50(); virtual void vfn_0x68_0053AC50(); virtual void vfn_0x6c_0053AC50(); virtual void vfn_0x70_0053AC50(); virtual void vfn_0x74_0053AC50();
-	virtual void vfn_0x78_0053AC50(); virtual void vfn_0x7c_0053AC50(); virtual void vfn_0x80_0053AC50(); virtual void vfn_0x84_0053AC50(); virtual void vfn_0x88_0053AC50(); virtual void vfn_0x8c_0053AC50();
-	virtual void GetOccupantsOfType(OccupantList_0053AC50 &list, const cS3DVector3 &minimum, const cS3DVector3 &maximum, int32_t type, int32_t flags);    // +0x90
-	virtual void GetOccupantsOfGroup(OccupantList_0053AC50 &list, const cS3DVector3 &minimum, const cS3DVector3 &maximum, uint32_t group, int32_t flags);  // +0x94
-	virtual void vfn_0x98_0053AC50(); virtual void vfn_0x9c_0053AC50(); virtual void vfn_0xa0_0053AC50(); virtual void vfn_0xa4_0053AC50(); virtual void vfn_0xa8_0053AC50(); virtual void vfn_0xac_0053AC50();
-	virtual void vfn_0xb0_0053AC50(); virtual void vfn_0xb4(); virtual void vfn_0xb8_0053AC50(); virtual void vfn_0xbc_0053AC50();
-	virtual void ReleaseOccupantList(OccupantList_0053AC50 &list);                                   // +0xc0
-};
-struct cISC4AutomataManager { char pad_0x000[0xa98]; int32_t occupantType; };
-class cISC4AudioSystem_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50();
-	virtual void StartSound(int32_t sound);                                              // +0x14
-	virtual void StopSound(int32_t sound);                                               // +0x18
-};
-class cISC4LotManager_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50();
-	virtual int32_t GetRegion(const cS3DVector3 &position);                              // +0x14
-};
-cISC4AudioSystem_0053AC50 *GetAudioSystem_0053AC50();         // 0x00602640
+struct cISC4AutomataManager { char pad_0x000[0xa98]; cISC4OccupantFilter *occupantFilter; };
+cISC4AEMSEvents *GetAudioSystem_0053AC50();         // 0x00602640
 
 extern cISTETerrain *gTerrain_0053AC50;              // 0xB43CF4
-extern cISC4OccupantManager_0053AC50 *gOccupantManager_0053AC50;   // 0xB43D0C
+extern cISC4OccupantManager *gOccupantManager_0053AC50;   // 0xB43D0C
 extern cISC4City *gCity_0053AC50;                    // 0xB43CEC
-extern cISC4LotManager_0053AC50 *gLotManager_0053AC50;      // 0xB43D08
+extern cISC4LotManager *gLotManager_0053AC50;      // 0xB43D08
 extern cRZRandomSuper gRandom_0053AC50;                   // 0xB21D78
 
-struct cHelicopterModel_0053AC50
-{
-	char pad_0x00[0x18];
-	cS3DVector3 position;       // +0x18, in model units (10/3 of a city unit)
-};
-struct cAutomatonState_0053AC50 { char pad_0x00[0x2c]; float timeLeft; };
-struct cHelicopterFlight_0053AC50
-{
-	int32_t pad_0x00;
-	int32_t state;              // +0x04
-	char pad_0x08[0x8c];
-	cHelicopterModel_0053AC50 *model;    // +0x94
-	char pad_0x98[0x38];
-	cS3DVector3 velocity;       // +0xd0
-	char pad_0xdc[0x20];
-	float rollRate;             // +0xfc
-	float pad_0x100;
-	float pitchRate;            // +0x104
-	float pad_0x108;
-	float yawRate;              // +0x10c
-};
-
-class cSC4AutomataOccupant_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50(); virtual void vfn_0x14_0053AC50();
-	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50();
-	virtual void GetBoundingBox(cS3DVector3 &minimum, cS3DVector3 &maximum);             // +0x28
-};
-class cSC4AircraftBase_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50(); virtual void vfn_0x14_0053AC50();
-	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50(); virtual void vfn_0x28_0053AC50(); virtual void vfn_0x2c_0053AC50();
-	virtual void vfn_0x30_0053AC50(); virtual void vfn_0x34_0053AC50(); virtual void vfn_0x38_0053AC50(); virtual void vfn_0x3c_0053AC50(); virtual void vfn_0x40_0053AC50(); virtual void vfn_0x44_0053AC50();
-	virtual void vfn_0x48_0053AC50(); virtual void vfn_0x4c_0053AC50(); virtual void vfn_0x50_0053AC50(); virtual void vfn_0x54_0053AC50(); virtual void vfn_0x58_0053AC50(); virtual void vfn_0x5c_0053AC50();
-	virtual void vfn_0x60_0053AC50(); virtual void vfn_0x64_0053AC50(); virtual void vfn_0x68_0053AC50(); virtual void vfn_0x6c_0053AC50(); virtual void vfn_0x70_0053AC50(); virtual void vfn_0x74_0053AC50();
-	virtual void vfn_0x78_0053AC50(); virtual void vfn_0x7c_0053AC50(); virtual void vfn_0x80_0053AC50(); virtual void vfn_0x84_0053AC50(); virtual void vfn_0x88_0053AC50(); virtual void vfn_0x8c_0053AC50();
-	virtual void vfn_0x90_0053AC50(); virtual void vfn_0x94_0053AC50(); virtual void vfn_0x98_0053AC50(); virtual void vfn_0x9c_0053AC50(); virtual void vfn_0xa0_0053AC50(); virtual void vfn_0xa4_0053AC50();
-	virtual void vfn_0xa8_0053AC50(); virtual void vfn_0xac_0053AC50(); virtual void vfn_0xb0_0053AC50(); virtual void vfn_0xb4(); virtual void vfn_0xb8_0053AC50(); virtual void vfn_0xbc_0053AC50();
-	virtual void vfn_0xc0_0053AC50(); virtual void vfn_0xc4_0053AC50(); virtual void vfn_0xc8_0053AC50(); virtual void vfn_0xcc_0053AC50(); virtual void vfn_0xd0_0053AC50(); virtual void vfn_0xd4_0053AC50();
-	virtual void vfn_0xd8_0053AC50(); virtual void vfn_0xdc_0053AC50(); virtual void vfn_0xe0_0053AC50();
-	virtual cAutomatonState_0053AC50 *FindState_0053AC50(int32_t state);                           // +0xe4
-};
-class cSC4Helicopter_0053AC50 : public cSC4AircraftBase_0053AC50, public cSC4AutomataOccupant_0053AC50
-{
-public:
-	float GetAltitude_0053AC50(const cS3DVector3 &position);   // 0x004FB0B0
-	void SetState_0053AC50(int32_t state);                     // 0x00533DC0
-	void DetectCollisions();
-
-	char pad_0x008[0x38];
-	cS3DVector3 mPosition;      // +0x40
-	char pad_0x04c[0x19c];
-	bool mSoundEnabled;         // +0x1e8
-	int32_t pad_0x1ec;
-	cS3DVector3 mHome;          // +0x1f0
-	char pad_0x1fc[0x58];
-	cHelicopterFlight_0053AC50 *mFlight; // +0x254
-};
-
 #pragma code_seg(".text$0053AC50")
-void cSC4Helicopter_0053AC50::DetectCollisions()
+void cSC4Helicopter::DetectCollisions()
 {
-	if (mFlight->state == 0)
+	if (heliData->state == 0)
 		return;
-	bool inCity = gTerrain_0053AC50->LocationIsInBounds(mPosition.x, mPosition.z);
+	bool inCity = gTerrain_0053AC50->LocationIsInBounds(position.x, position.z);
 	if (inCity)
 	{
 		cS3DVector3 minimum, maximum;
-		GetBoundingBox(minimum, maximum);
+		GetBoundingBox(&minimum, &maximum);
 		OccupantList_0053AC50 occupants;
-		gOccupantManager_0053AC50->GetOccupantsOfGroup(occupants, minimum, maximum, 0x278128a0, -1);
+		gOccupantManager_0053AC50->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &minimum.x, &maximum.x, 0x278128a0u, 0xffffffff);
 		if (occupants.empty())
 		{
-			int32_t occupantType = gCity_0053AC50->GetAircraftManager()->occupantType;
-			gOccupantManager_0053AC50->GetOccupantsOfType(occupants, minimum, maximum, occupantType, -1);
+			cISC4OccupantFilter *filter = gCity_0053AC50->GetAircraftManager()->occupantFilter;
+			gOccupantManager_0053AC50->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &minimum.x, &maximum.x, filter, 0xffffffff);
 			if (occupants.empty())
-				gOccupantManager_0053AC50->GetOccupantsOfGroup(occupants, minimum, maximum, 0xc772bf98, -1);
+				gOccupantManager_0053AC50->GetOccupantsByBBox(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants), &minimum.x, &maximum.x, 0xc772bf98u, 0xffffffff);
 		}
 		if (!occupants.empty())
 		{
-			if (mSoundEnabled && mFlight->state == 1)
+			if (isPlayerDriven && heliData->state == 1)
 			{
-				cISC4AudioSystem_0053AC50 *audio = GetAudioSystem_0053AC50();
-				audio->StopSound(7);
+				cISC4AEMSEvents *audio = GetAudioSystem_0053AC50();
+				audio->EndSound(7);
 				audio->StartSound(7);
 			}
 			cISC4Occupant *occupant = occupants.front();
-			cS3DVector3 center_0053AC50(DAT_00b22898_0053AC50, DAT_00b22898_0053AC50, DAT_00b22898_0053AC50);
-			occupant->GetPosition(&center_0053AC50);
+			cS3DVector3 center(DAT_00b22898_0053AC50, DAT_00b22898_0053AC50, DAT_00b22898_0053AC50);
+			occupant->GetPosition(&center);
 			cS3DVector3 boxMinimum, boxMaximum;
 			occupant->GetBoundingBox(&boxMinimum, &boxMaximum);
 
 			// Where the line from the occupant through the helicopter leaves the bounding box.
 			// The binary reads the position through its own pointer here ([ebp+4]) and through "this" further down.
-			const cS3DVector3 &position = mPosition;
+			const cS3DVector3 &place = position;
 			float scale = 100.0f;
 			cS3DVector3 hit;
-			hit.x = position.x - center_0053AC50.x;
-			hit.y = position.y - center_0053AC50.y;
-			hit.z = position.z - center_0053AC50.z;
+			hit.x = place.x - center.x;
+			hit.y = place.y - center.y;
+			hit.z = place.z - center.z;
 			hit *= scale;
-			if (hit.x > 0.0f && hit.x + center_0053AC50.x > boxMaximum.x)
+			if (hit.x > 0.0f && hit.x + center.x > boxMaximum.x)
 			{
-				scale = (boxMaximum.x - center_0053AC50.x) / hit.x;
+				scale = (boxMaximum.x - center.x) / hit.x;
 				hit *= scale;
 			}
-			if (hit.x < 0.0f && hit.x + center_0053AC50.x < boxMinimum.x)
+			if (hit.x < 0.0f && hit.x + center.x < boxMinimum.x)
 			{
-				scale = (boxMinimum.x - center_0053AC50.x) / hit.x;
+				scale = (boxMinimum.x - center.x) / hit.x;
 				hit *= scale;
 			}
-			if (hit.y > 0.0f && hit.y + center_0053AC50.y > boxMaximum.y)
+			if (hit.y > 0.0f && hit.y + center.y > boxMaximum.y)
 			{
-				scale = (boxMaximum.y - center_0053AC50.y) / hit.y;
+				scale = (boxMaximum.y - center.y) / hit.y;
 				hit *= scale;
 			}
-			if (hit.z > 0.0f && hit.z + center_0053AC50.z > boxMaximum.z)
+			if (hit.z > 0.0f && hit.z + center.z > boxMaximum.z)
 			{
-				scale = (boxMaximum.z - center_0053AC50.z) / hit.z;
+				scale = (boxMaximum.z - center.z) / hit.z;
 				hit *= scale;
 			}
-			if (hit.z < 0.0f && hit.z + center_0053AC50.z < boxMinimum.z)
+			if (hit.z < 0.0f && hit.z + center.z < boxMinimum.z)
 			{
-				scale = (boxMinimum.z - center_0053AC50.z) / hit.z;
+				scale = (boxMinimum.z - center.z) / hit.z;
 				hit *= scale;
 			}
-			hit += center_0053AC50;
+			hit += center;
 
 			// Normal of the box side nearest to that point.
 			cS3DVector3 normal(DAT_00b22898_0053AC50, DAT_00b22898_0053AC50, DAT_00b22898_0053AC50);
@@ -218,74 +131,74 @@ void cSC4Helicopter_0053AC50::DetectCollisions()
 			if (south < nearest)
 				normal = cS3DVector3(0.0f, 0.0f, 1.0f);
 
-			float impact = std::max(0.1f, Dot(-normal, mFlight->velocity));
+			float impact = std::max(0.1f, Dot(-normal, heliData->movement.velocity));
 			if (normal.y == 0.0f)
 			{
 				// against a wall: put the helicopter outside, spin it and push it away
-				if (fabs(hit.x - center_0053AC50.x) > fabs(mPosition.x - center_0053AC50.x))
-					mFlight->model->position.x = hit.x * (10.0f / 3.0f);
-				if (fabs(hit.z - center_0053AC50.z) > fabs(mPosition.z - center_0053AC50.z))
-					mFlight->model->position.z = hit.z * (10.0f / 3.0f);
+				if (fabs(hit.x - center.x) > fabs(position.x - center.x))
+					heliData->nodes[1]->position.x = hit.x * (10.0f / 3.0f);
+				if (fabs(hit.z - center.z) > fabs(position.z - center.z))
+					heliData->nodes[1]->position.z = hit.z * (10.0f / 3.0f);
 				bool fromLeft = true;
-				const cS3DVector3 &velocity = mFlight->velocity;
+				const cS3DVector3 &velocity = heliData->movement.velocity;
 				if (!(normal.x * velocity.z - normal.z * velocity.x > 0.0f))
 					fromLeft = false;
 				float spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
-				if (!(mFlight->yawRate > 0.0f))
+				if (!(heliData->pitch > 0.0f))
 					spin = -spin;
-				mFlight->yawRate += spin;
+				heliData->pitch += spin;
 				spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
 				if (!fromLeft)
 					spin = -spin;
-				mFlight->pitchRate += spin;
+				heliData->roll += spin;
 				spin = (float)(gRandom_0053AC50.RandomDoubleRangeUniform(0.0, impact) * 3.0);
 				if (fromLeft)
 					spin = -spin;
-				mFlight->rollRate += spin;
+				heliData->heading += spin;
 				scale = impact * 0.03f;
-				mFlight->velocity += normal * scale;
-				if (mFlight->velocity.y > 0.0f)
-					mFlight->velocity.y = 0.0f;
+				heliData->movement.velocity += normal * scale;
+				if (heliData->movement.velocity.y > 0.0f)
+					heliData->movement.velocity.y = 0.0f;
 			}
 			else
 			{
 				// on the roof
-				if (fabs(hit.y - center_0053AC50.y) > fabs(mPosition.y - center_0053AC50.y))
-					mFlight->model->position.y = hit.y * (10.0f / 3.0f);
-				mFlight->velocity.y = 0.0f;
-				int32_t state = mFlight->state;
+				if (fabs(hit.y - center.y) > fabs(position.y - center.y))
+					heliData->nodes[1]->position.y = hit.y * (10.0f / 3.0f);
+				heliData->movement.velocity.y = 0.0f;
+				int32_t state = heliData->state;
 				bool landing = state == 1;
 				if (state == 4)
 				{
-					cAutomatonState_0053AC50 *entry = FindState_0053AC50(0x10);
-					if (entry && entry->timeLeft < 0.0f)
+					tAutomataStatePlayerDrive *drive = static_cast<tAutomataStatePlayerDrive *>(FindState(0x10));
+					if (drive && drive->field_0x2c < 0.0f)
 					{
-						entry->timeLeft = 0.0f;
+						drive->field_0x2c = 0.0f;
 						landing = true;
 					}
 				}
-				if (landing && (mPosition - mHome).Length() < 8.0f)
-					SetState_0053AC50(0);
+				if (landing && (position - takeOffPosition).Length() < 8.0f)
+					SetHelicopterState(0);
 			}
-			mPosition = mFlight->model->position * 0.3f;
-			gOccupantManager_0053AC50->ReleaseOccupantList(occupants);
+			position = heliData->nodes[1]->position * 0.3f;
+			gOccupantManager_0053AC50->ReleaseOccupantList(reinterpret_cast<std::list<cISC4Occupant *> &>(occupants));
 		}
 	}
 
-	float altitude = GetAltitude_0053AC50(mPosition);
+	float altitude = GetAltitude(position);
 	float limit = altitude + 30.0f;
-	if (mPosition.y < limit)
+	if (position.y < limit)
 	{
-		cISC4LotManager_0053AC50 *regions = gLotManager_0053AC50;
-		int32_t region = inCity ? regions->GetRegion(mPosition) : 0;
-		if (region == regions->GetRegion(mHome))
+		cISC4LotManager *lots = gLotManager_0053AC50;
+		cISC4Lot *lot = inCity ? lots->GetLot(position) : 0;
+		if (lot == lots->GetLot(takeOffPosition))
 		{
 			limit = altitude + 2.0f;
-			if (!(mPosition.y < limit))
+			if (!(position.y < limit))
 				return;
 		}
-		mPosition[1] = limit;
-		mFlight->model->position[1] = limit * (10.0f / 3.0f);
+		position[1] = limit;
+		heliData->nodes[1]->position[1] = limit * (10.0f / 3.0f);
 	}
 }
 #pragma code_seg()

@@ -1,7 +1,14 @@
-struct G24S { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
- virtual void v7(int k); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual bool v18(); };
-struct G24Hc { char unknown_0x00[0x1e8]; int fld; bool Fa(G24S *s); bool Write(G24S *s); };
-void __cdecl G24Fb(G24S *s, int *f);
+#include "cIGZOStream.h"
+#include "cSC4Helicopter.h"
+
+cIGZOStream &operator<<(cIGZOStream &stream, const cS3DVector3 &vector);   // 0x005DA580
+
 #pragma code_seg(".text$005343C0")
-bool G24Hc::Write(G24S *s) { s->v7(1); if (Fa(s)) G24Fb(s, &fld); return !s->v18(); }
+bool cSC4Helicopter::Write(cIGZOStream &stream)
+{
+	stream.SetUint16(1);   // version
+	if (cSC4Aircraft::Write(stream))
+		stream << takeOffPosition;
+	return !stream.GetError();
+}
 #pragma code_seg()

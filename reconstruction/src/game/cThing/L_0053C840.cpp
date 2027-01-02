@@ -1,16 +1,8 @@
-#include "gzcom.h"
-
-struct cThing
-{
-    uint8_t pad0[0x270];
-    uint16_t value;
-
-    uint16_t GetValue();
-};
+#include "cSC4Helicopter.h"
 
 #pragma code_seg(".text$0053C840")
-uint16_t cThing::GetValue()
+uint16_t cSC4Helicopter::GetCallNumber() const
 {
-    return value;
+	return callNumber;
 }
 #pragma code_seg()
