@@ -5483,3 +5483,361 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	006AE170	C6AE_006AE170::Collect	C6AE_006AE170::GetStrikingStations	cSC4FireProtectionSimulator::GetStrikingStations	archive pair	likely	0.927	4.cf51.3
 2027-01-02	006AE410	G80X_006AE410::Compute	G80X_006AE410::ComputeGlobalMultiplier	cSC4FlammabilitySimulator::ComputeGlobalMultiplier	unique text or constant	likely	0.953	4.cf51.3
 2027-01-02	006AEE90	A1_Sim_006AEE90::FUN_006aee90	A1_Sim_006AEE90::ComputeTractRawFlammability	cSC4FlammabilitySimulator::ComputeTractRawFlammability	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0047B850	X_0047B850_005958E0::Equals	X_0047B850_005958E0::IsKeyIncluded	Class_00A8D440::IsKeyIncluded	interface header only	likely		4.cf51.3
+2027-01-02	005C11B0	FUN_005c11b0_005C11B0	CreateFontStyleFromSpecification	CreateFontStyleFromSpecification	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005C1FE0	G65C_005C1FE0::Close	G65C_005C1FE0::Shutdown	Class_00AA1408::Shutdown	interface header only	likely		4.cf51.3
+2027-01-02	005C62B0	Sup_005C62B0::FUN_005c62b0	Sup_005C62B0::GenerateInputEvent	cGZWinCommandSystemSupport::GenerateInputEvent	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005CCF20	cSC4ConstructionOccupant_005CCF20::PlaceProp	cSC4ConstructionOccupant_005CCF20::CreateAndPlaceProp	cSC4ConstructionOccupant::CreateAndPlaceProp	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005CE360	G91_005CE360::AddCrane	G91_005CE360::AttemptAddCrane	cSC4ConstructionOccupant::AttemptAddCrane	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	005CEC20	ConstructionOccupant_005D0890_005CEC20::FUN_005cec20_005D0890	ConstructionOccupant_005D0890_005CEC20::CreateSparks	cSC4ConstructionOccupant::CreateSparks	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	005D1780	G83_005D1780::QI	G83_005D1780::QueryInterface	cSC4COMSerializer::QueryInterface	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	005D1990	G97E_5D1990_005D1990::Get	G97E_5D1990_005D1990::GetSint16	cSC4DBSegmentIStream::GetSint16	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D1A20	G97E_5D1A20_005D1A20::Get	G97E_5D1A20_005D1A20::GetUint32	cSC4DBSegmentIStream::GetUint32	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D1B10	G97E_5D1B10_005D1B10::Get	G97E_5D1B10_005D1B10::GetGZStr	cSC4DBSegmentIStream::GetGZStr	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D1B80	G47O_005D1B80::Set	G47O_005D1B80::SetUserData	cSC4DBSegmentIStream::SetUserData	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D1CE0	P::F_005D1CE0	P::WriteVariant	cSC4DBSegmentOStream::WriteVariant	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	005D2170	G106F_005D2170::Flush	G106F_005D2170::Close	cSC4DBSegment::Close	interface header, the others name another slot	likely		4.cf51.3
+2027-01-02	005D2C70	T_5D2C70_005D2C70_005D2C70::GetText	T_5D2C70_005D2C70_005D2C70::GetRZCharStr	cSC4DBSegmentIStream::GetRZCharStr	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D3DE0	cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveObjects	cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveClassObjects	cSC4COMSerializer::SaveClassObjects	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	005D4CC0	G58_005D4CC0::Set	G58_005D4CC0::SetActiveDemandMin	cSC4Demand::SetActiveDemandMin	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D4CE0	cThing_005D4CE0::Set	cThing_005D4CE0::SetDemandCap	cSC4Demand::SetDemandCap	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D5A90	Fm5D_005D5A90::Fit	Fm5D_005D5A90::AdjustHeightToTerrain	cSC4FoundationModel::AdjustHeightToTerrain	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D5C70	G225_005D5C70::Setup	G225_005D5C70::SetupTextures	cSC4FoundationModel::SetupTextures	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	005D6580	FUN_005d6580_005D6580	RayIntersectsBoundingBox	SC4GeometryUtilities::RayIntersectsBoundingBox	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D6EA0	FUN_005d6ea0	GetNormalToTriangle	SC4GeometryUtilities::GetNormalToTriangle	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D7360	K4_005d7360	RayIntersectsPlane	SC4GeometryUtilities::RayIntersectsPlane	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D7420	FUN_005d7420_005D7420	RaysIntersect2D	SC4GeometryUtilities::RaysIntersect2D	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D74D0	FUN_005d74d0_005D74D0	LinesIntersect2D	SC4GeometryUtilities::LinesIntersect2D	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D7660	G22Len	LengthOfLine	SC4GeometryUtilities::LengthOfLine	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D77A0	G409_005D77A0_005D77A0	RotatePoint2D	SC4GeometryUtilities::RotatePoint2D	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D8150	cSC4GlyphTextureManager_005D8150::CreateStringTexture	cSC4GlyphTextureManager_005D8150::GetCachedStringTexture	cSC4GlyphTextureManager::GetCachedStringTexture	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005D9370	cTickRateFilter_005D9370::Update	cTickRateFilter_005D9370::Tick	cSC4LimitTimerCalibrator::Tick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D96C0	G158F_005D96C0	SC4ReadGZSerializable	SC4ReadGZSerializable	similar body	likely	0.946	4.cf51.3
+2027-01-02	005D9730	F_005D9730	SC4ReadGZSerializable	SC4ReadGZSerializable	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D97A0	G156_005D97A0	SC4ReadGZPersistRef	SC4ReadGZPersistRef	similar body	likely	0.946	4.cf51.3
+2027-01-02	005D9820	F_005D9820	SC4ReadGZPersistRef	SC4ReadGZPersistRef	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D9940	G126Fn_005D9940	SC4WriteGZPersistRef	SC4WriteGZPersistRef	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005D99A0	G172W_005D99A0_005D99A0	SC4WriteGZSerializable	SC4WriteGZSerializable	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DAA80	S3DTransformLegacySave_153	S3DTransformLegacySave	S3DTransformLegacySave	similar body	likely	0.946	4.cf51.3
+2027-01-02	005DBC10	G75_005DBC10	SC4CloseSaveGame	SC4CloseSaveGame	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBC40	FUN_005dbc40	SC4ReadBinaryRecord	SC4ReadBinaryRecord	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBD40	G96Serial_005DBD40	SC4CreateCitySerialNumber	SC4CreateCitySerialNumber	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBDC0	F005DBDC0_118	SC4ReadBinaryRecord	SC4ReadBinaryRecord	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBE20	FUN_005dbe20_005DBE20	SC4ReadStringRecord	SC4ReadStringRecord	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBF30	FUN_005dbf30_005DBF30	SC4ReadAppLoadSaveVersion	SC4ReadAppLoadSaveVersion	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBFA0	FUN_005dbfa0_005DBFA0	SC4WriteAppLoadSaveVersion	SC4WriteAppLoadSaveVersion	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DBFE0	G167F_5DBFE0	SC4OpenSaveGame	SC4OpenSaveGame	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DC1A0	F005DC1A0	SC4WriteRegionalCity	SC4WriteRegionalCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DC220	SC4LoadRegionalCity_005DC220	SC4ReadRegionalCity	SC4ReadRegionalCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DC790	F005DC790_005DC790	SC4CreateSavePathForCity	SC4CreateSavePathForCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DC910	GM23F	SC4ReadCityRegionViewThumbnailBitmapFile	SC4ReadCityRegionViewThumbnailBitmapFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DD480	ReadRegionPictures_005DD480	SC4ReadCityRegionViewThumbnails	SC4ReadCityRegionViewThumbnails	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DDA40	FUN_005dda40	SC4ReadCityRegionViewThumbnails	SC4ReadCityRegionViewThumbnails	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DDA90	FUN_005dda90	SC4WriteCityRegionViewThumbnails	SC4WriteCityRegionViewThumbnails	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DEB00	I2::QI	I2::QueryInterface	cSC4CellTextureModel::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DED90	G133_005DED90Sec_005DED90::SetAll00	G133_005DED90Sec_005DED90::SetAllFlags	cSC4LotBaseTextureOccupant::SetAllFlags	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DF310	C111_005DF310_005DF310::Cov	C111_005DF310_005DF310::IsCellCovered	cSC4LotBaseTextureOccupant::IsCellCovered	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005DF820	G112_005DF820_005DF820::Update	G112_005DF820_005DF820::UpdateVertexAltitudes	cSC4LotBaseTextureOccupant::UpdateVertexAltitudes	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005DF9A0	G93Cell_005DF9A0::Upd	G93Cell_005DF9A0::UpdateTextures	cSC4CellTextureModel::UpdateTextures	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E0200	TS_005E0200_005E0200::FUN_005e0200	TS_005E0200_005E0200::Draw	cSC4CellTextureModel::Draw	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E0640	cThing_005E0640::SetByte	cThing_005E0640::SetUsage	cSC4LotBaseTextureOccupant::SetUsage	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E1200	G11G1::QI	G11G1::QueryInterface	cSC4LotRetainingWallModel::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E1520	FUN_005e1520_005E1520	SetupVerticesFromBBoxAndWallEdge	cSC4LotRetainingWallModel::SetupVerticesFromBBoxAndWallEdge	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E1710	Zm79_005E1710::Set	Zm79_005E1710::DoZoomChange	cSC4LotRetainingWallModel::DoZoomChange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E2A80	G97_005E2A80::Shut	G97_005E2A80::Shutdown	cSC4LotRetainingWallOccupant::Shutdown	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E2CE0	FUN_005e2ce0	GetLotWallEdgeFlags	cSC4LotRetainingWallOccupant::GetLotWallEdgeFlags	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E2ED0	G83_005E2ED0	GetRetainingWallType	cSC4LotRetainingWallOccupant::GetRetainingWallType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E2FC0	FUN_005e2fc0_005E2FC0	FindRetainingWallModel	cSC4LotRetainingWallOccupant::FindRetainingWallModel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E3070	AddRetainingWallOccupant833f_005E3070	AddRetainingWallOccupant	cSC4LotRetainingWallOccupant::AddRetainingWallOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E3750	G5E_Update	AddRetainingWallModels	cSC4LotRetainingWallOccupant::AddRetainingWallModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E37F0	A1_Update_005E37F0	UpdateRetainingWalls	cSC4LotRetainingWallOccupant::UpdateRetainingWalls	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E3960	G225_005E3960	UpdateSurroundingRetainingWalls	cSC4LotRetainingWallOccupant::UpdateSurroundingRetainingWalls	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E7A60	G102Z_005E7A60::FindEffect	G102Z_005E7A60::FindRegEffect	cSC4ModelRegEffects::FindRegEffect	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	005E8810	cSC4ModelRegEffects_005E8810::AddEffect	cSC4ModelRegEffects_005E8810::AddRegEffect	cSC4ModelRegEffects::AddRegEffect	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	005E8A20	G31X::a5E8A20	G31X::GetPosition	cSC4Occupant::GetPosition	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E8A40	G32::F5E8A40	G32::GetBoundingBox	cSC4Occupant::GetBoundingBox	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E8BE0	B5E8BE0::Get	B5E8BE0::GetFlags	cSC4Occupant::GetFlags	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E8F70	F_005E8F70_005E8F70	IsOccupantGroup	cSC4Occupant::IsOccupantGroup	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005E91C0	G128O_005E91C0::Get	G128O_005E91C0::GetOrCreatePlaceableObject	cSC4Occupant::GetOrCreatePlaceableObject	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005E9CA0	FUN_005e9ca0_005E9CA0	SC4GetOccupantViewLevel	SC4GetOccupantViewLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005EBC50	cThing_005EBC50::GetBit1	cThing_005EBC50::IsVisible	cSC43DPlaceableObject::IsVisible	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005EBCC0	cThing_005EBCC0::Inc	cThing_005EBCC0::AddRef	cSC43DPlaceableObject::AddRef	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005EBD50	cThing_005EBD50::Get	cThing_005EBD50::GetZoomLevelsCreatedFor	cSC43DPlaceableObject::GetZoomLevelsCreatedFor	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005EBD80	cThing_005EBD80::Get	cThing_005EBD80::GetRotationsCreatedFor	cSC43DPlaceableObject::GetRotationsCreatedFor	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005EC240	E5Obj_005EC240::Reset	E5Obj_005EC240::RemoveAll	cSC43DPlaceableObject::RemoveAll	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005ED170	G179_C_005ED170::Set	G179_C_005ED170::PlaceInRenderer	cSC4PropOccupant::PlaceInRenderer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005ED7E0	C_5ED7E0_005ED7E0::Set	C_5ED7E0_005ED7E0::SetDecalTexture	cSC4PropOccupantTerrainDecal::SetDecalTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005EDE60	G102A_005EDE60::Activate	G102A_005EDE60::ActivateController	cSC4PropOccupantAutomataController::ActivateController	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005EF2E0	G144_005EF2E0_005EF2E0_005EF2E0	GetPropTypeIndex	GetPropTypeIndex	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F0530	G29E::Set	G29E::SetState	cSC4PropOccupantAutomataController::SetState	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F06F0	G186E_005F06F0_005F06F0::SetType	G186E_005F06F0_005F06F0::SetControllerTemplate	cSC4PropOccupantAutomataController::SetControllerTemplate	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F0780	G186E_005F0780_005F0780::SetType	G186E_005F0780_005F0780::SetEffectType	cSC4PropOccupantVisualEffect::SetEffectType	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-02	005F0C50	G95_005F0C50::Tick	G95_005F0C50::DoAnimationTick	cSC4PylonOccupant::DoAnimationTick	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F0D30	G47O_005F0D30::Set	G47O_005F0D30::SetSourceOccupant	cSC4PylonOccupant::SetSourceOccupant	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F1160	G46W_005F1160::Set	G46W_005F1160::SetPylonOwner	cSC4PylonOccupant::SetPylonOwner	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F12D0	Pyl_005F12D0::Build	Pyl_005F12D0::BuildMySimTexture	cSC4PylonOccupant::BuildMySimTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F1610	Py981m::Rebuild	Py981m::RebuildCurrentTexture	cSC4PylonOccupant::RebuildCurrentTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F1A40	cThing_005F1A40::GetField	cThing_005F1A40::GetCallNumber	cSC4PylonOccupant::GetCallNumber	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F1A50	cThing_005F1A50::SetByte	cThing_005F1A50::SetDragState	cSC4PylonOccupant::SetDragState	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005F4760	G119_C_005F4760::Get	G119_C_005F4760::GetResponseCurveData	cSC4ResponseCurve::GetResponseCurveData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F4E90	Occ_005F4E90::SetPos	Occ_005F4E90::SetPosition	cSC4SignpostOccupant::SetPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F5200	FUN_005f5200	Draw	cSC4SignpostOccupant::Draw	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F7B10	G43F::Set	G43F::SetTextHeight	cSC4TextDecalOccupant::SetTextHeight	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F7C80	G149Decal_005F7C80::Update	G149Decal_005F7C80::UpdateOverlayManager	cSC4TextDecalOccupant::UpdateOverlayManager	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F88D0	G147Lim_005F88D0	SC4LimitStringLength	SC4LimitStringLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F8970	G150F_005F8970	SC4LimitStringLength	SC4LimitStringLength	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F8BB0	FUN_005f8bb0	SC4GetResourceIDFromString	SC4GetResourceIDFromString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F8D40	FUN_005f8d40	SC4DisplayResourceError	SC4DisplayResourceError	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	005F9090	F005F9090	SC4GetPopupModalDialogsEnabled	SC4GetPopupModalDialogsEnabled	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F91C0	FUN_005f91c0	SC4GamePause	SC4GamePause	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9390	F86_005F9390	SC4CreateWindowFromScript	SC4CreateWindowFromScript	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9480	G92M_005F9480	SC4CreateWindowFromScript	SC4CreateWindowFromScript	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9510	G144_005F9510	SC4TakeSnapshot	SC4TakeSnapshot	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9670	FUN_005f9670	SC4GetResourceAsFile	SC4GetResourceAsFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F98C0	FUN_005f98c0	SC4PostMessage2	SC4PostMessage2	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F98F0	FUN_005f98f0	SC4SendMessage2	SC4SendMessage2	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9A20	G146F_005F9A20	SC4SendProgressMessage	SC4SendProgressMessage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9BF0	FUN_005f9bf0	SC4SanitizeFileName	SC4SanitizeFileName	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005F9F10	FUN_005f9f10_005F9F10	SC4DoPopupStringListMenu	SC4DoPopupStringListMenu	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FB2D0	G130H_005FB2D0::Show_005FB2D0	G130H_005FB2D0::ShowEffect	cSC4LocalGridHelper::ShowEffect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FB6A0	G88F_005FB6A0	GetField	SCLuaHelp::GetField	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FBE40	G994_ReadTableAsArray_005FBE40	ReadTableAsArray	SCLuaHelp::ReadTableAsArray	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FBF50	FUN_005fbf50_005FBF50	LoadResourceScript	SCLuaHelp::LoadResourceScript	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FC100	F_005FC100_005FC100	ReadTableAsArray	SCLuaHelp::ReadTableAsArray	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FC510	FUN_005fc510_005FC510	UpdateResourcesFromDirectory	SCLuaHelp::UpdateResourcesFromDirectory	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FCFF0	cThing_005FCFF0::Inc	cThing_005FCFF0::AddRef	cSCProperty::AddRef	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	005FD080	G231M0_005FD080_005FD080::QI	G231M0_005FD080_005FD080::QueryInterface	cSCResProperty::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	005FD7F0	G56D_005FD7F0::F005FD7F0	G56D_005FD7F0::SetPropertyValue	cSCProperty::SetPropertyValue	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	005FD870	FUN_005fd870	Write	cSCProperty::Write	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	005FD8B0	FUN_005fd8b0	Read	cSCProperty::Read	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	005FD920	cSCResProperty_005FD920::GetVariant	cSCResProperty_005FD920::GetPropertyValue	cSCResProperty::GetPropertyValue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	005FFE90	G29A_005ffe90::Rel	G29A_005ffe90::Release	cSCStringDetokenizer::Release	archive pair	likely	0.927	4.cf51.3
+2027-01-02	005FFEC0	cThing_005FFEC0::SetByte	cThing_005FFEC0::SetHTMLCleanMode	cSCStringDetokenizer::SetHTMLCleanMode	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00600640	EscapeXml_600640_00600640	MakeHTMLClean	cSCStringDetokenizer::MakeHTMLClean	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00601AA0	C_1AA0_00601AA0::Set	C_1AA0_00601AA0::SetTokenReplacementValue	cSCStringDetokenizer::SetTokenReplacementValue	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00601B80	G1724_00601B80_00601B80::Set	G1724_00601B80_00601B80::SetTokenReplacementMethod	cSCStringDetokenizer::SetTokenReplacementMethod	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00602160	G17_602160	TerrainView	SL::TerrainView	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00602180	UpdateEffectsMgr_00602180	ViewManager	SL::ViewManager	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00602230	F00602230	DataDirectory	SL::DataDirectory	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00602600	G19A	ATM	SL::ATM	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00602640	G19B	AEMS	SL::AEMS	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00602680	F00602680	NetworkManager	SL::NetworkManager	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603040	FUN_00603040_00603040	SC4LoadString	SC4LoadString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603220	G88F_00603220	SC4LoadExemplarString	SC4LoadExemplarString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603270	GetLocalizedString_00603270	SC4LoadExemplarString	SC4LoadExemplarString	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603630	G28R00603630::Rel	G28R00603630::Release	cSLWinLocationSaver::Release	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00603A20	G113S_00603A20::Get	G113S_00603A20::GetWindowRestoreLocation	cSLWinLocationSaver::GetWindowRestoreLocation	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	00603D70	S111_00603D70::Set	S111_00603D70::SaveWindowLocation	cSLWinLocationSaver::SaveWindowLocation	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00603DD0	G14Bit	Bit1_PixelTest	Bit1_PixelTest	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603E00	gm66_00603E00	Bit1_Clear	Bit1_Clear	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00603E20	G90F_00603E20	Bit1_Xor	Bit1_Xor	similar body	likely	0.946	4.cf51.3
+2027-01-02	006046D0	FUN_006046d0_006046D0	SetupTexture	nsTexUtil::SetupTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00604920	TextureResourceToGZBuffer1_00604920	TextureResourceToGZBuffer	nsTexUtil::TextureResourceToGZBuffer	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00762680	G269Q_00762680::SetIcon	G269Q_00762680::SetKnobImage	cGZWinKnob::SetKnobImage	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	00762830	G149Knob_00762830::Paint	G149Knob_00762830::GZPaint	cGZWinKnob::GZPaint	archive pair	likely	0.927	4.cf51.3
+2027-01-02	00762A40	FUN_00762a40	SetMinValue	cGZWinKnob::SetMinValue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	00762CD0	G92X_00762CD0::End	G92X_00762CD0::EndDialog	cSC4AdvisorPopupTracker::EndDialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00763EE0	C76::DoMessage	C76::DoWinProcMessage	cSC4BudgetUIExpenseWinProc::DoWinProcMessage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00764700	BWin11::DoMessage	BWin11::DoWinProcMessage	cSC4BudgetUIIncomeWinProc::DoWinProcMessage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00766E10	FUN_00766e10	Init	cSC4BudgetUIWinProc::Init	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007680D0	G94W_007680D0::Remove	G94W_007680D0::RemoveTaxesWindow	cSC4BudgetUIWinProc::RemoveTaxesWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00768130	Bud::DisplayTaxes	Bud::DisplayTaxesWindow	cSC4BudgetUIWinProc::DisplayTaxesWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00768460	cSC4BudgetUIWinProc::FUN_00768460	cSC4BudgetUIWinProc::DoSubBudgetWindow	cSC4BudgetUIWinProc::DoSubBudgetWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007695F0	G139V_007695F0::F007695F0	G139V_007695F0::Shutdown	cSC4BuildingSelectWinProc::Shutdown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00769B30	Proc_00769B30::Show	Proc_00769B30::ShowWindow	cSC4BuildingSelectWinProc::ShowWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0076A530	Self76::FUN_0076a530	Self76::ValidateCityAndMayorNames	cSC4EstablishCityWinProc::ValidateCityAndMayorNames	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0076A7E0	G92X_0076A7E0::Init	G92X_0076A7E0::InitDialog	cSC4EstablishCityWinProc::InitDialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0076AAA0	cThing_0076AAA0::Reset	cThing_0076AAA0::Shutdown	cSC4GamePreferencesWinProc::Shutdown	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	0076AAB0	FUN_0076aab0	EndDialog	cSC4GamePreferencesWinProc::EndDialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0076E830	G170U_H_0076E830::F0076E830	G170U_H_0076E830::AddSim	cSC4MySimWinProc::AddSim	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00770420	Proc::Show	Proc::ShowChooseTransportDialog	cSC4MySimWinProc::ShowChooseTransportDialog	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00771660	SimWin_00771660::Run	SimWin_00771660::SetMySimModeWindow	cSC4MySimWinProc::SetMySimModeWindow	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00771940	G145_00771940::SetCurrent	G145_00771940::SetCurrentSim	cSC4MySimWinProc::SetCurrentSim	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00771B40	G91_00771B40::Boot	G91_00771B40::BootSim	cSC4MySimWinProc::BootSim	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007723F0	G123_D_007723F0::QI	G123_D_007723F0::QueryInterface	cSC4GraphsViewWinProc::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00772EE0	C_G772_00772EE0::Purge	C_G772_00772EE0::RemoveInactive	cSC4NewsTickerWinProc::RemoveInactive	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	007751A0	Pick_007751A0::Setup	Pick_007751A0::SetupPickSims	cSC4PickSimWinProc::SetupPickSims	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007755A0	S4Proc::FUN_007755a0	S4Proc::MoveIn	cSC4PickSimWinProc::MoveIn	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00778060	FUN_00778060	GZOnOK	cSC4LoadRegionDialog::GZOnOK	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	00778390	FUN_00778390	EnableControls	cSC4NewRegionDialog::EnableControls	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00778420	FUN_00778420	GZOnAttach	cSC4DeleteRegionDialog::GZOnAttach	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	00778810	T778_00778810::FUN_00778810	T778_00778810::GZOnAttach	cSC4LoadRegionDialog::GZOnAttach	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	00778D80	G150F_00778D80	SC4DisplayImportCityDialog	SC4DisplayImportCityDialog	similar body	likely	0.946	4.cf51.3
+2027-01-02	00778E20	Dlg_00778E20::FUN_00778e20	Dlg_00778E20::AddCitiesToList	cSC4ImportCityDialog::AddCitiesToList	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007794E0	G232A_007794E0::Add	G232A_007794E0::add_slider	cSC4SubBudgetWindow::add_slider	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00779850	G147Fn_00779850	end_dialog	cSC4SubBudgetWindow::end_dialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00779B80	AddFixedText_779	add_fixed_text	cSC4SubBudgetWindow::add_fixed_text	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00779E50	SB::FUN_00779e50	SB::CreateSubBudgetWindow	cSC4SubBudgetWindow::CreateSubBudgetWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077A1A0	cSC4SubBudgetWindow_0077A1A0::Shutdown	cSC4SubBudgetWindow_0077A1A0::DestroySubBudgetWindow	cSC4SubBudgetWindow::DestroySubBudgetWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077A250	FUN_0077a250	add_Bitmap	cSC4SubBudgetWindow::add_Bitmap	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077A390	gm1336_F77A390	GetBudgetSegment	cSC4SubBudgetWindow::GetBudgetSegment	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077B7B0	AddImageButton_7B0_0077B7B0	add_image_button1	cSC4SubBudgetWindow::add_image_button1	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0077C5E0	G179_C_0077C5E0::Restore	G179_C_0077C5E0::RestoreStartSettings	cSC4SubBudgetWindow::RestoreStartSettings	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007876B0	cSC4SubBudgetWindow::initValues	cSC4SubBudgetWindow::on_init	cSC4SubBudgetWindow::on_init	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0078C230	G171_T_0078C230::Shut	G171_T_0078C230::Shutdown	cSC4TimeDisplayMiniWindowWinProc::Shutdown	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0078CB40	G155_0078CB40	LoadAllExemplarDataCallback	cSC4TipOfTheDayWinProc::LoadAllExemplarDataCallback	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078CC70	G156_0078CC70	LoadAllExemplarData	cSC4TipOfTheDayWinProc::LoadAllExemplarData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078D140	HandleUrl_0078D140	DoURL	cSC4HTMLLinkHandler::DoURL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078D720	G150F_0078D720_0078D720	GetChildWindowForCursorPosRecursive	nSC4UI::GetChildWindowForCursorPosRecursive	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078DAC0	G18Clr	ClearAcceptFocusFlagRecursive	nSC4UI::ClearAcceptFocusFlagRecursive	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078E2F0	GenericNotificationDialog_0078E2F0	DoScriptedModalDialog	nSC4UI::DoScriptedModalDialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078E610	FUN_0078e610_0078E610	AlignWindowSetToWindow	nSC4UI::AlignWindowSetToWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078E990	G24GetWindowChildrenSet	GetWindowChildrenSet	nSC4UI::GetWindowChildrenSet	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078EC90	CreateCatalogItem	CreateCatalogItemFromExemplar	nSC4UI::CreateCatalogItemFromExemplar	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0078F100	A7_CreateCatalogView_0078F100	CreateCatalogView	nSC4UI::CreateCatalogView	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007913A0	G196W_007913A0::Run	G196W_007913A0::DoModalWin	cSC4VideoPreferencesWinProc::DoModalWin	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00793DA0	Q79_00793DA0::Add	Q79_00793DA0::AddEntry	cSC4WinAdviceList::AddEntry	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00793FF0	G1264Q_00793FF0::SetIcon	G1264Q_00793FF0::SetImage	cSC4WinAlertBorder::SetImage	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	00794260	G76W_00794260_00794260::Set	G76W_00794260_00794260::SetResizingAndMoving	cSC4WinResizableOutline::SetResizingAndMoving	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007954F0	FUN_007954f0_007954F0	ReadPreferences	cSC4WinAnimationRecorder::ReadPreferences	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00795A00	cSC4WinAnimationRecorder_00795A00::SaveSettings	cSC4WinAnimationRecorder_00795A00::WritePreferences	cSC4WinAnimationRecorder::WritePreferences	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00797200	G133_00797200Self_00797200::Final	G133_00797200Self_00797200::WriteOutFinalBitmaps	cSC4WinAnimationRecorder::WriteOutFinalBitmaps	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00797F80	G82_00797F80::Set	G82_00797F80::SetTitle	cSC4WinCalloutBox::SetTitle	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	007982C0	G152W_007982C0::SetImg	G152W_007982C0::SetBackgroundImage	cSC4WinCalloutBox::SetBackgroundImage	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007983E0	G117N_007983E0::SetStyle	G117N_007983E0::SetTextFontStyle	cSC4WinCalloutBox::SetTextFontStyle	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007984D0	FUN_007984d0	SetIconMeter	cSC4WinCalloutBox::SetIconMeter	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007985F0	G76W_007985F0::Set	G76W_007985F0::SetPointOfInterest	cSC4WinCalloutBox::SetPointOfInterest	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	00798630	G89G_D_00798630::Set	G89G_D_00798630::SetAvoidanceRect	cSC4WinCalloutBox::SetAvoidanceRect	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	007986A0	G90W_007986A0::SetRect	G90W_007986A0::SetConstraintRect	cSC4WinCalloutBox::SetConstraintRect	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-02	0079A1E0	W_G1747_0079A1E0::On	W_G1747_0079A1E0::GZOnMouseUpL	cSC4WinTertiaryMenuFrame::GZOnMouseUpL	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0079A940	cMenuWindow_0079A940::OnMouseUp	cMenuWindow_0079A940::GZOnMouseUpL	cSC4WinCatalogView::GZOnMouseUpL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0079B740	cThing_0079B740::Set	cThing_0079B740::SetEnabled	cSC4CatalogItem::SetEnabled	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0079BB70	S131_0079BB70::Play	S131_0079BB70::PlaySoundA	cSC4CheatCodeEntryDialog::PlaySoundA	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0079DE70	G14Mv::Show	G14Mv::ShowLargeWindow	cSC4WinMapView::ShowLargeWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0079F7F0	MsgFilter79_0079F7F0::Test	MsgFilter79_0079F7F0::IsOccupantIncluded	cSC4ComplexViewOccupantFilter::IsOccupantIncluded	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-02	007A17B0	A1View_007A17B0::FUN_007a17b0	A1View_007A17B0::HookUpdateMessages	cSC4WinMapView::HookUpdateMessages	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007A49B0	cSC4WinMapView_007A49B0::SetMapView	cSC4WinMapView_007A49B0::SetDataView	cSC4WinMapView::SetDataView	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007A6580	FUN_007a6580	GZCOM_cSC4WinMiniMapCLSID	GZCOM_cSC4WinMiniMapCLSID	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007A6BD0	Downsample4x4_007A6BD0	Downsample16	anon::Downsample16	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007A7080	G47O_007A7080::Set	G47O_007A7080::SetOverlay	cSC4WinMiniMap::SetOverlay	archive pair	likely	0.927	4.cf51.3
+2027-01-02	007A7140	G147T_007A7140::Hook	G147T_007A7140::HookOccupantMessages	cSC4WinMiniMap::HookOccupantMessages	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007A71A0	G137Mini_007A71A0::Unhook	G137Mini_007A71A0::UnhookOccupantMessages	cSC4WinMiniMap::UnhookOccupantMessages	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007A7970	F111_007A7970::Inc	F111_007A7970::IsOccupantIncluded	cSC4SurfaceNetworkOccupantFilter::IsOccupantIncluded	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007A9240	G155_007A9240::QI	G155_007A9240::QueryInterface	cSC4WinRCI::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007A98E0	G128C_007A98E0::Init	G128C_007A98E0::InitCloud	cSC4WinRegionClouds::InitCloud	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AA3B0	G32::F7AA3B0	G32::GetAltitude	cSC4RegionalTerrainMap::GetAltitude	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-02	007AA500	FUN_007aa500	GetSeaLevel	cSC4RegionalTerrainMap::GetSeaLevel	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	007AA520	FUN_007aa520_b	Init	cSC4WinRegionScroll::Init	both Mac pairings and header	certain		4.cf51.3
+2027-01-02	007AB520	G1305H_7AB520::Set	G1305H_7AB520::Init	cSC4WinRegion3DView::Init	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	007ABDF0	cSC4WinRegionScreen_007ABDF0::ShowTab	cSC4WinRegionScreen_007ABDF0::ShowPanel	cSC4WinRegionScreen::ShowPanel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AC110	G95_007AC110::Restore	G95_007AC110::RestoreSignposts	cSC4WinRegionScreen::RestoreSignposts	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AC1A0	G171_T_007AC1A0::Upd	G171_T_007AC1A0::UpdateRendererPosition	cSC4WinRegionScreen::UpdateRendererPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AC270	Go_007AC270_007AC270	SetUserPreferencesToCurrentRegion	cSC4WinRegionScreen::SetUserPreferencesToCurrentRegion	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AC2D0	G146W_007AC2D0::Save	G146W_007AC2D0::SetUserPreferencesToCurrentPosition	cSC4WinRegionScreen::SetUserPreferencesToCurrentPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AC380	FUN_007ac380	ShutdownApplicationServices	cSC4WinRegionScreen::ShutdownApplicationServices	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007ACC90	Scr::Init	Scr::InitApplicationServices	cSC4WinRegionScreen::InitApplicationServices	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007AEDD0	cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap	cSC4WinRegionScreen_007AEDD0::MakeWholeRegion	cSC4WinRegionScreen::MakeWholeRegion	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007B3A80	G196V_007B3A80::Get	G196V_007B3A80::GetCityAtPoint	cSC4WinRegionView::GetCityAtPoint	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B5CA0	cSC4WinRegionView::RedrawTile	cSC4WinRegionView::InvalidateRegion	cSC4WinRegionView::InvalidateRegion	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B5DD0	G76W_007B5DD0::Sel	G76W_007B5DD0::SelectCity	cSC4WinRegionView::SelectCity	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B5E20	G88A_007B5E20::Set	G88A_007B5E20::SetSignpostType	cSC4WinRegionView::SetSignpostType	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B6510	G133_007B6510Self_007B6510::End	G133_007B6510Self_007B6510::end_dialog	cSC4WinSnapshotAlbum::end_dialog	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B69E0	FUN_007b69e0	DoModalWin	cSC4WinSnapshotAlbum::DoModalWin	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B7530	FUN_007b7530	CreateWinSnapshotTaker	cSC4WinSnapshotTaker::CreateWinSnapshotTaker	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B78B0	G17Al::Upd	G17Al::set_image_count_text	cSC4WinSnapshotAlbum::set_image_count_text	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007B8FB0	G1017k_Alb_007B8FB0::HasEntries	G1017k_Alb_007B8FB0::album_directory_has_album_entries	cSC4WinSnapshotAlbum::album_directory_has_album_entries	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BA300	Alb16_007BA300::Save	Alb16_007BA300::SaveDescriptionOfFile	cSC4WinSnapshotAlbum::SaveDescriptionOfFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BA9D0	cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic	cSC4WinSnapshotAlbum_007BA9D0::SetCurrentFile	cSC4WinSnapshotAlbum::SetCurrentFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BCE40	Album_007BCE40::Create	Album_007BCE40::CreateSnapshotAlbumWindow	cSC4WinSnapshotAlbum::CreateSnapshotAlbumWindow	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	007BE210	FUN_007be210	SetupScriptWindow	cSC4WinSplashScreen::SetupScriptWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BE480	G91_007BE480	TransitionTimerCallback	cSC4WinSplashScreen::TransitionTimerCallback	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BEC90	G155_007BEC90::QI	G155_007BEC90::QueryInterface	cSC4WinTrendBar::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BED10	C_7BED10_007BED10::Update	C_7BED10_007BED10::UpdateValue	cSC4WinTrendBar::UpdateValue	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BEFF0	TB_7be_007BEFF0::Interp	TB_7be_007BEFF0::InterpolateValue	cSC4WinTrendBar::InterpolateValue	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BF3C0	C_7BF3C0_007BF3C0::Update2	C_7BF3C0_007BF3C0::UpdateTrend	cSC4WinTrendBar::UpdateTrend	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BFBE0	C7BF_007BFBE0::Set	C7BF_007BFBE0::SetZoomRangeMinMax	cWinBMPView::SetZoomRangeMinMax	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BFCC0	C7BF_007BFCC0::ToCell	C7BF_007BFCC0::WindowPixelToImagePixel	cWinBMPView::WindowPixelToImagePixel	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	007BFD60	G149SetBMP_007BFD60	SetBMPFromFile	cWinBMPView::SetBMPFromFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007C0930	G78_007C0930::Run	G78_007C0930::SetOrigin	cWinBMPView::SetOrigin	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-02	007C0960	Img981a::SetCenter	Img981a::CenterOnImagePixel	cWinBMPView::CenterOnImagePixel	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-02	00864B60	FUN_00864b60	SNDSYSI_100hzserver	SNDSYSI_100hzserver	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00864EC0	G138_00864EC0_00864EC0	SNDAEMSI_removesystem	SNDAEMSI_removesystem	similar body	likely	0.946	4.cf51.3
+2027-01-02	00865380	SeqClose_865380_00865380	SNDAEMSI_removemodulebank	SNDAEMSI_removemodulebank	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00865510	FUN_00865510	SNDAEMSI_beginevent	SNDAEMSI_beginevent	similar body	likely	0.946	4.cf51.3
+2027-01-02	008656C0	G88F_008656C0	SNDAEMSI_endevent	SNDAEMSI_endevent	similar body	likely	0.946	4.cf51.3
+2027-01-02	00865A00	FUN_00865a00_00865A00	SNDAEMSI_stufftrigger	SNDAEMSI_stufftrigger	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00865C10	FUN_00865c10	AEMSI_timerupdate	AEMSI_timerupdate	similar body	likely	0.946	4.cf51.3
+2027-01-02	00865C20	G77_All_00865C20_00865C20	SNDAEMSI_updatemodules	SNDAEMSI_updatemodules	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00865C70	FUN_00865c70_00865C70	SNDAEMSI_updatemodule	SNDAEMSI_updatemodule	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00866CF0	FUN_00866cf0_00866CF0	SNDAEMSI_destroyinstance	SNDAEMSI_destroyinstance	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867490	G92M_00867490	SNDmastervol	SNDmastervol	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867500	G126Fn_00867500_00867500	SNDSYS_getopts	SNDSYS_getopts	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	008675B0	G155_008675B0_008675B0	SNDSYSI_init	SNDSYSI_init	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867730	FUN_00867730_00867730	SNDSYS_restore	SNDSYS_restore	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	008679A0	G68_008679A0_008679A0	SNDCTRLI_getfxbus	SNDCTRLI_getfxbus	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867AB0	G92M_00867AB0_00867AB0	SNDfxmasterlevel	SNDfxmasterlevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867B50	FUN_00867b50_00867B50	SNDPLATFORM_setvol	SNDPLATFORM_setvol	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867C50	G192F_00867C50_00867C50	iSNDcalcvol	iSNDcalcvol	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00867CD0	FUN_00867cd0	SNDstop	SNDstop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867D30	FUN_00867d30_00867D30	SNDPLATFORM_setpitch	SNDPLATFORM_setpitch	similar body	likely	0.946	4.cf51.3
+2027-01-02	00867D90	G170C_00867D90_00867D90	iSNDdetunetolinear	iSNDdetunetolinear	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00867E50	FUN_00867e50_00867E50	iSNDcalcpitch	iSNDcalcpitch	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00868370	FUN_00868370_00868370	SNDPLATFORM_getvoicerange	SNDPLATFORM_getvoicerange	similar body	likely	0.946	4.cf51.3
+2027-01-02	008683B0	FUN_008683b0	SNDPLATFORM_outputcaps	SNDPLATFORM_outputcaps	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	008687D0	ResetChannel_008687D0_008687D0	SNDPLATFORM_stop	SNDPLATFORM_stop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00868840	SetDry	SNDPLATFORM_setdrylevel	SNDPLATFORM_setdrylevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	008689C0	G24Constrain_008689C0	SNDMEMI_constrain	SNDMEMI_constrain	similar body	likely	0.946	4.cf51.3
+2027-01-02	008689F0	FUN_008689F0_008689F0	SNDMEMI_init	SNDMEMI_init	similar body	likely	0.946	4.cf51.3
+2027-01-02	00868B80	FUN_00868b80_00868B80	SNDMEMI_free	SNDMEMI_free	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00868C20	G144_00868C20	SNDSYS_remove100hzclient	SNDSYS_remove100hzclient	similar body	likely	0.946	4.cf51.3
+2027-01-02	00868CA0	FUN_00868ca0_00868CA0	SNDAEMSI_updateplayerbank	SNDAEMSI_updateplayerbank	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	008691B0	FUN_008691b0_008691B0	SNDbankremove	SNDbankremove	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00869380	FUN_00869380	iSNDrandom	iSNDrandom	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00869450	FUN_00869450_00869450	SNDAEMSI_streamupdatestatus	SNDAEMSI_streamupdatestatus	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	008695F0	FUN_008695f0_008695F0	SNDSTRM_purge	SNDSTRM_purge	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00869B80	FUN_00869b80_00869B80	SNDDX_createslot	SNDDX_createslot	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00869CD0	ProbeDirectSound_00869CD0	SNDDX_caps	SNDDX_caps	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00869E00	FUN_00869e00_00869E00	SNDDX_fxinit	SNDDX_fxinit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A110	G199C_0086A110	SNDDRV_3dcreate	SNDDRV_3dcreate	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A220	F0086A220	SNDDX_3drelease	SNDDX_3drelease	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A260	FUN_0086a260	SNDDX_start	SNDDX_start	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A860	G67F_0086A860	SNDDX_stop	SNDDX_stop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A890	G149Create_0086A890_0086A890	SNDDX_create3dbuf	SNDDX_create3dbuf	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086A900	G135F_0086A900_0086A900	SNDDX_removebuf	SNDDX_removebuf	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086A980	allochardwareslot_0086A980	SNDDRV_allochardwareslot	SNDDRV_allochardwareslot	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086A9A0	FUN_0086a9a0_0086A9A0	SNDDRV_staticserve	SNDDRV_staticserve	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086AA10	FUN_0086aa10_0086AA10	SNDDRV_dynamicserve	SNDDRV_dynamicserve	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086AB30	F0086AB30_0086AB30	SNDDRV_removetimbre	SNDDRV_removetimbre	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086AC20	FUN_0086ac20	SNDDX_serve	SNDDX_serve	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086AED0	FUN_0086aed0_0086AED0	SNDDRV_mixaudio	SNDDRV_mixaudio	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086AFE0	G235_0086AFE0	SNDDRV_checklatency	SNDDRV_checklatency	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0086B0C0	SNDSYS_init_0086B0C0	SNDPLATFORM_init	SNDPLATFORM_init	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086B1A0	g26Restore_0086B1A0	SNDPLATFORM_restore	SNDPLATFORM_restore	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086B200	G67F_0086B200	SNDstopall	SNDstopall	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086B240	CopyHandleData_0086B240	SNDbankheadercopy	SNDbankheadercopy	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086B2A0	G22Bh_0086B2A0	SNDbankheadersize	SNDbankheadersize	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086B2D0	F_0086B2D0	SNDBANKI_userdatacallback	SNDBANKI_userdatacallback	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086B400	G76F_0086B400	SNDDRV_setfx	SNDDRV_setfx	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086B470	G18fxinit_0086B470	SNDPLATFORM_fxinit	SNDPLATFORM_fxinit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086B490	FUN_0086b490_0086B490	SNDfxlevel	SNDfxlevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086BE70	Destroy_0086BE70_008665A0	MIXI_stop	MIXI_stop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086C310	FUN_0086c310_0086C310	iSNDpatchkey	iSNDpatchkey	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086C390	SndContains_0086C390	SNDVOICEI_isreserved	SNDVOICEI_isreserved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086C810	FUN_0086c810_0086C810	SNDVOICEI_get	SNDVOICEI_get	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086CB80	FUN_0086cb80_0086CB80	SFILTER_dsrvinit	SFILTER_dsrvinit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086CD00	G179_F_0086CD00	SFILTER_dsrvplay	SFILTER_dsrvplay	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086CDD0	FUN_0086cdd0_0086CDD0	SFILTER_sarvset3dpos	SFILTER_sarvset3dpos	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086CFF0	FUN_0086cff0_0086CFF0	SFILTER_sarvinit	SFILTER_sarvinit	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086D0D0	SFILTER_a_0086D0D0	SFILTER_sarvplay	SFILTER_sarvplay	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D100	SFILTER_b_0086D100	SFILTER_sarvstop	SFILTER_sarvstop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D4B0	FUN_0086d4b0_0086D4B0	SFILTER_dynrvinit	SFILTER_dynrvinit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D5A0	G77_Stop_0086D5A0_0086D5A0	SFILTER_dynrvstop	SFILTER_dynrvstop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D6E0	FUN_0086d6e0_0086D6E0	SNDCTRL_drylevel	SNDCTRL_drylevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D800	F0086D800_89C_0086D800	SNDPLATFORM_setfxlevel	SNDPLATFORM_setfxlevel	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086D840	G82Calc_0086D840_0086D840	SNDI_calcfxlevel	SNDI_calcfxlevel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086D8D0	G165_mulu64_0086D8D0_0086D8D0	iSNDmulu64	iSNDmulu64	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086D940	G90F_0086D940_0086D940	iSNDdivu64	iSNDdivu64	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086D970	G20GetCurFrame_0086D970	SNDPLATFORM_getcurframe	SNDPLATFORM_getcurframe	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086D9A0	FUN_0086d9a0_0086D9A0	SNDtimeremaining	SNDtimeremaining	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086DA80	G93_0086DA80_0086DA80	SNDBANK_play	SNDBANK_play	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086DB40	FUN_0086db40_0086DB40	SNDPLATFORM_resolvetimbre	SNDPLATFORM_resolvetimbre	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086DC50	ParseArticulation_0086DC50	SNDI_parsetimbre	SNDI_parsetimbre	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086E210	F86E210_0086E210	SNDBANKI_getppatch	SNDBANKI_getppatch	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086E240	G83_0086E240_0086E240	SNDBANKI_valid	SNDBANKI_valid	similar body	likely	0.946	4.cf51.3
+2027-01-02	0086E3C0	FUN_0086e3c0_0086E3C0	SNDPKTPLAY_stop	SNDPKTPLAY_stop	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086E630	G132L_Flush_0086E630	SNDPKTPLAYI_flushcallbackdata	SNDPKTPLAYI_flushcallbackdata	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0086E6F0	F86E6F0_0086E6F0	SNDSTRMI_getrequestptr	SNDSTRMI_getrequestptr	similar body	likely	0.946	4.cf51.3
+2027-01-02	00870F90	FUN_00870f90_00870F90	SNDI_gettag	SNDI_gettag	similar body	likely	0.946	4.cf51.3
+2027-01-02	00873B80	FUN_00873b80_00873B80	SNDPLATFORM_playtimbre	SNDPLATFORM_playtimbre	similar body	likely	0.946	4.cf51.3
+2027-01-02	00873C00	mssTableLookup_00873C00	SNDI_pantoazimuth	SNDI_pantoazimuth	similar body	likely	0.946	4.cf51.3
+2027-01-02	00873C10	MssRandScaled	randrange	randrange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

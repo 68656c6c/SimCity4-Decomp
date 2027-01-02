@@ -1,5 +1,5 @@
 # COMDATs of src/game/_unsorted/SUB12271510_005D3DE0_MU.cpp placed at their original addresses (tools/check.py)
-S __ehhandler$?SaveObjects@cGZDBSegmentPackedFile_005D3DE0_005D3DE0@@UAE_NXZ .text$00A6EFD0
+S __ehhandler$?SaveClassObjects@cGZDBSegmentPackedFile_005D3DE0_005D3DE0@@UAE_NXZ .text$00A6EFD0
 S .xdata$x~1 .rdata$00B02644
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
