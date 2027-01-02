@@ -10,10 +10,10 @@ struct cHeightMap_00744620 {
     int m_38;
     char unknown_0x3c[0x30];
     cCell_00744620* m_6c;
-    float GetMax(unsigned x, unsigned y);
+    float GetMaxSurfaceLevel(unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00744620")
-float cHeightMap_00744620::GetMax(unsigned x, unsigned y)
+float cHeightMap_00744620::GetMaxSurfaceLevel(unsigned x, unsigned y)
 {
     if (x >= m_28)
     {

@@ -73,10 +73,10 @@ struct G7Ctl_004DBAF0 {
     char FUN_004da7a0_004DBAF0(int, void *, int, int, int, int);
     void FUN_004dad40_004DBAF0();
     void FUN_005fb150_004DBAF0();
-    char FUN_004dbaf0(int x, int y, unsigned int fl);
+    char OnMouseUpL(int x, int y, unsigned int fl);
 };
 #pragma code_seg(".text$004DBAF0")
-char G7Ctl_004DBAF0::FUN_004dbaf0(int x, int y, unsigned int fl)
+char G7Ctl_004DBAF0::OnMouseUpL(int x, int y, unsigned int fl)
 {
     DAT_00b43db0_004DBAF0->f7((char)((fl >> 2) & 1), (char)(~fl & 1), (char)((fl >> 1) & 1));
     if (!b40)

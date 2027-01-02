@@ -42,10 +42,10 @@ struct Zone_004DB980 {
     char unknown_0x70[0x20]; Helper h90; View_004DB980 *v94;
     char FUN_005fb130_004DB980();
     char FUN_004db240_004DB980();
-    bool FUN_004db980(int x, int y, uint flags);
+    bool OnMouseDownL(int x, int y, uint flags);
 };
 #pragma code_seg(".text$004DB980")
-bool Zone_004DB980::FUN_004db980(int x, int y, uint flags)
+bool Zone_004DB980::OnMouseDownL(int x, int y, uint flags)
 {
     DAT_00b43db0_004DB980->s7((flags >> 2) & 1, ~flags & 1, (flags >> 1) & 1);
     cS3DVector3 p(DAT_00b21930_004DB980, DAT_00b21930_004DB980, DAT_00b21930_004DB980);

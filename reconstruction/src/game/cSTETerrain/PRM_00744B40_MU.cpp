@@ -8,11 +8,11 @@ struct C744B40_00744B40 {
   Grid744_00744B40 *grid;
   char pad_0x28[0x38 - 0x28];
   int width;
-  int FUN_00744b40(const Rect744_00744B40 *r);
+  int NumberOfWaterVertices(const Rect744_00744B40 *r);
 };
 
 #pragma code_seg(".text$00744B40")
-int C744B40_00744B40::FUN_00744b40(const Rect744_00744B40 *r)
+int C744B40_00744B40::NumberOfWaterVertices(const Rect744_00744B40 *r)
 {
     int count = 0;
     for (int y = r->y0; y <= r->y1; y++)

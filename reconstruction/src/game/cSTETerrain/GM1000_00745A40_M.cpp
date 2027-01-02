@@ -39,7 +39,7 @@ struct Sf74 {
     virtual void vfn_0x30();
     virtual float Height(float, float); };
 #pragma code_seg(".text$00745A40")
-char __fastcall FUN_00745a40(Sf74 *s, int, unsigned cell, Br74 *b)
+char __fastcall BrushFnFlora(Sf74 *s, int, unsigned cell, Br74 *b)
 {
     if (b->str >= 10 && DAT_00b4bc78.Uint(100) <= 30) {
         if (M(Grid74 *,0x24)->cells[cell].h > 0.0f) {

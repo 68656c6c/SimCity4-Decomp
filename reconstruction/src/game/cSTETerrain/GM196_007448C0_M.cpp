@@ -3,10 +3,10 @@ extern const float DAT_00ab3bdc;
 struct G196M_007448C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual bool In(float x, float z); };
 struct G196TT_007448C0 : G196M_007448C0 {
     char pad_0x4[0x24-4]; char *a; char pad_0x28[0x38-0x28]; int w;
-    float Sed(float x, float z);
+    float GetSedimentValue(float x, float z);
 };
 #pragma code_seg(".text$007448C0")
-float G196TT_007448C0::Sed(float x, float z)
+float G196TT_007448C0::GetSedimentValue(float x, float z)
 {
     if (!In(x, z))
         return 0.0f;

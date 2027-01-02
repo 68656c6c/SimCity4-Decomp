@@ -9,7 +9,7 @@ void FUN_00459170(void* f, void* l, void* tag);
 void RZSTLFree(void *block);
 
 #pragma code_seg(".text$004D3260")
-int FUN_004d3260(G210S_004D3260* q) {
+int GetBuildingWealth(G210S_004D3260* q) {
 	int h = q->Get(0);
 	if (h) {
 		G210P_004D3260 p;

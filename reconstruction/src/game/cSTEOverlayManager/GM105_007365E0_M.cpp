@@ -9,10 +9,10 @@ struct G105_M_007365E0 {
 	G105_A_007365E0* a;
 	char pad_0xb0[0xc0 - 0xb0];
 	G105_B_007365E0* b;
-	float GetAlpha(unsigned id);
+	float OverlayAlpha(unsigned id);
 };
 #pragma code_seg(".text$007365E0")
-float G105_M_007365E0::GetAlpha(unsigned id)
+float G105_M_007365E0::OverlayAlpha(unsigned id)
 {
 	if (id == 0xffffffff) return DAT_00a81054;
 	if (id >> 31) {

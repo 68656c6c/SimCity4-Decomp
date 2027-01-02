@@ -38,7 +38,7 @@ struct G132U_Svc_0074F410 { G132U_S_0074F410 *F00682020(unsigned a, unsigned b);
 extern G132U_G_0074F410 *DAT_00b4bc40;
 extern int DAT_00b4bc44;
 #pragma code_seg(".text$0074F410")
-void __cdecl G132U_Run()
+void __cdecl ReadTextureInfos()
 {
  G132U_L_0074F410 *loc;
  if (DAT_00b4bc40) {

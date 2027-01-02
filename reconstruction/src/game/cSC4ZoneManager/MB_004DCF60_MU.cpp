@@ -237,10 +237,10 @@ void RZSTLFree(void *block);
 struct G225_004DCF60_004DCF60 {
     char unknown_0x00[0x360];
     char f360;
-    void Set(int v);
+    void SetZoneDisplayAlpha(int v);
 };
 #pragma code_seg(".text$004DCF60")
-void G225_004DCF60_004DCF60::Set(int v)
+void G225_004DCF60_004DCF60::SetZoneDisplayAlpha(int v)
 {
     char fl = *(char*)&v;
     if (f360 == fl)

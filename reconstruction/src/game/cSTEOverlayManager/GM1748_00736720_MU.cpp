@@ -8,10 +8,10 @@ struct V1319g_00736720 {
 	K1319g1_00736720* a;
 	char pad_0xb0[0xc0 - 0xb0];
 	K1319g2_00736720* b;
-	int Test(int id);
+	int OverlayFlags(int id);
 };
 #pragma code_seg(".text$00736720")
-int V1319g_00736720::Test(int id)
+int V1319g_00736720::OverlayFlags(int id)
 {
 	if (id == -1) return 0;
 	if (id & 0x80000000) {

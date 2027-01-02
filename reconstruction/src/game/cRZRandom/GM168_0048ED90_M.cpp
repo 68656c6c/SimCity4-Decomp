@@ -7,7 +7,7 @@
 class cSC4EffectMaps
 {
 public:
-	void ClearRect(unsigned int map, const SC4Rect<int32_t> &rect);
+	void ResetValueToTerrain(unsigned int map, const SC4Rect<int32_t> &rect);
 	int pad_0x00[5];
 	std::vector<std::vector<unsigned int> > mMaps;             // +0x14
 	int pad_0x20[2];
@@ -81,7 +81,7 @@ template <> bool SC4Rect<int32_t>::Intersect(const SC4Rect<int32_t> &a, const SC
 	return true;
 }
 #pragma code_seg(".text$00586640")
-void cSC4EffectMaps::ClearRect(unsigned int map, const SC4Rect<int32_t> &rect)
+void cSC4EffectMaps::ResetValueToTerrain(unsigned int map, const SC4Rect<int32_t> &rect)
 {
 	SC4Rect<int32_t> area = rect;
 	map--;

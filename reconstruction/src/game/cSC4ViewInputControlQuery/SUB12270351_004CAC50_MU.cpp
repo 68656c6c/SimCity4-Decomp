@@ -13,7 +13,7 @@ extern cISC43DRender *DAT_00b43dd0_004CAC50;
 class cSC4ViewInputControlQuery_004CAC50_004CAC50
 {
 public:
-	bool Query();
+	bool GetOccupantPaths();
 	bool QueryBuilding_004CAC50(); // 0x4CAA60
 	bool QueryOther_004CAC50(); // 0x4CAAE0
 	char pad_0x00[0x2c];
@@ -22,7 +22,7 @@ public:
 	cRZAutoRefCount<cSC4PathView> pathView;
 };
 #pragma code_seg(".text$004CAC50")
-bool cSC4ViewInputControlQuery_004CAC50_004CAC50::Query()
+bool cSC4ViewInputControlQuery_004CAC50_004CAC50::GetOccupantPaths()
 {
 	if (pathView)
 	{

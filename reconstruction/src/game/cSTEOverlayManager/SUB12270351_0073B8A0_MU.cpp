@@ -3,7 +3,7 @@
 #include "gzcom.h"
 #include "cOverlayTexture.h"
 
-// cSTEOverlayManager_0073B8A0: AddStaticOverlay adds one overlay record; AddTerrainOverlay covers the whole terrain with one
+// cSTEOverlayManager_0073B8A0: AddStaticOverlay adds one overlay record; AddHeightMap covers the whole terrain with one
 // overlay (flags 0x12) of the given texture. Class names from sibling functions, member names inferred.
 struct cS3DVector4_0073B8A0
 {
@@ -63,7 +63,7 @@ class cSTEOverlayManager_0073B8A0
 {
 public:
 	int AddStaticOverlay(cOverlayTexture *texture, const cRZRect &cells, const cS3DMatrix4_0073B8A0 &transform, tOverlayFlags_0073B8A0 flags);   // 0x0073B8A0
-	int AddTerrainOverlay(int textureId);
+	int AddHeightMap(int textureId);
 
 	void MarkCells_0073B8A0(int index, const cRZRect &cells); // 0x00738230
 	void UpdateAtlas_0073B8A0(int index);                     // 0x00737D40
@@ -97,7 +97,7 @@ int cSTEOverlayManager_0073B8A0::AddStaticOverlay(cOverlayTexture *texture, cons
 	return index;
 }
 #pragma code_seg(".text$0073C9A0")
-int cSTEOverlayManager_0073B8A0::AddTerrainOverlay(int textureId)
+int cSTEOverlayManager_0073B8A0::AddHeightMap(int textureId)
 {
 	cS3DMatrix4_0073B8A0 transform;
 	transform.SetColumn(1, cS3DVector4_0073B8A0(0.0f, 2.0f / cellCountX, 0.0f, 0.0f));

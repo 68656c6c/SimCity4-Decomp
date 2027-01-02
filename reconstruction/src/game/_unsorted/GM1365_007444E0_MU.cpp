@@ -9,10 +9,10 @@ struct G26a_T_007444E0 {
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual bool Contains(float, float);
     char pad_u2[0x20]; G26a_Grid_007444E0* grid; char pad_0x28[0x10]; int w; char pad_0x3c[0x30]; G26a_Cell_007444E0* cells;
-    float Height(float x, float z);
+    float GetLerpedWaterLevel(float x, float z);
 };
 #pragma code_seg(".text$007444E0")
-float G26a_T_007444E0::Height(float x, float z)
+float G26a_T_007444E0::GetLerpedWaterLevel(float x, float z)
 {
     if (!Contains(x, z)) return 0.0f;
     float fx = g26a_k0625_007444E0 * x;

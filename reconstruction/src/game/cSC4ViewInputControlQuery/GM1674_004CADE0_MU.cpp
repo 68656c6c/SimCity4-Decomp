@@ -46,7 +46,7 @@ extern M8_004CADE0 *DAT_00b43d08_004CADE0;
 extern Mc_004CADE0 *DAT_00b43d0c_004CADE0;
 char __cdecl SetStatic_4C6BF0_004CADE0(int a, int b, int v);
 #pragma code_seg(".text$004CADE0")
-char __cdecl F_004CADE0_004CADE0(int a1, int a2, char a3, int a4, int a5)
+char __cdecl SetOrGetAirportNoisePollution(int a1, int a2, char a3, int a4, int a5)
 {
     int old;
     if (a3)

@@ -19,7 +19,7 @@ struct G174_MS_00743380 {
 extern G174_MS_00743380* DAT_00b43ccc;
 void* __cdecl G174_New_009133DA(unsigned);
 #pragma code_seg(".text$00743380")
-void G174F_00743380(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e)
+void PostMessageA(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e)
 {
     G174_MS_00743380* ms = DAT_00b43ccc;
     if (ms) {

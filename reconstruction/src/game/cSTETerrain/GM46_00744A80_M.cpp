@@ -5,10 +5,10 @@ struct G46N_00744A80 {
   G46N_00744A80_E *e;
   char pad_0x28[0x5c - 0x28];
   unsigned count;
-  float Get(unsigned i);
+  float GetWaterDepthAtVertex(unsigned i);
 };
 #pragma code_seg(".text$00744A80")
-float G46N_00744A80::Get(unsigned i) {
+float G46N_00744A80::GetWaterDepthAtVertex(unsigned i) {
   if (i >= count) return DAT_00a81054;
   return *(float *)((char *)e->tab + i * 36);
 }

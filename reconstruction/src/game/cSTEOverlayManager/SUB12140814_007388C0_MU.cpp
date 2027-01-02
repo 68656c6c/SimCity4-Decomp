@@ -30,10 +30,10 @@ struct TS_007388C0_007388C0 {
     Pool_007388C0<E24_007388C0> c0;
     void SDSRemove_007388C0(unsigned id, void *p);   // 0x7382e0
     void Redisplay_007388C0(unsigned id);   // 0x737d40
-    void FUN_007388c0(unsigned id);
+    void RemoveOverlay(unsigned id);
 };
 #pragma code_seg(".text$007388C0")
-void TS_007388C0_007388C0::FUN_007388c0(unsigned id)
+void TS_007388C0_007388C0::RemoveOverlay(unsigned id)
 {
     if (id == 0xffffffff)
         return;

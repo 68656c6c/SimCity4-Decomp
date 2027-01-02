@@ -18,7 +18,7 @@ struct Q_004C6BF0 {
     virtual bool V37(int, unsigned, Out_004C6BF0 **); };
 void __cdecl Fn_0090F574(Str_004C6BF0 *s, const char *fmt, unsigned v);
 #pragma code_seg(".text$004C6BF0")
-bool __cdecl F_004C6BF0(Q_004C6BF0 *q, int a2, unsigned v)
+bool __cdecl SetStaticControlNumeric(Q_004C6BF0 *q, int a2, unsigned v)
 {
     Str_004C6BF0 s; SINIT(s);
     Fn_0090F574(&s, (const char *)0xa8281c, v);

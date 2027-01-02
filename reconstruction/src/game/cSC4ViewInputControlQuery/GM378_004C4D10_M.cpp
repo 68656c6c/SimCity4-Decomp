@@ -8,7 +8,7 @@ struct L_004C4D10 : FB_004C4D10<2,E_004C4D10> { virtual void Rel() = 0; virtual 
 struct D_004C4D10 : FB_004C4D10<65,E_004C4D10> { virtual char s65(int a, int b, Ob_004C4D10 *o, L_004C4D10 **l) = 0; };
 extern D_004C4D10 *DAT_00b43dd0;
 #pragma code_seg(".text$004C4D10")
-char FUN_004c4d10(int a, int b, unsigned *out) {
+char PickAutomaton(int a, int b, unsigned *out) {
   char r = 0;
   *out = 0;
   D_004C4D10 *d = DAT_00b43dd0;

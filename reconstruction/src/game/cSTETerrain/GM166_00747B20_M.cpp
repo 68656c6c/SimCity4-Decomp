@@ -6,10 +6,10 @@ struct G166J_Ter_00747B20 {
     int arr[4];
     void Step_00746AD0(int *a, int p);
     void Fin_00746F40(int q);
-    void Erosion(int mode, bool flag);
+    void DoErosion(int mode, bool flag);
 };
 #pragma code_seg(".text$00747B20")
-void G166J_Ter_00747B20::Erosion(int mode, bool flag)
+void G166J_Ter_00747B20::DoErosion(int mode, bool flag)
 {
     if (mode == 0) {
         int q, p;

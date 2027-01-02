@@ -81,7 +81,7 @@ struct cSC4ViewInputControlTollBooth
 	cRZAutoRefCount<cISC4VisualEffect> footprintEffect;  // +0x2c
 	uint32_t placementState;                       // +0x30
 	uint32_t previewLotId;                         // +0x34
-	void GetPlacement(int cellX, int cellZ, uint32_t *state, uint32_t *lotId, int *orientation, cS3DVector3 *position);   // 0x4D9EE0
+	void PickLotAndState(int cellX, int cellZ, uint32_t *state, uint32_t *lotId, int *orientation, cS3DVector3 *position);   // 0x4D9EE0
 };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -106,7 +106,7 @@ extern int DAT_00a92a88_004D9EE0[];
 // it is: the caller passes this in ecx. codegen-only: visible because the original caller reuses the
 // slots of state and lotId, so cl knew that the callee does not keep their addresses.
 #pragma code_seg(".text$004D9EE0")
-void cSC4ViewInputControlTollBooth::GetPlacement(int a1, int a2, uint32_t *a3, uint32_t *a4, int *a5, cS3DVector3 *position)
+void cSC4ViewInputControlTollBooth::PickLotAndState(int a1, int a2, uint32_t *a3, uint32_t *a4, int *a5, cS3DVector3 *position)
 {
     float *a6 = &position->x;
     *a3 = 0;
@@ -213,7 +213,7 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 		uint32_t state, lotId;
 		int orientation;
 		cS3DVector3 position(kInvalidCoordinate, kInvalidCoordinate, kInvalidCoordinate);
-		GetPlacement(cellX, cellZ, &state, &lotId, &orientation, &position);
+		PickLotAndState(cellX, cellZ, &state, &lotId, &orientation, &position);
 		position.y = gTerrain->GetAltitude(position.x, position.z);
 		if (placementState != state)
 		{

@@ -10,10 +10,10 @@ void* __cdecl Fill286_90ffb1(void* p, int v, unsigned n);
 void __cdecl Dtor286_741950(void*);
 struct S286_007455F0 {
     char pad[0x5c]; unsigned cnt; char unknown_0x60[0xc]; char* arr;
-    bool Load(void* src);
+    bool LoadAltitudes(void* src);
 };
 #pragma code_seg(".text$007455F0")
-bool S286_007455F0::Load(void* src)
+bool S286_007455F0::LoadAltitudes(void* src)
 {
     Ar286 a(src, 0xa9dd6ff4, 0xe98f9525, 1);
     if (a.Open())

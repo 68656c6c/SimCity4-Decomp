@@ -18,7 +18,7 @@ struct Q_004C6D50 {
     virtual bool V37(int, unsigned, Out_004C6D50 **); };
 void __cdecl Fn_005F9AB0(unsigned a, unsigned b, Str_004C6D50 *s);
 #pragma code_seg(".text$004C6D50")
-bool __cdecl F_004C6D50(Q_004C6D50 *q, int a2, unsigned a3, unsigned a4)
+bool __cdecl SetStaticControlSimoleons(Q_004C6D50 *q, int a2, unsigned a3, unsigned a4)
 {
     Str_004C6D50 s; SINIT(s);
     Fn_005F9AB0(a3, a4, &s);

@@ -1,9 +1,9 @@
 struct G191_00741770 {
     char unknown_0x00[0x28]; unsigned w; unsigned h; char unknown_0x30[8]; unsigned stride; char pad_0x3c[0x6c - 0x3c]; char *cells;
-    int Get(unsigned x, unsigned y);
+    int GetTerrainCellFlags(unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00741770")
-int G191_00741770::Get(unsigned x, unsigned y)
+int G191_00741770::GetTerrainCellFlags(unsigned x, unsigned y)
 {
     if (x >= w) return 0; if (y >= h) return 0;
     {
