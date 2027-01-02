@@ -135,10 +135,10 @@ struct G149Knob_00762830 {
     unsigned cols;
     char pad_0xec[0xf8 - 0xec];
     int frame;
-    bool Paint();
+    bool GZPaint();
 };
 #pragma code_seg(".text$00762830")
-bool G149Knob_00762830::Paint()
+bool G149Knob_00762830::GZPaint()
 {
     G149Img_00762830* p = img;
     if (p && cols > 0) {

@@ -11,7 +11,7 @@ Main818* FUN_00913c46();
 struct Est818 {
     char unknown_0x00[0x1c];
     Dlg818* d;
-    char FUN_0076a530();
+    char ValidateCityAndMayorNames();
     void FUN_0076a430(int);
     char Msg(char msg);
 };
@@ -49,7 +49,7 @@ char Est818::Msg(char msg)
     }
     if (msg == 13)
     {
-        if (FUN_0076a530())
+        if (ValidateCityAndMayorNames())
             FUN_0076a430(1);
         return 1;
     }

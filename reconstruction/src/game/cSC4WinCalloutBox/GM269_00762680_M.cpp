@@ -162,7 +162,7 @@ struct G269Q_00762680 {
  G269Q_Sub_00762680 sub;
  char pad_0x8[0xdc-8];
  G269Q_Img_00762680 *icon;
- void SetIcon(G269Q_Img_00762680 *p);
+ void SetKnobImage(G269Q_Img_00762680 *p);
  static void Set(G269Q_Img_00762680 *&slot, G269Q_Img_00762680 *p) {
   G269Q_Img_00762680 *old = slot;
   if (p != old) {
@@ -173,7 +173,7 @@ struct G269Q_00762680 {
  }
 };
 #pragma code_seg(".text$00762680")
-void G269Q_00762680::SetIcon(G269Q_Img_00762680 *p)
+void G269Q_00762680::SetKnobImage(G269Q_Img_00762680 *p)
 {
  if (icon != p) {
   Set(icon, p);

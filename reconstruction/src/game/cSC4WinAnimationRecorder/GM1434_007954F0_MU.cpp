@@ -3,7 +3,7 @@ typedef unsigned long long ulonglong_007954F0;
 typedef signed char sbyte_007954F0;
 typedef int code(...);
  typedef unsigned short wchar_t;
-char __fastcall FUN_007954f0_007954F0(int arg1);
+char __fastcall ReadPreferences(int arg1);
 uint FUN_00407fa0(...);
 uint FUN_00408a70(...);
 void *RZSTLAlloc(unsigned size);
@@ -56,7 +56,7 @@ struct G461d_I_007954F0 {
   if (ini.FUN_0091cbb3(&s1, &s2, &s3_007954F0) != '\0' && &s3_007954F0.s != (G461d_B_007954F0 *)(arg1 + (off))) { \
     ((G461d_B_007954F0 *)(arg1 + (off)))->FUN_00408a70(s3_007954F0.s.b, s3_007954F0.s.e, &a); }
 #pragma code_seg(".text$007954F0")
-char __fastcall FUN_007954f0_007954F0(int arg1)
+char __fastcall ReadPreferences(int arg1)
 {
     char a;
     int v;

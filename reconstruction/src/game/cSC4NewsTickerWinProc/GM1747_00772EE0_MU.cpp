@@ -1,10 +1,10 @@
 #include <list>
 struct I_G772_00772EE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void g3_00772EE0(); virtual void g4_00772EE0(); virtual void g5_00772EE0(); virtual void g6_00772EE0(); virtual void g7_00772EE0(); virtual void g8_00772EE0(); virtual void g9_00772EE0(); virtual void g10_00772EE0(); virtual void g11_00772EE0(); virtual void g12_00772EE0(); virtual void g13_00772EE0(); virtual void g14_00772EE0(); virtual bool Is(int); };
 struct R_G772_00772EE0 { I_G772_00772EE0 *p; ~R_G772_00772EE0() { if (p) p->Release(); } };
-struct C_G772_00772EE0 { char unknown_0x00[0x40]; std::list<R_G772_00772EE0> l; void Purge(); };
+struct C_G772_00772EE0 { char unknown_0x00[0x40]; std::list<R_G772_00772EE0> l; void RemoveInactive(); };
 
 #pragma code_seg(".text$00772EE0")
-void C_G772_00772EE0::Purge()
+void C_G772_00772EE0::RemoveInactive()
 {
     std::list<R_G772_00772EE0>::iterator e = l.end();
     std::list<R_G772_00772EE0>::iterator it = l.begin();

@@ -12,10 +12,10 @@ struct G82W_00797F80 {
 struct G82_00797F80 {
     int v0; G82W_00797F80 *dummy;
     char unknown_0x08[0xec]; G82S_00797F80 sub; char unknown_0xf8[0x12c - 0xf4 - 4]; unsigned flags;
-    void Set(int x);
+    void SetTitle(int x);
 };
 #pragma code_seg(".text$00797F80")
-void G82_00797F80::Set(int x)
+void G82_00797F80::SetTitle(int x)
 {
     if (!sub.A(x, 1)) {
         sub.B(x);

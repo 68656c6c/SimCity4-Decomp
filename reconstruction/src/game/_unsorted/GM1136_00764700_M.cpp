@@ -19,9 +19,9 @@ extern MsgSrv11* DAT_00b43ccc;
 struct ARef11 { ARef11& operator=(void* p); };
 struct Budget11 { void f763fd0(); void EndDialog(); void f764300(unsigned int a); };
 void* __cdecl FUN_009133da(unsigned int);
-struct BWin11 { char p[0xc]; Hold11* h; ARef11 r; char DoMessage(Win11* w, unsigned int* m); };
+struct BWin11 { char p[0xc]; Hold11* h; ARef11 r; char DoWinProcMessage(Win11* w, unsigned int* m); };
 #pragma code_seg(".text$00764700")
-char BWin11::DoMessage(Win11* w, unsigned int* m)
+char BWin11::DoWinProcMessage(Win11* w, unsigned int* m)
 {
     if (w == h->GetWin()) {
         switch (m[0]) {

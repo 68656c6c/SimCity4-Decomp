@@ -7,7 +7,7 @@ extern bool DAT_00b4dfd2;
 extern bool DAT_00b4dfd1;
 bool __cdecl G155F_005FD480(void *p, int a, int *out);
 #pragma code_seg(".text$0078CB40")
-void __cdecl G155_0078CB40(int a, G155T_0078CB40 *o)
+void __cdecl LoadAllExemplarDataCallback(int a, G155T_0078CB40 *o)
 {
     if (DAT_00b4dfd2 && DAT_00b4dfd1) return;
     G155L_0078CB40 L;

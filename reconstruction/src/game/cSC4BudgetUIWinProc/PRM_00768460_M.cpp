@@ -15,7 +15,7 @@ struct Sub {
     virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
     Sub* FUN_007862b0();
-    char FUN_00779e50(Win**, int, int, int);
+    char CreateSubBudgetWindow(Win**, int, int, int);
     char FUN_0077a1a0();
 };
 struct Mgr { V16 V16 V4 V1 virtual void S37(int); V1 V1 V1 virtual void S41(Win*); };
@@ -33,10 +33,10 @@ struct cSC4BudgetUIWinProc {
     char pad_0x1c[0x17c];
     int f198;
     void FUN_00767990();
-    void FUN_00768460(int arg);
+    void DoSubBudgetWindow(int arg);
 };
 #pragma code_seg(".text$00768460")
-void cSC4BudgetUIWinProc::FUN_00768460(int arg)
+void cSC4BudgetUIWinProc::DoSubBudgetWindow(int arg)
 {
     Win* win = 0;
     if (sub == 0)
@@ -65,7 +65,7 @@ void cSC4BudgetUIWinProc::FUN_00768460(int arg)
             }
         }
         Sub* c_192 = sub;
-        if (c_192->FUN_00779e50(&win, arg, f198, 0))
+        if (c_192->CreateSubBudgetWindow(&win, arg, f198, 0))
         {
             win->S69();
             win->S68(0x800, 1);

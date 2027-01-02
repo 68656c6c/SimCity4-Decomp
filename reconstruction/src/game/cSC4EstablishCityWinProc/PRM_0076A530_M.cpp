@@ -21,9 +21,9 @@ struct P76 {
   Edit76* p;
   __forceinline Edit76** PP() { if (p) { Edit76* q = p; p = 0; q->Release(); } return &p; }
 };
-struct Self76 { char unknown_0x00[0x1c]; Own76* m1c; char FUN_0076a530(); };
+struct Self76 { char unknown_0x00[0x1c]; Own76* m1c; char ValidateCityAndMayorNames(); };
 #pragma code_seg(".text$0076A530")
-char Self76::FUN_0076a530()
+char Self76::ValidateCityAndMayorNames()
 {
     P76 A;
     A.p = 0;

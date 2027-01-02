@@ -157,9 +157,9 @@ struct G94S_007680D0 {
 };
 G94N_007680D0 *G94Get_007680D0();
 extern G94S_007680D0 *DAT_00b43d5c;
-struct G94W_007680D0 { char pad_u1[0x10]; G94A_007680D0 *a; void Tail(); void Remove(); };
+struct G94W_007680D0 { char pad_u1[0x10]; G94A_007680D0 *a; void Tail(); void RemoveTaxesWindow(); };
 #pragma code_seg(".text$007680D0")
-void G94W_007680D0::Remove()
+void G94W_007680D0::RemoveTaxesWindow()
 {
     G94D_007680D0 *d = a->m3()->vfn_0x2c()->vfn_0x8c(0xaa3ac002);
     d->m68(1, 0);

@@ -11,18 +11,18 @@ void* __cdecl FUN_009133da(unsigned n);
 struct Svc76 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(Msg76* m); };
 extern Svc76* DAT_00b43ccc;
 struct B0_76 { virtual void b0(); int x; };
-struct Tgt76 { virtual bool DoMessage(int id, unsigned* m); };
+struct Tgt76 { virtual bool DoWinProcMessage(int id, unsigned* m); };
 struct C76 : B0_76, Tgt76 {
     int pad;
     Obj76* m10;
-    bool DoMessage(int id, unsigned* m);
+    bool DoWinProcMessage(int id, unsigned* m);
     void FUN_00763d50();
     void FUN_00763b90(unsigned v);
     void FUN_007637f0();
     void FUN_00763880();
 };
 #pragma code_seg(".text$00763EE0")
-bool C76::DoMessage(int id, unsigned* m)
+bool C76::DoWinProcMessage(int id, unsigned* m)
 {
     if (id == m10->Id()) {
         switch (m[0]) {

@@ -13,7 +13,7 @@ struct G1264Img_00793FF0 {
 struct G1264Q_00793FF0 {
  int pad;
  cRZAutoRefCount<G1264Img_00793FF0> icon;
- void SetIcon(G1264Img_00793FF0 *p);
+ void SetImage(G1264Img_00793FF0 *p);
  static void Set(G1264Img_00793FF0 *&slot, G1264Img_00793FF0 *p) {
   G1264Img_00793FF0 *old = slot;
   if (p != old) {
@@ -24,7 +24,7 @@ struct G1264Q_00793FF0 {
  }
 };
 #pragma code_seg(".text$00793FF0")
-void G1264Q_00793FF0::SetIcon(G1264Img_00793FF0 *p)
+void G1264Q_00793FF0::SetImage(G1264Img_00793FF0 *p)
 {
     icon = p;
 if (icon) icon->V23(icon->V30(0xff, 0, 0xff));

@@ -61,10 +61,10 @@ struct SimWin_00771660 {
     void Stat_00771660();
     void Small_00771660();
     void Large();
-    void Run(int);
+    void SetMySimModeWindow(int);
 };
 #pragma code_seg(".text$00771660")
-void SimWin_00771660::Run(int)
+void SimWin_00771660::SetMySimModeWindow(int)
 {
     SLB_00771660 buf;
     char *c_119;

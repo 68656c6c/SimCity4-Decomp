@@ -10,10 +10,10 @@ struct G170U_Obj_0076E830 {
 };
 struct G170U_H_0076E830 {
   char unknown_0x00[0x10]; G170U_S0_0076E830 *s0; char pad_0x14[0x30 - 0x14]; G170U_Obj_0076E830 *obj;
-  void F0076E830(int a);
+  void AddSim(int a);
 };
 #pragma code_seg(".text$0076E830")
-void G170U_H_0076E830::F0076E830(int a)
+void G170U_H_0076E830::AddSim(int a)
 {
   G170U_S2_0076E830 *svc = s0->Get()->Get();
   G170U_W_0076E830 *w = svc->Find(0xaa1f1ec5);

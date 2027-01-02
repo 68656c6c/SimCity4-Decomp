@@ -1,4 +1,4 @@
-// nSC4UI::GenericNotificationDialog_0078E2F0, version that returns the pressed button (0x0078E2F0)
+// nSC4UI::DoScriptedModalDialog, version that returns the pressed button (0x0078E2F0)
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cGZPersistResourceKey.h"
@@ -93,7 +93,7 @@ private:
 };
 
 #pragma code_seg(".text$0078E2F0")
-int GenericNotificationDialog_0078E2F0(uint32_t dialogKey, uint32_t dialogId)
+int DoScriptedModalDialog(uint32_t dialogKey, uint32_t dialogId)
 {
 	if (SC4IsAppReady_0078E2F0())
 	{

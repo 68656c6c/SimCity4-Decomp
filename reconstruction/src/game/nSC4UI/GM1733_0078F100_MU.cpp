@@ -22,7 +22,7 @@ __forceinline A7Node_0078F100* A7_next_0078F100(A7Node_0078F100* n)
     return n;
 }
 #pragma code_seg(".text$0078F100")
-A7View_0078F100* __cdecl A7_CreateCatalogView_0078F100(int a, int b, int c, int d)
+A7View_0078F100* __cdecl CreateCatalogView(int a, int b, int c, int d)
 {
     void* mem = A7_new_0078F100(0x140);
     A7View_0078F100* v;

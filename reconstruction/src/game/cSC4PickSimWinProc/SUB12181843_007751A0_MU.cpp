@@ -93,12 +93,12 @@ struct Pick_007751A0
 	uint32_t count;
 	uint32_t pad_0x44[3];
 	PickRecord_7751A0_007751A0 *records;
-	void Setup(uint32_t start);
+	void SetupPickSims(uint32_t start);
 	void Scroll_007751A0();   // 0x774690
 };
 
 #pragma code_seg(".text$007751A0")
-void Pick_007751A0::Setup(uint32_t start)
+void Pick_007751A0::SetupPickSims(uint32_t start)
 {
 	if (start > count - 0x15)
 	{

@@ -9,10 +9,10 @@ struct G76W_00794260_00794260 {
 	bool B_0099BE0A_00794260();
 	bool Cur_00794260() { return f_dc == 0 ? rs : mv; }
 	void C_0099BE1E_00794260();
-	void Set(bool a, bool b);
+	void SetResizingAndMoving(bool a, bool b);
 };
 #pragma code_seg(".text$00794260")
-void G76W_00794260_00794260::Set(bool a, bool b)
+void G76W_00794260_00794260::SetResizingAndMoving(bool a, bool b)
 {
 	mv = b;
 	rs = a;

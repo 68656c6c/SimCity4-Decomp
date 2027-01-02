@@ -51,9 +51,9 @@ inline AR778_00778810<P778_00778810> GetP778_00778810(Obj778_00778810 *w)
     w->QI(0x4132242b, r.AsPPVoid());
     return r;
 }
-struct T778_00778810 { int p0, p4, p8; Win778_00778810* mc; void FUN_00778810(); };
+struct T778_00778810 { int p0, p4, p8; Win778_00778810* mc; void GZOnAttach(); };
 #pragma code_seg(".text$00778810")
-void T778_00778810::FUN_00778810()
+void T778_00778810::GZOnAttach()
 {
     Lst778_00778810* list = DAT_00b43c94_00778810->List();
     Obj778_00778810* w = mc->Find(0x1000);

@@ -56,9 +56,9 @@ extern const char DAT_00ab6324[];
 extern const char DAT_00ab63e8[];
 struct G133_00797200Self_00797200 { int pad; G133_00797200Ob_00797200 *ob;
   bool C_00795e50(); bool C_00796040();
-  bool Final(); };
+  bool WriteOutFinalBitmaps(); };
 #pragma code_seg(".text$00797200")
-bool G133_00797200Self_00797200::Final()
+bool G133_00797200Self_00797200::WriteOutFinalBitmaps()
 {
     bool r = false;
     if (C_00795e50()) {

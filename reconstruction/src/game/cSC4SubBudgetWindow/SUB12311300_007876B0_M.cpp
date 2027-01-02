@@ -1,4 +1,4 @@
-// cSC4SubBudgetWindow::initValues (0x007876B0): fills a budget window with the income and expense rows of its departments.
+// cSC4SubBudgetWindow::on_init (0x007876B0): fills a budget window with the income and expense rows of its departments.
 #include <string>
 #include <vector>
 #include "cISC4City.h"
@@ -418,10 +418,10 @@ public:
 	void initOrdinanceBudget(cIGZWin* w);    // 0x0077C660
 	void initNeighborBudget(cIGZWin* w);     // 0x0077E600
 	void initIndividualBudget(cIGZWin* w);   // 0x00786690
-	bool initValues(cIGZWin* w);
+	bool on_init(cIGZWin* w);
 };
 #pragma code_seg(".text$007876B0")
-bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
+bool cSC4SubBudgetWindow::on_init(cIGZWin* w)
 {
 	if (!w)
 		return false;

@@ -53,10 +53,10 @@ struct Proc {
 	char pad_u1[0x10]; IApp* app; char pad_u2[8]; IVeh* arr[11]; int sim; char pad_u3[0x14]; int x60; int x64; int p3; int x6c; int x70; char x74; char pad_u4[3]; Ref x78;
 	void FUN_0076fdb0(IWin*);
 	void FUN_0076ee90(int, char);
-	void Show(char b);
+	void ShowChooseTransportDialog(char b);
 };
 #pragma code_seg(".text$00770420")
-void Proc::Show(char b)
+void Proc::ShowChooseTransportDialog(char b)
 {
     if (x78.p)
     {

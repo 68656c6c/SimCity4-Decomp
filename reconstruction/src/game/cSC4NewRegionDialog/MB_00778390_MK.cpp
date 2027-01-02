@@ -235,7 +235,7 @@ typedef int code(...);
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00778390(int arg1);
+void __fastcall EnableControls(int arg1);
 void RZSTLFree(void *block);
 uint FUN_0091977c(...);
 
@@ -255,7 +255,7 @@ struct D778 { Q16_778 Q16_778 Q16_778 Q16_778 Q4_778 virtual void Set(int, char)
 struct Str778 { void* vt; char* b; char* e; char* c; int x; void Ctor_0040ae00(int); };
 extern char g_vt778;
 #pragma code_seg(".text$00778390")
-void __fastcall FUN_00778390(int arg1)
+void __fastcall EnableControls(int arg1)
 {
   int *a = (int *)VC1(*(int **)(arg1 + 0xc),35,0x8a5b9959);
   int *b = (int *)VC1(*(int **)(arg1 + 0xc),35,0x2000);

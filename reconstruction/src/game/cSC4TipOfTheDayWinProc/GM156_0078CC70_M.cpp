@@ -10,7 +10,7 @@ extern G156S_0078CC70 *DAT_00b43ca8;
 int __cdecl F506230_156(int a, int b, int c, char *d, int e);
 void __cdecl F78cb40_156(int a, void *o);
 #pragma code_seg(".text$0078CC70")
-void __cdecl G156_0078CC70(G156T_0078CC70 *o)
+void __cdecl LoadAllExemplarData(G156T_0078CC70 *o)
 {
     G156S_0078CC70 *s = DAT_00b43ca8;
     if (s) {

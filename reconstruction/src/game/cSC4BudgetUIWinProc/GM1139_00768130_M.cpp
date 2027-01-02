@@ -45,12 +45,12 @@ extern S5C* DAT_00b43d5c;
 extern SE0* DAT_00b43ce0;
 extern SC4* DAT_00b43dc4;
 struct Bud { char pad_0x0[0x10]; W* f_0x10; Tax* f_0x14; char pad_0x18[0x138]; float f_0x150; 
-    void DisplayTaxes();
+    void DisplayTaxesWindow();
     void PrintPercentageString_00764D50(unsigned, unsigned, void*);
     void FUN_00766d00(); void FUN_00764850(); void FUN_00767990();
 };
 #pragma code_seg(".text$00768130")
-void Bud::DisplayTaxes()
+void Bud::DisplayTaxesWindow()
 {
     W* A;
     W* B;

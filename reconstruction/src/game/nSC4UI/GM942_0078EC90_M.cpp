@@ -66,7 +66,7 @@ char LoadStr(Str *s, int id, u32 k, Reg *r);
 char GetProp(int id, u32 k, Str *s);
 void GetU(int id, u32 k, u32 *v);
 #pragma code_seg(".text$0078EC90")
-Item *CreateCatalogItem(Ex *ex, Ar *ar, int kind, Reg *reg)
+Item *CreateCatalogItemFromExemplar(Ex *ex, Ar *ar, int kind, Reg *reg)
 {
     int id = ex->Id();
     Str s;

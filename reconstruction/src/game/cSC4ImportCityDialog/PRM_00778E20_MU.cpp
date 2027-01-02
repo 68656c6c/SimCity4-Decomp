@@ -40,10 +40,10 @@ struct Tree_00778E20 { V16 V4 V4 virtual int Add(int a, int b, void* c, void* d)
 struct Dlg_00778E20 {
     char p[0x1c]; int m1c; int m20; LNode_00778E20* m24; char q[0x48 - 0x28];
     int w0[4]; int w1[4];
-    void FUN_00778e20(Tree_00778E20* t, CList_00778E20* l, void* a3, int a4, char a5);
+    void AddCitiesToList(Tree_00778E20* t, CList_00778E20* l, void* a3, int a4, char a5);
 };
 #pragma code_seg(".text$00778E20")
-void Dlg_00778E20::FUN_00778e20(Tree_00778E20* t, CList_00778E20* l, void* a3, int a4, char a5)
+void Dlg_00778E20::AddCitiesToList(Tree_00778E20* t, CList_00778E20* l, void* a3, int a4, char a5)
 {
     int root = t->Add(0, -4, a3, 0);
     t->SetCol(root, 0, w0[0]);
