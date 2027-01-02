@@ -3,11 +3,11 @@
 struct cThing_0069F350
 {
     uint8_t pad0[0x6c];
-    int32_t GetFloat();
+    int32_t GetAverageCrime();
 };
 
 #pragma code_seg(".text$0069F350")
-int32_t cThing_0069F350::GetFloat()
+int32_t cThing_0069F350::GetAverageCrime()
 {
     return (int32_t)*(float *)((char *)this + 0x6c);
 }

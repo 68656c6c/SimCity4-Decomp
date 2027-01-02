@@ -3,9 +3,9 @@ struct G80P_006AE410 { virtual void p0(); virtual void p1(); virtual void p2(); 
 struct G80Q_006AE410 { virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3(); virtual void q4(); virtual void q5(); virtual void q6(); virtual void q7(); virtual void q8(); virtual void q9(); virtual void q10(); virtual void q11(); virtual void q12(); virtual void q13();
   virtual int Mode(); };
 struct G80X_006AE410 { char unknown_0x00[0x44]; G80Q_006AE410 *q; int gap; G80P_006AE410 *p; char pad_0x50[0x80-0x50]; float mul;
-  float Compute(); };
+  float ComputeGlobalMultiplier(); };
 #pragma code_seg(".text$006AE410")
-float G80X_006AE410::Compute()
+float G80X_006AE410::ComputeGlobalMultiplier()
 {
     float r = p->GetF(0x28f42aa0, 0);
     if (q->Mode() == 2)

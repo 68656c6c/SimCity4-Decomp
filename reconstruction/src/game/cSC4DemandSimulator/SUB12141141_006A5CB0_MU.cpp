@@ -55,7 +55,7 @@ struct Sim_006A5CB0 { V16 V16 V4 virtual City_006A5CB0* f90(); };
 extern Sim_006A5CB0 *g_sim_b43c94_006A5CB0;
 struct S {
     char p0[0x44]; Reg_006A5CB0 *m44; char p48[8]; Map_006A5CB0 m50; char p54[0x44]; LN_006A5CB0 *m98; char m9c[4];
-    void Run(char full);
+    void ResetRegionalDemands(char full);
 };
 __forceinline Node_006A5CB0 *NextNode_006A5CB0(Node_006A5CB0 *n)
 {
@@ -70,7 +70,7 @@ __forceinline Node_006A5CB0 *NextNode_006A5CB0(Node_006A5CB0 *n)
     return n;
 }
 #pragma code_seg(".text$006A5CB0")
-void S::Run(char full)
+void S::ResetRegionalDemands(char full)
 {
     LL list;
     list.head = 0;

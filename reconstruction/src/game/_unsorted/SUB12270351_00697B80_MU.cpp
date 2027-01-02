@@ -5,7 +5,7 @@ typedef unsigned int uint32_t;
 extern std::hash_set<uint32_t> DAT_00b48548_00697B80;
 
 #pragma code_seg(".text$00697B80")
-uint32_t __stdcall GetIds_00697B80(uint32_t *out, uint32_t *count)
+uint32_t __stdcall GetAllBuildingTypes(uint32_t *out, uint32_t *count)
 {
 	uint32_t total = DAT_00b48548_00697B80.size();
 	if (*count > total)

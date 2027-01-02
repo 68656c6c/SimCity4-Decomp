@@ -15,7 +15,7 @@ struct G187Tab_00697DD0 {
 };
 
 #pragma code_seg(".text$00697DD0")
-bool __stdcall FUN_00697dd0(unsigned key, G187Out_00697DD0* out)
+bool __stdcall GetBuildingKeyFromType(unsigned key, G187Out_00697DD0* out)
 {
     G187Tab_00697DD0 t(((G187Node_00697DD0**)DAT_00b4854c)[key % (unsigned)(DAT_00b48550 - DAT_00b4854c)], key); G187Tab_00697DD0 e(0, 0);
     if (t != e) {

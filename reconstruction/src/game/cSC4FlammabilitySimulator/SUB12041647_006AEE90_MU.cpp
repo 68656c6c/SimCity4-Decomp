@@ -46,10 +46,10 @@ struct MgrAE_006AEE90 { V16 V16 V4 V4 virtual void Find(ListAE_006AEE90*, PtAE_0
 struct A1_Sim_006AEE90 {
     char unknown_0x00[0x50]; MgrAE_006AEE90* mgr; char pad_0x54[0x8c - 0x54]; int cell;
     unsigned char Score_006AEE90(OccAE_006AEE90*);
-    char FUN_006aee90(int x, int z);
+    char ComputeTractRawFlammability(int x, int z);
 };
 #pragma code_seg(".text$006AEE90")
-char A1_Sim_006AEE90::FUN_006aee90(int x, int z)
+char A1_Sim_006AEE90::ComputeTractRawFlammability(int x, int z)
 {
     PtAE_006AEE90 mn, mx;
     mn.x = cell * x;

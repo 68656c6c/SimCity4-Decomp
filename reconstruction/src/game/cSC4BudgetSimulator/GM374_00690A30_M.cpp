@@ -30,10 +30,10 @@ struct W00690A30_00690A30 {
     virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
     virtual void p0(); virtual void p1(); virtual long long Get(int i);
     char unknown_0x04[0x20]; VB00690A30_00690A30 *b; char unknown_0x28[0x2c]; N00690A30_00690A30 *hdr;
-    long long Total();
+    long long GetTotalMonthlyIncome();
 };
 #pragma code_seg(".text$00690A30")
-long long W00690A30_00690A30::Total()
+long long W00690A30_00690A30::GetTotalMonthlyIncome()
 {
     long long sum = 0;
     for (int i = 0; i < 12; i++) sum += Get(i);

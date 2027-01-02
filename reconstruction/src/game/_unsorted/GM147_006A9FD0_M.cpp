@@ -25,10 +25,10 @@ struct G147I_006A9FD0 {
 struct G147T_006A9FD0 {
 	char unknown_0x00[0x4c];
 	G147N_006A9FD0 *hdr;
-	long long Total();
+	long long GetTotalIncome();
 };
 #pragma code_seg(".text$006A9FD0")
-long long G147T_006A9FD0::Total()
+long long G147T_006A9FD0::GetTotalIncome()
 {
 	long long sum = 0;
 	G147N_006A9FD0 *h = hdr;

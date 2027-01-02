@@ -23,7 +23,7 @@ typedef void (*CellFunction_0068C270)(short *targetCell, short sourceValue, int 
 #pragma code_seg(".text$0068C270")
 // call the function for every cell of the target with the value of the source grid at that place;
 // a finer source is averaged, a coarser one repeated
-void ApplyGridToGrid_0068C270_0068C270(cISC4SimGrid_0068C270<short> *target, cISC4SimGrid_0068C270<short> *source, CellFunction_0068C270 cellFunction_0068C270, int context)
+void ProcessTwoGridsWithCallback(cISC4SimGrid_0068C270<short> *target, cISC4SimGrid_0068C270<short> *source, CellFunction_0068C270 cellFunction_0068C270, int context)
 {
 	int targetShift = target->GetTractShift();
 	int targetCountX = target->GetTractCountX();

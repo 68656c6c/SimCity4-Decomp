@@ -43,10 +43,10 @@ struct G998_DB_006AB940 {
     char pad_u1[0x30]; float m34; float m38; char pad_0x3c[0x58 - 0x3c]; G998_Set_006AB940 m58;
     void Recalc_006AB940(int);
     void SetFundingPercentage_006AB940(float*, int, int);
-    void SetFunding(G998_H_006AB940* h, float* pct, unsigned id);
+    void SetLocalFundingPercent(G998_H_006AB940* h, float* pct, unsigned id);
 };
 #pragma code_seg(".text$006AB940")
-void G998_DB_006AB940::SetFunding(G998_H_006AB940* h, float* pct, unsigned id)
+void G998_DB_006AB940::SetLocalFundingPercent(G998_H_006AB940* h, float* pct, unsigned id)
 {
     if (*pct < g998_b49030_006AB940 || *pct > m38)
     {

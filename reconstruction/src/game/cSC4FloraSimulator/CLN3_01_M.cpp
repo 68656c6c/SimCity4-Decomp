@@ -286,11 +286,11 @@ G119_T_0040EB00_0078E690 *G119_T_0040EB00_0078E690::Assign_0078E690(const G119_T
 
 
 struct G148_C_006BF190_004ED930 {
-    virtual bool QI_004ED930(unsigned id_004ED930, void** out_004ED930);
+    virtual bool QueryInterface(unsigned id_004ED930, void** out_004ED930);
     virtual void AddRef_004ED930();
 };
 #pragma code_seg(".text$004ED930")
-bool G148_C_006BF190_004ED930::QI_004ED930(unsigned id_004ED930, void** out_004ED930)
+bool G148_C_006BF190_004ED930::QueryInterface(unsigned id_004ED930, void** out_004ED930)
 {
     switch (id_004ED930) {
     case 0xddcf3bd7:

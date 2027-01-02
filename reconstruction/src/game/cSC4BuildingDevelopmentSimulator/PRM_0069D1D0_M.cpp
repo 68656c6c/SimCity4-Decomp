@@ -9,7 +9,7 @@ void F69d130();
 void F695fd0();
 void F69c370();
 #pragma code_seg(".text$0069D1D0")
-bool Init_0069D1D0()
+bool StaticInit_0069D1D0()
 {
     if (!DAT_00b48540)
     {

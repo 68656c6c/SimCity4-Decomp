@@ -5,9 +5,9 @@ struct T405k_006A9A00 {
     void G(); // 0x6A9980
 };
 struct C6A_006A9A00 { char unknown_0x00[0x38]; __int64 t; __int64 out; char pad_0x48[0x5c-0x48]; bool fixed; char pad_u1[3]; T405k_006A9A00 *src;
-  void Set(__int64 v); };
+  void SetFullExpenses(__int64 v); };
 #pragma code_seg(".text$006A9A00")
-void C6A_006A9A00::Set(__int64 v)
+void C6A_006A9A00::SetFullExpenses(__int64 v)
 {
     t = v;
     if (!fixed) {

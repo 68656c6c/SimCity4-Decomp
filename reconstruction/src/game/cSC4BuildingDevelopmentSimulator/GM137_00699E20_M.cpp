@@ -18,7 +18,7 @@ extern G137Svc_00699E20* DAT_00b43ca8;
 bool G137Chk_005FD480(unsigned v, unsigned k, unsigned* out);
 struct G137Self_00699E20 { void Use_006991A0(unsigned v); };
 #pragma code_seg(".text$00699E20")
-void G137Init_00699E20(void* ex, G137Self_00699E20* self)
+void InitDynamicDataFromExemplar(void* ex, G137Self_00699E20* self)
 {
 	G137Rec_00699E20* p = 0;
 	if (DAT_00b43ca8->Get(ex, 0xa52160f5, &p, 0, 0)) {

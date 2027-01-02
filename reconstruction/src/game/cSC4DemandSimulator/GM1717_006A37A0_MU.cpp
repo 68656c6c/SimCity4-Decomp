@@ -1,6 +1,6 @@
 #include <map>
 #pragma code_seg(".text$006A37A0")
-void __stdcall F_006A37A0_006A37A0(std::map<unsigned long, float> *mp)
+void __stdcall ZeroCensusInfo(std::map<unsigned long, float> *mp)
 {
     std::map<unsigned long, float> &m = *mp;
     m[0x2111] = 0.0f;

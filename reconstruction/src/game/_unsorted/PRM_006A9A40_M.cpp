@@ -7,7 +7,7 @@ public:
 class cOwner_006A9A40
 {
 public:
-	void SetAmount(__int64 newAmount);
+	void SetIncome(__int64 newAmount);
 
 private:
 	char pad_0x00[0x48];
@@ -17,7 +17,7 @@ private:
 };
 
 #pragma code_seg(".text$006A9A40")
-void cOwner_006A9A40::SetAmount(__int64 newAmount)
+void cOwner_006A9A40::SetIncome(__int64 newAmount)
 {
 	amount = newAmount < 0 ? 0 : newAmount;
 	target->Update();

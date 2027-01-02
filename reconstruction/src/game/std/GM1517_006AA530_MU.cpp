@@ -15,10 +15,10 @@ struct Sim_A530_006AA530 {
     virtual void Detach_006AA530(Holder_A530_006AA530 *, int, int, unsigned long) = 0;
     char pad_0x4[0x58 - 4];
     S_A530_006AA530 holders;
-    void Remove(Holder_A530_006AA530 *h, unsigned long id);
+    void RemoveLocallyFundedObject(Holder_A530_006AA530 *h, unsigned long id);
 };
 #pragma code_seg(".text$006AA530")
-void Sim_A530_006AA530::Remove(Holder_A530_006AA530 *h, unsigned long id)
+void Sim_A530_006AA530::RemoveLocallyFundedObject(Holder_A530_006AA530 *h, unsigned long id)
 {
     S_A530_006AA530::iterator it = holders.find(std::pair<Holder_A530_006AA530 *, unsigned long>(h, id));
     if (it != holders.end())

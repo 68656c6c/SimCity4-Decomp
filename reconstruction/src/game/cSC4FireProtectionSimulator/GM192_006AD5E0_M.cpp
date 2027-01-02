@@ -8,10 +8,10 @@ struct G192Q_006AD5E0 {
 struct G192R_006AD5E0 { int u0, u1; float f; unsigned b, c, a; };
 struct G192T_006AD5E0 {
     char unknown_0x00[8]; G192Q_006AD5E0 q;
-    bool GetCov(unsigned id, float *mul, float *cov, float *fo);
+    bool GetOccupantCoverage(unsigned id, float *mul, float *cov, float *fo);
 };
 #pragma code_seg(".text$006AD5E0")
-bool G192T_006AD5E0::GetCov(unsigned id, float *mul, float *cov, float *fo)
+bool G192T_006AD5E0::GetOccupantCoverage(unsigned id, float *mul, float *cov, float *fo)
 {
     G192R_006AD5E0 s;
     *cov = 0.0f;

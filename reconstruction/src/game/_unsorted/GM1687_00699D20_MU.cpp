@@ -14,7 +14,7 @@ struct HS_699_00699D20 {
     __forceinline Pair_699_00699D20 insert(const unsigned& v) { resize(cnt + 1); return ins_00699D20(v); }
 };
 #pragma code_seg(".text$00699D20")
-int __stdcall FUN_00699d20_00699D20(HS_699_00699D20* out, unsigned key)
+int __stdcall GetBuildingTypesByFamily(HS_699_00699D20* out, unsigned key)
 {
     int n;
     n = 0;

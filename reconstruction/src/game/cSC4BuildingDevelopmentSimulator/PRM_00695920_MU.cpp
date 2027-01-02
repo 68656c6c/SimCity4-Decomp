@@ -10,10 +10,10 @@ struct G163_O_00695920_00695920 {
 struct G163_S_00695920_00695920 {
     char unknown_0x00[0x70];
     G163_O_00695920_00695920 *o;
-    bool Claim(unsigned short amt);
+    bool ClaimConstructionResources(unsigned short amt);
 };
 #pragma code_seg(".text$00695920")
-bool G163_S_00695920_00695920::Claim(unsigned short amt)
+bool G163_S_00695920_00695920::ClaimConstructionResources(unsigned short amt)
 {
     float a = (float)amt;
     if ((o->Cur() + a) <= o->Max())

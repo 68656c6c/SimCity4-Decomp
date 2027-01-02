@@ -19,7 +19,7 @@ bool G272Chk_005FD480(unsigned v, unsigned k, unsigned* out);
 struct G272Ex_006A7840 { int p[2]; unsigned f8; };
 struct G272Self_006A7840 { void Use_006A5350(unsigned a, unsigned v); };
 #pragma code_seg(".text$006A7840")
-void G272Init_006A7840(G272Ex_006A7840* ex, G272Self_006A7840* self)
+void InitDynamicDataFromExemplar(G272Ex_006A7840* ex, G272Self_006A7840* self)
 {
 	G272Rec_006A7840* p = 0;
 	if (DAT_00b43ca8->Get(ex, 0xa52160f5, &p, 0, 0)) {

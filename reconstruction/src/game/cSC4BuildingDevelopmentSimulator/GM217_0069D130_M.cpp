@@ -6,7 +6,7 @@ void __cdecl F698f50_0069D130(void *s);
 void __cdecl F69d0a0_0069D130(void *s);
 extern G217M_0069D130 *DAT_00b43ca8;
 #pragma code_seg(".text$0069D130")
-void G217F_0069D130(void *s)
+void InitStaticDataFromExemplar(void *s)
 {
     G217X_0069D130 *p = 0;
     if (DAT_00b43ca8->Q(s, 0xa52160f5, &p, 0, 0)) {

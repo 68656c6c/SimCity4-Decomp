@@ -38,7 +38,7 @@ struct cSC4AuraSimulator_0068D700 {
     void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$0068D700")
-static void LoadCurve_0068D700(cISCPropertyHolder* p, unsigned id, cSC4ResponseCurve_0068D700** out)
+static void ReadCurveProperty(cISCPropertyHolder* p, unsigned id, cSC4ResponseCurve_0068D700** out)
 {
     cISCProperty* prop = p->GetProperty(id);
     if (prop) {
@@ -64,17 +64,17 @@ void cSC4AuraSimulator_0068D700::ReadSimulatorTunableValues()
         holder = resource->AsPropertyHolder();
     if (!holder)
         return;
-    LoadCurve_0068D700(holder, 0xea023270, &auraCurve);
-    LoadCurve_0068D700(holder, 0xea023275, &curve_0xe8);
-    LoadCurve_0068D700(holder, 0xea023276, &curve_0xec);
-    LoadCurve_0068D700(holder, 0xea023277, &curve_0xf0);
-    LoadCurve_0068D700(holder, 0xea023278, &curve_0xf4);
-    LoadCurve_0068D700(holder, 0xea023279, &curve_0xf8);
-    LoadCurve_0068D700(holder, 0xea02327f, &curve_0xfc);
-    LoadCurve_0068D700(holder, 0xea023280, &curve_0x100);
+    ReadCurveProperty(holder, 0xea023270, &auraCurve);
+    ReadCurveProperty(holder, 0xea023275, &curve_0xe8);
+    ReadCurveProperty(holder, 0xea023276, &curve_0xec);
+    ReadCurveProperty(holder, 0xea023277, &curve_0xf0);
+    ReadCurveProperty(holder, 0xea023278, &curve_0xf4);
+    ReadCurveProperty(holder, 0xea023279, &curve_0xf8);
+    ReadCurveProperty(holder, 0xea02327f, &curve_0xfc);
+    ReadCurveProperty(holder, 0xea023280, &curve_0x100);
     int i;
     for (i = 0; i < 4; i++)
-        LoadCurve_0068D700(holder, 0xea023271 + i, &wealthCurves[i]);
+        ReadCurveProperty(holder, 0xea023271 + i, &wealthCurves[i]);
     factor_0x104 = 0.6f;
     factor_0x108 = 0.4f;
     GetPropertyFloat_0068D700(holder, 0xea02327a, &factor_0x104);

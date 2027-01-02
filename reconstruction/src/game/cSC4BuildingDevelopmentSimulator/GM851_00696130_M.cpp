@@ -9,7 +9,7 @@ struct Reg { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 extern Reg *DAT_00b43d74;
 struct N { int c; N *parent, *left, *right; void *pad; void *obj; };
 #define NEXT(n) { N *r_ = (n)->right; if (r_ == 0) { r_ = (n)->parent; if ((n) == r_->right) { do { (n) = r_; r_ = (n)->parent; } while ((n) == r_->right); } if ((n)->right != r_) (n) = r_; } else { N *l_ = r_->left; for (; l_ != 0; l_ = l_->left) r_ = l_; (n) = r_; } }
-struct H { char pad_0x0[0x5c]; N * f_0x5c; char pad_0x60[0x10]; void * f_0x70; int f_0x74; char pad_0x78[0x48]; unsigned f_0xc0; unsigned f_0xc4; float f_0xc8;  void Sim(); };
+struct H { char pad_0x0[0x5c]; N * f_0x5c; char pad_0x60[0x10]; void * f_0x70; int f_0x74; char pad_0x78[0x48]; unsigned f_0xc0; unsigned f_0xc4; float f_0xc8;  void DoMonthlySimulation(); };
 __forceinline N* Next_696(N* x)
 {
     if (x->right) {
@@ -23,7 +23,7 @@ __forceinline N* Next_696(N* x)
     return x;
 }
 #pragma code_seg(".text$00696130")
-void H::Sim()
+void H::DoMonthlySimulation()
 {
     if (f_0x74 == 0)
     {

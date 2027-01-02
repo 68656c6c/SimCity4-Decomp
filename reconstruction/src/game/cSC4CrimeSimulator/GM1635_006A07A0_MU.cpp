@@ -24,10 +24,10 @@ struct CSim_006A07A0 {
     PCurve_006A07A0 m15c;
     float m16c;
     float m170;
-    void ReadTunables();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006A07A0")
-void CSim_006A07A0::ReadTunables()
+void CSim_006A07A0::ReadSimulatorTunableValues()
 {
     md8 = 2;
     m16c = 0.5f;

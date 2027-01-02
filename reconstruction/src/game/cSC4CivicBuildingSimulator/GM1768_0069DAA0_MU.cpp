@@ -39,10 +39,10 @@ struct List_0069DAA0 { LNode_0069DAA0 *head; It *FUN_00413f70(It *ret, It pos);
 inline It Find69D_0069DAA0(It f, It l, IBld_0069DAA0 *const &v) { while (f.n != l.n && f.n->val != v) f.n = f.n->next; return f; }
 struct Sim_0069DAA0 {
     char p[0x40]; List_0069DAA0 a40; List_0069DAA0 b44;
-    void Removed(IOcc_0069DAA0 *occ);
+    void DoBuildingRemoved(IOcc_0069DAA0 *occ);
 };
 #pragma code_seg(".text$0069DAA0")
-void Sim_0069DAA0::Removed(IOcc_0069DAA0 *occ)
+void Sim_0069DAA0::DoBuildingRemoved(IOcc_0069DAA0 *occ)
 {
     uint id = occ->s3()->s6();
     IG_0069DAA0 *g = DAT_00b43d64_0069DAA0;
