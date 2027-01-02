@@ -1,56 +1,45 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IObj_42_00425CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned GetID(); };
-struct IMgr_42_00425CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual int f24(IObj_42_00425CA0*); };
-struct IGetter_42_00425CA0 { V64 V4 V1 V1 V1 virtual IMgr_42_00425CA0* f11c(); };
-struct IThing_42_00425CA0 { V16 V16 V4 V4 V1 virtual int fa4(); };
-struct ILookup_42_00425CA0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual IThing_42_00425CA0* f38(unsigned); };
-struct X_42_00425CA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual bool f0c(unsigned); X_42_00425CA0* FUN_00424ab0(int); };
-extern IGetter_42_00425CA0* DAT_00b43cec_00425CA0;
-extern ILookup_42_00425CA0* DAT_00b43d08_00425CA0;
-struct C_42_00425CA0 {
-    char unknown_0x00[0xc];
-    IObj_42_00425CA0* m0c;
-    char unknown_0x10[0x44];
-    int m54;
-    bool FUN_00425ca0(IObj_42_00425CA0* o, bool create, bool check);
-};
-#pragma code_seg(".text$00425CA0")
-bool C_42_00425CA0::FUN_00425ca0(IObj_42_00425CA0* o, bool create, bool check)
+#include "cISC4City.h"
+#include "cISC4LotManager.h"
+#include "cSC4MySim.h"
+
+extern cISC4City *gCity;               // 0x00B43CEC
+extern cISC4LotManager *gLotManager;   // 0x00B43D08
+
+// the filter that accepts a building in which a Sim can live, 0x10 bytes
+class cSimResidenceFilter_00425CA0 : public cIGZUnknown
 {
-    IMgr_42_00425CA0* mgr = DAT_00b43cec_00425CA0->f11c();
-    if (o == m0c)
-        return false;
-    ILookup_42_00425CA0* lk = DAT_00b43d08_00425CA0;
-    IThing_42_00425CA0* t = lk->f38(o->GetID());
-    if (check && t && t->fa4() != m54)
-        return false;
-    if (mgr->f24(o))
-        return false;
-    if (create) {
-        void* m = operator new(0x10);
-        X_42_00425CA0* x = m ? ((X_42_00425CA0*)m)->FUN_00424ab0(1) : 0;
-        if (x)
-            x->AddRef();
-        bool r = x->f0c(o->GetID());
-        x->Release();
-        return r;
-    }
-    return true;
+public:
+	cSimResidenceFilter_00425CA0(bool unknown);              // 0x00424AB0
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);  // slot 3
+
+	char pad_0x04[0x10 - 0x04];
+};
+
+#pragma code_seg(".text$00425CA0")
+// Can the Sim move into this building? Not when it or another Sim of the player lives there, and if wanted only when its wealth is that of the Sim.
+bool cSC4MySim::TestForResidence(cISC4BuildingOccupant *residence, bool useFilter, bool checkWealth)
+{
+	cISC4MySimAgentSimulator *simulator = gCity->GetMySimAgentSimulator();
+	if (residence == mResidence)
+		return false;
+	cISC4LotManager *lotManager = gLotManager;
+	cISC4Lot *lot = lotManager->GetOccupantLot(residence->AsOccupant());
+	if (checkWealth && lot && lot->GetOccupantWealth() != mWealth)
+		return false;
+	if (simulator->MySimLivesHere(residence))
+		return false;
+	if (useFilter)
+	{
+		cSimResidenceFilter_00425CA0 *filter = new cSimResidenceFilter_00425CA0(true);
+		if (filter)
+			filter->AddRef();
+		bool canLiveThere = filter->IsOccupantIncluded(residence->AsOccupant());
+		filter->Release();
+		return canLiveThere;
+	}
+	return true;
 }
 #pragma code_seg()
-
-

@@ -1,39 +1,40 @@
-struct G154_P_00424BD0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10();  virtual int *V11(); };
-void __cdecl G154_Send_00603040(void *dst, unsigned id, unsigned v, int z);
-struct G154_Cls_00424BD0 {
-    char unknown_0x00[0x54];
-    int state;
-    void GetJobTitle(G154_P_00424BD0 *p, void *dst);
-};
+#include "cSC4MySim.h"
+
+class cISCStringDetokenizer;
+void SC4LoadString(cIGZString &text, uint32_t group, uint32_t instance, cISCStringDetokenizer *detokenizer);   // 0x00603040
+
 #pragma code_seg(".text$00424BD0")
-void G154_Cls_00424BD0::GetJobTitle(G154_P_00424BD0 *p, void *dst)
+// The title depends on the wealth of the Sim and on what the building is for.
+void cSC4MySim::GetJobTitle(cISC4BuildingOccupant *job, cIGZString &title)
 {
-    if (p) {
-        int v = *p->V11();
-        unsigned id;
-        switch (state) {
-        case 1:
-            if (v >= 5 && v <= 8)
-                id = (v == 5) ? 0x8a538a5e + 1 : 0x8a538a5e;
-            else
-                id = (v != 2) ? 0x8a538a60 + 1 : 0x8a538a60;
-            break;
-        case 2:
-            if (v >= 5 && v <= 8)
-                id = 0x8a538a62;
-            else
-                id = (v != 2) ? 0x8a538a63 + 1 : 0x8a538a63;
-            break;
-        case 3:
-            if (v >= 5 && v <= 8)
-                id = 0x8a538a65;
-            else
-                id = (v != 2) ? 0x8a538a66 + 1 : 0x8a538a66;
-            break;
-        default:
-            return;
-        }
-        G154_Send_00603040(dst, 0xea231e96, id, 0);
-    }
+	if (job)
+	{
+		int32_t purpose = *(int32_t *)&job->GetBuildingProfile();
+		uint32_t instance;
+		switch (mWealth)
+		{
+		case 1:
+			if (purpose >= 5 && purpose <= 8)
+				instance = (purpose == 5) ? 0x8a538a5e + 1 : 0x8a538a5e;
+			else
+				instance = (purpose != 2) ? 0x8a538a60 + 1 : 0x8a538a60;
+			break;
+		case 2:
+			if (purpose >= 5 && purpose <= 8)
+				instance = 0x8a538a62;
+			else
+				instance = (purpose != 2) ? 0x8a538a63 + 1 : 0x8a538a63;
+			break;
+		case 3:
+			if (purpose >= 5 && purpose <= 8)
+				instance = 0x8a538a65;
+			else
+				instance = (purpose != 2) ? 0x8a538a66 + 1 : 0x8a538a66;
+			break;
+		default:
+			return;
+		}
+		SC4LoadString(title, 0xea231e96, instance, 0);
+	}
 }
 #pragma code_seg()

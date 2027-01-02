@@ -1,321 +1,42 @@
-// cSC4MySim: Lua-driven helpers (PickIdleOffset, StartGhostEffect, Die, ...)
-// cSC4MySim (Mac name; clsid 0x4A1DBBBF) methods, first batch.  Layout (from the
-// constructor at 0x00429890): cSC4Advisor base (size 0xB8: vtables at +0, +8 cISC4Advisor,
-// +0xC, +0x10), cISC4MySim interface base at +0xB8 (vtable 0xA85080; "S" below takes that
-// pointer), members from +0xBC up to 0x2B8.  Method names are Mac names where the
-// cISC4MySim header order ties them; FnXXXXXX are unidentified members of the full object.
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZString.h"
-#define F(T, o) (*(T *)((char *)this + (o)))
-#define FM(m, T, o) (*(T *)((char *)(m) + (o)))
+// cSC4MySim: functions that work with the Lua script of the advisors, and the death of the Sim.
+#include "cISC4AutomataControllerManager.h"
+#include "cISC4City.h"
+#include "cSC4MySim.h"
 
-// --- stand-in interfaces (slot index in the name)
-struct SB
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void v05() = 0;
-	virtual void pad06() = 0;
-	virtual bool v07(void *p, int a, int b) = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual bool v0d(void *p) = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void v20() = 0;
-	virtual void pad21() = 0;
-	virtual void pad22() = 0;
-	virtual void v23() = 0;
-	virtual void pad24() = 0;
-	virtual void pad25() = 0;
-	virtual void pad26() = 0;
-	virtual void v27() = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual void pad2a() = 0;
-	virtual void pad2b() = 0;
-	virtual void pad2c() = 0;
-	virtual void pad2d() = 0;
-	virtual void pad2e() = 0;
-	virtual void pad2f() = 0;
-	virtual void pad30() = 0;
-	virtual void pad31() = 0;
-	virtual void pad32() = 0;
-	virtual void pad33() = 0;
-	virtual void pad34() = 0;
-	virtual void pad35() = 0;
-	virtual void pad36() = 0;
-	virtual void pad37() = 0;
-	virtual bool v38() = 0;
-	virtual void pad39() = 0;
-	virtual void pad3a() = 0;
-	virtual void pad3b() = 0;
-	virtual void pad3c() = 0;
-	virtual void pad3d() = 0;
-	virtual void pad3e() = 0;
-	virtual void pad3f() = 0;
-	virtual bool v40() = 0;
-	virtual void pad41() = 0;
-	virtual void pad42() = 0;
-	virtual void pad43() = 0;
-	virtual void v44() = 0;
-};
-
-// command tools created by the MySim (ChangeHouse, ChangeJob, Dispatch)
-struct M;
-
-// the full object (this of the cSC4Advisor part)
-struct MV
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void pad03();
-	virtual void pad04();
-	virtual void pad05();
-	virtual void pad06();
-	virtual void pad07();
-	virtual void pad08();
-	virtual void pad09();
-	virtual void pad0a();
-	virtual void pad0b();
-	virtual void pad0c();
-	virtual void pad0d();
-	virtual void pad0e();
-	virtual void pad0f();
-	virtual int v10();
-};
-
-struct M : MV
-{
-	char pad_0x4[0x2b8 - 4];
-	M();
-	bool Fn426CE0();
-	void Fn426DF0(uint32_t id);
-	bool Fn426480();
-	bool MoveOut();
-	void RemoveHomeSound();
-	bool Fn426580(int a, int b);
-	void LeaveCity();
-	void Fn426570(char c);
-	int Fn426950();
-	void Fn426EA0();
-	int Fn426560();
-};
-
-// the cISC4MySim part (this = object + 0xB8)
-struct S : SB
-{
-	int GetHomeName();
-	int GetJobName();
-	int GetJobTitle();
-	void HideResidence();
-	void SetPylonVisibility(int v);
-	void DoNeighborConnectionRemoved(int a, int b);
-	bool CreateDispatchTool();
-	bool CreateChangeHouseTool();
-	bool CreateChangeJobTool();
-	void LeaveForWork();
-	void ReturnHome();
-	bool CanUDriveIt();
-	uint32_t GetModelButtonBitmapID(bool pedestrian);
-};
-
-#include <string>
-#include <string.h>
-
-struct LuaI : cIGZUnknown
-{
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual int gettop() = 0;
-	virtual void settop(int top) = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual int type(int idx) = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual double tonumber(int idx) = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void pad20() = 0;
-	virtual void s21(const char *s) = 0;
-	virtual void pad22() = 0;
-	virtual void pad23() = 0;
-	virtual void pad24() = 0;
-	virtual void s25(const char *s) = 0;
-	virtual void pad26() = 0;
-	virtual void s27(int idx) = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual void pad2a() = 0;
-	virtual void s2b(int ref) = 0;
-	virtual void s2c() = 0;
-	virtual void s2d(const char *s) = 0;
-	virtual void pad2e() = 0;
-	virtual void pad2f() = 0;
-	virtual void pad30() = 0;
-	virtual void pad31() = 0;
-	virtual int s32(int n) = 0;
-	virtual int pcall(int nargs, int nres) = 0;
-};
-
-struct Rec20c { void Fn432860(int a, int b, int c); };
-
-struct SimMgr2
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void pad20() = 0;
-	virtual void pad21() = 0;
-	virtual void pad22() = 0;
-	virtual void pad23() = 0;
-	virtual void pad24() = 0;
-	virtual void pad25() = 0;
-	virtual void pad26() = 0;
-	virtual void pad27() = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual void pad2a() = 0;
-	virtual void pad2b() = 0;
-	virtual void pad2c() = 0;
-	virtual void pad2d() = 0;
-	virtual void pad2e() = 0;
-	virtual struct EvtSink *s2f() = 0;
-};
-
-struct EvtSink
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void s0a(cRZString *name, int a, void *data) = 0;
-};
-
-extern void *gSimMgr;   // 0x00B43CEC
-
-struct MP : M
-{
-	int PickIdleOffset();
-	void StartGhostEffect();
-	void Die();
-	void Fn429040();
-	void Fn427770(int a, int b, int c, int d, int e);
-};
-
-struct SP : S
-{
-	bool ActivateLuaContext();
-};
+extern cISC4City *gCity;   // 0x00B43CEC
 
 #pragma code_seg(".text$004258F0")
-int MP::PickIdleOffset()
+// The script chooses the animation of the Sim while it has nothing to do.
+int32_t cSC4MySim::PickIdleOffset()
 {
-	int top = F(LuaI *, 0x1f0)->gettop();
-	int result = -1;
-	((SB *)((char *)this + 0xb8))->v44();
-	F(LuaI *, 0x1f0)->s25("game");
-	if (F(LuaI *, 0x1f0)->type(-1) == 5)
+	int32_t top = mLua->GetTop();
+	int32_t offset = -1;
+	ActivateLuaContext();
+	mLua->GetGlobal("game");
+	if (mLua->Type(-1) == 5)
 	{
-		F(LuaI *, 0x1f0)->s21("mysim_get_idle_animation_offset");
-		F(LuaI *, 0x1f0)->s27(-2);
-		if (F(LuaI *, 0x1f0)->type(-1) == 6)
+		mLua->PushString("mysim_get_idle_animation_offset");
+		mLua->RawGet(-2);
+		if (mLua->Type(-1) == 6)
 		{
-			F(LuaI *, 0x1f0)->s2b(F(int, 0x164));
-			if (!F(LuaI *, 0x1f0)->pcall(1, 1))
-				result = (int)F(LuaI *, 0x1f0)->tonumber(-1);
+			mLua->GetRef(mLuaTable);
+			if (!mLua->CallProtected(1, 1))
+				offset = (int32_t)mLua->ToNumber(-1);
 		}
 	}
-	F(Rec20c *, 0x20c)->Fn432860(2, result, 0);
-	F(LuaI *, 0x1f0)->settop(top);
-	return result;
+	mDispatch->SetModelOffset(cSC4MySimDispatch::kModelRandomWalk, offset, false);
+	mLua->SetTop(top);
+	return offset;
 }
 
 #pragma code_seg(".text$00428900")
-void MP::Die()
+void cSC4MySim::Die()
 {
-	if (F(int, 0xc0))
+	if (mState)
 	{
 		{
-			cRZString name("my_sim_died");
-			((SimMgr2 *)gSimMgr)->s2f()->s0a(&name, 0, &F(float, 0xd0));
+			cRZString groupName("my_sim_died");
+			gCity->GetAutomataControllerManager()->AddControllersFromOccupantGroup(groupName, 0, &mResidencePosition.x);
 		}
 		StartGhostEffect();
 		LeaveCity();
@@ -323,27 +44,27 @@ void MP::Die()
 }
 
 #pragma code_seg(".text$00429040")
-void MP::Fn429040()
+void cSC4MySim::CreateLuaTable()
 {
-	if (F(LuaI *, 0x1f0))
+	if (mLua)
 	{
-		F(LuaI *, 0x1f0)->s2c();
-		F(int, 0x164) = F(LuaI *, 0x1f0)->s32(1);
-		Fn427770(-1, -1, -1, -1, 1);
+		mLua->NewTable();
+		mLuaTable = mLua->Ref(1);
+		UpdateTripVariables(-1, -1, -1, -1, true);
 	}
 }
 
 #pragma code_seg(".text$00429830")
-bool SP::ActivateLuaContext()
+bool cSC4MySim::ActivateLuaContext()
 {
-	if (F(LuaI *, 0x138))
+	if (mLua)
 	{
-		if (!F(int, 0xac))
-			((MP *)((char *)this - 0xb8))->Fn429040();
-		if (F(int, 0xac) > 0)
+		if (!mLuaTable)
+			CreateLuaTable();
+		if (mLuaTable > 0)
 		{
-			F(LuaI *, 0x138)->s2b(F(int, 0xac));
-			F(LuaI *, 0x138)->s2d("mysim");
+			mLua->GetRef(mLuaTable);
+			mLua->SetGlobal("mysim");
 			return true;
 		}
 	}

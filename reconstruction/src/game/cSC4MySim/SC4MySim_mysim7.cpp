@@ -1,201 +1,9 @@
-// cSC4MySim state helpers and cSC4MySimAgentSimulator (clsid 0x29E37DEC) small methods.
-// cSC4MySim (Mac name; clsid 0x4A1DBBBF) methods, first batch.  Layout (from the
-// constructor at 0x00429890): cSC4Advisor base (size 0xB8: vtables at +0, +8 cISC4Advisor,
-// +0xC, +0x10), cISC4MySim interface base at +0xB8 (vtable 0xA85080; "S" below takes that
-// pointer), members from +0xBC up to 0x2B8.  Method names are Mac names where the
-// cISC4MySim header order ties them; FnXXXXXX are unidentified members of the full object.
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#define F(T, o) (*(T *)((char *)this + (o)))
-#define FM(m, T, o) (*(T *)((char *)(m) + (o)))
+// Small functions of cSC4MySim and of cSC4MySimAgentSimulator (class ID 0x29E37DEC).
+#include "cISC4ResidentialSimulator.h"
+#include "cSC4MySim.h"
 
-// --- stand-in interfaces (slot index in the name)
-struct SB
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void v05() = 0;
-	virtual void pad06() = 0;
-	virtual bool v07(void *p, int a, int b) = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual bool v0d(void *p) = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void v20() = 0;
-	virtual void pad21() = 0;
-	virtual void pad22() = 0;
-	virtual void v23() = 0;
-	virtual void pad24() = 0;
-	virtual void pad25() = 0;
-	virtual void pad26() = 0;
-	virtual void v27() = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual void pad2a() = 0;
-	virtual void pad2b() = 0;
-	virtual void pad2c() = 0;
-	virtual void pad2d() = 0;
-	virtual void pad2e() = 0;
-	virtual void pad2f() = 0;
-	virtual void pad30() = 0;
-	virtual void pad31() = 0;
-	virtual void pad32() = 0;
-	virtual void pad33() = 0;
-	virtual void pad34() = 0;
-	virtual void pad35() = 0;
-	virtual void pad36() = 0;
-	virtual void pad37() = 0;
-	virtual bool v38() = 0;
-	virtual void pad39() = 0;
-	virtual void pad3a() = 0;
-	virtual void pad3b() = 0;
-	virtual void pad3c() = 0;
-	virtual void pad3d() = 0;
-	virtual void pad3e() = 0;
-	virtual void pad3f() = 0;
-	virtual bool v40() = 0;
-	virtual void pad41() = 0;
-	virtual void pad42() = 0;
-	virtual void pad43() = 0;
-	virtual void v44() = 0;
-};
+extern cISC4ResidentialSimulator *gResidentialSimulator;   // 0x00B43DA4
 
-struct Rec3c { char unknown_0x00[0x3c]; int m3c; void Fn434670(); };
-
-// command tools created by the MySim (ChangeHouse, ChangeJob, Dispatch)
-struct M;
-
-void __cdecl Fn424FE0();
-
-// the full object (this of the cSC4Advisor part)
-struct MV
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void pad03();
-	virtual void pad04();
-	virtual void pad05();
-	virtual void pad06();
-	virtual void pad07();
-	virtual void pad08();
-	virtual void pad09();
-	virtual void pad0a();
-	virtual void pad0b();
-	virtual void pad0c();
-	virtual void pad0d();
-	virtual void pad0e();
-	virtual void pad0f();
-	virtual int v10();
-};
-
-struct M : MV
-{
-	char pad_0x4[0x2b8 - 4];
-	M();
-	bool Fn426CE0();
-	void Fn426DF0(uint32_t id);
-	bool Fn426480();
-	bool MoveOut();
-	void RemoveHomeSound();
-	bool Fn426580(int a, int b);
-	void LeaveCity();
-	void Fn426570(char c);
-	int Fn426950();
-	void Fn426EA0();
-	int Fn426560();
-};
-
-// the cISC4MySim part (this = object + 0xB8)
-struct S : SB
-{
-	int GetHomeName();
-	int GetJobName();
-	int GetJobTitle();
-	void HideResidence();
-	void SetPylonVisibility(int v);
-	void DoNeighborConnectionRemoved(int a, int b);
-	bool CreateDispatchTool();
-	bool CreateChangeHouseTool();
-	bool CreateChangeJobTool();
-	void LeaveForWork();
-	void ReturnHome();
-	bool CanUDriveIt();
-	uint32_t GetModelButtonBitmapID(bool pedestrian);
-};
-
-
-struct GX2
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void pad20() = 0;
-	virtual void pad21() = 0;
-	virtual void pad22() = 0;
-	virtual void pad23() = 0;
-	virtual void pad24() = 0;
-	virtual void pad25() = 0;
-	virtual void pad26() = 0;
-	virtual void pad27() = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual bool s2a(int a) = 0;
-};
-
-extern GX2 *gGX2;               // 0x00B43DA4
 struct OStrmW : cIGZUnknown
 {
 	virtual void pad03() = 0;
@@ -216,23 +24,6 @@ struct OStrmW : cIGZUnknown
 	virtual bool GetError() = 0;
 };
 
-struct MQ : M
-{
-	void QuitJob();
-	void Fn42CA30();
-	void Spawn();
-	void Fn42CAD0();
-	void Fn42AA40();
-	void StartGhostEffect();
-	void Fn429D90();
-	M *DeletingDtor(uint32_t flags);
-};
-
-struct SQ : S
-{
-	void DoBuildingChanged(void *occ);
-};
-
 // cSC4MySimAgentSimulator: three interface bases at +0, +4, +8
 struct AB0 { virtual void a0() = 0; virtual void AddRef() = 0; };
 struct AB1 { virtual void a1() = 0; };
@@ -246,84 +37,90 @@ struct AgentSim : AB0, AB1, AB2
 	int Fn42E410();
 };
 
-#pragma code_seg(".text$0042AA20")
-M *MQ::DeletingDtor(uint32_t flags)
+// The deleting destructor, which cl writes itself where it puts the class table. Here it is an ordinary function.
+struct cSC4MySimDelete_0042AA20 : public cSC4MySim
 {
-	Fn429D90();
+	void *Delete(uint32_t flags);
+};
+
+#pragma code_seg(".text$0042AA20")
+void *cSC4MySimDelete_0042AA20::Delete(uint32_t flags)
+{
+	static_cast<cSC4MySim *>(this)->cSC4MySim::~cSC4MySim();
 	if (flags & 1)
 		delete (void *)this;
 	return this;
 }
-
 #pragma code_seg(".text$0042C020")
-void SQ::DoBuildingChanged(void *occ)
+void cSC4MySim::DoBuildingChanged(cISC4BuildingOccupant *building)
 {
-	if (F(int, 8))
+	if (mState)
 	{
-		if (occ == F(void *, 0xc) || occ == F(void *, 0x28))
-			((MQ *)((char *)this - 0xb8))->Fn42AA40();
+		if (building == mResidence || building == mJob)
+			UpdateVariables();
 	}
 }
 
 #pragma code_seg(".text$0042C050")
-void MQ::QuitJob()
+void cSC4MySim::QuitJob()
 {
-	if (F(int, 0xc0))
+	if (mState)
 	{
-		if (F(int, 0xe0))
+		if (mJob)
 		{
-			((SB *)((char *)this + 0xb8))->v27();
-			F(cRZAutoRefCount<cIGZUnknown>, 0xe0) = 0;
+			ReturnHome();
+			mJob = 0;
 		}
-		else if (F(int, 0xe4))
+		else if (mJobCity)
 		{
-			F(cRZAutoRefCount<cIGZUnknown>, 0xe4) = 0;
-			F(int, 0xe8) = 0;
-			F(int, 0xec) = 0;
+			mJobCity = 0;
+			mJobCityX = 0;
+			mJobCityZ = 0;
 		}
-		if (F(int, 0xc0) != 5)
-			F(int, 0xc0) = 2;
-		Fn42AA40();
+		if (mState != 5)
+			mState = 2;
+		UpdateVariables();
 	}
 }
 
 #pragma code_seg(".text$0042CA30")
-void MQ::Fn42CA30()
+void cSC4MySim::Retire()
 {
-	if (F(int, 0xc0))
+	if (mState)
 	{
 		QuitJob();
-		F(bool, 0x158) = true;
-		F(int, 0x150) = F(Rec3c *, 0x20c)->m3c;
+		mRetired = true;
+		mTrackHandle = mDispatch->mTrackHandle;
 	}
 }
 
 #pragma code_seg(".text$0042CA60")
-void MQ::Spawn()
+// A child takes the place of the Sim, in the next generation.
+void cSC4MySim::Spawn()
 {
-	if (F(int, 0xc0))
+	if (mState)
 	{
-		F(unsigned short, 0x110)++;
-		F(bool, 0x158) = false;
-		F(cRZAutoRefCount<cIGZUnknown>, 0x178) = 0;
-		F(bool, 0x128) = gGX2->s2a(F(int, 0x10c));
+		mGeneration++;
+		mRetired = false;
+		mNameWithGeneration = 0;
+		mAge = gResidentialSimulator->GetAverageNewAgeByWealth(mWealth);
 		QuitJob();
 		StartGhostEffect();
-		Fn424FE0();
+		SendMySimsChangedMessage();
 	}
 }
 
 #pragma code_seg(".text$0042CAD0")
-void MQ::Fn42CAD0()
+void cSC4MySim::IncreaseWealth()
 {
-	if (F(int, 0xc0))
+	if (mState)
 	{
-		int v = F(int, 0x10c);
-		if (v < 3)
+		int32_t wealth = mWealth;
+		if (wealth < 3)
 		{
-			F(int, 0x10c) = v + 1;
+			mWealth = wealth + 1;
 			QuitJob();
-			((SB *)((char *)this + 0xb8))->v05();
+			FindNewResidence();
 		}
 	}
 }

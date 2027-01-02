@@ -10,6 +10,7 @@ class cIGZBuffer;
 class cIGZString;
 class cISC4Advisor;
 class cISC4BuildingOccupant;
+class cISC4MySimBalloonAdvice;
 class cISCResExemplar;
 class cRZString;
 struct SC4Percentage;
@@ -75,10 +76,10 @@ public:
 	virtual bool SetCar(const cISCResExemplar *) = 0;
 	virtual bool SetPedestrian(const cISCResExemplar *) = 0;
 	virtual uint32_t GetModelButtonBitmapID(bool pedestrian) = 0;
-	virtual void GetNextBalloonAdvice() = 0;   // slot 60
-	virtual void GetNextBalloonEventAdvice() = 0;
-	virtual uint32_t GetCurrentBalloonAdvice() const = 0;
-	virtual uint32_t GetCurrentBalloonEventAdvice() const = 0;
+	virtual cISC4MySimBalloonAdvice *GetNextBalloonAdvice() = 0;   // slot 60
+	virtual cISC4MySimBalloonAdvice *GetNextBalloonEventAdvice() = 0;
+	virtual cISC4MySimBalloonAdvice *GetCurrentBalloonAdvice() const = 0;
+	virtual cISC4MySimBalloonAdvice *GetCurrentBalloonEventAdvice() const = 0;
 	virtual bool CanUDriveIt() = 0;
 	virtual bool EnterUDriveIt() = 0;
 	virtual bool ExitUDriveIt() = 0;

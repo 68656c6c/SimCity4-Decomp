@@ -1,63 +1,77 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct R876 { int a, b, c, d; };
-struct Occ876 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetRect(R876*); };
-struct Hold876 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Occ876* GetOcc(); };
-struct PF876 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f14(int); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void f24(int);
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void f48(int); virtual void SetStart(R876); virtual void SetDest(R876);
-    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual int Run(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual float Cost();
-};
-struct PFF876 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Create(PF876**); };
-struct Sim876 { V64 V4 V1 virtual PFF876* GetPFF(); };
-extern Sim876* g_b43cec;
-struct MySim876 {
-    char pad_u1[0xc4]; Hold876* c4; char pad_0xc8[0xe0 - 0xc8]; Hold876* e0; void* e4;
-    char pad_0xe8[0xf0 - 0xe8]; int f0; int f4; char pad_0xf8[0x154 - 0xf8]; int f154;
-    void FailCommute();
-    bool CheckCommute();
-};
-#pragma code_seg(".text$0042D9E0")
-bool MySim876::CheckCommute()
+#include "cISC4City.h"
+#include "cISC4TrafficSimulator.h"
+#include "cSC4MySim.h"
+#include "SC4Rect.h"
+
+// Slots are numbered after the calls below: there is no header of this interface yet.
+class cISC4PathFinder : public cIGZUnknown
 {
-    PFF876* f = g_b43cec->GetPFF();
-    bool ok = false;
-    PF876* pf = 0;
-    if ((e0 == 0 && e4 == 0) || c4 == 0) return false;
-    f->Create(&pf);
-    if (pf == 0) return false;
-    R876 s, d;
-    c4->GetOcc()->GetRect(&s);
-    if (e0) e0->GetOcc()->GetRect(&d);
-    else { d.a = f0; d.b = f4; d.c = f0; d.d = f4; }
-    pf->f14(1);
-    pf->f24(3);
-    pf->f48(1);
-    pf->SetStart(s);
-    pf->SetDest(d);
-    if (pf->Run() == 1) {
-        ok = true;
-        f154 = (int)pf->Cost();
-    } else {
-        FailCommute();
-    }
-    if (pf) pf->Release();
-    return ok;
+public:
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14(int32_t unknown) = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual void vfn_0x24(int32_t unknown) = 0;
+	virtual void vfn_0x28() = 0;
+	virtual void vfn_0x2c() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
+	virtual void vfn_0x38() = 0;
+	virtual void vfn_0x3c() = 0;
+	virtual void vfn_0x40() = 0;
+	virtual void vfn_0x44() = 0;
+	virtual void vfn_0x48(int32_t unknown) = 0;
+	virtual void vfn_0x4c(SC4Rect<int32_t> start) = 0;
+	virtual void vfn_0x50(SC4Rect<int32_t> destination) = 0;
+	virtual void vfn_0x54() = 0;
+	virtual void vfn_0x58() = 0;
+	virtual int32_t vfn_0x5c() = 0;    // finds the path, 1: there is one
+	virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0;
+	virtual float vfn_0x68() = 0;      // its cost
+};
+
+extern cISC4City *gCity;   // 0x00B43CEC
+
+#pragma code_seg(".text$0042D9E0")
+// Looks for a path from the residence to the job. The Sim loses the job when there is none.
+bool cSC4MySim::CheckCommute()
+{
+	cISC4TrafficSimulator *trafficSimulator = gCity->GetTrafficSimulator();
+	bool found = false;
+	cISC4PathFinder *pathFinder = 0;
+	if ((!mJob && !mJobCity) || !mResidence)
+		return false;
+	trafficSimulator->CreatePathFinder(&pathFinder);
+	if (!pathFinder)
+		return false;
+	SC4Rect<int32_t> start, destination;
+	mResidence->AsOccupant()->GetBoundingCityCells(start);
+	if (mJob)
+		mJob->AsOccupant()->GetBoundingCityCells(destination);
+	else
+	{
+		destination.left = mJobCellX;
+		destination.top = mJobCellZ;
+		destination.right = mJobCellX;
+		destination.bottom = mJobCellZ;
+	}
+	pathFinder->vfn_0x14(1);
+	pathFinder->vfn_0x24(3);
+	pathFinder->vfn_0x48(1);
+	pathFinder->vfn_0x4c(start);
+	pathFinder->vfn_0x50(destination);
+	if (pathFinder->vfn_0x5c() == 1)
+	{
+		found = true;
+		mCommuteCost = (int32_t)pathFinder->vfn_0x68();
+	}
+	else
+		FailCommute();
+	if (pathFinder)
+		pathFinder->Release();
+	return found;
 }
 #pragma code_seg()
-
-
-

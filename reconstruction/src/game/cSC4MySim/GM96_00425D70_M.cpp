@@ -1,17 +1,12 @@
-struct G96R_00425D70 { virtual void d0(); virtual void d1(); virtual void Release(); };
-struct G96O_00425D70 { virtual void d0(); virtual void d1(); virtual void vfn_0x8(); virtual void *Occ(); };
-struct G96L_00425D70 { G96R_00425D70 *ref; char unknown_0x04[0x19]; bool flag; char unknown_0x1e[10]; G96L_00425D70(); void Set(void *o); };
-struct G96D_00425D70 { bool SetDest(G96L_00425D70 *l, bool b); };
-struct G96M_00425D70 { char unknown_0x00[0x154]; G96D_00425D70 *disp; bool ChangeJob(G96O_00425D70 *o); };
+#include "cSC4MySim.h"
+
 #pragma code_seg(".text$00425D70")
-bool G96M_00425D70::ChangeJob(G96O_00425D70 *o)
+bool cSC4MySim::ChangeJob(cISC4BuildingOccupant *job)
 {
-    G96L_00425D70 loc;
-    loc.Set(o->Occ());
-    G96D_00425D70 *d = disp;
-    loc.flag = true;
-    bool r = d->SetDest(&loc, true);
-    if (loc.ref) loc.ref->Release();
-    return r;
+	cSC4MySimDispatch::cLocation location;
+	location.SetByOccupant(job->AsOccupant());
+	cSC4MySimDispatch *dispatch = mDispatch;
+	location.mIsCommute = true;
+	return dispatch->SetCurrentCommuteDestination(location, true);
 }
 #pragma code_seg()

@@ -1,87 +1,54 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Str836m_0042D880 { char *b, *e; void Assign_00408a70(char *b, char *e, void *tag); };
-struct Base836m_0042D880 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void M38(int); };
-struct Ctl836m_0042D880 { virtual void v0_0042D880(); virtual void AddRef(); virtual void Release(); Ctl836m_0042D880 *Ctor_00439fc0(); char Init_0043a730(void *o); };
-struct ARC836m_0042D880 {
-	Ctl836m_0042D880 *p;
-	ARC836m_0042D880 &operator=(Ctl836m_0042D880 *q) {
-		if (q != p) {
-			Ctl836m_0042D880 *old = p;
-			if (q) q->AddRef();
-			p = q;
-			if (old) old->Release();
-		}
-		return *this;
-	}
-};
-struct Mgr836m_0042D880 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual Ctl836m_0042D880 *M60(); virtual void M64(Ctl836m_0042D880 *c, int n); virtual void M68(int); };
-extern Mgr836m_0042D880 *DAT_00b43dc4_0042D880;
-extern Ctl836m_0042D880 *DAT_00b20e0c_0042D880;
-struct Src836m_0042D880 { int vptr; Str836m_0042D880 s; };
-struct This836m_0042D880 {
-	V16 V16 V1 V1 virtual void M88_0042D880();
-	unsigned char f4; char pad_u1[0x53]; short f58; unsigned char f5a, f5b; char pad_0x5c[4]; Str836m_0042D880 f60; char pad_0x68[9]; unsigned char f71; char pad_0x72[2];
-	int f74; char pad_0x78[4]; Str836m_0042D880 f7c; char pad_0x84[0x15c]; int f1e0;
-	void Setup(unsigned char a1, int a2, unsigned char a3, unsigned char a4, Src836m_0042D880 *a5, int a6, Src836m_0042D880 *a7);
-};
-#pragma code_seg(".text$0042D880")
-void This836m_0042D880::Setup(unsigned char a1, int a2, unsigned char a3, unsigned char a4, Src836m_0042D880 *a5, int a6, Src836m_0042D880 *a7)
+#include "cISC4View3DWin.h"
+#include "cSC4MySim.h"
+
+// cSC4MySimInputControlChangeHouse, the tool with which the player chooses the residence of a Sim: 0x4C bytes, no shared header yet
+class cChooseResidenceTool_0042D880 : public cIGZUnknown
 {
-	f4 = a1;
-	((Base836m_0042D880 *)((char *)this - 0x80))->M38(a2);
-	f5b = a3;
-	f5a = a4;
-	f74 = a6;
-	if (!a6) {
-		Str836m_0042D880 *s7 = a7 ? &a7->s : 0;
-		if (s7 != &f7c) f7c.Assign_00408a70(s7->b, s7->e, &a1);
+public:
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	cChooseResidenceTool_0042D880();   // 0x00439FC0
+	bool Init(cSC4MySim *sim);                     // 0x0043A730
+	char pad_0x04[0x4c - 0x04];
+};
+
+extern cISC4View3DWin *gView3DWin;   // 0x00B43DC4
+
+// 0x00425150. The program has it expanded in MoveIn.
+inline void cSC4MySim::CancelViewInput()
+{
+	if (gView3DWin)
+	{
+		if (!mspViewInputControl)
+			return;
+		if (gView3DWin->GetCurrentViewInputControl() == mspViewInputControl)
+			gView3DWin->RemoveCurrentViewInputControl(false);
 	}
-	Str836m_0042D880 *s5 = a5 ? &a5->s : 0;
-	if (s5 != &f60) f60.Assign_00408a70(s5->b, s5->e, &a1);
-	f71 = (unsigned char)(*(int *)((char *)this - 0x60) % 12);
-	f58 = 1;
-	if (DAT_00b43dc4_0042D880) {
-		Ctl836m_0042D880 *g = DAT_00b20e0c_0042D880;
-		if (!g) goto make;
-		if (DAT_00b43dc4_0042D880->M60() == g) DAT_00b43dc4_0042D880->M68(0);
+	mspViewInputControl = 0;
+}
+
+#pragma code_seg(".text$0042D880")
+void cSC4MySim::MoveIn(uint8_t slot, cIGZString &name, bool isMale, int32_t sign, cRZString &bio, uint32_t bitmapIID, cRZString &bitmapFilePath)
+{
+	mSlot = slot;
+	mPersonalName.Copy(name);
+	mIsMale = isMale;
+	mSign = sign;
+	mBitmapID = bitmapIID;
+	if (!bitmapIID)
+		mBitmapFile = bitmapFilePath;
+	mBio = bio;
+	mBirthMonth = (uint8_t)(mMonth % 12);
+	mGeneration = 1;
+	CancelViewInput();
+	cChooseResidenceTool_0042D880 *tool = new cChooseResidenceTool_0042D880;
+	if (tool->Init(this))
+	{
+		mspViewInputControl = (cISC4ViewInputControl *)tool;
+		gView3DWin->SetCurrentViewInputControl(mspViewInputControl, 2);
 	}
-	if (DAT_00b20e0c_0042D880) {
-		Ctl836m_0042D880 *t = DAT_00b20e0c_0042D880;
-		DAT_00b20e0c_0042D880 = 0;
-		t->Release();
-	}
-make:
-	Ctl836m_0042D880 *c;
-	void *mem;
-	mem = operator new(0x4c);
-	if (mem) c = ((Ctl836m_0042D880 *)mem)->Ctor_00439fc0(); else c = 0;
-	if (c->Init_0043a730((char *)this - 0xb8)) {
-		*(ARC836m_0042D880 *)&DAT_00b20e0c_0042D880 = c;
-		DAT_00b43dc4_0042D880->M64(DAT_00b20e0c_0042D880, 2);
-	}
-	f1e0 = 0;
-	M88_0042D880();
+	mDispatchDay = 0;
+	ShowLocation();
 }
 #pragma code_seg()
-
-
-
-
-
-
