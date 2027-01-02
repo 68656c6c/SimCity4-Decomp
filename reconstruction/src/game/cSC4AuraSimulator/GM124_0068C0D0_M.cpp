@@ -3,9 +3,9 @@ struct G124D_0068C0D0 { virtual void a0(); virtual void a1(); virtual void a2();
 extern G124D_0068C0D0 *DAT_00b43d98;
 extern G124C_0068C0D0 *DAT_00b43d78;
 extern G124C_0068C0D0 *DAT_00b43da4;
-struct G124H_0068C0D0 { void Bust(int k); };
+struct G124H_0068C0D0 { void BustStrike(int k); };
 #pragma code_seg(".text$0068C0D0")
-void G124H_0068C0D0::Bust(int k)
+void G124H_0068C0D0::BustStrike(int k)
 {
     if ((k == 1 || k == 0) && DAT_00b43d98) DAT_00b43d98->M34();
     if ((k == 2 || k == 0) && DAT_00b43d78) DAT_00b43d78->M38();

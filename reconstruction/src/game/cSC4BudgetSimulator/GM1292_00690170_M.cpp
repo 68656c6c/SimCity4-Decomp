@@ -4,10 +4,10 @@ struct K6Bud {
     virtual bool Spend(__int64 amt);
     char unknown_0x08[0x20]; __int64 funds; __int64 shown;
     void Reset();
-    bool AddFunds(__int64 amt);
+    bool DepositFunds(__int64 amt);
 };
 #pragma code_seg(".text$00690170")
-bool K6Bud::AddFunds(__int64 amt)
+bool K6Bud::DepositFunds(__int64 amt)
 {
     if (amt > 0) {
         if (funds >= 0 && 0x7fffffffffffffffi64 - funds <= amt) funds = 0x7fffffffffffffffi64;

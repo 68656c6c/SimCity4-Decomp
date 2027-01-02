@@ -48,10 +48,10 @@ struct C6AE_006AE170 {
     virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool Accept(G6DCO_6DC_006AE170 *o);
     char unknown_0x04[0x84]; OL6DC_006AE170 items;
-    int Collect(OL6DC_006AE170 *out);
+    int GetStrikingStations(OL6DC_006AE170 *out);
 };
 #pragma code_seg(".text$006AE170")
-int C6AE_006AE170::Collect(OL6DC_006AE170 *out)
+int C6AE_006AE170::GetStrikingStations(OL6DC_006AE170 *out)
 {
     int n = 0;
     OL6DC_006AE170::iterator e = items.end();

@@ -4,7 +4,7 @@ struct G145V_006A9EF0_006A9EF0_006A9EF0 { virtual void v0_006A9EF0_006A9EF0(); v
 struct G145C_006A9EF0_006A9EF0_006A9EF0 {
     char unknown_0x00[0x4c];
     G145N_006A9EF0_006A9EF0_006A9EF0 *head;
-    long long Sum();
+    long long GetIdealMonthlyFunding();
 };
 inline G145N_006A9EF0_006A9EF0_006A9EF0 *G145Inc_006A9EF0_006A9EF0(G145N_006A9EF0_006A9EF0_006A9EF0 *node)
 {
@@ -19,7 +19,7 @@ inline G145N_006A9EF0_006A9EF0_006A9EF0 *G145Inc_006A9EF0_006A9EF0(G145N_006A9EF
     return node;
 }
 #pragma code_seg(".text$006A9EF0")
-long long G145C_006A9EF0_006A9EF0_006A9EF0::Sum()
+long long G145C_006A9EF0_006A9EF0_006A9EF0::GetIdealMonthlyFunding()
 {
     G145N_006A9EF0_006A9EF0_006A9EF0 *h = head;
     long long n = 0;

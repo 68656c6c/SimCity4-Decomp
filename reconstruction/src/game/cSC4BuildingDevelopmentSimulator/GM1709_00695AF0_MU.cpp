@@ -32,10 +32,10 @@ struct FObj_00695AF0 {
     char unknown_0x04[0x68];
     FHeight_00695AF0 *m6c;
     void Calc_00695AF0(FORect_00695AF0 *r, FOut_00695AF0 *o);
-    unsigned char Place(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7);
+    unsigned char AddNewFoundationOccupant(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7);
 };
 #pragma code_seg(".text$00695AF0")
-unsigned char FObj_00695AF0::Place(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7)
+unsigned char FObj_00695AF0::AddNewFoundationOccupant(int a1, int a2, cS3DVector3 *pos, float w, float d, int a6, float h7)
 {
     unsigned char res = 0;
     void *mem = FNew5d6220_00695AF0(0x5c);

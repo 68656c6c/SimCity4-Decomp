@@ -38,7 +38,7 @@ private:
 class cEffectManager_006AA480
 {
 public:
-	void Remove(unsigned long id);
+	void RemoveLineItem(unsigned long id);
 
 private:
 	typedef std::map<unsigned long, cEffect_006AA480 *> tEffectMap;
@@ -47,7 +47,7 @@ private:
 };
 
 #pragma code_seg(".text$006AA480")
-void cEffectManager_006AA480::Remove(unsigned long id)
+void cEffectManager_006AA480::RemoveLineItem(unsigned long id)
 {
 	tEffectMap::iterator i = effects.find(id);
 	if (i != effects.end())

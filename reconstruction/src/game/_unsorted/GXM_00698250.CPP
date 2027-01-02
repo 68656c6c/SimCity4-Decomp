@@ -15,7 +15,7 @@ struct G187Tab_00698250 {
 };
 
 #pragma code_seg(".text$00698250")
-bool __stdcall FUN_00698250(unsigned key, G187Out_00698250* out)
+bool __stdcall GetLotRetainingWallKeyFromType(unsigned key, G187Out_00698250* out)
 {
     G187Tab_00698250 t(((G187Node_00698250**)DAT_00b485d0)[key % (unsigned)(DAT_00b485d4 - DAT_00b485d0)], key); G187Tab_00698250 e(0, 0);
     if (t != e) {

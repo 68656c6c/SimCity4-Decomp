@@ -10,7 +10,7 @@ extern cIGZPersistResourceManager *DAT_00b43ca8_0069D0A0;
 void RegisterBuildingProperties_0069D0A0(cISCPropertyHolder *properties, uint32_t id, bool replace);   // 0x0069B910
 
 #pragma code_seg(".text$0069D0A0")
-bool RegisterBuildingExemplar_0069D0A0(const cGZPersistResourceKey &key)
+bool AddBuildingData(const cGZPersistResourceKey &key)
 {
 	bool result = false;
 	cISCResExemplar *exemplar;

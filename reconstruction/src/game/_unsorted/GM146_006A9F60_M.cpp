@@ -28,9 +28,9 @@ struct G146N_006A9F60 {
         return x;
     }
 };
-struct G146T_006A9F60 { char pad[0x4c]; G146N_006A9F60 *head; long long Total(); };
+struct G146T_006A9F60 { char pad[0x4c]; G146N_006A9F60 *head; long long GetTotalExpenses(); };
 #pragma code_seg(".text$006A9F60")
-long long G146T_006A9F60::Total()
+long long G146T_006A9F60::GetTotalExpenses()
 {
     G146N_006A9F60 *h = head;
     long long sum = 0;

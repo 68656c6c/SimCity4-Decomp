@@ -22,10 +22,10 @@ typedef uint E;
 struct Cls_006A00D0 {
   char pad_u1[0x68];
   std::vector<Pair*> pairs;
-  uint Pick(std::vector<uint>* list, uint a, uint b);
+  uint SelectProp(std::vector<uint>* list, uint a, uint b);
 };
 #pragma code_seg(".text$006A00D0")
-uint Cls_006A00D0::Pick(std::vector<uint>* list, uint a, uint b)
+uint Cls_006A00D0::SelectProp(std::vector<uint>* list, uint a, uint b)
 {
     G2_006A00D0* g2 = DAT_00b43d10_006A00D0;
     uint k = DAT_00b43d08_006A00D0->vf6(a, b, 0);

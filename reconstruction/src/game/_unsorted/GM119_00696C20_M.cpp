@@ -6,10 +6,10 @@ extern char DAT_00b485ac[];
 struct G119_S_00696C20 {
     D4(a) D4(b) D4(c) D4(d) D4(e) D4(f) D4(g) D4(h) D4(i) D4(j) virtual void z0(); virtual void z1();
     virtual bool M_A8(int a, int b);
-    float GetMax(int a, int b, int c);
+    float GetMaxCapacity(int a, int b, int c);
 };
 #pragma code_seg(".text$00696C20")
-float G119_S_00696C20::GetMax(int a, int b, int c)
+float G119_S_00696C20::GetMaxCapacity(int a, int b, int c)
 {
     int r = 0;
     G119_K_00696C20 k;

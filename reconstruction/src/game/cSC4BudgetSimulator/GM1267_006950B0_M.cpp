@@ -5,9 +5,9 @@ struct BG695 { unsigned key; int r1; Str695 s; int r4, r5; int a, b, c, d; };
 struct Map695 { char* head; void Find(It695*, unsigned*); BG695* Ins(unsigned*); };
 void RZSTLFree(void *block);
 extern int g_a80810;
-struct Sim695 { char pad[0x60]; Map695 m; BG695* Get(unsigned key); };
+struct Sim695 { char pad[0x60]; Map695 m; BG695* GetBudgetGroup(unsigned key); };
 #pragma code_seg(".text$006950B0")
-BG695* Sim695::Get(unsigned key)
+BG695* Sim695::GetBudgetGroup(unsigned key)
 {
     It695 it;
     m.Find(&it, &key);

@@ -51,10 +51,10 @@ struct cLotLevelChecker_00698610
 	cISTETerrain *terrain;                   // +0x38
 	char pad_0x3c[0x6c - 0x3c];
 	cISC4LotManager_00698610 *lotManager;             // +0x6c
-	void UpdateOccupants(const SC4Rect<int32_t> &area, int kind);
+	void DoTerrainChanged(const SC4Rect<int32_t> &area, int kind);
 };
 #pragma code_seg(".text$00698610")
-void cLotLevelChecker_00698610::UpdateOccupants(const SC4Rect<int32_t> &area, int kind)
+void cLotLevelChecker_00698610::DoTerrainChanged(const SC4Rect<int32_t> &area, int kind)
 {
 	if (area.top > area.bottom || area.left > area.right)
 		return;

@@ -26,10 +26,10 @@ struct Fire_006ADDA0 {
     Curve_006ADDA0 b;
     float m100;
     int m104;
-    void ReadTunables();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006ADDA0")
-void Fire_006ADDA0::ReadTunables()
+void Fire_006ADDA0::ReadSimulatorTunableValues()
 {
     Res_006ADDA0 *res;
     PVec_006ADDA0 v1;

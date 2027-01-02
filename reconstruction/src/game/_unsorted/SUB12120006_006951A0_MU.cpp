@@ -23,11 +23,11 @@ struct Sim_695_006951A0 {
     char pad_u2[0x54]; Map_695_006951A0 map;
     Group_695_006951A0 *GetBudgetGroup_006950b0_006951A0(int);
     void DoBudgetGroupChanged_00690e80_006951A0(int);
-    Obj_695_006951A0 *Get(unsigned key, int grp);
+    Obj_695_006951A0 *CreateDepartmentBudget(unsigned key, int grp);
 };
 struct Res_695_006951A0 { void *it; bool ok; };
 #pragma code_seg(".text$006951A0")
-Obj_695_006951A0 *Sim_695_006951A0::Get(unsigned key, int grp)
+Obj_695_006951A0 *Sim_695_006951A0::CreateDepartmentBudget(unsigned key, int grp)
 {
     Node_695_006951A0 *it;
     {

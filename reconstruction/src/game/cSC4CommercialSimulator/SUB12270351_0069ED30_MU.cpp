@@ -28,7 +28,7 @@ void __cdecl BuildMask_0069ED30(cISC4ByteGrid_0069ED30 *mask, cISC4ByteGrid_0069
 
 class cSC4SimStepper_0069ED30 {
 public:
-    void Step(int ticks);
+    void DoIdle(int ticks);
 
     char pad_0x00[0x14];
     cISC4MaskSource_0069ED30 *source;     // 0x14
@@ -41,7 +41,7 @@ public:
 };
 
 #pragma code_seg(".text$0069ED30")
-void cSC4SimStepper_0069ED30::Step(int ticks)
+void cSC4SimStepper_0069ED30::DoIdle(int ticks)
 {
     cRZTimer timer(4);
     timer.Start();

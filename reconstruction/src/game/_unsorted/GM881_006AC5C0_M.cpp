@@ -14,10 +14,10 @@ struct B1_881 {
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30();
     virtual void s13(O881*); virtual void s14(O881*); virtual void s15(int); virtual void s16(int, bool); virtual void s17(int); };
-struct B2_881 { virtual bool DoDispatchBegin(Msg881* m); };
-struct D881 : B1_881, B2_881 { int pad[3]; int m14; virtual bool DoDispatchBegin(Msg881* m); };
+struct B2_881 { virtual bool DoMessage(Msg881* m); };
+struct D881 : B1_881, B2_881 { int pad[3]; int m14; virtual bool DoMessage(Msg881* m); };
 #pragma code_seg(".text$006AC5C0")
-bool D881::DoDispatchBegin(Msg881* m) {
+bool D881::DoMessage(Msg881* m) {
   switch (m->Type()) {
   case 0x99ef1143: {
     O881* o = m->Obj();

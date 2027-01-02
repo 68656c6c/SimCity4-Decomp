@@ -10,10 +10,10 @@ typedef std::map<uint32_t, cSC4Named_00691B50*> NamedMap_00691B50;
 struct Owner_00691B50 {
     char unknown_0x00[0x54];
     NamedMap_00691B50 items;
-    cSC4Named_00691B50* Find(cIGZString* name);
+    cSC4Named_00691B50* GetDepartmentBudget(cIGZString* name);
 };
 #pragma code_seg(".text$00691B50")
-cSC4Named_00691B50* Owner_00691B50::Find(cIGZString* name)
+cSC4Named_00691B50* Owner_00691B50::GetDepartmentBudget(cIGZString* name)
 {
     cRZString key(*name);
     key.MakeLower();

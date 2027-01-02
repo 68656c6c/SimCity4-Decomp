@@ -11,10 +11,10 @@ extern G221Z_0068D030_0068D030* DAT_00b43cec_0068D030;
 struct G221_0068D030_0068D030 {
     char unknown_0x00[0x18]; G221R_0068D030_0068D030 rng; char pad_0x19[0x40 - 0x19]; G221X_0068D030_0068D030* sim; char pad_0x44[0xd0 - 0x44];
     std::list<G221N_0068D030_0068D030> lst; char pad_0xd4[0x144 - 0xd4]; G221C_0068D030_0068D030* curve;
-    void CheckRiot();
+    void CheckForStartingRiot();
 };
 #pragma code_seg(".text$0068D030")
-void G221_0068D030_0068D030::CheckRiot()
+void G221_0068D030_0068D030::CheckForStartingRiot()
 {
     float roll = rng.D_00913761(0.0, 100.0);
     if (!lst.empty() && curve) {
