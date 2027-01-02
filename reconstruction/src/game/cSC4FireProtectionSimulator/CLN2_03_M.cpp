@@ -1,6 +1,8 @@
 #include "cISC4Occupant.h"
 #include "cSC4FirePlaneDispatchSource.h"
 #include "cSC4FireProtectionSimulator.h"
+#include "cSC4PoliceHelicopterDispatchSource.h"
+#include "cSC4PoliceSimulator.h"
 #include "cSCPropertyHelp.h"
 
 struct G75_00574830_005E06D0 {
@@ -1471,16 +1473,12 @@ void cSC4FirePlaneDispatchSource::DoDispatchEnd(uint32_t dispatchID)
 }
 
 
-struct G96R_006F5A40_006DF9C0_005E06D0 { int p0_006DF9C0[2]; int f8_006DF9C0; int p1_006DF9C0[3]; int p2_006DF9C0[2]; int f20_006DF9C0; int p3_006DF9C0[2]; };
-struct G96G_006F5A40_006DF9C0_005E06D0 { virtual void d0_006DF9C0(); virtual void d1_006DF9C0(); virtual void d2_006DF9C0(); virtual void d3_006DF9C0(); virtual void d4_006DF9C0(); virtual void d5_006DF9C0(); virtual void d6_006DF9C0(); virtual void d7_006DF9C0(); virtual void d8_006DF9C0(); virtual void d9_006DF9C0(); virtual bool Get_006DF9C0(int a_006DF9C0, G96R_006F5A40_006DF9C0_005E06D0 *r_006DF9C0); };
-extern G96G_006F5A40_006DF9C0_005E06D0 *DAT_00b43d04_006DF9C0;
-struct G96P_006F5A40_006DF9C0_005E06D0 { void F_006DF9C0(int a_006DF9C0, int b_006DF9C0); void DoDispatchEnd(int a_006DF9C0); };
 #pragma code_seg(".text$006DF9C0")
-void G96P_006F5A40_006DF9C0_005E06D0::DoDispatchEnd(int a_006DF9C0)
+void cSC4PoliceHelicopterDispatchSource::DoDispatchEnd(uint32_t dispatchID)
 {
-    G96R_006F5A40_006DF9C0_005E06D0 r_006DF9C0;
-    if (DAT_00b43d04_006DF9C0 && DAT_00b43d04_006DF9C0->Get_006DF9C0(a_006DF9C0, &r_006DF9C0))
-        F_006DF9C0(r_006DF9C0.f20_006DF9C0, r_006DF9C0.f8_006DF9C0);
+	cISC4DispatchManager::DispatchInfo info;
+	if (gDispatchManager_00B43D04 && gDispatchManager_00B43D04->GetDispatchInfo(dispatchID, info))
+		ReturnDispatchToStation(info.station, info.callNumber);
 }
 
 
@@ -1519,25 +1517,17 @@ void cSC4FireProtectionSimulator::ProtectionSetStationAvailabilityFlags(cISC4Occ
 }
 
 
-struct G69_006AD170H_006AD170_006E02D0_005E06D0 { };
-struct G69_006AD170O_006AD170_006E02D0_005E06D0 { virtual void a0_006E02D0(); virtual void a1_006E02D0(); virtual void a2_006E02D0(); virtual void a3_006E02D0(); virtual void a4_006E02D0(); virtual void a5_006E02D0(); virtual G69_006AD170H_006AD170_006E02D0_005E06D0 *Holder_006E02D0(); };
-void SetProp_006AD170_006E02D0(G69_006AD170H_006AD170_006E02D0_005E06D0 *h_006E02D0, unsigned id_006E02D0, unsigned v_006E02D0);
-struct G69_006AD170_006E02D0_005E06D0 { void ProtectionSetStationBaseCallNumber(G69_006AD170O_006AD170_006E02D0_005E06D0 *o_006E02D0, unsigned v_006E02D0); };
 #pragma code_seg(".text$006E02D0")
-void G69_006AD170_006E02D0_005E06D0::ProtectionSetStationBaseCallNumber(G69_006AD170O_006AD170_006E02D0_005E06D0 *o_006E02D0, unsigned v_006E02D0)
+void cSC4PoliceSimulator::ProtectionSetStationBaseCallNumber(cISC4Occupant *station, uint32_t callNumber)
 {
-	SetProp_006AD170_006E02D0(o_006E02D0->Holder_006E02D0(), 0x48d71ed7, v_006E02D0);
+	cSCPropertyHelp::SetPropertyValue(station->AsPropertyHolder(), 0x48d71ed7, callNumber);
 }
 
 
-struct G69_006AD170H_006AD170_006E02F0_005E06D0 { };
-struct G69_006AD170O_006AD170_006E02F0_005E06D0 { virtual void a0_006E02F0(); virtual void a1_006E02F0(); virtual void a2_006E02F0(); virtual void a3_006E02F0(); virtual void a4_006E02F0(); virtual void a5_006E02F0(); virtual G69_006AD170H_006AD170_006E02F0_005E06D0 *Holder_006E02F0(); };
-void SetProp_006AD170_006E02F0(G69_006AD170H_006AD170_006E02F0_005E06D0 *h_006E02F0, unsigned id_006E02F0, unsigned v_006E02F0);
-struct G69_006AD170_006E02F0_005E06D0 { void ProtectionSetStationAvailabilityFlags(G69_006AD170O_006AD170_006E02F0_005E06D0 *o_006E02F0, unsigned v_006E02F0); };
 #pragma code_seg(".text$006E02F0")
-void G69_006AD170_006E02F0_005E06D0::ProtectionSetStationAvailabilityFlags(G69_006AD170O_006AD170_006E02F0_005E06D0 *o_006E02F0, unsigned v_006E02F0)
+void cSC4PoliceSimulator::ProtectionSetStationAvailabilityFlags(cISC4Occupant *station, uint32_t flags)
 {
-	SetProp_006AD170_006E02F0(o_006E02F0->Holder_006E02F0(), 0x48d71ed8, v_006E02F0);
+	cSCPropertyHelp::SetPropertyValue(station->AsPropertyHolder(), 0x48d71ed8, flags);
 }
 
 

@@ -1,41 +1,45 @@
-struct G161O_006E2A80 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-	virtual void *Get(); };
-struct G161N_006E2A80 { G161N_006E2A80 *next, *prev; G161O_006E2A80 *obj; };
-struct G161P_006E2A80 { char unknown_0x00[0xe0]; int amt; char pad_0xe4[0x124 - 0xe4]; float rate; void F006e1240(); void F006e2570(); void F006e11f0(); void F006e1190(); };
-void __cdecl G161Get_005fd480(void *o, unsigned id, void *out);
-struct G161_006E2A80 {
-	char unknown_0x00[0xcc];
-	G161N_006E2A80 *list;
-	char unknown_0xd0[8];
-	int amt2;
-	void F00407990();
-	void DoMonthlySimulation();
-};
-#pragma code_seg(".text$006E2A80")
-void G161_006E2A80::DoMonthlySimulation()
+#include "cISC4Occupant.h"
+#include "cSC4PoliceSimulator.h"
+#include "cSCPropertyHelp.h"
+
+// Rounds to the nearest integer: after the addition the low bits of the float hold it.
+inline int32_t RoundToInt(float value)
 {
-	F00407990();
-	G161P_006E2A80 *p = (G161P_006E2A80 *)((char *)this - 8);
-	float f = (float)amt2 * p->rate + 12582912.0f;
-	int d = *(int *)&f - 0x4b400000;
-	if (d != 0) {
-		p->amt -= d;
-		if (p->amt < 0) p->amt = 0;
-		p->F006e1240();
+	value += 12582912.0f;
+	return *(int32_t *)&value - 0x4b400000;
+}
+
+inline void cSC4PoliceSimulator::ReleaseCriminals()
+{
+	int32_t released = RoundToInt((float)criminals * releaseFactor.value);
+	if (released != 0)
+	{
+		criminals -= released;
+		if (criminals < 0)
+			criminals = 0;
+		RecalculateCriminalStatistics();
 	}
-	p->F006e2570();
-	G161N_006E2A80 *h = list;
-	G161N_006E2A80 *n = h->next;
-	while (n != h) {
-		G161N_006E2A80 *c = n;
-		n = n->next;
-		void *o = c->obj->Get();
-		int a = 0, b = 0, e = 0;
-		G161Get_005fd480(o, 0x48d71ee0, &a);
-		G161Get_005fd480(o, 0x48d71ee1, &b);
-		G161Get_005fd480(o, 0x48d71ee4, &e);
+}
+
+#pragma code_seg(".text$006E2A80")
+void cSC4PoliceSimulator::DoMonthlySimulation()
+{
+	cSC4ProtectionSimulator::DoMonthlySimulation();
+	ReleaseCriminals();
+	CheckForStrikeStartOrEnd();
+	SC4OccupantList::iterator it = jails.begin();
+	SC4OccupantList::iterator end = jails.end();
+	while (it != end)
+	{
+		cISC4Occupant *jail = *it++;
+		// The three values are not used.
+		cISCPropertyHolder *properties = jail->AsPropertyHolder();
+		uint32_t capacity = 0, population = 0, unknown = 0;
+		cSCPropertyHelp::GetPropertyValue(properties, 0x48d71ee0, capacity);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x48d71ee1, population);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x48d71ee4, unknown);
 	}
-	p->F006e11f0();
-	p->F006e1190();
+	CheckForJailbreakEnd();
+	CheckForJailbreakStart();
 }
 #pragma code_seg()

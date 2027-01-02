@@ -1,24 +1,28 @@
-struct P216_006E0060 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
-struct B0_216_006E0060 { virtual void f0(); };
-struct B1_216_006E0060 { virtual void f1(); };
-struct B2_216_006E0060 { virtual void f2(); };
-struct B3_216_006E0060 { virtual void f3(); };
-struct D216_006E0060 : P216_006E0060, B0_216_006E0060, B1_216_006E0060, B2_216_006E0060, B3_216_006E0060 {
-    bool QueryInterface(unsigned id, void **out);
-};
+#include "cSC4PoliceSimulator.h"
+
 #pragma code_seg(".text$006E0060")
-bool D216_006E0060::QueryInterface(unsigned id, void **out)
+bool cSC4PoliceSimulator::QueryInterface(uint32_t iid, void **outPtr)
 {
-    switch (id) {
-    case 0x452294aa:
-        *out = (B1_216_006E0060 *)this; AddRef(); return true;
-    case 0xc9c00435:
-        *out = (B2_216_006E0060 *)this; AddRef(); return true;
-    case 0xe4fda3d4:
-        *out = (B3_216_006E0060 *)this; AddRef(); return true;
-    case 1: case 0x67659895:
-        *out = (P216_006E0060 *)this; AddRef(); return true;
-    }
-    return false;
+	switch (iid)
+	{
+	case 0x452294aa:
+		*outPtr = static_cast<cIGZMessageTarget2 *>(this);
+		AddRef();
+		return true;
+	case 0xc9c00435:
+		*outPtr = static_cast<cISC4DispatchSource *>(this);
+		AddRef();
+		return true;
+	case 0xe4fda3d4:
+		*outPtr = static_cast<cIGZSerializable *>(this);
+		AddRef();
+		return true;
+	case 1:
+	case 0x67659895:
+		*outPtr = static_cast<cISC4PoliceSimulator *>(this);
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

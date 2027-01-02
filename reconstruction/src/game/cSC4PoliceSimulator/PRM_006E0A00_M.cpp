@@ -1,25 +1,21 @@
-struct G100_006E0A00 {
-	char unknown_0x00[0xd8]; int a; char unknown_0xdc[4]; int e0; char pad_0xe4[0xf4 - 0xe4]; int f4; char pad_0xf8[0xfc - 0xf8]; float f;
-	int ResetUnjailedCriminals(); };
+#include "cSC4PoliceSimulator.h"
+
 #pragma code_seg(".text$006E0A00")
-int G100_006E0A00::ResetUnjailedCriminals()
+int32_t cSC4PoliceSimulator::ResetUnjailedCriminals()
 {
-    int c=(int)((float)a*f);
-    int e=e0;
-    int old=f4;
-    f4=0;
-    int r_4;
-    if (!(e<c))
-    {
-        int d=old-c;
-        int r=d+e;
-        r_4 = r;
-        e0=c;
-    }
-    else
-    {
-        r_4 = old;
-    }
-    return r_4;
+	int32_t maxCriminals = (int32_t)((float)jailCapacity * maxCriminalsFactor.value);
+	int32_t oldCriminals = criminals;
+	int32_t unjailed = unsolvedCrimes;
+	unsolvedCrimes = 0;
+	int32_t result;
+	if (oldCriminals >= maxCriminals)
+	{
+		int32_t rest = unjailed - maxCriminals;
+		result = rest + oldCriminals;
+		criminals = maxCriminals;
+	}
+	else
+		result = unjailed;
+	return result;
 }
 #pragma code_seg()

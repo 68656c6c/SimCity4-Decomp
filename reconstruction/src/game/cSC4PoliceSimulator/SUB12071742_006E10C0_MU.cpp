@@ -1,37 +1,23 @@
-#include <list>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Curve18_006E10C0 { float GetOutputValue(float); };
-struct Pct18_006E10C0 { float f; };
-extern Pct18_006E10C0 DAT_00b49b64_006E10C0;
-struct C18_006E10C0 {
-    V16 V16 V1 virtual bool Has_006E10C0(void*);
-    V1 V1 virtual void Get36_006E10C0(float*);
-    char pad_0x4[0xdc - 4]; int cnt; char pad_0xe0[0x148 - 0xe0]; Curve18_006E10C0 curve; char pad_0x149[0x164 - 0x149]; std::list<void*> lst;
-    Pct18_006E10C0 F(void* o);
-};
+#include "cSC4PoliceSimulator.h"
+
+extern SC4Percentage gNoPercentage_00B49B64;
+
 #pragma code_seg(".text$006E10C0")
-Pct18_006E10C0 C18_006E10C0::F(void* o)
+SC4Percentage cSC4PoliceSimulator::GetChanceOfJailbreak(cISC4Occupant *jail)
 {
-    Pct18_006E10C0 r = DAT_00b49b64_006E10C0;
-    if (o && Has_006E10C0(o) && cnt > 0)
-    {
-        std::list<void*>::iterator it = std::find(lst.begin(), lst.end(), o);
-        if (it != lst.end())
-        {
-            r = DAT_00b49b64_006E10C0;
-        }
-        else
-        {
-            float& v = *(float*)&o;
-            Get36_006E10C0(&v);
-            r.f = curve.GetOutputValue(v * 100.0f) * 0.01f;
-        }
-    }
-    return r;
+	SC4Percentage chance = gNoPercentage_00B49B64;
+	if (jail && IsJail(jail) && jailPopulation > 0)
+	{
+		SC4OccupantList::iterator it = std::find(jailbreaks.begin(), jailbreaks.end(), jail);
+		if (it != jailbreaks.end())
+			chance = gNoPercentage_00B49B64;
+		else
+		{
+			SC4Percentage jailed = GetJailedPercentage();
+			chance.value = jailbreakChanceCurve.GetOutputValue(jailed.value * 100.0f) * 0.01f;
+		}
+	}
+	return chance;
 }
 #pragma code_seg()

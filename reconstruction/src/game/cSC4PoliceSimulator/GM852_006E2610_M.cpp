@@ -1,41 +1,49 @@
-struct cIPH;
-struct cIOcc {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual cIPH *GetPH(); };
-struct UVec { unsigned *b, *e, *cap; void FillIns_00423320(unsigned *pos, unsigned n, const unsigned &x); };
-char __cdecl FUN_005ff510(cIPH *ph, unsigned id, UVec *v);
-void __cdecl FUN_005fe6b0(cIPH *ph, unsigned id, UVec *v);
-void RZSTLFree(void *block);
-#pragma code_seg(".text$006E2610")
-void __stdcall UpdatePoliceStationCrimeStats(cIOcc *occ, int kind)
+#include "cISC4Occupant.h"
+#include "cSC4PoliceSimulator.h"
+#include "cSCPropertyHelp.h"
+
+// The counts of a station, written as the vector that they are. The game code has its own copy of _M_fill_insert (0x00423320); the name of
+// std::vector<uint32_t> is bound to the one of the library code.
+struct tCrimeCounts : std::vector<uint32_t>
 {
-    occ->GetPH();
-    UVec v;
-    v.b = 0; v.e = 0; v.cap = 0;
-    if (!FUN_005ff510(occ->GetPH(), 0x8a70a0b9, &v)) {
-        unsigned x = 0;
-        unsigned sz = v.e - v.b;
-        if (sz > 4) v.e = v.b + 4;
-        else v.FillIns_00423320(v.e, 4 - sz, x);
-        v.b[0] = 0;
-        v.b[1] = 0;
-        v.b[2] = 0;
-        v.b[3] = 0;
-    }
-    switch (kind) {
-    case 2:
-        v.b[1] = v.b[3];
-        v.b[0] = v.b[2];
-        v.b[3] = 0;
-        v.b[2] = 0;
-        break;
-    case 1:
-        v.b[3]++;
-    case 0:
-        v.b[2]++;
-    }
-    FUN_005fe6b0(occ->GetPH(), 0x8a70a0b9, &v);
-    if (v.b) RZSTLFree(v.b);
+	void FillInsert(iterator position, size_type count, const uint32_t &value);   // 0x00423320
+
+	void resize(size_type count, const uint32_t &value)
+	{
+		if (count < size())
+			_M_finish = _M_start + count;
+		else
+			FillInsert(end(), count - size(), value);
+	}
+};
+
+#pragma code_seg(".text$006E2610")
+void cSC4PoliceSimulator::UpdatePoliceStationCrimeStats(cISC4Occupant *station, kUpdateCrimeType type)
+{
+	station->AsPropertyHolder();   // the result is not used
+	// Crimes and arrests of the last month, then crimes and arrests of this month.
+	tCrimeCounts counts;
+	if (!cSCPropertyHelp::GetPropertyValue(station->AsPropertyHolder(), 0x8a70a0b9, counts))
+	{
+		counts.resize(4, 0);
+		counts[0] = 0;
+		counts[1] = 0;
+		counts[2] = 0;
+		counts[3] = 0;
+	}
+	switch (type)
+	{
+	case kNewMonth:
+		counts[1] = counts[3];
+		counts[0] = counts[2];
+		counts[3] = 0;
+		counts[2] = 0;
+		break;
+	case kCrimeWithArrest:
+		counts[3]++;
+	case kUnsolvedCrime:
+		counts[2]++;
+	}
+	cSCPropertyHelp::SetPropertyValue(station->AsPropertyHolder(), 0x8a70a0b9, counts);
 }
 #pragma code_seg()

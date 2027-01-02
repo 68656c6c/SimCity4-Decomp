@@ -1,16 +1,8 @@
-int __fastcall GetJailCount(int arg1);
+#include "cSC4PoliceSimulator.h"
 
 #pragma code_seg(".text$006E14B0")
-int __fastcall GetJailCount(int arg1)
+uint32_t cSC4PoliceSimulator::GetJailCount()
 {
-  unsigned int *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (unsigned int *)**(unsigned int **)(arg1 + 0xd4);
-      pu1 != *(unsigned int **)(arg1 + 0xd4); pu1 = (unsigned int *)*pu1) {
-    i2 = i2 + 1;
-  }
-  return i2;
+	return jails.size();
 }
 #pragma code_seg()

@@ -1,15 +1,21 @@
-struct G139P_006E0AC0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void *Get(); };
-void __cdecl F5fd480_006E0AC0(void *s, unsigned id, unsigned *out);
-struct G139V_006E0AC0 { void F6e06e0(float *o, void *s); int GetJailCapacity(G139P_006E0AC0 *p); };
-#pragma code_seg(".text$006E0AC0")
-int G139V_006E0AC0::GetJailCapacity(G139P_006E0AC0 *p)
+#include "cISC4Occupant.h"
+#include "cSC4PoliceSimulator.h"
+#include "cSCPropertyHelp.h"
+
+// Rounds to the nearest integer: after the addition the low bits of the float hold it.
+inline int32_t RoundToInt(float value)
 {
-    float f;
-    void *s = p->Get();
-    F6e06e0(&f, s);
-    unsigned u = 0;
-    F5fd480_006E0AC0(s, 0x48d71ee0, &u);
-    float r = (float)u * f + 12582912.0f;
-    return *(int *)&r - 0x4b400000;
+	value += 12582912.0f;
+	return *(int32_t *)&value - 0x4b400000;
+}
+
+#pragma code_seg(".text$006E0AC0")
+int32_t cSC4PoliceSimulator::GetJailCapacity(cISC4Occupant *pJail)
+{
+	cISCPropertyHolder *properties = pJail->AsPropertyHolder();
+	SC4Percentage efficiency = CalculateJailEfficiency(properties);
+	uint32_t capacity = 0;
+	cSCPropertyHelp::GetPropertyValue(properties, 0x48d71ee0, capacity);
+	return RoundToInt((float)capacity * efficiency.value);
 }
 #pragma code_seg()

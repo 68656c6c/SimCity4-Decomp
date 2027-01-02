@@ -1,14 +1,14 @@
 #include "cSC4PoliceHelicopterDispatchSource.h"
+#include "cSC4PoliceSimulator.h"
 
 typedef unsigned char byte;
 unsigned int __fastcall FUN_006dc9c0(unsigned int arg1, int _edx, byte arg2);
 unsigned int  FUN_006e0050();
-unsigned char  FUN_006e0100();
 unsigned char __fastcall FUN_006e0120(int arg1);
 unsigned int __fastcall FUN_006e0130(int arg1);
 double __fastcall FUN_006e0200(int arg1);
 int FUN_006dc730(...);
-extern unsigned char DAT_00b49b60;
+extern bool gIsShutdownRegistered_00B49B60;
 
 #pragma code_seg(".text$006DC9C0")
 unsigned int __fastcall FUN_006dc9c0(unsigned int arg1, int _edx, byte arg2)
@@ -33,12 +33,11 @@ unsigned int  FUN_006e0050()
 }
 
 #pragma code_seg(".text$006E0100")
-unsigned char  FUN_006e0100()
+bool cSC4PoliceSimulator::StaticShutdown(void *)
 {
-  if (DAT_00b49b60 != '\0') {
-    DAT_00b49b60 = '\0';
-  }
-  return 1;
+	if (gIsShutdownRegistered_00B49B60)
+		gIsShutdownRegistered_00B49B60 = false;
+	return true;
 }
 
 #pragma code_seg(".text$006E0120")
