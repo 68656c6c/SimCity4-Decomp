@@ -1,14 +1,13 @@
-// cSC4Airplane_00502520: picks a runway end, weighted by how clear the way in front of it is.
-// Names of the vector class, the manager and the slope members are inferred; offsets and slots are from the binary.
+// Picks a runway end at random. The weight of an end is how much the steepest slope in the way exceeds the climb or descent slope;
+// for a take-off the other end then becomes the start.
+// The name of the private manager class is inferred.
 #include <math.h>
 #include <vector>
 #include <algorithm>
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
+#include "cISC4City.h"
 #include "cRZRandom.h"
-
-typedef int int32_t;
-typedef unsigned int uint32_t;
+#include "cSC4Airplane.h"
 
 extern const float g_one_b098f4_00502520;   // 1.0f, not folded by the original compiler
 
@@ -37,44 +36,15 @@ public:
 class cISC4AircraftManager_00502520
 {
 public:
-	void GetRunwayEnds(int32_t airport, cPointVector_00502520 &ends);   // 0x4FC7B0
+	void GetRunwayEnds(const cS3DVector3 &airport, cPointVector_00502520 &ends);   // 0x4FC7B0
 };
-#define VFN_NAME2(a, b) a##b
-#define VFN_NAME(a, b) VFN_NAME2(a, b)
-#define VFN virtual void VFN_NAME(vfn_, __COUNTER__)();
-#define VFN4 VFN VFN VFN VFN
-#define VFN16 VFN4 VFN4 VFN4 VFN4
-class cISC4City_00502520
-{
-public:
-	VFN16 VFN16 VFN4 VFN4 VFN4 VFN
-	virtual cISC4AircraftManager_00502520 *GetAircraftManager();     // +0xb4
-};
-extern cISC4City_00502520 *DAT_00b43cec_00502520;
+extern cISC4City *DAT_00b43cec_00502520;
 extern cRZRandomSuper *DAT_00b21af4_00502520;
 
-class cSC4Airplane_00502520
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void Remove(int32_t state);                       // +0x34
-	float EvaluateClearance_00502520(const cS3DVector3 &position, const cS3DVector3 &direction);   // 0x4FD790
-	void PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3DVector3 &direction, bool landing);
-
-	char pad_0x004[0x288];
-	float mTakeOffSlope;                                       // +0x28c
-	float mLandingSlope;                                       // +0x290
-	char pad_0x294[0x5c];
-	cS3DVector3 mRunwayFarEnd;                                 // +0x2f0
-};
-
 #pragma code_seg(".text$00502520")
-void cSC4Airplane_00502520::PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3DVector3 &direction, bool landing)
+void cSC4Airplane::PickRunwayDirection(const cS3DVector3 &airport, cS3DVector3 &runwayStart, cS3DVector3 &runwayDirection, bool landing)
 {
-	cISC4AircraftManager_00502520 *manager = DAT_00b43cec_00502520->GetAircraftManager();
+	cISC4AircraftManager_00502520 *manager = reinterpret_cast<cISC4AircraftManager_00502520 *>(DAT_00b43cec_00502520->GetAircraftManager());
 	cPointVector_00502520 ends;
 	manager->GetRunwayEnds(airport, ends);
 	int32_t count = ends.size();
@@ -90,21 +60,21 @@ void cSC4Airplane_00502520::PickRunwayDirection(int32_t airport, cS3DVector3 &st
 			along = farEnd - nearEnd;
 			along.y = 0.0f;
 			Normalize(along);
-			float limit = landing ? mLandingSlope : mTakeOffSlope;
-			weights[i] = std::max(0.0f, EvaluateClearance_00502520(nearEnd, along) - limit);
-			float limitBack = landing ? mLandingSlope : mTakeOffSlope;
-			weights[i + 1] = std::max(0.0f, EvaluateClearance_00502520(farEnd, -along) - limitBack);
+			float limit = landing ? descentSlope : climbSlope;
+			weights[i] = std::max(0.0f, EvaluateClearance(nearEnd, along) - limit);
+			float limitBack = landing ? descentSlope : climbSlope;
+			weights[i + 1] = std::max(0.0f, EvaluateClearance(farEnd, -along) - limitBack);
 		}
 		int32_t first = DAT_00b21af4_00502520->RandWeighted(count, &*weights.begin());
 		int32_t second = (first & 1) == 0 ? first + 1 : first - 1;
 		if (!landing)
 			std::swap(first, second);
-		start = ends[first];
-		direction = ends[second] - start;
-		Normalize(direction);
-		mRunwayFarEnd = ends[second];
+		runwayStart = ends[first];
+		runwayDirection = ends[second] - runwayStart;
+		Normalize(runwayDirection);
+		runwayEnd = ends[second];
 		return;
 	}
-	Remove(0);
+	Remove(false);
 }
 #pragma code_seg()
