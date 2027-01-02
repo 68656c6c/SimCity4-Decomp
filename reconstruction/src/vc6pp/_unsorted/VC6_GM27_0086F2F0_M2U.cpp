@@ -5,7 +5,7 @@ extern int DAT_00b52e74_0086F2F0;
 void FUN_0086eaf0_0086F2F0(void);
 void FUN_00868b80_0086F2F0(int);
 #pragma code_seg(".text$0086F2F0")
-void G27f_0086F2F0(void)
+void MIX_restorereverb(void)
 {
     int *p;
     int t = DAT_00b52ff8_0086F2F0;

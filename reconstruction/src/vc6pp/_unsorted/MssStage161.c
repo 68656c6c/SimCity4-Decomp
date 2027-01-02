@@ -135,7 +135,7 @@ int MssInit_872CA0(PTRST *s)
 }
 
 #pragma code_seg(".text$00872C80")
-void MssInit_872C80(PTRST *s, void *p)
+void SFILTER_initSOURCE(PTRST *s, void *p)
 {
 	s->b.proc = MssProc_872C40;
 	s->b.rel = 0;

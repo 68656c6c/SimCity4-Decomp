@@ -25,7 +25,7 @@ extern unsigned char DAT_00b50a7f_00870770;
 void *__cdecl FUN_00868a60_00870770(int size);
 }
 #pragma code_seg(".text$00870770")
-MssObject_00870770 *__cdecl MssCreateObject_00870770(int a, int type, int p3, int p4, int p5, int p6, int p7, int *out)
+MssObject_00870770 *__cdecl SNDI_unpackallinit(int a, int type, int p3, int p4, int p5, int p6, int p7, int *out)
 {
     MssObject_00870770 *obj = 0;
     int idx = 0;

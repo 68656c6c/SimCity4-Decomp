@@ -7,7 +7,7 @@ int MssReadCb_008703B0(MSSREAD_008703B0 *r, int n, int *out, int a, int f);
 int fn871030_008703B0(int a);
 int fn873520_008703B0(int a);
 int fn8723a0_008703B0(char *p, int n);
-int MssReadInit_008703B0(MSSREAD_008703B0 *r, char *data, int a)
+int SFILTER_timestretchinit(MSSREAD_008703B0 *r, char *data, int a)
 {
 	r->fn = MssReadCb_008703B0;
 	r->f4 = 0;

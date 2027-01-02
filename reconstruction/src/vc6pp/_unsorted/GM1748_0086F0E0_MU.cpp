@@ -1,7 +1,7 @@
 // flags: vc6pp
 int G156_Isqrt_0086F0C0_0086F0E0(int n);
 #pragma code_seg(".text$0086F0E0")
-int G156_FindPrime_0086F0E0_0086F0E0(int a, int b)
+int findprime(int a, int b)
 {
     int n = (a * b) / 1000;
     if (n < 3)

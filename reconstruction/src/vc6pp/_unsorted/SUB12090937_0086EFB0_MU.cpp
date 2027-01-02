@@ -9,7 +9,7 @@ extern int g_b11288_0086EFB0[256];
 int FUN_008723a0_0086EFB0(void *p, int n);
 void FUN_0086ebc0_0086EFB0(unsigned x);
 #pragma code_seg(".text$0086EFB0")
-void FUN_0086efb0_0086EFB0(unsigned x, unsigned *p)
+void SNDMIXI_initfx2(unsigned x, unsigned *p)
 {
 	int n, k, i, c;
 	unsigned char *s;

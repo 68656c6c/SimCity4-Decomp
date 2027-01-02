@@ -1,6 +1,6 @@
 // flags: vc6pp
 #pragma code_seg(".text$0086F0C0")
-int __cdecl G87_cheapsqrt_0086F0C0(int n)
+int __cdecl cheapsqrt(int n)
 {
 	int i = 0;
 	int s;
