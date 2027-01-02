@@ -1,3 +1,5 @@
+#include <list>
+
 struct G190_O_006C62F0;
 struct G190_O_006C62F0 {
   virtual void vfn_0x0();
@@ -58,19 +60,17 @@ struct G190_P_006C62F0 {
   virtual void vfn_0x50();
   virtual void Act(G190_O_006C62F0*,int,int);
 };
-struct G190_N_006C62F0 { G190_N_006C62F0* next; G190_N_006C62F0* prev; G190_O_006C62F0* obj; };
-struct G190_H_006C62F0 { G190_N_006C62F0* head; };
 struct G190_S_006C62F0 {
     char unknown_0x00[0x28];
     G190_P_006C62F0* p28;
-    void F(G190_H_006C62F0* h);
+    void F(std::list<G190_O_006C62F0*>& h);
 };
 #pragma code_seg(".text$006C62F0")
-void G190_S_006C62F0::F(G190_H_006C62F0* h)
+void G190_S_006C62F0::F(std::list<G190_O_006C62F0*>& h)
 {
-    G190_N_006C62F0* hd = h->head;
-    for (G190_N_006C62F0* n = hd->next; n != hd; n = n->next) {
-        G190_O_006C62F0* o = n->obj;
+    std::list<G190_O_006C62F0*>::iterator end = h.end();
+    for (std::list<G190_O_006C62F0*>::iterator n = h.begin(); n != end; ++n) {
+        G190_O_006C62F0* o = *n;
         if (o->Chk(1)) p28->Act(o, 0, 0);
         o->Op();
         o->Rel();

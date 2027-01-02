@@ -1,3 +1,5 @@
+#include <list>
+
 struct G149Ob_006C6340 {
     virtual void vfn_0x0();
     virtual void vfn_0x4();
@@ -60,20 +62,19 @@ struct G149Ob_006C6340 {
     virtual void B(G149Ob_006C6340* d);
     virtual G149Ob_006C6340* C();
 };
-struct G149Node_006C6340 { G149Node_006C6340* next; G149Node_006C6340* prev; G149Ob_006C6340* d; };
-struct G149List_006C6340 { G149Node_006C6340* head; };
 struct G149Src_006C6340 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
-    virtual G149List_006C6340* GetList();
+    virtual std::list<G149Ob_006C6340*>* GetList();
 };
 #pragma code_seg(".text$006C6340")
 void __stdcall UpdateTravelPopulations(G149Src_006C6340* s)
 {
-    G149List_006C6340* l = s->GetList();
-    for (G149Node_006C6340* n = l->head->next; n != l->head; n = n->next)
-        n->d->A();
-    for (G149Node_006C6340* n = l->head->next; n != l->head; n = n->next) {
-        G149Ob_006C6340* d = n->d;
+    typedef std::list<G149Ob_006C6340*> ObjectList;
+    ObjectList* l = s->GetList();
+    for (ObjectList::iterator n = l->begin(); n != l->end(); ++n)
+        (*n)->A();
+    for (ObjectList::iterator n = l->begin(); n != l->end(); ++n) {
+        G149Ob_006C6340* d = *n;
         G149Ob_006C6340* t = d->C();
         if (t) t->B(d);
         else d->B(d);

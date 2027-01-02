@@ -1,20 +1,18 @@
-struct G114R_S_00600410 { int a, b; };
-struct G114R_Sub_00600410 {
-	bool F004fb6c0(G114R_S_00600410 *t, G114R_S_00600410 *s);
-	bool F00600370(G114R_S_00600410 *s);
-};
+#include <map>
+
 struct G114R_00600410 {
-	char unknown_0x00[0x20]; G114R_Sub_00600410 sub;
-	bool AddUnknownTokenReplacementMethod(int a, int b, char c);
+	char unknown_0x00[0x20];
+	std::map<unsigned long, void *> sub;
+	void AddUnknownTokenReplacementMethod(unsigned long a, void *b, char c);
 };
+
 #pragma code_seg(".text$00600410")
-bool G114R_00600410::AddUnknownTokenReplacementMethod(int a, int b, char c)
+void G114R_00600410::AddUnknownTokenReplacementMethod(unsigned long a, void *b, char c)
 {
-	G114R_S_00600410 s, t;
-	s.a = a;
-	s.b = b;
+	std::pair<const unsigned long, void *> value(a, b);
 	if (c)
-		return sub.F004fb6c0(&t, &s);
-	return sub.F00600370(&s);
+		sub.insert(value);
+	else
+		sub.erase(value.first);
 }
 #pragma code_seg()
