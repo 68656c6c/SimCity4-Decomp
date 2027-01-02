@@ -57,7 +57,7 @@ bool IterateOccupantsOnTickCallback_0049CB10(void *context, cISC4Occupant_0049CB
 class cSC4AudioAmbienceManager_0049CB10
 {
 public:
-    bool UpdateLayers(uint32_t elapsed);
+    bool _DoStageUpdate(uint32_t elapsed);
 private:
     char pad_0x00[0x24];
     cISC4OccupantManager_0049CB10 *mOccupantManager;   // +0x24
@@ -103,7 +103,7 @@ bool RandomIterator_0049CB10::GetNext(int *x, int *y)
 }
 #pragma code_seg()
 #pragma code_seg(".text$004E94E0")
-bool cSC4AudioAmbienceManager_0049CB10::UpdateLayers(uint32_t elapsed)
+bool cSC4AudioAmbienceManager_0049CB10::_DoStageUpdate(uint32_t elapsed)
 {
     mTimer.Restart();
     bool done = false;

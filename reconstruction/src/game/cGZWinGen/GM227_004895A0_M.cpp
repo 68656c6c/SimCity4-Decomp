@@ -15,7 +15,7 @@ struct Ob227_004895A0 {
 struct W227_004895A0 : Ob227_004895A0 {
     char pad_0x4[0x138 - 4]; Hd227_004895A0* hd;
     bool Run(int a, int b, int c);
-    void F4893e0(int a, int b, int c);
+    void DoEditMouseDownR(int a, int b, int c);
     void F485b00(int a, int b);
 };
 #pragma code_seg(".text$004895A0")
@@ -24,7 +24,7 @@ bool W227_004895A0::Run(int a, int b, int c)
     Pr227_004895A0* p = hd->GetP();
     Map(p, &a, &b);
     if (a >= 0 && b >= 0 && a < p->GetW() && b < p->GetH()) {
-        F4893e0(a, b, c);
+        DoEditMouseDownR(a, b, c);
         return true;
     }
     ((Ob227_004895A0*)hd->GetP())->Map((Pr227_004895A0*)this, &a, &b);

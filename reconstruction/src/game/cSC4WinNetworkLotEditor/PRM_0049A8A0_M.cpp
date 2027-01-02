@@ -40,7 +40,7 @@ struct Editor {
 	Host* h;
 	char pad_0x8[0x1ec - 8];
 	Data* d;
-	void FUN_00480590(int);
+	void SetDataHasChanged(int);
 	char DoSetNetworkTileUI();
 };
 #pragma code_seg(".text$0049A8A0")
@@ -78,7 +78,7 @@ char Editor::DoSetNetworkTileUI()
                 s2.FUN_00578390();
                 t->s45(&s2);
                 d->v28 = FUN_0090fcef(s2.b);
-                FUN_00480590(1);
+                SetDataHasChanged(1);
                 s159();
                 t->s2();
                 s2.fini();

@@ -5,7 +5,7 @@ struct cSC4PropOccupant_005ED580 {
   void F657730(int,int,int);
   int F5053E0(int,int,int,int,int,int,int);
   unsigned GetPropTimerBitfield();
-  float F7AA3B0(int);
+  float GetAltitude(int);
   bool F7BFBD0(int,int,int,int);
   void F49DA10(int,int,int*,int*);
   void F55B7C0(int);

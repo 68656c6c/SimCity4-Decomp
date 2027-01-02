@@ -1,5 +1,5 @@
 struct cSC4PropOccupant_005ED560 { char unknown_0x00[0x59]; unsigned char b59; char unknown_0x5a[0x9]; unsigned char b63;
-  void a49D9F0(int a, int b, int *c, int *d);
+  void WorldCellToOccupantManagerCell(int a, int b, int *c, int *d);
   void GetPosition(int *p);
   int a648F30(int a);
   unsigned a472BA0(); unsigned GetState(); };

@@ -101,13 +101,13 @@ struct G223E_00486770 {
     char unknown_0x1b9[3];
     float f1bc, f1c0;
     int HitTest_00483DC0(int a, int b, unsigned c, char **o);
-    void Sel_0047B100(char *o);
+    void SetSelectedLotConfigurationObject(char *o);
     void Redraw_0047E060();
     void Redraw_0047E870();
     char *Fnd_0047B420(int z);
-    void Foundation_00485D60(char *o);
+    void DoSetFoundationUI(char *o);
     void Add_00484850(int a, int b, unsigned c);
-    void Fence_00484700(int a, int b, unsigned c);
+    void ToggleFence(int a, int b, unsigned c);
     bool Am_0099BE0A();
     void Cap_0099BDFE();
     void Px_0047A8F0(char *o, int a, int b, float *x, float *y);
@@ -123,7 +123,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
     {
         if (f1b0)
         {
-            Sel_0047B100(0);
+            SetSelectedLotConfigurationObject(0);
             Redraw_0047E060();
             Redraw170();
         }
@@ -136,7 +136,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
             {
                 if (f1b0)
                 {
-                    Sel_0047B100(0);
+                    SetSelectedLotConfigurationObject(0);
                     Redraw_0047E060();
                     Redraw170();
                 }
@@ -154,8 +154,8 @@ bool G223E_00486770::F(int a, int b, unsigned c)
                 {
                     return true;
                 }
-                Foundation_00485D60(Fnd_0047B420(0));
-                Sel_0047B100(0);
+                DoSetFoundationUI(Fnd_0047B420(0));
+                SetSelectedLotConfigurationObject(0);
             }
             else
             {
@@ -165,7 +165,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
                     {
                         if (f1b0)
                         {
-                            Sel_0047B100(0);
+                            SetSelectedLotConfigurationObject(0);
                             Redraw_0047E870();
                         }
                     }
@@ -173,7 +173,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
                     {
                         if (f19c == 8)
                         {
-                            Fence_00484700(a, b, c);
+                            ToggleFence(a, b, c);
                         }
                     }
                 }
@@ -183,7 +183,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
                     {
                         if (!f19c)
                         {
-                            Sel_0047B100(o);
+                            SetSelectedLotConfigurationObject(o);
                             if (!(c & 2))
                             {
                                 char k = *oo;

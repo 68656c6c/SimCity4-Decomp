@@ -17,7 +17,7 @@ struct LCE_00486080 {
     LCfg_00486080 *f190;
     char pad_0x194[0x1ac - 0x194];
     float f1ac;
-    long RemoveOutOfBounds_00484330_00486080();
+    long RemoveOutOfBoundsLotConfigurationObjects();
     char SetTitle_0047f0b0_00486080();
     unsigned TriggerRedraw_0047e060_00486080();
     void SetLotSize_00486080(unsigned w, unsigned h, bool check);
@@ -33,7 +33,7 @@ void LCE_00486080::SetLotSize_00486080(unsigned w, unsigned h, bool check)
     cfg->w = (unsigned char)w;
     f190->h = (unsigned char)h;
     if (shrink)
-        RemoveOutOfBounds_00484330_00486080();
+        RemoveOutOfBoundsLotConfigurationObjects();
     int W = f138->v3()->v41() - 7;
     int H = f138->v3()->v42() - 7;
     float aspect = (float)W / (float)H;
