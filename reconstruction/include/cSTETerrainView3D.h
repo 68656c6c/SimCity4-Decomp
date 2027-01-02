@@ -166,6 +166,9 @@ public:
 	void DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context);   // 0x007543C0
 	void DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer, cRZRect cells);   // 0x007545C0
 	void DrawTerrainMeshSubsetWithVertBufExtensionInViewFrustum(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer, cRZRect cells);   // 0x00754910
+	// Mac names; which is which follows from the rows that they go through. The lists of names give 0x00754F10 the other one, as a candidate only.
+	void DrawMixedMeshSubsetInDrawFrustum(const cRZRect &cells, SC4DrawContext *context);   // 0x00754C60, goes through firstDrawRow
+	void DrawMixedMeshSubsetInViewFrustum(const cRZRect &cells, SC4DrawContext *context);   // 0x00754F10, goes through firstViewRow
 	bool DrawWaterSurfaceSubsetInDrawFrustum(cRZRect cells, SC4DrawContext *context);   // 0x00755560, our name: 0x00755700 with the other fields
 	bool DrawWaterSurfaceSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context);   // 0x00755700
 

@@ -1,13 +1,15 @@
-struct gm299T735820_00735CB0 { void Ctor_735820(void *src); };
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00735CB0")
-int gm299X_00735CB0(int a, int b, int c)
+// The loop of std::copy()
+template <> cSTEOverlayManager::cOverlay *std::__copy(const cSTEOverlayManager::cOverlay *first, const cSTEOverlayManager::cOverlay *last, cSTEOverlayManager::cOverlay *result, const std::random_access_iterator_tag &, int *)
 {
-    int n = (b - a) / 0xb4;
-    for (; n > 0; n--) {
-        ((gm299T735820_00735CB0 *)c)->Ctor_735820((void *)a);
-        a += 0xb4;
-        c += 0xb4;
-    }
-    return c;
+	for (int count = last - first; count > 0; --count)
+	{
+		*result = *first;
+		++first;
+		++result;
+	}
+	return result;
 }
 #pragma code_seg()

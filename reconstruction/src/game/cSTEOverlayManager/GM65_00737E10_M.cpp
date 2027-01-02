@@ -1,13 +1,9 @@
-struct G65R_00737E10 { virtual void a0(); virtual void a1(); virtual void Release(); };
-struct G65B_00737E10 { void Fin(); };
-struct G65E_00737E10 { char unknown_0x00[0xac]; G65B_00737E10 *b; G65R_00737E10 *r; };
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00737E10")
-void __cdecl F00737E10(G65E_00737E10 *p, G65E_00737E10 *e)
+template <> void std::__destroy_aux(cSTEOverlayManager::cOverlay *first, cSTEOverlayManager::cOverlay *last, const std::__false_type &)
 {
-    for (; p != e; ++p) {
-        G65R_00737E10 *r = p->r;
-        if (r) r->Release();
-        if (p->b) p->b->Fin();
-    }
+	for (; first != last; ++first)
+		first->~cOverlay();
 }
 #pragma code_seg()
