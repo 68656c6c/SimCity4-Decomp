@@ -1,15 +1,16 @@
-struct G71_R_006C20B0 { virtual void d0(); virtual void AddRef(); virtual void Rel(); };
-struct G71_006C20B0 {
-	char unknown_0x00[0x4c]; G71_R_006C20B0 *u;
-	void SetUnit(G71_R_006C20B0 *n);
-};
+#include "cSC4Lot.h"
+#include "cSC4BusinessUnit.h"
+
 #pragma code_seg(".text$006C20B0")
-void G71_006C20B0::SetUnit(G71_R_006C20B0 *n)
+void cSC4Lot::SetUnit(cISC4BusinessUnit *pUnit)
 {
-	if (n != u) {
-		if (u) u->Rel();
-		u = n;
-		if (n) n->AddRef();
+	if (pUnit != mUnit)
+	{
+		if (mUnit)
+			mUnit->Release();
+		mUnit = pUnit;
+		if (pUnit)
+			pUnit->AddRef();
 	}
 }
 #pragma code_seg()

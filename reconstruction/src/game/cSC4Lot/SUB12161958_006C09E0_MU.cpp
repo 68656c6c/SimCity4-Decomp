@@ -1,37 +1,23 @@
-#include <list>
-struct Ser_6c0_006C09E0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
-struct Strm_6c0_006C09E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual bool ReadU16(unsigned short&); virtual void vfn_0x20(); virtual bool ReadU32(unsigned int&);
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual bool GetError(); };
+#include "cSC4BusinessUnit.h"
+#include "cIGZIStream.h"
+#include "SC4LoadSave.h"
 
-struct Ref_6c0_006C09E0 {
-    Ser_6c0_006C09E0* p;
-    Ref_6c0_006C09E0(Ser_6c0_006C09E0* q) : p(q) { if (p) p->AddRef(); }
-    Ref_6c0_006C09E0(const Ref_6c0_006C09E0& o) : p(o.p) { if (p) p->AddRef(); }
-    ~Ref_6c0_006C09E0() { if (p) p->Release(); }
-};
-char FUN_005d9730_006C09E0(Strm_6c0_006C09E0*, unsigned int, Ser_6c0_006C09E0**, int);
-struct Lot_6c0_006C09E0 { char pad[0x18]; std::list<Ref_6c0_006C09E0> occ; bool Read(Strm_6c0_006C09E0* s); };
 #pragma code_seg(".text$006C09E0")
-bool Lot_6c0_006C09E0::Read(Strm_6c0_006C09E0* s)
+bool cSC4BusinessUnit::Read(cIGZIStream &stream)
 {
-    unsigned short ver;
-    s->ReadU16(ver);
-    if (ver != 1)
-        return false;
-    unsigned int count;
-    s->ReadU32(count);
-    for (unsigned int i = 0; i < count; i++)
-    {
-        Ser_6c0_006C09E0* obj = 0;
-        FUN_005d9730_006C09E0(s, 0xe818fced, &obj, 0);
-        occ.push_back(Ref_6c0_006C09E0(obj));
-        obj->Release();
-    }
-    return s->GetError() ? false : true;
+	uint16_t version;
+	stream.GetUint16(version);
+	if (version != 1)
+		return false;
+	uint32_t count;
+	stream.GetUint32(count);
+	for (uint32_t i = 0; i < count; i++)
+	{
+		cISC4Lot *lot = 0;
+		SC4ReadGZSerializable(stream, 0xe818fced, reinterpret_cast<void **>(&lot), false);
+		mMembers.push_back(cRZAutoRefCount<cISC4Lot>(lot));
+		lot->Release();
+	}
+	return stream.GetError() ? false : true;
 }
 #pragma code_seg()

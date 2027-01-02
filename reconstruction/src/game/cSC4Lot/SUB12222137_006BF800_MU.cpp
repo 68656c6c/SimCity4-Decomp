@@ -1,96 +1,41 @@
-#include "cISC4Occupant.h"
-#include "cISCProperty.h"
-#include "cRZAutoRefCount.h"
+#include "cSC4Lot.h"
 #include "cIGZVariant.h"
+#include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4DemandSimulator.h"
-#include "cISC4LotConfiguration.h"
+#include "cISC4Occupant.h"
+#include "cISCProperty.h"
+#include "cSC4LotDeveloper.h"
 
-class cISCProperty_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800();
-	virtual cIGZVariant *GetPropertyValue();   // +0x14
-};
-class cISCPropertyHolder
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void vfn_0x20_006BF800();
-	virtual cISCProperty_006BF800 *GetProperty(uint32_t id);   // +0x24
-};
-class cISC4BuildingDevelopmentSimulator_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void vfn_0x20_006BF800(); virtual void vfn_0x24_006BF800(); virtual void vfn_0x28_006BF800(); virtual void vfn_0x2c_006BF800();
-	virtual void vfn_0x30_006BF800(); virtual void vfn_0x34_006BF800(); virtual void vfn_0x38_006BF800(); virtual void vfn_0x3c_006BF800();
-	virtual void vfn_0x40_006BF800(); virtual void vfn_0x44_006BF800(); virtual void vfn_0x48_006BF800(); virtual void vfn_0x4c_006BF800();
-	virtual void vfn_0x50_006BF800(); virtual void vfn_0x54_006BF800(); virtual void vfn_0x58_006BF800(); virtual void vfn_0x5c_006BF800();
-	virtual void vfn_0x60_006BF800(); virtual void vfn_0x64_006BF800(); virtual void vfn_0x68_006BF800(); virtual void vfn_0x6c_006BF800();
-	virtual void vfn_0x70_006BF800(); virtual void vfn_0x74_006BF800();
-	virtual int GetDeveloperType(int purpose, int wealth);   // +0x78
-	virtual void vfn_0x7c_006BF800(); virtual void vfn_0x80_006BF800(); virtual void vfn_0x84_006BF800(); virtual void vfn_0x88_006BF800();
-	virtual void vfn_0x8c_006BF800(); virtual void vfn_0x90_006BF800(); virtual void vfn_0x94_006BF800(); virtual void vfn_0x98_006BF800();
-	virtual int *GetBuildingProfile(int zoneType);                   // +0x9c
-};
-extern cISC4BuildingDevelopmentSimulator_006BF800 *gDevelopmentSimulator_006BF800;   // 0x00B43D68
-extern cISC4DemandSimulator *gDemandSimulator_006BF800;                     // 0x00B43D74
-
-class cSC4Lot_006BF800
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void vfn_0x20_006BF800(); virtual void vfn_0x24_006BF800(); virtual void vfn_0x28_006BF800(); virtual void vfn_0x2c_006BF800();
-	virtual void vfn_0x30_006BF800(); virtual void vfn_0x34_006BF800(); virtual void vfn_0x38_006BF800(); virtual void vfn_0x3c_006BF800();
-	virtual void vfn_0x40_006BF800(); virtual void vfn_0x44_006BF800(); virtual void vfn_0x48_006BF800(); virtual void vfn_0x4c_006BF800();
-	virtual void vfn_0x50_006BF800(); virtual void vfn_0x54_006BF800(); virtual void vfn_0x58_006BF800(); virtual void vfn_0x5c_006BF800();
-	virtual void vfn_0x60_006BF800(); virtual void vfn_0x64_006BF800(); virtual void vfn_0x68_006BF800(); virtual void vfn_0x6c_006BF800();
-	virtual void vfn_0x70_006BF800(); virtual void vfn_0x74_006BF800(); virtual void vfn_0x78_006BF800(); virtual void vfn_0x7c_006BF800();
-	virtual void vfn_0x80_006BF800(); virtual void vfn_0x84_006BF800(); virtual void vfn_0x88_006BF800(); virtual void vfn_0x8c_006BF800();
-	virtual void vfn_0x90_006BF800(); virtual void vfn_0x94_006BF800(); virtual void vfn_0x98_006BF800(); virtual void vfn_0x9c_006BF800();
-	virtual void vfn_0xa0_006BF800(); virtual void vfn_0xa4_006BF800(); virtual void vfn_0xa8_006BF800(); virtual void vfn_0xac_006BF800();
-	virtual void vfn_0xb0_006BF800(); virtual void vfn_0xb4_006BF800();
-	virtual int GetBuildingType_006BF800(int index);            // +0xb8
-	virtual void vfn_0xbc_006BF800();
-	virtual cISC4BuildingOccupant *GetBuilding_006BF800();      // +0xc0
-	virtual void vfn_0xc4_006BF800(); virtual void vfn_0xc8_006BF800(); virtual void vfn_0xcc_006BF800(); virtual void vfn_0xd0_006BF800();
-	virtual unsigned short GetPopulation_006BF800(int developerType);   // +0xd4
-	void GetJobs(float *jobs);
-	char pad_0x04[0x34 - 0x04];
-	cRZAutoRefCount<cISC4LotConfiguration> configuration;   // +0x34
-	char pad_0x38[0x82 - 0x38];
-	unsigned char wealth;              // +0x82
-};
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
+extern cISC4DemandSimulator *DAT_00b43d74;
 
 #pragma code_seg(".text$006BF800")
-void cSC4Lot_006BF800::GetJobs(float *jobs)
+// The jobs for the wealth types 1 to 3: from the population or, if the building type or its purpose is not known, from the properties of
+// the building.
+void cSC4Lot::GetJobs(float fJobs[]) const
 {
-	jobs[1] = 0;
-	jobs[2] = 0;
-	jobs[3] = 0;
-	int type = GetBuildingType_006BF800(1);
-	if (type)
+	fJobs[1] = 0;
+	fJobs[2] = 0;
+	fJobs[3] = 0;
+	uint32_t buildingType = GetBuildingType(true);
+	if (buildingType)
 	{
-		cISC4BuildingDevelopmentSimulator_006BF800 *simulator = gDevelopmentSimulator_006BF800;
-		int purpose = *simulator->GetBuildingProfile(type);
+		cISC4BuildingDevelopmentSimulator *simulator = DAT_00b43d68;
+		int32_t purpose = simulator->GetBuildingProfile(buildingType).purpose;
 		if (purpose)
 		{
-			int developerType = simulator->GetDeveloperType(purpose, wealth);
-			unsigned short capacity = GetPopulation_006BF800(developerType);
-			gDemandSimulator_006BF800->CalculateJobsPerUnitOfDemand(jobs, developerType + 1, 0);
-			float count = capacity;
-			jobs[1] *= count;
-			jobs[2] *= count;
-			jobs[3] *= count;
+			int32_t developerType = simulator->GetDeveloperType(purpose, mOccupantWealth);
+			uint16_t population = GetPopulation(developerType);
+			DAT_00b43d74->CalculateJobsPerUnitOfDemand(fJobs, developerType + 1, 0);
+			float count = population;
+			fJobs[1] *= count;
+			fJobs[2] *= count;
+			fJobs[3] *= count;
 			return;
 		}
 	}
-	cISC4BuildingOccupant *building = GetBuilding_006BF800();
+	cISC4BuildingOccupant *building = GetBuilding();
 	cISCPropertyHolder *holder = 0;
 	if (building)
 	{
@@ -98,41 +43,42 @@ void cSC4Lot_006BF800::GetJobs(float *jobs)
 	}
 	else
 	{
-		if (configuration)
-			configuration->GetID();
+		if (mConfiguration)
+			mConfiguration->GetID();
 	}
 	if (holder)
 	{
-		cISCProperty_006BF800 *property = holder->GetProperty(0x27812841);
+		// The original calls the const GetPropertyValue() on a property that is not const.
+		const cISCProperty *property = holder->GetProperty(0x27812841);
 		if (property)
 		{
-			cIGZVariant *value = property->GetPropertyValue();
-			uint32_t *pairs = value->RefUint32();
+			const cIGZVariant *value = property->GetPropertyValue();
+			const uint32_t *pairs = value->RefUint32();   // demand number and amount in turn
 			uint32_t count = value->GetCount();
-			cISCProperty_006BF800 *fractionProperty = holder->GetProperty(0x27812843);
-			float *fractions = 0;
-			if (fractionProperty)
+			const cISCProperty *amountProperty = holder->GetProperty(0x27812843);
+			const float *amounts = 0;
+			if (amountProperty)
 			{
-				cIGZVariant *fractionValue = fractionProperty->GetPropertyValue();
-				fractions = fractionValue->RefFloat32();
-				fractionValue->GetCount();
+				const cIGZVariant *amountValue = amountProperty->GetPropertyValue();
+				amounts = amountValue->RefFloat32();
+				amountValue->GetCount();
 			}
-			for (int i = 0; i < count; i++)
+			for (int32_t i = 0; i < count; i++)
 			{
 				uint32_t demand = pairs[i++];
 				float amount = (float)pairs[i];
-				if (fractions)
-					amount = fractions[i / 2];
+				if (amounts)
+					amount = amounts[i / 2];
 				switch (demand)
 				{
 				case 0x2010:
-					jobs[1] = amount;
+					fJobs[1] = amount;
 					break;
 				case 0x2020:
-					jobs[2] = amount;
+					fJobs[2] = amount;
 					break;
 				case 0x2030:
-					jobs[3] = amount;
+					fJobs[3] = amount;
 					break;
 				}
 			}

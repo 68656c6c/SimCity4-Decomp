@@ -1,212 +1,150 @@
-#include <list>
-#include <map>
-#include <stddef.h>
-#include <vector>
-#include "cRZAutoRefCount.h"
+#include "cSC4Lot.h"
 #include "cIGZIStream.h"
-#include "cISC4Lot.h"
-#include "cSC4TripData.h"
-#include "gzcom.h"
+#include "SC4LoadSave.h"
 
-class cIGZSerializable_006C35F0 : public cIGZUnknown
-{
-public:
-	virtual bool Write(void *stream);
-	virtual char Read(cIGZIStream *stream);	// byte result: the binary computes it with sbb al,al (bool gives sbb eax,eax)
-	virtual uint32_t GetGZCLSID();
-};
-
-cIGZIStream *ReadBool_006C35F0(cIGZIStream *stream, bool *value);	// 0x5D9FA0
-bool ReadGZSerializable_006C35F0(cIGZIStream *stream, uint32_t iid, void **object, int flags);	// 0x5D9730
-
-class cSCPropertyHolder_006C35F0
-{
-public:
-	bool Read(cIGZIStream *stream);
-	char pad_0x00[0x18];
-};
-
-typedef std::map<unsigned long, uint16_t> CapacityMap_006C35F0;
-
-// the game's resize() takes only the count (0x6C3560)
-struct CapacityMapVector_006C35F0 : std::vector<CapacityMap_006C35F0> { void resize(uint32_t count); };
-
-class cSC4Lot_006C35F0 : public cISC4Lot, public cIGZSerializable_006C35F0
-{
-public:
-	virtual char Read(cIGZIStream *stream);
-	// the binary forms the address of the whole lot (this - 4) for this update, but uses this + 0x75 for the read above it
-	void SetFlag8_006C35F0(bool value)
-	{
-		if (value)
-			flags |= 8;
-		else
-			flags &= ~8;
-	}
-
-	cSCPropertyHolder_006C35F0 properties;	// +0x08
-	uint8_t bounds[4];	// +0x20
-	float field_0x24, field_0x28, field_0x2c;
-	uint32_t field_0x30;
-	int field_0x34;
-	uint32_t field_0x38, field_0x3c;
-	char pad_0x40[0xc];
-	void *building;	// +0x4c
-	cRZAutoRefCount<cIGZUnknown> configuration;	// +0x50
-	CapacityMapVector_006C35F0 capacities;	// +0x54
-	CapacityMap_006C35F0 jobs;	// +0x60
-	float field_0x6c, field_0x70, field_0x74;
-	bool loaded;	// +0x78
-	uint8_t flags;	// +0x79
-	uint8_t field_0x7a, field_0x7b, field_0x7c, field_0x7d, field_0x7e;
-	uint8_t habitationState;	// +0x7f
-	uint8_t field_0x80, field_0x81, field_0x82, field_0x83;
-	std::list<cSC4TripData> trips;	// +0x84
-	uint8_t field_0x88;
-};
+template <> void std::vector<std::map<unsigned long, uint16_t> >::resize(size_t count);   // 0x006C3560, called and not expanded
 
 #pragma code_seg(".text$006C35F0")
-char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
+bool cSC4Lot::Read(cIGZIStream &stream)
 {
 	uint16_t version;
-	loaded = true;
-	stream->GetUint16(reinterpret_cast<unsigned short &>(version));
+	mInitialized = true;
+	stream.GetUint16(version);
 	if (version > 8)
 		return false;
-	stream->GetUint32(field_0x30);
-	stream->GetUint8(flags);
+	stream.GetUint32(mConfigurationID);
+	stream.GetUint8(mFlags);
 	if (version < 6)
 	{
-		int corners[4];
-		stream->GetSint32(corners[0]);
-		stream->GetSint32(corners[1]);
-		stream->GetSint32(corners[2]);
-		stream->GetSint32(corners[3]);
-		bounds[0] = (uint8_t)corners[0];
-		bounds[2] = (uint8_t)corners[2];
-		bounds[1] = (uint8_t)corners[1];
-		bounds[3] = (uint8_t)corners[3];
+		int32_t cells[4];
+		stream.GetSint32(cells[0]);
+		stream.GetSint32(cells[1]);
+		stream.GetSint32(cells[2]);
+		stream.GetSint32(cells[3]);
+		mCells.left = (uint8_t)cells[0];
+		mCells.right = (uint8_t)cells[2];
+		mCells.top = (uint8_t)cells[1];
+		mCells.bottom = (uint8_t)cells[3];
 	}
 	else
 	{
-		uint8_t *corner = bounds;	// kept in ebx over the four calls
-		stream->GetUint8(*corner);
-		stream->GetUint8(*(corner + 1));
-		stream->GetUint8(*(corner + 2));
-		stream->GetUint8(*(corner + 3));
+		SC4Rect<uint8_t> &cells = mCells;   // kept in ebx over the four calls
+		stream.GetUint8(cells.left);
+		stream.GetUint8(cells.top);
+		stream.GetUint8(cells.right);
+		stream.GetUint8(cells.bottom);
 	}
 	if (version < 6)
 	{
 		{
-			int value;
-			stream->GetSint32(value);
-			field_0x7a = (uint8_t)value;
+			int32_t value;
+			stream.GetSint32(value);
+			mLocationX = (uint8_t)value;
 		}
 		{
-			int value;
-			stream->GetSint32(value);
-			field_0x7b = (uint8_t)value;
-		}
-	}
-	else
-	{
-		stream->GetUint8(field_0x7a);
-		stream->GetUint8(field_0x7b);
-	}
-	stream->GetFloat32(field_0x24);
-	stream->GetFloat32(field_0x2c);
-	stream->GetFloat32(field_0x28);
-	if (version < 6)
-	{
-		{
-			int value;
-			stream->GetSint32(value);
-			field_0x7c = (uint8_t)value;
-		}
-		{
-			int value;
-			stream->GetSint32(value);
-			field_0x7d = (uint8_t)value;
+			int32_t value;
+			stream.GetSint32(value);
+			mLocationZ = (uint8_t)value;
 		}
 	}
 	else
 	{
-		stream->GetUint8(field_0x7c);
-		stream->GetUint8(field_0x7d);
+		stream.GetUint8(mLocationX);
+		stream.GetUint8(mLocationZ);
 	}
-	stream->GetUint8(field_0x7e);
-	stream->GetUint8(habitationState);
-	stream->GetUint8(field_0x80);
-	stream->GetUint8(field_0x81);
-	uint8_t wealthType;
-	stream->GetUint8(wealthType);
-	field_0x82 = wealthType;
+	stream.GetFloat32(mAltitude);
+	stream.GetFloat32(mConstructionSlope);
+	stream.GetFloat32(mSlope);
+	if (version < 6)
+	{
+		{
+			int32_t value;
+			stream.GetSint32(value);
+			mWidth = (uint8_t)value;
+		}
+		{
+			int32_t value;
+			stream.GetSint32(value);
+			mDepth = (uint8_t)value;
+		}
+	}
+	else
+	{
+		stream.GetUint8(mWidth);
+		stream.GetUint8(mDepth);
+	}
+	stream.GetUint8(mFacing);
+	stream.GetUint8(mState);
+	stream.GetUint8(mCondition);
+	stream.GetUint8(mZoneType);
+	uint8_t occupantWealth;
+	stream.GetUint8(occupantWealth);
+	mOccupantWealth = occupantWealth;
 	if (version < 6)
 	{
 		bool value;
-		ReadBool_006C35F0(stream, &value);
+		stream >> value;
 		SetVerticesAreLocked(value);
 	}
-	stream->GetUint32(field_0x38);
-	stream->GetUint32(field_0x3c);
+	stream.GetUint32(mStateChangeDay);
+	stream.GetUint32(mBuildingType);
 	if (version < 6)
 	{
 		bool value;
-		ReadBool_006C35F0(stream, &value);
-		SetFlag8_006C35F0(value);
-		ReadBool_006C35F0(stream, &value);
+		stream >> value;
+		SetNeedsPower(value);
+		stream >> value;
 		SetHasPower(value);
-		ReadBool_006C35F0(stream, &value);
+		stream >> value;
 		SetHistorical(value);
 	}
-	stream->GetUint8(field_0x83);
-	ReadGZSerializable_006C35F0(stream, 0x6a233069, &building, 0);
-	ReadGZSerializable_006C35F0(stream, 0xe818fced, configuration.AsPPVoid(), 0);
-
+	stream.GetUint8(mVacateReason);
+	SC4ReadGZSerializable(stream, 0x6a233069, reinterpret_cast<void **>(&mUnit), false);
+	SC4ReadGZSerializable(stream, 0xe818fced, mTravelDesignate.AsPPVoid(), false);
 	uint8_t mapCount;
-	stream->GetUint8(mapCount);
-	capacities.resize(mapCount);
-	for (int i = 0; i < mapCount; i++)
+	stream.GetUint8(mapCount);
+	mPopulations.resize(mapCount);
+	for (int32_t i = 0; i < mapCount; i++)
 	{
 		uint8_t entryCount;
-		stream->GetUint8(entryCount);
-		for (int j = 0; j < entryCount; j++)
+		stream.GetUint8(entryCount);
+		for (int32_t j = 0; j < entryCount; j++)
 		{
-			unsigned long key;
-			uint16_t value;
-			stream->GetUint32(*((uint32_t *)&key));
-			stream->GetUint16(reinterpret_cast<unsigned short &>(value));
-			capacities[i][key] = value;
+			unsigned long developerType;
+			uint16_t population;
+			stream.GetUint32(reinterpret_cast<uint32_t &>(developerType));
+			stream.GetUint16(population);
+			mPopulations[i][developerType] = population;
 		}
 	}
-	uint8_t jobCount;
-	stream->GetUint8(jobCount);
-	for (int k = 0; k < jobCount; k++)
+	uint8_t travelCount;
+	stream.GetUint8(travelCount);
+	for (int32_t k = 0; k < travelCount; k++)
 	{
-		unsigned long key;
-		uint16_t value;
-		stream->GetUint32(*((uint32_t *)&key));
-		stream->GetUint16(reinterpret_cast<unsigned short &>(value));
-		jobs[key] = value;
+		unsigned long developerType;
+		uint16_t population;
+		stream.GetUint32(reinterpret_cast<uint32_t &>(developerType));
+		stream.GetUint16(population);
+		mTravelPopulations[developerType] = population;
 	}
-	stream->GetFloat32(field_0x6c);
-	stream->GetFloat32(field_0x70);
-	stream->GetFloat32(field_0x74);
-	properties.Read(stream);
+	stream.GetFloat32(mTravelJobs[0]);
+	stream.GetFloat32(mTravelJobs[1]);
+	stream.GetFloat32(mTravelJobs[2]);
+	cSCPropertyHolder::Read(stream);
 	if (version > 6)
 	{
 		uint32_t tripCount;
-		stream->GetUint32(tripCount);
+		stream.GetUint32(tripCount);
 		for (uint32_t i = 0; i < tripCount; i++)
 		{
 			cSC4TripData trip;
-			if (!trip.Read(*stream))
+			if (!trip.Read(stream))
 				return false;
-			trips.push_back(trip);
+			mTrips.push_back(trip);
 		}
 	}
 	if (version > 7)
-		stream->GetUint8(field_0x88);
-	return !stream->GetError();
+		stream.GetUint8(mTripStrategyRoll);
+	return stream.GetError() ? false : true;
 }
 #pragma code_seg()

@@ -1,7 +1,7 @@
 #ifndef SC4_CISC4LOTDEVELOPER_H
 #define SC4_CISC4LOTDEVELOPER_H
 // cISC4LotDeveloper: 65 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The results of slots 13, 19, 20, 21, 34, 35, 44 and 63 are not the ones of gzcom-dll: the program returns something else, or nothing.
+// The results of slots 13, 19, 20, 21, 33, 34, 35, 44 and 63 are not the ones of gzcom-dll: the program returns something else, or nothing.
 // Open: the function in slot 42 may return nothing; the result here is the one of gzcom-dll.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include "gzcom.h"
@@ -50,7 +50,7 @@ public:
 	virtual float GetLotSlope(cISC4Lot *pLot, bool) = 0;   // slot 30
 	virtual float GetOccupantSlope(cISC4Occupant *pOccupant, bool) = 0;
 	virtual int64_t GetLotDevelopmentCost(const SC4Rect<int32_t> &sBounds) = 0;
-	virtual bool RemoveLotFromItsBusinessUnit(cISC4Lot *pLot) = 0;
+	virtual void RemoveLotFromItsBusinessUnit(cISC4Lot *pLot) = 0;
 	virtual void UpdateTravelDesignates(cISC4BusinessUnit *&pUnit) = 0;
 	virtual void UpdateTravelPopulations(cISC4BusinessUnit *pUnit) = 0;
 	virtual bool NeedsAnchorBuilding(const SC4Rect<int32_t> &sBounds, int32_t nPurpose) = 0;

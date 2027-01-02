@@ -45,7 +45,7 @@ public:
 	virtual float GetCapacity(uint32_t networkType, int32_t unknown2, int32_t unknown3) = 0;
 	virtual float GetTravelTimeRatio(int32_t unknown1, int32_t unknown2, int32_t travelType) = 0;
 	virtual uint32_t GetConnectionCount(uint32_t networkType, int32_t unknown2, int32_t unknown3) = 0;
-	virtual void GetTravelStrategyPercentages(uint32_t wealthType, std::vector<SC4Percentage> unknown2) = 0;
+	virtual void GetTravelStrategyPercentages(uint32_t wealthType, std::vector<SC4Percentage> &percentages) = 0;
 	virtual float GetFreightScalingFactor() = 0;
 	virtual void GetTransitSwitches(std::list<cISC4Occupant *> &list) = 0;
 	virtual int32_t GetFerryRouteBetweenTiles(int32_t unknown1, int32_t unknown2, int32_t unknown3, int32_t unknown4) = 0;
