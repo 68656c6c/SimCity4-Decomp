@@ -6,6 +6,7 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4ZoneManager.h"
 #include "cSC4LotDeveloper.h"
+#include "SC4MessageIDs.h"
 
 struct cRGBA_006CC970 { uint8_t red, green, blue, alpha; };
 
@@ -156,7 +157,7 @@ void cSC4LotDeveloper::SetEmptyLotBaseTexture(cISC4Lot *lot)
 		if (occupant->IsFlagSet(1))
 		{
 			mOccupantManager->MoveOccupant(occupant, 0);
-			occupant->PostOccupantMessage(0x99ef1145, 0);
+			occupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 		}
 		else
 			mOccupantManager->InsertOccupant(occupant, 0);

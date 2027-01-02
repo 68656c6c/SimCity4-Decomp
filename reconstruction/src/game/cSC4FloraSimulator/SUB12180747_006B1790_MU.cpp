@@ -4,6 +4,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4FloraOccupant.h"
 #include "cISC4Occupant.h"
+#include "SC4MessageIDs.h"
 
 template <class T> class SC4Alloc_006B1790_006B1790
 {
@@ -51,7 +52,7 @@ bool cSC4FloraSimulator_006B1790_006B1790::KillFloraOccupant(cISC4Occupant *occu
 		flora->SetState(3);
 		flora->SetFloraType(0x29cff3cb);
 		flora->SetStaticFloraData(reinterpret_cast<cSC4StaticFloraData *>(GetStaticFloraData_006B1790(0x29cff3cb)));
-		occupant->PostOccupantMessage(0x99ef1145, false);
+		occupant->PostOccupantMessage(kSC4MessageChangeOccupant, false);
 		occupant->AddRef();
 		killed.push_back(occupant);
 	}

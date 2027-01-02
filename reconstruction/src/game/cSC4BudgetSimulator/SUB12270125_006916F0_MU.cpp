@@ -2,6 +2,7 @@
 #include <list>
 #include "cIGZSerializable.h"
 #include "cISC4Simulator.h"
+#include "SC4MessageIDs.h"
 
 extern cISC4Simulator *DAT_00b43d5c_006916F0;
 
@@ -86,7 +87,7 @@ bool cSC4BudgetSimulator_006916F0::IssueBond(uint32_t amount)
 				}
 				++mBondCount;
 				mBonds.push_back(bond);
-				SendBudgetMessage_006916F0(0xc772fada);
+				SendBudgetMessage_006916F0(kSC4MessageBondIssued);
 				mTotalBorrowed += amount;
 				DepositFunds_006916F0(amount);
 				return true;

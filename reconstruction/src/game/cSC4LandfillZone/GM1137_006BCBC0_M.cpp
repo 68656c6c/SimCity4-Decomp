@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4MessageIDs.h"
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 struct U6BC { virtual char QI(unsigned, void *); virtual void AddRef(); virtual void Release(); };
@@ -72,7 +73,7 @@ void Zone6BC::HandleCellTerrainChange(int x, int z)
                         pos.y = mn6BC(top, h);
                         occ->SetPos(&pos);
                         mgr->Upd(occ, 1);
-                        occ->Msg(0x99ef1145, 0);
+                        occ->Msg(kSC4MessageChangeOccupant, 0);
                     }
                 }
                 if (lot) { Lot6BC *t = lot; lot = 0; t->Release(); }

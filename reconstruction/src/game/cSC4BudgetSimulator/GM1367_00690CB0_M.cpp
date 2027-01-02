@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -135,8 +136,8 @@ bool cSC4BudgetSimulator_00690CB0::Shutdown()
         if (unknown_0x1c != (int *)0x0)
         {
             i4 = (int)&unknown_0x04;
-            VC2(unknown_0x1c,6,i4,0x26d31ec4);
-            VC2(unknown_0x1c,6,i4,0x29222f02);
+            VC2(unknown_0x1c,6,i4,kSC4MessageCityEstablished);
+            VC2(unknown_0x1c,6,i4,kSC4MessageToggleBudgetDialog);
             VC2(unknown_0x1c,6,i4,0x8dac3e8);
             VC2(unknown_0x1c,6,i4,0x8dac3e7);
             VC0(unknown_0x1c,2);

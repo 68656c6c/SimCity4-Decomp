@@ -4,6 +4,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 class cISC4LotBaseTextureOccupant_006CA8A0
 {
@@ -145,7 +146,7 @@ void cSC4LotDeveloper_006CA8A0::SetNormalLotBaseTexture(cISC4Lot *lot, cISC4LotC
 			if (occupant->IsFlagSet(1))
 			{
 				occupantManager->MoveOccupant(occupant, 0);
-				occupant->PostOccupantMessage(0x99ef1145, 0);
+				occupant->PostOccupantMessage(kSC4MessageChangeOccupant, 0);
 			}
 			else
 				occupantManager->InsertOccupant(occupant, 0);

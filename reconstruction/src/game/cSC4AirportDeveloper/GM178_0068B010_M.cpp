@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G178_O_0068B010 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
 	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
@@ -66,12 +67,12 @@ char G178_C_0068B010::Init()
 			m34->AddRef();
 		}
 		void *p = f08;
-		m20->M14(p, 0xea394b74);
-		m20->M14(p, 0xcb3be815);
-		m20->M14(p, 0xeb3be415);
-		m20->M14(p, 0x2b3be44a);
-		m20->M14(p, 0x6b3be6d8);
-		m20->M14(p, 0xb3be81a);
+		m20->M14(p, kSC4MessageGrowSmallAirport1);
+		m20->M14(p, kSC4MessageGrowSmallAirport2);
+		m20->M14(p, kSC4MessageGrowMediumAirport1);
+		m20->M14(p, kSC4MessageGrowMediumAirport2);
+		m20->M14(p, kSC4MessageGrowLargeAirport1);
+		m20->M14(p, kSC4MessageGrowLargeAirport2);
 	}
 	return r;
 }

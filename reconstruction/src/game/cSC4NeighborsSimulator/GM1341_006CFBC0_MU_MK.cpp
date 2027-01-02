@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_006CFBC0; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_006CFBC0;
@@ -269,13 +270,13 @@ bool S_6CF_006CFBC0::Shutdown()
         }
         if (f_0x18)
         {
-            f_0x18->M18((char *)this + 4, 0xaa7a014d);
-            f_0x18->M18((char *)this + 4, 0x278e6003);
+            f_0x18->M18((char *)this + 4, kSC4MessagePreDemolishNetworkOccupant);
+            f_0x18->M18((char *)this + 4, kSC4MessageTerrainHeightsChanged);
             f_0x18->M18((char *)this + 4, 0xea418d8f);
-            f_0x18->M18((char *)this + 4, 0x6ac284f3);
-            f_0x18->M18((char *)this + 4, 0x99ef1143);
-            f_0x18->M18((char *)this + 4, 0x26d31ec5);
-            f_0x18->M18((char *)this + 4, 0x26d31ec4);
+            f_0x18->M18((char *)this + 4, kSC4MessageConnectionsReady);
+            f_0x18->M18((char *)this + 4, kSC4MessageRemoveOccupant);
+            f_0x18->M18((char *)this + 4, kSC4MessageCityObliterated);
+            f_0x18->M18((char *)this + 4, kSC4MessageCityEstablished);
             f_0x18->Release();
             f_0x18 = 0;
         }

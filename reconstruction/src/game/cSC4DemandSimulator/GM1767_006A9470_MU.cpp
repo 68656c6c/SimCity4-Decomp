@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_006A9470; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_006A9470;
@@ -279,27 +280,27 @@ char If844_006A9470::DoMessage(G8msg_006A9470 *msg)
         case 0x66956810:
         ((Sim844_006A9470*)((char*)this - 4))->SimulatorBegin_006a27e0();
         break;
-        case 0x26c63343:
+        case kSC4MessagePreSave:
         {
             Sim844_006A9470 *s = (Sim844_006A9470*)((char*)this - 4);
             s->DoDemandIndexLinks_006a4e70();
             s->DoDemandIndexLinks_006a4e70();
             break;
         }
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         {
             Sim844_006A9470 *s = (Sim844_006A9470*)((char*)this - 4);
             s->DoIdle_006a7020(5);
             s->DoDailySimulation_006a7600();
             break;
         }
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         ((Sim844_006A9470*)((char*)this - 4))->DoMonthlySimulation_006a9450();
         break;
-        case 0x6695681a:
+        case kSC4MessageSimIdle:
         ((Sim844_006A9470*)((char*)this - 4))->DoIdle_006a7020((int)msg->f4c());
         break;
-        case 0xca1b151c:
+        case kSC4MessageTypeIngredChangesMade:
         ((Sim844_006A9470*)((char*)this - 4))->ReadSimulatorTunableValues_006a8790();
         break;
         case 0xe8bda2e7:

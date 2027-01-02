@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -108,8 +109,8 @@ bool cSC4CommercialSimulator_0069EB80::Shutdown()
         }
         if ((int *)0x0 != unknown_0x1c)
         {
-            VC2(unknown_0x1c,6,unknown_0x04,0x99ef1142);
-            VC2(unknown_0x1c,6,unknown_0x04,0x99ef1143);
+            VC2(unknown_0x1c,6,unknown_0x04,kSC4MessageInsertOccupant);
+            VC2(unknown_0x1c,6,unknown_0x04,kSC4MessageRemoveOccupant);
             VC0(unknown_0x1c,2);
             unknown_0x1c = 0;
         }

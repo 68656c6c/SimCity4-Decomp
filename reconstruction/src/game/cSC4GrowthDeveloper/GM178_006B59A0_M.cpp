@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G178_R_006B59A0 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G178_L_006B59A0 : G178_R_006B59A0 { virtual void v3(); virtual void v4(); virtual void v5(); virtual void M18(void *p, unsigned id); };
 struct G178_T_006B59A0 : G178_R_006B59A0 { virtual void v3(); virtual void M10(); };
@@ -134,7 +135,7 @@ char G178_C_006B59A0::Shutdown()
 		if (m18) {
 			void *p = f4;
 			m18->M18(p, 0xe8bda2e7);
-			m18->M18(p, 0x7699455);
+			m18->M18(p, kSC4MessageZoningChange);
 			m18->Release();
 			m18 = 0;
 		}

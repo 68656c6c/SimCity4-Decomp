@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct G87_Msg_0068B1F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type_0068B1F0(); };
 struct G87_Out_0068B1F0 { void Act_006E9BD0(); };
 struct G87_C_0068B1F0 {
@@ -8,12 +9,12 @@ struct G87_C_0068B1F0 {
 bool G87_C_0068B1F0::DoMessage(G87_Msg_0068B1F0 *m)
 {
 	switch (m->Type_0068B1F0()) {
-	case 0xcb3be815:
-	case 0x0b3be81a:
-	case 0x2b3be44a:
-	case 0x6b3be6d8:
-	case 0xea394b74:
-	case 0xeb3be415:
+	case kSC4MessageGrowSmallAirport2:
+	case kSC4MessageGrowLargeAirport2:
+	case kSC4MessageGrowMediumAirport2:
+	case kSC4MessageGrowLargeAirport1:
+	case kSC4MessageGrowSmallAirport1:
+	case kSC4MessageGrowMediumAirport1:
 		((G87_Out_0068B1F0 *)((char *)this - 4))->Act_006E9BD0();
 		return true;
 	}

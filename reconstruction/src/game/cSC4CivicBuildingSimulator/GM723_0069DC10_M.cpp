@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct ICivicObj { virtual void vfn_0x00(); virtual void Add(); virtual void Rel(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Init5(unsigned, unsigned);
     virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
@@ -81,8 +82,8 @@ bool cCivicSim::Init()
         IMsgServ* ms = DAT_00b43ccc;
         void* tgt = m4;
         ms->Add(tgt, 0xe8bda2e7);
-        ms->Add(tgt, 0x99ef1142);
-        ms->Add(tgt, 0x99ef1143);
+        ms->Add(tgt, kSC4MessageInsertOccupant);
+        ms->Add(tgt, kSC4MessageRemoveOccupant);
         {
             ICivicLua* l = DAT_00b43d5c;
             cRZStringL s;

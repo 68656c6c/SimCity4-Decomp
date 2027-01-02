@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 extern "C++" void __cdecl FUN_0090cf63(void*);
 
@@ -256,7 +257,7 @@ void cSC4BudgetSimulator634::DoMonthlySimulation()
             {
                 Msg634* msg = new Msg634;
                 msg->AddRef();
-                msg->SetType(0xca3fbdce);
+                msg->SetType(kSC4MessageBondFinished);
                 msg->SetA(this);
                 msg->SetB(this);
                 m1c->Post(msg, 0);
@@ -321,7 +322,7 @@ void cSC4BudgetSimulator634::DoMonthlySimulation()
     {
         Msg634* msg = new Msg634;
         msg->AddRef();
-        msg->SetType(0xaa5cf1e3);
+        msg->SetType(kSC4MessageEndGameForBudgetFailure);
         DAT_00b43ccc->Post(msg, 0);
         msg->Release();
     }

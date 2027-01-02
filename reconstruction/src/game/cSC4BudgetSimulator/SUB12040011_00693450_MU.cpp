@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -56,7 +57,7 @@ char BS_00693450::DoMessage(Msg_00693450* m)
 {
     switch (m->type())
     {
-        case 0x29222f02:
+        case kSC4MessageToggleBudgetDialog:
         switch (m->d9())
         {
             case 0xc92230ee:
@@ -69,7 +70,7 @@ char BS_00693450::DoMessage(Msg_00693450* m)
             return 1;
         }
         break;
-        case 0x26d31ec4:
+        case kSC4MessageCityEstablished:
         {
             Sim_00693450* s = (Sim_00693450*)((char*)this - 4);
             s->FUN_00690450();
@@ -125,10 +126,10 @@ char BS_00693450::DoMessage(Msg_00693450* m)
         case 0x66956810:
         ((Sim_00693450*)((char*)this - 4))->FUN_0068fe10();
         return 1;
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         ((Sim_00693450*)((char*)this - 4))->FUN_00692510();
         return 1;
-        case 0x66956814:
+        case kSC4MessageSimNewDay:
         ((Sim_00693450*)((char*)this - 4))->FUN_006900f0();
         return 1;
     }

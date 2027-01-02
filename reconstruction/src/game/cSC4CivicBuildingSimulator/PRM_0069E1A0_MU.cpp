@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 struct Rel745_0069E1A0 { virtual char f0(unsigned, void *); virtual void v1_0069E1A0(); virtual void f2(); };
 struct Q745_0069E1A0 { virtual void v0_0069E1A0(); virtual void v1_0069E1A0(); virtual void f2(); virtual void v3(); virtual void *f4(); };
 struct Ev745_0069E1A0 {
@@ -42,11 +43,11 @@ char If745_0069E1A0::DoMessage(Msg745_0069E1A0 *msg)
     unsigned id = msg->f4();
     switch (id)
     {
-        case 0x66956816:
+        case kSC4MessageSimNewMonth:
         SIM->FUN_0069e010();
         return 1;
-        case 0x99ef1142:
-        case 0x99ef1143:
+        case kSC4MessageInsertOccupant:
+        case kSC4MessageRemoveOccupant:
         {
             Ev745_0069E1A0 *ev = msg->vfn_0x28();
             if (ev->f7() != 0x278128a0)
@@ -71,7 +72,7 @@ char If745_0069E1A0::DoMessage(Msg745_0069E1A0 *msg)
                         Cnt745_0069E1A0 *c = SIM->f6(key[2]);
                         if (c)
                         {
-                            if (id == 0x99ef1142)
+                            if (id == kSC4MessageInsertOccupant)
                             {
                                 ++c->f2;
                             }
@@ -87,7 +88,7 @@ char If745_0069E1A0::DoMessage(Msg745_0069E1A0 *msg)
             int v2_0069E1A0;
             if (FUN_005fd480_0069E1A0(p, 0xea2e078b, &v2_0069E1A0))
             {
-                if (id == 0x99ef1142)
+                if (id == kSC4MessageInsertOccupant)
                 {
                     int res[3];
                     SET->FUN_0045d650(res, &v2_0069E1A0);
@@ -95,7 +96,7 @@ char If745_0069E1A0::DoMessage(Msg745_0069E1A0 *msg)
                 }
                 SET->FUN_0045d460(&v2_0069E1A0);
             }
-            if (id != 0x99ef1143)
+            if (id != kSC4MessageRemoveOccupant)
             {
                 break;
             }

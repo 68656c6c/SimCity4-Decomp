@@ -1,4 +1,5 @@
 #include <deque>
+#include "SC4MessageIDs.h"
 typedef unsigned int uint32_6C7380_006C7380;
 struct cIGZUnknown_6C7380_006C7380 { virtual bool QueryInterface(uint32_6C7380_006C7380, void **); virtual uint32_6C7380_006C7380 AddRef(); virtual uint32_6C7380_006C7380 Release(); };
 struct cIGZMessageTarget2_6C7380_006C7380 : cIGZUnknown_6C7380_006C7380 { virtual bool DoMessage(void *); };
@@ -110,12 +111,12 @@ bool cSC4Simulator_6C7380_006C7380::Shutdown()
         {
             msgServer->RemoveNotification(&target, 0xe8bda2e7);
             msgServer->RemoveNotification(&target, 0xe99b3d4d);
-            msgServer->RemoveNotification(&target, 0x99ef1143);
-            msgServer->RemoveNotification(&target, 0x99ef1142);
+            msgServer->RemoveNotification(&target, kSC4MessageRemoveOccupant);
+            msgServer->RemoveNotification(&target, kSC4MessageInsertOccupant);
             msgServer->RemoveNotification(&target, 0x44778234);
-            msgServer->RemoveNotification(&target, 0x278e6003);
+            msgServer->RemoveNotification(&target, kSC4MessageTerrainHeightsChanged);
             msgServer->RemoveNotification(&target, 0x8a07ae00);
-            msgServer->RemoveNotification(&target, 0x26d31ec4);
+            msgServer->RemoveNotification(&target, kSC4MessageCityEstablished);
             msgServer->RemoveNotification(&target, 0x69247dc7);
             msgServer->Release();
             msgServer = 0;

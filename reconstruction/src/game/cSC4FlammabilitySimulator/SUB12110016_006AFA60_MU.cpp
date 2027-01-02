@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -38,15 +39,15 @@ struct A8Msg_006AFA60 {
 bool A8Msg_006AFA60::DoMessage(A8M_006AFA60* m)
 {
     switch (m->Type()) {
-    case 0x66956814:
+    case kSC4MessageSimNewDay:
         Sim_006AFA60()->DoDaily(m->Data());
         return true;
-    case 0x99ef1142: {
+    case kSC4MessageInsertOccupant: {
         A8X_006AFA60* o = m->Obj();
         if (!o->Kind()->Is(0x29244db)) Sim_006AFA60()->DoOccupantUpdate(o, true);
         return true;
     }
-    case 0x99ef1143: {
+    case kSC4MessageRemoveOccupant: {
         A8X_006AFA60* o = m->Obj();
         if (!o->Kind()->Is(0x29244db)) Sim_006AFA60()->DoOccupantUpdate(o, false);
         return true;
@@ -61,11 +62,11 @@ bool A8Msg_006AFA60::DoMessage(A8M_006AFA60* m)
         }
         return true;
     }
-    case 0x6716a4e5:
-    case 0xc2c09554:
+    case kSC4MessageSeasonChange:
+    case kSC4MessageOrdinanceUpdated:
         f60 = Sim_006AFA60()->ComputeGlobalMultiplier();
         return true;
-    case 0x99ef1145: {
+    case kSC4MessageChangeOccupant: {
         A8X_006AFA60* o = m->Obj();
         if (!o->Kind()->Is(0x29244db)) Sim_006AFA60()->DoOccupantUpdate(o, true);
         return true;

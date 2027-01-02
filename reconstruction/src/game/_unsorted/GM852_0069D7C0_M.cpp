@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -57,8 +58,8 @@ bool Obj69::Shutdown()
         cIMsg *m = DAT_00b43ccc;
         if (m) {
             m->Unsub(f4, 0xe8bda2e7);
-            m->Unsub(f4, 0x99ef1142);
-            m->Unsub(f4, 0x99ef1143);
+            m->Unsub(f4, kSC4MessageInsertOccupant);
+            m->Unsub(f4, kSC4MessageRemoveOccupant);
         }
         f10 = false;
     }

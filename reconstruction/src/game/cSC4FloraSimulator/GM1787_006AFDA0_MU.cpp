@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -65,12 +66,12 @@ bool C6a_006AFDA0::Shutdown()
         if (m)
         {
             Lsn6a_006AFDA0* l = &l4;
-            m->Unreg(l, 0x26d31ec5);
-            m->Unreg(l, 0x26d31ec4);
+            m->Unreg(l, kSC4MessageCityObliterated);
+            m->Unreg(l, kSC4MessageCityEstablished);
             m->Unreg(l, 0xc53d10aa);
-            m->Unreg(l, 0x278e6003);
-            m->Unreg(l, 0x99ef1142);
-            m->Unreg(l, 0x99ef1143);
+            m->Unreg(l, kSC4MessageTerrainHeightsChanged);
+            m->Unreg(l, kSC4MessageInsertOccupant);
+            m->Unreg(l, kSC4MessageRemoveOccupant);
             m->Unreg(l, 0xab99a64b);
             g_kb_b43cb0_006AFDA0->Drop(0xab99a64b);
         }

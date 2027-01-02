@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -76,8 +77,8 @@ bool C69_0069EF90::Init()
         {
             m1c = DAT_00b43ccc_0069EF90;
             m1c->AddRef();
-            m1c->s5(me, 0x99ef1142);
-            m1c->s5(me, 0x99ef1143);
+            m1c->s5(me, kSC4MessageInsertOccupant);
+            m1c->s5(me, kSC4MessageRemoveOccupant);
         }
         if (!m18)
         {

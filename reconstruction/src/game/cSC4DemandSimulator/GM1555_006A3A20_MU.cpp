@@ -1,5 +1,6 @@
 #include <map>
 #include <vector>
+#include "SC4MessageIDs.h"
 struct I6A3_006A3A20 {
     virtual void s0_006A3A20(); virtual void s1(); virtual void Release(); virtual void s3_006A3A20();
     virtual void Shutdown(); virtual void s5_006A3A20(); virtual void RemoveNotification(void *l, unsigned id); virtual void s7_006A3A20();
@@ -93,8 +94,8 @@ bool cSC4DemandSimulator_6A3A20_006A3A20::Shutdown()
             msg38->RemoveNotification(&listener, 0xe8bda2e7);
             msg38->RemoveNotification(&listener, 0x8a0d15da);
             msg38->RemoveNotification(&listener, 0xea0d163e);
-            msg38->RemoveNotification(&listener, 0x26c63343);
-            msg38->RemoveNotification(&listener, 0xca1b151c);
+            msg38->RemoveNotification(&listener, kSC4MessagePreSave);
+            msg38->RemoveNotification(&listener, kSC4MessageTypeIngredChangesMade);
             msg38->Release();
             msg38 = 0;
         }

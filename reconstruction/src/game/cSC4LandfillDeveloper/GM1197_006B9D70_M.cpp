@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 extern char PTR_FUN_00a80810[];
 void RZSTLFree(void *block);
@@ -39,11 +40,11 @@ bool LandfillDev::Init()
         if (!m28) { m28 = DAT_00b43d64; m28->AddRef(); }
         if (!m18) {
             m18 = DAT_00b43ccc; m18->AddRef();
-            m18->Reg(m04, 0x7699455);
-            m18->Reg(m04, 0x26d31ec1);
-            m18->Reg(m04, 0x772fad4);
-            m18->Reg(m04, 0x278e6003);
-            m18->Reg(m04, 0xc6cdbf1a);
+            m18->Reg(m04, kSC4MessageZoningChange);
+            m18->Reg(m04, kSC4MessagePostCityInit);
+            m18->Reg(m04, kSC4MessageFundsChanged);
+            m18->Reg(m04, kSC4MessageTerrainHeightsChanged);
+            m18->Reg(m04, kSC4MessagePreViewLevelChange);
         }
     }
     return true;

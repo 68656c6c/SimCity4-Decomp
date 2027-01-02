@@ -15,6 +15,7 @@
 #include "cISC4LandValueSimulator.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cISC4Simulator.h"
+#include "SC4MessageIDs.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -116,8 +117,8 @@ bool cSC4BudgetSimulator::Init()
 		{
 			mMessageServer = gMessageServer;
 			mMessageServer->AddRef();
-			mMessageServer->AddNotification(this, 0x26d31ec4);
-			mMessageServer->AddNotification(this, 0x29222f02);
+			mMessageServer->AddNotification(this, kSC4MessageCityEstablished);
+			mMessageServer->AddNotification(this, kSC4MessageToggleBudgetDialog);
 			mMessageServer->AddNotification(this, 0x8dac3e8);
 			mMessageServer->AddNotification(this, 0x8dac3e7);
 		}

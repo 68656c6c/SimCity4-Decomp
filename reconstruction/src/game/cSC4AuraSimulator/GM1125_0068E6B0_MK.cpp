@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint;
 void __cdecl Free_(void*);
 struct RZStrI {
@@ -155,11 +156,11 @@ bool Aura::Init()
             m34 = g_b43ccc;
             m34->AddRef();
             void* me = m4;
-            m34->Sub(me, 0x99ef1142);
-            m34->Sub(me, 0x99ef1143);
-            m34->Sub(me, 0xc2c09554);
+            m34->Sub(me, kSC4MessageInsertOccupant);
+            m34->Sub(me, kSC4MessageRemoveOccupant);
+            m34->Sub(me, kSC4MessageOrdinanceUpdated);
             m34->Sub(me, 0xc53d10aa);
-            m34->Sub(me, 0x26d31ec1);
+            m34->Sub(me, kSC4MessagePostCityInit);
         }
         Sys* sys = g_b43d5c;
         if (sys)

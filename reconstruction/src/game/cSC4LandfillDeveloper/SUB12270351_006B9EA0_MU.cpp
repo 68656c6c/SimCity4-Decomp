@@ -5,6 +5,7 @@
 #include "cISC4VisualEffect.h"
 #include "cISC4View3DWin.h"
 #include "SC4Rect.h"
+#include "SC4MessageIDs.h"
 
 class cFunds_006B9EA0
 {
@@ -150,7 +151,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 {
 	switch (message->GetType())
 	{
-		case 0x26d31ec1:
+		case kSC4MessagePostCityInit:
 			mSimulator = mSimulators->GetSimulator(0x6a42a8f5);
 			if (mSimulator)
 				mSimulator->AddRef();
@@ -164,7 +165,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			}
 			break;
 
-		case 0x0772fad4:
+		case kSC4MessageFundsChanged:
 			if (mSimulator)
 			{
 				// its own value: the call comes before the push of the operator's argument (0x006B9F49, 0x006B9F4C)
@@ -176,14 +177,14 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			}
 			break;
 
-		case 0x07699455:
+		case kSC4MessageZoningChange:
 		{
 			int data1 = reinterpret_cast<int>(message->GetVoid2());
 			FUN_006b9ac0_006B9EA0(data1, message->GetData3());
 			return true;
 		}
 
-		case 0x278e6003:
+		case kSC4MessageTerrainHeightsChanged:
 			if (!mZones.empty())
 			{
 				uint32_t corner1 = message->GetData1();
@@ -212,7 +213,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			}
 			break;
 
-		case 0xc6cdbf1a:
+		case kSC4MessagePreViewLevelChange:
 			if (!mZones.empty())
 			{
 				bool run = DAT_00b43dc4_006B9EA0->GetCurrentViewLevel() == 1;
@@ -236,7 +237,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			}
 			break;
 
-		case 0x66956816:
+		case kSC4MessageSimNewMonth:
 			FUN_006b91d0_006B9EA0();
 			break;
 	}

@@ -3,6 +3,7 @@
 #include "cIGZMessageServer.h"
 #include "cIGZMessageTarget.h"
 #include "cISC4AuraSimulator.h"
+#include "SC4MessageIDs.h"
 class cIGZCOM {
 public:
     virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0(); virtual void vfn_0x08_0068DEC0(); virtual void vfn_0x0C_0068DEC0(); virtual void vfn_0x10_0068DEC0();
@@ -120,11 +121,11 @@ bool cSC4AuraSimulator_0068DEC0::Shutdown()
             registry->vfn_0x50(this);
         if (messageServer)
         {
-            messageServer->RemoveNotification(this, 0x99ef1142);
-            messageServer->RemoveNotification(this, 0x99ef1143);
-            messageServer->RemoveNotification(this, 0xc2c09554);
+            messageServer->RemoveNotification(this, kSC4MessageInsertOccupant);
+            messageServer->RemoveNotification(this, kSC4MessageRemoveOccupant);
+            messageServer->RemoveNotification(this, kSC4MessageOrdinanceUpdated);
             messageServer->RemoveNotification(this, 0xc53d10aa);
-            messageServer->RemoveNotification(this, 0x26d31ec1);
+            messageServer->RemoveNotification(this, kSC4MessagePostCityInit);
             messageServer->Release();
             messageServer = 0;
         }

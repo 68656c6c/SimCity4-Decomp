@@ -1,3 +1,4 @@
+#include "SC4MessageIDs.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef long long longlong;
 typedef int code(...); typedef int bool32;
@@ -124,11 +125,11 @@ bool cSC4FlammabilitySimulator_006AED40::Shutdown()
         if (unknown_0x40 != (int *)0x0)
         {
             i1 = (int)&unknown_0x04;
-            VC2(unknown_0x40,6,i1,0x6716a4e5);
-            VC2(unknown_0x40,6,i1,0xc2c09554);
-            VC2(unknown_0x40,6,i1,0x99ef1142);
-            VC2(unknown_0x40,6,i1,0x99ef1143);
-            VC2(unknown_0x40,6,i1,0x99ef1145);
+            VC2(unknown_0x40,6,i1,kSC4MessageSeasonChange);
+            VC2(unknown_0x40,6,i1,kSC4MessageOrdinanceUpdated);
+            VC2(unknown_0x40,6,i1,kSC4MessageInsertOccupant);
+            VC2(unknown_0x40,6,i1,kSC4MessageRemoveOccupant);
+            VC2(unknown_0x40,6,i1,kSC4MessageChangeOccupant);
             VC2(unknown_0x40,6,i1,0xe99b3d4d);
             VC0(unknown_0x40,2);
             unknown_0x40 = 0;
