@@ -133,7 +133,7 @@ public:
 
 	cAccelItemF *FindAt(int32_t x);   // 0x009D6429
 	void advanceMessage();   // 0x009D645B
-	void Advance();   // 0x009D66A5
+	void shiftSpans();   // 0x009D66A5
 	void DoDraw();   // 0x009D673B
 
 protected:
@@ -157,7 +157,7 @@ protected:
 };
 
 #pragma code_seg(".text$009D66A5")
-void cGZTicker::Advance()
+void cGZTicker::shiftSpans()
 {
 	if (!active.empty())
 	{

@@ -445,19 +445,19 @@ cIGZWin *cGZWin::GetFocus()
 }
 
 #pragma code_seg(".text$0099BDFE")
-bool cGZWin::CaptureMouse()
+bool cGZWin::GZSetCapture()
 {
 	return winMgr->GZSetCapture(this);
 }
 
 #pragma code_seg(".text$0099BE0A")
-bool cGZWin::IsMouseCaptured()
+bool cGZWin::GZAmCapturing()
 {
 	return winMgr->GZGetCapture() == this;
 }
 
 #pragma code_seg(".text$0099BE1E")
-bool cGZWin::ReleaseMouse()
+bool cGZWin::GZReleaseCapture()
 {
 	return winMgr->GZReleaseCapture(this);
 }
@@ -1304,8 +1304,8 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 	case 2:
 		if (!value)
 		{
-			if (IsMouseCaptured())
-				ReleaseMouse();
+			if (GZAmCapturing())
+				GZReleaseCapture();
 			if (winMgr->GZGetFocus() == this)
 				SetFocusTo(notificationTarget);
 		}

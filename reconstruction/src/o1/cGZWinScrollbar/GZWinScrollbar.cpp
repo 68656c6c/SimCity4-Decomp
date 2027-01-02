@@ -39,7 +39,7 @@ bool cGZWinScrollbar::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 	if (DoCursorPositionHitTest(&hitPart, x, z))
 	{
 		pressed = true;
-		if (CaptureMouse())
+		if (GZSetCapture())
 		{
 			timer.Restart();
 			InvalidateSelfAndParents();
@@ -61,9 +61,9 @@ bool cGZWinScrollbar::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 bool cGZWinScrollbar::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
 	float percent;
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		if (hitPart == 5)
 		{
 			if (ConvertCursorPositionToPercentage(&percent, x, z))
@@ -80,7 +80,7 @@ bool cGZWinScrollbar::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
 	float percent;
 	int32_t part;
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		if (hitPart == 5)
 		{
@@ -319,7 +319,7 @@ bool cGZWinScrollbar::GetMinMaxInfo(cRZRect &rect) const
 #pragma code_seg(".text$009C453D")
 bool cGZWinScrollbar::GZPaint()
 {
-	if (IsMouseCaptured() && pressed && hitPart >= 1 && hitPart <= 4)
+	if (GZAmCapturing() && pressed && hitPart >= 1 && hitPart <= 4)
 	{
 		if (timer.GetElapsedTime() > 200)
 		{

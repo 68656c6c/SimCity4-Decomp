@@ -28,7 +28,7 @@ public:
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
 	virtual ~cGZWinPie();
-	virtual void V151();   // 151
+	virtual void LoadDefaultFonts();   // 151
 	virtual void V152(cIGZPieCanvas *c);   // 152
 	virtual void V153(cIGZPieCanvas *c);   // 153
 	virtual void V154(cIGZPieCanvas *win);   // 154
@@ -66,7 +66,7 @@ public:
 	virtual void SetObject70(cIGZUnknown *obj);
 	virtual void SetRect08(const cRZRect *rect);
 	virtual void GetRect08(cRZRect *rect);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual void SetFloat84(int32_t i, float v);
 	virtual void SetFloat8C(int32_t i, float v);
 	virtual void SetInt0C4(int32_t i, int32_t v);
@@ -105,7 +105,7 @@ public:
 	virtual cPieShape *Slot50();
 	virtual cPieShape *Slot51();
 	virtual cPieShape *Slot52();
-	virtual cPieShape *Slot53();
+	virtual cPieShape *AddMiscGraphPicture();
 	virtual cGZWin *Slot54();
 
 protected:

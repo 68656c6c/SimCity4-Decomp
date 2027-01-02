@@ -6,7 +6,7 @@
 
 extern const char *gFBStr1;   // 0x00B17B0C
 extern const char *gFBStr2;   // 0x00B17B14
-extern "C" int __cdecl FBCompareEntries(const cGZWinFileBrowser::FileListEntry *a, const cGZWinFileBrowser::FileListEntry *b, uint32_t fileSortColumn, uint32_t fileSortDirection, uint32_t directorySort);   // 0x009A3FA7
+extern "C" int __cdecl FileBrowserSortFunction(const cGZWinFileBrowser::FileListEntry *a, const cGZWinFileBrowser::FileListEntry *b, uint32_t fileSortColumn, uint32_t fileSortDirection, uint32_t directorySort);   // 0x009A3FA7
 #pragma code_seg(".text$009A57C4")
 cGZWinFileBrowser::cGZWinFileBrowser()
 	: driveGrid(0), driveListGrid(0), driveListButton(0), parentDirectoryButton(0), newDirectoryButton(0), fileGrid(0), nameEdit(0),
@@ -30,7 +30,7 @@ cGZWinFileBrowser::cGZWinFileBrowser()
 	columns[4].visible = 0; columns[4].order = -1; columns[4].width = 10;
 	columns[5].visible = 1; columns[5].order = 1; columns[5].width = 2;
 	order.fileSortDirection = 2;
-	order.compare = FBCompareEntries;
+	order.compare = FileBrowserSortFunction;
 	order.fileSortColumn = 0;
 	order.directorySort = 0;
 	nameField.wrap = 0;

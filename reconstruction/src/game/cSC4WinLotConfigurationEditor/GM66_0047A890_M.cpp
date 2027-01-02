@@ -6,8 +6,8 @@ bool cSC4WinLotConfigurationEditor::DoEditMouseUpL(int32_t x, int32_t y, uint32_
 	if (dragging)
 	{
 		dragging = false;
-		if (IsMouseCaptured())
-			ReleaseMouse();
+		if (GZAmCapturing())
+			GZReleaseCapture();
 	}
 	return true;
 }

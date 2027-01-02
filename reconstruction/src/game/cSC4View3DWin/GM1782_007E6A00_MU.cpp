@@ -40,7 +40,7 @@ public:
 bool cSC4View3DWin::GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags)
 {
     mouseModifiers = flags;
-    CaptureMouse();
+    GZSetCapture();
     for (int i = persistentInputControls.size() - 1; i >= 0 && (unsigned)i < persistentInputControls.size(); --i)
     {
         cRZAutoRefCount<cISC4ViewInputControl> control(persistentInputControls[i]);

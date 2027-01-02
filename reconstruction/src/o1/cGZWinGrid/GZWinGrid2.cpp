@@ -372,11 +372,11 @@ public:
 	virtual bool MakeDropDown();   // 139
 	virtual bool GetMatrixData(void **matrix);   // 140
 	virtual bool Slot141(int32_t index);   // 141
-	bool Method9ABAEF();   // 0x009ABAEF
+	bool DisposeOfAllCellData();   // 0x009ABAEF
 	bool Method9A82C6();   // 0x009A82C6
 	bool Method9A6FD7(int32_t vertical, int32_t horizontal);   // 0x009A6FD7
 	void Method9A5CEE();   // 0x009A5CEE
-	bool Method9A71FD();
+	bool SetScrollBarValues();
 	bool Method9A7405();
 	void Method9A85B6(uint32_t key, uint32_t modifiers);   // 0x009A85B6
 	bool Method9A7178(bool vertical, bool horizontal);   // 0x009A7178
@@ -517,7 +517,7 @@ public:
 };
 
 #pragma code_seg(".text$009A71FD")
-bool cGZWinGrid::Method9A71FD()
+bool cGZWinGrid::SetScrollBarValues()
 {
 	cRZRect r(-1, -1, -1, -1);
 	int32_t big = 0x7FFFFFFF;
@@ -579,7 +579,7 @@ bool cGZWinGrid::Method9A71FD()
 #pragma code_seg(".text$009A79E6")
 bool cGZWinGrid::GZOnMouseMove(int32_t x, int32_t z, uint32_t mouseFlags)
 {
-	if (IsMouseCaptured() && IsFlagSet(0x40000))
+	if (GZAmCapturing() && IsFlagSet(0x40000))
 	{
 		if (!IsPointInWindowWindowCoordinates(x, z))
 			return true;
@@ -599,7 +599,7 @@ bool cGZWinGrid::GZOnMouseMove(int32_t x, int32_t z, uint32_t mouseFlags)
 				msg.data2 = pz;
 				msg.data3 = mouseFlags;
 				bool result = bar->DoMessage(msg);
-				CaptureMouse();
+				GZSetCapture();
 				return result;
 			}
 		}
@@ -618,7 +618,7 @@ bool cGZWinGrid::GZOnMouseMove(int32_t x, int32_t z, uint32_t mouseFlags)
 				msg.data2 = pz;
 				msg.data3 = mouseFlags;
 				bool result = bar->DoMessage(msg);
-				CaptureMouse();
+				GZSetCapture();
 				return result;
 			}
 		}
@@ -667,7 +667,7 @@ bool cGZWinGrid::GZOnMouseMove(int32_t x, int32_t z, uint32_t mouseFlags)
 #pragma code_seg()
 
 #pragma code_seg(".text$009ABAEF")
-bool cGZWinGrid::Method9ABAEF()
+bool cGZWinGrid::DisposeOfAllCellData()
 {
 	int32_t *buffer = static_cast<int32_t *>(::operator new(*GRID_AT(int32_t, 0x1F0) * 12));
 	cGridCellMap *matrix = GRID_AT(cGridCellMap, 0x1E4);
@@ -692,7 +692,7 @@ __forceinline void ReleaseAndClear(cIGZUnknown *&p)
 #pragma code_seg(".text$009ABED4")
 void cGZWinGrid::Slot04()
 {
-	Method9ABAEF();
+	DisposeOfAllCellData();
 	ReleaseAndClear(bitmap164);
 	ReleaseAndClear(buffer168);
 	ReleaseAndClear(*GRID_AT(cIGZUnknown *, 0x208));

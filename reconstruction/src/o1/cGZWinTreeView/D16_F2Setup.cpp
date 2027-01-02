@@ -1,5 +1,5 @@
 // flags: o1
-// MATCH 009D0888 cGZWinF2::Setup0888 (creates the four corner/arrow surfaces)
+// MATCH 009D0888 cGZWinF2::InitializeImageList (creates the four corner/arrow surfaces)
 #include <stddef.h>
 #include <time.h>
 #include <string>
@@ -55,7 +55,7 @@ d16Draw *d16GetDraw();   // 0x00913C72
 extern void __cdecl d16Tri(d16Surf *s, float x0, float y0, float x1, float y1, float x2, float y2, int32_t color);   // 0x009328E0
 
 #pragma code_seg(".text$009D0888")
-void cGZWinF2::Setup0888()
+void cGZWinF2::InitializeImageList()
 {
 	d16Gfx *gfx = d16GetGfx();
 	if (gfx == 0)

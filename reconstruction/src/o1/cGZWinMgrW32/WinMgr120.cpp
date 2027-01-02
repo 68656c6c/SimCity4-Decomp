@@ -61,7 +61,7 @@ uint32_t __cdecl Fn9DA71A(uint32_t v);   // 0x009DA71A
 class cWinMgr120
 {
 public:
-	bool Post9DA90E(uint32_t kind, uint32_t arg, uint32_t extra);   // 0x009DA90E
+	bool GZWinMsgPost(uint32_t kind, uint32_t arg, uint32_t extra);   // 0x009DA90E
 	bool Shutdown();   // 0x009DA7A1
 	void SetCursorPos9DA9A4(int32_t x, int32_t y);   // 0x009DA9A4
 	bool Init();   // 0x009DAA1C
@@ -81,7 +81,7 @@ protected:
 };
 
 #pragma code_seg(".text$009DA90E")
-bool cWinMgr120::Post9DA90E(uint32_t kind, uint32_t arg, uint32_t extra)
+bool cWinMgr120::GZWinMsgPost(uint32_t kind, uint32_t arg, uint32_t extra)
 {
 	bool result = false;
 	cWmVar120 v;

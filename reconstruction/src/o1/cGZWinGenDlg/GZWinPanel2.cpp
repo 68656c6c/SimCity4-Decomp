@@ -139,7 +139,7 @@ bool cGZWinPanel::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 	BeginDrag(x, z);
 	if (GetFlag(0x100))
 		SetFlag(0x400, true);
-	CaptureMouse();
+	GZSetCapture();
 	return true;
 }
 
@@ -148,7 +148,7 @@ bool cGZWinPanel::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
 	if (GetFlag(0x400))
 		SetFlag(0x400, false);
-	ReleaseMouse();
+	GZReleaseCapture();
 	return true;
 }
 

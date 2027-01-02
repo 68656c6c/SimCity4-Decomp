@@ -34,11 +34,11 @@ struct NameHolder
 {
 	char unknown_0x00[0x48];
 	tWString name;
-	bool f995B24(const u16 *p, unsigned n);
+	bool SetCompositionString(const u16 *p, unsigned n);
 };
 
 #pragma code_seg(".text$00995B24")
-bool NameHolder::f995B24(const u16 *p, unsigned n)
+bool NameHolder::SetCompositionString(const u16 *p, unsigned n)
 {
 	tWStringX s;
 	if (p && n)

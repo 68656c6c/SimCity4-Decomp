@@ -56,7 +56,7 @@ bool cGZWinF2::GZPaint()
 		}
 		uint32_t count = 0;
 		std::vector<bool> bits;
-		DrawItem(root, &count, 0, &bits, 0);
+		DrawNode(root, &count, 0, &bits, 0);
 		cRZRect rr = rect184;
 		rr.Offset(f140, 0);
 		member6C->Blt(surf, rr, rect194);
@@ -93,7 +93,7 @@ bool cGZWinF2::GetChildIds(int32_t id, int32_t *out)
 
 
 #pragma code_seg(".text$009D3E03")
-bool cGZWinF2::Slot46(int32_t id)
+bool cGZWinF2::GetNodeVisible(int32_t id)
 {
 	cItemF2 *item = FindItem(id);
 	if (item)

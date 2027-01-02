@@ -28,14 +28,14 @@ struct LangSet_009A9A89
 {
 	RbNode_009A9A89 *header;
 	RbNode_009A9A89 *find(const unsigned &k);   // 0x0094C8F5
-	bool f9A9A89(unsigned key, int *outMin, int *outMax);
+	bool GetMinMaxUsedColForRow(unsigned key, int *outMin, int *outMax);
 	bool f9A9ADA_009A9A89(unsigned key, int *outMin, int *outMax);
 };
 
 struct SetNode_009A9A89 { int color; SetNode_009A9A89 *parent; SetNode_009A9A89 *left; SetNode_009A9A89 *right; int first; int key; };   // STLport rb node; header->left is the leftmost (min)
 SetNode_009A9A89 *SetBack_009A9A89(SetNode_009A9A89 *n);   // 0x0040D500
 #pragma code_seg(".text$009A9A89")
-bool LangSet_009A9A89::f9A9A89(unsigned key, int *outMin, int *outMax)
+bool LangSet_009A9A89::GetMinMaxUsedColForRow(unsigned key, int *outMin, int *outMax)
 {
     bool r = false;
     *outMin = 0x7fffffff;

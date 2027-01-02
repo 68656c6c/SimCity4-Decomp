@@ -96,7 +96,7 @@ public:
 	virtual void SetObject70(cIGZUnknown *obj);
 	virtual void SetRect08(const cRZRect *rect);
 	virtual void GetRect08(cRZRect *rect);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual void SetFloat84(int32_t i, float v);
 	virtual void SetFloat8C(int32_t i, float v);
 	virtual void SetInt0C4(int32_t i, int32_t v);
@@ -135,7 +135,7 @@ public:
 	virtual cPieShape *Slot50();
 	virtual cPieShape *Slot51();
 	virtual cPieShape *Slot52();
-	virtual cPieShape *Slot53();
+	virtual cPieShape *AddMiscGraphPicture();
 	virtual cGZWin *Slot54();
 
 protected:
@@ -249,7 +249,7 @@ public:
 	virtual void C23_009B83CD() = 0; virtual int32_t C24_009B83CD(uint32_t a, uint32_t b) = 0; virtual void C25_009B83CD() = 0; virtual void C26_009B83CD() = 0;
 	virtual void C27_009B83CD() = 0; virtual void C28_009B83CD() = 0;
 	virtual void Slot40() = 0;   // 29
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 30
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 30
 	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 31
 	virtual void C32_009B83CD() = 0; virtual void C33_009B83CD() = 0;
 	virtual float V164_009B83CD(int32_t i) = 0;   // 34
@@ -274,7 +274,7 @@ public:
 	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual float V164_009B83CD(int32_t i);
 	virtual float V165_009B83CD(int32_t i);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual void Slot40();
 	virtual cGZWin *Slot54();
 	virtual void C3_009B83CD(); virtual void C4_009B83CD(); virtual void C5_009B83CD(); virtual void C6_009B83CD();
@@ -313,7 +313,7 @@ public:
 	virtual void V175_009B83CD(int32_t i, float *out) = 0;   // 24
 	virtual float V164_009B83CD(int32_t i) = 0;   // 25
 	virtual float V165_009B83CD(int32_t i) = 0;   // 26
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 28
 	virtual void V151_009B83CD() = 0;   // 29
 	virtual void C30_009B83CD(cIGZPieCanvas *c, int32_t *pt, int32_t row) = 0;
@@ -339,7 +339,7 @@ public:
 	virtual void V172_009B83CD(cRZRect *rect);
 	virtual void V174_009B83CD(int32_t i, float *out);
 	virtual void V175_009B83CD(int32_t i, float *out);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54();
 	virtual void C3_009B83CD(); virtual void C4_009B83CD(); virtual void C5_009B83CD(); virtual void C6_009B83CD();
 	virtual void C7_009B83CD(); virtual void C8_009B83CD(); virtual void C9_009B83CD(); virtual void C10_009B83CD();
@@ -367,7 +367,7 @@ public:
 	virtual bool Shutdown() = 0;   // 4
 	virtual void C5_009B83CD() = 0; virtual void C6_009B83CD() = 0; virtual void C7_009B83CD() = 0; virtual void C8_009B83CD() = 0;
 	virtual void C9_009B83CD() = 0; virtual void C10_009B83CD() = 0;
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 11
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 11
 	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 12
 	virtual void SetRect08(const cRZRect *rect) = 0;   // 13
 	virtual void C14_009B83CD() = 0; virtual void C15_009B83CD() = 0; virtual void C16_009B83CD() = 0; virtual void C17_009B83CD() = 0;
@@ -391,7 +391,7 @@ public:
 	virtual void V151_009B83CD();
 	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual void SetRect08(const cRZRect *rect);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54();
 	virtual void C5_009B83CD(); virtual void C6_009B83CD(); virtual void C7_009B83CD(); virtual void C8_009B83CD();
 	virtual void C9_009B83CD(); virtual void C10_009B83CD();
@@ -446,7 +446,7 @@ public:
 	virtual void C24_009B83CD() = 0;
 	virtual float V164_009B83CD(int32_t i) = 0;   // 25
 	virtual float V165_009B83CD(int32_t i) = 0;   // 26
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 28
 	virtual void V151_009B83CD() = 0;   // 29
 	virtual int32_t C30_009B83CD(int32_t i) = 0; virtual void C31_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0; virtual void C32_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0;
@@ -471,7 +471,7 @@ public:
 	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual float V164_009B83CD(int32_t i);
 	virtual float V165_009B83CD(int32_t i);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual bool Slot43(cIGZPieCanvas *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
 	virtual void C3_009B83CD();
 	virtual void C4_009B83CD(cIGZUnknown *o, int32_t v);

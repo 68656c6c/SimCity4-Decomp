@@ -43,7 +43,7 @@ public:
 	void InsertSpan2(uint32_t a, uint32_t b, uint32_t row, uint32_t col);   // 0x009B9385
 	void SetSpan(const cPieSpan &v, uint32_t col, uint32_t row);   // 0x009B93A9
 	void SetSpan2(uint32_t a, uint32_t b, uint32_t col, uint32_t row);   // 0x009B93F1
-	void AppendSpans(const std::vector<cPieSpan> &src, uint32_t row);   // 0x009B9415
+	void AppendData(const std::vector<cPieSpan> &src, uint32_t row);    // 0x009B9415
 	uint32_t m4;
 	std::vector<std::vector<cPieSpan> > rows;   // +8
 };
@@ -250,7 +250,7 @@ void cRowsSpan::SetSpan2(uint32_t a, uint32_t b, uint32_t col, uint32_t row)
 }
 
 #pragma code_seg(".text$009B9415")
-void cRowsSpan::AppendSpans(const std::vector<cPieSpan> &src, uint32_t row)
+void cRowsSpan::AppendData(const std::vector<cPieSpan> &src, uint32_t row)
 {
 	uint32_t n = rows.size();
 	if (row == (uint32_t)-1 && n == 1)

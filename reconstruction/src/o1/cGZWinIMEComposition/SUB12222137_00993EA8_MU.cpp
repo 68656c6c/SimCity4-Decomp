@@ -148,7 +148,7 @@ bool cGZWinIMEComposition_00993EA8::Init()
 			targetWindow->QueryInterface(0x231A1C57, targetEdit.AsPPVoid());
 		imeSlot_0x7C_00993EA8();
 		SetWindowPosition_00993EA8();
-		CaptureMouse();
+		GZSetCapture();
 		tMessageServerPtr_00993EA8 messageServer;
 		if (messageServer)
 		{

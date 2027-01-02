@@ -41,7 +41,7 @@ public:
 
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);           // 0x009D9996
 	bool SetTarget(uint32_t target);                            // 0x009D9A5F
-	bool ClearTarget(uint32_t target);                          // 0x009D9A81
+	bool hide_tip(uint32_t target);                          // 0x009D9A81
 	bool OnTargetMsgA(const cGZMessage *msg);                   // 0x009D99D8
 	bool OnTargetMsgB(const cGZMessage *msg);                   // 0x009D99F8
 	bool OnClearMsg(const cGZMessage *msg);                     // 0x009D9BA2
@@ -105,7 +105,7 @@ bool cNotifierF31::SetTarget(uint32_t t)
 }
 
 #pragma code_seg(".text$009D9A81")
-bool cNotifierF31::ClearTarget(uint32_t t)
+bool cNotifierF31::hide_tip(uint32_t t)
 {
 	if (t == 0xDEADBEEF || target == t)
 	{
@@ -136,7 +136,7 @@ bool cNotifierF31::OnTargetMsgB(const cGZMessage *msg)
 #pragma code_seg(".text$009D9BA2")
 bool cNotifierF31::OnClearMsg(const cGZMessage *msg)
 {
-	return ClearTarget(msg->data1);
+	return hide_tip(msg->data1);
 }
 
 #pragma code_seg()

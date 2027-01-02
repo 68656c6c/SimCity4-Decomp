@@ -908,7 +908,7 @@ bool cGZWinGrid::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modifiers)
 	bool alt = (modifiers & 4) != 0;
 	if (!GetFlag(2))
 		return true;
-	if (IsMouseCaptured() && IsFlagSet(0x40000))
+	if (GZAmCapturing() && IsFlagSet(0x40000))
 	{
 		if (!IsPointInWindowWindowCoordinates(x, z))
 		{
@@ -927,7 +927,7 @@ bool cGZWinGrid::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modifiers)
 				winMgr->GZSetCapture(bar);
 				cGZMessage message = { 7, barX, barZ, modifiers };
 				bool handled = bar->DoMessage(message);
-				CaptureMouse();
+				GZSetCapture();
 				return handled;
 			}
 		}
@@ -942,7 +942,7 @@ bool cGZWinGrid::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modifiers)
 				winMgr->GZSetCapture(bar);
 				cGZMessage message = { 7, barX, barZ, modifiers };
 				bool handled = bar->DoMessage(message);
-				CaptureMouse();
+				GZSetCapture();
 				return handled;
 			}
 		}

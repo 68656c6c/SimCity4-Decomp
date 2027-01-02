@@ -26,7 +26,7 @@ bool cGZWinF2::GetItemInfo(int32_t id, cItemInfoF2 *info)
 		info->b2C = item->b44;
 		info->b2D = item->b45;
 		info->b2F = item->b46;
-		info->b2E = Slot46(id);
+		info->b2E = GetNodeVisible(id);
 		info->f10 = item->f3C;
 		info->f14 = item->f40;
 		info->f08 = item->f34;
@@ -372,7 +372,7 @@ public:
 	virtual void SetInt180(int32_t v) = 0;
 	virtual int32_t GetInt180() = 0;
 	virtual bool SetSlotObj(int32_t index, cIGZBuffer *obj, const cRZRect *rect) = 0;   // slot 19
-	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect) = 0;   // slot 20
+	virtual int32_t AddImage(cIGZBuffer *obj, const cRZRect *rect) = 0;     // slot 20
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r) = 0;   // slot 21
 	virtual void ClearExtraObjs() = 0;   // slot 22
 	virtual int32_t InsertNode(TV_NodeInsertInfo_009D3A7A *insertInfo) = 0;   // slot 25
@@ -397,7 +397,7 @@ public:
 	virtual int32_t GetItemField2(int32_t id, int32_t which) = 0;
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v) = 0;   // slot 43
 	virtual bool GetItemFlag44(int32_t id) = 0;
-	virtual bool SetItemFlag44(int32_t id, bool v) = 0;
+	virtual bool SetNodeExpanded(int32_t id, bool v) = 0;
 	virtual bool GetNodeVisible(int32_t id) = 0;
 	virtual bool SetNodeVisible(int32_t id) = 0;
 	virtual int32_t GetItemInt88(int32_t id) = 0;
@@ -436,7 +436,7 @@ public:
 	virtual void SetInt180(int32_t v);
 	virtual int32_t GetInt180();
 	virtual bool SetSlotObj(int32_t index, cIGZBuffer *obj, const cRZRect *rect);
-	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect);
+	virtual int32_t AddImage(cIGZBuffer *obj, const cRZRect *rect);
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r);
 	virtual void ClearExtraObjs();
 	virtual int32_t InsertNode(TV_NodeInsertInfo_009D3A7A *insertInfo);   // 0x009D3A7A
@@ -461,7 +461,7 @@ public:
 	virtual int32_t GetItemField2(int32_t id, int32_t which);
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v);
 	virtual bool GetItemFlag44(int32_t id);
-	virtual bool SetItemFlag44(int32_t id, bool v);
+	virtual bool SetNodeExpanded(int32_t id, bool v);
 	virtual bool GetNodeVisible(int32_t id);
 	virtual bool SetNodeVisible(int32_t id);
 	virtual int32_t GetItemInt88(int32_t id);
@@ -505,10 +505,10 @@ public:
 	void SyncBars();    // 0x009D049B
 	void EnsureRoot();   // 0x009D3312
 	void InternalInit();   // 0x009D3956
-	void Setup0888();   // 0x009D0888
+	void InitializeImageList();   // 0x009D0888
 	void UnlinkItem(cItemF2 *item);   // 0x009D1735
 	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
-	void DrawItem(cItemF2 *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
+	void DrawNode(cItemF2 *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
 
 	cGZWinTreeView_009D3A7A();   // 0x009D2BD1... (ctor 0x009D2BF0)
 	virtual ~cGZWinTreeView_009D3A7A();   // 0x009D2D91 (body)

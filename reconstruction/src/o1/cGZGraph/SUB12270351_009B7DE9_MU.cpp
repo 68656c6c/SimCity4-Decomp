@@ -96,7 +96,7 @@ public:
 	virtual void C23_009B5FB1_009B7DE9() = 0; virtual int32_t C24_009B5FB1_009B7DE9(uint32_t a, uint32_t b) = 0; virtual void C25_009B5FB1_009B7DE9() = 0; virtual void C26_009B5FB1_009B7DE9() = 0;
 	virtual void C27_009B5FB1_009B7DE9() = 0; virtual void C28_009B5FB1_009B7DE9() = 0;
 	virtual void Slot40_009B5FB1_009B7DE9() = 0;   // 29
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 30
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 30
 	virtual void V157_009B7DE9(cIGZPieCanvas *c) = 0;   // 31
 	virtual void C32_009B5FB1_009B7DE9() = 0; virtual void C33_009B5FB1_009B7DE9() = 0;
 	virtual float V164_009B5FB1_009B7DE9(int32_t i) = 0;   // 34
@@ -121,7 +121,7 @@ public:
 	virtual void V157_009B7DE9(cIGZPieCanvas *c);
 	virtual float V164_009B5FB1_009B7DE9(int32_t i);
 	virtual float V165_009B5FB1_009B7DE9(int32_t i);
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win);
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win);
 	virtual void Slot40_009B5FB1_009B7DE9();
 	virtual cGZWin *Slot54_009B5FB1_009B7DE9();
 	virtual void C3_009B5FB1_009B7DE9(); virtual void C4_009B5FB1_009B7DE9(); virtual void C5_009B5FB1_009B7DE9(); virtual void C6_009B5FB1_009B7DE9();
@@ -160,9 +160,9 @@ public:
 	virtual void V175_009B5FB1_009B7DE9(int32_t i, float *out) = 0;   // 24
 	virtual float V164_009B5FB1_009B7DE9(int32_t i) = 0;   // 25
 	virtual float V165_009B5FB1_009B7DE9(int32_t i) = 0;   // 26
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157_009B7DE9(cIGZPieCanvas *c) = 0;   // 28
-	virtual void V151() = 0;   // 29
+	virtual void LoadDefaultFonts() = 0;   // 29
 	virtual void C30_009B5FB1_009B7DE9(cIGZPieCanvas *c, int32_t *pt, int32_t row) = 0;
 	virtual cGZWin *Slot54_009B5FB1_009B7DE9() = 0;   // 31
 	virtual cIGZWinPie *GetWinPie_009B5FB1_009B7DE9() = 0;   // 32
@@ -179,14 +179,14 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V157_009B7DE9(cIGZPieCanvas *c);
 	virtual float V164_009B5FB1_009B7DE9(int32_t i);
 	virtual float V165_009B5FB1_009B7DE9(int32_t i);
 	virtual void V172_009B5FB1_009B7DE9(cRZRect *rect);
 	virtual void V174_009B5FB1_009B7DE9(int32_t i, float *out);
 	virtual void V175_009B5FB1_009B7DE9(int32_t i, float *out);
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win);
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54_009B5FB1_009B7DE9();
 	virtual void C3_009B5FB1_009B7DE9(); virtual void C4_009B5FB1_009B7DE9(); virtual void C5_009B5FB1_009B7DE9(); virtual void C6_009B5FB1_009B7DE9();
 	virtual void C7_009B5FB1_009B7DE9(); virtual void C8_009B5FB1_009B7DE9(); virtual void C9_009B5FB1_009B7DE9(); virtual void C10_009B5FB1_009B7DE9();
@@ -214,7 +214,7 @@ public:
 	virtual bool Shutdown() = 0;   // 4
 	virtual void C5_009B5FB1_009B7DE9() = 0; virtual void C6_009B5FB1_009B7DE9() = 0; virtual void C7_009B5FB1_009B7DE9() = 0; virtual void C8_009B5FB1_009B7DE9() = 0;
 	virtual void C9_009B5FB1_009B7DE9() = 0; virtual void C10_009B5FB1_009B7DE9() = 0;
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 11
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 11
 	virtual void V157_009B7DE9(cIGZPieCanvas *c) = 0;   // 12
 	virtual void SetRect08_009B5FB1_009B7DE9(const cRZRect *rect) = 0;   // 13
 	virtual void C14_009B5FB1_009B7DE9() = 0; virtual void C15_009B5FB1_009B7DE9() = 0; virtual void C16_009B5FB1_009B7DE9() = 0; virtual void C17_009B5FB1_009B7DE9() = 0;
@@ -235,10 +235,10 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V157_009B7DE9(cIGZPieCanvas *c);
 	virtual void SetRect08_009B5FB1_009B7DE9(const cRZRect *rect);
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win);
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54_009B5FB1_009B7DE9();
 	virtual void C5_009B5FB1_009B7DE9(); virtual void C6_009B5FB1_009B7DE9(); virtual void C7_009B5FB1_009B7DE9(); virtual void C8_009B5FB1_009B7DE9();
 	virtual void C9_009B5FB1_009B7DE9(); virtual void C10_009B5FB1_009B7DE9();
@@ -293,9 +293,9 @@ public:
 	virtual void C24_009B5FB1_009B7DE9() = 0;
 	virtual float V164_009B5FB1_009B7DE9(int32_t i) = 0;   // 25
 	virtual float V165_009B5FB1_009B7DE9(int32_t i) = 0;   // 26
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157_009B7DE9(cIGZPieCanvas *c) = 0;   // 28
-	virtual void V151() = 0;   // 29
+	virtual void LoadDefaultFonts() = 0;   // 29
 	virtual int32_t C30_009B5FB1_009B7DE9(int32_t i) = 0; virtual void C31_009B5FB1_009B7DE9(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0; virtual void C32_009B5FB1_009B7DE9(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0;
 	virtual cGZWin *Slot54_009B5FB1_009B7DE9() = 0;   // 33
 	virtual cIGZWinPie *GetWinPie_009B5FB1_009B7DE9() = 0;   // 34
@@ -312,13 +312,13 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V155(cIGZPieCanvas *c, int32_t a);
 	virtual void V156(cIGZPieCanvas *c, int32_t a);
 	virtual void V157_009B7DE9(cIGZPieCanvas *c);
 	virtual float V164_009B5FB1_009B7DE9(int32_t i);
 	virtual float V165_009B5FB1_009B7DE9(int32_t i);
-	virtual void Refresh_009B5FB1_009B7DE9(cIGZPieCanvas *win);
+	virtual void CompleteRedraw_009B5FB1_009B7DE9(cIGZPieCanvas *win);
 	virtual bool Slot43(cIGZPieCanvas *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
 	virtual void C3_009B5FB1_009B7DE9();
 	virtual void C4_009B5FB1_009B7DE9(cIGZUnknown *o, int32_t v);

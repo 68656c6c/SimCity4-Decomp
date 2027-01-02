@@ -32,7 +32,7 @@ public:
 	uint32_t Release9939AC();
 	void Refresh9935B6();
 	uint32_t Release();
-	uint32_t Get9944F2();
+	uint32_t GetText();
 	uint32_t GetFont();
 	int Width994A39();
 	uint32_t GetMaximumTextToAllow();
@@ -106,7 +106,7 @@ uint32_t Tiny::Release()
 	return 0;
 }
 #pragma code_seg(".text$009944F2")
-uint32_t Tiny::Get9944F2() { return field_0xe8; }
+uint32_t Tiny::GetText() { return field_0xe8; }
 #pragma code_seg(".text$009949E4")
 uint32_t Tiny::GetFont() { return field_0x150; }
 #pragma code_seg(".text$00994A39")

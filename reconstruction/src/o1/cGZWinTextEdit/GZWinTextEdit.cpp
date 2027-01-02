@@ -90,7 +90,7 @@ bool cGZWinTextEdit::GZOnMouseDownR(int32_t x, int32_t y, uint32_t flags)
 #pragma code_seg(".text$009BC705")
 bool cGZWinTextEdit::GZOnMouseWheel(int32_t x, int32_t y, uint32_t flags, int32_t delta)
 {
-	if (!IsMouseCaptured())
+	if (!GZAmCapturing())
 	{
 		if (delta > 0)
 		{
@@ -491,9 +491,9 @@ bool cGZWinTextEdit::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
 	if (editFlags & kFlagEditable)
 	{
-		if (IsMouseCaptured())
+		if (GZAmCapturing())
 		{
-			ReleaseMouse();
+			GZReleaseCapture();
 			StopScrollTimer();
 		}
 	}

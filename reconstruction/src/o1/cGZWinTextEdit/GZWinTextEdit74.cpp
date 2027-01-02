@@ -36,7 +36,7 @@ uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int enco
 #pragma code_seg(".text$009BCCCE")
 void cGZWinTextEdit::DoCursorScroll()
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		int32_t w = GetW();
 		int32_t h = GetH();

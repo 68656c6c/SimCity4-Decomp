@@ -34,12 +34,12 @@ VS(110, void, (int *, int *))
 
 struct Obj
 { char pad_0x0[0x64]; IQI * f_0x64; char pad_0x68[0x60]; uint32_t f_0xc8; 
-	bool f99CBB0(W *);
+	bool StealBuffer(W *);
 	void f99CAAD(int, int);
 };
 
 #pragma code_seg(".text$0099CBB0")
-bool Obj::f99CBB0(W *w)
+bool Obj::StealBuffer(W *w)
 {
 	if (((VS11 *)w)->s11())
 	{

@@ -158,7 +158,7 @@ void cGZWinPie::V166(int32_t i)
 }
 
 #pragma code_seg(".text$009B2431")
-void cGZWinPie::Refresh(cIGZPieCanvas *c)
+void cGZWinPie::CompleteRedraw(cIGZPieCanvas *c)
 {
 	if (!c)
 	{
@@ -167,7 +167,7 @@ void cGZWinPie::Refresh(cIGZPieCanvas *c)
 			return;
 	}
 	if (!byte18)
-		V151();
+		LoadDefaultFonts();
 	V170();
 	for (int32_t i = 0; i < 2; i++)
 		V166(i);
@@ -498,7 +498,7 @@ cPieShape *cGZWinPie::Slot52()
 }
 
 #pragma code_seg(".text$009B361A")
-cPieShape *cGZWinPie::Slot53()
+cPieShape *cGZWinPie::AddMiscGraphPicture()
 {
 	cPieShape *p = new cPieShapeObj;
 	Slot47(p);
@@ -749,7 +749,7 @@ public:
 cIGZPieFontSvc *RZGetPieFontSvc();   // 0x00913D22
 
 #pragma code_seg(".text$009B7774")
-void cGZWinPie::V151()
+void cGZWinPie::LoadDefaultFonts()
 {
 	int32_t i;
 	if (obj40 == 0)

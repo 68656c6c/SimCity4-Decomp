@@ -347,8 +347,8 @@ public:
 	bool Method9A7178(bool vertical, bool horizontal);   // 0x009A7178
 	void Method9AAB01(int32_t a, int32_t b, void *p, int32_t flag);   // 0x009AAB01
 	void Method9AEE63();   // 0x009AEE63
-	int32_t Method9AD684(int32_t index);   // 0x009AD684
-	int32_t Method9AE387(int32_t index);   // 0x009AE387
+	int32_t GetColumnWidthInternal(int32_t index);   // 0x009AD684
+	int32_t GetRowHeightInternal(int32_t index);   // 0x009AE387
 	void Finalize();   // 0x009A5CD7
 	void Method9A60BB(struct cGridCellPaint *p);   // 0x009A60BB
 	void PlaceWindowInCell(int32_t column, int32_t row, cIGZWin *win, bool sizeW, bool sizeH);   // 0x009A6C45
@@ -481,10 +481,10 @@ struct cGridCellRec
 	bool flagA;   // +0x28
 	bool flagB;   // +0x29
 };
-void __stdcall GridCellMetrics(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);
+void __stdcall CalcCellDrawingParams(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);
 
 #pragma code_seg(".text$009A5FE3")
-void __stdcall GridCellMetrics(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
+void __stdcall CalcCellDrawingParams(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
 {
 	cIGZMeasureFont *font = cell->format->font;
 	int32_t height = font->Measure(target->GetExtentA(), target->GetExtentB());
@@ -601,7 +601,7 @@ struct cGridNewEntry
 #pragma code_seg()
 
 #pragma code_seg(".text$009AD684")
-int32_t cGZWinGrid::Method9AD684(int32_t index)
+int32_t cGZWinGrid::GetColumnWidthInternal(int32_t index)
 {
 	cGridFormat *format;
 	int32_t result;
@@ -636,7 +636,7 @@ struct cGridCellRef
 };
 
 #pragma code_seg(".text$009AE387")
-int32_t cGZWinGrid::Method9AE387(int32_t index)
+int32_t cGZWinGrid::GetRowHeightInternal(int32_t index)
 {
 	int32_t fallback = defaultRowHeight;
 	int32_t result = fallback;

@@ -93,7 +93,7 @@ public:
 	virtual void C23() = 0; virtual void C24() = 0; virtual void C25() = 0; virtual void C26() = 0;
 	virtual void C27() = 0; virtual void C28() = 0;
 	virtual void Slot40() = 0;   // 29
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 30
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 30
 	virtual void V157(cIGZPieCanvas *c) = 0;   // 31
 	virtual void C32() = 0; virtual void C33() = 0;
 	virtual float V164(int32_t i) = 0;   // 34
@@ -118,7 +118,7 @@ public:
 	virtual void V157(cIGZPieCanvas *c);
 	virtual float V164(int32_t i);
 	virtual float V165(int32_t i);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual void Slot40();
 	virtual cGZWin *Slot54();
 	virtual void C3(); virtual void C4(); virtual void C5(); virtual void C6();
@@ -157,9 +157,9 @@ public:
 	virtual void V175(int32_t i, float *out) = 0;   // 24
 	virtual float V164(int32_t i) = 0;   // 25
 	virtual float V165(int32_t i) = 0;   // 26
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157(cIGZPieCanvas *c) = 0;   // 28
-	virtual void V151() = 0;   // 29
+	virtual void LoadDefaultFonts() = 0;   // 29
 	virtual void C30() = 0;
 	virtual cGZWin *Slot54() = 0;   // 31
 	virtual cIGZWinPie *GetWinPie() = 0;   // 32
@@ -176,14 +176,14 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V157(cIGZPieCanvas *c);
 	virtual float V164(int32_t i);
 	virtual float V165(int32_t i);
 	virtual void V172(cRZRect *rect);
 	virtual void V174(int32_t i, float *out);
 	virtual void V175(int32_t i, float *out);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54();
 	virtual void C3(); virtual void C4(); virtual void C5(); virtual void C6();
 	virtual void C7(); virtual void C8(); virtual void C9(); virtual void C10();
@@ -211,7 +211,7 @@ public:
 	virtual bool Shutdown() = 0;   // 4
 	virtual void C5() = 0; virtual void C6() = 0; virtual void C7() = 0; virtual void C8() = 0;
 	virtual void C9() = 0; virtual void C10() = 0;
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 11
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 11
 	virtual void V157(cIGZPieCanvas *c) = 0;   // 12
 	virtual void SetRect08(const cRZRect *rect) = 0;   // 13
 	virtual void C14() = 0; virtual void C15() = 0; virtual void C16() = 0; virtual void C17() = 0;
@@ -232,10 +232,10 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V157(cIGZPieCanvas *c);
 	virtual void SetRect08(const cRZRect *rect);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual cGZWin *Slot54();
 	virtual void C5(); virtual void C6(); virtual void C7(); virtual void C8();
 	virtual void C9(); virtual void C10();
@@ -290,9 +290,9 @@ public:
 	virtual void C24() = 0;
 	virtual float V164(int32_t i) = 0;   // 25
 	virtual float V165(int32_t i) = 0;   // 26
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 27
 	virtual void V157(cIGZPieCanvas *c) = 0;   // 28
-	virtual void V151() = 0;   // 29
+	virtual void LoadDefaultFonts() = 0;   // 29
 	virtual void C30() = 0; virtual void C31() = 0; virtual void C32() = 0;
 	virtual cGZWin *Slot54() = 0;   // 33
 	virtual cIGZWinPie *GetWinPie() = 0;   // 34
@@ -309,13 +309,13 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V151();
+	virtual void LoadDefaultFonts();
 	virtual void V155(cIGZPieCanvas *c, int32_t a);
 	virtual void V156(cIGZPieCanvas *c, int32_t a);
 	virtual void V157(cIGZPieCanvas *c);
 	virtual float V164(int32_t i);
 	virtual float V165(int32_t i);
-	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void CompleteRedraw(cIGZPieCanvas *win);
 	virtual bool Slot43(cIGZPieCanvas *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
 	virtual void C3();
 	virtual void C4();

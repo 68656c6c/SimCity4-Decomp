@@ -9,8 +9,8 @@ void cSC4WinLotConfigurationEditor::SetSelectedLotConfigurationObject(cSC4LotCon
 		if (dragging)
 		{
 			dragging = false;
-			if (IsMouseCaptured())
-				ReleaseMouse();
+			if (GZAmCapturing())
+				GZReleaseCapture();
 		}
 		selectedObject = object;
 		if (object)

@@ -82,7 +82,7 @@ public:
 	void SetUnitFloat28(float v);
 	void SetObject20(cIGZUnknown *obj, int32_t v);
 	void SetObject2C(cIGZUnknown *obj, int32_t v);
-	void SetObject40Late(cIGZUnknown *obj, int32_t v);
+	void SetFont(cIGZUnknown *obj, int32_t v);
 
 	uint8_t gap00[4];
 	int32_t int04;
@@ -158,7 +158,7 @@ void cPieIfaceX::SetObject2C(cIGZUnknown *obj, int32_t v)
 }
 
 #pragma code_seg(".text$009B2713")
-void cPieIfaceX::SetObject40Late(cIGZUnknown *obj, int32_t v)
+void cPieIfaceX::SetFont(cIGZUnknown *obj, int32_t v)
 {
 	if (obj != obj40)
 	{

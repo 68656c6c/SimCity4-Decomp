@@ -30,7 +30,7 @@ struct LangSet
 	RbNode *header;
 	RbNode *find(const unsigned &k);   // 0x0094C8F5
 	bool f9A9A89(unsigned key, int *outMin, int *outMax);
-	bool f9A9ADA(unsigned key, int *outMin, int *outMax);
+	bool GetMinMaxUsedRowForCol(unsigned key, int *outMin, int *outMax);
 };
 RbNode *TreeBack(RbNode *n);   // 0x0040D500
 void *RbIncrement(void *n);   // 0x0040D4C0
@@ -38,7 +38,7 @@ void *RbIncrement(void *n);   // 0x0040D4C0
 
 
 #pragma code_seg(".text$009A9ADA")
-bool LangSet::f9A9ADA(unsigned key, int *outMin, int *outMax)
+bool LangSet::GetMinMaxUsedRowForCol(unsigned key, int *outMin, int *outMax)
 {
 	*outMin = 0x7fffffff;
 	*outMax = 0x80000000;

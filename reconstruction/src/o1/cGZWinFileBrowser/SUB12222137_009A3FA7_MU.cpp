@@ -1,5 +1,5 @@
 // flags: o1
-// FBCompareEntries (0x009A3FA7, FileBrowserSortFunction in the Mac build): the file browser's entry comparison (directory and file
+// FileBrowserSortFunction (0x009A3FA7, FileBrowserSortFunction in the Mac build): the file browser's entry comparison (directory and file
 // entries; by name or by extension, then by the other key).
 #include "gzcom.h"
 #include "cGZWinFileBrowser.h"
@@ -35,7 +35,7 @@ enum
 // of the same cases: the original loads the two keys in separate arms and keeps
 // the last case of the first copy between them)
 #pragma code_seg(".text$009A3FA7")
-extern "C" int __cdecl FBCompareEntries(const cGZWinFileBrowser::FileListEntry *a, const cGZWinFileBrowser::FileListEntry *b, uint32_t fileSortColumn, uint32_t fileSortDirection, uint32_t directorySort)
+extern "C" int __cdecl FileBrowserSortFunction(const cGZWinFileBrowser::FileListEntry *a, const cGZWinFileBrowser::FileListEntry *b, uint32_t fileSortColumn, uint32_t fileSortDirection, uint32_t directorySort)
 {
 	if (a->type == kFBEntryParent)
 		return 1;

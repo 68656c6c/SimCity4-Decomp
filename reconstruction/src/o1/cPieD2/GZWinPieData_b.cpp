@@ -16,7 +16,7 @@ class cPieIfaceR
 {
 public:
 	virtual void S0();
-	void SetRect08(const cRZRect *r);   // 0x009B2F92
+	void SetGraphArea(const cRZRect *r);   // 0x009B2F92
 	int32_t pad04;
 	cRZRect rect08;   // +8
 	uint8_t gap18[0x190 - 0x18];
@@ -92,7 +92,7 @@ void cPieD2::V175(int32_t i, float *out)
 }
 
 #pragma code_seg(".text$009B2F92")
-void cPieIfaceR::SetRect08(const cRZRect *r)
+void cPieIfaceR::SetGraphArea(const cRZRect *r)
 {
 	rect08 = *r;
 	rect190.Set(rect1A0.left + rect08.left, rect1A0.top + rect08.top, rect1A0.right + rect08.left, rect1A0.bottom + rect08.top);

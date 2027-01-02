@@ -58,7 +58,7 @@ public:
 	virtual void S45() = 0;
 	virtual void S46() = 0;
 	virtual void S47() = 0;
-	virtual void S48() = 0;
+	virtual void PopupBegin() = 0;
 	virtual void S49() = 0;
 	virtual void S50() = 0;
 	virtual void Draw(cIGZBuffer *buf, int32_t x, int32_t y, const char *text, int32_t length, uint32_t m1, uint32_t m2, uint32_t z0, uint32_t z1) = 0;   // 51

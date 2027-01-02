@@ -169,7 +169,7 @@ bool cGZWinF2::SetItemField2(int32_t id, int32_t which, int32_t v)
 }
 
 #pragma code_seg(".text$009D23F0")
-bool cGZWinF2::SetItemFlag44(int32_t id, bool v)
+bool cGZWinF2::SetNodeExpanded(int32_t id, bool v)
 {
 	cItemF2 *item = FindItem(id);
 	if (item)

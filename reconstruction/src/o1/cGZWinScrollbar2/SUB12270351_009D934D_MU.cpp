@@ -7,7 +7,7 @@
 #pragma code_seg(".text$009D934D")
 bool cGZWinScrollbar2::GZOnMouseMove(int32_t x, int32_t y, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		switch (pressedPart)
 		{

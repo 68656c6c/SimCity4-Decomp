@@ -44,7 +44,7 @@ bool cGZWinListBox::Init()
 			ResizeBoxToFitContentsHorizontal();
 		SetTop(0);
 		ScrollIntoView(unkF8);
-		CaptureMouse();
+		GZSetCapture();
 		if (!obj114 && svc)
 			Ext2(svc->GetObj(0xE8963EE5));
 	}
