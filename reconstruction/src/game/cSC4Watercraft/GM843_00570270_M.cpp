@@ -1,59 +1,64 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define F(T,o) (*(T*)((char*)this+(o)))
-struct WcMat { char a, b; char unknown_0x02[2]; float m[9]; float t[3]; float s; };
-struct WcEffect { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Stop(int); virtual void vfn_0x10(); virtual char IsDone(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Update(WcMat*); };
-struct WcTween { float cur; float rate; float a; float b; float GetCurrent(); };
-struct Watercraft {
-  V4 V4 V4 virtual void GetTransform(WcMat*);
-  V16 V16 V4 V1 V1 V1
-  virtual void SetState(int, int, float, int, int, int, int);
-  V4 V1 V1
-  virtual int GetState();
-  char OutOfBounds(); void StopRegularEffects(); char Fn56a440(); char Fn56af90(float);
-  void DoCrashSequenceTick(float dt);
-  char unknown_0x04[0x2ae]; char field_0x2b2; char unknown_0x2b3[0xd]; float field_0x2c0;
-};
-#define EF(o) F(WcEffect*,o)
+#include "cISC4VisualEffect.h"
+#include "cS3DTransform.h"
+#include "cSC4Watercraft.h"
+
+// GetBehavior() is declared with a pointer, but gives the number of the state.
 #pragma code_seg(".text$00570270")
-void Watercraft::DoCrashSequenceTick(float dt) {
-  if (OutOfBounds()) { SetState(0x48, 0, -1.0f, 0, 0, 0, 0); return; }
-  WcMat m;
-  m.m[0] = 1.0f; m.m[3] = 0; m.m[6] = 0; m.m[1] = 0; m.m[4] = 1.0f; m.m[7] = 0;
-  m.m[2] = 0; m.m[5] = 0; m.m[8] = 1.0f; m.s = 1.0f; m.t[0] = 0; m.t[1] = 0; m.t[2] = 0;
-  m.b = 0; m.a = 0;
-  switch (GetState()) {
-  case 0x47: {
-    field_0x2c0 = dt + field_0x2c0;
-    StopRegularEffects();
-    WcTween* tw = (WcTween*)((char*)this + 0x1a0);
-    if (0.0f != tw->rate) { tw->cur = tw->GetCurrent(); tw->rate = 0; tw->a = 0; tw->b = 0; }
-    if (field_0x2b2) {
-      GetTransform(&m);
-      if (EF(0xdb0) && !EF(0xdb0)->IsDone()) { EF(0xdb0)->Update(&m); EF(0xdb0)->Stop(0); }
-      else EF(0xdb0)->Update(&m);
-    }
-    GetTransform(&m);
-    if (EF(0xdb8) && !EF(0xdb8)->IsDone()) { EF(0xdb8)->Update(&m); EF(0xdb8)->Stop(0); }
-    Fn56a440();
-    return;
-  }
-  case 0x46: {
-    field_0x2c0 = dt + field_0x2c0;
-    StopRegularEffects();
-    WcTween* tw = (WcTween*)((char*)this + 0x1a0);
-    if (0.0f != tw->rate) { tw->cur = tw->GetCurrent(); tw->rate = 0; tw->a = 0; tw->b = 0; }
-    GetTransform(&m);
-    if (EF(0xdb4) && !EF(0xdb4)->IsDone()) { EF(0xdb4)->Update(&m); EF(0xdb4)->Stop(0); Fn56af90(dt); return; }
-    EF(0xdb4)->Update(&m);
-    Fn56af90(dt);
-  }
-  }
+void cSC4Watercraft::DoCrashSequenceTick(float elapsed)
+{
+	if (OutOfBounds()) {
+		PushState(kStateRemove, 0, -1.0f, false, 0, 0, 0);
+		return;
+	}
+	cS3DTransform transform;
+	switch (reinterpret_cast<int32_t>(GetBehavior())) {
+	case kStateSinking: {
+		crashTime = elapsed + crashTime;
+		StopRegularEffects();
+		cTimedValue *baseSpeed = &this->cSC4Automaton::speed;
+		if (0.0f != baseSpeed->target) {
+			baseSpeed->start = baseSpeed->GetCurrent();
+			baseSpeed->target = 0;
+			baseSpeed->duration = 0;
+			baseSpeed->elapsed = 0;
+		}
+		if (showsCloud) {
+			GetTransform(transform);
+			if (cloudEffect && !cloudEffect->IsStarted()) {
+				cloudEffect->SetSourceTransform(transform);
+				cloudEffect->Start(0);
+			}
+			else
+				cloudEffect->SetSourceTransform(transform);
+		}
+		GetTransform(transform);
+		if (splashEffect && !splashEffect->IsStarted()) {
+			splashEffect->SetSourceTransform(transform);
+			splashEffect->Start(0);
+		}
+		Crash_SequenceSink();
+		return;
+	}
+	case kStateRunAground: {
+		crashTime = elapsed + crashTime;
+		StopRegularEffects();
+		cTimedValue *baseSpeed = &this->cSC4Automaton::speed;
+		if (0.0f != baseSpeed->target) {
+			baseSpeed->start = baseSpeed->GetCurrent();
+			baseSpeed->target = 0;
+			baseSpeed->duration = 0;
+			baseSpeed->elapsed = 0;
+		}
+		GetTransform(transform);
+		if (groundingEffect && !groundingEffect->IsStarted()) {
+			groundingEffect->SetSourceTransform(transform);
+			groundingEffect->Start(0);
+			Crash_SequenceRunAground(elapsed);
+			return;
+		}
+		groundingEffect->SetSourceTransform(transform);
+		Crash_SequenceRunAground(elapsed);
+	}
+	}
 }
 #pragma code_seg()
-
-
-

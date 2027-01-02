@@ -1,60 +1,44 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct g868h_W_00573340 {
-  V4 V4 V4 V1 virtual void SetX_00573340(int b);
-  V16 V16 V4 V1 V1 virtual void Go_00573340(unsigned __int64 a, float c, int d, int e, int f, int g);
-  virtual void Fail_00573340();
-  V4 V1 virtual int State();
-  char pad[0x2bc - 4]; float t2bc; float t2c0;
-  bool DoStateTick(float dt);
-  bool BaseTick_00573340(float dt);
-  void Crash_00573340(float dt);
-  void Ferry_00573340();
-  bool Dock_00573340(float dt);
-  bool Follow_00573340(float dt);
-  bool Undock_00573340(float dt);
-};
+#include "cSC4Watercraft.h"
+
+// GetBehavior() is declared with a pointer, but gives the number of the state.
 #pragma code_seg(".text$00573340")
-bool g868h_W_00573340::DoStateTick(float dt)
+bool cSC4Watercraft::DoStateTick(float elapsed)
 {
-    switch (State())
-    {
-    case 7:
-        if ((t2bc = dt + t2bc) > 60000.0f)
-            Go_00573340(0x49, -1.0f, 0, 0, 0, 0);
-        else
-            return BaseTick_00573340(dt);
-    case 0x46:
-    case 0x47:
-        t2c0 = dt + t2c0;
-        Crash_00573340(dt);
-        break;
-    case 0x48:
-        SetX_00573340(1);
-        return true;
-    case 0x49:
-        SetX_00573340(0);
-        return true;
-    case 0x4b:
-        Ferry_00573340();
-        break;
-    case 0x4a:
-        if (!Dock_00573340(dt))
-            Fail_00573340();
-        break;
-    case 0x4d:
-        Follow_00573340(dt);
-        break;
-    case 0x4e:
-        if (!Undock_00573340(dt))
-            Fail_00573340();
-        break;
-    default:
-        break;
-    }
-    return BaseTick_00573340(dt);
+	switch (reinterpret_cast<int32_t>(GetBehavior())) {
+	case 7:   // idle
+		if ((adriftTime = elapsed + adriftTime) > 60000.0f)
+			PushState(kStateFadeOut, 0, -1.0f, false, 0, 0, 0);
+		else
+			return cSC4Automaton::DoStateTick(elapsed);
+		// falls through, as in the original
+	case kStateRunAground:
+	case kStateSinking:
+		crashTime = elapsed + crashTime;   // DoCrashSequenceTick() adds it once more
+		DoCrashSequenceTick(elapsed);
+		break;
+	case kStateRemove:
+		Remove(true);
+		return true;
+	case kStateFadeOut:
+		Remove(false);
+		return true;
+	case kStateQueueing:
+		Ferry_DockRequests();
+		break;
+	case kStateDocking:
+		if (!DoDockingTick(elapsed))
+			PopState();
+		break;
+	case kStateFollowing:
+		DoFollowingTick(elapsed);
+		break;
+	case kStateUndocking:
+		if (!DoUndockingTick(elapsed))
+			PopState();
+		break;
+	default:
+		break;
+	}
+	return cSC4Automaton::DoStateTick(elapsed);
 }
 #pragma code_seg()
