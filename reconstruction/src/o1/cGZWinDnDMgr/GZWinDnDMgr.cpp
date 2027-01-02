@@ -417,7 +417,7 @@ bool cGZWinDragAndDropManager::DoMessage(cIGZWin *win, cGZMessage &msg)
 			break;
 		case 13:
 			if (IsDragging())
-				CaptureMouse();
+				GZSetCapture();
 			break;
 		}
 	}
@@ -438,8 +438,8 @@ bool cGZWinDragAndDropManager::CancelDrag()
 				ClearDragData();
 			}
 		}
-		if (IsMouseCaptured())
-			ReleaseMouse();
+		if (GZAmCapturing())
+			GZReleaseCapture();
 		return true;
 	}
 	return false;

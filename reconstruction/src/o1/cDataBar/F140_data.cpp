@@ -126,7 +126,7 @@ public:
 	int32_t m4;
 	cRowsVecB2 rows;   // +8
 	cVecC elems;   // +0x14
-	void SetCount(uint32_t n);   // 0x009BBF4B
+	void SetSeriesCount(uint32_t n);   // 0x009BBF4B
 };
 
 class cDataC3
@@ -179,7 +179,7 @@ void cDataD4::SetSeriesCount(uint32_t n)
 }
 
 #pragma code_seg(".text$009BBF4B")
-void cDataB2::SetCount(uint32_t n)
+void cDataB2::SetSeriesCount(uint32_t n)
 {
 	rows.Resize(n);
 	elems.resize(n);

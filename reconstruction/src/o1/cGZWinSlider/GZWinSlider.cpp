@@ -48,7 +48,7 @@ bool cGZWinSlider::Shutdown()
 #pragma code_seg(".text$009C2E86")
 bool cGZWinSlider::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 {
-	if (CaptureMouse())
+	if (GZSetCapture())
 	{
 		float percent;
 		if (ConvertCursorPositionToPercentage(&percent, x, z))
@@ -63,7 +63,7 @@ bool cGZWinSlider::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 #pragma code_seg(".text$009C2F35")
 bool cGZWinSlider::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		float percent;
 		if (ConvertCursorPositionToPercentage(&percent, x, z))
@@ -178,9 +178,9 @@ cGZWinSlider::cGZWinSlider()
 #pragma code_seg(".text$009C2EC9")
 bool cGZWinSlider::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		float percent;
 		if (ConvertCursorPositionToPercentage(&percent, x, z))
 		{

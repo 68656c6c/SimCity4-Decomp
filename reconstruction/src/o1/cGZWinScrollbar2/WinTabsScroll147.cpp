@@ -440,7 +440,7 @@ bool cGZWinScrollbar2::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 	int32_t step = pageSize - pageOverlap;
 	if (step < 1)
 		step = 1;
-	if (CaptureMouse())
+	if (GZSetCapture())
 	{
 		switch (part)
 		{
@@ -476,9 +476,9 @@ bool cGZWinScrollbar2::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 #pragma code_seg(".text$009D9303")
 bool cGZWinScrollbar2::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		pressedPart = 0;
 		hoverPart = (uint8_t)PickPart(x, y);
 		InvalidateSelfAndParents();

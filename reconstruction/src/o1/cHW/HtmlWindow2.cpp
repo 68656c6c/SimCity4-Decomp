@@ -42,7 +42,7 @@ bool cGZWinHTML::Shutdown()
 #pragma code_seg(".text$008FA4EE")
 bool cGZWinHTML::GZOnMouseWheel(int32_t x, int32_t y, uint32_t flags, int32_t delta)
 {
-	if (!IsMouseCaptured())
+	if (!GZAmCapturing())
 	{
 		int32_t newFlags = htmlFlags | kKeyboardScroll;
 		if (delta > 0)

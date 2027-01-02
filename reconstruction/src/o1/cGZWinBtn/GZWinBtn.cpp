@@ -788,7 +788,7 @@ bool cGZWinBtn::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 	if (!(btnFlags & 0x1000))
 	{
 		play_sound(0);
-		CaptureMouse();
+		GZSetCapture();
 		hide_tip();
 		set_btn_flag(0x1000, true);
 		if ((btnFlags & 2) && !(btnFlags & 0x800))
@@ -808,7 +808,7 @@ bool cGZWinBtn::GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags)
 	if (!(btnFlags & 0x1000))
 	{
 		play_sound(0);
-		CaptureMouse();
+		GZSetCapture();
 		hide_tip();
 		set_btn_flag(0x1000, true);
 		if (btnFlags & 2)
@@ -836,7 +836,7 @@ bool cGZWinBtn::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 		play_sound(1);
 		set_btn_flag(0x1000, false);
 	}
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		if (!(btnFlags & 2))
 		{
@@ -847,7 +847,7 @@ bool cGZWinBtn::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 				ButtonActivated();
 			}
 		}
-		ReleaseMouse();
+		GZReleaseCapture();
 	}
 	if (down)
 		InvalidateSelfAndParents();
@@ -863,7 +863,7 @@ bool cGZWinBtn::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
 		play_sound(1);
 		set_btn_flag(0x1000, false);
 	}
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		if (!(btnFlags & 2))
 		{
@@ -879,7 +879,7 @@ bool cGZWinBtn::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
 					ButtonRightClicked();
 			}
 		}
-		ReleaseMouse();
+		GZReleaseCapture();
 	}
 	if (down)
 		InvalidateSelfAndParents();

@@ -65,7 +65,7 @@ typedef void (__cdecl *TimerFunc)(void *arg);
 class cGZWinTextEdit_009BFF6E : public cGZWin, public cIGZWinTextEditSlot77_009BFF6E
 {
 public:
-	bool InitDefaults(uint32_t flags);
+	bool InitializeMemberVariables(uint32_t flags);
 	static void __cdecl BlinkCallback_009BFF6E(void *arg);    // 0x009BD16C
 	static void __cdecl ScrollCallback_009BFF6E(void *arg);   // 0x009BCCAF
 
@@ -119,7 +119,7 @@ protected:
 int32_t RZGetCharacterSet_009BFF6E();   // 0x00940DA8
 
 #pragma code_seg(".text$009BFF6E")
-bool cGZWinTextEdit_009BFF6E::InitDefaults(uint32_t flags)
+bool cGZWinTextEdit_009BFF6E::InitializeMemberVariables(uint32_t flags)
 {
 	passwordChar = '*';
 	characterSet = RZGetCharacterSet_009BFF6E();

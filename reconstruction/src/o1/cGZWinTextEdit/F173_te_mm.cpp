@@ -6,7 +6,7 @@ bool cGZWinTextEdit::GZOnMouseMove(int32_t x, int32_t y, uint32_t flags)
 {
 	if (editFlags & kFlagEditable)
 	{
-		if (IsMouseCaptured())
+		if (GZAmCapturing())
 		{
 			StartScrollTimer();
 			uint32_t line, column;

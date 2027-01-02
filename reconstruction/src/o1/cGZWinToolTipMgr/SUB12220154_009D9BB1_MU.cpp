@@ -33,7 +33,7 @@ public:
 	cIGZLabelB_009D9BB1 *get_tip_win();                                   // 0x009D9930
 	bool CaseA9ABB_009D9BB1(const cGZMessage *msg);                      // 0x009D9ABB
 	bool CaseB9B69_009D9BB1(const cGZMessage *msg);                      // 0x009D9B69
-	bool OnTimerTicked(const cGZMessage *msg);                      // 0x009D9BB1
+	bool on_timer_ticked(const cGZMessage *msg);                    // 0x009D9BB1
 
 protected:
 	int32_t refCount;       // +4
@@ -58,7 +58,7 @@ __forceinline void PostNotice_009D9BB1(cNtfMsgSvc_009D9BB1 *service, uint32_t ty
 	service->Post(&m, 0);
 }
 #pragma code_seg(".text$009D9BB1")
-bool cGZWinToolTipMgr_009D9BB1::OnTimerTicked(const cGZMessage *)
+bool cGZWinToolTipMgr_009D9BB1::on_timer_ticked(const cGZMessage *)
 {
 	cNtfMsgSvc_009D9BB1 *messageServer = RZGetNtfMsgSvc_009D9BB1();
 	if (messageServer)

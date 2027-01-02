@@ -341,7 +341,7 @@ void cGZWinF2::InternalInit()
 			if (defObj)
 				defObj->AddRef();
 		}
-		Setup0888();
+		InitializeImageList();
 		if (root == 0)
 			EnsureRoot();
 		if (surf == 0)

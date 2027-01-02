@@ -44,7 +44,7 @@ public:
 	virtual void Slot014() = 0;  // [14] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot015() = 0;  // [15] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot016() = 0;  // [16] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual bool Slot017(const int32_t *a) = 0;
+	virtual bool AutoSize(const int32_t *a) = 0;
 	virtual void Slot018() = 0;  // [18] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot019() = 0;  // [19] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 };
@@ -81,7 +81,7 @@ public:
 	virtual void Slot014();  // [14] 009CD40F
 	virtual void Slot015();  // [15] 009CD492
 	virtual void Slot016();  // [16] 009CD563
-	virtual bool Slot017(const int32_t *a);
+	virtual bool AutoSize(const int32_t *a);
 	virtual void Slot018();  // [18] 009CD6E0
 	virtual void Slot019();  // [19] 009CD6EC
 protected:
@@ -90,7 +90,7 @@ protected:
 };
 
 #pragma code_seg(".text$009CD7B6")
-bool cWinB152::Slot017(const int32_t *a)
+bool cWinB152::AutoSize(const int32_t *a)
 {
 	if (b0DC)
 	{

@@ -90,7 +90,7 @@ cISvc913C72f70 *RZGetSvc913C72f70();   // 0x00913C72
 bool cGZWinListBox::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 {
     int32_t idx = Slot34(x, z, true);
-    if (IsMouseCaptured())
+    if (GZAmCapturing())
     {
         if (!IsPointInWindowWindowCoordinates(x, z))
         {
@@ -112,14 +112,14 @@ bool cGZWinListBox::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
                 m.data3 = flags;
                 bool r = win->DoMessage(m);
                 b161 = RZGetWinMgr()->GZGetCapture() == win;
-                CaptureMouse();
+                GZSetCapture();
                 return r;
             }
         }
         Ext15(idx);
         return true;
     }
-    CaptureMouse();
+    GZSetCapture();
     if (!(idx >= GetCount() || idx == GetSelection()))
         SelectItem(idx, true);
     if (unk120 == idx)

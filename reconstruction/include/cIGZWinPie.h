@@ -22,7 +22,7 @@ public:
 	virtual void SetObject70(cIGZUnknown *obj) = 0;   // 11
 	virtual void SetRect08(const cRZRect *rect) = 0;   // 12
 	virtual void GetRect08(cRZRect *rect) = 0;   // 13
-	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 14
+	virtual void CompleteRedraw(cIGZPieCanvas *win) = 0;   // 14
 	virtual void SetFloat84(int32_t i, float v) = 0;   // 15
 	virtual void SetFloat8C(int32_t i, float v) = 0;   // 16
 	virtual void SetInt0C4(int32_t i, int32_t v) = 0;   // 17
@@ -61,7 +61,7 @@ public:
 	virtual cPieShape *Slot50() = 0;   // 50
 	virtual cPieShape *Slot51() = 0;   // 51
 	virtual cPieShape *Slot52() = 0;   // 52
-	virtual cPieShape *Slot53() = 0;   // 53
+	virtual cPieShape *AddMiscGraphPicture() = 0;   // 53
 	virtual cGZWin *Slot54() = 0;   // 54
 };
 

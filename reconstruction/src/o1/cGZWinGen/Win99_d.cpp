@@ -7,7 +7,7 @@ bool cGZWinGen::GZOnMouseDownL(int32_t x, int32_t y, uint32_t)
 	sizeMode = calc_size_mode(x, y);
 	if (sizeMode)
 	{
-		if (CaptureMouse())
+		if (GZSetCapture())
 		{
 			unknownA0 = x;   // the start of the drag, 0x0099A3A7 measures from here
 			unknownA4 = y;

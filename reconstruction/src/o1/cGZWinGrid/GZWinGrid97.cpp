@@ -211,13 +211,13 @@ void cGZWinGrid::SetFlags(int32_t newFlags)
 		{
 			if (flags & 0x40000)
 			{
-				if (!IsMouseCaptured())
-					CaptureMouse();
+				if (!GZAmCapturing())
+					GZSetCapture();
 			}
 			else
 			{
-				if (IsMouseCaptured())
-					ReleaseMouse();
+				if (GZAmCapturing())
+					GZReleaseCapture();
 			}
 		}
 	}

@@ -6,7 +6,7 @@
 #pragma code_seg(".text$009A7826")
 bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 {
-	if (IsMouseCaptured() && IsFlagSet(0x40000))
+	if (GZAmCapturing() && IsFlagSet(0x40000))
 	{
 		if (!IsPointInWindowWindowCoordinates(x, z))
 			return true;
@@ -26,7 +26,7 @@ bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 				msgV.data2 = pz;
 				msgV.data3 = mouseFlags;
 				bool result = bar->DoMessage(msgV);
-				CaptureMouse();
+				GZSetCapture();
 				return result;
 			}
 		}
@@ -45,7 +45,7 @@ bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 				msg.data2 = pz;
 				msg.data3 = mouseFlags;
 				bool result = bar->DoMessage(msg);
-				CaptureMouse();
+				GZSetCapture();
 				return result;
 			}
 		}

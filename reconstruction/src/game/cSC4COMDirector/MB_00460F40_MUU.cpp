@@ -204,7 +204,7 @@ cIGZUnknown *Create92EBB7();  // 0x0092EBB7
 cRZCOMDllDirector *GetCOMDirector43CAC0B9();  // 0x0090ADE3
 cRZCOMDllDirector *GetCOMDirector5AA40BD3();  // 0x00896012
 cRZCOMDllDirector *GetCOMDirector9A3559B0();  // 0x0094B053
-cRZCOMDllDirector *GetCOMDirectorA41740D1();  // 0x00998E48
+cRZCOMDllDirector *GetGZWinCOMDllDirector();  // 0x00998E48
 cRZCOMDllDirector *GetCOMDirectorA431A334();  // 0x00975037
 cRZCOMDllDirector *GetCOMDirectorFA2E78C2();  // 0x009444CF
 cRZCOMDllDirector *GetDirector466400();  // 0x00466400
@@ -429,7 +429,7 @@ cSC4COMDirector::cSC4COMDirector()
 		director = GetCOMDirectorA431A334();
 		framework->AddDirector(director);
 		director->OnStart(com);
-		director = GetCOMDirectorA41740D1();
+		director = GetGZWinCOMDllDirector();
 		framework->AddDirector(director);
 		director = GetCOMDirector43CAC0B9();
 		framework->AddDirector(director);

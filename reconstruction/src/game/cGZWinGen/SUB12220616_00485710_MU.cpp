@@ -4,7 +4,7 @@
 #pragma code_seg(".text$00485710")
 bool cSC4WinLotConfigurationEditor::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 {
-	if (!IsMouseCaptured())
+	if (!GZAmCapturing())
 	{
 		dragging = false;
 		bool shift = (modifiers & 1) != 0;

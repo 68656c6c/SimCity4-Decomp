@@ -36,7 +36,7 @@ public:
 	virtual float S04();
 	virtual void ClearItems();
 	virtual bool AddItem(const cIGZString &text, cIGZIcon *icon);
-	virtual bool SetSel(int32_t idx, bool notify);
+	virtual bool SetSelection(int32_t idx, bool notify);
 	virtual void S08();
 	virtual bool Layout();
 	virtual bool Relayout();
@@ -77,10 +77,10 @@ public:
 	virtual void SetI16C(int32_t v);
 	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b);
 	virtual int32_t S47(int32_t a, int32_t b, int32_t c, int32_t d);
-	virtual void S48(int32_t a, int32_t b, int32_t c, int32_t d);
+	virtual void PopupBegin(int32_t a, int32_t b, int32_t c, int32_t d);
 	virtual int32_t S49();
 	virtual void S50();
-	virtual void S51(int32_t a, int32_t b, int32_t c, int32_t d);
+	virtual void BeginPopupWindow(int32_t a, int32_t b, int32_t c, int32_t d);
 	virtual void S52();
 	virtual void SetSizes(int32_t a, int32_t b);
 	virtual void SendNotify(int32_t arg);
@@ -115,7 +115,7 @@ bool cGZWinPieMenu_009D436D::GZOnMouseMove(int32_t x, int32_t z, uint32_t modifi
             int32_t mouseX = 0;
             int32_t mouseZ = 0;
             winMgr->GetCursorScreenPosition(mouseX, mouseZ);
-            // same steps as in S51 (009D4C69): the local position is moved, then taken over
+            // same steps as in BeginPopupWindow (009D4C69): the local position is moved, then taken over
             mouseX -= i138;
             mouseZ -= i13C;
             x = mouseX;
@@ -124,12 +124,12 @@ bool cGZWinPieMenu_009D436D::GZOnMouseMove(int32_t x, int32_t z, uint32_t modifi
         int32_t old = sel;
         sel = HitTest(x, z);
         if (sel != old)
-            SetSel(sel, false);
+            SetSelection(sel, false);
 
         if (i174 && i170 && sel == -1)
         {
             if ((float)(uint32_t)i170 < f160)
-                SetSel(-1, true);
+                SetSelection(-1, true);
         }
         if (notificationTarget)
             SendMsg(notificationTarget, 3, 0x1AAD67D4, (uint32_t)this, 0);

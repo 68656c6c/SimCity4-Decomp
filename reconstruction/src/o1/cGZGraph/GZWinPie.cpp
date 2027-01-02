@@ -32,22 +32,22 @@ bool cGZGraph::GZPaint()
 #pragma code_seg(".text$009B1EB0")
 bool cGZGraph::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 {
-	CaptureMouse();
+	GZSetCapture();
 	return true;
 }
 
 #pragma code_seg(".text$009B1EBA")
 bool cGZGraph::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
-		ReleaseMouse();
+	if (GZAmCapturing())
+		GZReleaseCapture();
 	return true;
 }
 
 #pragma code_seg(".text$009B1ED3")
 bool cGZGraph::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 		IsPointInWindowWindowCoordinates(x, z);
 	return true;
 }

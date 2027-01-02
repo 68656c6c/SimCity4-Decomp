@@ -99,7 +99,7 @@ struct cIW
 #define ME ((cIW *)this)
 struct WinN
 { char pad_0x0[0x10c]; int f_0x10c; 
-	bool f99B285();
+	bool place_controls();
 	bool f99C026();
 	bool f99C498();
 	void B0eb();   // 0x0099B0EB
@@ -108,7 +108,7 @@ struct WinN
 #define LAYOUT_CHILD(F) 	{ 		cIW *p = FLD(cIW *, F); 		if (p) 			esi = p->Child(); 		if (esi && esi->Visible(1)) 		{ 			esi->Move(h - esi->Height(), (ME->Width() - esi->Width()) / 2); 			esi->SetFlag(0x800, 1); 			ME->Attach(esi); 			esi->SetFlag(0x800, 0); 			h = esi->Fit(); 			esi = 0; 		} 	}
 
 #pragma code_seg(".text$0099B285")
-bool WinN::f99B285()
+bool WinN::place_controls()
 {
 	int h = ME->Height() - 4;
 	cIW *esi = 0;

@@ -197,7 +197,7 @@ bool cGZWinSpinner::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
 	repeatDelay = 0x190;
 	if (hoverButton == kMouseElsewhere)
-		ReleaseMouse();
+		GZReleaseCapture();
 	pressedButton = 0;
 	InvalidateSelfAndParents();
 	return true;
@@ -392,9 +392,9 @@ bool cGZWinSpinner::GZOnMouseMove(int32_t x, int32_t y, uint32_t flags)
 	else if (old != hoverButton)
 	{
 		if (hoverButton == kMouseElsewhere)
-			ReleaseMouse();
+			GZReleaseCapture();
 		else
-			CaptureMouse();
+			GZSetCapture();
 		InvalidateSelfAndParents();
 	}
 	return true;

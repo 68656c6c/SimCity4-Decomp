@@ -250,7 +250,7 @@ void cGZWinListBox::SetAlpha(float value)
 #pragma code_seg(".text$009C8BB0")
 bool cGZWinListBox::Ext1(int32_t arg)
 {
-	if (!IsMouseCaptured())
+	if (!GZAmCapturing())
 		ScrollToFirstLetter(arg);
 	return false;
 }

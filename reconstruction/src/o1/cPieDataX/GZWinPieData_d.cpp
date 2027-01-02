@@ -78,7 +78,7 @@ class cPieDataCText
 {
 public:
 	virtual void S0();
-	void DrawChar(int32_t dc, const cRZPoint *pt, uint32_t idx);   // 0x009B5715
+	void DrawSymbol(int32_t dc, const cRZPoint *pt, uint32_t idx);   // 0x009B5715
 	uint8_t pad04[0x10];
 	std::vector<cPieElem36> elems;   // +0x14
 	cPieTextObj *text;   // +0x20
@@ -266,7 +266,7 @@ bool cPieWinHit::DoHitTest(const cRZPoint *pt, int32_t *outId)
 }
 
 #pragma code_seg(".text$009B5715")
-void cPieDataCText::DrawChar(int32_t dc, const cRZPoint *pt, uint32_t idx)
+void cPieDataCText::DrawSymbol(int32_t dc, const cRZPoint *pt, uint32_t idx)
 {
 	if (idx < elems.size() && text)
 	{

@@ -1,6 +1,6 @@
 // flags: o1
 // Loose members of the cGZWinPie family (names inferred): angle/point helpers
-// of the interface at +0x22C, derived getters, SetRect08 of the 0xADEDE0 class.
+// of the interface at +0x22C, derived getters, SetGraphArea of the 0xADEDE0 class.
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZRect.h"

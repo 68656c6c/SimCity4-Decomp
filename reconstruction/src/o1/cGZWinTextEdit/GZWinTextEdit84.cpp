@@ -208,7 +208,7 @@ public:
 	virtual void if87();
 	virtual void if88();
 	virtual void if89();
-	bool AddUndoInsertion(const cTESel *sel, uint32_t pos, uint32_t unused, uint32_t len, const char *text, uint32_t textLen);   // 0x009C068D
+	bool AddUndoRecordForTextInsertion(const cTESel *sel, uint32_t pos, uint32_t unused, uint32_t len, const char *text, uint32_t textLen);   // 0x009C068D
 	bool AddUndoDeletion(const cTESel *sel, uint32_t pos, const char *text, uint32_t len);   // 0x009C075F
 	bool InsertText(const cMsgStr *text);   // 0x009C07E1
 	void Fn9BF98B();   // 0x009BF98B
@@ -297,7 +297,7 @@ cTEElem *cTEVec::erase(cTEElem *first, cTEElem *last)
 
 
 #pragma code_seg(".text$009C068D")
-bool cGZWinTextEdit::AddUndoInsertion(const cTESel *selIn, uint32_t pos, uint32_t unused, uint32_t len, const char *txt, uint32_t txtLen)
+bool cGZWinTextEdit::AddUndoRecordForTextInsertion(const cTESel *selIn, uint32_t pos, uint32_t unused, uint32_t len, const char *txt, uint32_t txtLen)
 {
 	if (editFlags & 0x100)
 	{
@@ -382,7 +382,7 @@ bool cGZWinTextEdit::GZOnCharacter(uint8_t ch)
 			cTETmpStr tmp(ch, 1);
 			textC = tmp;
 		}
-		if (!IsMouseCaptured())
+		if (!GZAmCapturing())
 			InsertText(&textC);
 	}
 	textC.erase(0, (uint32_t)-1);

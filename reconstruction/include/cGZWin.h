@@ -202,9 +202,9 @@ public:
 	void SetMemberA0(uint32_t a, uint32_t b);   // 0x0099BDA4
 	cIGZWin *SetFocus();   // 0x0099BDE4, cIGZWinMgr::GZSetFocus
 	cIGZWin *GetFocus();   // 0x0099BDF3, cIGZWinMgr::GZGetFocus
-	bool CaptureMouse();   // 0x0099BDFE, cIGZWinMgr::GZSetCapture; our name, perhaps GZSetCapture
-	bool IsMouseCaptured();   // 0x0099BE0A, is it this window that cIGZWinMgr::GZGetCapture returns; our name, perhaps GZAmCapturing
-	bool ReleaseMouse();   // 0x0099BE1E, cIGZWinMgr::GZReleaseCapture; our name, perhaps GZReleaseCapture
+	bool GZSetCapture();   // 0x0099BDFE, cIGZWinMgr::GZSetCapture
+	bool GZAmCapturing();     // 0x0099BE0A, is it this window that cIGZWinMgr::GZGetCapture returns
+	bool GZReleaseCapture();   // 0x0099BE1E, cIGZWinMgr::GZReleaseCapture
 	bool IsWindowValid(cIGZWin *win);   // 0x0099BE32
 	cIGZCursorManager *GetCursorManager();   // 0x0099BF14
 	void unlock_child_list_read(cGZWinChildList *list);   // 0x0099D3D2

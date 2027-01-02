@@ -553,7 +553,7 @@ bool cGZWinLineInput::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 		}
 		return result;
 	}
-	if (CaptureMouse())
+	if (GZSetCapture())
 	{
 		int32_t pos;
 		if (flags & 1)
@@ -577,9 +577,9 @@ bool cGZWinLineInput::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 #pragma code_seg(".text$009C641D")
 bool cGZWinLineInput::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		selEnd = FindTextIndexFromCursorLocation(x);
 	}
 	return true;
@@ -588,7 +588,7 @@ bool cGZWinLineInput::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 #pragma code_seg(".text$009C6447")
 bool cGZWinLineInput::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
-	if (IsMouseCaptured())
+	if (GZAmCapturing())
 	{
 		int32_t pos = FindTextIndexFromCursorLocation(x);
 		if (selEnd != pos)

@@ -15,7 +15,7 @@ class cIGZWinSlider;
 bool F126TextCmp_009D34A7(cLIText *a, cLIText *b);   // 0x009D1708 (in f126_a.cpp)
 
 #pragma code_seg(".text$009D34A7")
-int32_t cGZWinF2::AddSlotObj(cIGZBuffer *obj, const cRZRect *r)
+int32_t cGZWinF2::AddImage(cIGZBuffer *obj, const cRZRect *r)
 {
 	if (obj)
 	{

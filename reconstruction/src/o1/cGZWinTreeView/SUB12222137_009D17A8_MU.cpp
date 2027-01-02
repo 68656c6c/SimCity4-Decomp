@@ -1,5 +1,5 @@
 // flags: o1
-// cGZWinTreeView_009D17A8::DrawItem: draws one tree item (connecting lines, expander box, cell)
+// cGZWinTreeView_009D17A8::DrawNode: draws one tree item (connecting lines, expander box, cell)
 // and then its visible children. `levels` holds one bit per depth: whether an ancestor on
 // that level has more siblings below, so that its vertical line goes on.
 #include <stddef.h>
@@ -25,7 +25,7 @@ bool DrawRectOutline_009D17A8(cIGZLineSurface_009D17A8 *target, const cRZRect *r
 class cGZWinTreeView_009D17A8 : public cGZWinF2
 {
 public:
-	void DrawItem(cItemF2 *item, uint32_t *row, uint32_t depth, std::vector<bool> *levels, bool isLast);   // 0x009D17A8
+	void DrawNode(cItemF2 *item, uint32_t *row, uint32_t depth, std::vector<bool> *levels, bool isLast);   // 0x009D17A8
 
 private:
 	cIGZLineSurface_009D17A8 *Surface_009D17A8() { return static_cast<cIGZLineSurface_009D17A8 *>(surf); }
@@ -42,7 +42,7 @@ enum
 };
 
 #pragma code_seg(".text$009D17A8")
-void cGZWinTreeView_009D17A8::DrawItem(cItemF2 *item, uint32_t *row, uint32_t depth, std::vector<bool> *levels, bool isLast)
+void cGZWinTreeView_009D17A8::DrawNode(cItemF2 *item, uint32_t *row, uint32_t depth, std::vector<bool> *levels, bool isLast)
 {
 	if (item == NULL)
 		return;
@@ -78,12 +78,12 @@ void cGZWinTreeView_009D17A8::DrawItem(cItemF2 *item, uint32_t *row, uint32_t de
 				if (remaining == 1)
 				{
 					levels->push_back(false);
-					DrawItem(*it, row, depth, levels, true);
+					DrawNode(*it, row, depth, levels, true);
 				}
 				else
 				{
 					levels->push_back(true);
-					DrawItem(*it, row, depth, levels, false);
+					DrawNode(*it, row, depth, levels, false);
 				}
 				levels->pop_back();
 			}
@@ -202,12 +202,12 @@ void cGZWinTreeView_009D17A8::DrawItem(cItemF2 *item, uint32_t *row, uint32_t de
 			if (remaining == 1)
 			{
 				levels->push_back(false);
-				DrawItem(*it, row, depth, levels, true);
+				DrawNode(*it, row, depth, levels, true);
 			}
 			else
 			{
 				levels->push_back(true);
-				DrawItem(*it, row, depth, levels, false);
+				DrawNode(*it, row, depth, levels, false);
 			}
 			levels->pop_back();
 		}

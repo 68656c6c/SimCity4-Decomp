@@ -10,7 +10,7 @@ bool cSC4View3DWin::RemoveCurrentViewInputControl(bool suppressPreviousControlRe
 	cRZAutoRefCount<cISC4ViewInputControl> control(GetCurrentViewInputControl());
 	if (control)
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		inputControls.pop_back();
 		control->Deactivate();
 		control->Shutdown();

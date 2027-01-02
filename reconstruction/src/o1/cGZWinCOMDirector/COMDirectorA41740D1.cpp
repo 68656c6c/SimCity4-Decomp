@@ -236,7 +236,7 @@ bool cCOMDirectorA41740D1::OnStart(cIGZCOM *com)
 }
 
 #pragma code_seg(".text$00998E48")
-cRZCOMDllDirector *GetCOMDirectorA41740D1()
+cRZCOMDllDirector *GetGZWinCOMDllDirector()
 {
 	static cCOMDirectorA41740D1 sDirector;
 	return &sDirector;

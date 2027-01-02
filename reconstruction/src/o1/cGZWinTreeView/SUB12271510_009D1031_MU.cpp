@@ -44,7 +44,7 @@ public:
 	virtual void SetInt180(int32_t v) = 0;
 	virtual int32_t GetInt180() = 0;
 	virtual bool SetSlotObj(int32_t index, cIGZBuffer *obj, const cRZRect *rect) = 0;   // slot 19
-	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect) = 0;   // slot 20
+	virtual int32_t AddImage(cIGZBuffer *obj, const cRZRect *rect) = 0;     // slot 20
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r) = 0;   // slot 21
 	virtual void ClearExtraObjs() = 0;   // slot 22
 	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;    // slot 24
@@ -69,7 +69,7 @@ public:
 	virtual int32_t GetItemField2(int32_t id, int32_t which) = 0;
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v) = 0;   // slot 43
 	virtual bool GetItemFlag44(int32_t id) = 0;
-	virtual bool SetItemFlag44(int32_t id, bool v) = 0;
+	virtual bool SetNodeExpanded(int32_t id, bool v) = 0;
 	virtual bool GetNodeVisible_009D1031(int32_t id) = 0;
 	virtual bool SetNodeVisible_009D1031(int32_t id) = 0;
 	virtual int32_t GetItemInt88(int32_t id) = 0;
@@ -109,7 +109,7 @@ public:
 	virtual void SetInt180(int32_t v);
 	virtual int32_t GetInt180();
 	virtual bool SetSlotObj(int32_t index, cIGZBuffer *obj, const cRZRect *rect);
-	virtual int32_t AddSlotObj(cIGZBuffer *obj, const cRZRect *rect);
+	virtual int32_t AddImage(cIGZBuffer *obj, const cRZRect *rect);
 	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r);
 	virtual void ClearExtraObjs();
 	virtual int32_t InsertNode(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
@@ -134,7 +134,7 @@ public:
 	virtual int32_t GetItemField2(int32_t id, int32_t which);
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v);
 	virtual bool GetItemFlag44(int32_t id);
-	virtual bool SetItemFlag44(int32_t id, bool v);
+	virtual bool SetNodeExpanded(int32_t id, bool v);
 	virtual bool GetNodeVisible_009D1031(int32_t id);
 	virtual bool SetNodeVisible_009D1031(int32_t id);
 	virtual int32_t GetItemInt88(int32_t id);
@@ -178,7 +178,7 @@ public:
 	void SyncBars();    // 0x009D049B
 	void EnsureRoot();   // 0x009D3312
 	void InternalInit();   // 0x009D3956
-	void Setup0888();   // 0x009D0888
+	void InitializeImageList();   // 0x009D0888
 	void UnlinkItem(cItemF2 *item);   // 0x009D1735
 	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
 

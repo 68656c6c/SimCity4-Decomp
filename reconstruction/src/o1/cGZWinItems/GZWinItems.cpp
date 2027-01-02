@@ -175,22 +175,22 @@ bool cGZWinItems::QueryInterface(uint32_t iid, void **outPtr)
 #pragma code_seg(".text$009D44BB")
 int32_t cGZWinItems::S47(int32_t a, int32_t b, int32_t c, int32_t d)
 {
-	S48(a, b, c, d);
+	PopupBegin(a, b, c, d);
 	int32_t r = S49();
 	S50();
 	return r;
 }
 
 #pragma code_seg(".text$009D44F4")
-void cGZWinItems::S48(int32_t a, int32_t b, int32_t c, int32_t d)
+void cGZWinItems::PopupBegin(int32_t a, int32_t b, int32_t c, int32_t d)
 {
 	b184 = false;
 	cIGZWin *w = winMgr->GZGetCapture();
 	if (w)
 		winMgr->GZReleaseCapture(w);
-	CaptureMouse();
-	S51(a, b, c, d);
-	SetSel(sel, false);
+	GZSetCapture();
+	BeginPopupWindow(a, b, c, d);
+	SetSelection(sel, false);
 }
 
 #pragma code_seg(".text$009D454E")
@@ -335,17 +335,17 @@ bool cGZWinItems::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 			if (b150 || !(f160 > (float)i15C))
 				b14A = true;
 			else
-				SetSel(sel, true);
+				SetSelection(sel, true);
 		}
 		else
-			SetSel(sel, true);
+			SetSelection(sel, true);
 	}
 	b150 = false;
 	return true;
 }
 
 #pragma code_seg(".text$009D4988")
-bool cGZWinItems::SetSel(int32_t idx, bool notify)
+bool cGZWinItems::SetSelection(int32_t idx, bool notify)
 {
 	if (idx != -1 && !(idx >= 0 && idx < (int32_t)Items().size()))
 	{

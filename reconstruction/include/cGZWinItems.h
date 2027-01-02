@@ -50,7 +50,7 @@ public:
 	virtual float S04() = 0;
 	virtual void ClearItems() = 0;
 	virtual bool AddItem(const cIGZString &text, cIGZIcon *icon) = 0;
-	virtual bool SetSel(int32_t idx, bool notify) = 0;
+	virtual bool SetSelection(int32_t idx, bool notify) = 0;
 	virtual void S08() = 0;
 	virtual bool Layout() = 0;
 	virtual bool Relayout() = 0;
@@ -91,10 +91,10 @@ public:
 	virtual void SetI16C(int32_t v) = 0;
 	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b) = 0;
 	virtual int32_t S47(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
-	virtual void S48(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
+	virtual void PopupBegin(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
 	virtual int32_t S49() = 0;
 	virtual void S50() = 0;
-	virtual void S51(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
+	virtual void BeginPopupWindow(int32_t a, int32_t b, int32_t c, int32_t d) = 0;
 	virtual void S52() = 0;
 	virtual void SetSizes(int32_t a, int32_t b) = 0;
 	virtual void SendNotify(int32_t arg) = 0;
@@ -158,7 +158,7 @@ public:
 	virtual float S04();
 	virtual void ClearItems();
 	virtual bool AddItem(const cIGZString &text, cIGZIcon *icon);
-	virtual bool SetSel(int32_t idx, bool notify);
+	virtual bool SetSelection(int32_t idx, bool notify);
 	virtual void S08();
 	virtual bool Layout();
 	virtual bool Relayout();
@@ -199,10 +199,10 @@ public:
 	virtual void SetI16C(int32_t v);
 	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b);
 	virtual int32_t S47(int32_t a, int32_t b, int32_t c, int32_t d);
-	virtual void S48(int32_t a, int32_t b, int32_t c, int32_t d);
+	virtual void PopupBegin(int32_t a, int32_t b, int32_t c, int32_t d);
 	virtual int32_t S49();
 	virtual void S50();
-	virtual void S51(int32_t a, int32_t b, int32_t c, int32_t d);
+	virtual void BeginPopupWindow(int32_t a, int32_t b, int32_t c, int32_t d);
 	virtual void S52();
 	virtual void SetSizes(int32_t a, int32_t b);
 	virtual void SendNotify(int32_t arg);

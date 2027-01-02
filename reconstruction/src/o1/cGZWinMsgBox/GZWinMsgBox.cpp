@@ -65,7 +65,7 @@ bool cGZWinMsgBox::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 {
 	SetMemberA0(x, z);
 	SetFlag(0x400, true);
-	CaptureMouse();
+	GZSetCapture();
 	return true;
 }
 
@@ -74,7 +74,7 @@ bool cGZWinMsgBox::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
 	if (GetFlag(0x400))
 	{
-		ReleaseMouse();
+		GZReleaseCapture();
 		SetFlag(0x400, false);
 		return true;
 	}

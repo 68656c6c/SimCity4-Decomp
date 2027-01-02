@@ -13,7 +13,7 @@
 #pragma code_seg()
 
 #pragma code_seg(".text$009D4C69")
-void cGZWinItems::S51(int32_t x, int32_t z, int32_t flag, int32_t param)
+void cGZWinItems::BeginPopupWindow(int32_t x, int32_t z, int32_t flag, int32_t param)
 {
 	i128 = x;
 	i12C = z;
