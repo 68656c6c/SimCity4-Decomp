@@ -12,18 +12,12 @@
 #include "cISC4LotManager.h"
 #include "cISC4FlammabilitySimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4AdvisorSystem.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970); with the
 // form of the shared header the registers of both station loops change.
 
 cIGZCOM *GZCOM();                                    // 0x90DDF1
-class cISC4GlobalVariables_00416030
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030();
-	virtual void SetGlobal(const char *name, double value);   // +0x34
-	virtual void SetLocal(const char *name, double value, cISC4AdviceSubject *context);   // +0x38
-};
 class cISC4DepartmentBudget
 {
 public:
@@ -66,7 +60,7 @@ public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030(); virtual void vfn_0x48_00416030(); virtual void vfn_0x4c_00416030(); virtual void vfn_0x50_00416030(); virtual void vfn_0x54_00416030(); virtual void vfn_0x58_00416030(); virtual void vfn_0x5c_00416030(); virtual void vfn_0x60_00416030(); virtual void vfn_0x64_00416030(); virtual void vfn_0x68_00416030(); virtual void vfn_0x6c_00416030(); virtual void vfn_0x70_00416030(); virtual void vfn_0x74_00416030(); virtual void vfn_0x78_00416030(); virtual void vfn_0x7c_00416030(); virtual void vfn_0x80_00416030(); virtual void vfn_0x84_00416030(); virtual void vfn_0x88_00416030(); virtual void vfn_0x8c_00416030(); virtual void vfn_0x90_00416030(); virtual void vfn_0x94_00416030(); virtual void vfn_0x98_00416030(); virtual void vfn_0x9c_00416030(); virtual void vfn_0xa0_00416030(); virtual void vfn_0xa4_00416030(); virtual void vfn_0xa8_00416030(); virtual void vfn_0xac_00416030(); virtual void vfn_0xb0_00416030(); virtual void vfn_0xb4_00416030(); virtual void vfn_0xb8_00416030(); virtual void vfn_0xbc_00416030();
 	virtual void ReleaseOccupantList(OccupantList_00416030 &occupants);   // +0xc0
 };
-extern cISC4GlobalVariables_00416030 *gGlobalVariables_00416030;        // 0xB207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;        // 0xB207C0
 extern cISC4LotManager *gLotManager_00416030;                  // 0xB43D08
 extern cISC4OccupantManager_00416030 *gOccupantManager_00416030;        // 0xB43D0C
 extern cISC4BudgetSimulator *gBudgetSimulator_00416030;        // 0xB43D64
@@ -84,15 +78,15 @@ public:
 void cSC4AdvisorSafety_00416030::update_occupant_variables()
 {
 	cISC4OccupantManager_00416030 *occupantManager = gOccupantManager_00416030;
-	cISC4GlobalVariables_00416030 *variables = gGlobalVariables_00416030;
+	cISC4AdvisorSystem *variables = gAdvisorSystem;
 	cRZAutoRefCount<cIGZUnknown> object;
 	cRZAutoRefCount<cISC4AdviceSubject> context;
 
-	variables->SetGlobal("g_fire_funding_p", gBudgetSimulator_00416030->GetDepartmentBudget(0x28f55a9f)->GetFundingPercentage() * 100.0f);
-	variables->SetGlobal("g_fire_station_count", gFireProtectionSimulator_00416030->GetFireStationCount());
-	variables->SetGlobal("ga_flammability", gFlammabilitySimulator_00416030->GetAverageFlammability());
-	variables->SetGlobal("ga_fire_coverage", gFireProtectionSimulator_00416030->GetAverageCoverage());
-	variables->SetGlobal("g_fire_coverage_p", gFireProtectionSimulator_00416030->GetPercentCoverage() * 100.0f);
+	variables->SetGlobalValue("g_fire_funding_p", gBudgetSimulator_00416030->GetDepartmentBudget(0x28f55a9f)->GetFundingPercentage() * 100.0f);
+	variables->SetGlobalValue("g_fire_station_count", gFireProtectionSimulator_00416030->GetFireStationCount());
+	variables->SetGlobalValue("ga_flammability", gFlammabilitySimulator_00416030->GetAverageFlammability());
+	variables->SetGlobalValue("ga_fire_coverage", gFireProtectionSimulator_00416030->GetAverageCoverage());
+	variables->SetGlobalValue("g_fire_coverage_p", gFireProtectionSimulator_00416030->GetPercentCoverage() * 100.0f);
 
 	OccupantList_00416030 fireStations;
 	cISC4FireProtectionSimulator_00416030 *fireSimulator = gFireProtectionSimulator_00416030;
@@ -130,7 +124,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, context.AsPPVoid());
 			context->SetObject(object);
 		}
-		variables->SetLocal("l_fire_funding_p", lowestFunding * 100.0f, context);
+		variables->SetLocalValue("l_fire_funding_p", lowestFunding * 100.0f, context);
 		context = 0;
 		if (withoutRoad)
 		{
@@ -138,14 +132,14 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, context.AsPPVoid());
 			context->SetObject(object);
 		}
-		variables->SetLocal("l_fire_station_no_roads", withoutRoad != 0, context);
+		variables->SetLocalValue("l_fire_station_no_roads", withoutRoad != 0, context);
 	}
-	variables->SetGlobal("g_police_funding_p", gBudgetSimulator_00416030->GetDepartmentBudget(0xa2963983)->GetFundingPercentage() * 100.0f);
-	variables->SetGlobal("g_jail_capacity", gPoliceSimulator_00416030->GetJailCapacity());
-	variables->SetGlobal("g_police_station_count", gPoliceSimulator_00416030->GetPoliceStationCount());
-	variables->SetGlobal("g_jail_count", gPoliceSimulator_00416030->GetJailCount());
-	variables->SetGlobal("ga_police_coverage", gPoliceSimulator_00416030->GetAverageCoverage());
-	variables->SetGlobal("g_police_coverage_p", gPoliceSimulator_00416030->GetPercentCoverage() * 100.0f);
+	variables->SetGlobalValue("g_police_funding_p", gBudgetSimulator_00416030->GetDepartmentBudget(0xa2963983)->GetFundingPercentage() * 100.0f);
+	variables->SetGlobalValue("g_jail_capacity", gPoliceSimulator_00416030->GetJailCapacity());
+	variables->SetGlobalValue("g_police_station_count", gPoliceSimulator_00416030->GetPoliceStationCount());
+	variables->SetGlobalValue("g_jail_count", gPoliceSimulator_00416030->GetJailCount());
+	variables->SetGlobalValue("ga_police_coverage", gPoliceSimulator_00416030->GetAverageCoverage());
+	variables->SetGlobalValue("g_police_coverage_p", gPoliceSimulator_00416030->GetPercentCoverage() * 100.0f);
 
 	OccupantList_00416030 policeStations;
 	cISC4PoliceSimulator_00416030 *policeSimulator = gPoliceSimulator_00416030;
@@ -183,7 +177,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, context.AsPPVoid());
 			context->SetObject(object);
 		}
-		variables->SetLocal("l_police_funding_p", lowestFunding * 100.0f, context);
+		variables->SetLocalValue("l_police_funding_p", lowestFunding * 100.0f, context);
 		context = 0;
 		if (withoutRoad)
 		{
@@ -191,7 +185,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, context.AsPPVoid());
 			context->SetObject(object);
 		}
-		variables->SetLocal("l_police_no_roads", withoutRoad != 0, context);
+		variables->SetLocalValue("l_police_no_roads", withoutRoad != 0, context);
 	}
 }
 #pragma code_seg()

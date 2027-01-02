@@ -1,249 +1,167 @@
-#define SC4_MODEL_RZSTRING_INLINE_CTOR
-#define SC4_MODEL_RZSTRING_NV
-#include "models/RZString.h"
-#include <map>
+#include "cRZString.h"
 #include "cIGZCOM.h"
-#include "cISCLua.h"
-#include "cISC4Advisor.h"
+#include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
+#include "cSC4AdvisorSystem.h"
 
+// Reads one row of a script table.
 class cTablePropertyReader
 {
 public:
-    // codegen-only: body of the integrated constructor 0x4084E0 visible (out of line) so cl knows
-    // the reader does not escape and may keep mLua in a register; not byte-verified here
-    __declspec(noinline) cTablePropertyReader(cISCLua *lua, const char *table, int row)
-        : mTop(lua->GetTop()), mRow(row), mLua(lua), mValid(false)
-    {
-        lua->GetGlobal(table);
-        int count = lua->GetN(-1);
-        mValid = mRow <= count && mRow >= 0;
-        if (mValid && row)
-        {
-            lua->PushNumber((double)row);
-            lua->GetTable(-2);
-            mValid = lua->IsTable(-1);
-        }
-    }
-    uint32_t GetNumber(const char *field)
-    {
-        mLua->PushString(field);
-        mLua->GetTable(-2);
-        uint32_t value = mLua->ToSint32(-1);
-        mLua->Pop(1);
-        return value;
-    }
-    int mTop;
-    int mRow;
-    cISCLua *mLua;
-    bool mValid;
-    cRZString mName;
-};
-
-
-
-template <class T> class cRZAdvisorRef
-{
-public:
-    cRZAdvisorRef() : mObj(0) {}
-    ~cRZAdvisorRef() { if (mObj) mObj->Release(); }
-    cRZAdvisorRef &operator=(const cRZAdvisorRef &other);
-    inline void **AsPPVoid()
-    {
-        if (mObj) { T *old = mObj; mObj = 0; old->Release(); }
-        return (void **)&mObj;
-    }
-    T *operator->() const { return mObj; }
-    operator T *() const { return mObj; }
-    T *mObj;
+	// The constructor is 0x004084E0. Its body stands here, not expanded, so that cl knows the reader does not escape and may keep mLua in a
+	// register.
+	__declspec(noinline) cTablePropertyReader(cISCLua *lua, const char *tableName, int row)
+		: mTop(lua->GetTop()), mRow(row), mLua(lua), mValid(false)
+	{
+		lua->GetGlobal(tableName);
+		int count = lua->GetN(-1);
+		mValid = mRow <= count && mRow >= 0;
+		if (mValid && row) {
+			lua->PushNumber((double)row);
+			lua->GetTable(-2);
+			mValid = lua->IsTable(-1);
+		}
+	}
+	uint32_t GetNumber(const char *field)
+	{
+		mLua->PushString(field);
+		mLua->GetTable(-2);
+		uint32_t value = mLua->ToSint32(-1);
+		mLua->Pop(1);
+		return value;
+	}
+	int mTop;
+	int mRow;
+	cISCLua *mLua;
+	bool mValid;
+	cRZString mName;
 };
 
 cIGZCOM *GZCOM();
+extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
+extern const char *DAT_00b07d08;             // name of the script table that lists the advisors
 
-typedef std::map<long, cRZAdvisorRef<cISC4Advisor> > tAdvisorMap;
-
-extern const char *DAT_00b07d08;
-
-struct G142Msg_00418A80 {
-    virtual void v0();
-    virtual void AddRef();
-    virtual void Release();
-    virtual void v0c();
-    virtual void v10();
-    virtual void SetType(unsigned t);
-    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
-    virtual void v80();
-    virtual void SetB(void *p);
-    G142Msg_00418A80 *Ctor_009134d6();
-};
-struct G142Srv_00418A80 {
-    virtual void v0(); virtual void v4(); virtual void v8();
-    virtual void Send(G142Msg_00418A80 *m);
-    virtual void Post(G142Msg_00418A80 *m, int a);
-};
-struct G142Out_00418A80 { virtual void v0(); virtual void v1(); virtual void Release(); };
-extern G142Srv_00418A80 *DAT_00b43ccc;
-struct G142M2_00418A80 : G142Msg_00418A80 {
-    char pad_00418A80[0x28];
-    G142M2_00418A80();
-    static void *operator new(unsigned n);
-};
-struct G142Ref_00418A80 {
-    G142Out_00418A80 *p;
-    G142Ref_00418A80() : p(0) {}
-    ~G142Ref_00418A80() { if (p) p->Release(); }
-};
-#pragma code_seg(".text$00418A80")
-static __declspec(noinline) void sNotify(bool post, cIGZUnknown *self, uint32_t t)
-{
-    G142Ref_00418A80 out;
-    if (self && !self->QueryInterface(1, (void **)&out.p))
-        return;
-    {
-        G142Msg_00418A80 *msg = new G142M2_00418A80;
-        if (msg)
-        {
-            msg->AddRef();
-        }
-        msg->SetType(t);
-        msg->SetB(out.p);
-        if (post)
-        {
-            DAT_00b43ccc->Post(msg, 0);
-        }
-        else
-        {
-            DAT_00b43ccc->Send(msg);
-        }
-        msg->Release();
-    }
-}
-#pragma code_seg()
-
-class cSC4AdvisorSystem
+// The smart pointer of load_advisor. Its copy assignment is a call there, not expanded.
+template <class T> class cRZAdvisorRef
 {
 public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void RemoveAdvisor(long id);                    // 0x18
-    bool load_advisor(int index);
-    char pad_0x04[0x4c - 0x04];
-    tAdvisorMap mAdvisors;                                  // 0x4c
-    cISCLua *mLua;                                          // 0x58
+	cRZAdvisorRef() : mObj(0) {}
+	~cRZAdvisorRef() { if (mObj) mObj->Release(); }
+	cRZAdvisorRef &operator=(const cRZAdvisorRef &other);   // 0x0054DB10
+	inline void **AsPPVoid()
+	{
+		if (mObj) { T *old = mObj; mObj = 0; old->Release(); }
+		return (void **)&mObj;
+	}
+	T *operator->() const { return mObj; }
+	operator T *() const { return mObj; }
+	T *mObj;
 };
 
-#pragma code_seg(".text$004199B0")
-bool cSC4AdvisorSystem::load_advisor(int index)
+typedef std::map<long, cRZAdvisorRef<cISC4Advisor> > tAdvisorMap;   // mAdvisors with that pointer
+
+// Posts or sends a message of this type about the object.
+#pragma code_seg(".text$00418A80")
+static __declspec(noinline) void sNotify(bool post, cIGZUnknown *object, uint32_t type)
 {
-    cTablePropertyReader reader(mLua, DAT_00b07d08, index);
-    if (reader.mValid) {
-        uint32_t clsid = reader.GetNumber("class_id");
-        long id = reader.GetNumber("id");
-        if (id) {
-            cRZAdvisorRef<cISC4Advisor> advisor;
-            GZCOM()->GetClassObject(clsid, 0xca09f544, advisor.AsPPVoid());
-            if (advisor) {
-                mAdvisors[id] = advisor;
-                if (advisor->Init(index))
-                    sNotify(true, advisor, 0x8a09fa6a);
-                else
-                    RemoveAdvisor(id);
-            }
-        }
-        reader.mLua->SetTop(reader.mTop);
-    }
-    return false;
+	cRZAutoRefCount<cIGZUnknown> unknown;
+	if (object && !object->QueryInterface(1, reinterpret_cast<void **>(&unknown)))
+		return;
+	cRZMessage2Standard *message = new cRZMessage2Standard;
+	if (message)
+		message->AddRef();
+	message->SetType(type);
+	message->SetIGZUnknown(unknown);
+	if (post)
+		gMessageServer->MessagePost(message, false);
+	else
+		gMessageServer->MessageSend(message);
+	message->Release();
 }
 #pragma code_seg()
-#pragma code_seg()
-struct G87_A_004197E0_00418A80 {
-	virtual void v0_00418A80(); virtual void AddRef_004197E0(); virtual void Release_004197E0(); virtual void v3(); virtual void v4();
-	virtual int GetId_004197E0();
-};
-struct G87_Map_004197E0_00418A80 { G87_A_004197E0_00418A80 **Op_00419640(int *key); };
-struct G87_Mgr_004197E0_00418A80 {
-	char pad[0x4c];
-	G87_Map_004197E0_00418A80 map;
-	bool AddAdvisor(G87_A_004197E0_00418A80 *a);
-};
-#pragma code_seg(".text$004197E0")
-bool G87_Mgr_004197E0_00418A80::AddAdvisor(G87_A_004197E0_00418A80 *a)
+
+// Makes the advisor of one row of the script table. The row names its class and its ID.
+#pragma code_seg(".text$004199B0")
+bool cSC4AdvisorSystem::load_advisor(int32_t row)
 {
-	if (a) {
-		int id = a->GetId_004197E0();
-		G87_A_004197E0_00418A80 **slot = map.Op_00419640(&id);
-		G87_A_004197E0_00418A80 *o = *slot;
-		if (a != o) {
-			a->AddRef_004197E0();
-			*slot = a;
-			if (o) o->Release_004197E0();
+	cTablePropertyReader reader(mScriptingContext, DAT_00b07d08, row);
+	if (reader.mValid) {
+		uint32_t classID = reader.GetNumber("class_id");
+		long advisorID = reader.GetNumber("id");
+		if (advisorID) {
+			cRZAdvisorRef<cISC4Advisor> advisor;
+			GZCOM()->GetClassObject(classID, 0xCA09F544, advisor.AsPPVoid());
+			if (advisor) {
+				reinterpret_cast<tAdvisorMap &>(mAdvisors)[advisorID] = advisor;
+				if (advisor->Init(row))
+					sNotify(true, advisor, 0x8A09FA6A);
+				else
+					RemoveAdvisor(advisorID);
+			}
 		}
-		sNotify(true, reinterpret_cast<cIGZUnknown *>(a), 0x8a09fa6a);
+		reader.mLua->SetTop(reader.mTop);
+	}
+	return false;
+}
+#pragma code_seg()
+
+#pragma code_seg(".text$004197E0")
+bool cSC4AdvisorSystem::AddAdvisor(cISC4Advisor *advisor)
+{
+	if (advisor) {
+		mAdvisors[advisor->GetID()] = advisor;
+		sNotify(true, advisor, 0x8A09FA6A);
 	}
 	return true;
 }
 #pragma code_seg()
-#pragma code_seg()
-#pragma code_seg()
-#include <set>
-#include <vector>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-struct L419_00419EB0_00419BC0 : std::less<unsigned int> {};
-typedef std::map<long, cRZAutoRefCount<cISC4Advisor> > AdvisorMap_00419BC0;
-typedef std::set<unsigned int> SubscriberSet_00419BC0;
-typedef std::map<unsigned int, SubscriberSet_00419BC0, L419_00419EB0_00419BC0> EventMap_00419BC0;
-struct EventSub_00419BC0 {
-    EventMap_00419BC0::iterator event;
-    SubscriberSet_00419BC0::iterator subscriber;
-    EventSub_00419BC0(EventMap_00419BC0::iterator e, SubscriberSet_00419BC0::iterator s) : event(e), subscriber(s) {}
-};
-struct cSC4AdvisorSystem_00419BC0 {
-    char pad_0x0[0x4c];
-    AdvisorMap_00419BC0 advisors;     // +0x4c
-    char pad_0x58[0x68 - 0x58];
-    EventMap_00419BC0 events;         // +0x68
-    bool RemoveAdvisor(long id);
-    void Purge(std::vector<EventSub_00419BC0> &found);
-    void Collect(cISC4Advisor *advisor, std::vector<EventSub_00419BC0> &found);
-};
-__forceinline void cSC4AdvisorSystem_00419BC0::Collect(cISC4Advisor *advisor, std::vector<EventSub_00419BC0> &found)
+
+// a subscription of the advisor that leaves
+struct sSubscription
 {
-    for (EventMap_00419BC0::iterator e = events.begin(); e != events.end(); ++e) {
-        SubscriberSet_00419BC0 &subs = (*e).second;
-        SubscriberSet_00419BC0::iterator s = subs.find((unsigned int)advisor);
-        if (s != subs.end())
-            found.push_back(EventSub_00419BC0(e, s));
-    }
-}
-__forceinline void cSC4AdvisorSystem_00419BC0::Purge(std::vector<EventSub_00419BC0> &found)
+	cSC4AdvisorSystem::tEventSubscribers::iterator event;
+	cSC4AdvisorSystem::tSubscribers::iterator subscriber;
+	sSubscription(cSC4AdvisorSystem::tEventSubscribers::iterator e, cSC4AdvisorSystem::tSubscribers::iterator s) : event(e), subscriber(s) {}
+};
+
+__forceinline void FindSubscriptions(cSC4AdvisorSystem::tEventSubscribers &events, cISC4Advisor *advisor, std::vector<sSubscription> &found)
 {
-    while (!found.empty()) {
-        EventSub_00419BC0 &b = found.back();
-        SubscriberSet_00419BC0 &subs = (*b.event).second;
-        subs.erase(b.subscriber);
-        if (subs.empty())
-            events.erase(b.event);
-        found.pop_back();
-    }
+	for (cSC4AdvisorSystem::tEventSubscribers::iterator event = events.begin(); event != events.end(); ++event) {
+		cSC4AdvisorSystem::tSubscribers &subscribers = event->second;
+		cSC4AdvisorSystem::tSubscribers::iterator subscriber = subscribers.find(advisor);
+		if (subscriber != subscribers.end())
+			found.push_back(sSubscription(event, subscriber));
+	}
 }
+
+__forceinline void RemoveSubscriptions(cSC4AdvisorSystem::tEventSubscribers &events, std::vector<sSubscription> &found)
+{
+	while (!found.empty()) {
+		sSubscription &last = found.back();
+		cSC4AdvisorSystem::tSubscribers &subscribers = last.event->second;
+		subscribers.erase(last.subscriber);
+		if (subscribers.empty())
+			events.erase(last.event);
+		found.pop_back();
+	}
+}
+
 #pragma code_seg(".text$00419BC0")
-bool cSC4AdvisorSystem_00419BC0::RemoveAdvisor(long id)
+bool cSC4AdvisorSystem::RemoveAdvisor(int32_t advisorID)
 {
-    AdvisorMap_00419BC0::iterator it = advisors.find(id);
-    if (it != advisors.end()) {
-        cISC4Advisor *advisor = (*it).second;
-        sNotify(false, reinterpret_cast<cIGZUnknown *>(advisor), 0x8a09fa69);
-        std::vector<EventSub_00419BC0> found;
-        Collect(advisor, found);
-        Purge(found);
-        advisors.erase(it);
-        return true;
-    }
-    return false;
+	tAdvisors::iterator it = mAdvisors.find(advisorID);
+	if (it != mAdvisors.end()) {
+		cISC4Advisor *advisor = it->second;
+		sNotify(false, advisor, 0x8A09FA69);
+		std::vector<sSubscription> found;
+		FindSubscriptions(mEventSubscribers, advisor, found);
+		RemoveSubscriptions(mEventSubscribers, found);
+		mAdvisors.erase(it);
+		return true;
+	}
+	return false;
 }
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
 #pragma code_seg()

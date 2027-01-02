@@ -1,3 +1,6 @@
+#include "cISC4AdviceSubject.h"
+#include "cISC4AdvisorSystem.h"
+
 typedef unsigned int uint;
 typedef unsigned long long ulonglong_0041C1A0;
 typedef signed char sbyte_0041C1A0;
@@ -5,7 +8,7 @@ typedef int code(...);
  typedef unsigned short wchar_t;
 uint FUN_008793ec_0041C1A0(...);
 uint FUN_0090ddf1_0041C1A0(...);
-extern unsigned char DAT_00b207c0_0041C1A0;
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 extern unsigned char DAT_00b207dc_0041C1A0;
 extern unsigned char DAT_00b43cec_0041C1A0;
 extern unsigned char DAT_00b43d2c_0041C1A0;
@@ -20,15 +23,6 @@ void RZSTLFree(void *block);
 #define GM513_V4_0041C1A0(n) GM513_V1_0041C1A0(n##0) GM513_V1_0041C1A0(n##1) GM513_V1_0041C1A0(n##2) GM513_V1_0041C1A0(n##3)
 #define GM513_V8_0041C1A0(n) GM513_V4_0041C1A0(n##0) GM513_V4_0041C1A0(n##1)
 struct gm513_IU_0041C1A0 { virtual void u0_0041C1A0(); virtual void u1_0041C1A0(); virtual void Release(); };
-struct gm513_IVec_0041C1A0 : gm513_IU_0041C1A0 { virtual void Set(float, float); };
-struct gm513_Cheat_0041C1A0 {
-  virtual void va00(); virtual void va01(); virtual void va02(); virtual void va03();
-  virtual void va10(); virtual void va11(); virtual void va12(); virtual void va13();
-  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-  virtual void vc();
-  virtual void SetF(const char*, double);
-  virtual void SetV(const char*, double, gm513_IVec_0041C1A0*);
-};
 struct gm513_Grid_0041C1A0 {
   virtual void va0(); virtual void va1(); virtual void va2(); virtual void va3();
   virtual void vb(); virtual void vc(); virtual void vd();
@@ -126,12 +120,12 @@ struct gm513_Net_0041C1A0 {
   virtual void GetConn(int, gm513_List_0041C1A0*);
 };
 struct gm513_Ref_0041C1A0 {
-  gm513_IVec_0041C1A0* p;
+  cISC4AdviceSubject* p;
   gm513_Ref_0041C1A0() : p(0) {}
   ~gm513_Ref_0041C1A0() { if (p) p->Release(); }
   __forceinline void New() {
     gm513_Gz_0041C1A0* gz = (gm513_Gz_0041C1A0*)FUN_0090ddf1_0041C1A0();
-    if (p) { gm513_IVec_0041C1A0* t = p; p = 0; t->Release(); }
+    if (p) { cISC4AdviceSubject* t = p; p = 0; t->Release(); }
     gz->Create(0x6a26d049, 0x6a26d050, &p);
   }
 };
@@ -142,19 +136,19 @@ struct gm513_Self_0041C1A0 {
 #define GM513_F_0041C1A0(o) (*(float*)(st + (o)))
 #define GM513_I_0041C1A0(o) (*(int*)(st + (o)))
 #define GM513_U_0041C1A0(o) (*(unsigned*)(st + (o)))
-#define GM513_PCT_0041C1A0(n, o) cheat->SetF(n, GM513_F_0041C1A0(o) * 100.0f)
+#define GM513_PCT_0041C1A0(n, o) advisors->SetGlobalValue(n, GM513_F_0041C1A0(o) * 100.0f)
 #define GM513_UTIL_0041C1A0(n, xo, yo, po) \
   ref.New(); \
   v = (int)(GM513_F_0041C1A0(po) * 100.0f); \
-  ref.p->Set((float)GM513_I_0041C1A0(xo), (float)GM513_I_0041C1A0(yo)); \
-  cheat->SetV(n, (double)v, ref.p)
+  ref.p->SetLocation((float)GM513_I_0041C1A0(xo), (float)GM513_I_0041C1A0(yo)); \
+  advisors->SetLocalValue(n, (double)v, ref.p)
 #define GM513_CONG_0041C1A0(n1, po, n2, co) \
   GM513_PCT_0041C1A0(n1, po); \
-  cheat->SetF(n2, (double)GM513_U_0041C1A0(co))
+  advisors->SetGlobalValue(n2, (double)GM513_U_0041C1A0(co))
 #define GM513_HEAT_0041C1A0(n, xo, yo, po) \
   ref.New(); \
-  ref.p->Set((float)GM513_I_0041C1A0(xo), (float)GM513_I_0041C1A0(yo)); \
-  cheat->SetV(n, GM513_F_0041C1A0(po) * 100.0f, ref.p)
+  ref.p->SetLocation((float)GM513_I_0041C1A0(xo), (float)GM513_I_0041C1A0(yo)); \
+  advisors->SetLocalValue(n, GM513_F_0041C1A0(po) * 100.0f, ref.p)
 #define GM513_NOROAD_0041C1A0(mgr, n) { \
   gm513_Vec_0041C1A0 vec; \
   bool found = false; \
@@ -165,14 +159,14 @@ struct gm513_Self_0041C1A0 {
       int px, py; \
       ref.New(); \
       port->GetPos(&px, &py); \
-      ref.p->Set((float)px, (float)py); \
+      ref.p->SetLocation((float)px, (float)py); \
       found = true; \
-      cheat->SetV(n, 1.0, ref.p); \
+      advisors->SetLocalValue(n, 1.0, ref.p); \
     } \
     port->Release(); \
     --vec.e; \
   } \
-  if (!found) cheat->SetV(n, 0.0, 0); \
+  if (!found) advisors->SetLocalValue(n, 0.0, 0); \
 }
 #define GM513_DRAIN_0041C1A0() \
   while (list.head->next != list.head) { \
@@ -192,14 +186,14 @@ struct gm513_Self_0041C1A0 {
 #pragma code_seg(".text$0041C1A0")
 void gm513_Self_0041C1A0::update_variables()
 {
-    gm513_Cheat_0041C1A0* cheat = *(gm513_Cheat_0041C1A0**)&DAT_00b207c0_0041C1A0;
+    cISC4AdvisorSystem *advisors = gAdvisorSystem;
     gm513_Sim_0041C1A0* sim = *(gm513_Sim_0041C1A0**)&DAT_00b43da8_0041C1A0;
     char* st = sim->GetStats();
     int v;
     GM513_PCT_0041C1A0("g_road_funding_p", 0x228);
     GM513_PCT_0041C1A0("g_masstransit_funding_p", 0x22c);
-    cheat->SetF("g_transit_strike", (double)(int)(*(char*)(st + 0x230) != 0));
-    cheat->SetF("ga_freight_trip_length", (double)*(unsigned char*)(st + 0x238));
+    advisors->SetGlobalValue("g_transit_strike", (double)(int)(*(char*)(st + 0x230) != 0));
+    advisors->SetGlobalValue("ga_freight_trip_length", (double)*(unsigned char*)(st + 0x238));
     GM513_PCT_0041C1A0("ga_rail_congestion", 0x14);
     GM513_PCT_0041C1A0("ga_monorail_station_utilization_p", 0x18c);
     GM513_PCT_0041C1A0("ga_elevated_station_utilization_p", 0x178);
@@ -233,9 +227,9 @@ void gm513_Self_0041C1A0::update_variables()
     GM513_HEAT_0041C1A0("l_monorail_congestion_h", 0xbc, 0xc0, 0xc4);
     GM513_HEAT_0041C1A0("l_bridge_congestion_h", 0x10c, 0x110, 0x114);
     { float eff;
-    cheat->SetF("ga_airport_efficiency", *(*(gm513_Ports2_0041C1A0**)&DAT_00b43cec_0041C1A0)->Slot77()->Get(&eff) * 100.0f); }
+    advisors->SetGlobalValue("ga_airport_efficiency", *(*(gm513_Ports2_0041C1A0**)&DAT_00b43cec_0041C1A0)->Slot77()->Get(&eff) * 100.0f); }
     { float eff;
-    cheat->SetF("ga_seaport_efficiency", *(*(gm513_Ports2_0041C1A0**)&DAT_00b43cec_0041C1A0)->Slot76()->Get(&eff) * 100.0f); }
+    advisors->SetGlobalValue("ga_seaport_efficiency", *(*(gm513_Ports2_0041C1A0**)&DAT_00b43cec_0041C1A0)->Slot76()->Get(&eff) * 100.0f); }
     GM513_NOROAD_0041C1A0(*(gm513_PortMgr_0041C1A0**)&DAT_00b43d2c_0041C1A0, "l_airport_no_road_access");
     GM513_NOROAD_0041C1A0(*(gm513_PortMgr_0041C1A0**)&DAT_00b43d30_0041C1A0, "l_seaport_no_road_access");
     gm513_Net_0041C1A0* net = *(gm513_Net_0041C1A0**)&DAT_00b43d8c_0041C1A0;
@@ -249,21 +243,21 @@ void gm513_Self_0041C1A0::update_variables()
 
     GM513_DRAIN_0041C1A0();
     ref.New();
-    ref.p->Set((float)bestx, (float)besty);
-    cheat->SetV("l_road_connection_congestion_h", (double)best, ref.p);
+    ref.p->SetLocation((float)bestx, (float)besty);
+    advisors->SetLocalValue("l_road_connection_congestion_h", (double)best, ref.p);
     best = 0;
     net->GetConn(8, &list);
     GM513_DRAIN_0041C1A0();
     ref.New();
-    ref.p->Set((float)bestx, (float)besty);
-    cheat->SetV("l_avenue_connection_congestion_h", (double)best, ref.p);
+    ref.p->SetLocation((float)bestx, (float)besty);
+    advisors->SetLocalValue("l_avenue_connection_congestion_h", (double)best, ref.p);
     net->GetConn(1, &list);
     unsigned count = 0;
     for (gm513_Node_0041C1A0* q = list.head->next; q != list.head; q = q->next)
     {
         ++count;
     }
-    cheat->SetF("g_rail_neighbor_connection_count", (double)count);
+    advisors->SetGlobalValue("g_rail_neighbor_connection_count", (double)count);
     Finish();
 }
 #pragma code_seg()

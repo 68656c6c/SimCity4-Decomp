@@ -10,12 +10,9 @@
 #include "cISC4NeighborConnection.h"
 #include "cISC4RegionalCity.h"
 #include "cISTETerrain.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4AdvisorSystem.h"
 
-class cIGZCityLocation_00412530 : public cIGZUnknown
-{
-public:
-	virtual void SetPosition(float x, float z) = 0;   // +0x0C
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 cIGZCOM *RZGetCOM_00412530();   // 0x0090DDF1
 
@@ -64,14 +61,6 @@ extern cIGZAllocatorService *gCityListAllocator_00412530;         // 0x00B207E0
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity>, gCityListAllocator_00412530> > tCityList_00412530;
 
-class cISC4AdvisorScript_00412530 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530(); virtual void vfn_0x18_00412530(); virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
-	virtual void vfn_0x24_00412530(); virtual void vfn_0x28_00412530(); virtual void vfn_0x2C_00412530(); virtual void vfn_0x30_00412530();
-	virtual void SetGlobal(const char *name, double value);   // +0x34
-	virtual void SetLocated(const char *name, double value, cIGZCityLocation_00412530 *location);   // +0x38
-};
 class cISC4ResidentialSimulator_00412530 : public cIGZUnknown
 {
 public:
@@ -145,7 +134,7 @@ public:
 };
 extern cISC4City_00412530 *gCity_00412530;                                 // 0x00B43CEC
 extern cISC4ZoneManager *gZoneManager_00412530;                   // 0x00B43D14
-extern cISC4AdvisorScript_00412530 *gAdvisorScript_00412530;               // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;               // 0x00B207C0
 extern cISC4ResidentialSimulator_00412530 *gResidentialSimulator_00412530; // 0x00B43D60
 extern cISC4DemandSimulator_00412530 *gDemandSimulator_00412530;           // 0x00B43D74
 extern cISC4NetworkManager_00412530 *gNetworkManager_00412530;             // 0x00B43D8C
@@ -164,143 +153,143 @@ void cSC4AdvisorCityPlanning_00412530::update_variables()
 {
 	cISC4City_00412530 *city = gCity_00412530;
 	cISC4ZoneManager *zones = gZoneManager_00412530;
-	cISC4AdvisorScript_00412530 *script = gAdvisorScript_00412530;
-	cRZAutoRefCount<cIGZCityLocation_00412530> location;
+	cISC4AdvisorSystem *script = gAdvisorSystem;
+	cRZAutoRefCount<cISC4AdviceSubject> location;
 	cISC4DemandSimulator_00412530 *demand = gDemandSimulator_00412530;
 	int position[2];
 
-	script->SetGlobal("ga_mayor_rating", gResidentialSimulator_00412530->GetMayorRating());
+	script->SetGlobalValue("ga_mayor_rating", gResidentialSimulator_00412530->GetMayorRating());
 
 	char rating = gResidentialSimulator_00412530->GetLowestMayorRating(position);
 	RZGetCOM_00412530()->GetClassObject(0x6A26D049, 0x6A26D050, location.AsPPVoid());
-	location->SetPosition((float)position[0], (float)position[1]);
-	script->SetLocated("l_mayor_rating_l", rating, location);
+	location->SetLocation((float)position[0], (float)position[1]);
+	script->SetLocalValue("l_mayor_rating_l", rating, location);
 
 	rating = gResidentialSimulator_00412530->GetHighestMayorRating(position);
 	RZGetCOM_00412530()->GetClassObject(0x6A26D049, 0x6A26D050, location.AsPPVoid());
-	location->SetPosition((float)position[0], (float)position[1]);
-	script->SetLocated("l_mayor_rating_h", rating, location);
+	location->SetLocation((float)position[0], (float)position[1]);
+	script->SetLocalValue("l_mayor_rating_h", rating, location);
 
 	double cityResidential = demand->GetDemand(0x1001, 0)->QuerySupplyValue();
 	double cityCommercial = demand->GetDemand(0x3001, 0)->QuerySupplyValue();
 	double cityIndustrial = demand->GetDemand(0x4001, 0)->QuerySupplyValue();
-	script->SetGlobal("g_city_r_population", cityResidential);
-	script->SetGlobal("g_city_c_population", cityCommercial);
-	script->SetGlobal("g_city_i_population", cityIndustrial);
-	script->SetGlobal("g_city_rci_population", cityIndustrial + cityCommercial + cityResidential);
-	script->SetGlobal("g_city_r1_population", demand->GetDemand(0x1011, 0)->QuerySupplyValue());
-	script->SetGlobal("g_city_r2_population", demand->GetDemand(0x1021, 0)->QuerySupplyValue());
-	script->SetGlobal("g_city_r3_population", demand->GetDemand(0x1031, 0)->QuerySupplyValue());
-	script->SetGlobal("g_city_ir_population", demand->GetJobsBySensus(0x4101));
-	script->SetGlobal("g_city_id_population", demand->GetJobsBySensus(0x4201));
-	script->SetGlobal("g_city_im_population", demand->GetJobsBySensus(0x4301));
-	script->SetGlobal("g_city_iht_population", demand->GetJobsBySensus(0x4401));
-	script->SetGlobal("g_city_co3_population", demand->GetJobsBySensus(0x3331));
-	script->SetGlobal("g_city_co2_population", demand->GetJobsBySensus(0x3321));
-	script->SetGlobal("g_city_cs1_population", demand->GetJobsBySensus(0x3111));
-	script->SetGlobal("g_city_cs2_population", demand->GetJobsBySensus(0x3121));
-	script->SetGlobal("g_city_cs3_population", demand->GetJobsBySensus(0x3131));
+	script->SetGlobalValue("g_city_r_population", cityResidential);
+	script->SetGlobalValue("g_city_c_population", cityCommercial);
+	script->SetGlobalValue("g_city_i_population", cityIndustrial);
+	script->SetGlobalValue("g_city_rci_population", cityIndustrial + cityCommercial + cityResidential);
+	script->SetGlobalValue("g_city_r1_population", demand->GetDemand(0x1011, 0)->QuerySupplyValue());
+	script->SetGlobalValue("g_city_r2_population", demand->GetDemand(0x1021, 0)->QuerySupplyValue());
+	script->SetGlobalValue("g_city_r3_population", demand->GetDemand(0x1031, 0)->QuerySupplyValue());
+	script->SetGlobalValue("g_city_ir_population", demand->GetJobsBySensus(0x4101));
+	script->SetGlobalValue("g_city_id_population", demand->GetJobsBySensus(0x4201));
+	script->SetGlobalValue("g_city_im_population", demand->GetJobsBySensus(0x4301));
+	script->SetGlobalValue("g_city_iht_population", demand->GetJobsBySensus(0x4401));
+	script->SetGlobalValue("g_city_co3_population", demand->GetJobsBySensus(0x3331));
+	script->SetGlobalValue("g_city_co2_population", demand->GetJobsBySensus(0x3321));
+	script->SetGlobalValue("g_city_cs1_population", demand->GetJobsBySensus(0x3111));
+	script->SetGlobalValue("g_city_cs2_population", demand->GetJobsBySensus(0x3121));
+	script->SetGlobalValue("g_city_cs3_population", demand->GetJobsBySensus(0x3131));
 
 	double regionResidential = demand->GetDemand(0x1001, 0x20000)->QuerySupplyValue();
 	double regionCommercial = demand->GetDemand(0x3001, 0x20000)->QuerySupplyValue();
 	double regionIndustrial = demand->GetDemand(0x4001, 0x20000)->QuerySupplyValue();
-	script->SetGlobal("g_region_r_population", regionResidential);
-	script->SetGlobal("g_region_c_population", regionCommercial);
-	script->SetGlobal("g_region_i_population", regionIndustrial);
-	script->SetGlobal("g_region_rci_population", regionIndustrial + regionCommercial + regionResidential);
-	script->SetGlobal("g_city_workforce_population", demand->GetDemand(0x2100, 0)->QuerySupplyValue());
-	script->SetGlobal("g_region_workforce_population", demand->GetDemand(0x2100, 0x20000)->QuerySupplyValue());
-	script->SetGlobal("g_r1_demand", demand->GetDemand(0x1010, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_r2_demand", demand->GetDemand(0x1020, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_r3_demand", demand->GetDemand(0x1030, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_co2_demand", demand->GetDemand(0x3320, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_co3_demand", demand->GetDemand(0x3330, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_r1_active_demand", demand->GetDemand(0x1010, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_r2_active_demand", demand->GetDemand(0x1020, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_r3_active_demand", demand->GetDemand(0x1030, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_co2_active_demand", demand->GetDemand(0x3320, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_co3_active_demand", demand->GetDemand(0x3330, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_id_active_demand", demand->GetDemand(0x4200, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_im_active_demand", demand->GetDemand(0x4300, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_iht_active_demand", demand->GetDemand(0x4400, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_workforce_demand", demand->GetDemand(0x2000, 0x20000)->QueryDemandValue());
-	script->SetGlobal("g_workforce_active_demand", demand->GetDemand(0x2000, 0x20000)->QueryActiveDemandValue());
-	script->SetGlobal("g_current_id_cap", *demand->GetDemand(0x4200, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_im_cap", *demand->GetDemand(0x4300, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_iht_cap", *demand->GetDemand(0x4400, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_co2_cap", *demand->GetDemand(0x3320, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_co3_cap", *demand->GetDemand(0x3330, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_r1_cap", *demand->GetDemand(0x1010, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_r2_cap", *demand->GetDemand(0x1020, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_current_r3_cap", *demand->GetDemand(0x1030, 0x20000)->GetDemandCap() * 100.0f);
-	script->SetGlobal("g_tax_rate_neutral", demand->GetNeutralTaxRate());
+	script->SetGlobalValue("g_region_r_population", regionResidential);
+	script->SetGlobalValue("g_region_c_population", regionCommercial);
+	script->SetGlobalValue("g_region_i_population", regionIndustrial);
+	script->SetGlobalValue("g_region_rci_population", regionIndustrial + regionCommercial + regionResidential);
+	script->SetGlobalValue("g_city_workforce_population", demand->GetDemand(0x2100, 0)->QuerySupplyValue());
+	script->SetGlobalValue("g_region_workforce_population", demand->GetDemand(0x2100, 0x20000)->QuerySupplyValue());
+	script->SetGlobalValue("g_r1_demand", demand->GetDemand(0x1010, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_r2_demand", demand->GetDemand(0x1020, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_r3_demand", demand->GetDemand(0x1030, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_co2_demand", demand->GetDemand(0x3320, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_co3_demand", demand->GetDemand(0x3330, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_r1_active_demand", demand->GetDemand(0x1010, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_r2_active_demand", demand->GetDemand(0x1020, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_r3_active_demand", demand->GetDemand(0x1030, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_co2_active_demand", demand->GetDemand(0x3320, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_co3_active_demand", demand->GetDemand(0x3330, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_id_active_demand", demand->GetDemand(0x4200, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_im_active_demand", demand->GetDemand(0x4300, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_iht_active_demand", demand->GetDemand(0x4400, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_workforce_demand", demand->GetDemand(0x2000, 0x20000)->QueryDemandValue());
+	script->SetGlobalValue("g_workforce_active_demand", demand->GetDemand(0x2000, 0x20000)->QueryActiveDemandValue());
+	script->SetGlobalValue("g_current_id_cap", *demand->GetDemand(0x4200, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_im_cap", *demand->GetDemand(0x4300, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_iht_cap", *demand->GetDemand(0x4400, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_co2_cap", *demand->GetDemand(0x3320, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_co3_cap", *demand->GetDemand(0x3330, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_r1_cap", *demand->GetDemand(0x1010, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_r2_cap", *demand->GetDemand(0x1020, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_current_r3_cap", *demand->GetDemand(0x1030, 0x20000)->GetDemandCap() * 100.0f);
+	script->SetGlobalValue("g_tax_rate_neutral", demand->GetNeutralTaxRate());
 
-	script->SetGlobal("g_num_rzone_ld_tiles", zones->GetZoneCount(1));
-	script->SetGlobal("g_num_rzone_md_tiles", zones->GetZoneCount(2));
-	script->SetGlobal("g_num_rzone_hd_tiles", zones->GetZoneCount(3));
-	script->SetGlobal("g_num_czone_ld_tiles", zones->GetZoneCount(4));
-	script->SetGlobal("g_num_czone_md_tiles", zones->GetZoneCount(5));
-	script->SetGlobal("g_num_czone_hd_tiles", zones->GetZoneCount(6));
-	script->SetGlobal("g_num_izone_r_tiles", zones->GetZoneCount(7));
-	script->SetGlobal("g_num_izone_l_tiles", zones->GetZoneCount(8));
-	script->SetGlobal("g_num_izone_h_tiles", zones->GetZoneCount(9));
+	script->SetGlobalValue("g_num_rzone_ld_tiles", zones->GetZoneCount(1));
+	script->SetGlobalValue("g_num_rzone_md_tiles", zones->GetZoneCount(2));
+	script->SetGlobalValue("g_num_rzone_hd_tiles", zones->GetZoneCount(3));
+	script->SetGlobalValue("g_num_czone_ld_tiles", zones->GetZoneCount(4));
+	script->SetGlobalValue("g_num_czone_md_tiles", zones->GetZoneCount(5));
+	script->SetGlobalValue("g_num_czone_hd_tiles", zones->GetZoneCount(6));
+	script->SetGlobalValue("g_num_izone_r_tiles", zones->GetZoneCount(7));
+	script->SetGlobalValue("g_num_izone_l_tiles", zones->GetZoneCount(8));
+	script->SetGlobalValue("g_num_izone_h_tiles", zones->GetZoneCount(9));
 
 	tConnectionList_00412530 connections;
 	gNetworkManager_00412530->GetNeighborConnections(1, connections);
-	script->SetGlobal("g_num_rail_neighbors", connections.size());
+	script->SetGlobalValue("g_num_rail_neighbors", connections.size());
 	connections.clear();
 	gNetworkManager_00412530->GetNeighborConnections(2, connections);
-	script->SetGlobal("g_num_road_neighbors", connections.size());
+	script->SetGlobalValue("g_num_road_neighbors", connections.size());
 	connections.clear();
 	gNetworkManager_00412530->GetNeighborConnections(8, connections);
-	script->SetGlobal("g_num_avenue_neighbors", connections.size());
+	script->SetGlobalValue("g_num_avenue_neighbors", connections.size());
 
 	tCityList_00412530 cities;
 	cities.clear();
 	gNetworkManager_00412530->GetConnectedCities(cities, 0);
-	script->SetGlobal("g_num_cities_connected", cities.size());
+	script->SetGlobalValue("g_num_cities_connected", cities.size());
 	cities.clear();
 	gNetworkManager_00412530->GetAdjacentCities(cities, 0);
-	script->SetGlobal("g_num_cities_adjacent", cities.size());
+	script->SetGlobalValue("g_num_cities_adjacent", cities.size());
 	cities.clear();
 	gNetworkManager_00412530->GetIndirectlyConnectedCities(cities, 0);
-	script->SetGlobal("g_num_cities_connected_indirectly", cities.size());
+	script->SetGlobalValue("g_num_cities_connected_indirectly", cities.size());
 
-	script->SetGlobal("g_city_has_sea", city->GetSeaportDeveloper()->HasSea() != 0);
+	script->SetGlobalValue("g_city_has_sea", city->GetSeaportDeveloper()->HasSea() != 0);
 
 	cISC4RegionalCity *extrapolation = gSC4App_00412530->GetRegionalCity();
 	int r1Demand = extrapolation->GetExtrapolatedPopulation(0x1010) - extrapolation->GetPopulation(0x1010);
-	script->SetGlobal("g_r1_demand_extrap", r1Demand);
+	script->SetGlobalValue("g_r1_demand_extrap", r1Demand);
 	int r2Demand = extrapolation->GetExtrapolatedPopulation(0x1020) - extrapolation->GetPopulation(0x1020);
-	script->SetGlobal("g_r2_demand_extrap", r2Demand);
+	script->SetGlobalValue("g_r2_demand_extrap", r2Demand);
 	int r3Demand = extrapolation->GetExtrapolatedPopulation(0x1030) - extrapolation->GetPopulation(0x1030);
-	script->SetGlobal("g_r3_demand_extrap", r3Demand);
-	script->SetGlobal("g_r_demand_extrap", r1Demand + r2Demand + r3Demand);
+	script->SetGlobalValue("g_r3_demand_extrap", r3Demand);
+	script->SetGlobalValue("g_r_demand_extrap", r1Demand + r2Demand + r3Demand);
 
 	int cs1Demand = extrapolation->GetExtrapolatedPopulation(0x3110) - extrapolation->GetPopulation(0x3110);
-	script->SetGlobal("g_cs1_demand_extrap", cs1Demand);
+	script->SetGlobalValue("g_cs1_demand_extrap", cs1Demand);
 	int cs2Demand = extrapolation->GetExtrapolatedPopulation(0x3120) - extrapolation->GetPopulation(0x3120);
-	script->SetGlobal("g_cs2_demand_extrap", cs2Demand);
+	script->SetGlobalValue("g_cs2_demand_extrap", cs2Demand);
 	int cs3Demand = extrapolation->GetExtrapolatedPopulation(0x3130) - extrapolation->GetPopulation(0x3130);
-	script->SetGlobal("g_cs3_demand_extrap", cs3Demand);
+	script->SetGlobalValue("g_cs3_demand_extrap", cs3Demand);
 	int co2Demand = extrapolation->GetExtrapolatedPopulation(0x3320) - extrapolation->GetPopulation(0x3320);
-	script->SetGlobal("g_co2_demand_extrap", co2Demand);
+	script->SetGlobalValue("g_co2_demand_extrap", co2Demand);
 	int co3Demand = extrapolation->GetExtrapolatedPopulation(0x3330) - extrapolation->GetPopulation(0x3330);
-	script->SetGlobal("g_co3_demand_extrap", co3Demand);
-	script->SetGlobal("g_c_demand_extrap", cs1Demand + cs2Demand + cs3Demand + co2Demand + co3Demand);
+	script->SetGlobalValue("g_co3_demand_extrap", co3Demand);
+	script->SetGlobalValue("g_c_demand_extrap", cs1Demand + cs2Demand + cs3Demand + co2Demand + co3Demand);
 
 	int irDemand = extrapolation->GetExtrapolatedPopulation(0x4100) - extrapolation->GetPopulation(0x4100);
-	script->SetGlobal("g_ir_demand_extrap", irDemand);
+	script->SetGlobalValue("g_ir_demand_extrap", irDemand);
 	int idDemand = extrapolation->GetExtrapolatedPopulation(0x4200) - extrapolation->GetPopulation(0x4200);
-	script->SetGlobal("g_id_demand_extrap", idDemand);
+	script->SetGlobalValue("g_id_demand_extrap", idDemand);
 	int imDemand = extrapolation->GetExtrapolatedPopulation(0x4300) - extrapolation->GetPopulation(0x4300);
-	script->SetGlobal("g_im_demand_extrap", imDemand);
+	script->SetGlobalValue("g_im_demand_extrap", imDemand);
 	int ihtDemand = extrapolation->GetExtrapolatedPopulation(0x4400) - extrapolation->GetPopulation(0x4400);
-	script->SetGlobal("g_ih_demand_extrap", ihtDemand);
-	script->SetGlobal("g_i_demand_extrap", irDemand + idDemand + imDemand + ihtDemand);
+	script->SetGlobalValue("g_ih_demand_extrap", ihtDemand);
+	script->SetGlobalValue("g_i_demand_extrap", irDemand + idDemand + imDemand + ihtDemand);
 
-	script->SetGlobal("g_city_tile_size", city->SizeZ() * city->SizeX());
-	script->SetGlobal("g_water_tile_count", gTerrain_00412530->NumberOfWaterVertices());
+	script->SetGlobalValue("g_city_tile_size", city->SizeZ() * city->SizeX());
+	script->SetGlobalValue("g_water_tile_count", gTerrain_00412530->NumberOfWaterVertices());
 
 	update_occupant_variables_00412530();
 }

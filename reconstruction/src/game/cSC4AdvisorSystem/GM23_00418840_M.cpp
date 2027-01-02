@@ -1,15 +1,11 @@
-struct GM23X_00418840 { virtual void q0(); virtual void q1(); virtual void Rel(); void F41d830(); };
-struct GM23T_00418840 { char pad_u1[0x5c]; GM23X_00418840 *x; void F(); };
+#include "cSC4AdvisorSystem.h"
+
 #pragma code_seg(".text$00418840")
-void GM23T_00418840::F()
+void cSC4AdvisorSystem::RemoveWinProcs()
 {
-    if (x) {
-        x->F41d830();
-        if (x) {
-            GM23X_00418840 *t = x;
-            x = 0;
-            t->Rel();
-        }
-    }
+	if (mAdvisorWinProc) {
+		mAdvisorWinProc->Shutdown();
+		mAdvisorWinProc = 0;
+	}
 }
 #pragma code_seg()

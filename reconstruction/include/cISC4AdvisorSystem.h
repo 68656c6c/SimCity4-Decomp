@@ -2,6 +2,7 @@
 #define SC4_CISC4ADVISORSYSTEM_H
 // cISC4AdvisorSystem: 23 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
+// The result of slot 18 is not the one of gzcom-dll: 0x00419840 sets no result.
 #include <map>
 #include "gzcom.h"
 
@@ -31,7 +32,7 @@ public:
 	virtual bool PushEvent(int32_t dwEventId, cISC4AdviceSubject *pSubject) = 0;
 	virtual bool SubscribeToEvent(int32_t dwEventId, cISC4Advisor *pAdvisor) = 0;
 	virtual bool UnsubscribeFromEvent(int32_t dwEventId, cISC4Advisor *pAdvisor) = 0;
-	virtual bool PushContextAdvice(cISC4Advice *pAdvice) = 0;
+	virtual void PushContextAdvice(cISC4Advice *pAdvice) = 0;
 	virtual cISC4Advice *PopContextAdvice() = 0;
 	virtual cISC4Advice *GetContextAdvice() = 0;   // slot 20
 	virtual int32_t GetAdvicePopupPriorityThreshold() = 0;

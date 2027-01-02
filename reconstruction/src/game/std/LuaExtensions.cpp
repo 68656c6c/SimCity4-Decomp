@@ -379,14 +379,6 @@ int __cdecl LUAExtension_window_query(lua_State *L)
 
 
 // ---- registration lists
-struct sLuaReg
-{
-	const char *name;
-	int (__cdecl *fn)(lua_State *);
-	bool flag;
-	sLuaReg(const char *n, int (__cdecl *f)(lua_State *), bool b = false) : name(n), fn(f), flag(b) {}
-};
-extern std::vector<sLuaReg> gLuaRegs;   // 0x00B207CC
 int __cdecl LUAExtension_trend_value(lua_State *L);   // 0x004097E0
 int __cdecl LUAExtension_trend_slope(lua_State *L);   // 0x00409690
 int __cdecl LUAExtension_trend_count(lua_State *L);   // 0x00409900

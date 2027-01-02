@@ -1,5 +1,6 @@
 // d26 draft batch: operator-new + ctor factories
-struct d26F0041B220 { void *Ctor_0041a990(); };
+#include "cSC4AdvisorSystem.h"
+
 struct d26F0042FB10 { void *Ctor_0042fa70(); };
 struct d26F00434620 { void *Ctor_00433a60(int a); };
 struct d26F0043F760 { void *Ctor_0043f5a0(); };
@@ -17,14 +18,10 @@ struct d26F004DD3E0 { void *Ctor_004dce50(); };
 struct d26F0057FF00 { void *Ctor_0057faf0(); };
 
 #pragma code_seg(".text$0041B220")
-void *d26Make_0041B220()
+cIGZUnknown *GZCOM_CreatecSC4AdvisorSystem()
 {
-    void *p = operator new(0xa8);
-    if (p != 0)
-        return ((d26F0041B220 *)p)->Ctor_0041a990();
-    return 0;
+	return static_cast<cISC4AdvisorSystem *>(new cSC4AdvisorSystem);
 }
-
 
 #pragma code_seg(".text$0042FB10")
 int d26Make_0042FB10()

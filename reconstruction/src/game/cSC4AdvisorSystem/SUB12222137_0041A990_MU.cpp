@@ -1,4 +1,6 @@
-// cSC4AdvisorSystem_0041A990 constructor.
+// Constructor of cSC4AdvisorSystem, with a class of its own: the shared cIGZMessageTarget stands for the base at +8 here, but the program
+// has the table 0x00A8298C for that base and the shared name belongs to 0x00A931C4. The members lie where those of
+// cSC4AdvisorSystem.h lie; some names and types differ.
 #include <map>
 #include <set>
 #include <vector>
@@ -9,6 +11,7 @@
 #include "cRZRandom.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
+#include "cISC4Advice.h"
 #include "cISC4Advisor.h"
 #include "cISC4AdvisorSystem.h"
 #include "cISCLua.h"
@@ -17,7 +20,6 @@ class cIGZString;
 class cIGZIStream;
 class cIGZOStream;
 class cIGZMessage2;
-class cISC4Advice_0041A990;
 
 class cSC4WinAdvisors_0041A990 : public cIGZUnknown {};   // the window object at +0x5C (name inferred)
 
@@ -66,17 +68,17 @@ public:
 	virtual bool PushEvent(int32_t dwEventId, cISC4AdviceSubject *pSubject);
 	virtual bool SubscribeToEvent(int32_t dwEventId, cISC4Advisor *pAdvisor);
 	virtual bool UnsubscribeFromEvent(int32_t dwEventId, cISC4Advisor *pAdvisor);
-	virtual bool PushContextAdvice(cISC4Advice *pAdvice);
+	virtual void PushContextAdvice(cISC4Advice *pAdvice);
 	virtual cISC4Advice *PopContextAdvice();
 	virtual cISC4Advice *GetContextAdvice();
 	virtual int32_t GetAdvicePopupPriorityThreshold();
 	virtual int32_t GetDataTag(int32_t dwUnknown);
 	virtual int vfn_0x5c_0041A990();
-	virtual bool startAdvisorWindow_0041A990();
-	virtual bool vfn_0x64_0041A990();
-	virtual bool HideAdvisorWindow_0041A990();
-	virtual bool vfn_0x6c_0041A990();
-	virtual bool IsAdvisorWindowVisible_0041A990();
+	virtual void startAdvisorWindow_0041A990();
+	virtual void ShowAdvisorWindow_0041A990();
+	virtual void HideAdvisorWindow_0041A990();
+	virtual bool vfn_0x6c_0041A990();   // IsAdvisorWindowVisible
+	virtual void RemoveWinProcs_0041A990();
 
 	virtual bool DoMessage(cIGZMessage2 *message);
 	virtual bool vfn_0x0c_0041A990(uint32_t value);
@@ -100,8 +102,8 @@ protected:
 	bool mReloadPending_0041A990;                                      // +0x60
 	int32_t field_0x64_0041A990;
 	std::map<unsigned int, std::set<unsigned int>, sEventIdLess_0041A990> mEvents;   // +0x68
-	std::vector<int> field_0x74;
-	std::vector<cISC4Advice_0041A990 *> mContextAdvice;                // +0x80
+	std::vector<cRZAutoRefCount<cISC4Advice> > mContextAdvices;   // +0x74
+	std::vector<int> mDataTags;                                        // +0x80
 	int32_t field_0x8c;
 	cRZTimer mReloadTimer_0041A990;                                  // +0x90
 };

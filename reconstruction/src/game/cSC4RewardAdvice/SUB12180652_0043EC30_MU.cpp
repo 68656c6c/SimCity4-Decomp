@@ -3,6 +3,10 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cISC4Advice.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISCLua.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -24,71 +28,28 @@ struct Repo_0043EC30 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual Info *Find(uint32_t id); virtual void Store(uint32_t id, Info *i); };
-struct Lua_0043EC30 {
-  V4 V1 V1
-  virtual int GetTop();
-  virtual void SetTop(int n);
-  V4
-  virtual int Type(int i);
-  V1
-  virtual char IsBool(int i);
-  V4 V4
-  virtual double ToNumber(int i);
-  virtual const char *ToString(int i);
-  V4 V1 V1
-  virtual void PushNumber(double d);
-  V1
-  virtual void PushString(const char *s);
-  V1 V1 V1
-  virtual void GetGlobal(const char *s);
-  virtual void GetTable(int i);
-  V4 V4 V4
-  virtual int Call(int a, int b);
-  V4 V4 V4
-  virtual void Copy(int i);
-  V4 V1 V1 V1
-  virtual char IsFn(int i);
-};
-struct Scr_0043EC30 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual Lua_0043EC30 *GetLua();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void Lock(void *o); virtual void Unlock(); };
 struct Rec_0043EC30 { char pad_0x0[0x30]; __int64 a; __int64 b; };
-class cI206077D2_0043EC30 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void SetA(int v); virtual void vfn_0x2c(); virtual void SetB(int v); };
 struct Cat_0043EC30 { V16 V16 V4 V4 virtual Rec_0043EC30 *Get(uint32_t id); };
 struct cICOMLib_0043EC30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Make(uint32_t a, uint32_t b, void **out); };
 cICOMLib_0043EC30 *GZCOM();
-extern Scr_0043EC30 *DAT_00b207c0_0043EC30;
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 extern Repo_0043EC30 *DAT_00b43db4_0043EC30;
 extern Cat_0043EC30 *DAT_00b43d68_0043EC30;
 extern const char *PTR_s_advices_00b07e5c_0043EC30;
-struct Advice_0043EC30 {
-  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-  virtual char Has_0043EC30(int f);
-  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-  virtual void Show(cI206077D2_0043EC30 *d);
+// the members that GetTrigger uses, +0x88 row and +0x8C GUID
+struct cSC4RewardAdvice : cISC4Advice {
   char pad_0x4[0x84]; int m88; uint32_t m8c;
-  char GetTrigger();
+  virtual bool GetTrigger() const;
 };
 
 #pragma code_seg(".text$0043EC30")
-char Advice_0043EC30::GetTrigger()
+bool cSC4RewardAdvice::GetTrigger() const
 {
-    Scr_0043EC30 *scr = DAT_00b207c0_0043EC30;
-    scr->Lock(this);
-    char result = 0;
-    Lua_0043EC30 *L = scr->GetLua();
+    cISC4AdvisorSystem *advisors = gAdvisorSystem;
+    cSC4RewardAdvice *self = const_cast<cSC4RewardAdvice *>(this);
+    advisors->PushContextAdvice(self);
+    bool result = false;
+    cISCLua *L = advisors->GetScriptingContext();
     Repo_0043EC30 *repo = DAT_00b43db4_0043EC30;
     Info info;
     Info *p = repo->Find(m8c);
@@ -105,18 +66,18 @@ char Advice_0043EC30::GetTrigger()
     }
     int top = L->GetTop();
     L->GetGlobal(PTR_s_advices_00b07e5c_0043EC30);
-    L->Copy(-1);
+    L->GetN(-1);
     L->PushNumber((double)m88);
     L->GetTable(-2);
-    if (!L->IsFn(-1))
+    if (!L->IsTable(-1))
     {
         L->SetTop(top);
-        scr->Unlock();
-        return 0;
+        advisors->PopContextAdvice();
+        return false;
     }
     L->PushString("condition");
     L->GetTable(-2);
-    if (L->Call(0, 1) == 0)
+    if (L->CallProtected(0, 1) == 0)
     {
         if (L->Type(-1) == 4)
         {
@@ -134,7 +95,7 @@ char Advice_0043EC30::GetTrigger()
                 info.flags &= 0xfc;
             }
         }
-        else if (L->IsBool(-1))
+        else if (L->IsNumber(-1))
         {
             int v = (int)L->ToNumber(-1);
             if (v == 0)
@@ -145,22 +106,22 @@ char Advice_0043EC30::GetTrigger()
             {
                 if (!(info.flags & 4))
                 {
-                    result = 1;
+                    result = true;
                     Rec_0043EC30 *c = DAT_00b43d68_0043EC30->Get(m8c);
-                    cRZAutoRefCount<cI206077D2_0043EC30> d;
+                    cRZAutoRefCount<cISC4AdviceSubject> d;
                     GZCOM()->Make(0x6a26d049, 0x6a26d050, d.AsPPVoid());
                     __int64 a;
                     if (c)
                         a = c->a;
                     else
                         a = 0;
-                    d->SetA((int)a);
+                    d->SetData1((int)a);
                     if (c)
                         a = c->b;
                     else
                         a = 0;
-                    d->SetB((int)a);
-                    Show(d);
+                    d->SetData2((int)a);
+                    self->SetEventSubject(d);
                 }
                 info.flags = 6;
             }
@@ -173,9 +134,9 @@ char Advice_0043EC30::GetTrigger()
     }
     repo->Store(m8c, &info);
     L->SetTop(top);
-    scr->Unlock();
+    advisors->PopContextAdvice();
     if (result)
-        result = !Has_0043EC30(0x80);
+        result = !CheckFlags(0x80);
     return result;
 }
 #pragma code_seg()

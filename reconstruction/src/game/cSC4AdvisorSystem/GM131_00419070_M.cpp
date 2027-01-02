@@ -1,18 +1,12 @@
-struct It131_00419070 { char unknown_0x00[0x14]; int val; };
-struct M131_00419070 {
-  It131_00419070 *head;
-  void Find(It131_00419070 **out, const int *key);
-};
-struct S131_00419070 {
-  char unknown_0x00[0x4c]; M131_00419070 m;
-  int GetAdvisor(int key);
-};
+#include "cSC4AdvisorSystem.h"
+
 #pragma code_seg(".text$00419070")
-int S131_00419070::GetAdvisor(int key) {
-  It131_00419070 *it;
-  int r = 0;
-  m.Find(&it, &key);
-  if (it != m.head) r = it->val;
-  return r;
+cISC4Advisor *cSC4AdvisorSystem::GetAdvisor(int32_t advisorID)
+{
+	cISC4Advisor *advisor = 0;
+	tAdvisors::iterator it = mAdvisors.find(advisorID);
+	if (it != mAdvisors.end())
+		advisor = it->second;
+	return advisor;
 }
 #pragma code_seg()

@@ -10,11 +10,10 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
-#include "cRZRandom.h"
 #include "cISCLua.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4Advice.h"
-#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -25,21 +24,7 @@ extern "C" double atan(double);
 
 
 
-class cSC4AdvisorSystemI_0040A390 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A390() = 0; virtual void S06_0040A390() = 0;
-	virtual cISC4Advisor *GetAdvisor_0040A390(int id) = 0;         // +0x1C
-	virtual void S08() = 0;
-	virtual cRZRandom *GetRandom_0040A390() = 0;                    // +0x24
-	virtual void S10_0040A390() = 0; virtual void S11_0040A390() = 0; virtual void S12() = 0; virtual void S13_0040A390() = 0;
-	virtual void S14_0040A390() = 0; virtual void S15_0040A390() = 0; virtual void S16() = 0; virtual void S17_0040A390() = 0;
-	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4Advice *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
-extern cSC4AdvisorSystemI_0040A390 *gAdvisorSystem_0040A390;   // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 
 struct sLuaRef_0040A390
 {
@@ -58,7 +43,7 @@ struct sLuaRef_0040A390
 int __cdecl LUAExtension_disaster_distance_0040A390(lua_State_0040A390 *L)
 {
 	sLuaRef_0040A390 lua_0040A390(L);
-	cISC4AdviceSubject *subject = gAdvisorSystem_0040A390->GetContextAdvice()->GetEventSubject();
+	cISC4AdviceSubject *subject = gAdvisorSystem->GetContextAdvice()->GetEventSubject();
 	if (subject)
 	{
 		lua_0040A390->PushNumber((double)subject->GetData1());

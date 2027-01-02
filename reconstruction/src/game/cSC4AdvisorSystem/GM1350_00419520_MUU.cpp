@@ -1,77 +1,27 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-void *Alloc981_00419520_00419520(unsigned n);
-void Free981_00419520_00419520(void *p);
-struct __declspec(novtable) IGZStr_1350_00419520_00419520 { virtual void v0_00419520_00419520(); };
-struct StdStr_1350_00419520_00419520 {
-    char *b, *e, *c;
-    StdStr_1350_00419520_00419520() { b = 0; e = 0; c = 0; char *p = (char *)Alloc981_00419520_00419520(8); b = p; e = p; c = p + 8; *p = 0; }
-    ~StdStr_1350_00419520_00419520() { if (b) Free981_00419520_00419520(b); }
-};
-struct RZStr_1350_00419520_00419520 : IGZStr_1350_00419520_00419520, StdStr_1350_00419520_00419520 {
-    int rc;
-    RZStr_1350_00419520_00419520() { rc = 0; }
-    virtual ~RZStr_1350_00419520_00419520() {}
-    void Sprintf(const char *fmt, ...);
-    const char *ToChar();
-};
-struct Lua_1350_00419520_00419520 {
-    V4 V4 V1 V1 V1
-    virtual void Pop(int n);
-    V16 V1 V1 V1
-    virtual void PushNumber(double v);
-    V1
-    virtual void PushString(const char *s);
-    V1 V1 V1
-    virtual void GetGlobal(const char *s);
-    V4 V4
-    virtual void SetTable(int i);
-    V16 V4 V1 V1
-    virtual void PushObj(void *o, int t);
-};
-struct Obj_1350_00419520_00419520 { virtual void v0_00419520_00419520(); virtual int AddRef(); };
-struct Adv_1350_00419520_00419520 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual int TypeOf_00419520_00419520(int x);
-    char pad_0x4[0x58 - 4];
-    Lua_1350_00419520_00419520 *lua;
-    bool SetLocalValue(const char *name, double v, Obj_1350_00419520_00419520 *o);
-};
+#include "cISC4AdviceSubject.h"
+#include "cRZString.h"
+#include "cSC4AdvisorSystem.h"
+
+// Sets game[name] to the number and game[name + "_subject"] to the subject, as user data with the subject tag. The interpreter keeps a
+// reference; gc_tag_method releases it. Without a subject it is a null pointer with the tag 0.
 #pragma code_seg(".text$00419520")
-bool Adv_1350_00419520_00419520::SetLocalValue(const char *name, double v, Obj_1350_00419520_00419520 *o)
+bool cSC4AdvisorSystem::SetLocalValue(const char *name, double value, cISC4AdviceSubject *subject)
 {
-    lua->GetGlobal("game");
-    lua->PushString(name);
-    lua->PushNumber(v);
-    lua->SetTable(-3);
-    RZStr_1350_00419520_00419520 s;
-    s.Sprintf("%s_subject", name);
-    Lua_1350_00419520_00419520 * c_10 = lua;
-    c_10->PushString(s.ToChar());
-    if (o)
-    {
-        o->AddRef();
-        Lua_1350_00419520_00419520 * c_50 = lua;
-        c_50->PushObj(o, TypeOf_00419520_00419520(0));
-    }
-    else
-    {
-        lua->PushObj(0, 0);
-    }
-    lua->SetTable(-3);
-    lua->Pop(1);
-    return true;
+	mScriptingContext->GetGlobal("game");
+	mScriptingContext->PushString(name);
+	mScriptingContext->PushNumber(value);
+	mScriptingContext->SetTable(-3);
+	cRZString subjectName;
+	subjectName.Sprintf("%s_subject", name);
+	mScriptingContext->PushString(subjectName.ToChar());
+	if (subject) {
+		subject->AddRef();
+		mScriptingContext->PushUserData(subject, GetDataTag(0));
+	} else {
+		mScriptingContext->PushUserData(0, 0);
+	}
+	mScriptingContext->SetTable(-3);
+	mScriptingContext->Pop(1);
+	return true;
 }
 #pragma code_seg()
-
-
-
-
