@@ -1,25 +1,15 @@
-typedef unsigned bool undefined;
-extern undefined DAT_00b21ae8;
+#include "cSC4AudioScapeManager.h"
 
-#include <vector>
-#include <list>
-struct P_004F5CD0 { int a; P_004F5CD0() : a(0) {} };
-struct S_004F5CD0 {
-    std::vector<int> v0;
-    int a, b, c;
-    std::vector<int> v18;
-    std::list<int> l24, l28;
-    std::vector<int> v2c;
-    int x38, x3c, x40, x44; P_004F5CD0 x48;
-    S_004F5CD0();
-};
+extern float DAT_00b21ae8;   // 0.0f, the filling of a vector without values
+
 #pragma code_seg(".text$004F5CD0")
-S_004F5CD0::S_004F5CD0()
-    : a(*(int *)&DAT_00b21ae8), b(*(int *)&DAT_00b21ae8), c(*(int *)&DAT_00b21ae8)
+cSC4AudioScapeManager::tGroup::tGroup()
+	: mCenter(0.0f, 0.0f, 0.0f), mPositionSum(DAT_00b21ae8), mPositionCount(0), mUseCount(0), mRadius(0.0f), mTimeLeft(0), mInstanceCount(0), mSoundCount(0), mVolume(0)
 {
-    x38 = 0; x3c = 0; x40 = 0x400; x44 = 0x400;
+	for (int i = 0; i < kVolumeCount; i++)
+	{
+		mVolumes[i] = 0;
+		mTargetVolumes[i] = 1024;
+	}
 }
 #pragma code_seg()
-
-
-

@@ -1,15 +1,24 @@
-#include <list>
-struct Item4F5A20_004F5A20 { int a, b, c; int key; };
-struct Obj4F5A20_004F5A20 { char unknown_0x00[0x28]; std::list<Item4F5A20_004F5A20*> items; };
-struct Lock4F5A20_004F5A20 { virtual void v0_004F5A20(); virtual void Lock(); virtual void Unlock(); };
-struct cSC4AudioScapeManager_004F5A20 {
-    char unknown_0x00[0x44]; Lock4F5A20_004F5A20 lock;
-    bool Check004F58B0_004F5A20(unsigned id, unsigned *out);
-    bool UnregisterLayerSound(unsigned id, int key);
-};
+#include "cSC4AudioScapeManager.h"
+
 #pragma code_seg(".text$004F5A20")
-bool cSC4AudioScapeManager_004F5A20::UnregisterLayerSound(unsigned id, int key)
+bool cSC4AudioScapeManager::UnregisterLayerSound(uint32_t layerID, uint32_t soundID)
 {
-if (!Check004F58B0_004F5A20(id, &id)) return false; lock.Lock(); Obj4F5A20_004F5A20 *o = (Obj4F5A20_004F5A20*)id; for (std::list<Item4F5A20_004F5A20*>::iterator it = o->items.begin(); it != o->items.end(); ++it) { Item4F5A20_004F5A20 *p = *it; if (p->key == key) { o->items.erase(it); delete p; lock.Unlock(); return true; } } lock.Unlock(); return false;
+	tLayer *layer;
+	if (!FindLayer(layerID, &layer))
+		return false;
+	mLayerSection.Lock();
+	for (std::list<tSoundDef *>::iterator it = layer->mSounds.begin(); it != layer->mSounds.end(); ++it)
+	{
+		tSoundDef *sound = *it;
+		if (sound->soundID == soundID)
+		{
+			layer->mSounds.erase(it);
+			delete sound;
+			mLayerSection.Unlock();
+			return true;
+		}
+	}
+	mLayerSection.Unlock();
+	return false;
 }
 #pragma code_seg()

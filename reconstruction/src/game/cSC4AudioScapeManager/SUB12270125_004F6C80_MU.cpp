@@ -1,20 +1,7 @@
-// Puts an audio source into the nearest cluster of a group, or into a new cluster. Class and member names are guesses
-// from what this function and the integrated 004F5520 and 004F6AB0 do with them.
 #include <float.h>
-#include <math.h>
-#include <list>
-#pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
+#include "cSC4AudioScapeManager.h"
 
-struct RunningAverage_004F6C80                        // integrated 004F5520
-{
-	cS3DVector3 mean;                           // +0x00
-	cS3DVector3 sum;                            // +0x0c
-	int count;                           // +0x18
-	void Add(const cS3DVector3 &sample);        // 0x004F5520
-};
-
-// free list of fixed-size blocks
+// The page of gAudioScapePool has a name of its own here, 0x00B098AC.
 struct cBlockPool_004F6C80
 {
 	int field_0x0;
@@ -22,91 +9,55 @@ struct cBlockPool_004F6C80
 	void *freeList;                      // +0x08
 	int usedCount;                       // +0x0c
 };
-struct cBlockPoolOwner_004F6C80
-{
-	int field_0x0;
-	cBlockPool_004F6C80 *pool;                    // +0x04
-	void *Grow();                        // 0x0090CF9A
-};
-extern cBlockPoolOwner_004F6C80 DAT_00b098a8_004F6C80;
-extern cBlockPool_004F6C80 *DAT_00b098ac_004F6C80;             // DAT_00b098a8_004F6C80.pool
-inline void *AllocateBlock_004F6C80()
+extern cBlockPool_004F6C80 *DAT_00b098ac_004F6C80;
+
+inline void *cSC4AudioScapeManager::tGroup::operator new(size_t)
 {
 	void *block = DAT_00b098ac_004F6C80->freeList;
 	if (block == 0)
-		block = DAT_00b098a8_004F6C80.Grow();
+		block = gAudioScapePool.TakeBlock();
 	DAT_00b098ac_004F6C80->freeList = *static_cast<void **>(block);
 	DAT_00b098ac_004F6C80->usedCount++;
 	return block;
 }
 
-class cAudioCluster_004F6C80
-{
-public:
-	cAudioCluster_004F6C80();                     // 0x004F5CD0
-	void *operator new(unsigned int) { return AllocateBlock_004F6C80(); }
-	void operator delete(void *);
-
-	RunningAverage_004F6C80 position;             // +0x00
-	int sampleCount;                     // +0x1c
-	float radius;                        // +0x20
-	std::list<void *> sources;           // +0x24
-	int field_0x28;
-	int field_0x2c;
-	int sourceCount;                     // +0x30
-};
-struct cAudioClusterGroup_004F6C80
-{
-	char pad_0x00[0x1c];
-	std::list<cAudioCluster_004F6C80 *> clusters; // +0x1c
-	int clusterCount;                    // +0x20
-	unsigned int flags;                  // +0x24
-	int field_0x28;
-	float radius;                        // +0x2c
-	bool TakesSources() const { return !((flags >> 2) & 1); }
-};
-class cSC4AudioScapeManager_004F6C80
-{
-public:
-	bool AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const cS3DVector3 &position, int, bool create);
-	void UpdateCluster_004F6C80(cAudioClusterGroup_004F6C80 *group, void *region, cAudioCluster_004F6C80 *cluster);   // 0x004F6AB0
-};
+// Puts an instance into the nearest group of a layer, or into a new group.
 #pragma code_seg(".text$004F6C80")
-bool cSC4AudioScapeManager_004F6C80::AddSource(cAudioClusterGroup_004F6C80 *group, void *region, void *source, const cS3DVector3 &position, int, bool create)
+bool cSC4AudioScapeManager::_AddInstanceToCorrectGroup(tLayer *layer, tSoundDef *sound, tInstance *instance, const cS3DVector3 &position, float, bool create)
 {
-	if (!group)
+	if (!layer)
 		return false;
 	float best = FLT_MAX;
-	cAudioCluster_004F6C80 *cluster = 0;
-	std::list<cAudioCluster_004F6C80 *>::iterator end = group->clusters.end();
-	for (std::list<cAudioCluster_004F6C80 *>::iterator it = group->clusters.begin(); it != end; ++it)
+	tGroup *group = 0;
+	std::list<tGroup *>::iterator last = layer->mGroups.end();
+	for (std::list<tGroup *>::iterator it = layer->mGroups.begin(); it != last; ++it)
 	{
-		cAudioCluster_004F6C80 *candidate = *it;
-		float distance = (position - candidate->position.mean).Length();
-		if (!(distance > candidate->radius) && distance < best)
+		tGroup *candidate = *it;
+		float distance = (position - candidate->mCenter).Length();
+		if (!(distance > candidate->mRadius) && distance < best)
 		{
 			best = distance;
-			cluster = candidate;
+			group = candidate;
 		}
 	}
 	if (!create)
 		return false;
-	if (!cluster)
+	if (!group)
 	{
-		cluster = new cAudioCluster_004F6C80;
-		cluster->radius = group->radius;
-		cluster->position.mean = position;
-		group->clusters.push_back(cluster);
-		group->clusterCount++;
+		group = new tGroup;
+		group->mRadius = layer->mRadius;
+		group->mCenter = position;
+		layer->mGroups.push_back(group);
+		layer->mGroupCount++;
 	}
-	if (group->TakesSources())
+	if (layer->KeepsInstances())
 	{
-		cluster->sources.push_back(source);
-		cluster->sourceCount++;
+		group->mInstances.push_back(instance);
+		group->mInstanceCount++;
 	}
-	cluster->position.Add(position);
-	cluster->sampleCount++;
-	UpdateCluster_004F6C80(group, region, cluster);
+	group->CenterAddPosition(position);
+	group->mUseCount++;
+	_UpdateLayerGroup(layer, sound, group);
 	return true;
 }
 #pragma code_seg()

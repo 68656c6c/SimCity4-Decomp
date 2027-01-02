@@ -58,17 +58,19 @@ struct cNodePool : cPoolPages
 	sPoolPageHeader *page;   // +0x04, the page with free blocks
 
 	void *TakeBlock();       // 0x0090CF9A: a block of the next page with free blocks, or of a new page
+
+	void *Take()
+	{
+		void *block = page->freeList;
+		if (!block)
+			block = TakeBlock();
+		page->freeList = *static_cast<void **>(block);
+		page->used++;
+		return block;
+	}
 };
 
-inline void *TakePoolBlock(cNodePool &pool)
-{
-	void *block = pool.page->freeList;
-	if (!block)
-		block = pool.TakeBlock();
-	pool.page->freeList = *static_cast<void **>(block);
-	pool.page->used++;
-	return block;
-}
+inline void *TakePoolBlock(cNodePool &pool) { return pool.Take(); }
 
 // The same pool where blocks go back to it through a free function of its own. kFullPage is the count of blocks a page still has in use after the
 // first one of a full page went back; the bit 0x40000000 marks a page that is out of the list (ReusePage takes it in again).
