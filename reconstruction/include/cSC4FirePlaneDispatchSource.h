@@ -4,7 +4,7 @@
 // SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp in the Mac builds, which give the names of the functions.
 // Order of the virtual functions: class tables 0x00AB1008 (18 slots), 0x00AB0FF8 (4 slots, cIGZMessageTarget2) and 0x00AB0FE0 (6 slots, cIGZSerializable).
 // Names of the fields are ours. They are shown by the constructor (0x006ACE00), Init() (0x006DF8C0) and the functions named beside them.
-// "Shared": cSC4PoliceHelicopterDispatchSource (0x00AB22D0), which has the same layout, has the same address in its table.
+// "Shared": the class of the police helicopters (0x00AB22D0), which has the same layout, has the same address in its table.
 #include <stddef.h>
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"

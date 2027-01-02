@@ -1,6 +1,7 @@
+#include "cSC4PoliceHelicopterDispatchSource.h"
+
 typedef unsigned char byte;
 unsigned int __fastcall FUN_006dc9c0(unsigned int arg1, int _edx, byte arg2);
-unsigned int  FUN_006df750();
 unsigned int  FUN_006e0050();
 unsigned char  FUN_006e0100();
 unsigned char __fastcall FUN_006e0120(int arg1);
@@ -20,9 +21,9 @@ unsigned int __fastcall FUN_006dc9c0(unsigned int arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$006DF750")
-unsigned int  FUN_006df750()
+uint32_t cSC4PoliceHelicopterDispatchSource::GetGZCLSID()
 {
-  return 0xc0b06e8;
+	return 0xc0b06e8;
 }
 
 #pragma code_seg(".text$006E0050")

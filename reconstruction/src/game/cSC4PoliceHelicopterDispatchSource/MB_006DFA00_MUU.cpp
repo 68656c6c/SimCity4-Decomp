@@ -1,68 +1,41 @@
-class cIPropertyHolder_006DFA00;
-
-class cIOccupant_006DFA00
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual cIPropertyHolder_006DFA00 *GetProperties();   // +0x18
-};
-
-bool SetUintProperty_006DFA00(cIPropertyHolder_006DFA00 *holder, unsigned int id, unsigned int value);   // 0x005FE3C0
-
-class cSC4PoliceHelicopterDispatchSource_006DFA00
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void GetVehicles(cIOccupant_006DFA00 *station, unsigned int &mask, unsigned int &base, unsigned int &count);   // +0x1c
-
-	bool DispatchFromStation(cIOccupant_006DFA00 *station, unsigned int &vehicle);
-};
+#include "cISC4Occupant.h"
+#include "cSC4PoliceHelicopterDispatchSource.h"
+#include "cSCPropertyHelp.h"
 
 #pragma code_seg(".text$006DFA00")
-bool cSC4PoliceHelicopterDispatchSource_006DFA00::DispatchFromStation(cIOccupant_006DFA00 *station, unsigned int &vehicle)
+bool cSC4PoliceHelicopterDispatchSource::DispatchFromStation(cISC4Occupant *station, uint32_t *callNumber)
 {
-	unsigned int base = 0;
-	unsigned int mask;
-	unsigned int count;
-	GetVehicles(station, mask, base, count);
+	uint32_t baseCallNumber = 0;
+	uint32_t flags;
+	uint32_t count;
+	GetDispatchesAtStation(station, &flags, &baseCallNumber, &count);
 
-	for (int limit = 1; limit != 0; limit <<= 1)
+	for (int32_t limit = 1; limit != 0; limit <<= 1)
 		;   // empty loop in the original
 
-	unsigned int index;
-	unsigned int bit;   // stays unset when count is 0, as in the original
-	if (vehicle > 0)
+	uint32_t helicopter;
+	uint32_t bit;   // stays unset when count is 0, as in the original
+	if (*callNumber > 0)
 	{
-		index = vehicle - base;
-		if (index <= count)
-			bit = 1 << index;
+		helicopter = *callNumber - baseCallNumber;
+		if (helicopter <= count)
+			bit = 1 << helicopter;
 		else
 			return false;
 	}
 	else
 	{
-		for (index = 0; index < count; ++index)
+		for (helicopter = 0; helicopter < count; ++helicopter)
 		{
-			bit = 1 << index;
-			if (mask & bit)
+			bit = 1 << helicopter;
+			if (flags & bit)
 				break;
 		}
 	}
-	unsigned int found = index + base;
-	mask &= ~bit;
-	SetUintProperty_006DFA00(station->GetProperties(), 0xec0b0709, mask);
-	vehicle = found;
+	uint32_t newCallNumber = helicopter + baseCallNumber;
+	flags &= ~bit;
+	cSCPropertyHelp::SetPropertyValue(station->AsPropertyHolder(), 0xec0b0709, flags);
+	*callNumber = newCallNumber;
 	return true;
 }
 #pragma code_seg()

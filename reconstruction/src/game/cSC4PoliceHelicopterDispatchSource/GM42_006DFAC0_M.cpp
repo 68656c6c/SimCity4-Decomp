@@ -1,8 +1,14 @@
-struct cSC4PoliceHelicopterDispatchSource_006DFAC0 { bool GetDispatchAutomataProperties(unsigned x, unsigned *a, unsigned *b, unsigned *c, unsigned y); };
+#include "cGZPersistResourceKey.h"
+#include "cSC4PoliceHelicopterDispatchSource.h"
+
 #pragma code_seg(".text$006DFAC0")
-bool cSC4PoliceHelicopterDispatchSource_006DFAC0::GetDispatchAutomataProperties(unsigned x, unsigned *a, unsigned *b, unsigned *c, unsigned y)
+bool cSC4PoliceHelicopterDispatchSource::GetDispatchAutomataProperties(const cISC4Occupant *, uint32_t &unknown2, cGZPersistResourceKey &key, uint32_t &unknown4, const cS3DVector3 &)
 {
-    *a = 0x4301; b[0] = 0; b[1] = 0; b[2] = 0; *c = 0x11882;
-    return true;
+	unknown2 = 0x4301;
+	key.type = 0;
+	key.group = 0;
+	key.instance = 0;
+	unknown4 = 0x11882;
+	return true;
 }
 #pragma code_seg()
