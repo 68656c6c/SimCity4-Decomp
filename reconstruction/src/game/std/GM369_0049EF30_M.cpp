@@ -1,12 +1,15 @@
-struct Ob369q_0049EF30 { virtual void v0(); virtual void v1(); virtual void v2(); };
-struct Nd369q_0049EF30 { Nd369q_0049EF30 *next; Nd369q_0049EF30 *prev; Ob369q_0049EF30 *o; };
-struct Ls369q_0049EF30 { Nd369q_0049EF30 *head; void F413E60(); };
+#include <list>
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
+
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList;
+
 #pragma code_seg(".text$0049EF30")
-void __stdcall ReleaseOccupantList(Ls369q_0049EF30 *l)
+void __stdcall ReleaseOccupantList(OccupantList *l)
 {
-    Nd369q_0049EF30 *h = l->head;
-    for (Nd369q_0049EF30 *n = h->next; n != h; n = n->next)
-        n->o->v2();
-    l->F413E60();
+	OccupantList::iterator end = l->end();
+	for (OccupantList::iterator n = l->begin(); n != end; ++n)
+		(*n)->Release();
+	l->clear();
 }
 #pragma code_seg()
