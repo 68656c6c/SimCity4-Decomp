@@ -1,27 +1,22 @@
-struct G155N_006C1D10 { char unknown_0x00[0x14]; bool val; };
-struct G155M_006C1D10 { G155N_006C1D10 *head; void Find(G155N_006C1D10 **out, int *key); };
-struct G155L_006C1D10 { int key; G155N_006C1D10 *it; };
-struct G155_006C1D10 {
-    char unknown_0x00[0x40];
-    G155M_006C1D10 m;
-    bool F1a30();
-    bool F17e0(int k);
-    bool HasOrganicRoadAccess(int k);
-};
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006C1D10")
-bool G155_006C1D10::HasOrganicRoadAccess(int k)
+bool cSC4Lot::HasOrganicRoadAccess(int32_t ePurposeType) const
 {
-    G155L_006C1D10 L;
-    bool b;
-    L.key = 0;
-    m.Find(&L.it, &L.key);
-    if (L.it != m.head) b = L.it->val;
-    else b = F1a30();
-    if (b) return true;
-    if (k == 0) return false;
-    int k2 = k;
-    m.Find(&L.it, &k);
-    if (L.it != m.head) return L.it->val;
-    return F17e0(k2);
+	bool hasAccess;
+	std::map<int32_t, bool>::const_iterator found = mRoadAccess.find(0);
+	if (found != mRoadAccess.end())
+		hasAccess = found->second;
+	else
+		hasAccess = const_cast<cSC4Lot *>(this)->CalculateRoadAccess();
+	if (hasAccess)
+		return true;
+	if (ePurposeType == 0)
+		return false;
+
+	found = mRoadAccess.find(ePurposeType);
+	if (found != mRoadAccess.end())
+		return found->second;
+	return const_cast<cSC4Lot *>(this)->CalculateOrganicRoadAccess(ePurposeType);
 }
 #pragma code_seg()

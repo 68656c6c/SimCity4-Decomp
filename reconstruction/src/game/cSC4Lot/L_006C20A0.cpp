@@ -1,13 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006C20A0
-{
-    void SetFacing(char v);
-};
+#include "cSC4Lot.h"
 
 #pragma code_seg(".text$006C20A0")
-void cThing_006C20A0::SetFacing(char v)
+void cSC4Lot::SetFacing(int32_t nFacing)
 {
-    *(uint8_t *)((char *)this + 0x7e) = v;
+	mFacing = nFacing;
 }
 #pragma code_seg()

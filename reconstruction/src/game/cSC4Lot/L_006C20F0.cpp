@@ -1,16 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_006C20F0
-{
-    uint8_t pad0[0x81];
-    uint8_t value;
-
-    uint32_t GetZoneType();
-};
+#include "cSC4Lot.h"
 
 #pragma code_seg(".text$006C20F0")
-uint32_t cThing_006C20F0::GetZoneType()
+int32_t cSC4Lot::GetZoneType() const
 {
-    return value;
+	return mZoneType;
 }
 #pragma code_seg()

@@ -1,14 +1,12 @@
-struct G92N_006C0510 { char pad_u1[0x14]; short v; };
-struct G92M_006C0510 { G92N_006C0510 *end; void Find_00497520(G92N_006C0510 **out, unsigned *key); };
-struct G92X_006C0510 { char pad_u2[0x60]; G92M_006C0510 m; short GetTravelPopulation(unsigned id); };
+#include "cSC4Lot.h"
+
 #pragma code_seg(".text$006C0510")
-short G92X_006C0510::GetTravelPopulation(unsigned id)
+uint16_t cSC4Lot::GetTravelPopulation(int32_t eDeveloperType) const
 {
-    short r = 0;
-    unsigned k = id;
-    G92N_006C0510 *it;
-    m.Find_00497520(&it, &k);
-    if (it != m.end) r = it->v;
-    return r;
+	uint16_t population = 0;
+	PopulationMap::const_iterator found = mTravelPopulations.find(eDeveloperType);
+	if (found != mTravelPopulations.end())
+		population = found->second;
+	return population;
 }
 #pragma code_seg()
