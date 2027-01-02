@@ -87,8 +87,8 @@ S ??_7cClass0A401BA0_A93FC4@@6B@ .rdata$00A93FC4
 S ??_7cClass8A427F7C_A93FDC@@6B@ .rdata$00A93FDC
 S ??_7cClassCA426982_A93FF4@@6B@ .rdata$00A93FF4
 S ??_7cClassAA355871_A9403C@@6B@ .rdata$00A9403C
-S ?sDirector@?1??GetCOMDirectorFDB5CA17@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorFDB5CA17@@A .bss$00B21978
-S ?$S1@?1??GetCOMDirectorFDB5CA17@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B219E4
+S ?sDirector@?1??GetSC4AudioCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorFDB5CA17@@A .bss$00B21978
+S ?$S1@?1??GetSC4AudioCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B219E4
 R ??0cIGZUnknown@@QAE@XZ
 R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
 R ?AddRef@cRZCOMDllDirector@@W3AEIXZ

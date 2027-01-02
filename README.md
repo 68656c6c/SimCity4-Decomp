@@ -22,7 +22,7 @@ An issue is a place that breaks one of our [structural rules](docs/structural-ru
 
 ![Function names by strength of the evidence](docs/img/overview_names.svg)
 
-How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 32% of the function names are backed so far. For types, members and variables there is no such evidence yet.
+How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 33% of the function names are backed so far. For types, members and variables there is no such evidence yet.
 
 ## More details
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 10,162 | 34.52% |
+| Original, 90%+ sure | the original name, at least 90% likely | 10,345 | 35.14% |
 | Probably original | some evidence for it, but weaker or not measured | 1,839 | 6.25% |
 | Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,286 | 31.54% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,109 | 3.77% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,043 | 23.92% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 962 | 3.27% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,007 | 23.80% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,199 | 1,675 | 18,047 | 75% |
+| Functions | 4,163 | 1,675 | 18,083 | 76% |
 | Types | 24,023 | 1,836 | 15,248 | 37% |
 | Members | 20,155 | 14,967 | 32,081 | 48% |
-| Virtual methods | 11,028 | 1,824 | 22,205 | 63% |
+| Virtual methods | 11,026 | 1,824 | 22,207 | 63% |
 | Parameters | 4,248 | 17,080 | 27,532 | 56% |
 | Locals | 3,519 | 28,581 | 54,568 | 63% |
 | Globals | 3,736 | 12 | 1,499 | 29% |
 | Other | 421 | 146 | 5,262 | 90% |
-| **All** | 71,329 | 66,121 | 176,442 | 56% |
+| **All** | 71,291 | 66,121 | 176,480 | 56% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,9 +85,9 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 10,162 | 68.29% |
-| Our source has another name | 1,016 | 6.83% |
-| Our source has a generated name | 386 | 2.59% |
+| Our source uses it | 10,345 | 69.52% |
+| Our source has another name | 869 | 5.84% |
+| Our source has a generated name | 350 | 2.35% |
 | Our source has a weak name | 522 | 3.51% |
 | Only passes a call on, made by a tool, gets no name | 1,078 | 7.24% |
 | Not integrated yet | 1,716 | 11.53% |

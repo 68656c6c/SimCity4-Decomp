@@ -7,9 +7,9 @@ S ??_C@_04DHODOIHP@?$CFld?0?$AA@ .rdata$00AD448C
 S ??_C@_08FCPPFJIK@0x?$CF08lx?0?$AA@ .rdata$00AD4494
 S ??_C@_04FHLKPAO@ETKD?$AA@ .rdata$00AD44A0
 S ??_C@_07KANNJHIO@TKDT?02?0?$AA@ .rdata$00AD44A8
-S ?sep@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633CC
-S ?etkd@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633E0
-S ?$S1@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4IA .bss$00B633F4
+S ?sep@?1??Write_OldFormat@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633CC
+S ?etkd@?1??Write_OldFormat@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633E0
+S ?$S1@?1??Write_OldFormat@cSndPropsF113@@QAE_NPAXII@Z@4IA .bss$00B633F4
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
