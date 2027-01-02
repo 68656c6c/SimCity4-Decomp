@@ -1,6 +1,5 @@
 #include "cISCLua.h"
 #include "gzcom.h"
-struct lua_State;
 struct sLuaRef {
     cISCLua* p;
     sLuaRef(lua_State* L) : p(0)

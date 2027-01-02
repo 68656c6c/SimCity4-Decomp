@@ -22,8 +22,6 @@
 
 template <int N> struct Idx {};
 
-struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -264,7 +262,6 @@ SL(cIWinSlot3c, 0x3c, void, (void *p))
 SL(cIWinSlot40, 0x40, void, (int a))
 struct cIWinF : Pad<0x14 / 4 - 3, W0> { virtual void m(); };
 
-
 #pragma code_seg()
 
 SL(cSvc5c, 0x5c, void, (void *p))
@@ -283,7 +280,6 @@ SL(cObj10c, 0x10, bool, (void *a, void *b, void *c))
 SL(cObj14, 0x14, void, ())
 SL(cFw24, 0x24, void, (void *p))
 cIMgrD3 *Get90DDF1();   // 0x0090DDF1
-
 
 #pragma code_seg(".text$008B0860")
 bool cDbgWinX::Init()

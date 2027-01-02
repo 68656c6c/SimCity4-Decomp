@@ -23,14 +23,10 @@
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
-struct lua_State_0040AC10;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
 
-
-
 struct sPct_0040AC10 { sPct_0040AC10() {} float v; };   // SC4Percentage (0..1)
-
 
 class cINdCancelI_0040AC10 : public cIGZUnknown
 {
@@ -73,7 +69,6 @@ public:
 	virtual cIGZDate *GetCurrentDate() = 0;                // +0x1C
 };
 extern cIDateServiceI_0040AC10 *gDateService_0040AC10;   // 0x00B43D5C
-
 
 struct sCondStatus_0040AC10
 {
@@ -123,7 +118,7 @@ extern cIGZMessageServer2 *gMessageServer_0040AC10;   // 0x00B43CCC
 struct sLuaRef_0040AC10
 {
 	cISCLua *p;
-	sLuaRef_0040AC10(lua_State_0040AC10 *L) : p(0)
+	sLuaRef_0040AC10(lua_State *L) : p(0)
 	{
 		cIGZUnknown *w = ((cIGZUnknown **)L)[-1];
 		if (w)
@@ -134,7 +129,7 @@ struct sLuaRef_0040AC10
 };
 
 #pragma code_seg(".text$0040AC10")
-int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State_0040AC10 *L)
+int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State *L)
 {
     sLuaRef_0040AC10 lua(L);
     cISC4AdvisorSystem *sys = gAdvisorSystem_0040AC10;

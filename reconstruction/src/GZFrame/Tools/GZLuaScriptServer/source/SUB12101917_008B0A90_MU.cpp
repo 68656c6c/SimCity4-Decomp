@@ -22,8 +22,6 @@
 
 template <int N> struct Idx_008B0A90 {};
 
-struct lua_State_008B0A90 { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -71,7 +69,7 @@ struct cLBb_008B0A90 : Pad_008B0A90<13, cLBa_008B0A90> { virtual void v112_008B0
 
 struct cIKey_008B0A90 : Pad_008B0A90<7, W0_008B0A90> { virtual int v10_008B0A90() = 0; };
 struct cIObj13c_008B0A90 : Pad_008B0A90<7, W0_008B0A90> { virtual int v10_008B0A90(const cRZString *name, struct L20_008B0A90 *out) = 0; };
-struct cIObj130_008B0A90 : Pad_008B0A90<1, W0_008B0A90> { virtual lua_State_008B0A90 *GetState_008B0A90() = 0; virtual void v5_008B0A90(int r) = 0; virtual void v6_008B0A90() = 0; virtual void v7_008B0A90() = 0; virtual void v8_008B0A90() = 0; virtual void v9_008B0A90(void *out) = 0; virtual void v10_008B0A90() = 0; virtual void v11_008B0A90() = 0; virtual void v12_008B0A90() = 0; virtual void v13_008B0A90(void *out) = 0; };
+struct cIObj130_008B0A90 : Pad_008B0A90<1, W0_008B0A90> { virtual lua_State *GetState_008B0A90() = 0; virtual void v5_008B0A90(int r) = 0; virtual void v6_008B0A90() = 0; virtual void v7_008B0A90() = 0; virtual void v8_008B0A90() = 0; virtual void v9_008B0A90(void *out) = 0; virtual void v10_008B0A90() = 0; virtual void v11_008B0A90() = 0; virtual void v12_008B0A90() = 0; virtual void v13_008B0A90(void *out) = 0; };
 struct cIMgrD3_008B0A90 : Pad_008B0A90<6, W0_008B0A90>
 {
 	virtual void v9_008B0A90(int key) = 0;

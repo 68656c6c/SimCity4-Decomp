@@ -22,8 +22,6 @@
 
 template <int N> struct Idx {};
 
-struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
