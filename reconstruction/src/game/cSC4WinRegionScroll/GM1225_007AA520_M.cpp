@@ -7,7 +7,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 
 struct G7A_W { char FUN_0099bc31(); char FUN_0099c2c3(); };
 #pragma code_seg(".text$007AA520")
-bool __fastcall FUN_007aa520_b(int *arg1)
+bool __fastcall Init(int *arg1)
 {
 
   char c1;

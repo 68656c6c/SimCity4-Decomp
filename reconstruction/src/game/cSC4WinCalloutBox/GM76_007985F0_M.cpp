@@ -8,10 +8,10 @@ struct G76W_007985F0 {
 	G76P_007985F0 pt;
 	char pad_0xf4[0x12c-0xf4];
 	unsigned flags;
-	void Set(const G76P_007985F0 *p);
+	void SetPointOfInterest(const G76P_007985F0 *p);
 };
 #pragma code_seg(".text$007985F0")
-void G76W_007985F0::Set(const G76P_007985F0 *p)
+void G76W_007985F0::SetPointOfInterest(const G76P_007985F0 *p)
 {
 	if (pt.Ne(*p)) {
 		pt = *p;

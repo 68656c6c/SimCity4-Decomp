@@ -1,7 +1,7 @@
 // 4 x 4 box filter for 32-bit colour: every destination pixel is the rounded average of 16 source pixels.
 typedef unsigned int uint32_t;
 #pragma code_seg(".text$007A6BD0")
-void Downsample4x4_007A6BD0(uint32_t *dest, int destPitch, const uint32_t *source, int sourcePitch, int width, int height)
+void Downsample16(uint32_t *dest, int destPitch, const uint32_t *source, int sourcePitch, int width, int height)
 {
 	sourcePitch >>= 2;
 	destPitch >>= 2;

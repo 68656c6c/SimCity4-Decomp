@@ -11,10 +11,10 @@ struct G147T_007A7140 {
 	char on;
 	char unknown_0xfd[4];
 	char hooked;
-	void Hook();
+	void HookOccupantMessages();
 };
 #pragma code_seg(".text$007A7140")
-void G147T_007A7140::Hook()
+void G147T_007A7140::HookOccupantMessages()
 {
 	if (!hooked && on) {
 		G147S_007A7140 *p = DAT_00b43ccc;

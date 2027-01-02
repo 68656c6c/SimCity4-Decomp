@@ -54,10 +54,10 @@ struct Scr {
   V16 V16 V4 V4 V1 virtual int s41(); virtual int s42();
   char pad_0x4[0x158 - 4]; U* m158; U* m15c; Cam* m160; Cc* m164; Rd* m168; U* m16c; char pad_0x170[0x1a4 - 0x170]; int m1a4;
   char FUN_007ac1a0();
-  void Init();
+  void InitApplicationServices();
 };
 #pragma code_seg(".text$007ACC90")
-void Scr::Init()
+void Scr::InitApplicationServices()
 {
     Xo *x;
     Rc rc;

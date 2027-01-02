@@ -19,10 +19,10 @@ struct Img981a {
     virtual unsigned W();
     virtual unsigned H();
     int m4[4]; int m14; float m18; int m1c[4]; int m2c; int m30;
-    bool SetCenter(int x, int y);
+    bool CenterOnImagePixel(int x, int y);
 };
 #pragma code_seg(".text$007C0960")
-bool Img981a::SetCenter(int x, int y)
+bool Img981a::CenterOnImagePixel(int x, int y)
 {
     unsigned w = W();
     unsigned h = H();

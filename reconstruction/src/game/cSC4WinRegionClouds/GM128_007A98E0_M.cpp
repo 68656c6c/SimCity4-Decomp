@@ -5,10 +5,10 @@ extern const double DAT_00a80ab0;
 extern const double DAT_00ab3ad0;
 struct G128C_007A98E0 {
   char unknown_0x00[0xf8]; float f0, f1, f2, f3, f4, f5; unsigned char b0, b1; char pad_0x112[0x128 - 0x112]; G128R_007A98E0 rng;
-  void Init(G128O_007A98E0 *o);
+  void InitCloud(G128O_007A98E0 *o);
 };
 #pragma code_seg(".text$007A98E0")
-void G128C_007A98E0::Init(G128O_007A98E0 *o)
+void G128C_007A98E0::InitCloud(G128O_007A98E0 *o)
 {
     o->x = f0 - DAT_00ab7e10;
     o->y = rng.F_0091372E() * (f3 - f1) + (f1 - DAT_00ab7e10);

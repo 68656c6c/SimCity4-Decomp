@@ -11,7 +11,7 @@ struct G149Com_007BFD60 {
 G149Com_007BFD60* __cdecl G149GZCOM_0090DDF1();
 extern G149Fac_007BFD60* DAT_00b4e1dc;
 #pragma code_seg(".text$007BFD60")
-bool G149SetBMP_007BFD60(G149Buf_007BFD60** out, const G149Str_007BFD60* name)
+bool SetBMPFromFile(G149Buf_007BFD60** out, const G149Str_007BFD60* name)
 {
     if (out != 0) {
         G149Buf_007BFD60* buf = 0;

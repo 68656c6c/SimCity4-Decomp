@@ -1,4 +1,4 @@
-void __fastcall FUN_007b69e0(int arg1);
+void __fastcall DoModalWin(int arg1);
 extern unsigned char DAT_00b43ce0;
 
 
@@ -11,7 +11,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 
 struct AGP7B { int x; void Ctor_5f9320(int,int,int,int); void Dtor_5f9360(); };
 #pragma code_seg(".text$007B69E0")
-void __fastcall FUN_007b69e0(int arg1)
+void __fastcall DoModalWin(int arg1)
 {
     AGP7B g;
     g.Ctor_5f9320(0,0,1,1);

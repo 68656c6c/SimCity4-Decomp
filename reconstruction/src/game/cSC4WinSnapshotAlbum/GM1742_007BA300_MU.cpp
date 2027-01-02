@@ -11,9 +11,9 @@ struct Str16_007BA300 { void *vt; SB16_007BA300 s; int m; Str16_007BA300() { vt 
 struct Vec16_007BA300 { unsigned x; std::vector<char> v; };
 struct File16_007BA300 { char d[0x80]; File16_007BA300(Str16_007BA300 *p); ~File16_007BA300(); char Open(int a, int b, int c); char SetLength(int n); int Seek(int pos); char Write(const void *p, int n); char Close(); };
 char __cdecl FUN_0091a1a6_007BA300(Str16_007BA300 *p);
-struct Alb16_007BA300 { void GetPath(int a, Str16_007BA300 *out); char Save(int a, Vec16_007BA300 *d); };
+struct Alb16_007BA300 { void GetPath(int a, Str16_007BA300 *out); char SaveDescriptionOfFile(int a, Vec16_007BA300 *d); };
 #pragma code_seg(".text$007BA300")
-char Alb16_007BA300::Save(int a, Vec16_007BA300 *d)
+char Alb16_007BA300::SaveDescriptionOfFile(int a, Vec16_007BA300 *d)
 {
     Str16_007BA300 path;
     GetPath(a, &path);

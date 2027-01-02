@@ -1,7 +1,7 @@
 typedef unsigned bool undefined;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_007ac380(int arg1);
+void __fastcall ShutdownApplicationServices(int arg1);
 extern undefined DAT_00b43cf8;
 extern undefined DAT_00b43d1c;
 extern undefined DAT_00b43dd0;
@@ -15,7 +15,7 @@ struct V0 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3
 struct G7_Cam { void Shutdown(); };
 struct G7_Dll { bool OnUnload(); };
 #pragma code_seg(".text$007AC380")
-void __fastcall FUN_007ac380(int arg1)
+void __fastcall ShutdownApplicationServices(int arg1)
 {
     int *pi1;
     DAT_00b43d1c = 0;

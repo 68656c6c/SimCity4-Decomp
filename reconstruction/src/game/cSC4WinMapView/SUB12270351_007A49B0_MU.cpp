@@ -1,4 +1,4 @@
-// cSC4WinMapView_007A49B0::SetMapView: switches the city map to the data view with the given number; 0 restores the plain map.
+// cSC4WinMapView_007A49B0::SetDataView: switches the city map to the data view with the given number; 0 restores the plain map.
 // The view is described by an exemplar (group 0x690F693F) whose properties are read one by one (names inferred).
 #include <stddef.h>
 #include "cRZString.h"
@@ -174,7 +174,7 @@ extern cIGZPersistResourceManager *gResourceManager_007A49B0;   // 0x00B43CA8
 class cSC4WinMapView_007A49B0
 {
 public:
-	bool SetMapView(uint32_t view);
+	bool SetDataView(uint32_t view);
 private:
 	void ClearHighlights_007A49B0();             // 0x0079FB20
 	void UpdateHighlights_007A49B0();            // 0x007A1A00
@@ -221,7 +221,7 @@ inline uint32_t MultiplyByAlpha_007A49B0(uint32_t color)
 }
 
 #pragma code_seg(".text$007A49B0")
-bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
+bool cSC4WinMapView_007A49B0::SetDataView(uint32_t view)
 {
 	if (!mbActive)
 		return false;

@@ -6,7 +6,7 @@ const unsigned int kIID_cIGZWinBtn = 0x8810;
 class cSC4WinRegionScreen_007ABDF0 : public cIGZWin
 {
 public:
-    void ShowTab(int tab);
+    void ShowPanel(int tab);
 
     char pad_0x004[0xe8];
     cRZAutoRefCount<cIGZWin> tabButtons[3];   // +0xec
@@ -14,7 +14,7 @@ public:
 };
 #pragma code_seg(".text$007ABDF0")
 // Shows one tab, or hides it when it is already visible.
-void cSC4WinRegionScreen_007ABDF0::ShowTab(int tab)
+void cSC4WinRegionScreen_007ABDF0::ShowPanel(int tab)
 {
     int selected = -1;
     cIGZWin *bar = GetChildWindowFromID(0x09ebe9ee);

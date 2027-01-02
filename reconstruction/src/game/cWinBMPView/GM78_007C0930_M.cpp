@@ -5,10 +5,10 @@ struct G78P_007C0930 {
 };
 struct G78_007C0930 {
 	char unknown_0x00[0x2c]; int x, y;
-	bool Run(int a, int b);
+	bool SetOrigin(int a, int b);
 };
 #pragma code_seg(".text$007C0930")
-bool G78_007C0930::Run(int a, int b)
+bool G78_007C0930::SetOrigin(int a, int b)
 {
 	x = a;
 	y = b;

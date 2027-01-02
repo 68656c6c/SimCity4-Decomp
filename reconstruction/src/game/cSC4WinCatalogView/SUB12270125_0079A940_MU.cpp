@@ -185,7 +185,7 @@ public:
 	virtual void vfn_0x240_0079A940();
 	virtual void vfn_0x244_0079A940();
 	virtual void SendCommand_0079A940(int id, int kind, unsigned int message, int data1, int data2);   // +0x248
-	bool OnMouseUp(int x, int y, int modifiers);
+	bool GZOnMouseUpL(int x, int y, int modifiers);
 
 	char pad_0x04[0x4c - 0x04];
 	int id;                              // +0x4c
@@ -197,7 +197,7 @@ public:
 };
 
 #pragma code_seg(".text$0079A940")
-bool cMenuWindow_0079A940::OnMouseUp(int x, int y, int modifiers)
+bool cMenuWindow_0079A940::GZOnMouseUpL(int x, int y, int modifiers)
 {
 	if (hotItem >= 0 && items[hotItem]->IsEnabled())
 	{

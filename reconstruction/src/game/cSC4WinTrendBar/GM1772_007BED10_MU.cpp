@@ -12,10 +12,10 @@ struct C_7BED10_007BED10 {
     float ec;
     char pad_0xf0[0xf8 - 0xf0];
     Curve_7BED10_007BED10 curve;
-    void Update(float x);
+    void UpdateValue(float x);
 };
 #pragma code_seg(".text$007BED10")
-void C_7BED10_007BED10::Update(float x)
+void C_7BED10_007BED10::UpdateValue(float x)
 {
     float oldv = e4;
     float oldd = ec;

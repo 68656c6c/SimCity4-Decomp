@@ -571,7 +571,7 @@ public:
 	virtual void RenderTile(cIGZBuffer *target, int x, int y);
 	void CenterPoint(const cRegionTile &tile, int &x, int &y) const;
 	void DrawTileNow(cRegionTile *tile);                         // 0x007B59B0
-	void RedrawTile(cRegionTile *tile);
+	void InvalidateRegion(cRegionTile *tile);
 	void SetScrollPos(int x, int y);
 	void InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cISC4RegionalCity> *cityRef);
 	void MakeMayorTitle(cISC4RegionalCity *city, cRZString &name);   // 0x007B3170
@@ -718,7 +718,7 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 }
 #pragma code_seg()
 
-// Both callees of RedrawTile have to be visible: cl then sees that CenterPoint does not keep the addresses of x
+// Both callees of InvalidateRegion have to be visible: cl then sees that CenterPoint does not keep the addresses of x
 // and y, and that InvalidateRect only reads the area.
 // marks every tile that the area touches as dirty
 #pragma code_seg(".text$007B2620")
@@ -736,7 +736,7 @@ void cTileCache::InvalidateRect(const cRZRect *area)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007B5CA0")
-void cSC4WinRegionView::RedrawTile(cRegionTile *tile)
+void cSC4WinRegionView::InvalidateRegion(cRegionTile *tile)
 {
 	int x, y;
 	CenterPoint(*tile, x, y);

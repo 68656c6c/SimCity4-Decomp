@@ -7,10 +7,10 @@ public:
     int m4, m8, mc, m10, m14;
     float scale;
     int ox, oy;
-    bool ToCell(int x, int y, int *cx, int *cy);
+    bool WindowPixelToImagePixel(int x, int y, int *cx, int *cy);
 };
 #pragma code_seg(".text$007BFCC0")
-bool C7BF_007BFCC0::ToCell(int x, int y, int *cx, int *cy)
+bool C7BF_007BFCC0::WindowPixelToImagePixel(int x, int y, int *cx, int *cy)
 {
     *cx = x;
     *cy = y;

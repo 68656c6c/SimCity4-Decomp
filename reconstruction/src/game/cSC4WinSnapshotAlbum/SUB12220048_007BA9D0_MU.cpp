@@ -81,12 +81,12 @@ public:
     bool RefreshGraphicList_007BA9D0(bool* changed);
     bool FUN_007b93c0_007BA9D0(cRZString* path, cRZString* out);
     bool GetDescriptionOfFile_007BA180_007BA9D0(cRZString* path, cRZString* out);
-    bool ShowGraphic(const cRZString* name, bool refresh);
+    bool SetCurrentFile(const cRZString* name, bool refresh);
     bool SetInitialFile();
     int update_list_of_album_directories_007BA9D0(bool* changed, bool flag);
 };
 #pragma code_seg(".text$007BA9D0")
-bool cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic(const cRZString* name, bool refresh)
+bool cSC4WinSnapshotAlbum_007BA9D0::SetCurrentFile(const cRZString* name, bool refresh)
 {
     cRZString file(*name);
     cRZString path(mAlbumRoot);
@@ -221,7 +221,7 @@ int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(boo
             set_image_count_text_007B7230_007BA9D0(0, mImages.size());
             {
                 cRZString none;
-                ShowGraphic(&none, true);
+                SetCurrentFile(&none, true);
             }
         }
         if (mpList) {
@@ -232,7 +232,7 @@ int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(boo
     return mAlbums.size();
 }
 #pragma code_seg()
-// The visible body of ShowGraphic (above) lets cl drop the unused stores of the local file name, as in the original.
+// The visible body of SetCurrentFile (above) lets cl drop the unused stores of the local file name, as in the original.
 #pragma code_seg(".text$007BC120")
 bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
 {
@@ -259,6 +259,6 @@ bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
     file = mCaptionPath;
     mCaptionPath.clear();
     set_image_count_text_007B7230_007BA9D0(0, mImages.size());
-    return ShowGraphic(&file, false);
+    return SetCurrentFile(&file, false);
 }
 #pragma code_seg()
