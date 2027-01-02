@@ -27,10 +27,10 @@ bool cSC4TrafficAutomaton::Read(cIGZIStream &stream)
         stream.GetUint32(count);
         for (uint32_t i = 0; i < count; i++)
         {
-            tRouteStep step;
+            cISC4PathFinder::RouteData step;
             stream.GetUint8(step.x);
             stream.GetUint8(step.z);
-            stream.GetUint8(step.field_0x02);
+            stream.GetUint8(step.travelType);
             route.push_back(step);
         }
     }

@@ -19,11 +19,11 @@ bool cSC4TrafficAutomaton::Write(cIGZOStream &stream)
 		stream.SetUint32(pathKey);
 		stream.SetUint32(pathPointIndex);
 		stream.SetUint32(route.size());
-		for (std::deque<tRouteStep>::iterator it = route.begin(); it != route.end(); ++it)
+		for (std::deque<cISC4PathFinder::RouteData>::iterator it = route.begin(); it != route.end(); ++it)
 		{
 			stream.SetUint8(it->x);
 			stream.SetUint8(it->z);
-			stream.SetUint8(it->field_0x02);
+			stream.SetUint8(it->travelType);
 		}
 	}
 	return ok;

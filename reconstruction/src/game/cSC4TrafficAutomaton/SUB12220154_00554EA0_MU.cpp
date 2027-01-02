@@ -7,26 +7,8 @@
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cSC4TrafficAutomaton.h"
 
-typedef std::deque<cSC4TrafficAutomaton::tRouteStep> Route_00554EA0;
+typedef std::deque<cISC4PathFinder::RouteData> Route_00554EA0;
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00554EA0;
-struct cISC4PathFinder_00554EA0
-{
-	virtual void vfn_0x00_00554EA0(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(int value);
-	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetRouteInfo(Route_00554EA0 *route);        // +0x20
-	virtual void vfn_0x24(int value);
-	virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30();
-	virtual void vfn_0x34(int a, int b);
-	virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(int value);
-	virtual void SetStartRect(SC4Rect<int32_t> area);       // +0x4c
-	virtual void SetEndRect(SC4Rect<int32_t> area);        // +0x50
-	virtual void vfn_0x54_00554EA0();
-	virtual void Reset();                       // +0x58
-	virtual int FindPath();                     // +0x5c
-};
 struct cISC4ConnectionManager_00554EA0
 {
 	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -54,10 +36,10 @@ cISC4NeighborConnection *cSC4TrafficAutomaton::FindBestNeighborConnection()
 	cISC4TrafficSimulator *traffic = gTrafficSimulator_00554EA0;
 	if (!city || !manager || !traffic)
 		return 0;
-	cISC4PathFinder_00554EA0 *pathFinder = 0;
+	cISC4PathFinder *pathFinder = 0;
 	int bestLength = 0x7fffffff;
 	cRZAutoRefCount<cISC4NeighborConnection> best;
-	traffic->CreatePathFinder(reinterpret_cast<cISC4PathFinder **>(&pathFinder));
+	traffic->CreatePathFinder(&pathFinder);
 	if (!pathFinder)
 		return 0;
 	int cellCountX = city->CellCountX();
@@ -98,13 +80,13 @@ cISC4NeighborConnection *cSC4TrafficAutomaton::FindBestNeighborConnection()
 		goal.right = goal.left;
 		goal.bottom = goal.top;
 		pathFinder->SetStartRect(start);
-		pathFinder->vfn_0x34(2, 1);
-		pathFinder->vfn_0x48(0);
-		pathFinder->vfn_0x14(1);
-		pathFinder->vfn_0x24(3);
+		pathFinder->SetTravelTypeFlag(2, true);
+		pathFinder->SetTrafficDensity(0);
+		pathFinder->SetFlag(cISC4PathFinder::kTripUnlimited);
+		pathFinder->SetTripDestinationFilter(cISC4PathFinder::kDestinationRect);
 		pathFinder->SetRouteInfo(&route);
 		pathFinder->SetEndRect(goal);
-		if (pathFinder->FindPath() == 1)
+		if (pathFinder->FindPath() == cISC4PathFinder::kPathFound)
 		{
 			int length = route.size();
 			if (length < bestLength)

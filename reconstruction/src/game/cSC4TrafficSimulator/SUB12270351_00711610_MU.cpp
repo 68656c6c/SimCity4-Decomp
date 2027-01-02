@@ -1,38 +1,14 @@
 #include <list>
 #include <vector>
 #include "cISC4Lot.h"
+#include "cISC4PathFinder.h"
 #include "cISC4TrafficSource.h"
 #include "SC4Rect.h"
-
-class cISC4PathFinder_00711610
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetFlag(int flag);                                         // +0x14
-	virtual void ClearFlag_00711610(int flag);
-	virtual void ClearAllFlags();                                           // +0x1c
-	virtual void SetRouteInfo_00711610(void *routes);
-	virtual void SetTripDestinationFilter(int filter);                      // +0x24
-	virtual void SetDestinationFlag(int flag);                              // +0x28
-	virtual void ClearDestinationFlag_00711610(int flag);
-	virtual void ClearAllDestinationFlags();                                // +0x30
-	virtual void SetTravelTypeFlag(int flag, bool set);                     // +0x34
-	virtual void ClearTravelTypeFlag_00711610(int flag);
-	virtual void ClearAllTravelTypeFlags();                                 // +0x3c
-	virtual void SetStartingCostArray(float *costs);                        // +0x40
-	virtual void SetMaxTripLength(float length);                            // +0x44
-	virtual void SetTrafficDensity_00711610(unsigned long density);
-	virtual void SetStartRect(SC4Rect<int32_t> rect);                          // +0x4c
-};
 
 class cSC4TrafficSimulator_00711610
 {
 public:
-	bool SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot *lot);
+	bool SetupPathFinderForLot(cISC4PathFinder *pathFinder, cISC4Lot *lot);
 
 private:
 	char pad_0x000[0xc54];
@@ -42,7 +18,7 @@ private:
 };
 
 #pragma code_seg(".text$00711610")
-bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_00711610 *pathFinder, cISC4Lot *lot)
+bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder *pathFinder, cISC4Lot *lot)
 {
 	if (!pathFinder || !lot)
 		return false;
@@ -73,9 +49,9 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 	pathFinder->ClearAllTravelTypeFlags();
 	pathFinder->SetStartingCostArray(0);
 	pathFinder->SetMaxTripLength(tripScale);
-	pathFinder->SetTripDestinationFilter(0);
+	pathFinder->SetTripDestinationFilter(cISC4PathFinder::kDestinationStandard);
 	pathFinder->ClearAllDestinationFlags();
-	pathFinder->SetDestinationFlag(1 << wealth);
+	pathFinder->SetDestinationFlag(static_cast<cISC4PathFinder::DestinationFlag>(1 << wealth));
 
 	switch (wealth)
 	{
@@ -100,7 +76,7 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 		}
 		break;
 	case 3:
-		pathFinder->SetFlag(1);
+		pathFinder->SetFlag(cISC4PathFinder::kTripUnlimited);
 		pathFinder->SetTravelTypeFlag(0x30, true);
 		break;
 	default:
