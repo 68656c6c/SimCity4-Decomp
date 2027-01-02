@@ -31,10 +31,10 @@ virtual int V15();
  void F00728220(void *);
  void F00726510(void *, void *);
  void F00725A70(unsigned, void *, int, int);
- void Sim(int arg, int);
+ void DoMonthlySimulation(int arg, int);
 };
 #pragma code_seg(".text$00729630")
-void G132V_00729630::Sim(int arg, int)
+void G132V_00729630::DoMonthlySimulation(int arg, int)
 {
  if (arg == 1) {
   if (b) {

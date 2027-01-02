@@ -3,9 +3,9 @@ struct G91Svc_0080E4A0 { virtual void v0(); virtual void v1(); virtual void v2()
   virtual int Get(G91Obj_0080E4A0 **out, unsigned id); };
 extern G91Svc_0080E4A0 *DAT_00b43ca8;
 void G91CB_0080E430();
-struct G91_0080E4A0 { void Load(); };
+struct G91_0080E4A0 { void LoadAllStandardOrdinances(); };
 #pragma code_seg(".text$0080E4A0")
-void G91_0080E4A0::Load()
+void G91_0080E4A0::LoadAllStandardOrdinances()
 {
     G91Svc_0080E4A0 *s = DAT_00b43ca8;
     if (s) {

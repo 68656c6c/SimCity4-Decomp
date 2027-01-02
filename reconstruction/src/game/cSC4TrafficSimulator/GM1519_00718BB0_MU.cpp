@@ -6,10 +6,10 @@ struct G1519RGB_00718BB0_00718BB0 { unsigned char r, g, b; };
 struct G1519C_00718BB0_00718BB0 {
     char unknown_0x00[0xc5c];
     G1519RGB_00718BB0_00718BB0 col[1];
-    void GetColor(int i, UV_007169C0_00718BB0 *out);
+    void GetTravelStrategyPercentages(int i, UV_007169C0_00718BB0 *out);
 };
 #pragma code_seg(".text$00718BB0")
-void G1519C_00718BB0_00718BB0::GetColor(int i, UV_007169C0_00718BB0 *out)
+void G1519C_00718BB0_00718BB0::GetTravelStrategyPercentages(int i, UV_007169C0_00718BB0 *out)
 {
     out->Resize(3, 0.0f);
     out->b[0] = (float)col[i].r * 0.01f;

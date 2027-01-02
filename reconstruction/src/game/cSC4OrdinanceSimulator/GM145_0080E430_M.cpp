@@ -4,7 +4,7 @@ struct G145T_0080E430 { void Add(unsigned id); };
 extern G145Svc_0080E430 *DAT_00b43ca8;
 bool G145Chk_0080E430(void *p, int k, int *out);
 #pragma code_seg(".text$0080E430")
-void G145_0080E430(unsigned id, G145T_0080E430 *t)
+void AddOrdinanceDataStatic(unsigned id, G145T_0080E430 *t)
 {
     G145O_0080E430 *o;
     if (DAT_00b43ca8->Query(id, 0xa52160f5, &o, 0, 0)) {

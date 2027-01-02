@@ -6,10 +6,10 @@ struct G221Pr_0080E280 { unsigned key; G221O_0080E280* p; };
 struct G221T_0080E280 { G221R_0080E280 insert_0080E070(const unsigned* v); };
 struct G221M_0080E280 : G221Sim_0080E280 {
     char pad_0x4[0x30 - 4]; G221T_0080E280 tree;
-    bool AddOrd(G221O_0080E280* o);
+    bool AddOrdinance(G221O_0080E280* o);
 };
 #pragma code_seg(".text$0080E280")
-bool G221M_0080E280::AddOrd(G221O_0080E280* o)
+bool G221M_0080E280::AddOrdinance(G221O_0080E280* o)
 {
     if (o) {
         Add(o);

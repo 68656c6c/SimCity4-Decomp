@@ -122,7 +122,7 @@ typedef std::hash_map<uint16_t, RouteList_00723620::iterator> RouteCellMap_00723
 class cSC4TrafficSimulator_00723620
 {
 public:
-	void AddRoute(cISC4Occupant_00723620 *occupant);
+	void DoFerryTerminalActivated(cISC4Occupant_00723620 *occupant);
 	void LinkRoutes_00723620(cRoute_00723620 &first, cRoute_00723620 &second);         // 0x0071BE50
 	void LinkRouteToCell_00723620(cRoute_00723620 &route, int x, int z);      // 0x0071C0C0
 	char pad_0x00[0x14];
@@ -136,7 +136,7 @@ public:
 };
 
 #pragma code_seg(".text$00723620")
-void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
+void cSC4TrafficSimulator_00723620::DoFerryTerminalActivated(cISC4Occupant_00723620 *occupant)
 {
 	cISCPropertyHolder *propertyHolder = occupant->AsPropertyHolder();
 	if (!propertyHolder)

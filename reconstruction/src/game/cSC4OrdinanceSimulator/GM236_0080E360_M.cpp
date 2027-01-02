@@ -9,10 +9,10 @@ G236F_0080E360 *__cdecl F90ddf1_0080E360();
 struct G236S_0080E360 { char unknown_0x00[8]; int f8; };
 struct G236M_0080E360 {
     char unknown_0x00[0x30]; G236T_0080E360 tree;
-    void Create(G236S_0080E360 *s);
+    void CreateStandardOrdinance(G236S_0080E360 *s);
 };
 #pragma code_seg(".text$0080E360")
-void G236M_0080E360::Create(G236S_0080E360 *s)
+void G236M_0080E360::CreateStandardOrdinance(G236S_0080E360 *s)
 {
     G236O_0080E360 *p = 0;
     G236F_0080E360 *f = F90ddf1_0080E360();

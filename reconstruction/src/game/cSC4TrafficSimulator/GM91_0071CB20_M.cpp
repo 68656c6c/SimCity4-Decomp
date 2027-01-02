@@ -5,10 +5,10 @@ extern const float DAT_00ab32c4, DAT_00ab1390;
 extern G91G_0071CB20 DAT_00b4b2f0;
 struct G91_0071CB20 {
     char unknown_0x00[0x70c]; G91M_0071CB20 map; char unknown_0x70d[0x720 - 0x70c - 1]; float f720;
-    float Cost(float key);
+    float TransitSwitchEntryCost(float key);
 };
 #pragma code_seg(".text$0071CB20")
-float G91_0071CB20::Cost(float key)
+float G91_0071CB20::TransitSwitchEntryCost(float key)
 {
     G91E_0071CB20 *e = map.Find_006D90F0(&key);
     key = e->x / e->z;

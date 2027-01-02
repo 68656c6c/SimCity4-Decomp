@@ -13,7 +13,7 @@ struct G165_Tr_00703080_00703080 { G165_Nd_00703080_00703080 *head; int a, b; };
 struct G165_S_00703080_00703080 {
     char unknown_0x00[0x114];
     G165_Tr_00703080_00703080 t[11];
-    bool GetEnabled(unsigned a);
+    bool GetAgentEnabled(unsigned a);
 };
 inline G165_Nd_00703080_00703080 *Inc_00703080_00703080(G165_Nd_00703080_00703080 *n)
 {
@@ -37,7 +37,7 @@ inline G165_Nd_00703080_00703080 *Inc_00703080_00703080(G165_Nd_00703080_0070308
     return n;
 }
 #pragma code_seg(".text$00703080")
-bool G165_S_00703080_00703080::GetEnabled(unsigned a)
+bool G165_S_00703080_00703080::GetAgentEnabled(unsigned a)
 {
     for (int i = 0; i < 11; i++)
     {

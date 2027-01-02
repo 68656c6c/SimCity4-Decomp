@@ -111,7 +111,7 @@ __forceinline int DepthToByte_00724840(float depth)
 class cSC4WaterPathFinder_00724840   // as in the integrated 0x007249D0
 {
 public:
-	void RebuildDirtyCells();
+	void UpdateDepthMap();
 
 	char pad_0x0000[0x3044];
 	cIWaterMeshOwner_00724840 *field_0x3044;
@@ -120,7 +120,7 @@ public:
 };
 #pragma code_seg(".text$00724840")
 // Stores the water depth of every cell in the dirty area as a byte.
-void cSC4WaterPathFinder_00724840::RebuildDirtyCells()
+void cSC4WaterPathFinder_00724840::UpdateDepthMap()
 {
 	cIWaterDepth_00724840 *water = DAT_00b43cf0_00724840;
 	tDepthMap_00724840 *depthMap = field_0x3044->GetDepthMap();

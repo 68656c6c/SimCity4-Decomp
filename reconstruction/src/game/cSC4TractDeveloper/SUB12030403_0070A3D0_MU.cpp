@@ -92,10 +92,10 @@ struct Dev_0070A3D0 {
     int FUN_00707a60_0070A3D0(Lot_0070A3D0*, int);
     void FUN_007055b0_0070A3D0(Cand_0070A3D0*);
     void FUN_00705750_0070A3D0();
-    int FUN_0070a3d0();
+    int TakeOverAbandoned();
 };
 #pragma code_seg(".text$0070A3D0")
-int Dev_0070A3D0::FUN_0070a3d0()
+int Dev_0070A3D0::TakeOverAbandoned()
 {
     int zt = sim->f14();
     int zd = sim->f18();

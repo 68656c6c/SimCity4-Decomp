@@ -6,10 +6,10 @@ struct M711_007114E0_007114E0 { N711_007114E0_007114E0 *head; N711_007114E0_0071
 struct T711_007114E0_007114E0 {
     char pad_u1[0x88]; E711_007114E0_007114E0 *e88; char pad_0x8c[8]; E711_007114E0_007114E0 *e94; char pad_0x98[8]; E711_007114E0_007114E0 *ea0; char pad_0xa4[8];
     E711_007114E0_007114E0 *eac; char pad_0xb0[8]; M711_007114E0_007114E0 mb8; char pad_0xbc[8]; void *fc4; char pad_0xc8[0x194 - 0xc8]; int f194;
-    void *Get(int dir, int x, int y);
+    void *GetNeighborPoolPropertyHolder(int dir, int x, int y);
 };
 #pragma code_seg(".text$007114E0")
-void *T711_007114E0_007114E0::Get(int dir, int x, int y)
+void *T711_007114E0_007114E0::GetNeighborPoolPropertyHolder(int dir, int x, int y)
 {
     int mask;
     if (dir != -1)

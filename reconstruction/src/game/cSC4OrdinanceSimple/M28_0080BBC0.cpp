@@ -18,7 +18,7 @@ void  FUN_0080bd60();
 unsigned int  FUN_0080bdb0();
 unsigned int  FUN_0080be00();
 unsigned int __fastcall FUN_0080be50(unsigned int arg1, int _edx, byte arg2);
-unsigned int  FUN_0080be80();
+unsigned int  GetGZCLSID();
 unsigned int  FUN_0080bf80();
 unsigned int __fastcall FUN_0080c0f0(int *arg1);
 unsigned int  FUN_0080c110();
@@ -240,7 +240,7 @@ unsigned int __fastcall FUN_0080be50(unsigned int arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$0080BE80")
-unsigned int  FUN_0080be80()
+unsigned int  GetGZCLSID()
 {
   return 0x40d07236;
 }

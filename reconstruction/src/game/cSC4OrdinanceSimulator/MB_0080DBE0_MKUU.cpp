@@ -4,7 +4,7 @@ struct G145V_0080DBE0_0080DBE0_0080DBE0 { virtual void v0_0080DBE0_0080DBE0(); v
 struct G145C_0080DBE0_0080DBE0_0080DBE0 {
     char unknown_0x00[0x30];
     G145N_0080DBE0_0080DBE0_0080DBE0 *head;
-    unsigned Count();
+    unsigned GetOrdinanceOnCount();
 };
 inline G145N_0080DBE0_0080DBE0_0080DBE0 *G145Inc_0080DBE0_0080DBE0(G145N_0080DBE0_0080DBE0_0080DBE0 *node)
 {
@@ -19,7 +19,7 @@ inline G145N_0080DBE0_0080DBE0_0080DBE0 *G145Inc_0080DBE0_0080DBE0(G145N_0080DBE
     return node;
 }
 #pragma code_seg(".text$0080DBE0")
-unsigned G145C_0080DBE0_0080DBE0_0080DBE0::Count()
+unsigned G145C_0080DBE0_0080DBE0_0080DBE0::GetOrdinanceOnCount()
 {
     G145N_0080DBE0_0080DBE0_0080DBE0 *h = head;
     unsigned n = 0;

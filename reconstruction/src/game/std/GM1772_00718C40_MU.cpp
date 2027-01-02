@@ -6,10 +6,10 @@ struct LV_718C40_00718C40 : std::list<V_718C40_00718C40> { void Clear_6FCBD0(); 
 struct C_718C40_00718C40 {
     char pad[0x104];
     std::list<Grp_718C40_00718C40> groups;
-    void Collect(std::list<V_718C40_00718C40> &out);
+    void GetAllFerryRoutes(std::list<V_718C40_00718C40> &out);
 };
 #pragma code_seg(".text$00718C40")
-void C_718C40_00718C40::Collect(std::list<V_718C40_00718C40> &out)
+void C_718C40_00718C40::GetAllFerryRoutes(std::list<V_718C40_00718C40> &out)
 {
     static_cast<LV_718C40_00718C40 &>(out).Clear_6FCBD0();
     std::list<Grp_718C40_00718C40>::iterator ge = groups.end();

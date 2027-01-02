@@ -20,14 +20,14 @@ struct F1_Ctx_00701BB0 { union { struct { F1_Sim_00701BB0* s; char d; }; double 
 struct F1_Sim_00701BB0 {
     char pad0[0x65]; char m65; char m66; char pad67;
     F1_Vec_00701BB0 buf; unsigned w; unsigned h;
-    void FUN_00701bb0();
+    void BuildWaterAccessMap();
 };
 int FUN_007010a0_00701BB0(...);
 short FUN_007017a0_00701BB0(...);
 int FUN_007017d0_00701BB0(...);
 long FUN_005e3ac0_00701BB0(unsigned, unsigned, int, int, int, unsigned, unsigned, void*, int, void*, void*, void*, void*);
 #pragma code_seg(".text$00701BB0")
-void F1_Sim_00701BB0::FUN_00701bb0()
+void F1_Sim_00701BB0::BuildWaterAccessMap()
 {
     unsigned ww = 0;
     F1_Terr_00701BB0* t = DAT_00b43cf4_00701BB0;

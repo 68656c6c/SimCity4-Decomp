@@ -7,10 +7,10 @@ extern G91Bu_0080C020 *DAT_00b43d64;
 struct G91_0080C020 {
     char unknown_0x00[0xa0]; G91R_0080C020 *ref;
     bool Base_0080CAB0();
-    unsigned Check();
+    unsigned CheckConditions();
 };
 #pragma code_seg(".text$0080C020")
-unsigned G91_0080C020::Check()
+unsigned G91_0080C020::CheckConditions()
 {
     if (!ref && DAT_00b43cec) {
         G91R_0080C020 *m = DAT_00b43cec->Mgr();

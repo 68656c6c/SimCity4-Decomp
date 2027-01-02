@@ -17,10 +17,10 @@ struct G166P_Obj_007136B0 : G166P_L0_007136B0 {
     int minx, miny, maxx, maxy;
     int Lookup_007114E0(int a, int x, int y);
     unsigned Cap_0070DFF0(int cell, unsigned c);
-    bool Check(cSC4TripData &trip);
+    bool CapacityStillAvailable(cSC4TripData &trip);
 };
 #pragma code_seg(".text$007136B0")
-bool G166P_Obj_007136B0::Check(cSC4TripData &trip)
+bool G166P_Obj_007136B0::CapacityStillAvailable(cSC4TripData &trip)
 {
     int x = trip.destinationX;
     int y = trip.destinationZ;

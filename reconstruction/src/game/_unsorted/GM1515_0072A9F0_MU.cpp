@@ -22,10 +22,10 @@ inline int RoundCell_0072A9F0(float v)
 struct Grid72_0072A9F0 {
     char unknown_0x00[0x24]; unsigned int w; unsigned int h; char unknown_0x2c[4]; Terr72_0072A9F0 *terrain; char unknown_0x34[0x1c];
     std::vector<std::vector<Occ72_0072A9F0 *> > cells;
-    float GetHeight(float x, float z, bool *onOcc);
+    float GetLotSavvyTerrainAltitude(float x, float z, bool *onOcc);
 };
 #pragma code_seg(".text$0072A9F0")
-float Grid72_0072A9F0::GetHeight(float x, float z, bool *onOcc)
+float Grid72_0072A9F0::GetLotSavvyTerrainAltitude(float x, float z, bool *onOcc)
 {
     unsigned int ix = RoundCell_0072A9F0(x);
     unsigned int iz = RoundCell_0072A9F0(z);

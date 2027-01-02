@@ -7,10 +7,10 @@ struct G136C_00702040 {
     virtual void AddRef();
     int pad;
     G136B_00702040 b;
-    bool QI(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$00702040")
-bool G136C_00702040::QI(unsigned id, void** out)
+bool G136C_00702040::QueryInterface(unsigned id, void** out)
 {
     void* p;
     switch (id) {

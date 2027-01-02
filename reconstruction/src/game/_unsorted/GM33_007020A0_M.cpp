@@ -1,7 +1,7 @@
 struct G33S_007020a0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void Fr(int); };
-struct G33L_007020a0 { char pad_0x0[0x28]; unsigned f_0x28;  int Dec(); };
+struct G33L_007020a0 { char pad_0x0[0x28]; unsigned f_0x28;  int Release(); };
 #pragma code_seg(".text$007020A0")
-int G33L_007020a0::Dec()
+int G33L_007020a0::Release()
 {
     unsigned &c = f_0x28;
     if (c > 1) return --c;

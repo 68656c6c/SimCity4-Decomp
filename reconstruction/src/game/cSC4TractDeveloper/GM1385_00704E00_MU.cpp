@@ -32,10 +32,10 @@ struct IVec_704E00_00704E00 { int* s; int* f; int* c;
     int& operator[](unsigned n) { return *(begin() + n); } };
 struct Veh_00704E00 {
     char pad_u3[0x1c]; A1c_00704E00* m1c; char pad_0x20[0x80 - 0x20]; M80_00704E00* m80; char p2[0xfc - 0x84]; int mfc; int m100; char p3[0x118 - 0x104]; IVec_704E00_00704E00 m118; int m124; char pad_0x128[0x170 - 0x128]; Ctx_00704E00* m170;
-    int FUN_00704e00(uint a1, uint a2);
+    int IsBuildingCompatible(uint a1, uint a2);
 };
 #pragma code_seg(".text$00704E00")
-int Veh_00704E00::FUN_00704e00(uint a1, uint a2)
+int Veh_00704E00::IsBuildingCompatible(uint a1, uint a2)
 {
     Dat_00704E00* d;
     int w, t;

@@ -20,10 +20,10 @@ struct Obj_00725AF0_00725AF0 {
     float m118, m11c, m120;
     char pad_0x124[0x164 - 0x124];
     float m164;
-    void Load();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$00725AF0")
-void Obj_00725AF0_00725AF0::Load()
+void Obj_00725AF0_00725AF0::ReadSimulatorTunableValues()
 {
     Key_00725AF0_00725AF0 key(0x6534284a, 0x7a4a8458, 0x1a2fdb6b);
     Exemplar_00725AF0_00725AF0* ex;

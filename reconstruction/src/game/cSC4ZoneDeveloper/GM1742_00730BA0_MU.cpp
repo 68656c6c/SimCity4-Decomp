@@ -6,10 +6,10 @@ struct Dev73_00730BA0 {
   virtual char CanDevelop_00730BA0(int x, int y, unsigned char t);
   char FUN_0072fe80_00730BA0(int, int, int, int, int);
   void FUN_0072a2a0_00730BA0(int, int, int, int, int);
-  void FUN_00730ba0(Rect73_00730BA0* r, int type);
+  void ExtendAsStreets(Rect73_00730BA0* r, int type);
 };
 #pragma code_seg(".text$00730BA0")
-void Dev73_00730BA0::FUN_00730ba0(Rect73_00730BA0* r, int type)
+void Dev73_00730BA0::ExtendAsStreets(Rect73_00730BA0* r, int type)
 {
     int t = DAT_00ab3680_00730BA0[type];
     for (int x = r->x0; x <= r->x1; ++x)

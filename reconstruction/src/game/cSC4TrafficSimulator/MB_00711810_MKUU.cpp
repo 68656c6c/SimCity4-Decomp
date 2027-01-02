@@ -27,9 +27,9 @@ extern "C" void* NewArr705_00711810_00711810(unsigned);
 extern "C" void DelArr705_00711810_00711810(void*);
 __forceinline const int& Max705_00711810_00711810(const int& a, const int& b) { return a < b ? b : a; }
 __forceinline const int& Min705_00711810_00711810(const int& a, const int& b) { return a > b ? b : a; }
-struct Sim705_00711810_00711810 { void Update(); };
+struct Sim705_00711810_00711810 { void UpdateTravelStrategies(); };
 #pragma code_seg(".text$00711810")
-void Sim705_00711810_00711810::Update()
+void Sim705_00711810_00711810::UpdateTravelStrategies()
 {
     Holder705_00711810_00711810* h;
     int key[3];

@@ -3,7 +3,7 @@ struct N70c_007031C0 { int c; N70c_007031C0 *parent, *left, *right; char pad[4];
 struct H70_007031C0 { N70c_007031C0 *head; int count; int pad; };
 struct G70_007031C0 {
     char pad[0x2e]; unsigned char est; char pad_0x2f[0x114 - 0x2f]; H70_007031C0 maps[11];
-    void Set(unsigned char v);
+    void SetCityEstablished(unsigned char v);
 };
 struct I70c_7031C0_007031C0 {
     N70c_007031C0 *n;
@@ -20,7 +20,7 @@ struct I70c_7031C0_007031C0 {
     }
 };
 #pragma code_seg(".text$007031C0")
-void G70_007031C0::Set(unsigned char v)
+void G70_007031C0::SetCityEstablished(unsigned char v)
 {
     if (v != (est != 0)) {
         est = v;

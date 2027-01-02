@@ -1,9 +1,9 @@
 struct G84B_Node_00701800 { G84B_Node_00701800 *next, *prev; int val; };
 struct G84B_Iface_00701800 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
   virtual int Trips(int x); };
-struct G84B_00701800 { char unknown_0x00[4]; char svc[4]; char unknown_0x08[0x40]; G84B_Node_00701800 *list; int GetNum(); };
+struct G84B_00701800 { char unknown_0x00[4]; char svc[4]; char unknown_0x08[0x40]; G84B_Node_00701800 *list; int GetNumSeaportTrips(); };
 #pragma code_seg(".text$00701800")
-int G84B_00701800::GetNum()
+int G84B_00701800::GetNumSeaportTrips()
 {
 	int sum = 0;
 	G84B_Node_00701800 *h = list;

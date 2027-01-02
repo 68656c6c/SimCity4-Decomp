@@ -15,10 +15,10 @@ struct Grid_72AAC0_0072AAC0 {
     View_72AAC0_0072AAC0 *view;
     char pad_0x34[0x50 - 0x34];
     Row_72AAC0_0072AAC0 *rows;
-    void Click(int x, int z, bool *hit);
+    void GetLotSavvyCellAltitude(int x, int z, bool *hit);
 };
 #pragma code_seg(".text$0072AAC0")
-void Grid_72AAC0_0072AAC0::Click(int x, int z, bool *hit)
+void Grid_72AAC0_0072AAC0::GetLotSavvyCellAltitude(int x, int z, bool *hit)
 {
     Cell_72AAC0_0072AAC0 *c = rows[x].cells[z];
     if (c && (c->Flags() & 1)) {

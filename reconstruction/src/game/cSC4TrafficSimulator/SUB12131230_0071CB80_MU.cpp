@@ -45,10 +45,10 @@ extern D71_0071CB80 *DAT_00b43d64_0071CB80;
 extern Lots71_0071CB80 *DAT_00b43d08_0071CB80;
 struct C71_0071CB80 {
     char unknown_0x00[0x104]; Node71_0071CB80 *m104; char unknown_0x108[0x5fc]; L71_0071CB80 *m704; char unknown_0x708[4]; Map71_0071CB80 m70c; char unknown_0x70d[0x97]; int m7a4;
-    char Get(int x, int y, int *out);
+    char GetTransitSwitchQueryData(int x, int y, int *out);
 };
 #pragma code_seg(".text$0071CB80")
-char C71_0071CB80::Get(int x, int y, int *out)
+char C71_0071CB80::GetTransitSwitchQueryData(int x, int y, int *out)
 {
     int key = m704->s7(x, y);
     if (key)

@@ -24,10 +24,10 @@ struct G70_Port_007012A0 { int p0; int f4; G70_In_007012A0* f8; G70_Lot_007012A0
 extern G70_G_007012A0* DAT_00b43da8_007012A0;
 struct G70_Dev_007012A0 {
     char p0[0x34]; G70_Mgr_007012A0* m34;
-    void Update(G70_Port_007012A0* p);
+    void UpdateTripCapacity(G70_Port_007012A0* p);
 };
 #pragma code_seg(".text$007012A0")
-void G70_Dev_007012A0::Update(G70_Port_007012A0* p)
+void G70_Dev_007012A0::UpdateTripCapacity(G70_Port_007012A0* p)
 {
     float ratio = 1.0f;
     G70_Res_007012A0* r = m34->F50(1);

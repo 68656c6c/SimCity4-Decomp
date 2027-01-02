@@ -34,10 +34,10 @@ struct G200_00718AC0 {
     void B_00717E00(int *p);
     void C_0070DBA0();
     void D_007184E0();
-    void Month();
+    void DoMonthlySimulation();
 };
 #pragma code_seg(".text$00718AC0")
-void G200_00718AC0::Month()
+void G200_00718AC0::DoMonthlySimulation()
 {
     A_00717D30(p724->V28());
     B_00717E00(p728->V28());
