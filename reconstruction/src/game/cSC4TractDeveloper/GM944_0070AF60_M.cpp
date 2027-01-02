@@ -1,53 +1,21 @@
-void RZFree887(void*);
-struct RBN { int color; RBN* parent; RBN* left; RBN* right; };
-__forceinline RBN* RBNext887(RBN* n)
-{
-  if (n->right != 0) {
-    n = n->right;
-    while (n->left != 0) n = n->left;
-  } else {
-    RBN* y = n->parent;
-    while (n == y->right) { n = y; y = y->parent; }
-    if (n->right != y) n = y;
-  }
-  return n;
-}
-struct S12 { char* b; char* e; char* c; S12& operator=(const S12&); };
-struct SVec12 {
-  S12* b; S12* e; S12* c;
-  __forceinline S12* copy(S12* f, S12* l, S12* d) { for (int n = l - f; n > 0; --n) { *d = *f; ++f; ++d; } return d; }
-  __forceinline void destroy(S12* f, S12* l) { for (; f != l; ++f) if (f->b) RZFree887(f->b); }
-  __forceinline void erase(S12* f, S12* l) { S12* i = copy(l, e, f); destroy(i, e); e = i; }
-  __forceinline void clear() { erase(b, e); }
-};
-struct LNode { LNode* next; LNode* prev; int data; };
-struct INode : RBN { int key; char pad_0x14[0x48 - 0x14]; LNode* l1; SVec12 v1; char pad_0x58[0x88 - 0x58]; LNode* l2; SVec12 v2; };
-struct IMap { RBN* hdr; };
-struct ONode : RBN { int key; IMap m; };
-struct Mgr887 {
-  char unknown_0x00[0x17c];
-  RBN* hdr;
-  void Fn(int*);
-  void ClearAll();
-};
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$0070AF60")
-void Mgr887::ClearAll()
+void cSC4TractDeveloper::FreeGrowthDatabase()
 {
-  for (ONode* o = (ONode*)hdr->left; o != (ONode*)hdr; o = (ONode*)RBNext887(o)) {
-    for (INode* n = (INode*)o->m.hdr->left; n != (INode*)o->m.hdr; n = (INode*)RBNext887(n)) {
-      LNode* l;
-      for (l = n->l1->next; l != n->l1; l = l->next) Fn(&l->data);
-      n->v1.clear();
-      for (l = n->l2->next; l != n->l2; l = l->next) Fn(&l->data);
-      n->v2.clear();
-    }
-  }
+	for (tGrowthDatabase::iterator type = mGrowthDatabase.begin(); type != mGrowthDatabase.end(); ++type)
+	{
+		for (tTractRecordMap::iterator it = type->second.begin(); it != type->second.end(); ++it)
+		{
+			GrowthRecord &record = it->second;
+			std::list<BuildAttemptRecord>::iterator attempt;
+			for (attempt = record.lastSuccess.buildAttempts.begin(); attempt != record.lastSuccess.buildAttempts.end(); ++attempt)
+				FreeBuildAttempt(*attempt);
+			record.lastSuccess.outcomeCounts.clear();
+			for (attempt = record.lastFailure.buildAttempts.begin(); attempt != record.lastFailure.buildAttempts.end(); ++attempt)
+				FreeBuildAttempt(*attempt);
+			record.lastFailure.outcomeCounts.clear();
+		}
+	}
 }
 #pragma code_seg()
-
-
-
-
-
-
-

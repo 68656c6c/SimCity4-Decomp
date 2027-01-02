@@ -1,103 +1,55 @@
-#include <set>
-#include <list>
-#include "cRZRect.h"
-#include "cRZAutoRefCount.h"
+#include "cISC4Demolition.h"
+#include "cISC4GrowthDeveloper.h"
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-typedef std::set<cISC4Lot *> LotSet_007068E0;
-typedef std::list<cRZAutoRefCount<cISC4Lot> > LotRefList_007068E0;
-struct cTract_007068E0
-{
-	char pad_0x0[0x10];
-	int facing;                                  // +0x10
-	char pad_0x14[4];
-	LotSet_007068E0 lots;                                 // +0x18
-	int capacity;                                // +0x24
-	char pad_0x28[0x38 - 0x28];
-	cRZRect area;                                // +0x38
-};
-struct cISC4Demand {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetKind(); };                                      // +0x1c
-struct cSC4MessageSender_007068E0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void Post(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
-struct cISC4LotManager
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void CreateLot(cRZPoint position, int width, int depth, int facing, cISC4Lot **lot, int, int, int);   // +0x58
-	virtual void vfn_0x5c();
-	virtual void DeleteLot(cISC4Lot *lot);                                                      // +0x60
-};
-struct cISC4View_007068E0 { V64 V4 virtual void Invalidate(int, int, const cRZRect *area, int); };              // +0x110
-extern cSC4MessageSender_007068E0 *gMessageSender_007068E0;        // 0x00B43D00
-extern cISC4View_007068E0 *gView_007068E0;                         // 0x00B43CF4
-struct cSC4TractDeveloper_007068E0
-{
-	char pad_0x0[0x2c];
-	cISC4LotManager *lotManager;                 // +0x2c
-	char pad_0x30[0x80 - 0x30];
-	cISC4Demand *demand;                         // +0x80
-	char pad_0x84[0xc0 - 0x84];
-	int capacity;                                // +0xc0
-	char pad_0xc4[0xf0 - 0xc4];
-	cISC4LotConfiguration *configuration;        // +0xf0
-	char pad_0xf4[0x10c - 0xf4];
-	LotSet_007068E0 lotResults;                           // +0x10c
-	bool PerformAggregation(cTract_007068E0 *tract, cISC4Lot **newLot);
-};
+#include "cISC4LotManager.h"
+#include "cISTETerrain.h"
+#include "cRZAutoRefCount.h"
+#include "cSC4TractDeveloper.h"
+
+typedef std::list<cRZAutoRefCount<cISC4Lot> > tLotList;
+extern cISC4Demolition *gMessageSender_007068E0;   // 0x00B43D00, old name
+extern cISTETerrain *gView_007068E0;               // 0x00B43CF4, old name
+
 #pragma code_seg(".text$007068E0")
-bool cSC4TractDeveloper_007068E0::PerformAggregation(cTract_007068E0 *tract, cISC4Lot **newLot)
+// Replaces the lots of the candidate with one new lot.
+bool cSC4TractDeveloper::PerformAggregation(CandidateLot *candidate, cISC4Lot *&newLot)
 {
-	for (LotSet_007068E0::iterator it = tract->lots.begin(); it != tract->lots.end(); ++it)
+	for (std::set<cISC4Lot *>::iterator it = candidate->lots.begin(); it != candidate->lots.end(); ++it)
 	{
 		cISC4Lot *lot = *it;
 		lot->AddRef();
-		LotSet_007068E0::iterator found = lotResults.find(lot);
-		if (found != lotResults.end())
-			lotResults.erase(found);
-		LotRefList_007068E0 removed;
+		std::map<cISC4Lot *, Outcome>::iterator found = mState.lotOutcomes.find(lot);
+		if (found != mState.lotOutcomes.end())
+			mState.lotOutcomes.erase(found);
+		tLotList removed;
 		removed.push_back(cRZAutoRefCount<cISC4Lot>(lot));
-		gMessageSender_007068E0->Post(1, &removed, 0, 0x800, 0, 0, 0, 0);
-		lotManager->DeleteLot(lot);
+		// removed holds references, the interface takes a list of plain pointers
+		gMessageSender_007068E0->DemolishLots(true, reinterpret_cast<std::list<cISC4Lot *> &>(removed), 0, 0x800, false, 0, 0, 0);
+		mLotManager->DeleteLot(lot);
 		lot->Release();
 	}
-	capacity -= tract->capacity;
-	*newLot = 0;
-	int facing = tract->facing;
-	int kind = demand->GetKind();
-	if (kind >= 5 && kind <= 8)
+	mState.builtCapacity -= candidate->existingCapacity;
+	newLot = 0;
+	int32_t facing = candidate->facing;
+	int32_t purpose = mState.developer->GetPurpose();
+	if (purpose >= 5 && purpose <= 8)
 	{
-		int width, depth;
-		configuration->GetSize(reinterpret_cast<uint32_t &>(width), reinterpret_cast<uint32_t &>(depth));
+		uint32_t width, depth;
+		mState.chosenLotConfiguration->GetSize(width, depth);
 		if (width == depth)
 			facing = -1;
 	}
-	const cRZRect &area = tract->area;
-	// (right and bottom belong to the rectangle here, hence + 1)
-	lotManager->CreateLot(area.TopLeft(), area.Width() + 1, area.Height() + 1, facing, newLot, 0, 0, 0);
-	if (cISC4View_007068E0 *view = gView_007068E0)
+	mLotManager->CreateLotIfPossible(candidate->bounds.left, candidate->bounds.top, candidate->bounds.Width(), candidate->bounds.Height(), facing, &newLot, false, false, 0);
+	if (cISTETerrain *terrain = gView_007068E0)
 	{
-		cRZRect dirty;
-		dirty.left = area.left;
-		dirty.right = area.right;
-		dirty.top = area.top;
-		dirty.bottom = area.bottom;
-		view->Invalidate(0, 0, &dirty, 0);
+		SC4Rect<int32_t> dirty;
+		dirty.left = candidate->bounds.left;
+		dirty.right = candidate->bounds.right;
+		dirty.top = candidate->bounds.top;
+		dirty.bottom = candidate->bounds.bottom;
+		terrain->RedisplayTerrain(false, false, dirty, 0);
 	}
-	return *newLot != 0;
+	return newLot != 0;
 }
 #pragma code_seg()

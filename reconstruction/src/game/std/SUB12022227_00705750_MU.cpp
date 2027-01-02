@@ -1,68 +1,60 @@
-#include <vector>
+#include "cISC4GrowthDeveloper.h"
 #include "cRZRandom.h"
-struct XTract_00705750 { long type; int p1[6]; int n1c; int p2; int n24; int n28; int p3[2]; float score;
-    char pad_0x38[0x7c - 0x38]; std::vector<int> a7c; std::vector<int> a88; std::vector<int> a94; };
-struct XMode_00705750 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual int Get(); };
+#include "cSC4TractDeveloper.h"
+
 extern cRZRandom gXRandom_00705750;
-struct cSC4TractDeveloper_00705750 {
-    char pad_u1[0x50]; float w50, w54, w58, w5c; char pad_0x60[0x80 - 0x60]; XMode_00705750* mode; char pad_0x84[0xe4 - 0x84];
-    std::vector<XTract_00705750*> tracts;
-    unsigned FindExistingCapacity_00705750(XTract_00705750* t); void ScoreTracts();
-};
+
 #pragma code_seg(".text$00705750")
-void cSC4TractDeveloper_00705750::ScoreTracts()
+void cSC4TractDeveloper::ScoreCandidateLots()
 {
-    float s4 = 0.0f;
-    float s8 = 0.0f;
-    float s0 = 0.0f;
-    float sc = 0.0f;
-    bool flag = true;
-    switch (mode->Get())
-    {
-    case 1:
-        s4 = 1.0f;
-        s8 = 2.0f;
-        s0 = 10.0f;
-        break;
-    case 2:
-        s4 = -2.0f;
-        s8 = -5.0f;
-        s0 = 0.0f;
-        break;
-    case 3:
-        s4 = -1.0f;
-        s8 = -1.0f;
-        s0 = -5.0f;
-        sc = 20.0f;
-        flag = false;
-        break;
-    }
-    for (std::vector<XTract_00705750*>::iterator it = tracts.begin(); it != tracts.end(); ++it)
-    {
-        XTract_00705750* o = *it;
-        o->score = 0.0f;
-        if (o->type != 1)
-        {
-            FindExistingCapacity_00705750(o);
-            o->score += (float)o->n28 * w54 + (float)o->n24 * w50;
-        }
-        if (flag)
-        {
-            if (o->type == 3)
-                o->score = (float)(unsigned int)(o->n1c - 1) * w58 + o->score;
-            if (o->type == 4)
-                o->score += w5c;
-        }
-        if (s0 != 0.0f)
-        {
-            for (int k = 0; k < 4; k++)
-                o->score += o->a7c[k] * s4 + o->a88[k] * s8 + o->a94[k] * s0;
-        }
-        if (sc != 0.0f)
-            o->score += gXRandom_00705750.RandomDoubleUniform() * sc;
-    }
+	float roadWeight = 0.0f;
+	float avenueWeight = 0.0f;
+	float railroadWeight = 0.0f;
+	float randomWeight = 0.0f;
+	bool countLots = true;   // also for the bonus of a subdivision
+	switch (mState.developer->GetType())
+	{
+	case 1:
+		roadWeight = 1.0f;
+		avenueWeight = 2.0f;
+		railroadWeight = 10.0f;
+		break;
+	case 2:
+		roadWeight = -2.0f;
+		avenueWeight = -5.0f;
+		railroadWeight = 0.0f;
+		break;
+	case 3:
+		roadWeight = -1.0f;
+		avenueWeight = -1.0f;
+		railroadWeight = -5.0f;
+		randomWeight = 20.0f;
+		countLots = false;
+		break;
+	}
+	for (std::vector<CandidateLot *>::iterator it = mState.candidateLots.begin(); it != mState.candidateLots.end(); ++it)
+	{
+		CandidateLot *candidate = *it;
+		candidate->score = 0.0f;
+		if (candidate->action != CandidateLot::kReoccupy)
+		{
+			FindExistingCapacity(candidate);
+			candidate->score += (float)candidate->abandonedCapacity * mAbandonedCapacityWeight + (float)candidate->existingCapacity * mExistingCapacityWeight;
+		}
+		if (countLots)
+		{
+			if (candidate->action == CandidateLot::kAggregate)
+				candidate->score = (float)(candidate->lots.size() - 1) * mAggregationWeight + candidate->score;
+			if (candidate->action == CandidateLot::kSubdivide)
+				candidate->score += mSubdivisionWeight;
+		}
+		if (railroadWeight != 0.0f)
+		{
+			for (int side = 0; side < 4; side++)
+				candidate->score += (int32_t)candidate->roads[side] * roadWeight + (int32_t)candidate->avenues[side] * avenueWeight + (int32_t)candidate->railroads[side] * railroadWeight;
+		}
+		if (randomWeight != 0.0f)
+			candidate->score += gXRandom_00705750.RandomDoubleUniform() * randomWeight;
+	}
 }
 #pragma code_seg()

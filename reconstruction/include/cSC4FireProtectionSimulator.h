@@ -26,7 +26,7 @@ public:
 	// cISC4FireProtectionSimulator
 	virtual bool Init();   // 0x006AE240
 	virtual bool Shutdown();   // 0x006AD1E0
-	virtual cISC4SimGrid<int16_t> *GetFireProtectionGrid() const;   // 0x006EFA50, shared
+	virtual cISC4SimGrid<uint8_t> *GetFireProtectionGrid() const;   // 0x006EFA50, shared
 	virtual cISC4DepartmentBudget *GetDepartmentBudget() const;   // 0x00407BA0, shared
 	virtual bool IsFireStation(cISC4Occupant *pStation) const;   // 0x006ACF80
 	virtual bool GetStationFunding(cISC4Occupant *pStation, int32_t *pFunding, SC4Percentage *pFundingPercent) const;   // 0x006E08D0, shared
