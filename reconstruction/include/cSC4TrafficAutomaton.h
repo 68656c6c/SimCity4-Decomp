@@ -9,6 +9,7 @@
 #include <vector>
 #include "SC4Rect.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathFinder.h"
 #include "cISC4PathInfo.h"
 #include "cISC4TrafficNetworkMap.h"
 #include "cRZAutoRefCount.h"
@@ -34,13 +35,7 @@ public:
 		cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 		uint32_t pathKey;
 	};
-	// One cell of a route. The Mac build has it as cISC4PathFinder::RouteData.
-	struct tRouteStep
-	{
-		uint8_t x;
-		uint8_t z;
-		uint8_t field_0x02;       // read and written only
-	};
+	typedef cISC4PathFinder::RouteData tRouteStep;   // one cell of a route
 
 	cSC4TrafficAutomaton(cSC4TrafficAutomataManager *manager, cGZPersistResourceKey key);   // 0x005544D0
 

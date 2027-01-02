@@ -1,44 +1,13 @@
 #include <deque>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-#include "cRZRect.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
 #include "cISC4Automaton.h"
 #include "cISC4Occupant.h"
+#include "cISC4PathFinder.h"
 
-class cISC4PathFinder_004365C0;
-
-class cISC4PathFinder_004365C0 : public cIGZUnknown
-{
-public:
-	// One step of a route: a cell and how it is travelled.
-	struct RouteData_004365C0
-	{
-		RouteData_004365C0(uint8_t cellX, uint8_t cellZ, uint8_t type) : x(cellX), z(cellZ), travelType(type) {}
-		uint8_t x, z, travelType;
-	};
-	enum TripSettings_004365C0 { kTripSetting1 = 1, kTripSetting16 = 16 };
-	enum TripDestinationFilter_004365C0 { kFilterRect = 3 };
-
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetFlag(TripSettings_004365C0 flag);                                    // +0x14
-	virtual void ClearFlag_004365C0(TripSettings_004365C0 flag);
-	virtual void ClearAllFlags_004365C0();
-	virtual void SetRouteInfo(std::deque<RouteData_004365C0> *route);                    // +0x20
-	virtual void SetTripDestinationFilter(TripDestinationFilter_004365C0 filter);        // +0x24
-	virtual void vfn_0x28_004365C0(); virtual void vfn_0x2c_004365C0(); virtual void vfn_0x30_004365C0();
-	virtual void SetTravelTypeFlag(uint32_t travelTypeFlag, bool allowed);      // +0x34
-	virtual void vfn_0x38_004365C0(); virtual void vfn_0x3c_004365C0(); virtual void vfn_0x40_004365C0(); virtual void vfn_0x44_004365C0();
-	virtual void SetTrafficDensity(uint32_t density);                           // +0x48
-	virtual void SetStartRect(cRZRect rect);                              // +0x4c
-	virtual void SetEndRect(cRZRect rect);                                // +0x50
-	virtual void SetMaxWorkTime_004365C0(uint32_t time);
-	virtual void Reset();
-	virtual int FindPath();                                                     // +0x5c
-};
-typedef std::deque<cISC4PathFinder_004365C0::RouteData_004365C0> Route_004365C0;
+typedef std::deque<cISC4PathFinder::RouteData> Route_004365C0;
 
 class cISC4TrafficAutomaton_004365C0 : public cIGZUnknown
 {
@@ -138,7 +107,7 @@ private:
 	int32_t basicDispatchOnNewPathLeg_004365C0(int32_t unknown1, int32_t unknown2);                  // 0x435540
 	void setStuck_004365C0();                                                                        // 0x4320D0
 	void resetPath_004365C0();                                                                       // 0x432EE0
-	cRZRect getLocationCellRect_004365C0(const cLocation_004365C0 &location);                           // 0x431880
+	SC4Rect<int32_t> getLocationCellRect_004365C0(const cLocation_004365C0 &location);               // 0x431880
 	bool updateNeighborLocation_004365C0(int32_t attempt, cLocation_004365C0 &location);                      // 0x434C40
 	void setNextPathLeg_004365C0();                                                                  // 0x434230
 	bool getNextSwitchPathSegment_004365C0(Route_004365C0 &segment, bool append);                             // 0x434E30
@@ -168,7 +137,7 @@ private:
 	char pad_0xfc[0x118 - 0xfc];
 	cRZAutoRefCount<cISC4Occupant> automaton;          // +0x118
 	char pad_0x11c[0x124 - 0x11c];
-	cRZAutoRefCount<cISC4PathFinder_004365C0> pathFinder;       // +0x124
+	cRZAutoRefCount<cISC4PathFinder> pathFinder;       // +0x124
 	Route_004365C0 route;                                       // +0x128
 	char pad_0x150[0x160 - 0x150];
 	std::deque<cLocation_004365C0> destinations;                // +0x160
@@ -323,15 +292,15 @@ bool cSC4MySimDispatch_004365C0::updateState()
 		}
 
 		bool keepsAutomaton = false;
-		cRZRect endRect;
+		SC4Rect<int32_t> endRect;
 		if (!getFlag_004365C0(11))
 		{
 			bool usesTravelType = getFlag_004365C0(14);
 			keepsAutomaton = usesTravelType && automaton && travelType != 0xff && travelType != 0xfe;
 			resetPath_004365C0();
 			pathFinder->SetRouteInfo(&route);
-			pathFinder->SetFlag(cISC4PathFinder_004365C0::kTripSetting1);
-			pathFinder->SetFlag(cISC4PathFinder_004365C0::kTripSetting16);
+			pathFinder->SetFlag(cISC4PathFinder::kTripUnlimited);
+			pathFinder->SetFlag(cISC4PathFinder::kTripIgnoresFerries);
 			pathFinder->SetTrafficDensity(1);
 			if (usesTravelType && travelType != 0xff && travelType != 0xfe)
 			{
@@ -354,7 +323,7 @@ bool cSC4MySimDispatch_004365C0::updateState()
 				pathFinder->SetTravelTypeFlag(0x080, !currentLocation.isInCity && !walksOnly);
 				pathFinder->SetTravelTypeFlag(0x100, !currentLocation.isInCity && !walksOnly);
 			}
-			pathFinder->SetTripDestinationFilter(cISC4PathFinder_004365C0::kFilterRect);
+			pathFinder->SetTripDestinationFilter(cISC4PathFinder::kDestinationRect);
 			if (currentDestination.isCommute)
 				currentCommuteDestination = currentDestination;
 			pathFinder->SetStartRect(getLocationCellRect_004365C0(currentLocation));
@@ -380,7 +349,7 @@ bool cSC4MySimDispatch_004365C0::updateState()
 			setState(-1);
 			notifyMySim_004365C0(0xeba06c12, 0, 0, 0);
 			break;
-		case 1:
+		case cISC4PathFinder::kPathFound:
 		{
 			int32_t stepCount = route.size();
 			setFlags(0x820, false);
@@ -388,10 +357,11 @@ bool cSC4MySimDispatch_004365C0::updateState()
 			setFlags(0x400, !keepsAutomaton || getFlag_004365C0(0));
 			currentPathLeg = 0;
 			nextPathLeg = 0;
-			const cISC4PathFinder_004365C0::RouteData_004365C0 &last = route[stepCount - 1];
-			if (endRect.Width() == 0 && endRect.Height() == 0)
-				route.push_back(cISC4PathFinder_004365C0::RouteData_004365C0(endRect.left, endRect.top, last.travelType));
-			route.push_back(cISC4PathFinder_004365C0::RouteData_004365C0(last.x, last.z, 0xfe));
+			const cISC4PathFinder::RouteData &last = route[stepCount - 1];
+			// One cell. The original subtracts, SC4Rect::Width() would add 1.
+			if (endRect.right - endRect.left == 0 && endRect.bottom - endRect.top == 0)
+				route.push_back(cISC4PathFinder::RouteData(endRect.left, endRect.top, last.travelType));
+			route.push_back(cISC4PathFinder::RouteData(last.x, last.z, 0xfe));
 			setNextPathLeg_004365C0();
 			if (keepsAutomaton)
 			{
@@ -405,7 +375,7 @@ bool cSC4MySimDispatch_004365C0::updateState()
 				notifyMySim_004365C0(0x4bb71a7e, 0, 0, 0);
 			break;
 		}
-		case 2:
+		case cISC4PathFinder::kPathOutOfTime:
 			break;
 		}
 		break;

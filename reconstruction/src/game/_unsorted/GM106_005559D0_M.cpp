@@ -1,7 +1,7 @@
 #include "cSC4TrafficAutomaton.h"
 
 #pragma code_seg(".text$005559D0")
-bool cSC4TrafficAutomaton::SetRouteInfo(const std::deque<tRouteStep> &newRoute, bool begin, bool resume)
+bool cSC4TrafficAutomaton::SetRouteInfo(const std::deque<cISC4PathFinder::RouteData> &newRoute, bool begin, bool resume)
 {
     if (newRoute.empty()) return false;
     bool ok = true;
