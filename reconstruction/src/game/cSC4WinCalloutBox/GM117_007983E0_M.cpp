@@ -4,10 +4,10 @@ struct G117N_V_007983E0 { virtual void v0(); virtual void v1(); virtual void v2(
 G117N_Svc_007983E0 *__cdecl Get00913c72();
 struct G117N_007983E0 {
     int vp; G117N_V_007983E0 v; char pad_0x8[0x12c - 8]; unsigned flags; char pad_0x130[0x13c - 0x130]; G117N_U_007983E0 *font;
-    void SetStyle(int a);
+    void SetTextFontStyle(int a);
 };
 #pragma code_seg(".text$007983E0")
-void G117N_007983E0::SetStyle(int a)
+void G117N_007983E0::SetTextFontStyle(int a)
 {
     G117N_U_007983E0 *n = Get00913c72()->Get(a);
     G117N_U_007983E0 *old = font;

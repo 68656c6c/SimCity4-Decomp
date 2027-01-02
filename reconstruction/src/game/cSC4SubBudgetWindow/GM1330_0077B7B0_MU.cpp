@@ -22,7 +22,7 @@ struct IWCM_7B0_0077B7B0 {
 IWCM_7B0_0077B7B0* WCM_7B0_0077B7B0();
 struct Buf_7B0_0077B7B0 { u32_0077B7B0 m0; IWin_7B0_0077B7B0* win; char p[0x28]; Buf_7B0_0077B7B0(int, u32_0077B7B0, u32_0077B7B0, int, int); ~Buf_7B0_0077B7B0(); };
 #pragma code_seg(".text$0077B7B0")
-void __stdcall AddImageButton_7B0_0077B7B0(IWin_7B0_0077B7B0* parent, u32_0077B7B0 id, u32_0077B7B0 x, u32_0077B7B0 y, u32_0077B7B0 inst, u32_0077B7B0 a6, u32_0077B7B0 tip)
+void __stdcall add_image_button1(IWin_7B0_0077B7B0* parent, u32_0077B7B0 id, u32_0077B7B0 x, u32_0077B7B0 y, u32_0077B7B0 inst, u32_0077B7B0 a6, u32_0077B7B0 tip)
 {
     Buf_7B0_0077B7B0 buf(0, 0x46a006b0, inst, 1, 0);
     Str_7B0_0077B7B0 s;

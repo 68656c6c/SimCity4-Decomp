@@ -1,8 +1,8 @@
-void __fastcall FUN_00762a40(int arg1, int _edx, float arg2);
+void __fastcall SetMinValue(int arg1, int _edx, float arg2);
 int FUN_00762770(...);
 
 #pragma code_seg(".text$00762A40")
-void __fastcall FUN_00762a40(int arg1, int _edx, float arg2)
+void __fastcall SetMinValue(int arg1, int _edx, float arg2)
 {
     float f1;
     float f2;

@@ -54,10 +54,10 @@ struct S4Proc {
     char pad_0x25[3];
     char x28[0x34];
     unsigned char b5c;
-    void FUN_007755a0();
+    void MoveIn();
 };
 #pragma code_seg(".text$007755A0")
-void S4Proc::FUN_007755a0()
+void S4Proc::MoveIn()
 {
     char al;
     S4Str str1;

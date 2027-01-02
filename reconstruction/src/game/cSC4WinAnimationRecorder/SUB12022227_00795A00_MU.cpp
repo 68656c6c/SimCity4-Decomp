@@ -33,10 +33,10 @@ struct cSC4WinAnimationRecorder_00795A00 {
 	cIGZWinField_00795A00 *time; char pad_0x114[0x134 - 0x114]; cIGZWinBtn *deleteBitmaps; char pad_0x138[4]; cIGZWinText *outputType;
 	char pad_0x140[0x150 - 0x140]; cRZString iniPath; char pad_0x164[0x178 - 0x164]; cRZString outputDir; char pad_0x18c[0x1a8 - 0x18c];
 	cRZString gxDir; char pad_0x1bc[0x1c0 - 0x1bc]; int run;
-	bool SaveSettings();
+	bool WritePreferences();
 };
 #pragma code_seg(".text$00795A00")
-bool cSC4WinAnimationRecorder_00795A00::SaveSettings()
+bool cSC4WinAnimationRecorder_00795A00::WritePreferences()
 {
 	cRZIniFile_00795A00 ini_00795A00(iniPath);
 	cRZString section("Animation Recorder");

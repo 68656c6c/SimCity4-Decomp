@@ -12,10 +12,10 @@ extern G196B_007913A0 *DAT_00b43ce0;
 struct G196W_007913A0 {
     char unknown_0x00[4]; G196O_007913A0 *o;
     void F78ff40();
-    bool Run();
+    bool DoModalWin();
 };
 #pragma code_seg(".text$007913A0")
-bool G196W_007913A0::Run()
+bool G196W_007913A0::DoModalWin()
 {
     if (o) {
         G196G_007913A0 g;

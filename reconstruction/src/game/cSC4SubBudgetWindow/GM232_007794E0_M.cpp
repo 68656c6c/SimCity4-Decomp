@@ -115,10 +115,10 @@ struct G232P_007794E0 {
 };
 G232F_007794E0 *__cdecl G232G_00913C72();
 struct G232A_007794E0 {
-    static void __stdcall Add(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    static void __stdcall add_slider(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 };
 #pragma code_seg(".text$007794E0")
-void __stdcall G232A_007794E0::Add(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+void __stdcall G232A_007794E0::add_slider(G232P_007794E0 *p, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
     G232W_007794E0 *w = G232G_00913C72()->Make(a2, a6, a7, a8, a9);
     w->Child()->Set(0x10000, 0);

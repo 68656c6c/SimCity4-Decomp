@@ -1,7 +1,7 @@
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_0076aab0(int *arg1);
+void __fastcall EndDialog(int *arg1);
 extern unsigned char DAT_00b4d970;
 
 /* mac: cSC4BuildingSelectWinProc::~cSC4BuildingSelectWinProc (mac 004fe58e, vtable) */
@@ -14,7 +14,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 
 #pragma code_seg(".text$0076AAB0")
-void __fastcall FUN_0076aab0(int *arg1)
+void __fastcall EndDialog(int *arg1)
 {
 
   char c1;

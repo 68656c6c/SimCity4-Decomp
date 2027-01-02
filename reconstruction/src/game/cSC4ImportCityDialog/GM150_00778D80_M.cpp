@@ -9,7 +9,7 @@ struct G150A_00778D80 {
     void Go(int a, int b, int c, int d);
 };
 #pragma code_seg(".text$00778D80")
-bool __cdecl G150F_00778D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+bool __cdecl SC4DisplayImportCityDialog(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     G150A_00778D80* o = (G150A_00778D80*)operator new(0x68);
     if (o) {

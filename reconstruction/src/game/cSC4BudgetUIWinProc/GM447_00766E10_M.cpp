@@ -1,4 +1,4 @@
-void __fastcall FUN_00766e10(int arg1);
+void __fastcall Init(int arg1);
 int FUN_00765800(...);
 int FUN_009afdc5(...);
 
@@ -20,7 +20,7 @@ struct V5_00766E10 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 
 struct TC447_00766E10 { void FUN_00765800(int,__int64); };
 #pragma code_seg(".text$00766E10")
-void __fastcall FUN_00766e10(int arg1)
+void __fastcall Init(int arg1)
 {
   int *obj;
   int *mgr;

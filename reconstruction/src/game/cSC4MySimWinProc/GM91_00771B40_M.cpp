@@ -6,10 +6,10 @@ struct G91W_00771B40 { virtual void p0(); virtual void p1(); virtual void p2(); 
 struct G91_00771B40 {
     char unknown_0x00[0x10]; G91A_00771B40 *root; char pad_0x14[0x1c - 0x14]; G91W_00771B40 *w[11]; int idx;
     void Tail_007719F0();
-    void Boot();
+    void BootSim();
 };
 #pragma code_seg(".text$00771B40")
-void G91_00771B40::Boot()
+void G91_00771B40::BootSim()
 {
     root->Get()->Get()->Find(0xea1f1dba)->Set(2, 1);
     w[idx]->Update();

@@ -10,10 +10,10 @@ struct G145_00771940 {
     void Open(int i);
     void Close(int i);
     void Apply(int v);
-    void SetCurrent(int idx, bool a, bool b);
+    void SetCurrentSim(int idx, bool a, bool b);
 };
 #pragma code_seg(".text$00771940")
-void G145_00771940::SetCurrent(int idx, bool a, bool b)
+void G145_00771940::SetCurrentSim(int idx, bool a, bool b)
 {
     if (idx < 0 || idx >= 5)
         return;

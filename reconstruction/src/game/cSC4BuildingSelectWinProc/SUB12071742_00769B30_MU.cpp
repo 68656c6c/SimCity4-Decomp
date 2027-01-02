@@ -39,10 +39,10 @@ inline bool HasStyle_00769B30_00769B30(unsigned id)
 struct Proc_00769B30 {
     void *p0, *p4, *p8; Win *win;
     void Enable();
-    void Show();
+    void ShowWindow();
 };
 #pragma code_seg(".text$00769B30")
-void Proc_00769B30::Show()
+void Proc_00769B30::ShowWindow()
 {
     Mgr_00769B30 *m = DAT_00b43d24_00769B30;
     { Win *w = win; FUN_009afe69_00769B30(w, 0xebc61560, m->On()); }

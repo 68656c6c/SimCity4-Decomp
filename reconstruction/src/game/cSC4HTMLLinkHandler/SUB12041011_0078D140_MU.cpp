@@ -16,7 +16,7 @@ struct cISC4Handler_0078D140 {
 struct cISC4App_0078D140 { S16 S16 S16 S16 S16 S1 virtual cISC4Handler_0078D140 *GetHandler(); };
 extern cISC4App_0078D140 *g_app_0078D140;
 #pragma code_seg(".text$0078D140")
-bool __stdcall HandleUrl_0078D140(cIGZUrl_0078D140 *url, int unused)
+bool __stdcall DoURL(cIGZUrl_0078D140 *url, int unused)
 {
     cRZString s(url->Data(), url->Len());
     if (s.find("action") == 6 && s.size() >= 12 && s[12] == '/')

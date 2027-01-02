@@ -10,10 +10,10 @@ struct Cm { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0
 Cm* FUN_0090ddf1();
 struct SB {
   char pad_u1[0xc]; Wn* m_c; char pad_u2[0x10]; int m_20; int m_24; int m_28;
-  char FUN_00779e50(Wn** out, int a, int b, int c);
+  char CreateSubBudgetWindow(Wn** out, int a, int b, int c);
 };
 #pragma code_seg(".text$00779E50")
-char SB::FUN_00779e50(Wn** out, int a, int b, int c)
+char SB::CreateSubBudgetWindow(Wn** out, int a, int b, int c)
 {
     Fac* p = 0;
     *out = 0;

@@ -32,7 +32,7 @@ struct Par_779 {
 WCM_779* WCM_779f();
 GS_779* GS_779f();
 #pragma code_seg(".text$00779B80")
-int __stdcall AddFixedText_779(Par_779* par, int id, int x, int y, int w, int a5, int a6, int fontId, int s0, int s1, int s2) {
+int __stdcall add_fixed_text(Par_779* par, int id, int x, int y, int w, int a5, int a6, int fontId, int s0, int s1, int s2) {
     Font_779* font = WCM_779f()->GetFont(fontId);
     Win_779* win = WCM_779f()->Create(id, a5);
     win->Gen()->SetID(id);

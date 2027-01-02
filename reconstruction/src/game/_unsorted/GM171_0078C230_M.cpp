@@ -5,10 +5,10 @@ extern G171_M_0078C230 *DAT_00b43ce0;
 extern G171_G_0078C230 *DAT_00b43cd8;
 struct G171_T_0078C230 {
   char unknown_0x00[8]; char on; char pad_u1[3]; G171_W_0078C230 *w; G171_W_0078C230 *w2;
-  bool Shut();
+  bool Shutdown();
 };
 #pragma code_seg(".text$0078C230")
-bool G171_T_0078C230::Shut()
+bool G171_T_0078C230::Shutdown()
 {
   if (on) {
     on = 0;

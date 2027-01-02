@@ -19,10 +19,10 @@ struct Q79_00793DA0 {
     int f0, f4;
     std::list<El79_00793DA0> items;
     int fc;
-    void Add(int a, int b, int e, int c, bool f, Ref79_00793DA0 *r, int v, bool g, int last);
+    void AddEntry(int a, int b, int e, int c, bool f, Ref79_00793DA0 *r, int v, bool g, int last);
 };
 #pragma code_seg(".text$00793DA0")
-void Q79_00793DA0::Add(int a, int b, int e, int c, bool f, Ref79_00793DA0 *r, int v, bool g, int last)
+void Q79_00793DA0::AddEntry(int a, int b, int e, int c, bool f, Ref79_00793DA0 *r, int v, bool g, int last)
 {
     items.push_back(El79_00793DA0());
     El79_00793DA0 &x = items.back();

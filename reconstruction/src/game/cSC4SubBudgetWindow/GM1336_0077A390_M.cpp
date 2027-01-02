@@ -12,7 +12,7 @@ struct SLBuf1336_77A390 { int a; int* p; char rest[0x28]; SLBuf1336_77A390(Key13
 struct Rc1336_77A390 { int l, t, w, h; };
 struct BMP1336_77A390 { int* Ctor(); };
 #pragma code_seg(".text$0077A390")
-int __stdcall gm1336_F77A390(int arg1, int arg2, int arg3, int *arg4)
+int __stdcall GetBudgetSegment(int arg1, int arg2, int arg3, int *arg4)
 {
     int *pi5;
     int *pi6;

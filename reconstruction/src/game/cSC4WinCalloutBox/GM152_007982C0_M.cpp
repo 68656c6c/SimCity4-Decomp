@@ -8,10 +8,10 @@ struct G152Rf_007982C0 { G152I_007982C0 *p;
 struct G152W_007982C0 {
     char unknown_0x00[4]; G152Sb_007982C0 sub; char pad_0x8[0x12c-8]; unsigned flags; G152Rf_007982C0 img;
     char pad_0x134[0x14c-0x134]; int f14c; int f150;
-    void SetImg(G152I_007982C0 *p, int a, int b);
+    void SetBackgroundImage(G152I_007982C0 *p, int a, int b);
 };
 #pragma code_seg(".text$007982C0")
-void G152W_007982C0::SetImg(G152I_007982C0 *p, int a, int b)
+void G152W_007982C0::SetBackgroundImage(G152I_007982C0 *p, int a, int b)
 {
     if (img.p != p) {
         img.Set(p);

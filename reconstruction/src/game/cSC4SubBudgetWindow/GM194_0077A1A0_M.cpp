@@ -186,7 +186,7 @@ struct tEntry_0077A1A0
 class cSC4SubBudgetWindow_0077A1A0
 {
 public:
-	bool Shutdown();
+	bool DestroySubBudgetWindow();
 
 private:
 	bool Finish(int *a, unsigned id);   // 0x00779850
@@ -200,7 +200,7 @@ private:
 };
 
 #pragma code_seg(".text$0077A1A0")
-bool cSC4SubBudgetWindow_0077A1A0::Shutdown()
+bool cSC4SubBudgetWindow_0077A1A0::DestroySubBudgetWindow()
 {
 	if (state == 2)
 	{

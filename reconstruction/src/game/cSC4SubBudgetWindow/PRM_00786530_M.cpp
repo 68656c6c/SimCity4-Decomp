@@ -16,7 +16,7 @@ BApp* FUN_00913c46();
 struct BSub {
     virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     BSub* FUN_007862b0();
-    char FUN_00779e50(BWin**, int, int, int);
+    char CreateSubBudgetWindow(BWin**, int, int, int);
     char FUN_0077a1a0();
 };
 struct BBudget {
@@ -53,7 +53,7 @@ void BBudget::DoIndividualBudgetWindow(int arg)
             }
         }
         BSub* c_191 = sub;
-        if (c_191->FUN_00779e50(&win, 0, f28, arg))
+        if (c_191->CreateSubBudgetWindow(&win, 0, f28, arg))
         {
             BWin* w = *(BWin* volatile*)&win;
             BCtl* ctl;

@@ -3,9 +3,9 @@ struct G92O_0076A7E0 { virtual void d0(); virtual void d1(); virtual void d2(); 
 extern G92S_0076A7E0 *DAT_00b43cec;
 void __cdecl G92A_0076A7E0(void *, void *);
 void __cdecl G92B_0076A7E0(void *, int, int, int);
-struct G92X_0076A7E0 { char pad_u1[0x18]; int f18; G92O_0076A7E0 *o; void Tail_0076A530(); void Init(); };
+struct G92X_0076A7E0 { char pad_u1[0x18]; int f18; G92O_0076A7E0 *o; void Tail_0076A530(); void InitDialog(); };
 #pragma code_seg(".text$0076A7E0")
-void G92X_0076A7E0::Init()
+void G92X_0076A7E0::InitDialog()
 {
     f18 = DAT_00b43cec->V60();
     G92O_0076A7E0 *q = o;

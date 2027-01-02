@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned short wchar_t;
-void __fastcall FUN_00778060(int arg1);
+void __fastcall GZOnOK(int arg1);
 uint FUN_0048ff50(...);
 
 /* mac: cSC4DialogWinProcBase::GetBtnControl (mac 002ebe0e, fp) */
@@ -15,7 +15,7 @@ struct V3 { virtual int s0(int,int,int); virtual int s1(int,int,int); virtual in
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 
 #pragma code_seg(".text$00778060")
-void __fastcall FUN_00778060(int arg1)
+void __fastcall GZOnOK(int arg1)
 {
 
   uint stack0xfffffff8;

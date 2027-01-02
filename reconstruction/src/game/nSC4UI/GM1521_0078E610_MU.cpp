@@ -36,7 +36,7 @@ inline Nd_0078E610 *NdNext_0078E610(Nd_0078E610 *x)
 }
 char __cdecl FUN_0078db20_0078E610(Obj_0078E610 *w, unsigned id, int f, Obj_0078E610 *t);
 #pragma code_seg(".text$0078E610")
-bool FUN_0078e610_0078E610(Tr_0078E610 &s, Obj_0078E610 *t)
+bool AlignWindowSetToWindow(Tr_0078E610 &s, Obj_0078E610 *t)
 {
     for (Nd_0078E610 *it = s.head->left; it != s.head; it = NdNext_0078E610(it))
         FUN_0078db20_0078E610(it->val->Get(), 0xaaaa, 0, t);
