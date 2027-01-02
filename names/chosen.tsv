@@ -7347,3 +7347,63 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-02	004F6E60	cSC4AudioScapeManager_004F6E60::GetClusteredPositions	cSC4AudioScapeManager::_GetDistributedGroupPositionsAvg	cSC4AudioScapeManager::_GetDistributedGroupPositionsAvg	plain function, second 64-bit table, sure	estimated		4.cf51.3
 2027-01-02	004F7300	cSC4AudioScapeManager_004F7300::InsertInstance	cSC4AudioScapeManager::InsertInstance	cSC4AudioScapeManager::InsertInstance	both Mac pairings and header	certain		4.cf51.3
 2027-01-02	004F7510	cSC4AudioScapeManager_004F7510::UpdateInstance	cSC4AudioScapeManager::UpdateInstance	cSC4AudioScapeManager::UpdateInstance	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-02	00469740	G187X_00469740::Init	tDispatchLocation::tDispatchLocation		nothing	none		4.cf51.3
+2027-01-02	0048EA00	D48EA00::F	cSC4ModelMaker::GetZoomFromFlag		nothing	none		4.cf51.3
+2027-01-02	0048EA30	FUN_0048ea30	cSC4ModelMaker::GetRotationFromFlag		nothing	none		4.cf51.3
+2027-01-02	0048EAD0	cThing_0048EAD0::SetByte	cSC4ModelMaker::LoadForZoomLevelCompleted	cSC4ModelMaker::LoadForZoomLevelCompleted	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	0048EAE0	G157L_0048EAE0::Refocus	cSC4ModelMaker::UpdateFocusOfBackgroundLoad	cSC4ModelMaker::UpdateFocusOfBackgroundLoad	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0048EB50	M48_0048EB50::F	cSC4ModelMaker::DetermineLoadRadiusAroundVisibleArea	cSC4ModelMaker::DetermineLoadRadiusAroundVisibleArea	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2027-01-02	0048EF20	S32::F48EF20	DeferredOccupantOperation::DeferredOccupantOperation		nothing	none		4.cf51.3
+2027-01-02	0048EF60	cSC4ModelMaker_0048EF60::Write	cSC4ModelMaker::Write	cSC4ModelMaker::Write	archive pair	likely	0.927	4.cf51.3
+2027-01-02	0048F200	G203C_0048F200::F	cSC4ModelMaker::GetOccupantLotCondition	cSC4ModelMaker::GetOccupantLotCondition	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2027-01-02	0048F380	ClearModelEffects_0048F380	ClearModelEffects		nothing	none		4.cf51.3
+2027-01-02	0048F490	G120_0048F490::M	cSC4ModelMaker::LoadLotBaseTextureModels	cSC4ModelMaker::LoadLotBaseTextureModels	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	0048F4D0	K361d_0048F4D0::F	cSC4ModelMaker::LoadNetworkModels	cSC4ModelMaker::LoadNetworkModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0048F5B0	G178_C_0048F5B0::F	cSC4ModelMaker::LoadUndergroundConnectionModels	cSC4ModelMaker::LoadUndergroundConnectionModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0048F660	cSC4ModelMaker_0048F660::UpdateModelLoadRect	cSC4ModelMaker::UpdateModelLoadRect	cSC4ModelMaker::UpdateModelLoadRect	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0048FA40	cSC4ModelMaker_0048FA40::FindModelTransform	cSC4ModelMaker::FindModelTransform	cSC4ModelMaker::FindModelTransform	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	0048FFF0	MM::Do	cSC4ModelMaker::DoBuildingCompletionChanged	cSC4ModelMaker::DoBuildingCompletionChanged	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004902E0	cSC4ModelMaker_004902E0::AddModel	cSC4ModelMaker::AddModel	cSC4ModelMaker::AddModel	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	004906B0	SetModelEffect_0048F380	SetModelEffect		nothing	none		4.cf51.3
+2027-01-02	00490820	ApplyModelEffect_0048F380	ApplyModelEffect	cRZAutoRefCount::operator=	plain function, call order, class does not fit neighbours	none		4.cf51.3
+2027-01-02	00490C70	cSC4ModelMaker_00490C70::LoadModelsCommon	cSC4ModelMaker::LoadModelsCommon	cSC4ModelMaker::LoadModelsCommon	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00491040	cSC4ModelMaker_00491040::LoadFoundationModels	cSC4ModelMaker::LoadFoundationModels	cSC4ModelMaker::LoadFoundationModels	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	004919F0	M131_004919F0::Load	cSC4ModelMaker::LoadBuildingModels	cSC4ModelMaker::LoadBuildingModels	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00492440	G222_00492440::F	cSC4ModelMaker::DoTerrainHidingForOccupantCells	cSC4ModelMaker::DoTerrainHidingForOccupantCells	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00492780	T15::F	cSC4ModelMaker::RemoveModelsInappropriateForRotation		nothing	none		4.cf51.3
+2027-01-02	00492CC0	cSC4ModelMaker_00492CC0::RebuildDynamicTexture	cSC4ModelMaker::RebuildDynamicTexture	cSC4ModelMaker::RebuildDynamicTexture	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004930F0	cSC4ModelMaker_004930F0::CameraMoved	cSC4ModelMaker::DoLightingChanged	cSC4ModelMaker::DoLightingChanged	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00493340	G124_00493340::Do	cSC4ModelMaker::RemoveModels	cSC4ModelMaker::RemoveModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004933A0	cSC4ModelMaker_0048F380::ApplyLotStateEffect	cSC4ModelMaker::ApplyLotStateEffect	cSC4ModelMaker::ApplyLotStateEffect	unique text or constant	likely	0.953	4.cf51.3
+2027-01-02	00493C80	G194_00493C80_00493C80::M	cSC4ModelMaker::ApplyStateEffectToModels	cSC4ModelMaker::ApplyStateEffectToModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00493D60	cSC4ModelMaker_00493D60::UpdateLotModels	cSC4ModelMaker::DoLotStateChanged		nothing	none		4.cf51.3
+2027-01-02	00494290	G163_S_00494290::F	cSC4ModelMaker::DoOccupantInserted	cSC4ModelMaker::DoOccupantInserted	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00494310	Mgr_00494310::Hidden	cSC4ModelMaker::DoOccupantRemoved	cSC4ModelMaker::DoOccupantRemoved	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	00494390	cSC4ModelMaker_00494390::AddModels	cSC4ModelMaker::AddModels	cSC4ModelMaker::AddModels	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00494900	G169_00494900::F	cSC4ModelMaker::DoPropStateChanged	cSC4ModelMaker::DoPropStateChanged	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00494DA0	cSC4ModelMaker_00494DA0::DoPostCityInit	cSC4ModelMaker::DoPostCityInit	cSC4ModelMaker::DoPostCityInit	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00495360	G230G_Maker_00495360::Fn_00495360	cSC4ModelMaker::OccupantFilterIterationFunction	cSC4ModelMaker::OccupantFilterIterationFunction	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00495430	cSC4ModelMaker_00495430::LoadOccupantModelsForZoomAndRotation	cSC4ModelMaker::LoadOccupantModelsForZoomAndRotation	cSC4ModelMaker::LoadOccupantModelsForZoomAndRotation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00495970	G127_MM_00495970::F	cSC4ModelMaker::EnableDeferredOccupantOperations	cSC4ModelMaker::EnableDeferredOccupantOperations	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2027-01-02	00495B00	cSC4ModelMaker_00495B00::DoZoomAndRotationChange	cSC4ModelMaker::DoZoomAndRotationChange	cSC4ModelMaker::DoZoomAndRotationChange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00495D90	cSC4ModelMaker_00495D90::DoViewTranslationChange	cSC4ModelMaker::DoViewTranslationChange	cSC4ModelMaker::DoViewTranslationChange	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	004967B0	G73A_004967B0::F	cSC4ZoomRotationModelChangeOccupantFilter::SetZoomAndRotation	cSC4ZoomRotationModelChangeOccupantFilter::SetZoomAndRotation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	0052FE50	cSC4EmergencyVehicle_0052FE50::DoRepathingTick	cSC4EmergencyVehicle::DoRepathingTick	cSC4EmergencyVehicle::DoRepathingTick	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-02	00704950	G187K_00704950::Fn	cLotSizesFilter::IsLotConfigurationIncluded		nothing	none		4.cf51.3
+2027-01-02	00705750	cSC4TractDeveloper_00705750::ScoreTracts	cSC4TractDeveloper::ScoreCandidateLots	vector::operator[]	plain function, call order, class cannot be checked	none		4.cf51.3
+2027-01-02	00705D10	G187W_00705D10::Fn	CandidateLot::~CandidateLot	cSC4TractDeveloper::FreeGrowthDatabase	plain function, second 64-bit table, candidate	none		4.cf51.3
+2027-01-02	00705DA0	FUN_00705da0_00705DA0	cSC4TractDeveloper::TestForCornerLot	cSC4TractDeveloper::TestForCornerLot	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00706390	FUN_00706390	GrowthState::GrowthState		nothing	none		4.cf51.3
+2027-01-02	00706430	FUN_00706430_00706430_00706430	GrowthState::~GrowthState		nothing	none		4.cf51.3
+2027-01-02	00706500	cSC4TractDeveloper_00706500::IsLotConfigurationCompatible	cSC4TractDeveloper::IsLotConfigurationCompatible	cSC4TractDeveloper::IsLotConfigurationCompatible	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007068E0	cSC4TractDeveloper_007068E0::PerformAggregation	cSC4TractDeveloper::PerformAggregation	cSC4TractDeveloper::PerformAggregation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	00706B60	F_00706B60	cSC4TractDeveloper::FreeBuildAttempt		nothing	none		4.cf51.3
+2027-01-02	00707320	f_00707320	cSC4TractDeveloper::DeleteCandidateLot		nothing	none		4.cf51.3
+2027-01-02	00707370	FUN_00707370	cSC4TractDeveloper::ClearCandidateList	cSC4TractDeveloper::ClearCandidateList	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2027-01-02	00709650	cSC4TractDeveloper_00709650::FindConfigurations	cSC4TractDeveloper::ListPossibleLotConfigurations	cSC4TractDeveloper::ListPossibleLotConfigurations	plain function, second 64-bit table, candidate	open	0.894	4.cf51.3
+2027-01-02	0070AF20	T331_0070AF20::F	cSC4TractDeveloper::FreeGrowthAttempt		nothing	none		4.cf51.3
+2027-01-02	0070AF60	Mgr887::ClearAll	cSC4TractDeveloper::FreeGrowthDatabase		nothing	none		4.cf51.3
+2027-01-02	007BA9D0	cSC4WinSnapshotAlbum_007BA9D0::SetCurrentFile	cSC4WinSnapshotAlbum::SetCurrentFile	cSC4WinSnapshotAlbum::SetCurrentFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BAD30	cSC4WinSnapshotAlbum_007BAD30::on_shutdown	cSC4WinSnapshotAlbum::on_shutdown	cSC4WinSnapshotAlbum::on_shutdown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BAEA0	cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0	cSC4WinSnapshotAlbum::update_list_of_album_directories	cSC4WinSnapshotAlbum::update_list_of_album_directories	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-02	007BC120	cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile	cSC4WinSnapshotAlbum::SetInitialFile	cSC4WinSnapshotAlbum::SetInitialFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

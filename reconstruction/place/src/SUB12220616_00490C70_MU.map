@@ -2,9 +2,6 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cS3DVector3@@QAE@XZ
-R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
-R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@I@Z
 R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@I@Z
 R __real@00000000
 R __real@3e4ccccd

@@ -179,7 +179,6 @@
 /INCLUDE:??_7cDemolitionCallback_005BD0F0@@6BcRZUnknown@@@
 /INCLUDE:??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseA_0061F7C0@@@
 /INCLUDE:??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseB_0061F7C0@@@
-/INCLUDE:??_7cDeveloperFilter_00709650@@6B@
 /INCLUDE:??_7cDib@@6BcBackBufIf@@@
 /INCLUDE:??_7cDib@@6BcRZRefCount@@@
 /INCLUDE:??_7cDirFiles@@6BcGZPersistDBSegment@@@
@@ -624,6 +623,7 @@
 /INCLUDE:??_7cLengthCmd@@6B@
 /INCLUDE:??_7cLotEditorFilter_0047BE20@@6BcIOccupantFilterSource_0047BE20@@@
 /INCLUDE:??_7cLotEditorFilter_0047BE20@@6BcISC4OccupantFilter_0047BE20@@@
+/INCLUDE:??_7cLotSizesFilter@@6B@
 /INCLUDE:??_7cMouseMessage@@6B@
 /INCLUDE:??_7cMpegBase@@6B@
 /INCLUDE:??_7cMpegX_00A667B4_00A667B4@@6B@

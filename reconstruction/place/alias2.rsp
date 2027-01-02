@@ -232,6 +232,7 @@
 "/alternatename:??$fill@PAUf151W28_0@@U1@@_STL@@YAXPAUf151W28_0@@0ABU1@@Z=?Assign28@@YAXPAUS28@@0ABU1@@Z"
 "/alternatename:??$fill@PAUsSlotMap@@U1@@_STL@@YAXPAUsSlotMap@@0ABU1@@Z=?Fill48@@YAXPAUsTexRec48@@0ABU1@@Z"
 "/alternatename:??$fill@PAUsTexEntry@@U1@@_STL@@YAXPAUsTexEntry@@0ABU1@@Z=?Fill204@@YAXPAUsTexEntry@@0ABU1@@Z"
+"/alternatename:??$fill@PAV?$cRZAutoRefCount@VcS3DTextureBinding@@@@V1@@_STL@@YAXPAV?$cRZAutoRefCount@VcS3DTextureBinding@@@@0ABV1@@Z=?F0048EEA0@@YAXPAPAUG119_Obj_0048EEA0@@00@Z"
 "/alternatename:??$fill@PAV?$list@UE700200@@V?$allocator@UE700200@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@UE700200@@V?$allocator@UE700200@@@_STL@@@0@0ABV10@@Z=?G36_006FCC50@@YAXPAUG36E4@@0H@Z"
 "/alternatename:??$fill@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@0ABV10@@Z=?F6F2270@@YAXPAUG35W@@0H@Z"
 "/alternatename:??$fill@PAV?$list@UTerrainListEntry@@V?$allocator@UTerrainListEntry@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@UTerrainListEntry@@V?$allocator@UTerrainListEntry@@@_STL@@@0@0ABV10@@Z=?F0075AF00@@YAXPAUG39E@@0PAH@Z"
@@ -396,4 +397,3 @@
 "/alternatename:??0?$_List_base@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAE@ABU?$A@VcRZString@@$00@@@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
 "/alternatename:??0?$_List_base@W4eDriveKind_009A330C@@V?$allocator@W4eDriveKind_009A330C@@@_STL@@@_STL@@QAE@ABV?$allocator@W4eDriveKind_009A330C@@@1@@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
 "/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAE@ABV01@@Z"
-"/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z"
