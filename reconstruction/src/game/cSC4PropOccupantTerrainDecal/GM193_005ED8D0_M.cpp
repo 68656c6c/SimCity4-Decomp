@@ -1,48 +1,60 @@
-
 #include <math.h>
+#include "cGZPersistResourceKey.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4PropOccupant.h"
+#include "cISC4PropOccupantTerrainDecal.h"
+#include "cISTEOverlayManager.h"
+#include "cISTETerrainView.h"
+#include "cRZAutoRefCount.h"
+#include "cS3DVector2.h"
+#include "cSC4Occupant.h"
 #pragma intrinsic(fabs)
-struct G193X_005ED8D0 {
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual int s5(void *a, void *b, float f, int z);
-	virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void s16(int a, bool b);
-	virtual void s17(int a, int b);
-};
-struct G193Y_005ED8D0 {
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual int s18(int m);
-};
-struct G193P_005ED8D0 { G193X_005ED8D0 *p; void FUN_005447b0(int v); };
-G193Y_005ED8D0 *FUN_00602160();
-struct G193_005ED8D0 {
-	char unknown_0x00[0x2f];
-	unsigned char b2f;
-	char pad_0x30[0x60 - 0x30];
-	int m60;
-	char m64[8];
-	int m6c;
-	float f70;
-	char m74[8];
-	int m7c;
-	char pad_0x80[0x88 - 0x80];
-	float f88;
-	char pad_0x8c[0x90 - 0x8c];
-	G193P_005ED8D0 m90;
-	void SetAllFlags_005E8B90(unsigned f);
-	void SetAllFlags(unsigned flags);
-};
-#pragma code_seg(".text$005ED8D0")
-void G193_005ED8D0::SetAllFlags(unsigned flags)
+
+namespace SL { cISTETerrainView *TerrainView(); }   // 0x00602160
+
+// The fields behind cSC4Occupant are of cSC4PropOccupant up to +0x6c. Names of the fields are ours.
+class cSC4PropOccupantTerrainDecal : public cISC4PropOccupantTerrainDecal, public cISC4PropOccupant, public cIGZMessageTarget2, public cSC4Occupant
 {
-	if ((b2f ^ flags) & 2) {
-		unsigned t = flags & 2;
-		if (m90.p) {
-			m90.p->s16(m60, t != 0);
-		} else if (t && m6c && f70 > 0.0f) {
-			if (fabs(f88) < 0.1) m90.FUN_005447b0(FUN_00602160()->s18(0));
-			else m90.FUN_005447b0(FUN_00602160()->s18(2));
-			int h = m90.p->s5(m64, m74, f70, 0);
-			m60 = h;
-			m90.p->s17(h, m7c);
+public:
+	virtual cISC4Occupant *SetAllFlags(uint32_t flags);
+
+	char pad_0x40[0x6c - 0x40];
+	uint32_t decalId;                                      // +0x6c
+	cGZPersistResourceKey textureKey;                      // +0x70
+	float size;                                            // +0x7c
+	cS3DVector2 position;                                  // +0x80
+	float opacity;                                         // +0x88
+	char pad_0x8c[0x94 - 0x8c];
+	float fadeSpeed;                                       // +0x94
+	char pad_0x98[0x9c - 0x98];
+	cRZAutoRefCount<cISTEOverlayManager> overlayManager;   // +0x9c
+};
+// 0x005447B0, not expanded here.
+template <> cRZAutoRefCount<cISTEOverlayManager> &cRZAutoRefCount<cISTEOverlayManager>::operator=(cISTEOverlayManager *q);
+
+#pragma code_seg(".text$005ED8D0")
+// Shows or hides the decal when flag 2 (in the renderer) changes, and makes it when it is shown first. A decal that fades
+// belongs to overlay manager 2, which is for overlays that change.
+cISC4Occupant *cSC4PropOccupantTerrainDecal::SetAllFlags(uint32_t flags)
+{
+	if ((occupantFlags ^ flags) & 2)
+	{
+		uint32_t show = flags & 2;
+		if (overlayManager)
+		{
+			overlayManager->SetOverlayEnabled(decalId, show != 0);
+		}
+		else if (show && textureKey.instance && size > 0.0f)
+		{
+			if (fabs(fadeSpeed) < 0.1)
+				overlayManager = SL::TerrainView()->GetOverlayManager(0);
+			else
+				overlayManager = SL::TerrainView()->GetOverlayManager(2);
+			uint32_t id = overlayManager->AddDecal(textureKey, position, size, 0.0f);
+			decalId = id;
+			overlayManager->SetOverlayAlpha(id, opacity);
 		}
 	}
-	SetAllFlags_005E8B90(flags);
+	return cSC4Occupant::SetAllFlags(flags);
 }
 #pragma code_seg()

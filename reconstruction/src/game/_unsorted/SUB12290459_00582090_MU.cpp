@@ -1,4 +1,7 @@
 #include <vector>
+#include "cISTEOverlayManager.h"
+#include "cISTETerrainView.h"
+#include "cS3DVector2.h"
 #include "cS3DVector3.h"
 
 inline int RoundDown_00582090(float value)
@@ -45,52 +48,12 @@ __forceinline cS3DVector3 SampleCurve_00582090(const std::vector<cS3DVector3> &c
     }
     return curve[index];
 }
-struct Vec2_00582090 { float x, z; };
-struct cDecalTexture_00582090;
-struct DecalInfo_00582090
-{
-    Vec2_00582090 center;
-    float scale;
-    float rotation;
-    float aspectRatio;
-    float field_0x14, field_0x18;
-    int field_0x1c, field_0x20;
-    DecalInfo_00582090() { center.x = 0.0f; center.z = 0.0f; }
-};
-class cDecalManager_00582090   // TODO(layout): slot names
-{
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual int AddTextureObjectDecal(cDecalTexture_00582090 *texture, const Vec2_00582090 &center, float scale, float rotation);      // +0x10
-    virtual void vfn_0x14();
-    virtual int AddDecal(int texture, const Vec2_00582090 &center, float scale, float rotation);         // +0x18
-    virtual int AddAlternateDecal(int texture, const Vec2_00582090 &center, float scale, float rotation); // +0x1c
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30();
-    virtual void SetDecalInfo(int id, const DecalInfo_00582090 &info);   // +0x34
-    virtual void GetDecalInfo(int id, DecalInfo_00582090 &info);         // +0x38
-    virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual void SetOpacity(int id, float opacity);             // +0x44
-    virtual void SetColor(int id, const cS3DVector3 &color);           // +0x48
-    virtual void SetDrawMode(int id, int mode);                 // +0x4c
-    virtual void vfn_0x50(int id, int enable);                  // +0x50
-};
-class cTerrainView_00582090   // TODO(layout): only the decal manager slot is known
-{
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual cDecalManager_00582090 *GetDecalManager(int kind);           // +0x48
-};
-cTerrainView_00582090 *GetTerrainView_00582090();   // 00602160
+namespace SL { cISTETerrainView *TerrainView(); }   // 0x00602160
 struct cDecalManagerRef_00582090
 {
-    cDecalManager_00582090 *p;
-    cDecalManagerRef_00582090 &operator=(cDecalManager_00582090 *manager);        // 005447B0
-    cDecalManager_00582090 *operator->() const { return p; }
+    cISTEOverlayManager *p;
+    cDecalManagerRef_00582090 &operator=(cISTEOverlayManager *manager);        // 005447B0
+    cISTEOverlayManager *operator->() const { return p; }
 };
 struct DecalDescription_00582090
 {
@@ -106,7 +69,7 @@ struct DecalDescription_00582090
     std::vector<float> aspectCurve;      // +0x40
     char pad_0x4c[0xc];
     float field_0x58;
-    int field_0x5c, field_0x60;
+    float offsetU, offsetV;
     bool Flag(int bit) const { return (flags >> bit) & 1; }
 };
 class cSC4DecalEffect_00582090
@@ -116,9 +79,9 @@ public:
     char pad_0x4[4];
     bool started;                   // +0x8
     DecalDescription_00582090 description;   // +0xc
-    int decal;                      // +0x70
+    uint32_t decal;                  // +0x70
     char pad_0x74[0x70];
-    Vec2_00582090 position;                  // +0xe4
+    cS3DVector2 position;                    // +0xe4
     float scale;                    // +0xec
     float rotation;                 // +0xf0
     float opacity;                  // +0xf4
@@ -131,7 +94,7 @@ public:
     bool screenSpace;               // +0x110
     float time;                     // +0x114
     float rate;                     // +0x118
-    cDecalTexture_00582090 *textureObject;   // +0x11c, reference-counted, released in 0x00583480
+    cS3DTextureBinding *textureObject;   // +0x11c, reference-counted, released in 0x00583480
     cDecalManagerRef_00582090 decalManager;  // +0x120
 };
 #pragma code_seg(".text$00582090")
@@ -152,7 +115,7 @@ void cSC4DecalEffect_00582090::Start(int transition)
                 t = 1.0f;
             }
         }
-        cTerrainView_00582090 *view = GetTerrainView_00582090();
+        cISTETerrainView *view = SL::TerrainView();
         if (!view)
         {
             return;
@@ -182,7 +145,7 @@ void cSC4DecalEffect_00582090::Start(int transition)
                     kind = 2;
                 }
             }
-            decalManager = view->GetDecalManager(kind);
+            decalManager = view->GetOverlayManager(kind);
             if (!decalManager.p)
             {
                 return;
@@ -192,11 +155,11 @@ void cSC4DecalEffect_00582090::Start(int transition)
         float decalRotation = SampleCurve_00582090(description.rotationCurve, t) * rotationFactor + rotation;
         if (description.Flag(5))
         {
-            decal = decalManager->AddAlternateDecal(description.texture, position, decalScale, decalRotation);
+            decal = decalManager->AddRingDecal(description.texture, position, decalScale, decalRotation);
         }
         else if (textureObject)
         {
-            decal = decalManager->AddTextureObjectDecal(textureObject, position, decalScale, decalRotation);
+            decal = decalManager->AddDecal(textureObject, position, decalScale, decalRotation);
         }
         else
         {
@@ -206,29 +169,29 @@ void cSC4DecalEffect_00582090::Start(int transition)
         {
             return;
         }
-        DecalInfo_00582090 info;
-        decalManager->GetDecalInfo(decal, info);
+        cISTEOverlayManager::cDecalInfo info;
+        decalManager->DecalInfo(decal, &info);
         info.aspectRatio = SampleCurve_00582090(description.aspectCurve, t) * aspectFactor;
         if (description.Flag(3))
         {
-            info.field_0x14 = field_0x100 * description.field_0x58;
-            info.field_0x18 = info.field_0x14 * info.aspectRatio;
+            info.repeatU = field_0x100 * description.field_0x58;
+            info.repeatV = info.repeatU * info.aspectRatio;
         }
         else
         {
-            info.field_0x14 = 1.0f;
-            info.field_0x18 = 1.0f;
+            info.repeatU = 1.0f;
+            info.repeatV = 1.0f;
         }
-        info.field_0x1c = description.field_0x5c;
-        info.field_0x20 = description.field_0x60;
-        decalManager->SetDecalInfo(decal, info);
+        info.offsetU = description.offsetU;
+        info.offsetV = description.offsetV;
+        decalManager->UpdateDecalInfo(decal, info);
         if (description.Flag(1))
         {
-            decalManager->vfn_0x50(decal, 1);
+            decalManager->SetOverlayFlags(decal, 1);
         }
-        decalManager->SetOpacity(decal, opacityFactor * opacity * SampleCurve_00582090(description.opacityCurve, t));
-        decalManager->SetColor(decal, SampleCurve_00582090(description.colorCurve, t));
-        decalManager->SetDrawMode(decal, description.drawMode);
+        decalManager->SetOverlayAlpha(decal, opacityFactor * opacity * SampleCurve_00582090(description.opacityCurve, t));
+        decalManager->SetOverlayColor(decal, SampleCurve_00582090(description.colorCurve, t));
+        decalManager->SetOverlayDrawMode(decal, (cISTEOverlayManager::tDrawMode)description.drawMode);
         time = t;
         started = true;
     }

@@ -1,87 +1,80 @@
-#include "gzcom.h"
-struct I4_E4B0_005EE4B0 { virtual void d0_005EE4B0(); };
-struct I8_E4B0_005EE4B0 { virtual void e0_005EE4B0(); };
-struct IOcc_E4B0_005EE4B0
+#include "cGZDate.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4PropOccupant.h"
+#include "cISC4PropOccupantTerrainDecal.h"
+#include "cISTEOverlayManager.h"
+#include "cRZAutoRefCount.h"
+#include "cSC4Occupant.h"
+
+struct cPropTiming { int32_t field_0x00, field_0x04; cGZDate field_0x08, field_0x18; static void operator delete(void *block); };   // our name; delete: 0x005E5620, ~cGZDate(): 0x009128BF
+
+template <class T> struct cOwnedPtr   // our name
 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual bool IsInitialized();
-    virtual bool Shutdown();
+	void Reset()
+	{
+		if (p)
+		{
+			delete p;
+			p = 0;
+		}
+	}
+	T *p;
 };
-struct cIRes_E4B0_005EE4B0
-{
-    virtual void vfn_0x00(); virtual void vfn_0x04();
-    virtual unsigned Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void Remove(int id);
-};
-struct cGZDate_E4B0_005EE4B0 { int a[4]; ~cGZDate_E4B0_005EE4B0(); };
-struct Blk_E4B0_005EE4B0 { int a, b; cGZDate_E4B0_005EE4B0 d8; cGZDate_E4B0_005EE4B0 d18; static void operator delete(void *p); };
-template <class T> struct AutoPtr_E4B0_005EE4B0
-{
-    T *p;
-    void Reset() { if (p) { delete p; p = 0; } }
-};
-struct cIATM_E4B0_005EE4B0
-{
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Unregister(I8_E4B0_005EE4B0 *o, int flags);
-};
-cIATM_E4B0_005EE4B0 *SL_ATM_602600_005EE4B0();
-class cSC4Occupant_E4B0_005EE4B0 : public cIGZUnknown, public I4_E4B0_005EE4B0, public I8_E4B0_005EE4B0, public IOcc_E4B0_005EE4B0
+
+class cISC4AnimationTimerManager   // our name
 {
 public:
-    virtual bool Shutdown();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void RemoveTarget(cIGZMessageTarget2 *target, uint32_t interval);   // +0x18, our name
 };
-class cSC4PropOccupantTerrainDecal_E4B0_005EE4B0 : public cSC4Occupant_E4B0_005EE4B0
+namespace SL { cISC4AnimationTimerManager *ATM(); }   // 0x00602600
+
+// The fields behind cSC4Occupant are of cSC4PropOccupant up to +0x6c. Names of the fields are ours.
+class cSC4PropOccupantTerrainDecal_E4B0_005EE4B0 : public cISC4PropOccupantTerrainDecal, public cISC4PropOccupant, public cIGZMessageTarget2, public cSC4Occupant
 {
 public:
-    char pad_0x10[0x58 - 0x10];
-    AutoPtr_E4B0_005EE4B0<Blk_E4B0_005EE4B0> m58;
-    char pad_0x5c[0x6c - 0x5c];
-    int m6c;
-    char pad_0x70[0x78 - 0x70];
-    int m78;
-    char pad_0x7c[0x99 - 0x7c];
-    bool m99;
-    bool m9a;
-    char p9b;
-    cIRes_E4B0_005EE4B0 *m9c;
-    virtual bool Shutdown();
+	virtual uint32_t Release();
+	virtual bool Shutdown();
+
+	char pad_0x40[0x58 - 0x40];
+	cOwnedPtr<cPropTiming> timing;                         // +0x58
+	char pad_0x5c[0x6c - 0x5c];
+	uint32_t decalId;                                      // +0x6c
+	cGZPersistResourceKey textureKey;                      // +0x70
+	char pad_0x7c[0x99 - 0x7c];
+	bool field_0x99;                                       // the object holds a reference to itself
+	bool field_0x9a;                                       // it gets messages of the timer
+	cRZAutoRefCount<cISTEOverlayManager> overlayManager;   // +0x9c
 };
-inline void RelE4B0_005EE4B0(cIRes_E4B0_005EE4B0 *&p) { if (p) { cIRes_E4B0_005EE4B0 *r = p; p = 0; r->Release(); } }
 #pragma code_seg(".text$005EE4B0")
 bool cSC4PropOccupantTerrainDecal_E4B0_005EE4B0::Shutdown()
 {
-    if (IsInitialized())
-    {
-        if (m9c)
-        {
-            m9c->Remove(m6c);
-            m6c = -1;
-            RelE4B0_005EE4B0(m9c);
-        }
-        m78 = 0;
-        m58.Reset();
-        cSC4Occupant_E4B0_005EE4B0::Shutdown();
-        if (m9a)
-        {
-            cIATM_E4B0_005EE4B0 *atm = SL_ATM_602600_005EE4B0();
-            if (atm)
-                atm->Unregister(this, 0xc0);
-            m9a = false;
-        }
-        if (m99)
-        {
-            Release();
-            m99 = false;
-        }
-    }
-    return true;
+	if (IsInitialized())
+	{
+		if (overlayManager)
+		{
+			overlayManager->RemoveOverlay(decalId);
+			decalId = -1;
+			overlayManager.AsPPVoid();   // only releases the pointer
+		}
+		textureKey.instance = 0;
+		timing.Reset();
+		cSC4Occupant::Shutdown();
+		if (field_0x9a)
+		{
+			cISC4AnimationTimerManager *timers = SL::ATM();
+			if (timers)
+				timers->RemoveTarget(this, 0xc0);
+			field_0x9a = false;
+		}
+		if (field_0x99)
+		{
+			Release();
+			field_0x99 = false;
+		}
+	}
+	return true;
 }
 #pragma code_seg()
-
-

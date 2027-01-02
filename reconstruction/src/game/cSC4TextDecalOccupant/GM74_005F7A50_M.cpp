@@ -1,26 +1,31 @@
-struct G74O_Dec_005F7A50 {
-	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void Move(int id, void* pos);
-};
-struct G74O_Occ_005F7A50 {
-	char unknown_0x00[0x84];
-	int idA;
-	int idB;
-	unsigned char active;
-	char unknown_0x8d[3]; int pad3;
-	char pos[0x20];
-	G74O_Dec_005F7A50* decA;
-	G74O_Dec_005F7A50* decB;
+#include "cISTEOverlayManager.h"
+#include "cS3DVector2.h"
+
+// Our name for cSC4TextDecalOccupant with only the fields that the function uses; the whole class: 0x005F7810.
+class cTextDecalOccupantPart
+{
+public:
 	void MoveDecal();
+
+	char pad_0x00[0x84];
+	uint32_t decalId;                 // +0x84
+	uint32_t waterDecalId;
+	bool dynamic;                     // +0x8c
+	char pad_0x8d[0x94 - 0x8d];
+	cS3DVector2 position;             // +0x94
+	char pad_0x9c[0xb4 - 0x9c];
+	cISTEOverlayManager *decals;      // +0xb4
+	cISTEOverlayManager *waterDecals;
 };
 #pragma code_seg(".text$005F7A50")
-void G74O_Occ_005F7A50::MoveDecal()
+void cTextDecalOccupantPart::MoveDecal()
 {
-	if (active) {
-		if (idA != -1) decA->Move(idA, pos);
-		if (idB != -1) decB->Move(idB, pos);
+	if (dynamic)
+	{
+		if (decalId != -1)
+			decals->MoveDecal(decalId, position);
+		if (waterDecalId != -1)
+			waterDecals->MoveDecal(waterDecalId, position);
 	}
 }
 #pragma code_seg()

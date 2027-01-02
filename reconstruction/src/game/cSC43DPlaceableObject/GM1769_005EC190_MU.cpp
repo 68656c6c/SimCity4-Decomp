@@ -1,41 +1,44 @@
 #include <vector>
-struct L { virtual void vfn_0x00(); virtual void AddRef(); virtual void Rel();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c();
-    virtual void Set(unsigned p, bool b); };
-struct F_005EC190 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual L *S18(unsigned char a); };
-F_005EC190 *__fastcall Fn_00602160_005EC190();
-struct cSC43DPlaceableObject_005EC190 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual bool Q_005EC190();
-    char pad_0x4[0x10-4]; std::vector<unsigned> v; L *l;
-    char pad_0x20[0x2c-0x20]; unsigned char flags;
-    bool AddOverlay(unsigned p);
+#include "cISTEOverlayManager.h"
+#include "cISTETerrainView.h"
+
+namespace SL { cISTETerrainView *TerrainView(); }   // 0x00602160
+
+// The order of the slots is that of the class table 0x00AA4468; names of the fields are ours. Only what the function uses.
+class cSC43DPlaceableObject
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c();                      // AddOverlay()
+	virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual bool IsVisible();                     // +0x28, 0x005EBC50, our name
+	bool AddOverlay(uint32_t id);
+
+	char pad_0x04[0x10 - 0x04];
+	std::vector<uint32_t> overlays;               // +0x10, ids
+	cISTEOverlayManager *overlayManager;          // +0x1c
+	char pad_0x20[0x2c - 0x20];
+	uint8_t flags;                                // +0x2c, the low byte of a dword, 1: overlays visible
 };
 #pragma code_seg(".text$005EC190")
-bool cSC43DPlaceableObject_005EC190::AddOverlay(unsigned p)
+bool cSC43DPlaceableObject::AddOverlay(uint32_t id)
 {
-    v.push_back(p);
-    if (!l) {
-        L *n = Fn_00602160_005EC190()->S18(0);
-        L *o = l;
-        if (n != o) {
-            if (n) n->AddRef();
-            l = n;
-            if (o) o->Rel();
-        }
-    }
-    l->Set(p, (flags & 1) && Q_005EC190());
-    return true;
+	overlays.push_back(id);
+	if (!overlayManager)
+	{
+		cISTEOverlayManager *manager = SL::TerrainView()->GetOverlayManager(0);
+		cISTEOverlayManager *old = overlayManager;
+		if (manager != old)
+		{
+			if (manager)
+				manager->AddRef();
+			overlayManager = manager;
+			if (old)
+				old->Release();
+		}
+	}
+	overlayManager->SetOverlayEnabled(id, (flags & 1) && IsVisible());
+	return true;
 }
 #pragma code_seg()
