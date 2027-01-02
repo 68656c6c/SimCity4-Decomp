@@ -1,9 +1,8 @@
 // cSC4TrailerVehicle_00556A30::AddCarAtEnd: once the last car is two radii away from the entry point, creates the next car there.
 #include <math.h>
 #include <vector>
-#include "cGZPersistResourceKey.h"
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
+#include "cSC4AutomataManager.h"
 
 extern float DAT_00b22954_00556A30;
 #define VP_(a, b) a##b
@@ -12,17 +11,6 @@ extern float DAT_00b22954_00556A30;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 class cSC4TrailerVehicle_00556A30;
-class cIGZMessageTarget2_00556A30;
-class cSC4AutomataManager_00556A30
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cSC4TrailerVehicle_00556A30 *CreateAutomaton(unsigned long group, const cS3DVector3 &position, unsigned long flags, const cGZPersistResourceKey &modelKey,
-		cIGZMessageTarget2_00556A30 *target, unsigned char arg5, const cS3DVector3 *direction);
-};
 class cISC4Occupant_00556A30;
 class cSC4TrailerVehicle_00556A30
 {
@@ -45,7 +33,7 @@ public:
 	V4 V1 V1 V1
 	virtual const cS3DVector3 &GetPathPos();                              // +0x230
 	V16 V16 V1
-	virtual cSC4AutomataManager_00556A30 *GetTrafficAutomataManager_00556A30();                            // +0x2b8
+	virtual cSC4AutomataManager *GetTrafficAutomataManager_00556A30();                            // +0x2b8
 	bool AddCarAtEnd();
 	char pad_0x004[0x84 - 4];
 	unsigned long automataFlags;
@@ -69,11 +57,11 @@ bool cSC4TrailerVehicle_00556A30::AddCarAtEnd()
 		return false;
 	if ((position - entryPosition).Length() >= radius + radius)
 	{
-		cSC4AutomataManager_00556A30 *manager = GetTrafficAutomataManager_00556A30();
+		cSC4AutomataManager *manager = GetTrafficAutomataManager_00556A30();
 		if (manager && !carTypes.empty())
 		{
 			unsigned long carType = carTypes[cars.size()];
-			cSC4TrailerVehicle_00556A30 *created = manager->CreateAutomaton(carType, entryPosition, automataFlags, cGZPersistResourceKey(), 0, field_0x90, 0);
+			cSC4TrailerVehicle_00556A30 *created = reinterpret_cast<cSC4TrailerVehicle_00556A30 *>(manager->CreateAutomaton(carType, entryPosition, automataFlags, cGZPersistResourceKey(), 0, field_0x90, 0));
 			if (created)
 			{
 				car = created;

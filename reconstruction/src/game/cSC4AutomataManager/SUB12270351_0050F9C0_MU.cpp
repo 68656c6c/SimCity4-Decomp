@@ -1,8 +1,9 @@
 #include <string.h>
-#include <hash_map>
 #include "cIGZVariant.h"
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
+#include "cISC4AutomataScriptSystem.h"
+#include "cSC4AutomataManager.h"
 #pragma intrinsic(memset)
 class cISCProperty {
 public:
@@ -20,51 +21,26 @@ public:
     char pad_0x14[0x6c - 0x14];
     unsigned int sourceGroup;                        // +0x6c
 };
-class cISC4OccupantGroupTemplateManager_0050F9C0 {
-public:
-    virtual void vfn_0x00_0050F9C0_0050F9C0(); virtual void vfn_0x04_0050F9C0_0050F9C0(); virtual void vfn_0x08_0050F9C0_0050F9C0(); virtual void vfn_0x0C_0050F9C0_0050F9C0(); virtual void vfn_0x10_0050F9C0_0050F9C0(); virtual void vfn_0x14_0050F9C0_0050F9C0(); virtual void vfn_0x18_0050F9C0_0050F9C0(); virtual void vfn_0x1C_0050F9C0_0050F9C0(); virtual void vfn_0x20_0050F9C0_0050F9C0(); virtual void vfn_0x24_0050F9C0_0050F9C0(); virtual void vfn_0x28_0050F9C0_0050F9C0();
-    virtual cSC4OccupantGroupTemplate_0050F9C0 *GetTemplate(unsigned int id);   // +0x2c
-};
-struct tExemplarData_0050F9C0 {
-    unsigned int masks[4];                           // +0x00
-    int values[3];                                   // +0x10
-    char flags[0x18];                                // +0x1c
-    bool flag;                                       // +0x34
-    unsigned int unknown_0x38;
-    unsigned int groups[10];                         // +0x3c
-    unsigned char groupCount;                        // +0x64
-    unsigned int type;                               // +0x68
-};
 bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, void *flags);           // 005FD570
 bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, unsigned int &value);   // 005FD480
 bool GetPropertyValue(cISCPropertyHolder *properties, unsigned int id, bool &value);           // 005FD390
-class cSC4AutomataManager_0050F9C0 {
-public:
-    void InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar *exemplar);
-    char pad_0x000[0xa44];
-    unsigned int defaultType;                        // +0xa44
-    char pad_0xa48[0xa64 - 0xa48];
-    std::hash_map<unsigned int, int> sourceGroups;   // +0xa64
-    char pad_0xa78[0xa80 - 0xa78];
-    cISC4OccupantGroupTemplateManager_0050F9C0 *templateManager;   // +0xa80
-};
 #pragma code_seg(".text$0050F9C0")
-void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data, cISCResExemplar *exemplar)
+void cSC4AutomataManager::InitExemplarData(tExemplarData &data, cISCResExemplar *exemplar)
 {
     cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
-    data.flag = false;
-    data.unknown_0x38 = 0;
-    data.masks[0] = 0;
-    data.masks[1] = 0;
-    data.masks[2] = 0;
-    data.masks[3] = 0;
-    data.values[2] = 0;
-    data.values[0] = 0;
-    data.values[1] = 0;
-    data.type = defaultType;
+    data.alwaysVisible = false;
+    data.field_0x38 = 0;
+    data.networkMask = 0;
+    data.rotationMask = 0;
+    data.typeMask = 0;
+    data.layerMask = 0;
+    data.modelKey.instance = 0;
+    data.modelKey.type = 0;
+    data.modelKey.group = 0;
+    data.automataGroup = defaultGroup;
     data.groupCount = 0;
     memset(data.groups, 0, sizeof(data.groups));
-    GetPropertyValue(properties, 0x20, data.flags);
+    GetPropertyValue(properties, 0x20, &data.name);
     cISCProperty *property = properties->GetProperty(0xaa1dd396);
     if (property)
     {
@@ -82,7 +58,7 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         data.groupCount = i;
         for (unsigned char j = 0; j < value->GetCount(); j++)
         {
-            cSC4OccupantGroupTemplate_0050F9C0 *group = templateManager->GetTemplate(ids[j]);
+            cSC4OccupantGroupTemplate_0050F9C0 *group = reinterpret_cast<cSC4OccupantGroupTemplate_0050F9C0 *>(scriptSystem->GetOccupantGroup(ids[j]));
             if (group)
             {
                 // Add the parents that are not in the list yet.
@@ -103,12 +79,12 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
                 }
             }
         }
-        if (!GetPropertyValue(properties, 0x2c23a3a1, data.type))
+        if (!GetPropertyValue(properties, 0x2c23a3a1, data.automataGroup))
         {
             // Take the last group that no other group of the list belongs to.
             for (unsigned char j = 0; j < data.groupCount; j++)
             {
-                cSC4OccupantGroupTemplate_0050F9C0 *candidate = templateManager->GetTemplate(data.groups[j]);
+                cSC4OccupantGroupTemplate_0050F9C0 *candidate = reinterpret_cast<cSC4OccupantGroupTemplate_0050F9C0 *>(scriptSystem->GetOccupantGroup(data.groups[j]));
                 if (candidate)
                 {
                     bool contained = false;
@@ -116,7 +92,7 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
                     {
                         if (k != j)
                         {
-                            cSC4OccupantGroupTemplate_0050F9C0 *other = templateManager->GetTemplate(data.groups[k]);
+                            cSC4OccupantGroupTemplate_0050F9C0 *other = reinterpret_cast<cSC4OccupantGroupTemplate_0050F9C0 *>(scriptSystem->GetOccupantGroup(data.groups[k]));
                             if (other && other->IsOccupantGroup(candidate->GetId()))
                             {
                                 contained = true;
@@ -126,7 +102,7 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
                     }
                     if (!contained)
                     {
-                        data.type = candidate->GetId();
+                        data.automataGroup = candidate->GetId();
                         typeTemplate = candidate;
                     }
                 }
@@ -134,15 +110,15 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         }
         else
         {
-            typeTemplate = templateManager->GetTemplate(data.type);
+            typeTemplate = reinterpret_cast<cSC4OccupantGroupTemplate_0050F9C0 *>(scriptSystem->GetOccupantGroup(data.automataGroup));
         }
         if (typeTemplate)
         {
             unsigned int sourceGroup = typeTemplate->sourceGroup;
             if (sourceGroup || (typeTemplate->parent && (sourceGroup = typeTemplate->parent->GetSourceGroup()) != 0))
             {
-                if (sourceGroups.find(sourceGroup) == sourceGroups.end())
-                    sourceGroups.insert(std::pair<const unsigned int, int>(sourceGroup, 0));
+                if (sourceBuildingCounts.find(sourceGroup) == sourceBuildingCounts.end())
+                    sourceBuildingCounts.insert(std::pair<const uint32_t, int32_t>(sourceGroup, 0));
             }
         }
     }
@@ -155,15 +131,15 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         {
             if (bits[i] == 0)
             {
-                data.masks[0] = 0xffffffff;
+                data.networkMask = 0xffffffff;
                 break;
             }
-            data.masks[0] |= 1 << (bits[i] - 1);
+            data.networkMask |= 1 << (bits[i] - 1);
         }
     }
     else
     {
-        data.masks[0] = 0xffffffff;
+        data.networkMask = 0xffffffff;
     }
     property = properties->GetProperty(0x296e88e9);
     if (property)
@@ -174,15 +150,15 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         {
             if (bits[i] == 0)
             {
-                data.masks[1] = 0xffffffff;
+                data.rotationMask = 0xffffffff;
                 break;
             }
-            data.masks[1] |= 1 << (bits[i] - 1);
+            data.rotationMask |= 1 << (bits[i] - 1);
         }
     }
     else
     {
-        data.masks[1] = 0xffffffff;
+        data.rotationMask = 0xffffffff;
     }
     property = properties->GetProperty(0x496e88f1);
     if (property)
@@ -193,15 +169,15 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         {
             if (bits[i] == 0)
             {
-                data.masks[2] = 0xffffffff;
+                data.typeMask = 0xffffffff;
                 break;
             }
-            data.masks[2] |= 1 << (bits[i] - 1);
+            data.typeMask |= 1 << (bits[i] - 1);
         }
     }
     else
     {
-        data.masks[2] = 0xffffffff;
+        data.typeMask = 0xffffffff;
     }
     property = properties->GetProperty(0xc973c9aa);
     if (property)
@@ -211,12 +187,12 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         for (unsigned int i = 0; i < value->GetCount(); i++)
         {
             if (bits[i] != 0)
-                data.masks[3] |= 1 << bits[i];
+                data.layerMask |= 1 << bits[i];
         }
     }
     else
     {
-        data.masks[3] = 0;
+        data.layerMask = 0;
     }
     property = properties->GetProperty(0x9c80416);
     if (property)
@@ -225,12 +201,12 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
         unsigned int *values = value->RefUint32();
         if (value->GetCount() == 3)
         {
-            data.values[0] = values[0];
-            data.values[1] = values[1];
-            data.values[2] = values[2];
+            data.modelKey.type = values[0];
+            data.modelKey.group = values[1];
+            data.modelKey.instance = values[2];
         }
     }
-    GetPropertyValue(properties, 0xaa5a9633, data.flag);
-    GetPropertyValue(properties, 0x2a62d9f3, data.unknown_0x38);
+    GetPropertyValue(properties, 0xaa5a9633, data.alwaysVisible);
+    GetPropertyValue(properties, 0x2a62d9f3, data.field_0x38);
 }
 #pragma code_seg()

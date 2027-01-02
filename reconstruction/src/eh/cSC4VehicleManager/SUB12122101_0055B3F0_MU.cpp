@@ -1,13 +1,18 @@
 // flags: eh
-class cIGZMessage2_0055B3F0;
-struct cSC4AutomataManager_0055B3F0 { bool DoMessage(cIGZMessage2_0055B3F0* m); };
-struct cSC4VehicleManager_0055B3F0 : cSC4AutomataManager_0055B3F0 { bool DoMessage(cIGZMessage2_0055B3F0* m); };
-#pragma code_seg(".text$0055B3F0")
-bool cSC4VehicleManager_0055B3F0::DoMessage(cIGZMessage2_0055B3F0* m)
+#include "cSC4AutomataManager.h"
+
+class cSC4VehicleManager_0055B3F0 : public cSC4AutomataManager
 {
-    if (cSC4AutomataManager_0055B3F0::DoMessage(m))
+public:
+	virtual bool DoMessage(cIGZMessage2 *message);
+};
+
+#pragma code_seg(".text$0055B3F0")
+bool cSC4VehicleManager_0055B3F0::DoMessage(cIGZMessage2 *message)
+{
+    if (cSC4AutomataManager::DoMessage(message))
         return true;
-    else if (m == 0)
+    else if (message == 0)
         return false;
     return false;
 }

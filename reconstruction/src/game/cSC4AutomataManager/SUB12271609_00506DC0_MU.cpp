@@ -1,10 +1,8 @@
 #include <math.h>
-#include "gzcom.h"
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
-#include "cRZRandom.h"
 #include "cISC4City.h"
 #include "cISTETerrain.h"
+#include "cSC4AutomataManager.h"
 
 extern const float DAT_00b09978_00506DC0;   // 1.0f
 
@@ -12,28 +10,11 @@ extern cISC4City *gCity_00506DC0;   // 0x00B43CEC
 
 extern cISTETerrain *gTerrain_00506DC0;   // 0x00B43CF4
 
-class cSC4AutomataManager_00506DC0
-{
-public:
-	virtual void vfn_0x00_00506DC0(); virtual void vfn_0x04_00506DC0(); virtual void vfn_0x08_00506DC0(); virtual void vfn_0x0c_00506DC0();
-	virtual void vfn_0x10_00506DC0(); virtual void vfn_0x14_00506DC0(); virtual void vfn_0x18_00506DC0(); virtual void vfn_0x1c_00506DC0();
-	virtual void vfn_0x20_00506DC0(); virtual void vfn_0x24_00506DC0(); virtual void vfn_0x28_00506DC0(); virtual void vfn_0x2c_00506DC0();
-	virtual void vfn_0x30_00506DC0(); virtual void vfn_0x34_00506DC0(); virtual void vfn_0x38_00506DC0(); virtual void vfn_0x3c_00506DC0();
-	virtual bool GetRandomCreationPoint(uint32_t group, const cS3DVector3 &center, float minRadius, float maxRadius, cS3DVector3 &point, uint32_t flags, cS3DVector3 *normal); virtual void vfn_0x44_00506DC0(); virtual void vfn_0x48_00506DC0(); virtual void vfn_0x4c_00506DC0();
-	virtual void vfn_0x50_00506DC0(); virtual void vfn_0x54_00506DC0(); virtual void vfn_0x58_00506DC0(); virtual void vfn_0x5c_00506DC0();
-	virtual void vfn_0x60_00506DC0(); virtual void vfn_0x64_00506DC0(); virtual void vfn_0x68_00506DC0(); virtual void vfn_0x6c_00506DC0();
-	virtual void vfn_0x70_00506DC0(); virtual void vfn_0x74_00506DC0();
-	virtual bool CanCreateGroup_00506DC0(uint32_t group) const;   // +0x78
-
-	char pad_0x04[0x50 - 0x04];
-	cRZRandomSuper random;   // +0x50
-};
-
 // Picks a random point around the centre; with flag 0x40000 the height is random too, without it the point lies on the ground.
 #pragma code_seg(".text$00506DC0")
-bool cSC4AutomataManager_00506DC0::GetRandomCreationPoint(uint32_t group, const cS3DVector3 &center, float minRadius, float maxRadius, cS3DVector3 &point, uint32_t flags, cS3DVector3 *normal)
+bool cSC4AutomataManager::GetRandomCreationPoint(uint32_t group, const cS3DVector3 &center, float minRadius, float maxRadius, cS3DVector3 &point, uint32_t flags, cS3DVector3 *normal)
 {
-	if (CanCreateGroup_00506DC0(group))
+	if (CanCreateGroup(group))
 	{
 		// The city pointer is loaded for the first call and copied to edi for the second (0x00506DDA to 0x00506DF6):
 		// one call through the global, one through a local set from it, as in the matched 0x00423140 and 0x00567DF0.
