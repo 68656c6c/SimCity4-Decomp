@@ -1,157 +1,121 @@
-#include <set>
-#include <vector>
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
 #include "cISC4ZoneManager.h"
-struct cDeveloperStatistics_007097E0 { char pad_0x0[0x14]; int wrongDimensions; int wrongZone; char pad_0x1c[0x28 - 0x1c]; int wrongSize; char pad_0x2c[0x6c - 0x2c]; int accepted; };
-struct cStatisticsHolder_007097E0 { char pad_0x0[0x30]; cDeveloperStatistics_007097E0 *statistics; };
-struct cCandidateLot_007097E0
-{
-	int kind; int field_0x4; int x; int z; int facing; unsigned char width; unsigned char depth;
-	char pad_0x16[0x3c - 0x16]; int field_0x3c;
-};
-bool __cdecl IsStageAllowed_007097E0(int stage, int zone);       // 0x00695340
-cCandidateLot_007097E0 *__cdecl NewCandidateLot_007097E0();               // 0x00707D90
-void __cdecl FreeCandidateLot_007097E0(cCandidateLot_007097E0 *candidate); // 0x00707320
-typedef std::set<cISC4Lot *> LotSet_007097E0;
-typedef std::set<cISC4LotConfiguration *> ConfigurationSet_007097E0;
-struct cTractDeveloper_007097E0
-{
-	char pad_0x0[0x3c];
-	cISC4ZoneManager *zoneManager;                   // +0x3c
-	char pad_0x40[0xcc - 0x40];
-	LotSet_007097E0 lots;                                     // +0xcc
-	ConfigurationSet_007097E0 configurations;                 // +0xd8
-	std::vector<cCandidateLot_007097E0 *> candidates;         // +0xe4
-	char pad_0xf0[0x170 - 0xf0];
-	cStatisticsHolder_007097E0 *statisticsHolder;             // +0x170
-	int ListCandidateLots_Aggregation();
-	void PrepareCandidate_007097E0(cCandidateLot_007097E0 *candidate);     // 0x00705040
-	bool IsCandidateAllowed_007097E0(cCandidateLot_007097E0 *candidate);   // 0x00708700
-	int TestCandidate_007097E0(cISC4LotConfiguration *configuration, cCandidateLot_007097E0 *candidate, int flags);   // 0x00706500
-};
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$007097E0")
-int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
+// For each lot and each bigger configuration, tries two candidates: one at the location of the lot, one shifted sideways by the extra width.
+cSC4TractDeveloper::Outcome cSC4TractDeveloper::ListCandidateLots_Aggregation()
 {
-	int result = 0;
-	for (LotSet_007097E0::iterator it = lots.begin(); it != lots.end(); ++it)
+	Outcome outcome = kOutcomeUnknownFailure;
+	for (std::set<cISC4Lot *>::iterator it = mState.lots.begin(); it != mState.lots.end(); ++it)
 	{
 		cISC4Lot *lot = *it;
-		unsigned char width, depth;
-		int x, z;
+		uint8_t width, depth;
+		int32_t x, z;
 		lot->GetSize(width, depth);
 		lot->GetLocation(x, z);
-		float size = lot->GetSlope();
-		for (ConfigurationSet_007097E0::iterator it2 = configurations.begin(); it2 != configurations.end(); ++it2)
+		float slope = lot->GetSlope();
+		for (std::set<cISC4LotConfiguration *>::iterator it2 = mState.lotConfigurations.begin(); it2 != mState.lotConfigurations.end(); ++it2)
 		{
-			cISC4LotConfiguration *configuration = *it2;
-			unsigned newWidth, newDepth;
-			configuration->GetSize(newWidth, newDepth);
+			cISC4LotConfiguration *lotConfiguration = *it2;
+			uint32_t newWidth, newDepth;
+			lotConfiguration->GetSize(newWidth, newDepth);
 			if (width <= newWidth && depth <= newDepth && (width != newWidth || depth != newDepth))
 			{
-				int stage = configuration->GetGrowthStage();
-				int zone = zoneManager->GetZoneType(x, z);
-				if (!IsStageAllowed_007097E0(stage, zone))
+				int32_t stage = lotConfiguration->GetGrowthStage();
+				int32_t zoneType = mZoneManager->GetZoneType(x, z);
+				if (!cSC4BuildingDevelopmentSimulator::GrowthStageFitsInZone(stage, zoneType))
 				{
-					statisticsHolder->statistics->wrongZone++;
-					if (result < 5)
-					{
-						result = 5;
-					}
+					++mGrowthAttempt.outcomeCounts[kStepListCandidateLotsAggregation][kOutcomeWrongZone];
+					if (outcome < kOutcomeNoLotConfiguration)
+						outcome = kOutcomeNoLotConfiguration;
 				}
 				else
 				{
 					{
-						float minSize = configuration->GetMinimumSlope();
-						float maxSize = configuration->GetMaximumSlope();
-						if (size < minSize || size > maxSize)
+						float minSlope = lotConfiguration->GetMinimumSlope();
+						float maxSlope = lotConfiguration->GetMaximumSlope();
+						if (slope < minSlope || slope > maxSlope)
 						{
-							statisticsHolder->statistics->wrongSize++;
-							if (result < 5)
-							{
-								result = 5;
-							}
+							++mGrowthAttempt.outcomeCounts[kStepListCandidateLotsAggregation][kOutcomeTooSteep];
+							if (outcome < kOutcomeNoLotConfiguration)
+								outcome = kOutcomeNoLotConfiguration;
 							continue;
 						}
 					}
 					{
-						cCandidateLot_007097E0 *candidate = NewCandidateLot_007097E0();
-						candidate->kind = 3;
-						candidate->width = (unsigned char)newWidth;
-						candidate->depth = (unsigned char)newDepth;
+						CandidateLot *candidate = NewCandidateLot();
+						candidate->action = CandidateLot::kAggregate;
+						candidate->width = (uint8_t)newWidth;
+						candidate->depth = (uint8_t)newDepth;
 						candidate->facing = lot->GetFacing();
-						lot->GetLocation(candidate->x, candidate->z);
-						PrepareCandidate_007097E0(candidate);
-						if (!IsCandidateAllowed_007097E0(candidate) || TestCandidate_007097E0(configuration, candidate, 0) != 0x1b)
+						lot->GetLocation(candidate->cellX, candidate->cellZ);
+						FindNetworks(candidate);
+						if (!IsAggregationLegal(candidate) || IsLotConfigurationCompatible(lotConfiguration, candidate, false) != kOutcomeSuccess)
 						{
-							FreeCandidateLot_007097E0(candidate);
-							if (result < 5)
-							{
-								result = 5;
-							}
+							DeleteCandidateLot(candidate);
+							if (outcome < kOutcomeNoLotConfiguration)
+								outcome = kOutcomeNoLotConfiguration;
 						}
 						else
 						{
-							candidates.push_back(candidate);
-							statisticsHolder->statistics->accepted++;
-							result = 0x1b;
+							mState.candidateLots.push_back(candidate);
+							++mGrowthAttempt.outcomeCounts[kStepListCandidateLotsAggregation][kOutcomeSuccess];
+							outcome = kOutcomeSuccess;
 						}
-						cCandidateLot_007097E0 *second = NewCandidateLot_007097E0();
-						second->kind = 3;
-						second->width = (unsigned char)newWidth;
-						second->depth = (unsigned char)newDepth;
+						CandidateLot *second = NewCandidateLot();
+						second->action = CandidateLot::kAggregate;
+						second->width = (uint8_t)newWidth;
+						second->depth = (uint8_t)newDepth;
 						second->facing = lot->GetFacing();
-						int *secondZ = &second->z;
-						int *secondX = &second->x;
-						lot->GetLocation(*secondX, *secondZ);
-						int extra = newWidth - width;
+						int32_t *cellZ = &second->cellZ;
+						int32_t *cellX = &second->cellX;
+						lot->GetLocation(*cellX, *cellZ);
+						int32_t extra = newWidth - width;
 						if (extra > 0)
 						{
 							switch (second->facing)
 							{
-								case 0:
-								*secondX += extra;
+							case 0:
+								*cellX += extra;
 								break;
-								case 1:
-								*secondZ += extra;
+							case 1:
+								*cellZ += extra;
 								break;
-								case 2:
-								*secondX -= extra;
+							case 2:
+								*cellX -= extra;
 								break;
-								case 3:
-								*secondZ -= extra;
+							case 3:
+								*cellZ -= extra;
 								break;
 							}
 						}
-						second->field_0x3c = -1;
-						PrepareCandidate_007097E0(second);
-						if (!IsCandidateAllowed_007097E0(second) || TestCandidate_007097E0(configuration, second, 0) != 0x1b)
+						second->bounds.top = -1;   // GetBoundingRect() works it out again
+						FindNetworks(second);
+						if (!IsAggregationLegal(second) || IsLotConfigurationCompatible(lotConfiguration, second, false) != kOutcomeSuccess)
 						{
-							FreeCandidateLot_007097E0(second);
-							if (result < 5)
-							{
-								result = 5;
-							}
+							DeleteCandidateLot(second);
+							if (outcome < kOutcomeNoLotConfiguration)
+								outcome = kOutcomeNoLotConfiguration;
 						}
 						else
 						{
-							candidates.push_back(second);
-							statisticsHolder->statistics->accepted++;
-							result = 0x1b;
+							mState.candidateLots.push_back(second);
+							++mGrowthAttempt.outcomeCounts[kStepListCandidateLotsAggregation][kOutcomeSuccess];
+							outcome = kOutcomeSuccess;
 						}
 					}
 				}
 			}
 			else
 			{
-				statisticsHolder->statistics->wrongDimensions++;
-				if (result < 5)
-				{
-					result = 5;
-				}
+				++mGrowthAttempt.outcomeCounts[kStepListCandidateLotsAggregation][kOutcomeNoLotConfiguration];
+				if (outcome < kOutcomeNoLotConfiguration)
+					outcome = kOutcomeNoLotConfiguration;
 			}
 		}
 	}
-	return result;
+	return outcome;
 }
 #pragma code_seg()

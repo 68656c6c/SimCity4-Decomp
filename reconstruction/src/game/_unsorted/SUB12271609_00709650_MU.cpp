@@ -1,113 +1,47 @@
-// cSC4TractDeveloper_00709650: collects the lot configurations that fit the wealth and purpose of the growth developer, keeps
-// those that pass every check, and returns the best check result (27 = suitable, 5 = no configuration at all).
-// The class and member names follow the matched 0x00708C00 and 0x00709200; the function names are guesses.
 #include <hash_set>
-#include <map>
-#include <set>
-#include <vector>
 #include "cISC4GrowthDeveloper.h"
-// slots are named after their vtable offset
+#include "cISC4LotConfiguration.h"
+#include "cISC4LotConfigurationFilter.h"
+#include "cISC4LotConfigurationManager.h"
+#include "cSC4TractDeveloper.h"
 
-class cISC4LotConfiguration_00709650
+_STLP_BEGIN_NAMESPACE
+template <> struct hash<cISC4LotConfiguration *>
 {
-public:
-	virtual void vfn_0x0(); virtual void vfn_0x4();
-	virtual unsigned int Release();                       // +0x08
+	size_t operator()(cISC4LotConfiguration *lotConfiguration) const { return reinterpret_cast<size_t>(lotConfiguration) >> 2; }
 };
-struct SC4LotConfigurationHash_00709650
-{
-	size_t operator()(cISC4LotConfiguration_00709650 *configuration) const { return (size_t)configuration >> 2; }
-};
-typedef std::hash_set<cISC4LotConfiguration_00709650 *, SC4LotConfigurationHash_00709650> tConfigurationTable_00709650;
-
-class cISC4LotConfigurationFilter_00709650
-{
-public:
-	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
-	virtual int IsLotConfigurationIncluded_00709650(cISC4LotConfiguration_00709650 *configuration);   // +0x0c
-};
-class cDeveloperFilter_00709650 : public cISC4LotConfigurationFilter_00709650   // vtable 0x00AB30DC
-{
-public:
-	cDeveloperFilter_00709650(cISC4GrowthDeveloper *developer) : wealth(developer->GetWealth()), purpose(developer->GetPurpose()) {}
-	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
-	virtual int IsLotConfigurationIncluded_00709650(cISC4LotConfiguration_00709650 *configuration);   // 0x00704950
-	int wealth, purpose;
-};
-
-class cISC4LotConfigurationManager_00709650
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual int GetLotConfigurationsByFilter(tConfigurationTable_00709650 &configurations, cISC4LotConfigurationFilter_00709650 *filter);   // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void RegisterLotConfigurationFilter(cISC4LotConfigurationFilter_00709650 *filter);   // +0x48
-};
-
-// ordered by wealth, then by purpose, as in 0x007074D0
-struct tFilterKey_00709650
-{
-	int wealth, purpose;
-	bool operator<(const tFilterKey_00709650 &other) const
-	{
-		return wealth < other.wealth || (!(other.wealth < wealth) && purpose < other.purpose);
-	}
-};
-struct cDeveloperStatistics_00709650
-{
-	char pad_0x00[0x18];
-	std::vector<int> configurationResults;                // +0x18
-};
-
-class cSC4TractDeveloper_00709650
-{
-public:
-	int FindConfigurations();
-	int CheckConfiguration_00709650(cISC4LotConfiguration_00709650 *configuration);   // 0x00704C00
-private:
-	char pad_0x00[0x24];
-	cISC4LotConfigurationManager_00709650 *configurationManager;   // +0x24
-	char pad_0x28[0x80 - 0x28];
-	cISC4GrowthDeveloper *growthDeveloper;                // +0x80
-	char pad_0x84[0xd8 - 0x84];
-	std::set<cISC4LotConfiguration_00709650 *> configurations;     // +0xd8
-	char pad_0xe4[0x130 - 0xe4];
-	std::map<tFilterKey_00709650, cDeveloperFilter_00709650 *> filters;     // +0x130
-	char pad_0x13c[0x170 - 0x13c];
-	cDeveloperStatistics_00709650 *statistics;                     // +0x170
-};
+_STLP_END_NAMESPACE
 
 #pragma code_seg(".text$00709650")
-int cSC4TractDeveloper_00709650::FindConfigurations()
+// Collects the lot configurations for the wealth and the purpose of the developer that pass IsLotConfigurationSuitable(). The result is the
+// highest outcome, or kOutcomeNoLotConfiguration if the manager finds none.
+cSC4TractDeveloper::Outcome cSC4TractDeveloper::ListPossibleLotConfigurations()
 {
-	tConfigurationTable_00709650 found(100);
-	tFilterKey_00709650 key;
-	key.wealth = growthDeveloper->GetWealth();
-	key.purpose = growthDeveloper->GetPurpose();
-	cDeveloperFilter_00709650 *&filter = filters[key];
+	std::hash_set<cISC4LotConfiguration *> found(100);
+	std::pair<int32_t, int32_t> key;
+	key.first = mState.developer->GetWealth();
+	key.second = mState.developer->GetPurpose();
+	cISC4LotConfigurationFilter *&filter = mLotConfigurationFilters[key];
 	if (!filter)
 	{
-		filter = new cDeveloperFilter_00709650(growthDeveloper);
-		configurationManager->RegisterLotConfigurationFilter(filter);
+		filter = new cLotSizesFilter(mState.developer);
+		mLotConfigurationManager->RegisterLotConfigurationFilter(filter);
 	}
-	if (!configurationManager->GetLotConfigurationsByFilter(found, filter))
-		return 5;
-	int best = 0;
+	if (!mLotConfigurationManager->GetLotConfigurationsByFilter(found, filter))
+		return kOutcomeNoLotConfiguration;
+	Outcome best = kOutcomeUnknownFailure;
 	// declared first and assigned in the loop line: the original copies the result of begin() into the iterator
-	tConfigurationTable_00709650::iterator it;
+	std::hash_set<cISC4LotConfiguration *>::iterator it;
 	for (it = found.begin(); it != found.end(); ++it)
 	{
-		cISC4LotConfiguration_00709650 *configuration = *it;
-		int result = CheckConfiguration_00709650(configuration);
-		++statistics->configurationResults[result];
-		if (result > best)
-			best = result;
-		if (result == 27)
-			configurations.insert(configuration);
-		configuration->Release();
+		cISC4LotConfiguration *lotConfiguration = *it;
+		Outcome outcome = IsLotConfigurationSuitable(lotConfiguration);
+		++mGrowthAttempt.outcomeCounts[kStepListPossibleLotConfigurations][outcome];
+		if (outcome > best)
+			best = outcome;
+		if (outcome == kOutcomeSuccess)
+			mState.lotConfigurations.insert(lotConfiguration);
+		lotConfiguration->Release();
 	}
 	return best;
 }

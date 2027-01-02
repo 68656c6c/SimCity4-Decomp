@@ -1,7 +1,7 @@
 #ifndef SC4_CISC4LOTCONFIGURATIONMANAGER_H
 #define SC4_CISC4LOTCONFIGURATIONMANAGER_H
 // cISC4LotConfigurationManager: 28 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 24, 25, 26 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 9, 24, 25, 26 is not the one of gzcom-dll: the program returns something else, or nothing.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include <hash_set>
 #include <vector>
@@ -22,7 +22,7 @@ public:
 	virtual bool AddLotConfiguration(const cGZPersistResourceKey &sUnknown) = 0;   // slot 5
 	virtual bool RemoveLotConfiguration(uint32_t dwConfigID) = 0;
 	virtual cISC4LotConfiguration *GetLotConfiguration(uint32_t dwConfigID) = 0;
-	virtual bool GetLotConfigurationsByFilter(std::hash_set<cISC4LotConfiguration *> &sConfigs, cISC4LotConfigurationFilter *pFilter) = 0;
+	virtual int32_t GetLotConfigurationsByFilter(std::hash_set<cISC4LotConfiguration *> &sConfigs, cISC4LotConfigurationFilter *pFilter) = 0;   // 0x00709650 tests the whole of eax
 	virtual bool GetLotConfigurationsByFamily(std::hash_set<cISC4LotConfiguration *> &sConfigs, uint32_t dwFamily) = 0;   // slot 10
 	virtual bool GetLotConfigurationsBySize(std::hash_set<cISC4LotConfiguration *> &sConfigs, uint32_t sX, uint32_t sZ) = 0;
 	virtual bool ClearLotConfigurationSet(std::hash_set<cISC4LotConfiguration *> &sConfigs) = 0;

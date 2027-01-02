@@ -1,24 +1,7 @@
-#include <list>
-#include <vector>
-struct T34_70A370 { int x[13]; };
-struct S_70A370 {
-    virtual void v0();
-    int f4;
-    char unknown_0x08[0x28];
-    std::list<T34_70A370> l;
-    std::vector<int> v;
-    S_70A370() : f4(0) {}
-};
-struct C70A370 {
-    S_70A370 a;
-    S_70A370 b;
-    C70A370();
-};
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$0070A370")
-C70A370::C70A370()
+cSC4TractDeveloper::GrowthRecord::GrowthRecord()
 {
 }
 #pragma code_seg()
-
-
-

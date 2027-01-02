@@ -1,30 +1,10 @@
-void *__cdecl Memmove_009EEB70(void *d, const void *s, unsigned n);
-struct E_00706B60 { void D_00705D10(); };
-struct S_00706B60 { char unknown_0x00[0x10]; E_00706B60 **start, **finish; };
+#include "cSC4TractDeveloper.h"
+
 #pragma code_seg(".text$00706B60")
-void __stdcall F_00706B60(S_00706B60 *t)
+void cSC4TractDeveloper::FreeBuildAttempt(BuildAttemptRecord &attempt)
 {
-    E_00706B60 **p = t->start;
-    if (p != t->finish) {
-        do {
-            E_00706B60 *o = *p;
-            if (o) {
-                o->D_00705D10();
-                operator delete(o);
-            }
-            p++;
-        } while (p != t->finish);
-    }
-    E_00706B60 **f = t->start;
-    E_00706B60 **l = t->finish;
-    E_00706B60 **e2 = t->finish;
-    E_00706B60 **r;
-    if (l == e2)
-        r = f;
-    else {
-        unsigned c = (char*)e2 - (char*)l;
-        r = (E_00706B60**)((char*)Memmove_009EEB70(f, l, c) + c);
-    }
-    t->finish = r;
+	for (std::vector<CandidateLot *>::iterator it = attempt.candidateLots.begin(); it != attempt.candidateLots.end(); ++it)
+		delete *it;
+	attempt.candidateLots.clear();
 }
 #pragma code_seg()

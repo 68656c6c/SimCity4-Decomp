@@ -15,7 +15,7 @@ class cISC4FireProtectionSimulator : public cIGZUnknown
 public:
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;
-	virtual cISC4SimGrid<int16_t> *GetFireProtectionGrid() const = 0;
+	virtual cISC4SimGrid<uint8_t> *GetFireProtectionGrid() const = 0;   // cells of 8 bits: 0x00706500 tests al
 	virtual cISC4DepartmentBudget *GetDepartmentBudget() const = 0;
 	virtual bool IsFireStation(cISC4Occupant *pStation) const = 0;
 	virtual bool GetStationFunding(cISC4Occupant *pStation, int32_t *pFunding, SC4Percentage *pFundingPercent) const = 0;   // the Mac builds have pointers, and 0x006E08D0 accepts 0 for both
