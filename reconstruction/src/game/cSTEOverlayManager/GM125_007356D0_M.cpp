@@ -1,21 +1,16 @@
-struct G125R_007356D0 { int l, t, r, b; };
-struct G125D_007356D0 {
-    void Fill(const G125R_007356D0 *, int);
-    void Frame(const G125R_007356D0 *, int);
-};
-struct G125O_007356D0 {
-    char unknown_0x00[0x15];
-    char fill;
-    char pad_0x16[0x8c - 0x16];
-    G125D_007356D0 *d;
-    void F(int c, const G125R_007356D0 *r);
-};
+#include "cSTEOverlayManager.h"
+#include "cSTETerrainView3D.h"
+
 #pragma code_seg(".text$007356D0")
-void G125O_007356D0::F(int c, const G125R_007356D0 *r)
+// Draws land and water on the cells. The view gets the rectangle with one column and one row more.
+void cSTEOverlayManager::DrawMixedWaterAndLandRect(SC4DrawContext *context, const cRZRect &rect)
 {
-    G125R_007356D0 q;
-    q = *r; q.r++; q.b++;
-    if (fill) d->Fill(&q, c);
-    else d->Frame(&q, c);
+	cRZRect cells = rect;
+	cells.right++;
+	cells.bottom++;
+	if (isDynamic)
+		view->DrawMixedMeshSubsetInViewFrustum(cells, context);
+	else
+		view->DrawMixedMeshSubsetInDrawFrustum(cells, context);
 }
 #pragma code_seg()

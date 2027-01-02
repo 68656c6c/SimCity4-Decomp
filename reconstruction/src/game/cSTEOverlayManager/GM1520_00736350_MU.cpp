@@ -1,14 +1,12 @@
-#include "cS3DVector3.h"
+#include <new>
+#include "cSTEOverlayManager.h"
 
-inline void *operator new(unsigned, void *p) { return p; }
-struct E_6350_00736350 { int a; cS3DVector3 b, c, d; int e, f; };
 #pragma code_seg(".text$00736350")
-E_6350_00736350 *__cdecl UCopy_00736350_00736350(E_6350_00736350 *first, E_6350_00736350 *last, E_6350_00736350 *result)
+// The loop of std::uninitialized_copy()
+template <> cSTEOverlayManager::cDecal *std::__uninitialized_copy(cSTEOverlayManager::cDecal *first, cSTEOverlayManager::cDecal *last, cSTEOverlayManager::cDecal *result, const std::__false_type &)
 {
-    for (; first != last; ++first, ++result)
-        new (result) E_6350_00736350(*first);
-    return result;
+	for (; first != last; ++first, ++result)
+		new (result) cSTEOverlayManager::cDecal(*first);
+	return result;
 }
 #pragma code_seg()
-
-

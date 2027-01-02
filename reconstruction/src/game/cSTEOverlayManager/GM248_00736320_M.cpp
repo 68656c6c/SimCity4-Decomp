@@ -1,11 +1,13 @@
-struct E_00736320 { char pad_00736320[180]; void Copy_007359F0_00736320(const E_00736320 *s_00736320); };
+#include <new>
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00736320")
-E_00736320 *__cdecl G248_00736320(E_00736320 *d_00736320, unsigned n_00736320, const E_00736320 *s_00736320)
+// The loop of std::uninitialized_fill_n()
+template <> cSTEOverlayManager::cOverlay *std::__uninitialized_fill_n(cSTEOverlayManager::cOverlay *first, unsigned int count, const cSTEOverlayManager::cOverlay &value, const std::__false_type &)
 {
-	E_00736320 *r_00736320 = d_00736320;
-	unsigned i_00736320 = n_00736320;
-	for (; i_00736320 > 0; --i_00736320, ++r_00736320)
-		if (r_00736320) r_00736320->Copy_007359F0_00736320(s_00736320);
-	return r_00736320;
+	cSTEOverlayManager::cOverlay *current = first;
+	for (; count > 0; --count, ++current)
+		new (current) cSTEOverlayManager::cOverlay(value);
+	return current;
 }
 #pragma code_seg()

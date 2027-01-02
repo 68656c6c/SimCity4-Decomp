@@ -1,34 +1,34 @@
-inline void *operator new(unsigned, void *p) { return p; }
-struct gm1254_E73A { char d[0xb4]; gm1254_E73A(const gm1254_E73A &o); };
-void *__cdecl gm1254_Alloc_73A(unsigned n);
-void __cdecl gm1254_Free_73A(void *p);
-gm1254_E73A *__cdecl gm1254_Copy_7362e0(gm1254_E73A *f, gm1254_E73A *l, gm1254_E73A *d, const bool *tag);
-gm1254_E73A *__cdecl gm1254_Fill_736320(gm1254_E73A *d, unsigned n, const gm1254_E73A *x, const bool *tag);
-void __cdecl gm1254_Destroy_737e10(gm1254_E73A *f, gm1254_E73A *l, const bool *tag);
-struct gm1254_V73A {
-    gm1254_E73A *start, *finish, *eos;
-    static const unsigned &Max(const unsigned &a, const unsigned &b) { return a < b ? b : a; }
-    void Ovf(gm1254_E73A *pos, const gm1254_E73A &x, int tag, unsigned fill, bool atend);
-};
-#pragma code_seg(".text$0073A070")
-void gm1254_V73A::Ovf(gm1254_E73A *pos, const gm1254_E73A &x, int tag, unsigned fill, bool atend)
+#include <algorithm>
+#include <new>
+#include "cSTEOverlayManager.h"
+
+// std::vector<cOverlay>::_M_insert_overflow(), in a class of our own: cl treats a specialisation of the member as inline and leaves it out.
+struct cOverlayVector : public std::vector<cSTEOverlayManager::cOverlay>
 {
-    unsigned sz = finish - start;
-    unsigned len = sz + Max(sz, fill);
-    gm1254_E73A *ns = len ? (gm1254_E73A *)gm1254_Alloc_73A(len * sizeof(gm1254_E73A)) : 0;
-    gm1254_E73A *nf = gm1254_Copy_7362e0(start, pos, ns, &atend);
-    if (fill == 1) {
-        new (nf) gm1254_E73A(x);
-        ++nf;
-    } else
-        nf = gm1254_Fill_736320(nf, fill, &x, &atend);
-    if (!atend)
-        nf = gm1254_Copy_7362e0(pos, finish, nf, &atend);
-    gm1254_Destroy_737e10(start, finish, &atend);
-    if (start) gm1254_Free_73A(start);
-    start = ns;
-    finish = nf;
-    eos = ns + len;
+	void InsertOverflow(cSTEOverlayManager::cOverlay *position, const cSTEOverlayManager::cOverlay &value, const std::__false_type &, unsigned int count, bool atEnd);
+};
+
+#pragma code_seg(".text$0073A070")
+// The vector moves to new memory, for at least twice as many overlays.
+void cOverlayVector::InsertOverflow(cSTEOverlayManager::cOverlay *position, const cSTEOverlayManager::cOverlay &value, const std::__false_type &, unsigned int count, bool atEnd)
+{
+	const unsigned int oldSize = size();
+	const unsigned int newCapacity = oldSize + std::max(oldSize, count);
+	cSTEOverlayManager::cOverlay *newStart = _M_end_of_storage.allocate(newCapacity);
+	cSTEOverlayManager::cOverlay *newFinish = std::__uninitialized_copy(_M_start, position, newStart, std::__false_type());
+	if (count == 1)
+	{
+		new (newFinish) cSTEOverlayManager::cOverlay(value);
+		++newFinish;
+	}
+	else
+		newFinish = std::__uninitialized_fill_n(newFinish, count, value, std::__false_type());
+	if (!atEnd)
+		newFinish = std::__uninitialized_copy(position, _M_finish, newFinish, std::__false_type());
+	std::__destroy_aux(_M_start, _M_finish, std::__false_type());
+	_M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+	_M_start = newStart;
+	_M_finish = newFinish;
+	_M_end_of_storage._M_data = newStart + newCapacity;
 }
 #pragma code_seg()
-

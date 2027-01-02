@@ -1,3 +1,5 @@
+#include "cRZString.h"
+#include "cSTEOverlayManager.h"
 typedef unsigned int uint; typedef unsigned char byte;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -36,7 +38,6 @@ void __fastcall FUN_00735720(int arg1, int _edx, unsigned int arg2, unsigned int
 void  FUN_00735d10(unsigned int *arg1, int arg2, unsigned int *arg3);
 void __fastcall FUN_00735f40(int arg1);
 unsigned int __fastcall FUN_00736100(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00736210(int *arg1, int _edx, int arg2);
 int FUN_00734680(...);
 extern unsigned char DAT_00ab3680;
 extern unsigned char DAT_00ab36c4;
@@ -49,7 +50,6 @@ extern unsigned char DAT_00b0d4e8;
 extern unsigned char DAT_00b0d4ec;
 extern unsigned char DAT_00b43cc4;
 extern unsigned char DAT_00b4b391;
-extern unsigned char DAT_00b4b3c8;
 extern unsigned char PTR_FUN_00a86364;
 extern unsigned char PTR_FUN_00ab3794;
 extern unsigned char PTR_FUN_00ab37ac;
@@ -116,40 +116,22 @@ unsigned int __fastcall FUN_00734ad0(unsigned int arg1, int _edx, byte arg2)
   return arg1;
 }
 
-class cSTEOverlayManager_007352A0
-{
-public:
-  void GetStatsString(int *text);
-
-  char unknown_0x00[0xd8];
-  uint decalCount;
-  uint shadowCount;
-};
-
 #pragma code_seg(".text$007352A0")
-void cSTEOverlayManager_007352A0::GetStatsString(int *text)
+void cSTEOverlayManager::GetStatsString(cRZString &text)
 {
-  (**(code **)(*text + 0x6c))
-            (text,"%d decals, %d shadows",decalCount,
-             shadowCount);
+  static_cast<cIGZString &>(text).Sprintf("%d decals, %d shadows", drawnDecalCount, drawnShadowCount);
 }
-
 #pragma code_seg(".text$00736210")
-void __fastcall FUN_00736210(int *arg1, int _edx, int arg2)
+template <> void cSC4SlotArray<cSTEOverlayManager::cDecal>::RemoveSlot(uint32_t index)
 {
-  int *pi1;
-  
-  pi1 = (int *)(arg2 * 0x30 + *arg1);
-  if (*pi1 == -1) {
-    *pi1 = 0;
-    if (arg1[4] != -1) {
-      *(int *)(arg1[4] * 0x30 + *arg1) = arg2;
-      arg1[4] = arg2;
-      return;
-    }
-    arg1[3] = arg2;
-    arg1[4] = arg2;
+  if (slots[index].next == -1)
+  {
+    slots[index].next = 0;
+    if (lastFree != -1)
+      slots[lastFree].next = index;
+    else
+      firstFree = index;
+    lastFree = index;
   }
-  return;
 }
 #pragma code_seg()

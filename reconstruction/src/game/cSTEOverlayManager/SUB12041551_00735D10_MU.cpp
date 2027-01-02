@@ -1,10 +1,15 @@
-#include "cS3DVector3.h"
+#include "cSTEOverlayManager.h"
 
-struct E48_00735D10 { int a; cS3DVector3 p, q, r; float b, c; };
 #pragma code_seg(".text$00735D10")
-E48_00735D10* copy48_00735D10(E48_00735D10* first, E48_00735D10* last, E48_00735D10* result)
+// The loop of std::copy()
+template <> cSTEOverlayManager::cDecal *std::__copy(const cSTEOverlayManager::cDecal *first, const cSTEOverlayManager::cDecal *last, cSTEOverlayManager::cDecal *result, const std::random_access_iterator_tag &, int *)
 {
-    for (int n = last - first; n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
+	for (int count = last - first; count > 0; --count)
+	{
+		*result = *first;
+		++first;
+		++result;
+	}
+	return result;
 }
 #pragma code_seg()

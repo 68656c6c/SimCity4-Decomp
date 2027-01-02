@@ -1,11 +1,13 @@
-inline void *operator new(unsigned, void *p) { return p; }
-struct G56E_007362E0 { char d[0xb4]; G56E_007362E0(const G56E_007362E0 &o); };
+#include <new>
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$007362E0")
-G56E_007362E0 *__cdecl G56F_007362E0(G56E_007362E0 *first, G56E_007362E0 *last, G56E_007362E0 *dest)
+// The loop of std::uninitialized_copy()
+template <> cSTEOverlayManager::cOverlay *std::__uninitialized_copy(cSTEOverlayManager::cOverlay *first, cSTEOverlayManager::cOverlay *last, cSTEOverlayManager::cOverlay *result, const std::__false_type &)
 {
-    G56E_007362E0 *p = dest;
-    for (; first != last; ++first, ++p)
-        new (p) G56E_007362E0(*first);
-    return p;
+	cSTEOverlayManager::cOverlay *current = result;
+	for (; first != last; ++first, ++current)
+		new (current) cSTEOverlayManager::cOverlay(*first);
+	return current;
 }
 #pragma code_seg()
