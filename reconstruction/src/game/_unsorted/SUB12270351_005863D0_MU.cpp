@@ -6,7 +6,7 @@
 class cSC4EffectMaps_005863D0
 {
 public:
-	void AddRect(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border);
+	void AddRectToMap(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border);
 	int pad_0x00[5];
 	std::vector<std::vector<float> > mMaps;                    // +0x14
 	int pad_0x20[2];
@@ -34,7 +34,7 @@ inline bool SC4Rect<int32_t>::Intersect(const SC4Rect<int32_t> &a, const SC4Rect
 	return true;
 }
 #pragma code_seg(".text$005863D0")
-void cSC4EffectMaps_005863D0::AddRect(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border)
+void cSC4EffectMaps_005863D0::AddRectToMap(unsigned int map, const SC4Rect<int32_t> &rect, float amount, unsigned int border)
 {
 	SC4Rect<int32_t> area = rect;
 	map--;

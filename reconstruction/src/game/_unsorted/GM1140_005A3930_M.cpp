@@ -13,7 +13,7 @@ extern "C" char FUN_0067a7d0(unsigned**,Args*,const char*,int);
 extern "C" float ParseFloat_0067BBA0(ArgV*);
 extern "C" int ParseInt_0067BC00(ArgV*);
 #pragma code_seg(".text$005A3930")
-void __stdcall FUN_005a3930(Args* a, Parser* ps)
+void __stdcall Parse(Args* a, Parser* ps)
 {
     Desc* d;
     void* mem;

@@ -101,7 +101,7 @@ struct cParticlesDescription_0059A820
 #define VALUE(i) arguments[gArgumentIndices_0059A820[i]]
 
 #pragma code_seg(".text$0059A820")
-void __stdcall ParseMotionOptions_0059A820(const tArgumentList_0059A820 &arguments, cParticlesDescription_0059A820 &description)
+void __stdcall Parse(const tArgumentList_0059A820 &arguments, cParticlesDescription_0059A820 &description)
 {
 	if (FindOption_0059A820(gArgumentIndices_0059A820, arguments, "reset", 0))
 	{

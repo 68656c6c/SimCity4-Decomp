@@ -1,5 +1,5 @@
 // 005BD5A0
-void __fastcall FUN_005bd5a0_005BD5A0_005838D0_005838D0(int arg1, int _edx, int arg2, int arg3);
+void __fastcall SetTransforms(int arg1, int _edx, int arg2, int arg3);
 
 
 
@@ -51,7 +51,7 @@ struct Blk_005BD5A0_005BD5A0_005838D0_005838D0
     }
 };
 #pragma code_seg(".text$005838D0")
-void __fastcall FUN_005bd5a0_005BD5A0_005838D0_005838D0(int arg1, int _edx, int arg2, int arg3)
+void __fastcall SetTransforms(int arg1, int _edx, int arg2, int arg3)
 {
   *(Blk_005BD5A0_005BD5A0_005838D0_005838D0 *)(arg1 + 0xc) = *(Blk_005BD5A0_005BD5A0_005838D0_005838D0 *)arg2;
   *(Blk_005BD5A0_005BD5A0_005838D0_005838D0 *)(arg1 + 0x44) = *(Blk_005BD5A0_005BD5A0_005838D0_005838D0 *)arg3;

@@ -4,10 +4,10 @@ struct G151_T_005A3EC0 { virtual void d0(); virtual void d1(); virtual void d2()
     virtual bool V1c(G151_O_005A3EC0 *o); };
 struct G151_S_005A3EC0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual unsigned Type(); };
 struct G151_B_005A3EC0 {
-    bool Read(G151_S_005A3EC0 *a, G151_Q_005A3EC0 *q);
+    bool SerialRead(G151_S_005A3EC0 *a, G151_Q_005A3EC0 *q);
 };
 #pragma code_seg(".text$005A3EC0")
-bool G151_B_005A3EC0::Read(G151_S_005A3EC0 *a, G151_Q_005A3EC0 *q)
+bool G151_B_005A3EC0::SerialRead(G151_S_005A3EC0 *a, G151_Q_005A3EC0 *q)
 {
     if (a->Type() != 0xea5118b0) return false;
     G151_T_005A3EC0 *t = (G151_T_005A3EC0 *)((char *)a - 0x11c);

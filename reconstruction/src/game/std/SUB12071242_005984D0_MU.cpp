@@ -16,7 +16,7 @@ __forceinline bool StrEq_598_005984D0(const Str_598_005984D0& s, const char* c) 
     return (unsigned)(s.e - s.b) == n && memcmp(s.b, c, n) == 0;
 }
 #pragma code_seg(".text$005984D0")
-void __stdcall FUN_005984d0_005984D0(const TokVec_598_005984D0* args, char* o)
+void __stdcall Parse(const TokVec_598_005984D0* args, char* o)
 {
     char* blk = o + 0x2f8;
     const Str_598_005984D0& name = *(blk ? (Str_598_005984D0*)(o + 0x2fc) : 0);

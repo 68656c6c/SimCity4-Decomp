@@ -4,10 +4,10 @@ struct G122_005BD4D0_005BD4D0 {
 	virtual void v0_005BD4D0(); virtual void Stop_005BD4D0(int a);
 	char unknown_0x04[8]; G122O_005BD4D0_005BD4D0 *o; char pad_0x10[0x24 - 0x10]; char b24, b25; short pad3; float t; int cnt;
 	void F_005BD3C0_005BD4D0();
-	void Update(float dt);
+	void ApplyEffect(float dt);
 };
 #pragma code_seg(".text$005BD4D0")
-void G122_005BD4D0_005BD4D0::Update(float dt)
+void G122_005BD4D0_005BD4D0::ApplyEffect(float dt)
 {
     if (o->B())
     {

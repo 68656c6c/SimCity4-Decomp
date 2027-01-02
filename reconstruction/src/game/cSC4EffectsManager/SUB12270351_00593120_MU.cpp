@@ -112,12 +112,12 @@ struct tDepthLess_00593120 { bool operator()(const tDepthEntry_00593120 &a, cons
 
 class cSC4EffectMaps_00593120 { public: void Draw(SC4DrawContext_00593120 *context); };   // 0x00586720
 
-class cISC4EffectDrawer_00593120 { public: virtual bool Draw(SC4DrawContext_00593120 *context); };
+class cISC4EffectDrawer_00593120 { public: virtual bool Update(SC4DrawContext_00593120 *context); };
 
 class cSC4EffectsManager_00593120 : public cIGZSystemService, public cISC4EffectDrawer_00593120
 {
 public:
-	virtual bool Draw(SC4DrawContext_00593120 *context);
+	virtual bool Update(SC4DrawContext_00593120 *context);
 	void Update();                                                // 0x005922A0
 
 private:
@@ -154,7 +154,7 @@ private:
 };
 
 #pragma code_seg(".text$00593120")
-bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
+bool cSC4EffectsManager_00593120::Update(SC4DrawContext_00593120 *context)
 {
 	typedef std::vector<unsigned int>::iterator tIndexIterator_00593120;
 

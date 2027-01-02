@@ -15,10 +15,10 @@ struct G193_00589070 {
 	char *m_c4;
 	char pad_0xc8[0x10c - 0xc8];
 	G193Str_00589070 s;
-	bool Get(const char *name, int idx, G193I_00589070 **pp);
+	bool GetComponentDescription(const char *name, int idx, G193I_00589070 **pp);
 };
 #pragma code_seg(".text$00589070")
-bool G193_00589070::Get(const char *name, int idx, G193I_00589070 **pp)
+bool G193_00589070::GetComponentDescription(const char *name, int idx, G193I_00589070 **pp)
 {
 	G193Tab_00589070 *t = (G193Tab_00589070 *)(m_c4 + (idx - 3) * 32);
 	s.FUN_0044d3a0(name, name + strlen(name));

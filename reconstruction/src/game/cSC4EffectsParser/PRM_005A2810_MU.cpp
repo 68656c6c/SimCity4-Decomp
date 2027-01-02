@@ -25,10 +25,10 @@ struct P818_005A2810 {
     char pad_0x458[0x4a0 - 0x458];
     short w;
     void FUN_005989d0_005A2810(Tv818_005A2810*, Rec818_005A2810*);
-    void Add(Tv818_005A2810* tok, int a2, int a3, char flag);
+    void AddDescription(Tv818_005A2810* tok, int a2, int a3, char flag);
 };
 #pragma code_seg(".text$005A2810")
-void P818_005A2810::Add(Tv818_005A2810* tok, int a2, int a3, char flag)
+void P818_005A2810::AddDescription(Tv818_005A2810* tok, int a2, int a3, char flag)
 {
     if (db != 0)
     {

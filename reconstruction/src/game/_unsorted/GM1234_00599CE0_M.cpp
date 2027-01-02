@@ -11,7 +11,7 @@ int __cdecl FUN_0067a660(VU *, Src *, int);
 char __cdecl FUN_0067a7d0(VU *, Src *, const char *, int);
 float __cdecl ParseFloat_0067BBA0(char *);
 #pragma code_seg(".text$00599CE0")
-void __stdcall FUN_00599ce0(Src *s, Obj *o)
+void __stdcall Parse_00599CE0(Src *s, Obj *o)
 {
     float f;
     FUN_0067a660(&DAT_00b22d2c, s, 1);

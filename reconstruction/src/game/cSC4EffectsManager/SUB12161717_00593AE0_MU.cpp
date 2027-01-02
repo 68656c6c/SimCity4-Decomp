@@ -9,10 +9,10 @@ struct G163_S_00593AE0_00593AE0 {
     int Find_0058F2E0_00593AE0(G163_K_00593AE0_00593AE0 k);
     G163_E_00593AE0_00593AE0 *New_00590A60_00593AE0();
     void Act_005921B0_00593AE0();
-    bool Create(unsigned a, unsigned b, G163_E_00593AE0_00593AE0 **out);
+    bool CreateVisualEffect(unsigned a, unsigned b, G163_E_00593AE0_00593AE0 **out);
 };
 #pragma code_seg(".text$00593AE0")
-bool G163_S_00593AE0_00593AE0::Create(unsigned a, unsigned b, G163_E_00593AE0_00593AE0 **out)
+bool G163_S_00593AE0_00593AE0::CreateVisualEffect(unsigned a, unsigned b, G163_E_00593AE0_00593AE0 **out)
 {
     if (out == 0) return false;
     int idx = Find_0058F2E0_00593AE0(G163_K_00593AE0_00593AE0(a, b));

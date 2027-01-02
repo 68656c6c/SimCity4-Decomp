@@ -18,9 +18,9 @@ int FUN_0067a660(IntVec* g, Args* a, int n);
 int FUN_009f0543(int c);
 void RZSTLFree(void *block);
 __forceinline int FindArgs(Args* a, bool req) { return FUN_0067a660(&DAT_00b22d2c, a, req ? 1 : 0); }
-struct Cmd { void FUN_005a1e80(Args* a, Decal* d); };
+struct Cmd { void Parse(Args* a, Decal* d); };
 #pragma code_seg(".text$005A1E80")
-void Cmd::FUN_005a1e80(Args* a, Decal* d)
+void Cmd::Parse(Args* a, Decal* d)
 {
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "draw", 1)) {
         d->kind = FUN_0067aaf0(&ARG1E, DAT_00b0a4c0, 0);

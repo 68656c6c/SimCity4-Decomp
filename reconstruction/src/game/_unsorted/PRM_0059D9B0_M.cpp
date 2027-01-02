@@ -25,7 +25,7 @@ struct sOwner_0059D9B0
 };
 
 #pragma code_seg(".text$0059D9B0")
-void __stdcall ResetText_0059D9B0(sOwner_0059D9B0 *owner)
+void __stdcall EndBlock(sOwner_0059D9B0 *owner)
 {
 	cISink_0059D9B0 *sink = owner->sink;
 	if (sink)

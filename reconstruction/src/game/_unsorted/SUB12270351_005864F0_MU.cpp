@@ -7,7 +7,7 @@
 class cSC4EffectMaps_005864F0
 {
 public:
-	void RaiseRect(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border);
+	void SetValueAboveTerrain(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border);
 	int pad_0x00[5];
 	std::vector<std::vector<float> > mMaps;                    // +0x14
 	int pad_0x20[2];
@@ -42,7 +42,7 @@ inline void RaiseCell_005864F0(float value, float &cell)
 }
 
 #pragma code_seg(".text$005864F0")
-void cSC4EffectMaps_005864F0::RaiseRect(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border)
+void cSC4EffectMaps_005864F0::SetValueAboveTerrain(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border)
 {
 	SC4Rect<int32_t> area = rect;
 	map--;

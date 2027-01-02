@@ -5,7 +5,7 @@ typedef int code(...);
  typedef unsigned short wchar_t;
 #define in(x) 0
 void __fastcall FUN_005a2960(int arg1, int _edx, unsigned char arg2, unsigned int *arg3);
-void  FUN_005a3710(int *arg1, int arg2);
+void  Parse(int *arg1, int arg2);
 uint FUN_00408a70(...);
 uint FUN_00580f10(...);
 uint FUN_005e55e0(...);
@@ -33,7 +33,7 @@ void FUN_0067a660(B2Idx *, B2Args *, int);
 char FUN_0067a7d0(B2Idx *, B2Args *, const char *, int);
 void *FUN_005e55e0(int);
 #pragma code_seg(".text$005A3710")
-void __stdcall FUN_005a3710(B2Args *args, B2Parser *parser)
+void __stdcall Parse(B2Args *args, B2Parser *parser)
 {
     B2Str *cur = &parser->cur;
     if (cur->e - cur->b == 0 && memcmp(cur->b, "", 0) == 0)

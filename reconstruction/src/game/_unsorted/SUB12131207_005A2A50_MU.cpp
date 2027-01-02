@@ -32,7 +32,7 @@ extern float ParseFloat_0067BBA0_005A2A50(void* a);
 extern unsigned* DAT_00b22d2c_005A2A50;
 extern unsigned* DAT_00b22d30_005A2A50;
 #pragma code_seg(".text$005A2A50")
-void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
+void __stdcall Parse(Args_005A2A50* a1, Parser_005A2A50* a2)
 {
     char* base = (char*)a2 + 0x430;
     StrB_005A2A50* q = base ? (StrB_005A2A50*)((char*)a2 + 0x434) : 0;

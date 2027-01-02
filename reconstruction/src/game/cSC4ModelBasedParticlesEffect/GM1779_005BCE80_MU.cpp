@@ -31,7 +31,7 @@ struct Occ_5BCE80_005BCE80 : cIGZUnknown {
 };
 Ref_5BCE80_005BCE80 __cdecl GetIface_5BCE80_005BCE80(Occ_5BCE80_005BCE80 *o, unsigned long iid, int flags);
 struct Filter_5BCE80_005BCE80 {
-    bool Accept(Occ_5BCE80_005BCE80 *o);
+    bool IsOccupantIncluded(Occ_5BCE80_005BCE80 *o);
     char unknown_0x00[0xc];
     unsigned int noLandmark : 1;
     unsigned int noType : 1;
@@ -41,7 +41,7 @@ struct Filter_5BCE80_005BCE80 {
     float maxLarge;
 };
 #pragma code_seg(".text$005BCE80")
-bool Filter_5BCE80_005BCE80::Accept(Occ_5BCE80_005BCE80 *o)
+bool Filter_5BCE80_005BCE80::IsOccupantIncluded(Occ_5BCE80_005BCE80 *o)
 {
     if (GetIface_5BCE80_005BCE80(o, 0x4b44fbe2, 0) || GetIface_5BCE80_005BCE80(o, 0x2b3b7d86, 0))
         return false;

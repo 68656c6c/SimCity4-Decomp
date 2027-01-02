@@ -10,10 +10,10 @@ struct EVec_0058B3A0 { Elem_0058B3A0 *s; Elem_0058B3A0 *f; Elem_0058B3A0 *e; int
 extern char *FUN_00586ac0_0058B3A0(char *b, char *e, char *o, int (__cdecl *fn)(int));
 struct cReg_0058B3A0 {
     char unknown_0x00[0x84]; HMap_0058B3A0 index; char pad_0x88[0x98 - 0x88]; EVec_0058B3A0 vec; char pad_0xa4[0x10c - 0xa4]; SStr_0058B3A0 name;
-    void Add(const char *nm, const Elem_0058B3A0 *d);
+    void AddShakeDescription(const char *nm, const Elem_0058B3A0 *d);
 };
 #pragma code_seg(".text$0058B3A0")
-void cReg_0058B3A0::Add(const char *nm, const Elem_0058B3A0 *d)
+void cReg_0058B3A0::AddShakeDescription(const char *nm, const Elem_0058B3A0 *d)
 {
     const char *ne = nm + strlen(nm);
     SStr_0058B3A0 &k = name;

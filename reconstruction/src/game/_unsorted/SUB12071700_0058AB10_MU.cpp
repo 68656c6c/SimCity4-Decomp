@@ -19,10 +19,10 @@ struct G58_Mgr_0058AB10 {
     std::vector<G58_Ref_0058AB10> vec;                         // +0x58
     char pad_0x64[0x10c - 0x64];
     std::string str;                                  // +0x10c
-    void Add(const char* name, const G58_D_0058AB10& d);
+    void AddDynamicParticleDescription(const char* name, const G58_D_0058AB10& d);
 };
 #pragma code_seg(".text$0058AB10")
-void G58_Mgr_0058AB10::Add(const char* name, const G58_D_0058AB10& d)
+void G58_Mgr_0058AB10::AddDynamicParticleDescription(const char* name, const G58_D_0058AB10& d)
 {
     str = name;
     G72_00586AC0_0058AB10(str.begin(), str.end(), str.begin(), tolower);

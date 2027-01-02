@@ -11,7 +11,7 @@ struct Str8F_0059D8F0 { char *b, *e; };
 struct Base8F_0059D8F0 { unsigned x; Str8F_0059D8F0 s; };
 struct O8F_0059D8F0 { char *arr; char pad_0x4[0xdc-4]; Base8F_0059D8F0 bm; char pad_0xe8[0x250-0xe8]; SS8F_0059D8F0 q; };
 #pragma code_seg(".text$0059D8F0")
-void __stdcall F59d8f0_0059D8F0(O8F_0059D8F0 *c, O8F_0059D8F0 *a)
+void __stdcall Parse(O8F_0059D8F0 *c, O8F_0059D8F0 *a)
 {
     Base8F_0059D8F0 *bs = &a->bm;
     Str8F_0059D8F0 *s = bs ? &a->bm.s : 0;

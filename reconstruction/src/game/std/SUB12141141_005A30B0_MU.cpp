@@ -34,7 +34,7 @@ __forceinline int IntArg_005A30B0(const cRZString& s, int lo, int hi)
     return v;
 }
 #pragma code_seg(".text$005A30B0")
-void __stdcall FUN_005a30b0_005A30B0(Args_005A30B0* args, cParser_005A30B0* parser)
+void __stdcall Parse(Args_005A30B0* args, cParser_005A30B0* parser)
 {
     unsigned eff;
     std::string* s = &parser->state;

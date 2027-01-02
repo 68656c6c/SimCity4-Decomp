@@ -10,9 +10,9 @@ struct G995h_Src_005AAFE0 { virtual bool QueryInterface(unsigned long, void**);
     virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void GetBoundingBox(G995h_Box_005AAFE0*); };
-struct G995h_Eff_005AAFE0 { void SetGeometrySource_005AAFE0(G995h_Geo_005AAFE0*); void SetSource(G995h_Src_005AAFE0* src); };
+struct G995h_Eff_005AAFE0 { void SetGeometrySource_005AAFE0(G995h_Geo_005AAFE0*); void SetModel(G995h_Src_005AAFE0* src); };
 #pragma code_seg(".text$005AAFE0")
-void G995h_Eff_005AAFE0::SetSource(G995h_Src_005AAFE0* src)
+void G995h_Eff_005AAFE0::SetModel(G995h_Src_005AAFE0* src)
 {
     G995h_Geo_005AAFE0* q = 0;
     src->QueryInterface(0x26a68448, (void**)&q);

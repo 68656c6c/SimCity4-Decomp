@@ -8,9 +8,9 @@ struct X337 : B337, S337 {
     void *operator new(unsigned n);
     void Set(int *p);
 };
-struct H337 { X337 *Make(); };
+struct H337 { X337 *Instantiate(); };
 #pragma code_seg(".text$00581740")
-X337 *H337::Make()
+X337 *H337::Instantiate()
 {
     X337 *p = new X337;
     p->Set((int *)this);

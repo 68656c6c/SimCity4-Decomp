@@ -33,7 +33,7 @@ inline int RoundF_005A0120(float x, float f)
     return i;
 }
 #pragma code_seg(".text$005A0120")
-void __stdcall GroupParticlesParse_005A0120(Args_005A0120* args, PParser_005A0120* parser)
+void __stdcall Parse(Args_005A0120* args, PParser_005A0120* parser)
 {
     const std::string* blk = &parser->block;
     if (*blk == "")

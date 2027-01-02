@@ -16,10 +16,10 @@ struct cTransformUser_00581F80 {
     unsigned char pad_0x09[0x70 - 0x09];
     int field_0x70;
     cS3DTransform transform;       // +0x74
-    void Reset();
+    void Init();
 };
 #pragma code_seg(".text$00581F80")
-void cTransformUser_00581F80::Reset()
+void cTransformUser_00581F80::Init()
 {
     field_0x08 = false;
     MakeIdentity(transform);

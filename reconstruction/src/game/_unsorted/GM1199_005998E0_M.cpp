@@ -10,7 +10,7 @@ int __cdecl FUN_0067a660(VU *, Src *, int);
 char __cdecl FUN_0067a7d0(VU *, Src *, const char *, int);
 float __cdecl ParseFloat_0067BBA0(char *);
 #pragma code_seg(".text$005998E0")
-void __stdcall FUN_005998e0(Src *s, Obj *o)
+void __stdcall Parse(Src *s, Obj *o)
 {
     char *c_53;
     FUN_0067a660(&DAT_00b22d2c, s, 1);

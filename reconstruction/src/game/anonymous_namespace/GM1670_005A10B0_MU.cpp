@@ -12,7 +12,7 @@ int FUN_0067a660_005A10B0(int**, Args_005A10B0*, int);
 void RZSTLFree(void *block);
 extern "C" int tolower(int);
 #pragma code_seg(".text$005A10B0")
-void __stdcall FUN_005a10b0_005A10B0(Args_005A10B0* args, Draw_005A10B0* d)
+void __stdcall Parse(Args_005A10B0* args, Draw_005A10B0* d)
 {
     unsigned* fl = &d->flags;
     FUN_005a1220_005A10B0(args, fl);

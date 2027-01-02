@@ -5,10 +5,10 @@ extern const float DAT_00a81054;
 struct G171_T_005B84C0 {
   char unknown_0x00[0x24]; G171_O_005B84C0 *o;
   void Call(void *p, char *m);
-  void Run(char *m);
+  void LaunchTimeZeroEffects(char *m);
 };
 #pragma code_seg(".text$005B84C0")
-void G171_T_005B84C0::Run(char *m)
+void G171_T_005B84C0::LaunchTimeZeroEffects(char *m)
 {
   G171_V_005B84C0 *v = &o->v;
   if (*m) {

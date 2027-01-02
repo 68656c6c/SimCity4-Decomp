@@ -99,7 +99,7 @@ cS3DVector2 ParseVector2(const cRZString &argument);   // 0x0067BF90
 cS3DVector3 ParseVector3(const cRZString &argument);   // 0x0067C060
 
 #pragma code_seg(".text$0059D1D0")
-void __stdcall StartTestEffect(ArgumentList &args, cEffectsTest *test)
+void __stdcall Parse(ArgumentList &args, cEffectsTest *test)
 {
 	FindNonSwitchIndices(&gArgumentIndices, args, 1);
 	// char * iterators and one reference, as in the matched sibling 0x0059E600: the base conversion is tested once

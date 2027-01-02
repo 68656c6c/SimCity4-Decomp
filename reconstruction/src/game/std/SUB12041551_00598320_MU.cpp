@@ -7,7 +7,7 @@ void __cdecl G144_p_00598320_00598320(std::vector<unsigned long> *t, std::vector
 bool __cdecl G144_q_00598320_00598320(std::vector<unsigned long> *t, std::vector<cRZString> *a, const char *s, unsigned n);
 struct O144_00598320 { char pad_u1[0xf0]; unsigned f0; char pad_0xf4[0x22c-0xf4]; float f[5]; };
 #pragma code_seg(".text$00598320")
-void __stdcall G144_00598320_00598320(std::vector<cRZString> *a, O144_00598320 *b)
+void __stdcall Parse(std::vector<cRZString> *a, O144_00598320 *b)
 {
     b->f0 |= 0x400;
     G144_p_00598320_00598320(&g_args_00598320_00598320, a, 2);

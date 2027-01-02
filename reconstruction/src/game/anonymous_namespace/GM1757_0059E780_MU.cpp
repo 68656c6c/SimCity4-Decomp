@@ -13,7 +13,7 @@ struct Obj1_0059E780 { virtual void a0_0059E780(); virtual void a1_0059E780(); v
     virtual void Set(const char *, Rel1_0059E780 *); };
 struct T1 { char pad_u1[0x90]; Obj1_0059E780 *o; char pad_0x94[0x47c - 0x94]; ZRS_0059E780 s; Rel1_0059E780 *r; };
 #pragma code_seg(".text$0059E780")
-void __stdcall FUN_0059e780_0059E780(T1 *t)
+void __stdcall EndBlock(T1 *t)
 {
     if (t->o != 0)
         t->o->Set(t->s.c_str(), t->r);

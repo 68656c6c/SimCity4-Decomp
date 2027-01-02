@@ -54,7 +54,7 @@ struct Sink_0059A2A0 {
     virtual void Set(Params_0059A2A0* p); };
 struct Ctx_0059A2A0 { char pad[0x8e]; Sink_0059A2A0* s; };
 #pragma code_seg(".text$0059A2A0")
-void __stdcall CameraParse_0059A2A0(Args_0059A2A0* args, Ctx_0059A2A0* ctx)
+void __stdcall Parse(Args_0059A2A0* args, Ctx_0059A2A0* ctx)
 {
     FV_0059A2A0 v;
     float near_ = 100.0f, far_ = 101.0f, size = 4.0f, sideSwipe = 7.0f;

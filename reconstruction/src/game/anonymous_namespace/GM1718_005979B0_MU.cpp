@@ -13,7 +13,7 @@ float __cdecl ParseFloat_005979B0(A9Arg_005979B0 *a);
 float __cdecl ParseClamped_005979B0(A9Arg_005979B0 *a, float lo, float hi);
 cS3DVector3 *__cdecl ParseV3_005979B0(cS3DVector3 *out, A9Arg_005979B0 *a);
 #pragma code_seg(".text$005979B0")
-void __stdcall FUN_005979b0_005979B0(A9Vec_005979B0 *a, Eff_005979B0 *o)
+void __stdcall Parse(A9Vec_005979B0 *a, Eff_005979B0 *o)
 {
     o->flags |= 0x800000;
     if (FindSwitch_005979B0(&g_b22d2c_005979B0, a, "delay", 1))

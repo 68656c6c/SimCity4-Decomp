@@ -30,7 +30,7 @@ void ApplyImpulse_005BAB40(Body_005BAB40 *a, Body_005BAB40 *b, cS3DVector2 *norm
 class cSC4RigidBodySimulator2D_005BAB40
 {
 public:
-    void CollideWithObstacles(unsigned int cell, Body_005BAB40 *body, std::vector<Body_005BAB40 *> *obstacles);
+    void CheckAgainstInfiniteMassObjects(unsigned int cell, Body_005BAB40 *body, std::vector<Body_005BAB40 *> *obstacles);
 };
 bool IsCollisionCell_005BAB40(unsigned int key, unsigned int rangeA, unsigned int rangeB);   // 0x5ba010
 // Bounding box test; the caller 0x005BAF30 makes the same one, in the same order, for two moving bodies.
@@ -42,7 +42,7 @@ inline bool Overlaps_005BAB40(const Body_005BAB40 *body, const Body_005BAB40 *ob
         && fabs(body->height - obstacle->height) <= obstacle->halfHeight + body->halfHeight;
 }
 #pragma code_seg(".text$005BAB40")
-void cSC4RigidBodySimulator2D_005BAB40::CollideWithObstacles(unsigned int cell, Body_005BAB40 *body, std::vector<Body_005BAB40 *> *obstacles)
+void cSC4RigidBodySimulator2D_005BAB40::CheckAgainstInfiniteMassObjects(unsigned int cell, Body_005BAB40 *body, std::vector<Body_005BAB40 *> *obstacles)
 {
     for (std::vector<Body_005BAB40 *>::iterator it = obstacles->begin(), last = obstacles->end(); it != last; ++it)
     {

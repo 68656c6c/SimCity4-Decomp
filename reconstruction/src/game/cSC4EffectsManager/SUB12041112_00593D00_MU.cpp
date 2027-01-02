@@ -26,10 +26,10 @@ struct cView_00593D00 {
     void F58e4e0_00593D00();
     void F593b90_00593D00();
     void F58dd30_00593D00();
-    void Update();
+    void DoEffectsTick();
 };
 #pragma code_seg(".text$00593D00")
-void cView_00593D00::Update()
+void cView_00593D00::DoEffectsTick()
 {
     if (mC78 && mC78->IsOn()) {
         b94.Begin();

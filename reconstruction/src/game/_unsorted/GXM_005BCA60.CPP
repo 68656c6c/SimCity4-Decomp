@@ -1,4 +1,4 @@
-void __fastcall FUN_005bca60(int self, int _edx, int *param_2);
+void __fastcall Write_005BCA60(int self, int _edx, int *param_2);
 int FUN_005da520(...);
 
 
@@ -16,7 +16,7 @@ struct V5_005BCA60 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_005BCA60*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005BCA60")
-void __fastcall FUN_005bca60(int self, int _edx, int *param_2)
+void __fastcall Write_005BCA60(int self, int _edx, int *param_2)
 {
 
   VC1(param_2,7,1);

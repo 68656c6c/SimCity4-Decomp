@@ -9,10 +9,10 @@ extern G155Mgr_0058E4E0 *DAT_00b43ccc;
 struct G155_0058E4E0 {
     char unknown_0x00[0xc78];
     G155Src_0058E4E0 *src;
-    void Run();
+    void ParseEffectsFiles();
 };
 #pragma code_seg(".text$0058E4E0")
-void G155_0058E4E0::Run()
+void G155_0058E4E0::ParseEffectsFiles()
 {
     if (!src->Q()) {
         int x = src->Get();

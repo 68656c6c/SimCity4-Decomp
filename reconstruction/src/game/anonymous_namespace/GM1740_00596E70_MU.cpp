@@ -17,10 +17,10 @@ struct P596_00596E70 : virtual V1_596_00596E70, virtual V2_596_00596E70 {
 };
 struct T596_00596E70 {
     virtual void f0_00596E70(); virtual void f1(); virtual void f2(); virtual void f3_00596E70(V2_596_00596E70*);
-    void Run(int a, P596_00596E70* p);
+    void Parse(int a, P596_00596E70* p);
 };
 #pragma code_seg(".text$00596E70")
-void T596_00596E70::Run(int, P596_00596E70* p)
+void T596_00596E70::Parse(int, P596_00596E70* p)
 {
     if (Cmp_418a40_00596E70(&p->m430, ""))
     {

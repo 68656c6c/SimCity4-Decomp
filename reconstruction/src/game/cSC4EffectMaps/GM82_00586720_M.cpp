@@ -7,10 +7,10 @@ struct G82O_00586720 { void Fn4530(G82C_00586720 *c); void Fn4a80(int v); };
 struct G82_00586720 {
     char unknown_0x00[0x14]; int f14, f18; char unknown_0x1c[0x2c]; char flag; char unknown_0x49[3]; G82S_00586720 sub;
     void Fn585c20();
-    void Draw(G82O_00586720 *o);
+    void DrawTerrainMaps(G82O_00586720 *o);
 };
 #pragma code_seg(".text$00586720")
-void G82_00586720::Draw(G82O_00586720 *o)
+void G82_00586720::DrawTerrainMaps(G82O_00586720 *o)
 {
     if (f14 != f18) {
         if (flag) Fn585c20();

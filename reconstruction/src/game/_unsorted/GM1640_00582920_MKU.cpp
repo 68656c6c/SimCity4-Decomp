@@ -58,11 +58,11 @@ struct Snd_2920_00582920 {
 struct Effect_2920_00582920 {
     virtual void vfn_0x00();
     virtual void vf1_00582920(int);
-    void Tick(float dt);
+    void Update(float dt);
 };
 
 #pragma code_seg(".text$00582920")
-void Effect_2920_00582920::Tick(float dt)
+void Effect_2920_00582920::Update(float dt)
 {
     int h = M(int,0x70);
     if (h != -1)
