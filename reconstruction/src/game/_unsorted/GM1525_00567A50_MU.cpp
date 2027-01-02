@@ -1,7 +1,8 @@
-// cSC4Watercraft::DoFollowingTick: a boat that is towed turns towards the stern of its leader and is pulled along behind it.
+// cSC4Watercraft::DoFollowingTick: a boat that is towed turns towards the stern of the boat that tows it and is pulled along behind it.
 #include <math.h>
 #include "cISTETerrain.h"
 #include "cS3DMatrix3.h"
+#include "cSC4Watercraft.h"
 #pragma intrinsic(sqrt, sin, cos, acos)
 
 // codegen-only: __forceinline on three members of cS3DMatrix3, as in 0055E550, where the plain forms were
@@ -36,58 +37,29 @@ inline float Clamp(float value, float low, float high)
 
 extern cISTETerrain *DAT_00b43cf4;
 
-class cSC4Watercraft
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
-	virtual float GetRadius();                                                             // +0x44
-
-	cS3DVector3 GetSternPosition();     // 0x00567A50
-	cS3DVector3 GetBowPosition();       // 0x00567AB0: lastPosition + lastDirection * GetRadius()
-	bool DoFollowingTick(float elapsed);
-
-	char pad_0x004[0x40 - 4];
-	cS3DVector3 position;               // +0x40
-	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3 direction;              // +0x58
-	char pad_0x064[0x284 - 0x64];
-	cSC4Watercraft *leader;             // +0x284
-	char pad_0x288[0x2e8 - 0x288];
-	cS3DVector3 previousPosition;       // +0x2e8
-	cS3DVector3 lastPosition;           // +0x2f4
-	cS3DVector3 previousDirection;      // +0x300
-	cS3DVector3 lastDirection;          // +0x30c
-	char pad_0x318[0x3dc - 0x318];
-	float turnSpeed;                    // +0x3dc, degrees per time unit
-};
-
 #pragma code_seg(".text$00567A50")
 cS3DVector3 cSC4Watercraft::GetSternPosition()
 {
-	return lastPosition - lastDirection * GetRadius();
+	return currentPosition - currentDirection * GetRadius();
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$005694B0")
 bool cSC4Watercraft::DoFollowingTick(float elapsed)
 {
-	if (!leader)
+	if (!towingBoat)
 		return false;
 	position.y = DAT_00b43cf4->GetSeaLevel();
 	float distance = GetRadius() + DAT_00b0a15c;
-	cS3DVector3 target = leader->GetSternPosition();
+	cS3DVector3 target = towingBoat->GetSternPosition();
 	target.y = DAT_00b43cf4->GetSeaLevel();
-	cS3DVector3 toLeader = leader->GetSternPosition() - position;
-	toLeader[1] = 0.0f;
-	Normalize(toLeader);
-	float maximumTurn = elapsed * turnSpeed;
+	cS3DVector3 towardBoat = towingBoat->GetSternPosition() - position;
+	towardBoat[1] = 0.0f;
+	Normalize(towardBoat);
+	float maximumTurn = elapsed * guidedTurnRate;
 	Normalize(direction);
-	Normalize(toLeader);
-	float angle = acosf(toLeader.Dot(direction)) * 57.29578f;
+	Normalize(towardBoat);
+	float angle = acosf(towardBoat.Dot(direction)) * 57.29578f;
 	if (IsNaN(angle))
 		angle = 0.0f;
 	cS3DVector3 pull = target - GetBowPosition();
@@ -96,7 +68,7 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 		return true;
 	distance = pullLength - distance;
 	angle = Clamp(angle, 0.0f, maximumTurn);
-	angle *= direction.Cross(toLeader).y < 0.0f ? -1.0f : 1.0f;
+	angle *= direction.Cross(towardBoat).y < 0.0f ? -1.0f : 1.0f;
 	if (distance > 0.0f)
 	{
 		Normalize(pull);
@@ -107,10 +79,10 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 		rotation.RotateY(angle * 0.017453292f);
 		direction = rotation * direction;
 		MoveTo(&position, &direction);
-		previousPosition = lastPosition;
-		lastPosition = position;
-		previousDirection = lastDirection;
-		lastDirection = direction;
+		previousPosition = currentPosition;
+		currentPosition = position;
+		previousDirection = currentDirection;
+		currentDirection = direction;
 	}
 	return true;
 }
