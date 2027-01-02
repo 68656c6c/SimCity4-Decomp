@@ -1,5 +1,5 @@
 // flags: o1
-// NM 0093657D: orig 394 B, ours 396 B; LoadResourceSpec
+// NM 0093657D: orig 394 B, ours 396 B; ProcessDBSegmentsEntryInit
 #include <new>
 #include <list>
 #include <vector>
@@ -51,11 +51,11 @@ struct cSndIniD5_0093657D
 {
 	char pad[0x54];
 	cRZString prefix;     // +0x54
-	bool LoadResourceSpec(int id, const cRZString *spec);
+	bool ProcessDBSegmentsEntryInit(int id, const cRZString *spec);
 };
 
 #pragma code_seg(".text$0093657D")
-bool cSndIniD5_0093657D::LoadResourceSpec(int id, const cRZString *spec)
+bool cSndIniD5_0093657D::ProcessDBSegmentsEntryInit(int id, const cRZString *spec)
 {
     cRZString s(*spec, 0, (uint32_t)-1);
     s.SplitToken(";");

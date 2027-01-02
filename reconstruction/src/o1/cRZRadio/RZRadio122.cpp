@@ -531,7 +531,7 @@ bool cRZRadio::AddStation(cIGZRadioStation *station)
 }
 
 #pragma code_seg(".text$008D3BF8")
-void cRZRadio::PostSong(const cRZString &song)
+void cRZRadio::SendPlayMessage(const cRZString &song)
 {
 	if (messages)
 		messages->Svc05(0xeab186df, new cRZString(song), 0, 0, 0, 0);
@@ -560,7 +560,7 @@ bool cRZRadio::PlaySong(const cIGZString &song)
 	bool r = false;
 	if (RZFileExists(song))
 	{
-		PostSong((const cRZString &)song);
+		SendPlayMessage((const cRZString &)song);
 		r = true;
 	}
 	return r;

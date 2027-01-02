@@ -10,7 +10,7 @@
 // string temporary whose destructor drops the vptr store (ctor 0x00408480)
 struct sStrCD5 { virtual void V0(); std::string s; uint32_t rc; sStrCD5(const char *p); };
 
-// MATCH 00933BA6 F99Fmt
+// MATCH 00933BA6 LevelDescriptionFromLogLevel
 // MATCH 00939FFC cKeyedImpl::AssignFrom
 // MATCH 009396D8 cPropMapKeyed3A ctor
 // MATCH 00939623 cPropDesc2D ctor
@@ -26,7 +26,7 @@ struct cF99LogIfD5
 };
 
 #pragma code_seg(".text$00933BA6")
-void F99Fmt(cF99LogIfD5 *log, int level, cIGZString *out)
+void LevelDescriptionFromLogLevel(cF99LogIfD5 *log, int level, cIGZString *out)
 {
 	const char *name = log->GetLevelName(level);
 	if (level != 0 && level != 0x7fffffff)

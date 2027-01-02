@@ -109,7 +109,7 @@ public:
 class cSndPropertyMapSerializer_009409E0 : public cIGZUnknown
 {
 public:
-	virtual bool Load(cIGZIStream *stream, cISndPropertyMap_009409E0 *map);
+	virtual bool Read(cIGZIStream *stream, cISndPropertyMap_009409E0 *map);
 
 private:
 	uint32_t refCount;   // +0x04
@@ -117,7 +117,7 @@ private:
 };
 
 #pragma code_seg(".text$009409E0")
-bool cSndPropertyMapSerializer_009409E0::Load(cIGZIStream *stream, cISndPropertyMap_009409E0 *map)
+bool cSndPropertyMapSerializer_009409E0::Read(cIGZIStream *stream, cISndPropertyMap_009409E0 *map)
 {
 	uint32_t signature, count;
 	uint32_t key;

@@ -1,5 +1,5 @@
 // flags: o1
-// cClass7B1ACFCD_00943DBC::Load (vtable 0x00AD4648 slot 19, the running-median store of
+// cClass7B1ACFCD_00943DBC::ReadResource (vtable 0x00AD4648 slot 19, the running-median store of
 // RunMedian101.cpp): reads the resource into a buffer and accepts three
 // layouts: a length-prefixed text list ("1,4,7-9"), a version-1 block (1,
 // count, values) or a plain block (count, values). Every value goes into the
@@ -66,7 +66,7 @@ public:
 	virtual bool RemoveAt_00943DBC(uint32_t i);
 	virtual ~cClass7B1ACFCD_00943DBC();
 	virtual void S18();
-	virtual bool Load(cIGZUnknown *stream, uint32_t, cIGZUnknown *);   // +0x4C
+	virtual bool ReadResource(cIGZUnknown *stream, uint32_t, cIGZUnknown *);   // +0x4C
 	virtual bool Save(cIGZUnknown *out, uint32_t, uint32_t);
 	virtual void S21();
 protected:
@@ -77,7 +77,7 @@ protected:
 };
 
 #pragma code_seg(".text$00943DBC")
-bool cClass7B1ACFCD_00943DBC::Load(cIGZUnknown *stream, uint32_t, cIGZUnknown *)
+bool cClass7B1ACFCD_00943DBC::ReadResource(cIGZUnknown *stream, uint32_t, cIGZUnknown *)
 {
 	cIGZIStreamSized_00943DBC *sized = 0;
 	uint32_t size;   // (not set when the query fails, as in the original)

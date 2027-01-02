@@ -116,11 +116,11 @@ struct cSndMgr3D5_00938D8E
 {
 	char pad[0x1c];
 	cRegistryD5_00938D8E reg;
-	bool ParseTrackData(cReaderD5_00938D8E *rd);
+	bool ParseHitFile(cReaderD5_00938D8E *rd);
 };
 
 #pragma code_seg(".text$00938D8E")
-bool cSndMgr3D5_00938D8E::ParseTrackData(cReaderD5_00938D8E *rd)
+bool cSndMgr3D5_00938D8E::ParseHitFile(cReaderD5_00938D8E *rd)
 {
 	cKeyStr2D5_00938D8E key(*rd->GetName());
 	uint32_t size = rd->GetSize();

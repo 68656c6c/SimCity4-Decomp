@@ -106,7 +106,7 @@ bool cSndConfig::EnumDefaultEntries()
 	InitTrackDataBlocks();
 	InitHitManTypeGroups();
 	LoadSndDataSourceCreators();
-	LoadSndCreators();
+	InitSndCreators();
 	return InitResourceFactories();
 }
 #pragma code_seg()

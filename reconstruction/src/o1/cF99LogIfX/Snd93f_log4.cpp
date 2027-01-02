@@ -73,7 +73,7 @@ struct cF99Be { virtual bool QueryInterface(uint32_t iid, void **out) = 0; virtu
 
 void *__cdecl F99RbInc(void *node);                                     // 0x0040D4C0
 struct cF99LogIfX;
-void __cdecl F99Fmt(cF99LogIfX *log, int value, cRZString *out);        // 0x00933BA6
+void __cdecl LevelDescriptionFromLogLevel(cF99LogIfX *log, int value, cRZString *out);   // 0x00933BA6
 
 struct cF99LogIfX
 {
@@ -106,13 +106,13 @@ void cF99LogIfX::DumpOutputLevels(cF99Out *out)
 	out->WriteC("-------------\n");
 	cRZString tmp;
 	cF99LogIfX *self = ((char *)this - 0x1C) ? this : 0;
-	F99Fmt(self, defLevel, &tmp);
+	LevelDescriptionFromLogLevel(self, defLevel, &tmp);
 	out->WriteC("All unspecified groups showing ");
 	out->WriteS(tmp);
 	out->WriteC("\n");
 	for (void *n = *(void **)((char *)treeHeader + 8); n != treeHeader; n = F99RbInc(n))
 	{
-		F99Fmt(self, *(int *)((char *)n + 0x24), &tmp);
+		LevelDescriptionFromLogLevel(self, *(int *)((char *)n + 0x24), &tmp);
 		out->WriteC("Group '");
 		out->WriteS(*(cRZString *)((char *)n + 0x10));
 		out->WriteC("' showing ");

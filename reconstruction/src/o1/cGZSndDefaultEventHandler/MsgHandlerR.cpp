@@ -107,7 +107,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Handle(cIMsg *msg);
+	virtual bool DoEvent(cIMsg *msg);
 	virtual ~cMsgHandlerR();
 
 	uint32_t refCount;            // +4
@@ -132,7 +132,7 @@ cMsgHandlerR::~cMsgHandlerR()
 }
 
 #pragma code_seg(".text$0096A972")
-bool cMsgHandlerR::Handle(cIMsg *msg)
+bool cMsgHandlerR::DoEvent(cIMsg *msg)
 {
 	cAutoRef<cIPayload> pl;
 	msg->QueryInterface(0x65297976, (void **)&pl.p);

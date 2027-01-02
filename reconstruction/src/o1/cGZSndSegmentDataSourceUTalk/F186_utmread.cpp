@@ -55,7 +55,7 @@ public:
 	virtual bool Acquire(void **out, uint32_t *size);
 	virtual bool Unlock();
 	virtual bool IsLocked();
-	virtual uint32_t Read(void *dst, uint32_t n);
+	virtual uint32_t ReadPart(void *dst, uint32_t n);
 	virtual bool Forward();
 	virtual void *GetName();
 	virtual bool DataIsValid();
@@ -86,7 +86,7 @@ public:
 };
 
 #pragma code_seg(".text$0096BF08")
-uint32_t cStmUTM::Read(void *dst, uint32_t n)
+uint32_t cStmUTM::ReadPart(void *dst, uint32_t n)
 {
 	uint32_t total = n;
 	bool first = true;

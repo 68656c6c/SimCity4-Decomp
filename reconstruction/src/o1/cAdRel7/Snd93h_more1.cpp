@@ -23,7 +23,7 @@ class cAdRel7 { public:
 	uint32_t refCount;           // +4
 	uint32_t f8;
 	uint32_t fc;
-	bool CopyRec(const cAdRec12 &r);   // 0x009377AF (at +4 .. +0xC)
+	bool SetKey(const cAdRec12 &r);    // 0x009377AF (at +4 .. +0xC)
 };
 
 #pragma code_seg(".text$00939254")
@@ -55,7 +55,7 @@ uint32_t cAdRel7::Release()
 }
 
 #pragma code_seg(".text$009377AF")
-bool cAdRel7::CopyRec(const cAdRec12 &r)
+bool cAdRel7::SetKey(const cAdRec12 &r)
 {
 	refCount = r.a;
 	f8 = r.b;

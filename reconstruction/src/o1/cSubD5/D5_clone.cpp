@@ -52,12 +52,12 @@ struct cKeyedCopyAD5
 struct cSubD5
 {
 	virtual void s0();
-	bool CloneB(uint32_t iid, void **pp);
+	bool CreatePrivateCopy(uint32_t iid, void **pp);
 	bool CloneA(uint32_t iid, void **pp);
 };
 
 #pragma code_seg(".text$00939D62")
-bool cSubD5::CloneB(uint32_t iid, void **pp)
+bool cSubD5::CreatePrivateCopy(uint32_t iid, void **pp)
 {
 	cKeyedCopyD5 *o = new cKeyedCopyD5((const Triple3D5 *)((char *)this + 4));
 	o->AssignFrom((const cKeyedCopyD5 *)((char *)this - 0x18));

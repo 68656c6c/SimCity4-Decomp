@@ -120,7 +120,7 @@ public:
 	virtual void SetValues6C(uint32_t a, uint32_t b);
 	virtual bool IsInRange(int32_t x, int32_t y);
 	virtual bool StopNoLock();
-	virtual bool FindBestCell(int32_t &outX, int32_t &outY, int32_t type);
+	virtual bool GetCellToAdd(int32_t &outX, int32_t &outY, int32_t type);
 	virtual bool GetCellToSubtract(int32_t &outX, int32_t &outY);
 	virtual void StopCell(int32_t x, int32_t y);
 	virtual bool ToggleCell(int32_t x, int32_t y);

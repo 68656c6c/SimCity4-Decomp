@@ -30,7 +30,7 @@ public:
 	bool LoadScore(cIGZFile &file);           // 0x00946A79
 	bool Load(cRZString path);           // 0x00946B30
 	bool Parse(const cRZString &text);   // 0x00946039
-	bool IsHexId(const cIGZString &text);   // 0x00945F38
+	bool FilenameHasGuid(const cIGZString &text);   // 0x00945F38
 
 protected:
 	uint32_t refCount;          // +0x04
@@ -61,7 +61,7 @@ public:
 };
 
 #pragma code_seg(".text$00945F38")
-bool cFreshScore::IsHexId(const cIGZString &text)
+bool cFreshScore::FilenameHasGuid(const cIGZString &text)
 {
 	cRZString copy(text);
 	uint32_t length = copy.Strlen();

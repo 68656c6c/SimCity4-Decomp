@@ -198,7 +198,7 @@ static void FilterPass(sUTM *s, int idx, int count)
 }
 
 #pragma code_seg(".text$0096D461")
-void __cdecl DecodeUTM(const uint8_t *buf, void *table)
+void __cdecl utalkinit(const uint8_t *buf, void *table)
 {
 	sUTM *s = (sUTM *)table;
 	s->bits = *buf;

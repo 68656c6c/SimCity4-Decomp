@@ -104,7 +104,7 @@ public:
 };
 
 #pragma code_seg(".text$00936707")
-bool cSndConfig::AddGroupEntry(uint32_t id, cRZString &text)
+bool cSndConfig::ProcessDBSegmentDirectoryFilesEntry(uint32_t id, cRZString &text)
 {
 	cSoundLogServicePtr_00936707 service;
 	if (service)

@@ -56,7 +56,7 @@ public:
 	long f08, f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c;
 	uint8_t pad_0x40[8];
 	cSkinCell_00946039 *cells[16][64];   // +0x48, 0x100 bytes per row
-	bool Parse(cRZString *text);
+	bool ParseScore(cRZString *text);
 };
 
 #define SKIN_CELL_NAME_00946039(cellptr, rowptr, buf, text, tok) \
@@ -92,7 +92,7 @@ public:
 	}
 
 #pragma code_seg(".text$00946039")
-bool cSkinSheet_00946039::Parse(cRZString *textIn)
+bool cSkinSheet_00946039::ParseScore(cRZString *textIn)
 {
 	cRZString tok;
 	cRZString &text = *textIn;

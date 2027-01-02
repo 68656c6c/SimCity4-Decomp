@@ -19,7 +19,7 @@ struct cAdOutBase {
 struct cF99Svc { int p; cF99Svc(); ~cF99Svc(); };                       // 0x5C3E80 / 0x5C3EE0
 struct cF99Time { unsigned t; cF99Time(); int Hour(); int Minute(); };  // 0x470B50 / 0x417870 / 0x4178B0
 void *__cdecl F99RbInc(void *node);                                     // 0x0040D4C0
-void __cdecl F99Fmt(int svc, int value, cRZString *out);           // 0x00933BA6
+void __cdecl LevelDescriptionFromLogLevel(int svc, int value, cRZString *out);   // 0x00933BA6
 extern const char *g_f99Time;   // 0xB169CC
 extern const char *g_f99Sep;    // 0xB169D0
 struct cF99Mgr {
@@ -156,13 +156,13 @@ void cAdBase::DumpOutputLevels(cAdOutBase *out)
 	out->WriteC(":\n");
 	out->WriteC("-------------\n");
 	cRZString tmp;
-	F99Fmt(svc.p, defaultValue, &tmp);
+	LevelDescriptionFromLogLevel(svc.p, defaultValue, &tmp);
 	out->WriteC("All unspecified groups showing ");
 	out->WriteS(tmp);
 	out->WriteC("\n");
 	for (void *n = *(void **)((char *)tree.header + 8); n != tree.header; n = F99RbInc(n))
 	{
-		F99Fmt(svc.p, *(int *)((char *)n + 0x24), &tmp);
+		LevelDescriptionFromLogLevel(svc.p, *(int *)((char *)n + 0x24), &tmp);
 		out->WriteC("Group '");
 		out->WriteS(*(cRZString *)((char *)n + 0x10));
 		out->WriteC("' showing ");
