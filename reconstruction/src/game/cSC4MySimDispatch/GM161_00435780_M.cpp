@@ -11,11 +11,11 @@ struct G161_00435780 {
 	void F00431f70();
 	void F00431a30(unsigned id, unsigned a, unsigned b, int z);
 	void F00435610(unsigned a, void *b);
-	bool UpdateTrackingOccupant();
+	bool updateTrackingOccupant();
 };
 #define G161_SETBIT(bit) { unsigned nv = f48; unsigned old = nv; if (bit) nv |= 0x100; else nv &= 0xfffffeff; f48 = nv; if (old != nv) { F00431a30(0x4bb2d020, old, nv, 0); f34++; } }
 #pragma code_seg(".text$00435780")
-bool G161_00435780::UpdateTrackingOccupant()
+bool G161_00435780::updateTrackingOccupant()
 {
 	if (f38 == f34) {
 		unsigned e = ffc;

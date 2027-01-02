@@ -489,7 +489,7 @@ struct MSS : M, IMSS
 	void simulate_day();
 	void simulate_day_events();
 	void simulate_month();
-	void HideLocation();
+	void ShowLocation();
 	void Fn428590(int a);
 	void Fn4286C0();
 	void Fn42DDF0();

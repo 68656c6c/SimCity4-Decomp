@@ -2,10 +2,10 @@ struct G101S_00424DA0 { virtual void v0(); virtual void v1(); virtual void v2();
 struct G101M_00424DA0 {
     char unknown_0x00[0xb0]; G101S_00424DA0 sub;
     bool F40d8a0(int a);
-    bool Cmd(int a);
+    bool CommandWouldTrigger(int a);
 };
 #pragma code_seg(".text$00424DA0")
-bool G101M_00424DA0::Cmd(int a)
+bool G101M_00424DA0::CommandWouldTrigger(int a)
 {
     if (sub.f8) {
         sub.V68();

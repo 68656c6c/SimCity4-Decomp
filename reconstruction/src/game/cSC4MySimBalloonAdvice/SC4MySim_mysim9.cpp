@@ -53,7 +53,7 @@ struct IBal
 	virtual void b1();
 	void *Fn42F750();
 	uint32_t Fn42F760(bool b);
-	void SetFlags(uint32_t flags, bool on);
+	void SetStatusFlags(uint32_t flags, bool on);
 	bool CheckFlags(uint32_t flags);
 };
 class cSC4MySimBalloonAdvice : public cSC4Advice, public IBal
@@ -106,7 +106,7 @@ uint32_t IBal::Fn42F760(bool b)
 }
 
 #pragma code_seg(".text$0042F780")
-void IBal::SetFlags(uint32_t flags, bool on)
+void IBal::SetStatusFlags(uint32_t flags, bool on)
 {
 	if (on)
 	{

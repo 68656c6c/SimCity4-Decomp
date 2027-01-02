@@ -22,10 +22,10 @@ struct G127_Dq_00434BA0 {
 struct G127_MD_00434BA0 {
     char unknown_0x00[0x160];
     G127_Dq_00434BA0 dq;
-    bool Add(const G127_El_00434BA0 &x, unsigned char flags);
+    bool AddDestinationLocation(const G127_El_00434BA0 &x, unsigned char flags);
 };
 #pragma code_seg(".text$00434BA0")
-bool G127_MD_00434BA0::Add(const G127_El_00434BA0 &x, unsigned char flags)
+bool G127_MD_00434BA0::AddDestinationLocation(const G127_El_00434BA0 &x, unsigned char flags)
 {
     if (flags & 4) dq.Prep_00433870();
     if (flags & 1) dq.PushFront(x);

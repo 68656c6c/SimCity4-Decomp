@@ -6,7 +6,7 @@
 unsigned int __cdecl RZAtoUint32HexA_004184B0(const char *s);
 
 #pragma code_seg(".text$004184B0")
-bool __cdecl gConvertURLFromEncodedForm_004184B0(const cRZString &in, cRZString &out)
+bool __cdecl gConvertURLFromEndodedForm(const cRZString &in, cRZString &out)
 {
     cRZString tmp;
     int len = in.size();

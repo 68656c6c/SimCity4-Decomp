@@ -52,10 +52,10 @@ struct TT895_004405F0 {
     bool fc5;
     int fc8, fcc;
     void Jump_004405F0(int x, int z);                        // 0x4402B0
-    bool Start();
+    bool ExecuteTask();
 };
 #pragma code_seg(".text$004405F0")
-bool TT895_004405F0::Start()
+bool TT895_004405F0::ExecuteTask()
 {
     if (!f9c) {
     if (fa0 == 0)

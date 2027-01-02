@@ -194,7 +194,7 @@ extern cRZString gKeyD0, gKeyD4, gKeyF8, gKeyC4_00441360;   // 0x00B211B0, 0x00B
 class cSC4TutorialTask_00441360
 {
 public:
-	bool Setup(cILuaState_00441360 *lua, uint32_t count);
+	bool Init(cILuaState_00441360 *lua, uint32_t count);
 	bool GetString_00441360(const cRZString &key, cRZString *out);   // 0x0043FBD0
 	int32_t GetNumber_00441360(const cRZString &key);                 // 0x0043FC70
 	void GetValue(const cRZString &key, void *out, const cRZString &def);   // 0x00441170
@@ -223,7 +223,7 @@ public:
 };
 
 #pragma code_seg(".text$00441360")
-bool cSC4TutorialTask_00441360::Setup(cILuaState_00441360 *luaState, uint32_t n)
+bool cSC4TutorialTask_00441360::Init(cILuaState_00441360 *luaState, uint32_t n)
 {
 	lua = luaState;
 	count = n;

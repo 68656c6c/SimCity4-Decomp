@@ -222,7 +222,7 @@ struct AgentSim2
 	void Fn42E990(int a, int b, int c, int d, int e, int f, int g);
 	void Fn42EA70();
 	void Fn42EAB0();
-	AgItem *Fn42E960(int *outIndex);
+	AgItem *GetActiveUIPanelSim(int *outIndex);
 	void Fn42E9F0(AgItem *keep);
 	void Fn42E880(MsgQ *m, int a);
 };
@@ -322,7 +322,7 @@ void AgentSim2::Fn42E910(int v)
 }
 
 #pragma code_seg(".text$0042E960")
-AgItem *AgentSim2::Fn42E960(int *outIndex)
+AgItem *AgentSim2::GetActiveUIPanelSim(int *outIndex)
 {
 	int idx = F(int, 0x38);
 	if (idx >= 0 && (unsigned)idx < (unsigned)(F(int *, 0x18) - F(int *, 0x14)))

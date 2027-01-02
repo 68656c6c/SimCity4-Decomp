@@ -5,10 +5,10 @@ struct SwitchSeg_00434E30 { short a; char b; };
 struct SimDispatch434_00434E30 {
     char unknown_0x00[0x2c]; int segEnd; int segPos; char unknown_0x34[0xf4];
     std::deque<SwitchSeg_00434E30> segs;
-    bool GetNextSwitchPathSegment(std::deque<SwitchSeg_00434E30> *out, bool append);
+    bool getNextSwitchPathSegment(std::deque<SwitchSeg_00434E30> *out, bool append);
 };
 #pragma code_seg(".text$00434E30")
-bool SimDispatch434_00434E30::GetNextSwitchPathSegment(std::deque<SwitchSeg_00434E30> *out, bool append)
+bool SimDispatch434_00434E30::getNextSwitchPathSegment(std::deque<SwitchSeg_00434E30> *out, bool append)
 {
     if (!append)
     {

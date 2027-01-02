@@ -130,7 +130,7 @@ public:
 class cSC4MySim_00427120 : public cSC4Advisor_00427120, public cISC4MySim   // the cISC4MySim part starts at 0xb8
 {
 public:
-	bool SetViewEnabled(bool enable);
+	bool DispatchToolLockPylon(bool enable);
 
 	char pad_0xbc[0xc0 - 0xbc];
 	int field_0xc0;
@@ -146,7 +146,7 @@ extern cISC4OccupantManager *DAT_00b43d08_00427120;
 void SC4SendMessage2_00427120(uint32_t message, int data1, int data2, int data3, int data4, cISC4MySim *sender);   // 0x005F98C0
 #pragma code_seg(".text$00427120")
 // turns the sim's view on or off; when it goes on, the sim moves to the occupant that the view shows
-bool cSC4MySim_00427120::SetViewEnabled(bool enable)
+bool cSC4MySim_00427120::DispatchToolLockPylon(bool enable)
 {
 	if (dispatch && enable)
 	{

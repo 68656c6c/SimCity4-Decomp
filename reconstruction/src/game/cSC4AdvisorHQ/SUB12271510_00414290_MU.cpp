@@ -135,7 +135,7 @@ extern const tBuildingTypes_00414290 kHospitals_00b2083c, kClinics_00b20848, kHe
 class cSC4AdvisorHQ_00414290
 {
 public:
-	void UpdateOccupantVariables();
+	void update_occupant_variables();
 };
 
 // Links the value of a variable to the building it belongs to.
@@ -184,7 +184,7 @@ public:
 	}
 
 #pragma code_seg(".text$00414290")
-void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
+void cSC4AdvisorHQ_00414290::update_occupant_variables()
 {
 	cISC4AdvisorScript_00414290 *script = DAT_00b207c0_00414290;
 	cISC4ResidentialSimulator_00414290 *simulator = DAT_00b43da4_00414290;

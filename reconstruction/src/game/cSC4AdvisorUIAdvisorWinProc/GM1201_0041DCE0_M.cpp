@@ -2,7 +2,7 @@ typedef unsigned int uint;
 typedef long long longlong;
 typedef int code(...);
  typedef unsigned unsigned short wchar_t;
-void __fastcall FUN_0041dce0(int arg1, int _edx, int arg2, unsigned int arg3);
+void __fastcall SetupSingleAdvisorWinProc(int arg1, int _edx, int arg2, unsigned int arg3);
 uint FUN_0041dc20(...);
 uint FUN_00420b70(...);
 extern unsigned char DAT_00a83508;
@@ -20,7 +20,7 @@ struct V2 { virtual int s0(int,int); virtual int s1(int,int); virtual int s2(int
 struct S41DC { uint FUN_00420b70(int); uint FUN_0041dc20(uint); };
 struct W41DC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void s6(bool); };
 #pragma code_seg(".text$0041DCE0")
-void __fastcall FUN_0041dce0(int arg1, int _edx, int arg2, unsigned int arg3)
+void __fastcall SetupSingleAdvisorWinProc(int arg1, int _edx, int arg2, unsigned int arg3)
 {
     int *pi1;
     int *pi2;

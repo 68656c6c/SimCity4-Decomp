@@ -142,7 +142,7 @@ struct MSS : M, IMSS
 	void simulate_day();
 	void simulate_day_events();
 	void simulate_month();
-	void HideLocation();
+	void ShowLocation();
 	void Fn428590(int a);
 	void Fn4286C0();
 	void Fn42DDF0();
@@ -268,7 +268,7 @@ void MSS::simulate_month()
 }
 
 #pragma code_seg(".text$0043D4F0")
-void MSS::HideLocation()
+void MSS::ShowLocation()
 {
 	cRZAutoRefCount<VChild> p(F(VChild *, 0x40));
 	if (p)

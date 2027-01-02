@@ -26,10 +26,10 @@ struct Win41_0041E000 {
     std::list<RP41_0041E000> list;
     Tree41_0041E000 tree;
     void F0041DF90_0041E000();
-    void M_0041E000(Src41_0041E000 *src);
+    void GetMessageList(Src41_0041E000 *src);
 };
 #pragma code_seg(".text$0041E000")
-void Win41_0041E000::M_0041E000(Src41_0041E000 *src)
+void Win41_0041E000::GetMessageList(Src41_0041E000 *src)
 {
     std::list<RP41_0041E000>::iterator e = list.end();
     for (std::list<RP41_0041E000>::iterator it = list.begin(); it != e; ++it)

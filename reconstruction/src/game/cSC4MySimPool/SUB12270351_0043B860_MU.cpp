@@ -23,14 +23,14 @@ struct cMySimTemplate_0043B860
 class cSC4MySimPool_0043B860
 {
 public:
-	void LoadImportedMySims();
+	void LoadImports();
 private:
 	char pad_0x00[0x0C];
 	std::vector<cMySimTemplate_0043B860> mImportedMySims;   // +0x0C
 };
 
 #pragma code_seg(".text$0043B860")
-void cSC4MySimPool_0043B860::LoadImportedMySims()
+void cSC4MySimPool_0043B860::LoadImports()
 {
 	cRZString directory;
 	cRZString path;

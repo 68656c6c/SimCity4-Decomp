@@ -11,7 +11,7 @@ struct G199P_0041F720 {
   char unknown_0x00[0x10]; unsigned f10; unsigned f14; G199W0_0041F720 *f18; char unknown_0x1c[0x39]; char f55; char unknown_0x56[1]; int f58; G199Sp_0041F720 f5c;
   void M_0041D4D0(unsigned a);
   void M_0041DCE0(unsigned a, unsigned b);
-  void M_0041E000(int a);
+  void GetMessageList(int a);
   void M_0041E4B0();
   void F();
 };
@@ -33,7 +33,7 @@ void G199P_0041F720::F()
     f55 = 0;
     M_0041D4D0(f10);
     M_0041DCE0(f10, 0xea15efc7);
-    M_0041E000(DAT_00b43cec->Q()->Map(f10));
+    GetMessageList(DAT_00b43cec->Q()->Map(f10));
     M_0041E4B0();
   }
 }

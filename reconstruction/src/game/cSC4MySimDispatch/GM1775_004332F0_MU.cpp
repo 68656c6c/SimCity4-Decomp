@@ -23,10 +23,10 @@ struct DQ_004332F0 { unsigned char* s_cur; int a, b, c; unsigned char* f_cur; lo
 struct Sim_004332F0 {
     char pad_u1[0x2c]; int f2c; unsigned f30; char pad_0x34[0xf4]; DQ_004332F0 dq;
     void getLocationCellRect_004332F0(Rect_004332F0*, Pos_004332F0*);
-    bool snap(Pos_004332F0* p);
+    bool snapToNearestRoadTile(Pos_004332F0* p);
 };
 #pragma code_seg(".text$004332F0")
-bool Sim_004332F0::snap(Pos_004332F0* p)
+bool Sim_004332F0::snapToNearestRoadTile(Pos_004332F0* p)
 {
     Net_004332F0* net = g_b43d54_004332F0;
     if (net->V8(p->fc, p->f10, 0x849, 0))

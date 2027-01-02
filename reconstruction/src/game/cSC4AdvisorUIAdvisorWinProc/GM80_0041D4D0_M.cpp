@@ -3,9 +3,9 @@ struct G80Ref_0041D4D0 { G80R_0041D4D0 *p; void Reset() { G80R_0041D4D0 *t = p; 
 struct G80W_0041D4D0 { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void Show(int v); };
 extern unsigned DAT_00a83508[7];
 struct G80X_0041D4D0 { char unknown_0x00[0x1c]; G80W_0041D4D0 *win[7]; G80Ref_0041D4D0 img[7];
-  void Remove(unsigned id); };
+  void RemoveSingleAdvisorWinProc(unsigned id); };
 #pragma code_seg(".text$0041D4D0")
-void G80X_0041D4D0::Remove(unsigned id)
+void G80X_0041D4D0::RemoveSingleAdvisorWinProc(unsigned id)
 {
     unsigned i = 0;
     do {

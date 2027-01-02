@@ -7,7 +7,7 @@ struct G85M_00424FE0 {
 	void *__cdecl operator new(unsigned n);
 };
 #pragma code_seg(".text$00424FE0")
-void G85_00424FE0()
+void SendMySimsChangedMessage()
 {
 	G85M_00424FE0 *m = new G85M_00424FE0;
 	if (m) m->AddRef();
