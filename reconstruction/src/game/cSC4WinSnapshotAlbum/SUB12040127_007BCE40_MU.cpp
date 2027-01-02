@@ -1,53 +1,36 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-typedef unsigned int uint;
-struct IWin_007BCE40 {
-    V1 virtual void AddRef();
-    V4 V4 V1 virtual IWin_007BCE40 *GetParent();
-    V16 V4 V1 V1 V1 virtual IWin_007BCE40 *GetChild(uint);
-    V4 V1 virtual int W(); virtual int H();
-    V4 V4 virtual void SetW(int); virtual void SetH(int);
-    V1 V1 V1 virtual void SetPos(int, int);
-};
-struct IHolder_007BCE40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IWin_007BCE40 *Get(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Notify(void *); };
-struct WinKey_007BCE40 { int a; uint b; uint c; };
-char __cdecl FUN_005f9480_007BCE40(WinKey_007BCE40 *, int, uint, uint, IHolder_007BCE40 **);
-struct Album_007BCE40 {
-    char pad_u1[0xc]; IWin_007BCE40 *m0c; char pad_0x10[0xc8 - 0x10]; IHolder_007BCE40 *mc8;
-    char on_init_007BC350_007BCE40(IWin_007BCE40 *);
-    char CreateSnapshotAlbumWindow(IWin_007BCE40 **out);
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZWin.h"
+#include "cIGZWinGen.h"
+#include "cSC4WinSnapshotAlbum.h"
+
+bool SC4CreateWindowFromScript_007BCE40(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t windowID, uint32_t interfaceID, void **result);   // 0x005F9480
+
 #pragma code_seg(".text$007BCE40")
-char Album_007BCE40::CreateSnapshotAlbumWindow(IWin_007BCE40 **out)
+bool cSC4WinSnapshotAlbum::CreateSnapshotAlbumWindow(cIGZWin *&createdWindow)
 {
-    *out = 0;
-    WinKey_007BCE40 k;
-    k.a = 0;
-    k.b = 0x96a006b0;
-    k.c = 0x4a8cc5ea;
-    FUN_005f9480_007BCE40(&k, 0, 0xa8cd3ee, 0x5386d516, &mc8);
-    *out = mc8->Get();
-    IWin_007BCE40 *c = (*out)->GetChild(0xa8cd3ef);
-    int cw = c->W();
-    int ch = c->H();
-    IWin_007BCE40 *p = (*out)->GetParent();
-    int w, h;
-    w = p ? p->W() : 0x280;
-    h = p ? p->H() : 0x1e0;
-    (*out)->SetPos(0, 0);
-    (*out)->SetW(w);
-    (*out)->SetH(h);
-    c->SetPos((uint)(w - cw) >> 1, (uint)(h - ch) >> 1);
-    c = (*out)->GetChild(0xa8cd3ff);
-    cw = c->W();
-    ch = c->H();
-    c->SetPos((uint)(w - cw) >> 1, (uint)(h - ch) >> 1);
-    mc8->Notify(this);
-    m0c = *out;
-    m0c->AddRef();
-    on_init_007BC350_007BCE40(*out);
-    return 1;
+	createdWindow = 0;
+	cGZPersistResourceKey key(0, 0x96a006b0, 0x4a8cc5ea);
+	SC4CreateWindowFromScript_007BCE40(key, 0, 0x0a8cd3ee, 0x5386d516, reinterpret_cast<void **>(&windowGen));
+	createdWindow = windowGen->AsIGZWin();
+	// Both parts, for the large picture and for the small one, go to the middle of the parent window.
+	cIGZWin *part = createdWindow->GetChildWindowFromIDRecursive(0x0a8cd3ef);
+	int32_t partWidth = part->GetW();
+	int32_t partHeight = part->GetH();
+	cIGZWin *parent = createdWindow->GetParentWin();
+	int32_t width, height;
+	width = parent ? parent->GetW() : 640;
+	height = parent ? parent->GetH() : 480;
+	createdWindow->GZWinMoveTo(0, 0);
+	createdWindow->SetW(width);
+	createdWindow->SetH(height);
+	part->GZWinMoveTo(static_cast<uint32_t>(width - partWidth) >> 1, static_cast<uint32_t>(height - partHeight) >> 1);
+	part = createdWindow->GetChildWindowFromIDRecursive(0x0a8cd3ff);
+	partWidth = part->GetW();
+	partHeight = part->GetH();
+	part->GZWinMoveTo(static_cast<uint32_t>(width - partWidth) >> 1, static_cast<uint32_t>(height - partHeight) >> 1);
+	windowGen->SetWinProc(this);
+	window = createdWindow;
+	window->AddRef();
+	on_init(createdWindow);
+	return true;
 }

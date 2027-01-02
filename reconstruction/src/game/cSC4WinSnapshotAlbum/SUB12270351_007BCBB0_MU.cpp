@@ -1,82 +1,55 @@
-#include <list>
-#include <string>
-#include "cRZString.h"
+#include "cGZWinListBox.h"
+#include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
 #include "cSLString.h"
 
-class cIGZWin;
-class cISC4Album_007BCBB0 { public: virtual void vfn_0x00_007BCBB0(); virtual void vfn_0x04_007BCBB0(); virtual void vfn_0x08_007BCBB0(); virtual void vfn_0x0c_007BCBB0();
-    virtual void vfn_0x10_007BCBB0(); virtual void vfn_0x14_007BCBB0(); virtual void vfn_0x18_007BCBB0(); virtual void vfn_0x1c_007BCBB0(); virtual void vfn_0x20_007BCBB0();
-    virtual void vfn_0x24_007BCBB0(); virtual void vfn_0x28_007BCBB0(); virtual void vfn_0x2c_007BCBB0(); virtual unsigned GetId(); };   // +0x30
-bool DeleteFileRZ_007BCBB0(const cRZString &path);   // 0x0091A1A6
-void SendAlbumNotification_007BCBB0(cIGZWin *win, unsigned id, int flag);   // 0x007B62A0
-void GenericNotificationDialog_007BCBB0(const cRZString &title_007BCBB0, const cRZString &text);   // 0x0078DD80
-class cSC4WinSnapshotAlbum_007BCBB0
-{
-public:
-    char pad_0x0[0xc];
-    cIGZWin *mWin;            // +0x0C
-    char pad_0x10[0x10];
-    int mHasAlbum;            // +0x20
-    cISC4Album_007BCBB0 *mAlbum;       // +0x24
-    char pad_0x28[0x14];
-    bool mHasPictures;        // +0x3C
-    bool mDeleteEmptyAlbum;   // +0x3D
-    cSLString mAlbumPath;     // +0x40
-    cRZString mFolder;        // +0x60
-    std::list<cRZString> mPictures;   // +0x74, remove 0x7B6EF0, size 0x411D50, clear 0x43ABA0
-    cRZString mCurrent;       // +0x78
-    void get_path_for_info_file_007BCBB0(const cRZString &picture, cRZString &out);          // 0x007B9140
-    void get_path_for_description_file_007BCBB0(const cRZString &picture, cRZString &out);   // 0x007B9280
-    bool GoToNextGraphic_007BCBB0();               // 0x007BC910
-    bool RefreshGraphicList_007BCBB0(bool flag);   // 0x007BBD70
-    void set_to_no_image_file_007BCBB0(bool flag); // 0x007B72D0
-    bool DeleteAlbum_007BCBB0(unsigned index);     // 0x007BB5C0
-    bool DeleteCurrentGraphic();
-};
+void EnableChildWindow_007BCBB0(cIGZWin *window, uint32_t id, bool enable);   // 0x007B62A0
+void GenericNotificationDialog_007BCBB0(const cIGZString &title, const cIGZString &text);   // 0x0078DD80
+
 #pragma code_seg(".text$007BCBB0")
-bool cSC4WinSnapshotAlbum_007BCBB0::DeleteCurrentGraphic()
+bool cSC4WinSnapshotAlbum::DeleteCurrentGraphic()
 {
-    if (mHasAlbum && mCurrent.size() != 0)
-    {
-        cRZString current(mCurrent);
-        cRZString path(mAlbumPath);
-        path += mFolder;
-        path += current;
-        if (DeleteFileRZ_007BCBB0(path))
-        {
-            cRZString other;
-            get_path_for_info_file_007BCBB0(path, other);
-            DeleteFileRZ_007BCBB0(other);
-            get_path_for_description_file_007BCBB0(path, other);
-            DeleteFileRZ_007BCBB0(other);
-            if (mPictures.size() > 1)
-            {
-                GoToNextGraphic_007BCBB0();
-                mPictures.remove(current);
-                RefreshGraphicList_007BCBB0(false);
-                if (mPictures.size() <= 1 && mHasPictures)
-                {
-                    mHasPictures = false;
-                    SendAlbumNotification_007BCBB0(mWin, 0x6a8cd21f, 0);
-                    SendAlbumNotification_007BCBB0(mWin, 0xaa8cd25d, 0);
-                }
-            }
-            else
-            {
-                mPictures.clear();
-                set_to_no_image_file_007BCBB0(true);
-                if (mDeleteEmptyAlbum && mAlbum)
-                    DeleteAlbum_007BCBB0(mAlbum->GetId());
-            }
-            return true;
-        }
-        else
-        {
-            cSLString title_007BCBB0(0x6a231eaa, 0xaa56dd9d, true);
-            cSLString text(0x6a231eaa, 0x4a56ddc0, true);
-            GenericNotificationDialog_007BCBB0(title_007BCBB0, text);
-        }
-    }
-    return false;
+	if (picture && currentFile.size() != 0)
+	{
+		cRZString current(currentFile);
+		cRZString path(albumRoot);
+		path += currentAlbum;
+		path += current;
+		if (cRZFile::Remove(path))
+		{
+			cRZString other;
+			get_path_for_info_file(path, other);
+			cRZFile::Remove(other);
+			get_path_for_description_file(path, other);
+			cRZFile::Remove(other);
+			if (images.size() > 1)
+			{
+				GoToNextGraphic();
+				images.remove(current);
+				RefreshGraphicList(0);
+				if (images.size() <= 1 && browseButtonsEnabled)
+				{
+					browseButtonsEnabled = false;
+					EnableChildWindow_007BCBB0(window, 0x6a8cd21f, false);
+					EnableChildWindow_007BCBB0(window, 0xaa8cd25d, false);
+				}
+			}
+			else
+			{
+				images.clear();
+				set_to_no_image_file(true);
+				if (deletesEmptyAlbum && albumList)
+					DeleteAlbum(albumList->GetSelection());
+			}
+			return true;
+		}
+		else
+		{
+			cSLString title(0x6a231eaa, 0xaa56dd9d, true);
+			cSLString text(0x6a231eaa, 0x4a56ddc0, true);
+			GenericNotificationDialog_007BCBB0(title, text);
+		}
+	}
+	return false;
 }
 #pragma code_seg()

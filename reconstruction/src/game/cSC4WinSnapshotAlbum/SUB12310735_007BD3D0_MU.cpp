@@ -1,11 +1,9 @@
-// cSC4WinSnapshotAlbum::AddGraphic: copies a picture into the city's album and shows it there.
+// cSC4WinSnapshotAlbum::AddNewGraphic: copies a picture into the city's album and shows it there.
 // Inferred: that the two conditions isInAlbum and isCopied have names. They leave no code; the growth of the string in path += fileName
-// depends on the number of named locals, and any two such locals (here, for the title or the description) give the same exact code.
+// depends on the number of named locals, and any two such locals (here, for the information or the description) give the same exact code.
 // currentDirectory is set and never read, as in the game.
-#include <vector>
-#include <string>
-#include "cRZString.h"
 #include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
 
 bool GetPathDirectory(const cIGZString &path, cIGZString &out);                     // 0x0091A847
 bool GetPathName(const cIGZString &path, cIGZString &out, bool withExtension);      // 0x0091A93D
@@ -13,30 +11,8 @@ void SC4SanitizeFileName(const cIGZString &name, cIGZString &result);           
 void SC4LimitStringLength(const cIGZString &source, cIGZString &result, uint32_t length);   // 0x005F8970
 extern const char *DAT_00b0dbf0;   // format of the directory name
 
-class cSC4WinSnapshotAlbum
-{
-public:
-	bool AddGraphic(const cRZString &sourceFile, const cRZString &title, const cRZString &description, const cIGZString &cityName, uint32_t cityID,
-		bool deleteSource);
-
-private:
-	bool AlbumExists(const cRZString &name, uint32_t cityID);                       // 0x007B7990
-	bool CreateAlbum(const cRZString &name, uint32_t cityID);                       // 0x007BB320
-	bool MakeUniqueFileName(const cRZString &directory, cRZString &name);           // 0x007B7F90
-	void SetGraphicTitle(const cRZString &path, const cRZString &title);            // 0x007BA030
-	void SetGraphicDescription(const cRZString &path, const cRZString &description);   // 0x007BA300
-	bool GoToAlbum(const cRZString &name, uint32_t cityID, bool create);            // 0x007BD200
-	bool RefreshGraphicList(bool *changed);                                         // 0x007BBD70
-	bool GoToGraphic(const cRZString &name);                                        // 0x007BA780
-
-	char pad_0x00[0x40];
-	cRZString mAlbumRoot;                        // +0x40
-	std::vector<cRZString> mAlbums;              // +0x54
-	cRZString mCurrentAlbum;                     // +0x60
-};
-
 #pragma code_seg(".text$007BD3D0")
-bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZString &title, const cRZString &description, const cIGZString &cityName,
+bool cSC4WinSnapshotAlbum::AddNewGraphic(const cRZString &sourceFile, const cRZString &information, const cRZString &description, const cRZString &cityName,
 	uint32_t cityID, bool deleteSource)
 {
 	cRZString albumTitle;
@@ -56,10 +32,10 @@ bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZStri
 	cRZString path;
 	cRZString fileName;
 	GetPathDirectory(sourceFile, sourceDirectory);
-	currentDirectory = mAlbumRoot + mCurrentAlbum;
+	currentDirectory = albumRoot + currentAlbum;
 	albumName.Sprintf(DAT_00b0dbf0, albumTitle.c_str(), cityID);
 	albumName += '\\';
-	albumDirectory = mAlbumRoot + albumName;
+	albumDirectory = albumRoot + albumName;
 	bool isInAlbum = sourceDirectory == albumDirectory;
 	if (isInAlbum)
 	{
@@ -67,7 +43,7 @@ bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZStri
 		path = sourceFile;
 		result = true;
 	}
-	else if (MakeUniqueFileName(albumDirectory, fileName))
+	else if (GetNewTempFileName(albumDirectory, fileName))
 	{
 		path = albumDirectory;
 		path += fileName;
@@ -81,12 +57,12 @@ bool cSC4WinSnapshotAlbum::AddGraphic(const cRZString &sourceFile, const cRZStri
 	}
 	if (result)
 	{
-		if (title.empty())
-			SetGraphicTitle(path, fileName);
+		if (information.empty())
+			SaveInformationOfStandardFile(path, fileName);
 		else
-			SetGraphicTitle(path, title);
+			SaveInformationOfStandardFile(path, information);
 		if (!description.empty())
-			SetGraphicDescription(path, description);
+			SaveDescriptionOfFile(path, description);
 		GoToAlbum(albumTitle, cityID, true);
 		RefreshGraphicList(0);
 		GoToGraphic(fileName);

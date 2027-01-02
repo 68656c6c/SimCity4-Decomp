@@ -1,62 +1,28 @@
-void *RZSTLAlloc(unsigned size);
-void RZSTLFree(void *block);
-extern void *VT_00a80810[];
-struct RStr {
-    void *vp; char *b, *e, *c; int rc;
-    __forceinline RStr() {
-        b = 0; e = 0; c = 0;
-        char *p = (char *)RZSTLAlloc(8);
-        b = p; e = p; c = p + 8; *p = 0;
-        vp = VT_00a80810; rc = 0;
-    }
-    __forceinline ~RStr() { vp = VT_00a80810; if (b) RZSTLFree(b); }
-};
-struct Bs {
-    char *b, *e, *c;
-    void FUN_0040ebc0(const char *, const char *, char *);
-    __forceinline void clear() { if (b != e) { *b = 0; e = b; } }
-};
-struct OStr { void *vp; Bs s; };
-struct File {
-    char d[0x80];
-    File(RStr *);
-    ~File();
-    char FUN_00919b00(int, int, int);
-    char FUN_009192a9(char *, unsigned *);
-    char FUN_009188a5();
-};
-extern "C" char FUN_00603040(OStr *, unsigned, unsigned, int);
-struct Album {
-    void FUN_007b9280(int, RStr *);
-    char GetDescriptionOfFile(int id, OStr *out);
-};
+#include "cRZFile.h"
+#include "cSC4WinSnapshotAlbum.h"
+
+bool SC4LoadString_00603040(cIGZString &text, uint32_t group, uint32_t instance, const char *fallback);   // 0x00603040
+
 #pragma code_seg(".text$007BA180")
-char Album::GetDescriptionOfFile(int id, OStr *out) {
-    RStr path;
-    unsigned cnt;
-    char junk;
-    char buf[0x200];
-    FUN_007b9280(id, &path);
-    Bs *s = &out->s;
-    s->clear();
-    File f(&path);
-    if (f.FUN_00919b00(1, 2, 1)) {
-        cnt = 0x200;
-        while (f.FUN_009192a9(buf, &cnt) && cnt) {
-            s->FUN_0040ebc0(buf, buf + cnt, &junk);
-            cnt = 0x200;
-        }
-        f.FUN_009188a5();
-        return 1;
-    }
-    FUN_00603040(out, 0x6a231eaa, 0xca56ddf9, 0);
-    return 0;
+bool cSC4WinSnapshotAlbum::GetDescriptionOfFile(const cRZString &path, cRZString &description)
+{
+	cRZString descriptionPath;
+	get_path_for_description_file(path, descriptionPath);
+	description.clear();
+	cRZFile file(descriptionPath);
+	if (file.Open(1, 2, 1))
+	{
+		char buffer[0x200];
+		uint32_t byteCount = 0x200;
+		while (file.ReadWithCount(buffer, byteCount) && byteCount)
+		{
+			description.append(buffer, byteCount);
+			byteCount = 0x200;
+		}
+		file.Close();
+		return true;
+	}
+	SC4LoadString_00603040(description, 0x6a231eaa, 0xca56ddf9, 0);
+	return false;
 }
 #pragma code_seg()
-
-
-
-
-
-
-

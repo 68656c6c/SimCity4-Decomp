@@ -1,41 +1,30 @@
-#include <list>
-#include <string>
-#include "cRZString.h"
-// 004DF0A0
-#include <vector>
-bool RZCreateDirectory_007BB320(const cRZString& path);
-bool RZFileCreate_007BB320(const cRZString& path, int flags);
-extern const char* DAT_00b0dbf0_007BB320;
-extern const char* DAT_00b0dbd4_007BB320;
-class cSC4WinSnapshotAlbum_007BB320 {
-public:
-    char pad_0x0[0x40];
-    cRZString mAlbumRoot;
-    std::vector<cRZString> mAlbums;
+#include "cRZDirectory.h"
+#include "cSC4WinSnapshotAlbum.h"
 
-    bool CreateAlbumForCity_007BB320(cRZString* city, unsigned n);
-    int update_list_of_album_directories_007BB320(bool* changed, bool flag);
-    bool CreateAlbum(cRZString* city, unsigned n);
-};
+bool RZTouchFile_007BB320(const cIGZString &path, bool truncate);   // 0x00919DC2
+extern const char *DAT_00b0dbf0_007BB320;   // format of the directory name
+extern const char *DAT_00b0dbd4_007BB320;   // name of the file that marks an album
+
 #pragma code_seg(".text$007BB320")
-bool cSC4WinSnapshotAlbum_007BB320::CreateAlbum(cRZString* city, unsigned n)
+bool cSC4WinSnapshotAlbum::CreateAlbum(const cRZString &cityName, uint32_t cityID)
 {
-    if (CreateAlbumForCity_007BB320(city, n))
-        return true;
-    cRZString path;
-    cRZString dirName;
-    cRZString marker;
-    dirName.Sprintf(DAT_00b0dbf0_007BB320, city->c_str(), n);
-    dirName += '\\';
-    path = mAlbumRoot + dirName;
-    marker = path;
-    marker += DAT_00b0dbd4_007BB320;
-    if (RZCreateDirectory_007BB320(path)) {
-        RZFileCreate_007BB320(marker, 0);
-        bool changed;
-        update_list_of_album_directories_007BB320(&changed, false);
-        return true;
-    }
-    return false;
+	if (AlbumExists(cityName, cityID))
+		return true;
+	cRZString path;
+	cRZString directory;
+	cRZString marker;
+	directory.Sprintf(DAT_00b0dbf0_007BB320, cityName.c_str(), cityID);
+	directory += '\\';
+	path = albumRoot + directory;
+	marker = path;
+	marker += DAT_00b0dbd4_007BB320;
+	if (cRZDirectory::MakeDirectoryTree(path))
+	{
+		RZTouchFile_007BB320(marker, false);
+		bool changed;
+		update_list_of_album_directories(changed, false);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()
