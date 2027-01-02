@@ -1,29 +1,18 @@
-void *RZSTLAlloc(unsigned size);
-struct G196Rc_00738230 { int l, t, r, b; };
-struct G196N_00738230 { G196N_00738230 *next; unsigned val; };
-struct G196M_00738230 {
-    char unknown_0x00[0xe4]; int shift; int w; char pad_u1[4]; G196N_00738230 **cells;
-    void SDSAdd(unsigned v, const G196Rc_00738230 *rc);
-};
+#include "cSTEOverlayManager.h"
+
 #pragma code_seg(".text$00738230")
-void G196M_00738230::SDSAdd(unsigned v, const G196Rc_00738230 *rc)
+void cSTEOverlayManager::SDSAdd(uint32_t id, const cRZRect &cells)
 {
-    int sh = shift;
-    int m = (1 << sh) - 1;
-    int x0 = rc->l >> sh;
-    int y0 = rc->t >> sh;
-    int x1 = (rc->r + m) >> sh;
-    int y1 = (rc->b + m) >> sh;
-    for (int x = x0; x < x1; x++) {
-        for (int y = y0; y < y1; y++) {
-            G196N_00738230 **slot = &cells[w * y + x];
-            G196N_00738230 *n = (G196N_00738230 *)RZSTLAlloc(8);
-            if (&n->val)
-                n->val = v;
-            n->next = 0;
-            n->next = *slot;
-            *slot = n;
-        }
-    }
+	int shift = squareShift;
+	int round = (1 << shift) - 1;
+	int left = cells.left >> shift;
+	int top = cells.top >> shift;
+	int right = (cells.right + round) >> shift;
+	int bottom = (cells.bottom + round) >> shift;
+	for (int x = left; x < right; x++)
+	{
+		for (int z = top; z < bottom; z++)
+			squares[squareCountX * z + x].push_front(id);
+	}
 }
 #pragma code_seg()

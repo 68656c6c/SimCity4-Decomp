@@ -1,102 +1,64 @@
-#include "cS3DVector3.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageServer2.h"
+#include "cIS3DTextureBindingFactory.h"
+#include "cISTETerrain.h"
+#include "cSTEOverlayManager.h"
+#include "cSTETerrainView3D.h"
 
-template <class T> struct W_prmw_0073CB60 { T v; W_prmw_0073CB60() {} W_prmw_0073CB60(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0073CB60 &operator=(T x) { v = x; return *this; } };
-struct IGZUnk_0073CB60 { virtual bool QueryInterface(unsigned int, void **); virtual int AddRef(); virtual int Release(); };
-template <class T> struct ARef_0073CB60 {
-    T *p;
-    ARef_0073CB60 &operator=(T *o) {
-        T *old = p;
-        if (o != old) {
-            if (o) o->AddRef();
-            p = o;
-            if (old) old->Release();
-        }
-        return *this;
-    }
-};
-struct IFw_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual bool GetSystemService(unsigned int, unsigned int, void **); };
-IFw_0073CB60 * __cdecl RZGetFramework();
-struct ITexFac_0073CB60;
-struct SysServPtr_0073CB60 {
-    ITexFac_0073CB60 *p;
-    SysServPtr_0073CB60() { p = 0; IFw_0073CB60 *fw = RZGetFramework(); if (fw) fw->GetSystemService(0x1ac0e11a, 0xfac0e219, (void **)&p); }
-    ~SysServPtr_0073CB60();
-};
-struct cS3DTextureBinding_0073CB60 { int Release(); };
-struct TBHolder_0073CB60 { cS3DTextureBinding_0073CB60 *p; cS3DTextureBinding_0073CB60 **AsPP() { if (p) { cS3DTextureBinding_0073CB60 *t = p; p = 0; t->Release(); } return &p; } };
-struct ITexFac_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual bool GetBinding(unsigned int, cS3DTextureBinding_0073CB60 **); };
-struct IView_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual void s14_0073CB60(); virtual float GetScale(); virtual int GetWidth(); virtual int GetHeight(); };
-struct IMsgSrv_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual bool AddNotification(void *, unsigned int); };
-struct SimInner_0073CB60 { char unknown_0x00[0xbc]; int bc; char pad_0xc0[0x1fc - 0xc0]; int i1fc; };
-struct SimHolder_0073CB60 { char unknown_0x00[0x18]; SimInner_0073CB60 *inner; };
-extern IView_0073CB60 *g_view_b43cf4_0073CB60;
-extern IMsgSrv_0073CB60 *g_msg_b43ccc_0073CB60;
-extern SimHolder_0073CB60 *g_sim_b43cc4_0073CB60;
-inline cS3DVector3 operator*(float s, const cS3DVector3& v) { return cS3DVector3(v.x * s, v.y * s, v.z * s); }
-struct Vec3c_0073CB60 { float v[3]; Vec3c_0073CB60(float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
-    cS3DVector3 operator*(float s) const { return cS3DVector3(v[0] * s, v[1] * s, v[2] * s); }
-};
-struct IRect_0073CB60 {
-    int x0, y0, x1, y1;
-    IRect_0073CB60() {}
-    IRect_0073CB60(int a, int b, int c, int d) { x0 = a; y0 = b; x1 = c; y1 = d; }
-};
-struct TBS_0073CB60 { TBHolder_0073CB60 h; int a, b; void Clear() { a = 0; b = 0; } };
+struct cPreferenceValues { char pad_0x00[0xbc]; int32_t field_0xbc; char pad_0xc0[0x1fc - 0xc0]; int32_t shadowDetail; };   // names of the types are ours
+struct cPreferences { char pad_0x00[0x18]; cPreferenceValues *values; };   // GM94_00736100_M.cpp uses one more field, at +0x0c
+extern cPreferences *DAT_00b43cc4;
+extern cIGZMessageServer2 *DAT_00b43ccc;
+extern cISTETerrain *DAT_00b43cf4;
 
-class cSTEOverlayManager_0073CB60 {
-public:
-    void Init(IGZUnk_0073CB60 *p, bool b1, bool b2);
-    void InitDrawStates_0073CB60();
-    void InitVec_0073CB60();
-    char unknown_0x00[0x10]; char client[4]; bool b14; bool b15; bool b16; char pad17;
-    int i18; int i1c; char pad_0x20[0x5c - 0x20];
-    int w; int h; float scale; float inv; cS3DVector3 ext; IRect_0073CB60 rect;
-    ARef_0073CB60<IView_0073CB60> view; ARef_0073CB60<IGZUnk_0073CB60> obj; ARef_0073CB60<ITexFac_0073CB60> fac; int i94;
-    char pad_0x98[0xd4 - 0x98]; TBS_0073CB60 tbs;
-};
-template <class R_0073CB60, class T> inline void RelC_prm_0073CB60(T *&p) { if (p) { T *t = p; p = 0; ((R_0073CB60 *)t)->Release(); } }
-#pragma code_seg(".text$0073CB60")
-void cSTEOverlayManager_0073CB60::Init(IGZUnk_0073CB60 *p, bool b1, bool b2)
+cIGZFramework *__cdecl RZGetFramework();
+// cRZSysServPtr of the texture service, with the constructor expanded.
+struct cTextureServicePtr   // our name
 {
-    obj = p;
-    b15 = b1;
-    b16 = b2;
-    b14 = true;
-    {
-        SysServPtr_0073CB60 sp;
-        fac = sp.p;
-    }
-    view = g_view_b43cf4_0073CB60;
-    w = view.p->GetWidth();
-    h = view.p->GetHeight();
-    float s = view.p->GetScale();
-    scale = s;
-    inv = 1.0f / s;
-    *(cS3DVector3*)&ext = cS3DVector3((float)w, (float)w, (float)h) * s;
-    rect = IRect_0073CB60(0, 0, w, h);
-    {
-        ITexFac_0073CB60 *f = fac.p;
-        tbs.a = 0;
-        tbs.b = 0;
-        i94 = 0;
-        f->GetBinding(0xaa592b77, tbs.h.AsPP());
-    }
-    InitDrawStates_0073CB60();
-    if (!b15)
-    {
-        InitVec_0073CB60();
-    }
-    IMsgSrv_0073CB60 * pm_g_msg_b43ccc = g_msg_b43ccc_0073CB60;
-    if (pm_g_msg_b43ccc)
-    {
-        {
-            pm_g_msg_b43ccc->AddNotification(client, 0xc9f775bb);
-        }
-    }
-    {
-        SimHolder_0073CB60 *sh = g_sim_b43cc4_0073CB60;
-        i18 = sh->inner->i1fc;
-        i1c = sh->inner->bc;
-    }
+	cTextureServicePtr()
+	{
+		p = 0;
+		cIGZFramework *framework = RZGetFramework();
+		if (framework)
+			framework->GetSystemService(0x1ac0e11a, 0xfac0e219, (void **)&p);
+	}
+	~cTextureServicePtr();   // 0x004495C0
+
+	cIS3DTextureBindingFactory *p;
+};
+#pragma code_seg(".text$0073CB60")
+void cSTEOverlayManager::Init(cSTETerrainView3D *newView, bool newIsDynamic, bool newIsOnWater)
+{
+	view = newView;
+	isDynamic = newIsDynamic;
+	isOnWater = newIsOnWater;
+	isInitialized = true;
+	{
+		cTextureServicePtr service;
+		textures = service.p;
+	}
+	terrain = DAT_00b43cf4;
+	cellCountX = terrain->CellCountX();
+	cellCountZ = terrain->CellCountZ();
+	float size = terrain->CellWidth();
+	cellSize = size;
+	cellsPerMeter = 1.0f / size;
+	terrainSize = cS3DVector3((float)cellCountX, (float)cellCountX, (float)cellCountZ) * size;
+	terrainCells = cRZRect(0, 0, cellCountX, cellCountZ);
+	{
+		cIS3DTextureBindingFactory *factory = textures;
+		drawnDecalCount = 0;
+		drawnShadowCount = 0;
+		vertexBuffer = 0;
+		factory->GetBinding(0xaa592b77, (cS3DTextureBinding **)maskTexture.AsPPVoid());
+	}
+	InitDrawStates();
+	if (!isDynamic)
+		InitOverlayCells();
+	if (cIGZMessageServer2 *server = DAT_00b43ccc)
+		server->AddNotification(this, 0xc9f775bb);
+	cPreferences *preferences = DAT_00b43cc4;
+	shadowDetail = preferences->values->shadowDetail;
+	field_0x1c = preferences->values->field_0xbc;
 }
 #pragma code_seg()

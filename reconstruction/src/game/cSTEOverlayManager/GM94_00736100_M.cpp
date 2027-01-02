@@ -1,15 +1,21 @@
-struct G94M_00736100 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type(); };
-struct G94X_00736100 { void *vt; int f4; int f8; int fc; char f10; bool DoMessage(G94M_00736100 *m); };
-extern char DAT_00b43cc4[];
+#include "cIGZMessage2.h"
+#include "cSTEOverlayManager.h"
+
+struct cPreferenceValues { char pad_0x00[0xbc]; int32_t field_0xbc; char pad_0xc0[0x1fc - 0xc0]; int32_t shadowDetail; };   // names of the types are ours
+struct cDebugValues { char pad_0x00[0x37c]; bool field_0x37c; };
+struct cPreferences { char pad_0x00[0x0c]; cDebugValues *debugValues; char pad_0x10[0x18 - 0x10]; cPreferenceValues *values; };
+extern cPreferences *DAT_00b43cc4;
+
 #pragma code_seg(".text$00736100")
-bool G94X_00736100::DoMessage(G94M_00736100 *m)
+bool cSTEOverlayManager::DoMessage(cIGZMessage2 *message)
 {
-    if (m->Type() == 0xc9f775bb) {
-        char *g = *(char**)DAT_00b43cc4;
-        f8 = *(int*)(*(char**)(g + 0x18) + 0x1fc);
-        fc = *(int*)(*(char**)(g + 0x18) + 0xbc);
-        f10 = *(char*)(*(char**)(g + 0xc) + 0x37c);
-    }
-    return true;
+	if (message->GetType() == 0xc9f775bb)
+	{
+		cPreferences *preferences = DAT_00b43cc4;
+		shadowDetail = preferences->values->shadowDetail;
+		field_0x1c = preferences->values->field_0xbc;
+		field_0x20 = preferences->debugValues->field_0x37c;
+	}
+	return true;
 }
 #pragma code_seg()
