@@ -1,266 +1,135 @@
-#include <string>
-#include "cRZString.h"
-#include "cRZAutoRefCount.h"
-#include "cISC4City.h"
-#include "cSLString.h"
-#include "cIGZWin.h"
-
+#include <algorithm>
 #include <list>
-#include "cISC4Occupant.h"
-class cISC4BudgetDepartment_00786690
-{
-public:
-	virtual void vfn_0x00_00786690();
-	virtual void vfn_0x04_00786690();
-	virtual void vfn_0x08_00786690();
-	virtual void vfn_0x0c_00786690();
-	virtual void vfn_0x10_00786690();
-	virtual void vfn_0x14_00786690();
-	virtual void vfn_0x18_00786690();
-	virtual void vfn_0x1c_00786690();
-	virtual void vfn_0x20_00786690();
-	virtual void vfn_0x24_00786690();
-	virtual void vfn_0x28_00786690();
-	virtual void vfn_0x2c_00786690();
-	virtual float* GetRate();   // 0x30
-	virtual void vfn_0x34_00786690();
-	virtual void vfn_0x38_00786690();
-	virtual void vfn_0x3c_00786690();
-	virtual void vfn_0x40_00786690();
-	virtual void vfn_0x44_00786690();
-	virtual void vfn_0x48_00786690();
-	virtual void vfn_0x4c_00786690();
-	virtual void vfn_0x50_00786690();
-	virtual void vfn_0x54_00786690();
-	virtual void vfn_0x58_00786690();
-	virtual void vfn_0x5c_00786690();
-	virtual void vfn_0x60_00786690();
-	virtual void vfn_0x64_00786690();
-	virtual void vfn_0x68_00786690();
-	virtual void vfn_0x6c_00786690();
-	virtual void vfn_0x70_00786690();
-	virtual void vfn_0x74_00786690();
-	virtual void vfn_0x78_00786690();
-	virtual void vfn_0x7c_00786690();
-	virtual void GetOccupants(uint32_t type, std::list<cRZAutoRefCount<cISC4Occupant> >& out);   // 0x80
-};
-class cISC4BudgetSimulator
-{
-public:
-	virtual void vfn_0x00_00786690();
-	virtual void vfn_0x04_00786690();
-	virtual void vfn_0x08_00786690();
-	virtual void vfn_0x0c_00786690();
-	virtual void vfn_0x10_00786690();
-	virtual void vfn_0x14_00786690();
-	virtual void vfn_0x18_00786690();
-	virtual void vfn_0x1c_00786690();
-	virtual void vfn_0x20_00786690();
-	virtual void vfn_0x24_00786690();
-	virtual void vfn_0x28_00786690();
-	virtual void vfn_0x2c_00786690();
-	virtual void vfn_0x30_00786690();
-	virtual void vfn_0x34_00786690();
-	virtual void vfn_0x38_00786690();
-	virtual void vfn_0x3c_00786690();
-	virtual void vfn_0x40_00786690();
-	virtual void vfn_0x44_00786690();
-	virtual void vfn_0x48_00786690();
-	virtual void vfn_0x4c_00786690();
-	virtual void vfn_0x50_00786690();
-	virtual void vfn_0x54_00786690();
-	virtual void vfn_0x58_00786690();
-	virtual void vfn_0x5c_00786690();
-	virtual void vfn_0x60_00786690();
-	virtual void vfn_0x64_00786690();
-	virtual void vfn_0x68_00786690();
-	virtual void vfn_0x6c_00786690();
-	virtual cISC4BudgetDepartment_00786690* GetDepartment(uint32_t id);   // 0x70
-};
-class cIGZImage_00786690
-{
-public:
-	virtual void vfn_0x00_00786690();
-	virtual void vfn_0x04_00786690();
-	virtual void vfn_0x08_00786690();
-	virtual void vfn_0x0c_00786690();
-	virtual void vfn_0x10_00786690();
-	virtual void vfn_0x14_00786690();
-	virtual void vfn_0x18_00786690();
-	virtual void vfn_0x1c_00786690();
-	virtual void vfn_0x20_00786690();
-	virtual void vfn_0x24_00786690();
-	virtual void vfn_0x28_00786690();
-	virtual void vfn_0x2c_00786690();
-	virtual struct Rect_00786690* GetRect();   // 0x30
-};
-struct Rect_00786690 { int x, y, w, h; };
-extern cISC4City* DAT_00b43cec_00786690;
-void FUN_00913c72_00786690();
-struct cSLBuffer_00786690
-{
-	int pad_0x00;
-	cIGZImage_00786690* image;           // 0x04
-	char pad_0x08[0x28];
-	cSLBuffer_00786690(uint32_t group, uint32_t type, uint32_t inst, int a4, int a5);   // 0x00602B70
-	~cSLBuffer_00786690();                                                            // 0x00602BE0
-};
-class cSC4SubBudgetWindow_00786690
-{
-public:
-	void* vtable;               // 0x00
-	int pad_0x04;
-	bool initialized;           // 0x08
-	char pad_0x09[7];
-	cIGZWin* win;               // 0x10
-	char pad_0x14[0x10];
-	uint32_t budgetID;          // 0x24
-	char pad_0x28[0x58];
-	int curY;                   // 0x80
-	int width;                  // 0x84
-	int rowHeight;              // 0x88
-	int pad_0x8c;
-	int m90;                    // 0x90
-	int m94;                    // 0x94
-	int sliderTop;              // 0x98
-	int comboTop;               // 0x9c
-	char pad_0xa0[0x54];
-	cRZString costLabel;        // 0xf4
-	cRZString totalLabel;       // 0x108
-	char pad_0x11c[0xc];
-	uint32_t occupantCount;     // 0x128
-	char pad_0x12c[8];
-	uint32_t occupantType;      // 0x134
-	uint32_t occupantType2;     // 0x138
+#include "cIGZWin.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
+#include "cISC4DepartmentBudget.h"
+#include "cISCPropertyHolder.h"
+#include "cRZAutoRefCount.h"
+#include "cRZString.h"
+#include "cSC4SubBudgetWindow.h"
+#include "cSLBuffer.h"
+#include "cSLString.h"
 
-	int add_text_00786690(cIGZWin* parent, uint32_t id, int x, int y, const cRZString& s, int align, uint32_t font, int r, int g, int b);   // 0x00779660
-	int add_fixed_text_00786690(cIGZWin* parent, uint32_t id, int x, int y, int cx, const cRZString& s, int align, uint32_t font, int r, int g, int b);   // 0x00779B80
-	bool add_edit_text_00786690(cIGZWin* w, uint32_t id, int x, int y, int cx, const cRZString& s, int align, uint32_t font, int r, int g, int b);   // 0x00779CA0
-	void add_image_00786690(uint32_t image, int x, int y, cIGZWin* w, uint32_t id);   // 0x0077A250
-	void add_slider_00786690(cIGZWin* w, uint32_t id, int x, int y, int cx, int a, int b, int c, int d);   // 0x007794E0
-	void add_image_button2_00786690(cIGZWin* parent, uint32_t id, int x, int y, uint32_t imageId, int a6, int a7);   // 0x0077B960
-	void SetupWindowIndiv_00786690(cIGZWin* w, uint32_t n);   // 0x0077A960
-	void SetEmptyWindow_00786690(cIGZWin* w, const cRZString& title, const cRZString& text);   // 0x0077BEC0
-	void updateIndividualBudget_00786690(cIGZWin* w, char a);   // 0x00785740
-	void initIndividualBudget(cIGZWin* w);
-};
+extern cISC4City *DAT_00b43cec;
+class cIGZWinCtrlMgr;
+cIGZWinCtrlMgr *RZGetWinCtrlMgr();   // 0x00913C72
 
 #pragma code_seg(".text$00786690")
-void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
+void cSC4SubBudgetWindow::initIndividualBudget(cIGZWin *window)
 {
-	uint32_t imageID = 0xabce200;
+	uint32_t bitmapID = 0xabce200;
 	cRZString title;
 	cRZString nameHeader;
 	cRZString levelHeader;
 	cRZString extraHeader;
 	cRZString costHeader;
-	FUN_00913c72_00786690();
-	cISC4BudgetDepartment_00786690* department = DAT_00b43cec_00786690->GetBudgetSimulator()->GetDepartment(budgetID);
-	std::list<cRZAutoRefCount<cISC4Occupant> > occupants;
-	occupantType = 0;
-	occupantType2 = 0;
-	switch (budgetID)
+	RZGetWinCtrlMgr();
+	cISC4DepartmentBudget *department = DAT_00b43cec->GetBudgetSimulator()->GetDepartmentBudget(mDepartmentID);
+	std::list<cRZAutoRefCount<cISCPropertyHolder> > occupants;
+	mPurpose = 0;
+	mPurpose2 = 0;
+	switch (mDepartmentID)
 	{
 	case 0x28f55a9f:
-		occupantType = 0xea567bc3;
-		occupantType2 = 0;
-		title = cSLString(0x6a3ff01c, 0x4c04a33a, 1);
+		mPurpose = 0xea567bc3;
+		mPurpose2 = 0;
+		title = cSLString(0x6a3ff01c, 0x4c04a33a, true);
 		break;
 	case 0x4a538cc6:
 	case 0x09188f4c:
-		occupantType = 0xea5654b6;
-		occupantType2 = 0x4a5654ba;
-		title = cSLString(0x6a3ff01c, 0x6c04a35e, 1);
-		extraHeader = cSLString(0x6a3ff01c, 0x0c04a37a, 1);
+		mPurpose = 0xea5654b6;
+		mPurpose2 = 0x4a5654ba;
+		title = cSLString(0x6a3ff01c, 0x6c04a35e, true);
+		extraHeader = cSLString(0x6a3ff01c, 0x0c04a37a, true);
 		break;
 	case 0x8910bc8a:
-		occupantType = 0xca58e540;
-		occupantType2 = 0;
-		title = cSLString(0x6a3ff01c, 0x2c04a366, 1);
+		mPurpose = 0xca58e540;
+		mPurpose2 = 0;
+		title = cSLString(0x6a3ff01c, 0x2c04a366, true);
 		break;
 	case 0xa2963983:
 	case 0xa2963984:
-		occupantType = 0x0a567baa;
-		occupantType2 = 0;
-		title = cSLString(0x6a3ff01c, 0x8c04a34b, 1);
+		mPurpose = 0x0a567baa;
+		mPurpose2 = 0;
+		title = cSLString(0x6a3ff01c, 0x8c04a34b, true);
 		break;
 	case 0x09188f42:
 	case 0xaa538cb3:
-		occupantType = 0xca565486;
-		occupantType2 = 0xea56549e;
-		title = cSLString(0x6a3ff01c, 0x4c04a355, 1);
-		extraHeader = cSLString(0x6a3ff01c, 0x6c04a36e, 1);
+		mPurpose = 0xca565486;
+		mPurpose2 = 0xea56549e;
+		title = cSLString(0x6a3ff01c, 0x4c04a355, true);
+		extraHeader = cSLString(0x6a3ff01c, 0x6c04a36e, true);
 		break;
 	}
-	department->GetOccupants(occupantType, occupants);
-	occupantCount = occupants.size();
-	float rate = *department->GetRate() * 100.0f;
-	int offset = (int)(9000.0f / rate - 12.0f);
-	cSLBuffer_00786690 buffer(0x856ddbac, 0x46a006b0, 0x2bfeb0cc, 1, 0);
-	width = buffer.image->GetRect()->w;
-	rowHeight = buffer.image->GetRect()->h / 2;
-	if (occupantCount == 0)
+	department->GetLocallyFundedItemsByPurpose(mPurpose, reinterpret_cast<std::list<cISCPropertyHolder *> &>(occupants));
+	mExpenseRows = occupants.size();
+	float maxPercent = department->GetMaxAllowedFundingPercentage()->value * 100.0f;
+	int32_t offset = static_cast<int32_t>(9000.0f / maxPercent - 12.0f);
+	cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x2bfeb0cc, 1, false);
+	mWidth = buffer.mBuffer->GetBufferArea()->right;
+	mRowHeight = buffer.mBuffer->GetBufferArea()->bottom / 2;
+	if (mExpenseRows == 0)
 	{
-		cSLString text(0x6a3ff01c, 0x4a5cb4b6, 1);
-		SetEmptyWindow_00786690(w, title, text);
-		initialized = true;
+		cSLString text(0x6a3ff01c, 0x4a5cb4b6, true);
+		SetEmptyWindow(window, title, text);
+		mInitialized = true;
 		return;
 	}
-	int rows = occupantCount;
+	int rows = mExpenseRows;
 	rows = std::min(rows, 9);
 	if ((uint32_t)rows > 9)
 		rows = 9;
-	SetupWindowIndiv_00786690(w, rows);
-	int top = comboTop;
-	add_text_00786690(win, 0xabcde00, 0x14, 8, title, 0, 0x4a809916, 0x44, 0x55, 0x66);
-	nameHeader = cSLString(0x6a3ff01c, 0xac04a30f, 1);
-	levelHeader = cSLString(0x6a3ff01c, 0x4c04a321, 1);
-	costHeader = cSLString(0x6a3ff01c, 0xcc04a330, 1);
-	add_text_00786690(win, 0xabcde01, 0x15, comboTop - rowHeight, nameHeader, 0, 0xea85d304, 0x44, 0x55, 0x66);
-	add_fixed_text_00786690(win, 0xabcde02, 0x96, comboTop - rowHeight, 0xbe, levelHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
-	add_fixed_text_00786690(win, 0xabcde03, 0xff, comboTop - rowHeight, 0xbe, extraHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
-	add_fixed_text_00786690(win, 0xabcde04, 0x15e, comboTop - rowHeight, 0xdc, costHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
-	add_fixed_text_00786690(win, 0xabcde05, 0x1d6, comboTop - rowHeight, 0x87, costLabel, 6, 0xea85d304, 0x44, 0x55, 0x66);
+	SetupWindowIndiv(window, rows);
+	int top = mExpenseY;
+	add_text(mContentWindow, 0xabcde00, 0x14, 8, title, 0, 0x4a809916, 0x44, 0x55, 0x66);
+	nameHeader = cSLString(0x6a3ff01c, 0xac04a30f, true);
+	levelHeader = cSLString(0x6a3ff01c, 0x4c04a321, true);
+	costHeader = cSLString(0x6a3ff01c, 0xcc04a330, true);
+	add_text(mContentWindow, 0xabcde01, 0x15, mExpenseY - mRowHeight, nameHeader, 0, 0xea85d304, 0x44, 0x55, 0x66);
+	add_fixed_text(mContentWindow, 0xabcde02, 0x96, mExpenseY - mRowHeight, 0xbe, levelHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
+	add_fixed_text(mContentWindow, 0xabcde03, 0xff, mExpenseY - mRowHeight, 0xbe, extraHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
+	add_fixed_text(mContentWindow, 0xabcde04, 0x15e, mExpenseY - mRowHeight, 0xdc, costHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
+	add_fixed_text(mContentWindow, 0xabcde05, 0x1d6, mExpenseY - mRowHeight, 0x87, mExpenseValueLabel, 6, 0xea85d304, 0x44, 0x55, 0x66);
 	uint32_t id = 0xabcde06;
-	m90 = 0;
-	m94 = 0;
-	uint32_t sliderA = 0xabce400;
+	mTotal = 0;
+	uint32_t sliderID = 0xabce400;
 	for (int i = 0; i < rows; i++)
 	{
-		add_edit_text_00786690(w, id++, 0x15, comboTop, 0xb1, cRZString(), 1, 0xac0c7170, 0x44, 0x55, 0x66);
-		add_image_00786690(0x140155c8, offset + 200, comboTop, w, imageID);
-		imageID++;
-		add_slider_00786690(w, sliderA, 0xc8, comboTop, 0x5a, 1, 0, (int)rate, 0);
-		add_image_00786690(0x140155c8, offset + 0x131, comboTop, w, imageID);
-		imageID++;
-		add_slider_00786690(w, sliderA + 0x100, 0x131, comboTop, 0x5a, 1, 0, (int)rate, 0);
-		add_fixed_text_00786690(win, id++, 0x190, comboTop, 0x78, cRZString(), 3, 0xea85d305, 0x44, 0x55, 0x66);
-		add_fixed_text_00786690(win, id++, 0x208, comboTop, 0x55, cRZString(), 6, 0xea85d305, 0x44, 0x55, 0x66);
-		sliderA++;
-		comboTop += rowHeight;
+		add_text_button(window, id++, 0x15, mExpenseY, 0xb1, cRZString(), 1, 0xac0c7170, 0x44, 0x55, 0x66);
+		add_Bitmap(0x140155c8, offset + 200, mExpenseY, window, bitmapID);
+		bitmapID++;
+		add_slider(window, sliderID, 0xc8, mExpenseY, 0x5a, 1, 0, static_cast<int32_t>(maxPercent), 0);
+		add_Bitmap(0x140155c8, offset + 0x131, mExpenseY, window, bitmapID);
+		bitmapID++;
+		add_slider(window, sliderID + 0x100, 0x131, mExpenseY, 0x5a, 1, 0, static_cast<int32_t>(maxPercent), 0);
+		add_fixed_text(mContentWindow, id++, 0x190, mExpenseY, 0x78, cRZString(), 3, 0xea85d305, 0x44, 0x55, 0x66);
+		add_fixed_text(mContentWindow, id++, 0x208, mExpenseY, 0x55, cRZString(), 6, 0xea85d305, 0x44, 0x55, 0x66);
+		sliderID++;
+		mExpenseY += mRowHeight;
 	}
 	if (!(rows & 1))
-		comboTop += rowHeight;
-	add_text_00786690(win, id++, 0x159, comboTop, totalLabel, 0, 0xea85d304, 0x44, 0x55, 0x66);
-	add_fixed_text_00786690(win, id++, 0x208, comboTop, 0x55, cRZString(), 6, 0xea85d304, 0x77, 0, 0);
-	add_image_button2_00786690(w, 0x67, 0xe, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromIDRecursive(0x67)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x167)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
-	w->GetChildWindowFromIDRecursive(0x67)->SetNotificationTarget(w);
-	add_image_button2_00786690(w, 0x6d, width - 0xc3, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromIDRecursive(0x6d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x16d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
-	w->GetChildWindowFromIDRecursive(0x6d)->SetNotificationTarget(w);
-	add_image_button2_00786690(w, 0x453, width - 0x21, top + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(w);
-	add_image_button2_00786690(w, 0x454, width - 0x21, top + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromIDRecursive(0x454)->SetNotificationTarget(w);
-	w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
-	if (occupantCount <= 9)
-		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
-	updateIndividualBudget_00786690(w, 1);
-	initialized = true;
+		mExpenseY += mRowHeight;
+	add_text(mContentWindow, id++, 0x159, mExpenseY, mTotalLabel, 0, 0xea85d304, 0x44, 0x55, 0x66);
+	add_fixed_text(mContentWindow, id++, 0x208, mExpenseY, 0x55, cRZString(), 6, 0xea85d304, 0x77, 0, 0);
+	add_image_button2(window, 0x67, 0xe, mHeight - 0x28, 0x144161eb, 0, true);
+	window->GetChildWindowFromIDRecursive(0x67)->SetSize(0xb4, 0x1e);
+	window->GetChildWindowFromIDRecursive(0x167)->SetSize(0xb4, 0x1e);
+	window->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, true)));
+	window->GetChildWindowFromIDRecursive(0x67)->SetNotificationTarget(window);
+	add_image_button2(window, 0x6d, mWidth - 0xc3, mHeight - 0x28, 0x144161eb, 0, true);
+	window->GetChildWindowFromIDRecursive(0x6d)->SetSize(0xb4, 0x1e);
+	window->GetChildWindowFromIDRecursive(0x16d)->SetSize(0xb4, 0x1e);
+	window->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, true)));
+	window->GetChildWindowFromIDRecursive(0x6d)->SetNotificationTarget(window);
+	add_image_button2(window, 0x453, mWidth - 0x21, top + 4, 0x140155cb, 0, false);
+	window->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(window);
+	add_image_button2(window, 0x454, mWidth - 0x21, top + mRowHeight * 8 + 4, 0x140155cc, 0, false);
+	window->GetChildWindowFromIDRecursive(0x454)->SetNotificationTarget(window);
+	window->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
+	if (mExpenseRows <= 9)
+		window->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
+	updateIndividualBudget(window, true);
+	mInitialized = true;
 }
 #pragma code_seg()
